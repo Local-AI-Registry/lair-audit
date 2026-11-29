@@ -1462,7 +1462,7 @@ footer{padding:30px 0 100px;font-size:14px;color:#556070}
   function setOn(list,el){ for(var i=0;i<list.length;i++){ list[i].className=list[i].className.replace(/\s*\bon\b/g,''); } if(el) el.className+=' on'; }
 
   /* Tracker: logs opens and password entries to the LAIR Google Sheet */
-  var TRACK_URL='';
+  var TRACK_URL='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec';
   var SLUG='institute-for-human-optimization';
   var team=false; try{ if(/[?&]team=1/.test(location.search)) localStorage.setItem('lairTeam','1'); team=localStorage.getItem('lairTeam')==='1'; }catch(e){}
   function track(ev){ if(!TRACK_URL||team) return; var i=new Image(); i.src=TRACK_URL+'?p='+encodeURIComponent(SLUG)+'&e='+ev+'&t='+(+new Date()); }
