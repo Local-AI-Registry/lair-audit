@@ -807,6 +807,28 @@ footer{padding:30px 0 100px;font-size:14px;color:#556070}
 #gate button{width:100%;font-size:17px;font-weight:700;padding:15px;border:0;border-radius:12px;background:#1F4FE0;color:#fff;cursor:pointer}
 #gate .gerr{color:#C2361A;font-size:15px;min-height:20px;margin:10px 0 0}
 #gate small{display:block;margin-top:16px;color:#556070;font-size:14px}
+
+/* Regular vs Black Hat comparison */
+.cmp{max-width:980px;margin:34px auto 0;background:#fff;border-radius:22px;box-shadow:0 18px 50px rgba(15,26,42,.10);overflow:hidden}
+.cmphead,.cmprow{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.cmprow{border-top:1px solid #ECE6DA}
+.cmplab{width:100%;padding:16px 18px 4px;font-weight:700;font-size:15px;letter-spacing:.02em;color:#405D7B;text-transform:uppercase}
+.cmphead .cmplab{display:none}
+.cmpcell{width:50%;box-sizing:border-box;padding:6px 18px 18px;font-size:17px;line-height:1.35}
+.cmpcell .ic{display:inline-block;width:22px;height:22px;line-height:22px;border-radius:50%;text-align:center;font-style:normal;font-size:13px;font-weight:700;margin:0 8px 0 0;vertical-align:1px}
+.cmpcell .ic.bad{background:#FFE7E1;color:#C2361A}
+.cmpcell .ic.good{background:#E3F4EC;color:#1F7A53}
+.cmpcell.reg{color:#556070}
+.cmpcell.bh{color:#0F1A2A;font-weight:600;background:#FBF8F1}
+.cmphead .cmpcell{padding:18px;font-family:Cormorant,Georgia,serif;font-size:26px;font-weight:600;line-height:1.1}
+.cmphead .cmpcell.reg{background:#EEF0F3;color:#556070}
+.cmphead .cmpcell.bh{background:#0F1A2A;color:#E3C98E}
+@media (min-width:760px){
+  .cmphead .cmplab{display:block;width:28%;padding:18px}
+  .cmplab{width:28%;padding:20px 18px;font-size:14px}
+  .cmpcell{width:36%;padding:20px 18px}
+  .cmphead .cmpcell{width:36%}
+}
 </style>
 </head>
 <body>
@@ -1156,47 +1178,50 @@ footer{padding:30px 0 100px;font-size:14px;color:#556070}
       <p class="lead">Local AI Services build your name for years. Black Hat ads bring patients in the first weeks, while that work catches&nbsp;up.</p>
     </div>
 
-    <div class="adwrap">
-      <div class="adcol rv d1">
-        <div class="adlabel"><b>A typical clinic ad</b><span class="chip bad">Scrolled past</span></div>
-        <div class="fb" aria-label="Example of a typical clinic ad: a stock image with a discount">
-          <div class="top"><span class="av"></span><span class="nm">Wellness Clinic<small>Sponsored</small></span></div>
-          <div class="copy">Holiday special! 20% off IV therapy this month only. Book today.</div>
-          <div class="media plainad">
-            <svg viewBox="0 0 300 220" width="300" height="220" aria-hidden="true"><rect x="0" y="0" width="300" height="220" fill="#E9EBEE"/><rect x="118" y="30" width="64" height="96" rx="14" fill="#fff" stroke="#B8BDC6" stroke-width="3"/><path d="M150 126v40" stroke="#B8BDC6" stroke-width="4"/><circle cx="150" cy="176" r="8" fill="#B8BDC6"/><rect x="40" y="150" width="96" height="40" rx="8" fill="#C2361A"/><text x="88" y="177" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#fff">20% OFF</text></svg>
-          </div>
-          <div class="cta"><span>wellnessclinic.com<b>IV therapy sale</b></span><i>Book now</i></div>
-          <div class="stats"><span>12 reactions</span><span>1 comment</span></div>
-        </div>
-        <ul class="why2">
-          <li><span class="ic bad">&#10007;</span>A stock picture and a discount, like every other clinic</li>
-          <li><span class="ic bad">&#10007;</span>Trains people to wait for the next sale</li>
-          <li><span class="ic bad">&#10007;</span>Can't explain a $6,250 Audit or a TPE&nbsp;course</li>
-        </ul>
+    <div class="cmp rv" role="table" aria-label="Regular clinic ads compared with Black Hat ads">
+      <div class="cmphead" role="row">
+        <span class="cmplab" role="columnheader"></span>
+        <span class="cmpcell reg" role="columnheader">Regular clinic&nbsp;ad</span>
+        <span class="cmpcell bh" role="columnheader">Black Hat&nbsp;ad</span>
       </div>
-      <div class="adcol rv d2">
-        <div class="adlabel"><b>A Black Hat ad</b><span class="chip good">Stops the scroll</span></div>
-        <div class="fb" aria-label="Example of a Black Hat ad: Dr. Bajnath with a before-and-after result">
-          <div class="top"><span class="av"><img src="img/logo-mark.png" alt="" width="38" height="38"></span><span class="nm">Institute for Human Optimization<small>Sponsored</small></span></div>
-          <div class="copy">Foggy, tired, aging faster than your birthday says? We measure, build your plan, and measure again at 90 days. Here's what can&nbsp;change.</div>
-          <div class="media bhad ba2" role="img" aria-label="Illustrative before and after: brain fog and fatigue before, a VO2 max test at full effort 90 days later">
-            <div class="half bef"><img src="img/brain.jpg" alt="" width="800" height="671"></div><div class="half aft"><img src="img/vo2.jpg" alt="" width="800" height="671"></div>
-            <span class="tagb">Before<small>Brain fog, always tired</small></span><span class="tagb tagr">After 90 days<small>Energy back</small></span>
-            <span class="docpip"><img src="img/dr-tpe.jpg" alt="" width="900" height="900">Dr. Bajnath explains</span>
-            <div class="ovl"><div class="ba"><small>Bio age</small><b>52</b></div><span class="arr">&rarr;</span><div class="ba after"><small>Bio age</small><b>46</b></div><div class="ba"><small>VO&#8322; max</small><b>31</b></div><span class="arr">&rarr;</span><div class="ba after"><small>VO&#8322; max</small><b>38</b></div></div>
-          </div>
-          <div class="cta"><span>ifho.org<b>See the full case</b></span><i>Learn more</i></div>
-          <div class="stats"><span>Illustrative mock-up</span><span>Real cases only, with written consent</span></div>
-        </div>
-        <ul class="why2">
-          <li><span class="ic good">&#10003;</span>Shows the change patients want, with your own clinic&nbsp;imagery</li>
-          <li><span class="ic good">&#10003;</span>Sparks curiosity, not bargain hunting</li>
-          <li><span class="ic good">&#10003;</span>Sells the high-value services patients can't picture on their&nbsp;own</li>
-        </ul>
+      <div class="cmprow" role="row">
+        <span class="cmplab" role="rowheader">What it shows</span>
+        <span class="cmpcell reg" role="cell"><i class="ic bad" aria-hidden="true">&#10007;</i>A stock photo and a discount</span>
+        <span class="cmpcell bh" role="cell"><i class="ic good" aria-hidden="true">&#10003;</i>A real result, with Dr. Bajnath explaining&nbsp;it</span>
+      </div>
+      <div class="cmprow" role="row">
+        <span class="cmplab" role="rowheader">Why people stop scrolling</span>
+        <span class="cmpcell reg" role="cell"><i class="ic bad" aria-hidden="true">&#10007;</i>They don't. It looks like every other&nbsp;clinic</span>
+        <span class="cmpcell bh" role="cell"><i class="ic good" aria-hidden="true">&#10003;</i>Curiosity: “could that be&nbsp;me?”</span>
+      </div>
+      <div class="cmprow" role="row">
+        <span class="cmplab" role="rowheader">Who clicks</span>
+        <span class="cmpcell reg" role="cell"><i class="ic bad" aria-hidden="true">&#10007;</i>Bargain hunters waiting for a sale</span>
+        <span class="cmpcell bh" role="cell"><i class="ic good" aria-hidden="true">&#10003;</i>People ready to invest in their&nbsp;health</span>
+      </div>
+      <div class="cmprow" role="row">
+        <span class="cmplab" role="rowheader">What it can sell</span>
+        <span class="cmpcell reg" role="cell"><i class="ic bad" aria-hidden="true">&#10007;</i>Low-price specials</span>
+        <span class="cmpcell bh" role="cell"><i class="ic good" aria-hidden="true">&#10003;</i>$2,500 to $10,000 Audits and the TPE&nbsp;course</span>
+      </div>
+      <div class="cmprow" role="row">
+        <span class="cmplab" role="rowheader">Trust before the first visit</span>
+        <span class="cmpcell reg" role="cell"><i class="ic bad" aria-hidden="true">&#10007;</i>Low. Nothing shows it works</span>
+        <span class="cmpcell bh" role="cell"><i class="ic good" aria-hidden="true">&#10003;</i>High. They've seen proof and met the&nbsp;doctor</span>
+      </div>
+      <div class="cmprow" role="row">
+        <span class="cmplab" role="rowheader">Where it sends people</span>
+        <span class="cmpcell reg" role="cell"><i class="ic bad" aria-hidden="true">&#10007;</i>Your general booking page</span>
+        <span class="cmpcell bh" role="cell"><i class="ic good" aria-hidden="true">&#10003;</i>A page built for that one&nbsp;service</span>
+      </div>
+      <div class="cmprow" role="row">
+        <span class="cmplab" role="rowheader">What it does to your prices</span>
+        <span class="cmpcell reg" role="cell"><i class="ic bad" aria-hidden="true">&#10007;</i>Teaches people to wait for the next&nbsp;sale</span>
+        <span class="cmpcell bh" role="cell"><i class="ic good" aria-hidden="true">&#10003;</i>Keeps your full price</span>
       </div>
     </div>
 
-    <div class="compliance rv"><b>What "Black Hat" means here:</b> our name for proof-first ads. They lead with a real patient result and your own explanation instead of a discount. Every before-and-after comes from a real case, shared with the patient's written&nbsp;consent.</div>
+    <div class="compliance rv"><b>What "Black Hat" means here:</b> our name for proof-first ads. They lead with a real patient result and your own explanation instead of a discount. Every result we show comes from a real case, shared with the patient's written&nbsp;consent.</div>
 
     <div class="center rv" style="margin:56px 0 22px">
       <span class="label">How the money works</span>
