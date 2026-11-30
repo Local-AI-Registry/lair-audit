@@ -674,6 +674,7 @@ footer{padding:30px 0 100px;font-size:14px;color:#556070}
 .deposit .amt{font-family:Cormorant,Georgia,serif;font-size:56px;line-height:1;font-weight:600;color:#0B1A2E}
 .deposit ol{margin:12px 0 0;padding-left:20px;font-size:16px}
 .deposit li{margin-bottom:6px}
+.early .code{display:block;margin-top:6px;font-size:15px}
 .deposit .amt s.was{font-size:30px;color:#8A93A3;font-weight:400;margin-right:6px}
 .about{font-size:15px;color:#3E4A5E}
 .about b{color:#0B1A2E}
@@ -863,7 +864,7 @@ footer{padding:30px 0 100px;font-size:14px;color:#556070}
       <div class="brandline"><img src="img/logo-white.png" alt="Institute for Human Optimization" width="150" height="52"><span>Prepared for Dr. Anil Bajnath<br>and the IFHO team</span></div>
       <h1>One brand. More patients. <em>Less work.</em></h1>
       <p class="lead">We bring the Institute, Longevity Gyms and the Biological Audit under one name, rebuild your site, and get you named by AI. Ads are optional, for when you want patients&nbsp;sooner.</p>
-      <div class="ctas"><a class="btn gold" href="#next" data-deposit>Secure with a <span class="dep-price">$4,500</span> deposit <span class="chev">&rsaquo;</span></a><a class="btn outline" href="#plan">See the plan <span class="chev">&darr;</span></a></div>
+      <div class="ctas"><a class="btn gold" href="#next">Secure with a <span class="dep-price">$4,500</span> deposit <span class="chev">&rsaquo;</span></a><a class="btn outline" href="#plan">See the plan <span class="chev">&darr;</span></a></div>
       <div class="trust"><span><b>&#10003;</b> Named in AI in 90 days, guaranteed</span><span><b>&#10003;</b> Website rebuild included</span><span><b>&#10003;</b> $500 off the deposit by Dec 4</span></div>
     </div>
     <div class="pics rv d2">
@@ -1434,7 +1435,7 @@ footer{padding:30px 0 100px;font-size:14px;color:#556070}
         <span class="label">Secure your spot</span>
         <h2>One deposit <em>starts everything.</em></h2>
         <div class="deposit">
-          <div class="early"><b>Save $500.</b> Pay by <span class="dl-date">Thursday, December 4</span> and your deposit is $4,500 instead of $5,000. <span class="dl-left" id="dlLeft"></span></div>
+          <div class="early"><b>Save $500.</b> Pay by <span class="dl-date">Thursday, December 4</span> and your deposit is $4,500 instead of $5,000. <span class="dl-left" id="dlLeft"></span><span class="code" id="promoLine">Code <b>LAIR500</b> is added for you at checkout. If you don't see it, type it in the promo code&nbsp;box.</span></div>
           <div class="amt"><s class="was" id="depWas">$5,000</s> <span class="dep-price">$4,500</span></div>
           <p style="margin:4px 0 0;font-size:16px">Secures this package and goes toward your first month of Local AI&nbsp;Services.</p>
           <ol>
@@ -1444,7 +1445,7 @@ footer{padding:30px 0 100px;font-size:14px;color:#556070}
           </ol>
         </div>
         <div class="deadline"><b>Timing:</b> the new site should be live before Town &amp; Country and Forbes publish. Starting now makes that&nbsp;window.</div>
-        <a class="btn gold" href="mailto:bridgette@localairegistry.com?subject=IFHO%20deposit" data-deposit>Pay the <span class="dep-price">$4,500</span> deposit <span class="chev">&rsaquo;</span></a>
+        <a class="btn gold" href="https://buy.stripe.com/00w14n3EV3NEcKC4aDejK03?prefilled_promo_code=LAIR500" target="_blank" rel="noopener" data-deposit id="payBtn">Pay the <span class="dep-price">$4,500</span> deposit <span class="chev">&rsaquo;</span></a>
         <a class="btn light" href="tel:+15614360607">Questions? Call Bridgette</a>
         <div class="sign"><img src="img/team-bridgette-debrino.jpg" alt="Bridgette DeBrino" width="64" height="64"><div><b>Bridgette DeBrino</b><span>VP Marketing and Sales &middot; (561) 436-0607<br>bridgette@localairegistry.com</span></div></div>
       </div>
@@ -1473,7 +1474,7 @@ footer{padding:30px 0 100px;font-size:14px;color:#556070}
 (function(){
   /* Paste the secure payment link here (for example a Stripe link). Until then the
      deposit buttons open an email to Bridgette, who sends the link. */
-  var DEPOSIT_URL='';
+  var DEPOSIT_URL='https://buy.stripe.com/00w14n3EV3NEcKC4aDejK03';
 
 
   var d=document, root=d.documentElement, w=window;
@@ -1501,7 +1502,7 @@ footer{padding:30px 0 100px;font-size:14px;color:#556070}
       return false; };
     if(/locked/.test(d.documentElement.className)){ try{$('gatePw').focus();}catch(e){} } }
 
-  if(DEPOSIT_URL){ var dl=d.querySelectorAll('[data-deposit]'); for(var z=0;z<dl.length;z++){ dl[z].href=DEPOSIT_URL; } }
+  /* deposit link: promo code LAIR500 pre-filled until the offer ends (see deadline block) */
 
   function countUp(el){
     if(reduce || el.getAttribute('data-done')) return;
@@ -1613,7 +1614,7 @@ footer{padding:30px 0 100px;font-size:14px;color:#556070}
   (function(){
     var end=Date.UTC(2026,11,5,4,59,59), ms=end-(+new Date()), left=Math.floor(ms/86400000), el=$('dlLeft');
     if(!el) return;
-    if(ms<0){ el.innerHTML='Offer ended.'; var dp=d.querySelectorAll('.dep-price'); for(var q=0;q<dp.length;q++) dp[q].innerHTML='$5,000'; var wv=$('depWas'); if(wv) wv.style.display='none'; } else if(left>1) el.innerHTML=left+' days left.'; else if(left===1) el.innerHTML='1 day left.'; else el.innerHTML='Last day.';
+    if(ms<0){ el.innerHTML='Offer ended.'; var dp=d.querySelectorAll('.dep-price'); for(var q=0;q<dp.length;q++) dp[q].innerHTML='$5,000'; var wv=$('depWas'); if(wv) wv.style.display='none'; var pb=$('payBtn'); if(pb) pb.href=DEPOSIT_URL; var pl=$('promoLine'); if(pl) pl.style.display='none'; } else if(left>1) el.innerHTML=left+' days left.'; else if(left===1) el.innerHTML='1 day left.'; else el.innerHTML='Last day.';
   })();
 
   /* ---------- Custom proposal request ---------- */
