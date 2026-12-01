@@ -2,9 +2,10 @@
 
 Live at https://audit.localairegistry.com/ai-audit/ (search box loads any business in it).
 This is the sales-call version: a light, 16:9 screen-share flow for walking a prospect through the audit on a call:
-Find → Scan → Score (2 steps) → Rivals → Ask AI (2 steps) → Worth it? → 11 checks (Your results, then How we fix it; the verified business record is called the Blueprint on this page) → Why us → Plan (3 steps) → Proposal.
-The order follows the owner's questions: am I winning, is my rival moving, what do customers see, will it pay, what's wrong, has it worked, what do I pay.
-← → keys step through everything; 1 to 9 jump to a chapter; `?b=<slug>#<chapter>` links straight in (chapter ids: score, rival, ask, worth, checks, why, plan, prop).
+Find → Scan → Score (2 steps) → Rivals → Ask AI (2 steps) → 11 checks (What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (3 steps) → Worth it? → Proposal.
+The order follows the owner's questions: am I winning, is my rival moving, what do customers see, what's wrong, has it worked, what does it cost, will it pay.
+Worth it? comes right after the price: every plan page links to it ("Will it pay for itself? See the math"), and the plan overview's third card goes there.
+← → keys step through everything; 1 to 9 jump to a chapter; `?b=<slug>#<chapter>` links straight in (chapter ids: score, rival, ask, checks, why, plan, worth, prop).
 The older dark version stays at https://audit.localairegistry.com/ai-audit/classic.html. `v2/index.html` only forwards to the main page.
 
 `index.html`, `classic.html`, `map-bg.html`, `map-light.html`, `three.min.js`, `fix-ill.json` and `sets/` here are BUILT files. Never hand-edit them.
@@ -59,9 +60,10 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   the months between are a seeded path with its own shape per card (`shape` in `CARDS`, `cseries()`; flat year with a
   seasonal ripple, a lag, a climb with small pullbacks), drawn as a smooth line (`spath()`), labeled
   "Illustrative path; real start and end" until their monthly visits are added to `CARDS` in `sales.tpl.html`.
-- 11 checks: Your results first (status, finding, one "you vs. competitors" measure), then How we fix it (the Blueprint slide).
+- 11 checks: the flywheel in blue first (What we do: the Blueprint slide), then Your results, where each check turns red, amber or
+  green (status, finding, one "you vs. competitors" measure). Switching tabs animates each node from one color to the other (`WMODE`, `.fw.flip`).
   When no competitor does better on the measure, its label adds "nobody nearby does better yet".
-- Blueprint slide (11 checks, How we fix it): each check shows its "how we fix it" drawing from the classic page
+- Blueprint slide (11 checks, What we do): each check shows its "how we fix it" drawing from the classic page
   (`hud_fix.json`), written by sales.py to `../fix-ill.json` with "record" renamed Blueprint ("Your Blueprint™", same as the
   team's LAIR-11-checks-animations files), loaded only when the slide opens, and replayed every 7 seconds while on screen.
 - Assurances follow the business type (`trustMed()`): medical practices
@@ -118,6 +120,13 @@ The Plan and Proposal show "What AI sends elsewhere" / "Pays for itself at", not
   "Team mode: picking a business runs the live scan", with Sign out), the "Team member? Run the live scan" link on the lead card,
   or a `?team=<key>` link. Without a key, picking a business always shows the lead card, never a scan.
 - Later (see `_build/PARKING_LOT.md`): a shared team password, then maybe Google sign-in. Both are built and reverted.
+
+## Scans are never paid for twice
+- lair-api's `/audit` looks up the place first: a place with a finished audit opens that saved audit (no scan used; its saved answers come
+  back too), and the Scan screen says "Saved audit from <date>, so this didn't use a scan" with "Run a fresh scan" (asks first, then
+  `?id=<place>&fresh=1`). A place being scanned right now (another tab or rep) answers 409 and the page opens that scan at `?audit=<id>`.
+- "Stop this scan" (reps, while a live scan runs) asks first, then closes the connection, which makes lair-api cancel the scan.
+- Test: `tests/serve.sh node tests/saved.js` (lair-api mocked).
 
 ## Questions during the scan (rep only)
 - With a team key, the Scan screen asks the owner up to 11 optional questions (`QDEF` in `sales.tpl.html`): who's joining

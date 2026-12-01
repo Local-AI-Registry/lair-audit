@@ -8,11 +8,11 @@ const slugs=process.argv.slice(2);
 for(const s of slugs){
  await p.goto(U+'?b='+s+'#scan');await p.waitForTimeout(2600);let o=await over();if(o.length){bad++;console.log(s,'scan',o)}
  if(s===slugs[0])await p.screenshot({path:D+'v2-scan.png'});
- for(const [ch,n] of [['score',2],['rival',1],['ask',2],['worth',1],['checks',2],['why',1],['plan',3],['prop',1]]){
+ for(const [ch,n] of [['score',2],['rival',1],['ask',2],['checks',2],['why',1],['plan',3],['worth',1],['prop',1]]){
   await p.goto(U+'?b='+s+'&t='+ch+'#'+ch);await p.waitForTimeout(500);
   for(let k=0;k<n;k++){await p.waitForTimeout(450);o=await over();if(o.length){bad++;console.log(s,ch,k,o)}if(s===slugs[0]||s==='esthetixmd-bend')await p.screenshot({path:D+'v2-'+s.split('-')[0]+'-'+ch+k+'.png'});if(k<n-1)await p.keyboard.press('ArrowRight')}
  }
- await p.goto(U+'?b='+s+'&t=x#checks');await p.waitForTimeout(300); /* results are step 1 now */for(let i=0;i<11;i++){await p.$eval('#stage .nd[data-i="'+i+'"]',n=>n.dispatchEvent(new MouseEvent('click',{bubbles:true})));await p.waitForTimeout(80);const o2=await over();if(o2.length){bad++;console.log(s,'check',i,o2)}}
+ await p.goto(U+'?b='+s+'&t=x#checks');await p.waitForTimeout(300);await p.keyboard.press('ArrowRight');for(let i=0;i<11;i++){await p.$eval('#stage .nd[data-i="'+i+'"]',n=>n.dispatchEvent(new MouseEvent('click',{bubbles:true})));await p.waitForTimeout(80);const o2=await over();if(o2.length){bad++;console.log(s,'check',i,o2)}}
  await p.click('[data-hf="1"]').catch(()=>{});for(let i=0;i<11;i++){await p.$eval('#stage .nd[data-i="'+i+'"]',n=>n.dispatchEvent(new MouseEvent('click',{bubbles:true})));await p.waitForTimeout(80);const o3=await over();if(o3.length){bad++;console.log(s,'found',i,o3)}if(s===slugs[0]&&i===7)await p.screenshot({path:D+'v2-found7.png'})}await p.click('[data-hf="0"]').catch(()=>{});
  await p.goto(U+'?b='+s+'&t=y#score');await p.waitForTimeout(300);await p.click('#stage [data-info]');await p.waitForTimeout(300);if(s===slugs[0]||s==='esthetixmd-bend')await p.screenshot({path:D+'v2-'+s.split('-')[0]+'-pop.png'});
 }
