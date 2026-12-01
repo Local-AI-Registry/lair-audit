@@ -25,8 +25,8 @@ R('--f-map:"IM Fell English",Georgia,"Times New Roman",serif;', '--f-map:"Hanken
 R('--f-sc:"IM Fell English SC",Georgia,serif;', '--f-sc:"Bricolage Grotesque","Hanken Grotesk",Arial,sans-serif;')
 R('--paper:#EEDDB8; --ink:#4A2F1B;', '--paper:#F1ECE2; --ink:#2C3A4F;')
 R('#pinrt{font:700 10.5px var(--f-ui)!important;color:#4A2F1B!important', '#pinrt{font:700 10.5px var(--f-ui)!important;color:#2C3A4F!important')
-# the poster image was never added to the repo; skip the request
-R('<img id="poster" src="map-poster.jpg"', '<img id="poster" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="')
+# the poster image was never added to the repo; skip the request (a complete 1x1 transparent GIF: a cut-off one shows as a broken image in Safari)
+R('<img id="poster" src="map-poster.jpg"', '<img id="poster" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"')
 # let the page say how much room its own panels take, so the business lands in the open part of the screen
 R("map.setPadding({top:TOPP,bottom:BOT,left:0,right:0});", "map.setPadding(LAIR.pad||{top:TOPP,bottom:BOT,left:0,right:0});")
 # fonts: the same self-hosted files the audit page already loaded (cached), instead of Google Fonts and the unused serif
