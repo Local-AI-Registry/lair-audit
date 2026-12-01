@@ -9,7 +9,7 @@ Tools: DataForSEO MCP tools (load with ToolSearch, e.g. "select:mcp__DataForSEO_
 Useful: business_data_business_listings_search, serp_organic_live_advanced (use location_coordinate "lat,lng,10000"
 and depth 20; look for local_pack, organic and ai_overview items), ai_optimization_llm_response
 (llm_type chat_gpt / gemini / perplexity / claude, web_search true; models: chat_gpt "gpt-4.1-mini",
-gemini "gemini-2.5-flash", perplexity "sonar", claude "claude-haiku-4-5"; if a model name fails call the
+gemini "gemini-3.6-flash", perplexity "sonar", claude "claude-haiku-4-5"; if a model name fails call the
 models tool), kw_data_google_ads_search_volume, dataforseo_labs_google_domain_rank_overview,
 dataforseo_labs_google_historical_rank_overview, backlinks_summary, on_page_instant_pages,
 serp_youtube_organic_live_advanced, WebSearch/WebFetch for the website and press.
