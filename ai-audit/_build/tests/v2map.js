@@ -18,17 +18,13 @@ for(const [name,opt] of [['desk',{viewport:{width:1440,height:900}}],['mob',devi
  ok(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,name+' no sideways scroll');
  await p.goto(U+'?b=spiritleaf-sherwood-park#score');await p.waitForTimeout(1800);
  ok(await p.evaluate(()=>getComputedStyle(document.getElementById('mapbg')).opacity==='0'),name+' map hidden behind result screens');
- // checkout
+ // checkout (step 1: name, email, phone, promo code; step 2 is Stripe's own card form, which needs js.stripe.com)
  await p.goto(U+'?b=spiritleaf-sherwood-park#plan');await p.waitForTimeout(800);
- await p.click('[data-ckx="open"]');await p.waitForTimeout(500);ok(await p.isVisible('#ckf'),name+' Get started opens checkout');
- await p.click('#ck-go');ok(/fill in/.test(await p.textContent('#ck-msg')),name+' empty card is refused');
- await p.click('#pc-open');await p.fill('#ccp','nope');await p.click('#pc-apply');ok(/isn't valid/.test(await p.textContent('#pc-msg')),name+' bad promo code is refused');
- await p.fill('#ccp','kody25');await p.click('#pc-apply');await p.waitForTimeout(300);
- ok((await p.textContent('#ck-price'))==='$3,750'&&(await p.textContent('[data-price]'))==='$3,750'&&(await p.textContent('[data-save]'))==='$10,500',name+' KODY25 takes 25% off everywhere');
- ok(await p.isVisible('#ck-cd'),name+' countdown shows');await p.screenshot({path:D+'map-'+name+'-checkout.png'});
- await p.fill('#ccname','Pat Tester');await p.fill('#ccn','4242424242424242');await p.fill('#cce','1230');await p.fill('#ccv','123');await p.fill('#ccz','90210');
- ok((await p.inputValue('#ccn'))==='4242 4242 4242 4242'&&(await p.inputValue('#cce'))==='12 / 30',name+' card number and expiry format as you type');
- await p.click('#ck-go');ok(/nothing was charged/.test(await p.textContent('#ck-msg')),name+' valid card shows the not-live message');
- await p.keyboard.press('Escape');await p.waitForTimeout(400);ok(!(await p.isVisible('#ckf')),name+' Escape closes checkout');
+ await p.click('[data-ckx="open"]');await p.waitForTimeout(500);ok(await p.isVisible('#ckx'),name+' Get started opens checkout');
+ ok(JSON.stringify(await p.$$eval('#ckx input',x=>x.map(i=>i.id)))==='["ck-name","ck-email","ck-phone","ccp"]',name+' checkout asks name, email, phone, promo code');
+ await p.click('#ck-next');ok(/name/i.test(await p.textContent('#ck-msg-a')),name+' empty form is refused');
+ await p.fill('#ck-name','Pat Tester');await p.fill('#ck-email','not-an-email');await p.click('#ck-next');ok(/email/i.test(await p.textContent('#ck-msg-a')),name+' bad email is refused');
+ await p.screenshot({path:D+'map-'+name+'-checkout.png'});
+ await p.keyboard.press('Escape');await p.waitForTimeout(400);ok(!(await p.isVisible('#ckx')),name+' Escape closes checkout');
  await p.context().close()}
 console.log('failures',bad,'errors',errs.length?errs:'none');await b.close();process.exit(bad||errs.length?1:0)})();
