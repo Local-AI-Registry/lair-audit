@@ -1424,7 +1424,8 @@ html,body,#stage{background:#fff}
 .prrisk{font-size:calc(.95*var(--u));color:var(--blue3);margin-top:calc(.5*var(--u))}
 .vl.cov{grid-template-columns:1fr}
 .vl.cov2 b{color:var(--ok)}
-.scstop{margin-top:10px;font-size:13px;color:var(--muted)}.sub.reuse{font-size:14px;margin-top:6px}
+.scstop{margin-top:10px;font-size:13px;color:var(--muted)}
+.new .wlink{align-self:flex-start;color:#fff;font-weight:700;font-size:calc(1.02*var(--u));margin:calc(.2*var(--u)) 0 calc(.4*var(--u))}.sub.reuse{font-size:14px;margin-top:6px}
 @media (min-width:761px) and (min-aspect-ratio:4/5) and (min-height:501px){.top .chap button{padding:calc(.38*var(--u)) calc(.7*var(--u)) calc(.38*var(--u)) calc(.38*var(--u));gap:calc(.42*var(--u))}}
 .oldp.sm{font-size:calc(3.4*var(--u))}
 .new .ffb{background:none;padding:0;margin:calc(.4*var(--u)) 0 0;font-size:calc(.95*var(--u));color:#DCE4FF}
@@ -1540,8 +1541,8 @@ let TEAM='';try{if(QP.get('team')){localStorage.setItem('lair-team',QP.get('team
 const STAGE=$('#stage');
 
 /* ---------- chapters and routing ---------- */
-/* chapters follow the owner's questions: am I winning? is my rival moving? what do customers see? will it pay? what's wrong? has it worked? what do I pay? */
-const CH=[['find','Find'],['scan','Scan'],['score','Score'],['rival','Rivals'],['ask','Ask AI'],['worth','Worth it?'],['checks','11 checks'],['why','Why us'],['plan','Plan'],['prop','Proposal']];
+/* chapters follow the owner's questions: am I winning? is my rival moving? what do customers see? what's wrong? has it worked? what does it cost, and will it pay? */
+const CH=[['find','Find'],['scan','Scan'],['score','Score'],['rival','Rivals'],['ask','Ask AI'],['checks','11 checks'],['why','Why us'],['plan','Plan'],['worth','Worth it?'],['prop','Proposal']];
 const STEPS={score:2,ask:2,checks:2,plan:3};
 let cur='find',step=0;
 function go(id,s){if(!D&&id!=='find'&&!(id==='scan'&&LIVE))id='find';const moved=id!==cur;cur=id;step=s||0;if(moved&&matchMedia(MQ).matches)scrollTo(0,0);if(location.hash.slice(1)!==id){if(moved&&D&&cur!=='find'&&location.hash.length>1&&!go.pop)history.pushState(null,'',location.search+'#'+id);else history.replaceState(null,'',location.search+'#'+id)}render()}
@@ -2109,8 +2110,8 @@ const PHS=[['Month 1','Foundation','Blueprint, AI tracking, Google profile, list
 function pnextCards(){const tot=(CMP||[]).find(r=>/^Things included/.test(r[0]));
  const px=[tot?'<div class="pnx"><div class="us"><b>'+X(tot[4])+'</b>with us</div><div><b>'+X(tot[3])+'</b>advanced agency</div><div><b>'+X(tot[1])+'</b>basic agency</div></div>':'',
   '<ol class="pnx pnl">'+PHS.map(p=>'<li><span>'+p[0]+'</span>'+p[1]+'</li>').join('')+'</ol>',
-  '<div class="pnx"><div><b>'+D.score.you+'<small>/100</small></b>your AI score now</div><div class="us"><b data-price>$5,000</b>a month, month to month</div></div>'];
- return [['2','Compare with SEO agencies','What you get, item by item, next to what agencies charge','data-step-set="1"'],['3','Your first 12 months','Five phases, month by month, every item with your approval','data-step-set="2"'],['','Your proposal','Everything on one page to decide on or share','data-go="prop"']]
+  (()=>{const be=beText();return '<div class="pnx"><div class="us"><b data-price>$5,000</b>a month, month to month</div>'+(be?'<div><b>'+be.t.replace(/ new .*/,'')+'</b>new '+qnoun()+'s a month pay for it</div>':'')+'</div>'})()];
+ return [['2','Compare with SEO agencies','What you get, item by item, next to what agencies charge','data-step-set="1"'],['3','Your first 12 months','Five phases, month by month, every item with your approval','data-step-set="2"'],['','Will it pay for itself?','How many new customers a month cover the plan','data-go="worth"']]
   .map((x,i)=>'<button type="button" class="card pnc" '+x[3]+'><span class="kick">'+(x[0]?'Plan, page '+x[0]:'Then')+'</span><b>'+x[1]+'</b><span>'+x[2]+'</span>'+px[i]+'<i aria-hidden="true">→</i></button>').join('')}
 const PTABS=()=>'<div class="tabs ptabs" role="tablist" aria-label="Plan pages">'+['Overview','Compare with agencies','Your first 12 months'].map((t,i)=>'<button type="button" role="tab" class="'+(step===i?'on':'')+'" data-step-set="'+i+'" aria-selected="'+(step===i)+'">'+(i+1)+' · '+t+'</button>').join('')+'</div>';
 /* the price anchor, in order: what they spend on marketing now (from you) → what a top Google spot near them would cost as ads
@@ -2130,7 +2131,7 @@ function vPlan(){if(step===1)return vPlanCompare();if(step===2)return vPlan12();
   L='<div class="card pad col old"><span class="lbl">The old way: 9 vendors to hire and manage</span><div class="oldp"><s>$14,250</s><small> /mo</small></div><div class="vl">'+V.map(r=>'<div><span>'+r[0]+'</span><b>$'+fmt(r[1])+'</b></div>').join('')+'</div><div style="margin-top:auto;font:600 calc(1.15*var(--u))/1.4 var(--fb);color:var(--muted)">9 contracts, 9 teams, each working on its own piece of your business.</div></div>'}
  STAGE.innerHTML='<div class="scr">'+top()+'<div class="body" style="gap:calc(1.1*var(--u))"><div class="ttlrow"><div class="ttl">'+T+'</div>'+PTABS()+'</div><div class="vs">'+L+
  '<div class="vsx">vs</div><div class="card col new"><div class="nhead"><div><div class="newp"><s data-was hidden>$5,000</s><span data-price>$5,000</span><small> /mo</small></div><div class="aft" data-after hidden></div><div class="lbl">One team. One Blueprint. All 11 checks.</div><div class="cdn" hidden></div></div><div class="rec">'+LOGO+'</div></div>'+
- '<ul class="t4"><li><b>Guaranteed.</b> In AI answers by day 90, or we stop billing and keep working.</li><li><b>Area exclusivity.</b> We take on only one business like yours per area.</li>'+(promo&&promo.program==='ff'?'':'<li><b>Grandfathered.</b> Keep this price as long as you stay.</li>')+'<li><b>Month to month.</b> Cancel anytime.</li></ul>'+fpLine(1)+
+ '<ul class="t4"><li><b>Guaranteed.</b> In AI answers by day 90, or we stop billing and keep working.</li><li><b>Area exclusivity.</b> We take on only one business like yours per area.</li>'+(promo&&promo.program==='ff'?'':'<li><b>Grandfathered.</b> Keep this price as long as you stay.</li>')+'<li><b>Month to month.</b> Cancel anytime.</li></ul>'+fpLine(1)+'<button type="button" class="lnk wlink" data-go="worth">Will it pay for itself? See the math →</button>'+
  '<div class="ffb" data-ff hidden>'+FFTERMS+'</div><div class="rowx" style="margin-top:auto;justify-content:space-between;align-items:center"><button type="button" class="btn2" data-ckx="open">Get started →</button>'+promoBox()+'<span style="font-size:calc(1*var(--u));color:var(--blue3)">Multiple locations? Ask about pricing.</span></div></div></div>'+
  '<div class="pnext">'+pnextCards()+'</div></div></div>'+ckHTML()}
 /* the proposal: one page to decide on, or to talk over first; payment only when they choose it */
@@ -2189,7 +2190,7 @@ STAGE.addEventListener('submit',e=>{const f=e.target.closest('[data-tkey]');if(!
 if(QP.get('redirect_status')){const okp=QP.get('redirect_status')==='succeeded';setTimeout(()=>{const t=document.createElement('div');t.className='paytoast '+(okp?'ok':'er');t.setAttribute('role','status');t.textContent=okp?'Payment received. You\'re all set, and we\'ll email your receipt.':'Your payment didn\'t go through. Nothing was charged.';document.body.appendChild(t);setTimeout(()=>t.remove(),9000)},800)}
 /* compact plan card used beside the detail tables */
 function planSide(extra){return '<div class="card col new pside"><div class="newp"><s data-was hidden>$5,000</s><span data-price>$5,000</span><small> /mo</small></div><div class="aft" data-after hidden></div><div class="lbl" style="color:#fff;font:700 calc(1.3*var(--u)) var(--fu)">One team. One Blueprint. All 11 checks.</div><div class="cdn" hidden></div>'+
- TRUST('side')+'<ul class="t4 one"><li><b>Guaranteed</b> in AI answers by day 90</li><li><b>Area exclusivity</b> in your market</li><li><b>Grandfathered</b> price</li><li><b>Month to month</b></li></ul>'+fpLine(1)+(extra||'')+'<div class="ffb" data-ff hidden>'+FFTERMS+'</div><div class="rowx" style="margin-top:auto;justify-content:space-between;align-items:center"><button type="button" class="btn2" data-ckx="open">Get started →</button>'+promoBox()+'</div></div>'}
+ TRUST('side')+'<ul class="t4 one"><li><b>Guaranteed</b> in AI answers by day 90</li><li><b>Area exclusivity</b> in your market</li><li><b>Grandfathered</b> price</li><li><b>Month to month</b></li></ul>'+fpLine(1)+'<button type="button" class="lnk wlink" data-go="worth">Will it pay for itself? See the math →</button>'+(extra||'')+'<div class="ffb" data-ff hidden>'+FFTERMS+'</div><div class="rowx" style="margin-top:auto;justify-content:space-between;align-items:center"><button type="button" class="btn2" data-ckx="open">Get started →</button>'+promoBox()+'</div></div>'}
 const cmpCls=c=>c==='✓'?'y':c==='–'?'n':/some|add-on|\/mo|weekly/i.test(c)?'s':'';
 function vPlanCompare(){const R=CMP||[];const head=R[0]||[];const body=R.slice(1);
  const sw='<div class="cmpsw" role="group" aria-label="Compare with">'+[1,2,3].map(k=>{const [a,b]=String(head[k]||'').split('\n');return '<button type="button" data-cmpa="'+(k+1)+'" class="'+(k===3?'on':'')+'">'+X(String(a||'').replace(/\s*seo agency/i,'').toLowerCase().replace(/^\w/,c=>c.toUpperCase()))+'<small>'+X(b||'')+'</small></button>'}).join('')+'</div>';

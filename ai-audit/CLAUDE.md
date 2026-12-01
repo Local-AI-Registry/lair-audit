@@ -2,9 +2,10 @@
 
 Live at https://audit.localairegistry.com/ai-audit/ (search box loads any business in it).
 This is the sales-call version: a light, 16:9 screen-share flow for walking a prospect through the audit on a call:
-Find → Scan → Score (2 steps) → Rivals → Ask AI (2 steps) → Worth it? → 11 checks (What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (3 steps) → Proposal.
-The order follows the owner's questions: am I winning, is my rival moving, what do customers see, will it pay, what's wrong, has it worked, what do I pay.
-← → keys step through everything; 1 to 9 jump to a chapter; `?b=<slug>#<chapter>` links straight in (chapter ids: score, rival, ask, worth, checks, why, plan, prop).
+Find → Scan → Score (2 steps) → Rivals → Ask AI (2 steps) → 11 checks (What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (3 steps) → Worth it? → Proposal.
+The order follows the owner's questions: am I winning, is my rival moving, what do customers see, what's wrong, has it worked, what does it cost, will it pay.
+Worth it? comes right after the price: every plan page links to it ("Will it pay for itself? See the math"), and the plan overview's third card goes there.
+← → keys step through everything; 1 to 9 jump to a chapter; `?b=<slug>#<chapter>` links straight in (chapter ids: score, rival, ask, checks, why, plan, worth, prop).
 The older dark version stays at https://audit.localairegistry.com/ai-audit/classic.html. `v2/index.html` only forwards to the main page.
 
 `index.html`, `classic.html`, `map-bg.html`, `map-light.html`, `three.min.js`, `fix-ill.json` and `sets/` here are BUILT files. Never hand-edit them.
