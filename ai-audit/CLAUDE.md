@@ -62,6 +62,8 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   "Illustrative path; real start and end" until their monthly visits are added to `CARDS` in `sales.tpl.html`.
 - 11 checks: the flywheel in blue first (What we do: the Blueprint slide), then Your results, where each check turns red, amber or
   green (status, finding, one "you vs. competitors" measure). Switching tabs animates each node from one color to the other (`WMODE`, `.fw.flip`).
+  Phones get the same wheel sized for the screen (`.fwm`: numbered nodes around the Blueprint, no outer labels) with the check names in a
+  2-column list under it; both animate on the switch.
   When no competitor does better on the measure, its label adds "nobody nearby does better yet".
 - Blueprint slide (11 checks, What we do): each check shows its "how we fix it" drawing from the classic page
   (`hud_fix.json`), written by sales.py to `../fix-ill.json` with "record" renamed Blueprint ("Your Blueprint™", same as the

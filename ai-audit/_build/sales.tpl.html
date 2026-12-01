@@ -1229,12 +1229,12 @@ body.maplive.maptracked .scan4 .sweep{opacity:.8}
  .qo{font-size:14px;padding:10px 14px;min-height:44px}.qtx{font-size:16px;padding:10px 12px}.qnum span{font-size:20px}.qnum input{font-size:22px}
  .qskip{font-size:14px;padding:10px 0}.qgo{font-size:15px;padding:12px 18px}.qdone{font-size:15px}.qdone i{width:22px;height:22px;font-size:12px}.qsel{font-size:12.5px}
  .fromu{font-size:11px;padding:0 6px}
- .astat{grid-template-columns:1fr;gap:8px}.astat>div{padding:12px 14px}.astat b{font-size:24px}.astat span{font-size:13px}
+ .astat{grid-template-columns:1fr;gap:8px}.astat>div{padding:12px 14px;align-items:center}.astat b{font-size:24px}.astat span{font-size:13px}
  .amx .ah{display:none}
  .amx:not(.am2) .ar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;padding:12px 0}
  .amx:not(.am2) .ar .aq,.amx:not(.am2) .ar .av{flex:0 0 100%}.amx .ar .av{text-align:left;font:600 12.5px var(--fb);color:var(--muted)}.amx .ar .av::after{content:" searches a month"}.amx .ar .av.nv{display:none}
  .amx .ar .ap{margin-left:auto}
- .amx .ar .ac{width:auto;min-width:30px;height:26px;padding:0 7px;border-radius:99px;font-size:0}.amx .ar .ac::before{content:attr(data-l);font:700 11px var(--fb)}
+ .amx .ar .ac{width:auto;min-width:30px;height:26px;padding:0 7px;border-radius:99px;font-size:0;display:inline-flex;align-items:center;justify-content:center}.amx .ar .ac::before{content:attr(data-l);font:700 11px/1 var(--fb)}
  .amx .ar .ac.u{opacity:.45}
  .am2 .ar{grid-template-columns:1fr;row-gap:6px}.am2 .apk::before{content:"Google map ";font:600 12.5px var(--fb);color:var(--muted);margin-right:6px}.am2 .anm::before{content:"AI ";font:600 12.5px var(--fb);color:var(--muted);margin-right:2px}.am2 .ar .apk,.am2 .ar .anm{grid-column:1}
  .nchip{font-size:12.5px;padding:3px 9px}.aq small{font-size:12.5px}
@@ -1266,6 +1266,10 @@ a.btn{text-decoration:none}
 .chips11 i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
 .chips11 .on{background:var(--c);color:#fff}.chips11 .on b{color:#fff}.chips11 .on i{background:#fff}
 .chips11 button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.fw.fwm{width:100%;max-width:360px;height:auto;margin:0 auto 6px}
+.chips11.flip b{animation:fwC .55s ease both;animation-delay:calc(var(--k)*70ms)}.chips11.flip i{animation:fwBg .55s ease both;animation-delay:calc(var(--k)*70ms)}.chips11.flip .on{animation:fwBg .55s ease both}
+@keyframes fwC{from{color:var(--a)}to{color:var(--c)}}@keyframes fwBg{from{background:var(--a)}to{background:var(--c)}}
+@media (prefers-reduced-motion:reduce){.chips11.flip b,.chips11.flip i,.chips11.flip .on{animation:none}}
 .mnext{display:flex;justify-content:flex-end;gap:8px;padding-top:8px}
 .mnext .sd{display:none}
 /* big screens: the checkout grows with the page instead of staying a small box */
@@ -2011,21 +2015,26 @@ const SVC=[
  [['Monthly report with screenshot proof of every AI answer','Wrong facts found and fixed'],'You see exactly what each AI says, every month.'],
 ];
 let hubSel=0;
-function wheel(mode,sel,flip){if(MOB())return '<div class="chips11" role="group" aria-label="The 11 checks">'+CK.map((c,i)=>{const st=ST[stName(c.st)],col=mode==='svc'?'#1F4FE0':st[2];return '<button type="button" class="nd'+(i===sel?' on':'')+'" data-i="'+i+'" style="--c:'+col+'" aria-label="'+String(i+1).padStart(2,'0')+' '+X(c.c)+(mode==='status'?', '+st[0]:'')+'"'+(i===sel?' aria-current="true"':'')+'><b>'+String(i+1).padStart(2,'0')+'</b><span>'+X(WHEEL[c.c]||c.c)+'</span>'+(mode==='status'?'<i></i>':'')+'</button>'}).join('')+'</div>';
- const W=760,H=620,cx=380,cy=310,R=208;let s='<svg class="fw'+(flip?' flip':'')+'" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="The 11 checks around your Blueprint"><defs><marker id="arh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#1F4FE0"/></marker></defs>';
+/* the flywheel: 11 checks around the Blueprint, blue for What we do, red/amber/green for Your results.
+   Phones get the same wheel, sized for the screen (numbers on the wheel, names in the list under it). */
+function wheel(mode,sel,flip){const m=MOB(),W=m?360:760,H=m?360:620,cx=W/2,cy=H/2,R=m?130:208,rn=m?22:26,rc=m?52:68;
+ const colOf=i=>mode==='svc'?'#1F4FE0':ST[stName(CK[i].st)][2],wasOf=i=>mode==='svc'?ST[stName(CK[i].st)][2]:'#1F4FE0';
+ let s='<svg class="fw'+(m?' fwm':'')+(flip?' flip':'')+'" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="The 11 checks around your Blueprint"><defs><marker id="arh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#1F4FE0"/></marker></defs>';
  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#B3C3F5" stroke-width="2.5" stroke-dasharray="6 9" class="flowline"/>';
  const pts=CK.map((c,i)=>{const a=-Math.PI/2+i*2*Math.PI/11;return [cx+R*Math.cos(a),cy+R*Math.sin(a),a]});
  pts.forEach((p,i)=>{const on=i===sel;s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="'+(on?'#1F4FE0':'rgba(11,26,46,.10)')+'" stroke-width="'+(on?3:1.5)+'"'+(on?' stroke-dasharray="2 6" class="flowline"':'')+'/>'});
- pts.forEach(p=>{const a1=p[2]+0.2,a2=p[2]+2*Math.PI/11-0.2;s+='<path d="M'+(cx+R*Math.cos(a1))+' '+(cy+R*Math.sin(a1))+' A'+R+' '+R+' 0 0 1 '+(cx+R*Math.cos(a2))+' '+(cy+R*Math.sin(a2))+'" fill="none" stroke="#1F4FE0" stroke-opacity=".3" stroke-width="2" marker-end="url(#arh)"/>'});
- s+='<circle cx="'+cx+'" cy="'+cy+'" r="88" fill="#1F4FE0" opacity=".08"/><circle cx="'+cx+'" cy="'+cy+'" r="68" fill="#1F4FE0"/><g transform="translate('+(cx-22)+' '+(cy-40)+') scale(.44)"><path d="M50 10 L92 86 L64 86 L50 58 L36 86 L8 86 Z" fill="#fff"/><path d="M50 10 L61 30 L39 30 Z" fill="#FF5A3C"/></g>';
- s+='<text x="'+cx+'" y="'+(cy+20)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Hanken Grotesk,sans-serif">Your Blueprint</text><text x="'+cx+'" y="'+(cy+38)+'" text-anchor="middle" font-size="11" font-weight="600" fill="#B3C3F5" font-family="Hanken Grotesk,sans-serif">one source of truth</text>';
- pts.forEach((p,i)=>{const st=ST[stName(CK[i].st)],on=i===sel,col=mode==='svc'?'#1F4FE0':st[2],tc=on?'#fff':col,was=mode==='svc'?st[2]:'#1F4FE0',fv='--k:'+i+';--a:'+was+';--b:'+col;
+ const gap=m?0.24:0.2;pts.forEach(p=>{const a1=p[2]+gap,a2=p[2]+2*Math.PI/11-gap;s+='<path d="M'+(cx+R*Math.cos(a1))+' '+(cy+R*Math.sin(a1))+' A'+R+' '+R+' 0 0 1 '+(cx+R*Math.cos(a2))+' '+(cy+R*Math.sin(a2))+'" fill="none" stroke="#1F4FE0" stroke-opacity=".3" stroke-width="2" marker-end="url(#arh)"/>'});
+ const k=rc/68;s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(rc+20)+'" fill="#1F4FE0" opacity=".08"/><circle cx="'+cx+'" cy="'+cy+'" r="'+rc+'" fill="#1F4FE0"/><g transform="translate('+(cx-22*k)+' '+(cy-40*k)+') scale('+(.44*k)+')"><path d="M50 10 L92 86 L64 86 L50 58 L36 86 L8 86 Z" fill="#fff"/><path d="M50 10 L61 30 L39 30 Z" fill="#FF5A3C"/></g>';
+ s+='<text x="'+cx+'" y="'+(cy+20*k)+'" text-anchor="middle" font-size="'+(m?12.5:15)+'" font-weight="700" fill="#fff" font-family="Hanken Grotesk,sans-serif">Your Blueprint</text>'+(m?'':'<text x="'+cx+'" y="'+(cy+38)+'" text-anchor="middle" font-size="11" font-weight="600" fill="#B3C3F5" font-family="Hanken Grotesk,sans-serif">one source of truth</text>');
+ pts.forEach((p,i)=>{const st=ST[stName(CK[i].st)],on=i===sel,col=colOf(i),tc=on?'#fff':col,fv='--k:'+i+';--a:'+wasOf(i)+';--b:'+col;
   s+='<g class="nd" data-i="'+i+'" tabindex="0" role="button" aria-label="'+String(i+1).padStart(2,'0')+' '+X(CK[i].c)+(mode==='status'?', '+st[0]:'')+'">';
-  if(on)s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="38" fill="'+col+'" opacity=".16"/>';
-  s+='<circle class="c'+(on?' cf':'')+'" style="'+fv+'" cx="'+p[0]+'" cy="'+p[1]+'" r="26" fill="'+(on?col:'#fff')+'" stroke="'+col+'" stroke-width="3"/><text class="'+(on?'':'tn')+'" style="'+fv+'" x="'+p[0]+'" y="'+(p[1]+5.5)+'" text-anchor="middle" font-size="15" font-weight="800" fill="'+tc+'" font-family="Bricolage Grotesque,sans-serif">'+String(i+1).padStart(2,'0')+'</text>';
-  const lx=cx+(R+52)*Math.cos(p[2]),ly=cy+(R+44)*Math.sin(p[2]),anc=Math.abs(Math.cos(p[2]))<.25?'middle':Math.cos(p[2])>0?'start':'end';
-  s+='<text x="'+lx+'" y="'+(ly+5)+'" text-anchor="'+anc+'" font-size="15.5" font-weight="'+(on?800:600)+'" fill="'+(on?'#0B1A2E':'#2C3A4F')+'" font-family="Hanken Grotesk,sans-serif">'+X(WHEEL[CK[i].c]||CK[i].c)+'</text></g>'});
- return s+'</svg>'}
+  if(on)s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(rn+12)+'" fill="'+col+'" opacity=".16"/>';
+  s+='<circle class="c'+(on?' cf':'')+'" style="'+fv+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+rn+'" fill="'+(on?col:'#fff')+'" stroke="'+col+'" stroke-width="3"/><text class="'+(on?'':'tn')+'" style="'+fv+'" x="'+p[0]+'" y="'+p[1]+'" dy=".35em" text-anchor="middle" font-size="'+(m?14:15)+'" font-weight="800" fill="'+tc+'" font-family="Bricolage Grotesque,sans-serif">'+String(i+1).padStart(2,'0')+'</text>';
+  if(!m){const lx=cx+(R+52)*Math.cos(p[2]),ly=cy+(R+44)*Math.sin(p[2]),anc=Math.abs(Math.cos(p[2]))<.25?'middle':Math.cos(p[2])>0?'start':'end';
+   s+='<text x="'+lx+'" y="'+(ly+5)+'" text-anchor="'+anc+'" font-size="15.5" font-weight="'+(on?800:600)+'" fill="'+(on?'#0B1A2E':'#2C3A4F')+'" font-family="Hanken Grotesk,sans-serif">'+X(WHEEL[CK[i].c]||CK[i].c)+'</text>'}
+  s+='</g>'});
+ s+='</svg>';if(!m)return s;
+ return s+'<div class="chips11'+(flip?' flip':'')+'" role="group" aria-label="The 11 checks">'+CK.map((c,i)=>{const st=ST[stName(c.st)];return '<button type="button" class="nd'+(i===sel?' on':'')+'" data-i="'+i+'" style="--k:'+i+';--a:'+wasOf(i)+';--c:'+colOf(i)+'" aria-label="'+String(i+1).padStart(2,'0')+' '+X(c.c)+(mode==='status'?', '+st[0]:'')+'"'+(i===sel?' aria-current="true"':'')+'><b>'+String(i+1).padStart(2,'0')+'</b><span>'+X(WHEEL[c.c]||c.c)+'</span>'+(mode==='status'?'<i></i>':'')+'</button>'}).join('')+'</div>'}
 function cmpN(){const n=Math.max(0,WHO.length-1);return n===1?'your closest competitor':'your '+n+' closest competitors'}
 function fmtM(m,v){if(v==null)return '–';if(m.t==='bool')return v?'Yes':'No';return fmt1(v)+(m.u||'')}
 let FIXILL=null,fixP=null;
