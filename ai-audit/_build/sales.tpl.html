@@ -212,6 +212,9 @@
 .fw .nd{cursor:pointer}
 .fw .nd:focus{outline:none}
 .fw .nd:focus-visible circle.c{stroke-width:5}
+.fw.flip circle.c{animation:fwS .55s ease both;animation-delay:calc(var(--k)*70ms)}.fw.flip circle.cf{animation-name:fwS,fwF}.fw.flip text.tn{animation:fwF .55s ease both;animation-delay:calc(var(--k)*70ms)}
+@keyframes fwS{from{stroke:var(--a)}to{stroke:var(--b)}}@keyframes fwF{from{fill:var(--a)}to{fill:var(--b)}}
+@media (prefers-reduced-motion:reduce){.fw.flip circle.c,.fw.flip text.tn{animation:none}}
 @keyframes dash{to{stroke-dashoffset:-60}}
 .flowline{animation:dash 3s linear infinite}
 .tabs{display:flex;background:var(--bg);border-radius:calc(99*var(--u));padding:calc(.35*var(--u));gap:calc(.3*var(--u));align-self:flex-start}
@@ -1421,6 +1424,7 @@ html,body,#stage{background:#fff}
 .prrisk{font-size:calc(.95*var(--u));color:var(--blue3);margin-top:calc(.5*var(--u))}
 .vl.cov{grid-template-columns:1fr}
 .vl.cov2 b{color:var(--ok)}
+.scstop{margin-top:10px;font-size:13px;color:var(--muted)}.sub.reuse{font-size:14px;margin-top:6px}
 @media (min-width:761px) and (min-aspect-ratio:4/5) and (min-height:501px){.top .chap button{padding:calc(.38*var(--u)) calc(.7*var(--u)) calc(.38*var(--u)) calc(.38*var(--u));gap:calc(.42*var(--u))}}
 .oldp.sm{font-size:calc(3.4*var(--u))}
 .new .ffb{background:none;padding:0;margin:calc(.4*var(--u)) 0 0;font-size:calc(.95*var(--u));color:#DCE4FF}
@@ -1525,6 +1529,7 @@ const ansLabel=id=>{const d=QDEF.find(x=>x.id===id),v=ANS[id];if(v==null||!d)ret
 const qText=d=>typeof d.q==='function'?d.q():d.q;
 
 const SCANNED=new Set(); /* live audits: already scanned, so the scan screen opens finished */
+let REUSE=null; /* set when lair-api opened a saved audit of this place instead of scanning it again: {at, id} */
 /* live scans run on lair-api; the team key comes from ?team=<key> once and is kept in this browser only.
    Only our team scans: a visitor without a key gets the lead card (book a call with Bridgette, or text us). */
 const BOOK='https://calendly.com/bridgette-localairegistry/30min';
@@ -1668,8 +1673,8 @@ function vScan(){let LV=LIVE&&!D?LIVE:null;
   '<div class="feed" id="feed" aria-live="polite"></div><div class="qmap" id="qmap"></div>'+
   '<div class="sp" id="sp"><a class="lg" href="./" data-home>'+LOGO+'Local AI Registry</a><div class="sph"><div class="kick">Building your AI visibility audit</div><div class="spn">'+X(ME)+'</div></div>'+
    '<div class="ph4" id="ph4">'+PH.map((x,i)=>'<div class="p" id="phs'+i+'"><i></i><div><b>'+x[0]+'</b><span>'+x[1]+'</span><div class="quip" id="qp'+i+'"></div></div></div>').join('')+'</div>'+
-   '<div class="ready"><div class="rt">Your audit is ready.</div><div class="sub">We checked 11 things AI looks at before it recommends you.</div><button type="button" class="btn" data-go="score">See your score →</button></div>'+
-   '<div class="qpanel" id="qpanel"></div><div class="pct"><div class="rowx" style="justify-content:space-between"><b id="pct">0%</b><span class="hint" id="eta"></span></div><div class="pbar"><i id="pbar" style="width:0"></i></div></div></div>'+
+   '<div class="ready"><div class="rt">Your audit is ready.</div><div class="sub">We checked 11 things AI looks at before it recommends you.</div><button type="button" class="btn" data-go="score">See your score →</button>'+(REUSE&&TEAM&&SCANNED.has(SLUG)?'<div class="sub reuse">Saved audit'+(REUSE.at?' from '+fmtDay(String(REUSE.at).slice(0,10)):'')+', so this didn\'t use a scan. <button type="button" class="lnk" data-fresh>Run a fresh scan</button></div>':'')+'</div>'+
+   '<div class="qpanel" id="qpanel"></div><div class="pct"><div class="rowx" style="justify-content:space-between"><b id="pct">0%</b><span class="hint" id="eta"></span></div><div class="pbar"><i id="pbar" style="width:0"></i></div>'+(LV&&TEAM&&!LV.done?'<button type="button" class="lnk scstop" data-scstop>Stop this scan</button>':'')+'</div></div>'+
   (LV||SCANNED.has(SLUG)?'':'<div class="ctl"><button type="button" data-c="p" aria-label="Previous step">‹</button><button type="button" data-c="t" id="ctl-t" aria-label="Pause">⏸</button><button type="button" data-c="n" aria-label="Next step">›</button></div>'+
   '<button type="button" class="skip" data-go="score">Skip to results →</button>')+'</div></div>';
  const $$=id=>document.getElementById(id);
@@ -2003,18 +2008,18 @@ const SVC=[
  [['Monthly report with screenshot proof of every AI answer','Wrong facts found and fixed'],'You see exactly what each AI says, every month.'],
 ];
 let hubSel=0;
-function wheel(mode,sel){if(MOB())return '<div class="chips11" role="group" aria-label="The 11 checks">'+CK.map((c,i)=>{const st=ST[stName(c.st)],col=mode==='svc'?'#1F4FE0':st[2];return '<button type="button" class="nd'+(i===sel?' on':'')+'" data-i="'+i+'" style="--c:'+col+'" aria-label="'+String(i+1).padStart(2,'0')+' '+X(c.c)+(mode==='status'?', '+st[0]:'')+'"'+(i===sel?' aria-current="true"':'')+'><b>'+String(i+1).padStart(2,'0')+'</b><span>'+X(WHEEL[c.c]||c.c)+'</span>'+(mode==='status'?'<i></i>':'')+'</button>'}).join('')+'</div>';
- const W=760,H=620,cx=380,cy=310,R=208;let s='<svg class="fw" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="The 11 checks around your Blueprint"><defs><marker id="arh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#1F4FE0"/></marker></defs>';
+function wheel(mode,sel,flip){if(MOB())return '<div class="chips11" role="group" aria-label="The 11 checks">'+CK.map((c,i)=>{const st=ST[stName(c.st)],col=mode==='svc'?'#1F4FE0':st[2];return '<button type="button" class="nd'+(i===sel?' on':'')+'" data-i="'+i+'" style="--c:'+col+'" aria-label="'+String(i+1).padStart(2,'0')+' '+X(c.c)+(mode==='status'?', '+st[0]:'')+'"'+(i===sel?' aria-current="true"':'')+'><b>'+String(i+1).padStart(2,'0')+'</b><span>'+X(WHEEL[c.c]||c.c)+'</span>'+(mode==='status'?'<i></i>':'')+'</button>'}).join('')+'</div>';
+ const W=760,H=620,cx=380,cy=310,R=208;let s='<svg class="fw'+(flip?' flip':'')+'" viewBox="0 0 '+W+' '+H+'" role="group" aria-label="The 11 checks around your Blueprint"><defs><marker id="arh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#1F4FE0"/></marker></defs>';
  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="#B3C3F5" stroke-width="2.5" stroke-dasharray="6 9" class="flowline"/>';
  const pts=CK.map((c,i)=>{const a=-Math.PI/2+i*2*Math.PI/11;return [cx+R*Math.cos(a),cy+R*Math.sin(a),a]});
  pts.forEach((p,i)=>{const on=i===sel;s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" stroke="'+(on?'#1F4FE0':'rgba(11,26,46,.10)')+'" stroke-width="'+(on?3:1.5)+'"'+(on?' stroke-dasharray="2 6" class="flowline"':'')+'/>'});
  pts.forEach(p=>{const a1=p[2]+0.2,a2=p[2]+2*Math.PI/11-0.2;s+='<path d="M'+(cx+R*Math.cos(a1))+' '+(cy+R*Math.sin(a1))+' A'+R+' '+R+' 0 0 1 '+(cx+R*Math.cos(a2))+' '+(cy+R*Math.sin(a2))+'" fill="none" stroke="#1F4FE0" stroke-opacity=".3" stroke-width="2" marker-end="url(#arh)"/>'});
  s+='<circle cx="'+cx+'" cy="'+cy+'" r="88" fill="#1F4FE0" opacity=".08"/><circle cx="'+cx+'" cy="'+cy+'" r="68" fill="#1F4FE0"/><g transform="translate('+(cx-22)+' '+(cy-40)+') scale(.44)"><path d="M50 10 L92 86 L64 86 L50 58 L36 86 L8 86 Z" fill="#fff"/><path d="M50 10 L61 30 L39 30 Z" fill="#FF5A3C"/></g>';
  s+='<text x="'+cx+'" y="'+(cy+20)+'" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Hanken Grotesk,sans-serif">Your Blueprint</text><text x="'+cx+'" y="'+(cy+38)+'" text-anchor="middle" font-size="11" font-weight="600" fill="#B3C3F5" font-family="Hanken Grotesk,sans-serif">one source of truth</text>';
- pts.forEach((p,i)=>{const st=ST[stName(CK[i].st)],on=i===sel,col=mode==='svc'?'#1F4FE0':st[2],tc=on?'#fff':col;
+ pts.forEach((p,i)=>{const st=ST[stName(CK[i].st)],on=i===sel,col=mode==='svc'?'#1F4FE0':st[2],tc=on?'#fff':col,was=mode==='svc'?st[2]:'#1F4FE0',fv='--k:'+i+';--a:'+was+';--b:'+col;
   s+='<g class="nd" data-i="'+i+'" tabindex="0" role="button" aria-label="'+String(i+1).padStart(2,'0')+' '+X(CK[i].c)+(mode==='status'?', '+st[0]:'')+'">';
   if(on)s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="38" fill="'+col+'" opacity=".16"/>';
-  s+='<circle class="c" cx="'+p[0]+'" cy="'+p[1]+'" r="26" fill="'+(on?col:'#fff')+'" stroke="'+col+'" stroke-width="3"/><text x="'+p[0]+'" y="'+(p[1]+5.5)+'" text-anchor="middle" font-size="15" font-weight="800" fill="'+tc+'" font-family="Bricolage Grotesque,sans-serif">'+String(i+1).padStart(2,'0')+'</text>';
+  s+='<circle class="c'+(on?' cf':'')+'" style="'+fv+'" cx="'+p[0]+'" cy="'+p[1]+'" r="26" fill="'+(on?col:'#fff')+'" stroke="'+col+'" stroke-width="3"/><text class="'+(on?'':'tn')+'" style="'+fv+'" x="'+p[0]+'" y="'+(p[1]+5.5)+'" text-anchor="middle" font-size="15" font-weight="800" fill="'+tc+'" font-family="Bricolage Grotesque,sans-serif">'+String(i+1).padStart(2,'0')+'</text>';
   const lx=cx+(R+52)*Math.cos(p[2]),ly=cy+(R+44)*Math.sin(p[2]),anc=Math.abs(Math.cos(p[2]))<.25?'middle':Math.cos(p[2])>0?'start':'end';
   s+='<text x="'+lx+'" y="'+(ly+5)+'" text-anchor="'+anc+'" font-size="15.5" font-weight="'+(on?800:600)+'" fill="'+(on?'#0B1A2E':'#2C3A4F')+'" font-family="Hanken Grotesk,sans-serif">'+X(WHEEL[CK[i].c]||CK[i].c)+'</text></g>'});
  return s+'</svg>'}
@@ -2033,10 +2038,11 @@ function hubCard(i,mode){if(mode==='svc')fixLoad();const c=CK[i],st=ST[stName(c.
   bars=!v.slice(1).some(x=>x!=null)?'':'<div class="lbl" style="margin-top:calc(.4*var(--u))">You vs. '+cmpN()+(m.low?' · lower is better':'')+(lead0?' · nobody nearby does better yet, so the first to fix it gets the edge':'')+'</div><div class="bars">'+v.map((x,k)=>x==null?'':'<div class="'+(k?'':'me s-'+stName(c.st))+'"><span>'+X(WHO[k]||'')+'</span><u><i style="width:'+(m.t==='bool'?(x?100:4):Math.max(3,x/mx*100))+'%"></i></u><b>'+fmtM(m,x)+'</b></div>').join('')+'</div>'}
  const F=(D.found||{})[c.c],nf=F&&F.r?F.r.length:0,tg=nf?'<div class="hfv" role="tablist"><button type="button" role="tab" data-hf="0" class="'+(hubFound?'':'on')+'" aria-selected="'+!hubFound+'">Summary</button><button type="button" role="tab" data-hf="1" class="'+(hubFound?'on':'')+'" aria-selected="'+!!hubFound+'">What we found · '+nf+'</button></div>':'';
  return '<div class="card dt"><div class="rowx"><span class="kick">Check '+String(i+1).padStart(2,'0')+'</span><span class="pill '+st[1]+'">'+st[0]+'</span>'+nav+'</div><div class="ttl" style="font-size:calc(2.3*var(--u))">'+(c.c==='Google profile'&&(B.addr||B.full)?'<button type="button" class="gplink" data-gp title="See your Google profile">'+X(nm)+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':X(nm))+'</div>'+tg+(hubFound&&nf?'<div class="fwrap">'+foundHTML(c)+'</div>':hero+'<div class="say">'+X(c.i)+'</div>'+bars)+'</div>'}
-function vChecks(){const mode=step===0?'status':'svc'; /* results first, then how we fix each one */const cnt={p:0,w:0,f:0};CK.forEach(c=>cnt[stName(c.st)]++);
+let WMODE=null; /* the wheel's last mode: switching between What we do (blue) and Your results (red, amber, green) animates the color change */
+function vChecks(){const mode=step===0?'svc':'status';const flip=WMODE&&WMODE!==mode;WMODE=mode;const cnt={p:0,w:0,f:0};CK.forEach(c=>cnt[stName(c.st)]++);
  STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:calc(2*var(--u))"><div><div class="kick">'+(mode==='status'?'How we analyze your business':'What makes us different')+'</div><div class="ttl">'+(mode==='status'?'The 11 things AI checks, <em>and how you did</em>':'One Blueprint. <em>Powering all 11.</em>')+'</div></div>'+
- '<div class="col" style="align-items:flex-end;gap:calc(.6*var(--u))"><div class="tabs" role="tablist"><button type="button" role="tab" class="'+(mode==='status'?'on':'')+'" data-step-set="0" aria-selected="'+(mode==='status')+'">1 · Your results</button><button type="button" role="tab" class="'+(mode==='svc'?'on':'')+'" data-step-set="1" aria-selected="'+(mode==='svc')+'">2 · How we fix it</button></div>'+(mode==='status'?'<div class="chips"><span class="pill p-p">'+cnt.p+' passed</span><span class="pill p-w">'+cnt.w+' need work</span><span class="pill p-f">'+cnt.f+' failed</span></div>':'<div class="hint">One Blueprint fixes all 11</div>')+'</div></div>'+
- '<div class="hub"><div class="card" style="display:grid;place-items:center;padding:calc(.4*var(--u))">'+wheel(mode,hubSel)+'</div>'+hubCard(hubSel,mode)+'</div></div></div>'}
+ '<div class="col" style="align-items:flex-end;gap:calc(.6*var(--u))"><div class="tabs" role="tablist"><button type="button" role="tab" class="'+(mode==='svc'?'on':'')+'" data-step-set="0" aria-selected="'+(mode==='svc')+'">1 · What we do</button><button type="button" role="tab" class="'+(mode==='status'?'on':'')+'" data-step-set="1" aria-selected="'+(mode==='status')+'">2 · Your results</button></div>'+(mode==='status'?'<div class="chips"><span class="pill p-p">'+cnt.p+' passed</span><span class="pill p-w">'+cnt.w+' need work</span><span class="pill p-f">'+cnt.f+' failed</span></div>':'<div class="hint">Next: see how you did on each →</div>')+'</div></div>'+
+ '<div class="hub"><div class="card" style="display:grid;place-items:center;padding:calc(.4*var(--u))">'+wheel(mode,hubSel,flip)+'</div>'+hubCard(hubSel,mode)+'</div></div></div>'}
 STAGE.addEventListener('click',e=>{const pt=e.target.closest('.ptabs [data-step-set],.pnext [data-step-set]');if(pt&&cur==='plan'){step=+pt.dataset.stepSet;render();return}});
 STAGE.addEventListener('click',e=>{if(cur!=='checks')return;const n=e.target.closest('.nd'),t=e.target.closest('[data-step-set]'),b=e.target.closest('.tbtn'),hf=e.target.closest('[data-hf]');
  if(hf){hubFound=+hf.dataset.hf;render();return}
@@ -2345,15 +2351,18 @@ else if(/^[A-Za-z0-9_-]{4,64}$/.test(QP.get('audit')||'')){
   fail(j&&j.status==='failed'?'This audit didn\'t finish. We can run it again for you.':'We couldn\'t find that audit. The link may be incomplete.')
  }).catch(()=>{if(++tries<3){msg(tries>1?'Still connecting…':'Opening your audit…');setTimeout(load,1500*tries);return}fail('We couldn\'t reach our server just now. Check your connection, or text us and we\'ll send your audit.')});
  load()}
-else if(QP.get('id')||QP.get('q'))liveScan({id:QP.get('id')||'',q:QP.get('q')||''});
+else if(QP.get('id')||QP.get('q'))liveScan({id:QP.get('id')||'',q:QP.get('q')||'',fresh:QP.get('fresh')==='1'});
 else start();
 
+/* stop a live scan: closing the connection makes lair-api cancel it (it stops calling paid services within seconds) */
+document.addEventListener('click',e=>{const s=e.target.closest('[data-scstop]');if(s&&LIVE&&!LIVE.done&&!LIVE.err){if(!confirm('Stop this scan? It won\'t be saved, and starting it again later costs a new scan.'))return;LIVE.stopped=1;try{LIVE.ctl.abort()}catch(er){}LIVE.err='Scan stopped.';if(cur==='scan')render();return}
+ const f=e.target.closest('[data-fresh]');if(f&&REUSE&&REUSE.id){if(confirm('Run a fresh scan? This uses one of today\'s scans. The saved audit stays where it is.'))location.href='?id='+encodeURIComponent(REUSE.id)+'&fresh=1#scan'}});
 /* ---------- live scan: runs on lair-api and plays on the map as it happens, then opens the finished audit ---------- */
 function liveScan(o){if(LIVE&&!LIVE.err&&!LIVE.done&&(LIVE.id===o.id&&LIVE.q===(o.q||'')))return;
- D=null;SLUG=null;ANS={};QDONE=new Set();ANSK=null;ANS_AID=null;LIVE={id:o.id||'',q:o.q||'',name:o.name||o.q||'',short:'',k:0,cur:0,label:'',ok:new Set(),queue:[],said:new Set(),t0:Date.now(),tc:Date.now(),hit:null,done:false,err:''};const L=LIVE;
+ D=null;SLUG=null;ANS={};QDONE=new Set();ANSK=null;ANS_AID=null;LIVE={ctl:new AbortController(),fresh:!!o.fresh,id:o.id||'',q:o.q||'',name:o.name||o.q||'',short:'',k:0,cur:0,label:'',ok:new Set(),queue:[],said:new Set(),t0:Date.now(),tc:Date.now(),hit:null,done:false,err:''};const L=LIVE;
  try{history.replaceState(null,'','?'+(L.id?'id='+encodeURIComponent(L.id):'q='+encodeURIComponent(L.q))+'#scan')}catch(e){}
  document.title='Running the audit · Local AI Registry';go('scan');
- const fail=m=>{if(LIVE!==L)return;L.err=m||'We hit a snag finishing this audit.';if(cur==='scan')render()};
+ const fail=m=>{if(LIVE!==L)return;L.err=L.stopped?'Scan stopped.':m||'We hit a snag finishing this audit.';if(cur==='scan')render()};
  const redraw=()=>{if(LIVE===L&&cur==='scan'&&!D)render()};
  const setHit=b=>{if(!b||b.lat==null||L.hit)return;L.hit={loc:[b.lng,b.lat],short:b.short||b.name,name:b.full||b.name,rt:b.rating,n:b.reviews,area:b.area,hours:b.hours,cq:L.svc||''};
   L.short=b.short||L.short;L.rt=b.rating;if(cur==='scan')mapFocus()};
@@ -2371,13 +2380,16 @@ function liveScan(o){if(LIVE&&!LIVE.err&&!LIVE.done&&(LIVE.id===o.id&&LIVE.q===(
    const j=r.ok?await r.json():{};const hit=(j.results||[]).find(x=>x.id);if(!hit)throw {msg:'We couldn\'t find "'+L.q+'" on Google.'};L.id=hit.id;L.name=hit.name||L.name;
    try{history.replaceState(null,'','?id='+encodeURIComponent(L.id)+'#scan')}catch(e){}}
   fetch(API+'/places/'+encodeURIComponent(L.id),{headers:H}).then(r=>r.ok?r.json():null).then(b=>{if(b&&b.lat!=null&&LIVE===L){L.name=b.full||L.name;L.short=b.short||L.short;setHit(b);redraw()}else gLocate()}).catch(()=>gLocate());
-  const res=await fetch(API+'/audit?id='+encodeURIComponent(L.id),{headers:H});
+  const res=await fetch(API+'/audit?id='+encodeURIComponent(L.id)+(L.fresh?'&fresh=1':''),{headers:H,signal:L.ctl.signal});
+  /* this place is being scanned right now (another tab or rep): open that scan when it's done instead of paying twice */
+  if(res.status===409){let j={};try{j=await res.json()}catch(e){}if(j.audit_id){location.replace('?audit='+encodeURIComponent(j.audit_id)+'#scan');return}throw {msg:j.detail||'This business is being scanned right now.'}}
   if(res.status===401){L.lead=1;L.keyBad=1;TEAM='';try{localStorage.removeItem('lair-team')}catch(er){}gLocate();throw {msg:'lead'}}if(res.status===429)throw {msg:'The team has used today\'s scans.'};
   if(!res.ok||!res.body){let why='';try{why=(await res.json()).detail}catch(e){}throw {msg:typeof why==='string'&&why?why:'We couldn\'t start the scan.'}}
   const rd=res.body.getReader(),dec=new TextDecoder();let buf='',aid='',out=null,slug='';
   for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let n;
    while((n=buf.indexOf('\n'))>=0){const line=buf.slice(0,n).trim();buf=buf.slice(n+1);if(!line)continue;let m;try{m=JSON.parse(line)}catch(e){continue}if(LIVE!==L)return;
     if(m.comps)L.comps=m.comps;if(m.services)L.services=m.services;
+    if(m.reused){REUSE={at:m.finished||'',id:L.id};aid=m.id;L.aid=aid;ANS_AID=aid;ansLoad('a:'+aid,m.answers);applyAns();try{history.replaceState(null,'','?audit='+encodeURIComponent(aid)+'#scan')}catch(e){}continue}
     if(m.id&&!m.d){aid=m.id;L.aid=aid;ANS_AID=aid;ANSK='a:'+aid;ansSave();try{history.replaceState(null,'','?audit='+encodeURIComponent(aid)+'#scan')}catch(e){}}
     if(m.biz){L.name=m.biz.name||L.name;if(m.biz.svc)L.svc=m.biz.svc;if(m.biz.short)L.short=m.biz.short;setHit(m.biz);if(L.hit&&m.biz.svc)L.hit.cq=m.biz.svc}
     if(m.find)m.find.forEach(f=>{L.queue.push(f);L.said.add(m.at)});
@@ -2390,7 +2402,7 @@ function liveScan(o){if(LIVE&&!LIVE.err&&!LIVE.done&&(LIVE.id===o.id&&LIVE.q===(
   if(!out.services&&L.services)out.services=L.services;
   const key=slug||('live-'+aid);SETS[key]=out;SCANNED.add(key);const wasScan=cur==='scan';setBiz(key);L.done=true;mapFocused=key;
   try{history.replaceState(null,'','?audit='+encodeURIComponent(aid)+'#'+cur)}catch(e){}
-  if(!wasScan){document.title='Ready · '+ME+' · AI Visibility Audit';render()}})().catch(e=>fail(e&&e.msg))}
+  if(!wasScan||REUSE){document.title='Ready · '+ME+' · AI Visibility Audit';render()}})().catch(e=>fail(e&&e.msg))}
 })();
 </script>
 </body>
