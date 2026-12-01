@@ -19,6 +19,12 @@ for s in SRCS:
     p['ct'] = [{'c': c['c'], 'st': c['st'], 'i': c['i']} for c in d['ct']]
     p['who'] = json.loads(aud_js)['who']
     p['scan'] = J.get('scan')
+    # rival momentum (optional sidecar, see biz/MOM_SPEC.md): what changed for each rival in the last 6 months
+    mf = D + 'biz/mom_' + J['slug'] + '.json'
+    if os.path.exists(mf):
+        p['mom'] = json.load(open(mf))
+    if J.get('vp_left_out'):
+        p['vp_left_out'] = J['vp_left_out']
     pr = J.get('price') or {}
     if pr.get('value'):
         cur = '' if pr.get('currency') in (None, 'USD') else pr['currency'] + ' '

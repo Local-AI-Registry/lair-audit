@@ -7,8 +7,9 @@ Live: https://audit.localairegistry.com/ai-audit/  (type a business name in the 
 Businesses in it today: Spiritleaf Sherwood Park, Spiritleaf Salisbury, Key Cannabis Belton,
 Key Cannabis KC North, Bridge City Collective, EsthetixMD, Hello Smooth Med Spa, Illumé Med Spa.
 
-Built for sales calls (screen share). Screens: Scan, Your score (score, vs. competitors, what it's worth),
-Patients ask AI, the 11 checks (Our system, then Your results), Why us, Plan. Arrow keys move through it.
+Built for sales calls (screen share). Screens: Scan, Score (score, vs. competitors), Rivals (what changed for each
+competitor), Ask AI, Worth it? (break-even in new customers a month), the 11 checks (Your results, then How we fix it),
+Why us, Plan, Proposal. Arrow keys move through it. A friends-and-family code (LAIRFF90) shows $3,500 for the first 90 days.
 The older dark version (with the Quiktox demo) is at https://audit.localairegistry.com/ai-audit/classic.html
 
 ## Getting set up (one time, about 10 minutes)
