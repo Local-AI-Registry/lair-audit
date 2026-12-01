@@ -904,7 +904,7 @@ body.maplive.maptracked .scan4 .sweep{opacity:.8}
 .tpic{width:calc(3*var(--u));height:calc(3*var(--u));border-radius:calc(1*var(--u));background:rgba(126,226,176,.16);color:#7EE2B0;display:grid;place-items:center}
 .tpic svg{width:calc(1.9*var(--u));height:calc(1.9*var(--u))}
 .tpi b{display:block;font:800 calc(1.4*var(--u))/1.1 var(--fu)}
-.tpi span{display:block;font-size:calc(.88*var(--u));line-height:1.35;color:#C8D2E6;margin-top:calc(.3*var(--u))}
+.tpi>div>span{display:block;font-size:calc(.88*var(--u));line-height:1.35;color:#C8D2E6;margin-top:calc(.3*var(--u))}
 .tpf{margin-top:auto;display:flex;flex-direction:column;gap:calc(.45*var(--u));font-size:calc(.85*var(--u));color:#C8D2E6;padding-top:calc(.7*var(--u));border-top:1px solid rgba(255,255,255,.14)}
 .tpf b{color:#fff}.tpf .stack2 img{width:calc(2.6*var(--u));height:calc(2.6*var(--u));border-radius:50%;object-fit:cover;border:2px solid var(--ink);margin-left:calc(-.8*var(--u))}.tpf .stack2 img:first-child{margin-left:0}
 .tps{font-size:calc(.85*var(--u));color:#9AA6BD}.tps b{color:#fff;margin-right:calc(.3*var(--u))}
@@ -958,7 +958,7 @@ body.maplive.maptracked .scan4 .sweep{opacity:.8}
  .ttlrow{align-items:flex-start}.ptabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;box-sizing:border-box;overflow:visible}.ptabs button{white-space:normal;text-align:center;justify-content:center;font-size:12.5px;line-height:1.25;padding:8px 6px;min-height:44px}
  .tile .tch{margin:6px -14px 0;min-height:0}.tile .tplot{height:120px;flex:none}.tile .tws{font-size:10.5px;top:4px}.tile .tdot{width:9px;height:9px}.tile .tlab{font-size:11.5px;padding:4px 14px 0}
  .tlmini .tlh b{font-size:16px}.tlmini .tlr b{font-size:15px}.tlmini .tlr .d{font-size:13px}
- .whyg{grid-template-columns:1fr}.whyg .trustp{order:-1;padding:18px}.tph{font-size:18px}.tpi{grid-template-columns:44px 1fr}.tpic{width:44px;height:44px;border-radius:12px}.tpic svg{width:24px;height:24px}.tpi b{font-size:19px}.tpi span{font-size:13.5px}.tpf{font-size:13px}.tps{font-size:12px}
+ .whyg{grid-template-columns:1fr}.whyg .trustp{order:-1;padding:18px}.tph{font-size:18px}.tpi{grid-template-columns:44px 1fr}.tpic{width:44px;height:44px;border-radius:12px}.tpic svg{width:24px;height:24px}.tpi b{font-size:19px}.tpi>div>span{font-size:13.5px}.tpf{font-size:13px}.tps{font-size:12px}
  .whyg .tiles{grid-template-columns:1fr 1fr}
  .tb-side{flex-wrap:wrap}
  .pnext{grid-template-columns:1fr;flex:none}.pnc{padding:14px 56px 14px 16px;min-height:72px}.pnc b{font-size:16px}.pnc>span:not(.kick){font-size:13px}.pnc i{width:32px;height:32px;right:14px;font-size:15px}
@@ -1212,6 +1212,7 @@ body.maplive.maptracked .scan4 .sweep{opacity:.8}
 .ac.y{background:var(--ok);color:#fff}.ac.n{background:var(--bg);color:var(--grey)}.ac.u{box-shadow:inset 0 0 0 1.5px var(--grey);opacity:.5}
 .p-u{background:var(--bg);color:var(--muted)}
 .alg{display:flex;flex-wrap:wrap;align-items:center;gap:calc(.6*var(--u)) calc(1.4*var(--u));padding-top:calc(.6*var(--u));border-top:1px solid var(--rule)}
+.alg.volnote{border-top:0;padding-top:calc(.3*var(--u));color:var(--mute,#6B7A90)}.alg.volnote b{font-weight:700;margin-right:.2em}
 .alg>span{display:inline-flex;align-items:center;gap:calc(.4*var(--u))}.alg .ac{width:calc(1.4*var(--u));height:calc(1.4*var(--u));font-size:calc(.75*var(--u))}
 .apk .okx,.anm .nchip{white-space:nowrap}
 .anm{display:flex;flex-wrap:wrap;gap:calc(.4*var(--u));align-items:center}
@@ -1734,7 +1735,7 @@ function vAsk(){const E=engs();
   body='<div class="astat fade">'+stats.map(s=>'<div><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join('')+'</div>'+
    '<div class="card pad col amx" style="--n:'+E.length+'"><div class="ah"><span>Search</span><span>Searches /mo'+est+'</span>'+E.map(e=>'<span class="en"><i style="background:'+e[2]+'"></i>'+X(e[3].replace(' (top 20)','').replace('Google search','Google'))+'</span>').join('')+'<span>Result</span></div>'+
    '<div class="tblw arows">'+rows.map((r,i)=>'<div class="ar g-'+r.g+'" data-flow="'+i+'" role="button" tabindex="0" aria-label="How AI answered: '+X(r.q)+'"><span class="aq">'+X(r.q)+growTag(r)+'</span><span class="av'+(r.v!=null?'':' nv')+'">'+(r.v!=null?fmt(r.v):'–')+'</span>'+E.map((e,i)=>cell(r.r[i],e)).join('')+'<span class="ap">'+pill(r)+'</span></div>').join('')+'</div>'+
-   '<div class="alg hint"><span><span class="ac y">✓</span> names you</span><span><span class="ac n">–</span> leaves you out</span><span><span class="ac u"></span> couldn\'t be read</span><span class="flhint">Tap a search to see how AI decided</span><span style="margin-left:auto">'+rows.length+' everyday searches, '+E.length+' places each</span></div></div>'}
+   '<div class="alg hint"><span><span class="ac y">✓</span> names you</span><span><span class="ac n">–</span> leaves you out</span><span><span class="ac u"></span> couldn\'t be read</span><span class="flhint">Tap a search to see how AI decided</span><span style="margin-left:auto">'+rows.length+' everyday searches, '+E.length+' places each</span></div>'+(rows.some(r=>r.v==null)?'<div class="alg volnote"><span><b>–</b> searches a month: too few for Google to report</span></div>':'')+'</div>'}
  else{const PK={};(D.packs||[]).forEach(p=>{if(p.pack&&p.pack.length)PK[p.q]=p});
   const tally={},seen={};const add=(n,q)=>{n=String(n).replace(/^#\d+\s*/,'');if(!n||nameIsMe(n))return;tally[n]=(tally[n]||0)+1;(seen[n]=seen[n]||new Set()).add(q)};
   rows.forEach(r=>{if(r.g!=='p')r.c.forEach(n=>add(n,r.q))});Object.values(PK).forEach(p=>{if(p.you==null)p.pack.forEach(n=>add(n,p.q))});
