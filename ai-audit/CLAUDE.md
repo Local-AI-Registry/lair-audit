@@ -2,8 +2,9 @@
 
 Live at https://audit.localairegistry.com/ai-audit/ (search box loads any business in it).
 This is the sales-call version: a light, 16:9 screen-share flow for walking a prospect through the audit on a call:
-Find → Scan → Your score (3 steps) → Customers ask AI (2 steps) → 11 checks (Our system, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan.
-← → keys step through everything; 1 to 6 jump to a chapter; `?b=<slug>#<chapter>` links straight in.
+Find → Scan → Score (2 steps) → Rivals → Ask AI (2 steps) → Worth it? → 11 checks (Your results, then How we fix it; the verified business record is called the Blueprint on this page) → Why us → Plan (3 steps) → Proposal.
+The order follows the owner's questions: am I winning, is my rival moving, what do customers see, will it pay, what's wrong, has it worked, what do I pay.
+← → keys step through everything; 1 to 9 jump to a chapter; `?b=<slug>#<chapter>` links straight in (chapter ids: score, rival, ask, worth, checks, why, plan, prop).
 The older dark version stays at https://audit.localairegistry.com/ai-audit/classic.html. `v2/index.html` only forwards to the main page.
 
 `index.html`, `classic.html`, `map-bg.html`, `map-light.html`, `three.min.js`, `fix-ill.json` and `sets/` here are BUILT files. Never hand-edit them.
@@ -16,15 +17,18 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - `build.sh`: the one command to rebuild both. It lists every business included.
 - `biz/<slug>.json`: one business's scan (score, AI answers, 11 checks, competitors, traffic, volumes).
   Optional sidecars: `dir_<slug>.json` (directory check), `dirc_<slug>.json` (competitors' directories),
-  `packs_<slug>.json` (Google map pack), `vol2_`/`kwlocal_`/`kwfull_` (keyword volumes).
-- `biz/SPEC.md`, `DIR_SPEC.md`, `DIRC_SPEC.md`, `KW_SPEC.md`: how a new business scan is done. Follow them exactly.
+  `packs_<slug>.json` (Google map pack), `vol2_`/`kwlocal_`/`kwfull_` (keyword volumes), `mom_<slug>.json` (rival momentum, `MOM_SPEC.md`).
+  `vp_left_out` in a biz JSON lists off-intent searches (day-spa searches for a med spa) that the build drops from "searches a month".
+- `biz/SPEC.md`, `DIR_SPEC.md`, `DIRC_SPEC.md`, `KW_SPEC.md`, `MOM_SPEC.md`: how a new business scan is done. Follow them exactly.
   Their output paths are relative to the repo root.
 - `mapbg.html` + `darkmap.py` + `darkmap.css`: the classic page's 3D map, converted to dark by build.sh.
 - `lightmap.py`: makes `../map-light.html`, the same map recolored to the white brand. The main page shows it behind
   the home screen and the scan (real streets and roaming people), and falls back to a drawn map if it can't load.
 - `quiktox-audit.html`, `qx6.py`, `extract.json`, `art.json`, `vouch.json`, `hud_ev.json`, `hud_fix.json`, `logos.json`: shared content (Quiktox demo data, news, references, illustrations, logos).
 - `tests/`: Playwright checks, run from `_build`. Main page: `tests/serve.sh node tests/v2.js <slug> [<slug> ...]`
-  (every chapter, errors and overflow). Classic page: `tests/serve.sh node tests/audt.js` and the others.
+  (every chapter, errors and overflow), `tests/v2r.js` (window sizes and phones) and `tests/fallback.js` (every business with no
+  answers, all answers and a friends-and-family code: no NaN, $0 or empty headline on Rivals, Worth it?, Plan and Proposal, nothing
+  spilling out of a card; lair-api is mocked). Classic page: `tests/serve.sh node tests/audt.js` and the others.
 
 ## Speed (first load)
 - Each demo business's data is its own file, `sets/<slug>.json`, fetched when that demo opens (`loadSet()`); the page keeps only
@@ -55,7 +59,9 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   the months between are a seeded path with its own shape per card (`shape` in `CARDS`, `cseries()`; flat year with a
   seasonal ripple, a lag, a climb with small pullbacks), drawn as a smooth line (`spath()`), labeled
   "Illustrative path; real start and end" until their monthly visits are added to `CARDS` in `sales.tpl.html`.
-- Blueprint slide (11 checks, Our system): each check shows its "how we fix it" drawing from the classic page
+- 11 checks: Your results first (status, finding, one "you vs. competitors" measure), then How we fix it (the Blueprint slide).
+  When no competitor does better on the measure, its label adds "nobody nearby does better yet".
+- Blueprint slide (11 checks, How we fix it): each check shows its "how we fix it" drawing from the classic page
   (`hud_fix.json`), written by sales.py to `../fix-ill.json` with "record" renamed Blueprint ("Your Blueprint™", same as the
   team's LAIR-11-checks-animations files), loaded only when the slide opens, and replayed every 7 seconds while on screen.
 - Assurances follow the business type (`trustMed()`): medical practices
@@ -64,6 +70,36 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   the badge row (their list already says it), and Why us is titled "Our clients' results" (all case studies are medical).
 - Proposal: the rep's send button reads "Email or text this proposal" (it calls `/leads`), so nothing says "rep only" on screen.
 - Area exclusivity is described without a set distance ("one business like yours per area").
+
+## One count of "AI answers that name you"
+`aiTally()`: AI assistants only (not the Google search column) on everyday searches (not searches for the business's own name).
+Score, Ask AI, Worth it? and the Proposal all use it, and the money math uses it as the share AI gives you. Ask AI's result column
+counts AI answers only; its Google column (top 20 on Google search) is shown for reference, with a line saying so.
+
+## Rivals (`vRival()`)
+One card per rival (up to 3): the rival the owner named first, then any that are heating up, then by AI answers. Each card has its
+momentum label (Heating up / Steady / Quiet, from `mom_<slug>.json`, see `biz/MOM_SPEC.md`), a sparkline of new linking sites by
+month, and up to 4 facts where they beat you: momentum, AI answers, Google's map top 3 (`packs`), and any 11-check measure where they
+are 50% or more ahead. Chain websites get no label. The headline follows the facts: a rival picked up speed / nobody is pulling ahead
+yet (the first to move gets the area) / a rival is ahead where AI looks. Without a momentum file, the chapter uses the scan alone.
+
+## Worth it? (`vWorth()`)
+Gain first: what AI sends elsewhere (searches a month × 2.3% × average spend × the share AI gives someone else), with the math and any
+left-out searches written out. Then "Will it pay?": new customers a month to cover the plan, one row each for coming back once,
+2 to 3 and 4 to 6 times a year (tapping a row saves it as their answer), what share of the customers going elsewhere that is, a
+profit line when they give their margin (tap to add it), and the worst case (billing stops at day 90, so the most at risk is the first 3
+months). A matched case study and the guarantee sit underneath. Every number has a fallback: no return visits = all rows plus "Tap the
+one that fits you" and a range in the headline; no local search numbers = what one customer is worth; no average spend = the slider.
+The Plan and Proposal show "What AI sends elsewhere" / "Pays for itself at", not "full potential" (mostly revenue they already have).
+
+## Price anchor and promo codes
+- Plan overview anchor (`planAnchor()`): what they spend on marketing now (their answer) → what a top Google spot near them would cost as
+  ads (`ad_value` in the momentum file; not for high-risk categories) → the 9 vendors it replaces. A marketing lead gets the 9 vendors.
+- Promo codes: "Have a code?" on Plan and Proposal, the checkout's own field, or `?promo=CODE` in the link (the proposal's copied link
+  carries the applied code). lair-api checks it against Stripe (`/billing/promo` returns `duration`, `duration_in_months`, `program`).
+  A code that lasts a few months shows "for your first 90 days, then $5,000/mo"; a friends-and-family code (`program` "ff") also shows
+  the referral terms (refer 3 paying clients in the first 90 days and keep the price for life). Worth it? uses the promo price.
+  The code is remembered per audit in the browser (`lair-promo:<audit>`).
 
 ## Live scans (lair-api)
 - API: https://lair-api-hps5or6egq-uw.a.run.app (`/places/autocomplete`, `/audit` streams NDJSON, `/audits/<id>` returns a saved scan).
@@ -84,9 +120,12 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - Later (see `_build/PARKING_LOT.md`): a shared team password, then maybe Google sign-in. Both are built and reverted.
 
 ## Questions during the scan (rep only)
-- With a team key, the Scan screen asks the owner up to 8 optional questions (`QDEF` in `sales.tpl.html`): who they lose
-  customers to, services to grow (up to 3, or their own), spend (quick picks or a typed amount), how often they come back,
+- With a team key, the Scan screen asks the owner up to 11 optional questions (`QDEF` in `sales.tpl.html`): who's joining
+  (owner, marketing lead, clinician, a mix), who they lose customers to, whether that rival works with an agency, services to grow
+  (up to 3, or their own), spend (quick picks or a typed amount), how often they come back, what they keep of every $100 (margin),
   new customers a month, where most find them, marketing spend a month, and what matters most right now.
+  Who's joining only changes emphasis, never data: a clinician gets "what it tells them" on Ask AI and no profit line unless they
+  give a margin; a marketing lead gets the 9-vendor price anchor.
   The next question shows as soon as one is answered or skipped. Live scans wait (up to 20s) for the business type so the
   wording fits; "who they lose to" waits for the competitors and "services" waits for the services list.
   "← Back" reopens the previous one with its answer filled in; each has "Not sure" (or similar) and "Skip".
@@ -99,12 +138,12 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   shops, clients for vets and therapists; each type has its own services (`SVCO`) and spend quick picks (`QSPEND`).
   Dispensaries and shops get "a typical order" and "how often a regular comes back". Unknown types get generic choices.
 - Answers are saved in the browser and, for live audits, with the audit (`PUT /audits/<id>/answers`; `GET /audits/<id>`
-  returns `answers`). They change later pages and are always tagged "From you": spend replaces the cited price,
-  visits add first-year value to the plan's full potential, services move those searches to the top of Customers ask AI,
-  and the rival is tagged on the leaderboard and on "Who shows up when it isn't you". New customers a month shows under
-  the worth page's full potential; new customers, where they find you and marketing spend show as "What you told us" on the
-  proposal, and the goal leads its "What we'll do" card.
-- What it's worth, with no usable search numbers (none for the area, or only nationwide): instead of dashes, the card shows
+  returns `answers`). They change later pages and are always tagged "From you": spend replaces the cited price, visits pick
+  the break-even row on Worth it?, margin adds the profit line, services move those searches to the top of Ask AI, the rival
+  leads the Rivals chapter (with the agency answer) and is tagged on the leaderboard and on "Who shows up when it isn't you",
+  marketing spend becomes the plan's price anchor; new customers, where they find you and marketing spend show as "What you
+  told us" on the proposal, and the goal leads its "What we'll do" card (skipped: a focus picked from the scan, labeled so).
+- Worth it?, with no usable search numbers (none for the area, or only nationwide): instead of dashes, the card shows
   what one new customer is worth (spend, times visits a year when answered) and says why there's no monthly figure.
 
 ## Customers ask AI

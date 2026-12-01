@@ -88,3 +88,8 @@ Semrush is out of units; do not use it.
 Status rules: "Passed" only when clearly good vs the thresholds and competitors; otherwise "Needs work" or "Failed".
 Use plain words, no jargon, no em dashes. Do not name white-label vendors.
 Finish by printing a 10-line summary: listing confirmed?, competitors, AI answers naming you x/35, score, price source, notes.
+
+Off-intent searches: if `vp_keywords` includes searches that aren't looking for this kind of business (for a med spa: "spa",
+"spas", "day spa" and "beauty spa" searches without "med spa" or "medical spa"), list their exact `q` text in `"vp_left_out": [...]`
+and add a note saying how many were left out and why. The build drops them from "searches a month", and the page says so.
+Then pull the rival momentum file per `MOM_SPEC.md`.

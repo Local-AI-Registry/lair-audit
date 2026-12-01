@@ -58,7 +58,7 @@ def make(src):
         multi = len(set(r['loc'] for r in KL)) > 1
         if V2: vp = [[r['q'] + (' (est. local share)' if r['loc'] == 'est' else ''), round(r['v'] * AISHARE), 1, pv] for r in V2['rows']]
         elif KL: vp = [[r['q'] + (' · ' + r['loc'].split(',')[0] if multi else ''), round(r['v'] * AISHARE), 1, pv] for r in KL]
-        elif J.get('vp_keywords'): vp = [[r['q'][:1].lower() + r['q'][1:], r['v'], 1, pv] for r in J['vp_keywords'] if r.get('v')]
+        elif J.get('vp_keywords'): vp = [[r['q'][:1].lower() + r['q'][1:], r['v'], 1, pv] for r in J['vp_keywords'] if r.get('v') and r['q'] not in (J.get('vp_left_out') or [])]  # vp_left_out: off-intent searches (see SPEC.md)
         else: vp = [[r['q'], r['v'], 1, pv] for r in rd + cr if r.get('t') != 'Brand' and r['v']]
         vp.sort(key=lambda x: -x[1])
         hidden = 'GOOGLE HIDES THE VOLUME FOR MOST CANNABIS SEARCHES (LIKE "DISPENSARY NEAR ME" AND "WEED"), SO THE REAL NUMBER IS HIGHER. '
