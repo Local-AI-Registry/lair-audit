@@ -346,7 +346,7 @@ row('AI score','<em style="color:'+(sc.you>=70?'var(--ok)':sc.you>=40?'var(--war
 (AIT?row('AI answers that name you',AIT.n+'<small> of '+AIT.m+'</small>','Everyday searches, AI assistants only'):'')+
 row('The 11 checks','<em style="color:var(--ok)">'+cnt.p+'</em><small> passed · </small><em style="color:var(--warn)">'+cnt.w+'</em><small> need work · </small><em style="color:var(--red)">'+cnt.f+'</em><small> failed</small>','')+
 (B.rating?row('Google rating',B.rating+'★<small> from '+fmt(B.reviews)+(one(fmt(B.reviews))?' review':' reviews')+'</small>',''):'')+
-(stake!=null?row('What AI sends elsewhere','$'+fmt(stake)+'<small> /mo</small>','Estimated from your searches and average spend',['worth','See the math']):'')+'</div>';
+(stake>0?row('What AI sends elsewhere','$'+fmt(stake)+'<small> /mo</small>','Estimated from your searches and average spend',['worth','See the math']):'')+'</div>';
 const li=a=>a.map(x=>'<li>'+x.t+'</li>').join('');
 const Bc='<div class="card pad col sms fade" style="animation-delay:.1s"><span class="kick">What stood out</span>'+
 '<div class="smg"><div class="smh ok"><i></i>Working for you</div>'+(SD.good.length?'<ul>'+li(SD.good)+'</ul>':'<div class="hint">Nothing ahead of your rivals yet on what we measured.</div>')+'</div>'+
