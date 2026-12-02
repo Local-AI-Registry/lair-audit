@@ -78,7 +78,8 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 ## Summary (`vSum()`, executive summary)
 Right after the scan ("See the summary →"), one screen before the details, built only from the audit's own data:
 - Where you stand: AI score, AI answers that name you (`aiTally()`), the 11 checks count, Google rating, What AI sends elsewhere (Worth it? math).
-- What stood out (`sumStood()`), up to 4 each: Working for you / Holding you back, from AI answers, score vs the area, who AI names
+- What stood out (`sumStood()`), up to 4 each: Working for you / Holding you back, from AI answers ("AI names you in n of m" is always
+  under Holding you back, whatever the share), score vs the area, who AI names
   instead, Google's map top 3, rivals heating up, measures where they lead everyone or trail the best rival by 50% or more, and passed checks.
 - Fix first (`sumFixes()`): the top 4 checks not passed, Failed before Needs work, then the biggest gap to the best rival (`ckGap()`),
   then `SPRIO` as a tie-break. Tapping one opens it in the 11 checks' Your results.

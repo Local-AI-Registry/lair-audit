@@ -321,7 +321,7 @@ const best=m.low?Math.min(...r):Math.max(...r);if(!better(m,best,v[0]))return;g=
 function sumFixes(){return CK.map((c,i)=>({c,i,s:stName(c.st),g:ckGap(c)})).filter(x=>x.s!=='p')
 .sort((a,b)=>((a.s==='f'?0:1)-(b.s==='f'?0:1))||(b.g-a.g)||((SPRIO.indexOf(a.c.c)+99)%99-(SPRIO.indexOf(b.c.c)+99)%99))}
 function sumStood(){const good=[],bad=[],sc=D.score,ck=c=>'<span class="smc">'+X(SHORTC[c]||c)+'</span>';
-if(AIT){const t='AI names you in <b>'+AIT.n+' of '+AIT.m+'</b> answers to everyday searches';(SHARE>=.5?good:bad).push({w:10,t:t+ck('AI monitoring')})}
+if(AIT){const t='AI names you in <b>'+AIT.n+' of '+AIT.m+'</b> answers to everyday searches';bad.push({w:10,t:t+ck('AI monitoring')})}
 if(AIM&&AIM[0]!=null){const rv=AIM.slice(1).filter(v=>v!=null);if(rv.length&&AIM[0]>Math.max(...rv))good.push({w:9,t:'AI names you more often than any rival nearby'})}
 if(sc.avg!=null){const ab=sc.you-sc.avg;if(ab>0)good.push({w:7,t:'AI score <b>'+sc.you+'</b>, '+ab+' above the area average'+(sc.you>sc.top?' and ahead of every rival':'')});
 else if(ab<0||sc.top>sc.you)bad.push({w:7,t:'AI score <b>'+sc.you+'</b>'+(ab<0?', '+(-ab)+' below the area average ('+sc.avg+')':'')+(sc.top>sc.you?(ab<0?'; ':', ')+'the top rival nearby is at '+sc.top:'')})}
