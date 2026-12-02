@@ -56,6 +56,9 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   phones the agency comparison has a Basic / Intermediate / Advanced picker, and each 12-month row puts its months on a
   full-width line. The test scripts click `#dock [data-nav="next"]` on phones.
 - Status names and colors are the same on every screen: Passed (green), Needs work (amber), Failed (red), in that order.
+  A check lair-api couldn't score has no status (`st` null or empty, e.g. Web management when the speed test times out twice): it reads
+  "Not scored" (grey, `stName()` returns 'u'), is counted on its own ("N not scored" beside the totals, only when N > 0), and is never
+  listed as something to fix. Test: `tests/serve.sh node tests/notscored.js` (lair-api mocked).
 - Why us: only the plastic surgery (New York) chart has real monthly data. The other cards have real start and end visits;
   the months between are a seeded path with its own shape per card (`shape` in `CARDS`, `cseries()`; flat year with a
   seasonal ripple, a lag, a climb with small pullbacks), drawn as a smooth line (`spath()`), labeled
@@ -98,7 +101,8 @@ any audit or demo, for checking. "Watch the intro" in the Summary's heading repl
   rival heating up), what AI tells customers (searches × assistants grid, searches where nobody named them), the 11 checks (the wheel,
   passed / need work / failed), the plan (the Summary's win-back math, or the first fixes when it doesn't cover the plan), getting
   around (arrow keys on laptops, swipe and the bottom bar on phones), then See your results (Score) / See the summary first.
-- Plays on its own with a progress bar per scene; tap or click right / left, swipe, or arrow keys to move; hold to pause; Skip or Esc closes.
+- Each scene waits for the viewer: Next (a gentle pulse after 3 seconds), Back, a tap on the right / left, a swipe or the arrow keys
+  move between scenes; the bar at the top and "n of 7" show where they are. Skip intro or Esc closes.
   Laptops get a 16:10 card over the dimmed audit; phones (`MOB()`) get it full screen, text on top and the picture filling the rest.
 - Test: `tests/serve.sh node tests/intro.js [<slug> ...]` (lair-api mocked): opens once, not for reps or demos, nothing spills, buttons land right.
 
@@ -156,6 +160,12 @@ The Plan and Proposal show "What AI sends elsewhere" / "Pays for itself at", not
   back too), and the Scan screen says "Saved audit from <date>, so this didn't use a scan" with "Run a fresh scan" (asks first, then
   `?id=<place>&fresh=1`). A place being scanned right now (another tab or rep) answers 409 and the page opens that scan at `?audit=<id>`.
 - "Stop this scan" (reps, while a live scan runs) asks first, then closes the connection, which makes lair-api cancel the scan.
+- Presenting a pre-run scan (`PRES` in `vScan()`): run the scan before the call, then on the call pick the business again (lair-api
+  reuses the saved audit) or open `?audit=<id>&present=1#scan`. For a rep, the Scan screen replays the scan as if it were happening now:
+  the steps and finds at the demo's pace while the owner answers the questions, holding on the last step until the last question is
+  answered or skipped; then "Analyzing your results" for exactly 15 seconds (`PRES_MS`), then "Your audit is ready". Nothing on screen
+  says it was saved (the "Saved audit from..." line and its fresh-scan button are hidden); for a new scan use `?id=<place>&fresh=1`.
+  A plain `?audit=<id>` link still opens finished. It plays once per page load, so going back to Scan shows it finished.
 - Test: `tests/serve.sh node tests/saved.js` (lair-api mocked).
 
 ## Questions during the scan (rep only)
@@ -193,6 +203,21 @@ The Plan and Proposal show "What AI sends elsewhere" / "Pays for itself at", not
   reads about you (Google profile, website, directories, news, with each check's status); how you compare with the business
   AI named instead (or the closest competitor), from the "you vs. competitors" measures, gaps first; who AI recommended and
   Google's map top 3. "See your 11 checks" goes to the results. Modeled on /ai-flow/ (an illustrative explainer).
+
+## QA before a call (`tests/qa.py`)
+Catches results that rest on a test that never ran (false negatives) or that contradict their own numbers. Run from `_build`:
+`python3 tests/qa.py` (every demo), `python3 tests/qa.py --audit <id>` (a saved audit, fetched from lair-api, no key needed).
+ERROR means the prospect would see a wrong result; fix it before the call. Exit code 1 on any ERROR.
+- A check marked down when none of its measures has a value for the business (e.g. the page speed test timed out).
+- A finding that says the test didn't run ("could not", "timed out"), and parts of a check that couldn't be checked.
+- A status that contradicts the check's own thresholds (Failed while every measure passes): usually relative scoring; check the wording.
+- AI: an assistant that returned nothing; no assistant answered at all; named for its own name but in 0 everyday answers. For a
+  practice named for a doctor that last one is an ERROR: AI usually names the doctor ("Yash Avashia, MD", not "Dr. Yash Plastic
+  Surgery"), which the scan's name match misses.
+How to re-verify a flag (with the DataForSEO connector): re-run the page test with JavaScript on (`on_page_instant_pages`); re-ask the
+zero searches (`ai_optimization_chat_gpt_scraper`, `force_web_search`) and look for the website's domain, the phone number and the
+owner's own name. If the flag holds up, the fix belongs in lair-api (retry timed-out tests; match AI answers on domain, phone and
+owner name), then run a fresh scan with `?id=<place>&fresh=1`.
 
 ## Add a business
 1. Run the scan per `biz/SPEC.md` (plus DIR_SPEC and DIRC_SPEC), writing `biz/<slug>.json` and its sidecars.

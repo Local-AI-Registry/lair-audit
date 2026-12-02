@@ -224,6 +224,9 @@
 .dt{padding:calc(1.8*var(--u));display:flex;flex-direction:column;gap:calc(1.05*var(--u));overflow:hidden}
 .dt .hero{display:flex;align-items:flex-end;gap:calc(1.4*var(--u))}
 .dt .hero .big{font-size:calc(6.2*var(--u))}
+.dt .hero.nm .big{font-size:calc(2.6*var(--u));color:var(--muted);font-weight:600}
+.dt .tested{font-size:calc(1.05*var(--u));color:var(--muted)}.dt .tested a{color:var(--blue);font-weight:600;text-decoration:none;word-break:break-all}
+.bars .me.nm b{color:var(--muted)}
 .dt .hero .cap{font:600 calc(1.35*var(--u))/1.3 var(--fb);color:var(--body);padding-bottom:calc(.6*var(--u));max-width:calc(22*var(--u))}
 .dt .say{font:700 calc(1.6*var(--u))/1.3 var(--fu);color:var(--ink)}
 .dt .nav{display:flex;justify-content:space-between;align-items:center;margin-top:auto;font:700 calc(1.05*var(--u)) var(--fb);color:var(--muted)}
@@ -509,7 +512,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);over
 .wins span.c{font-size:calc(1.1*var(--u));color:var(--muted)}
 .bar2{display:flex;height:calc(1.4*var(--u));border-radius:calc(9*var(--u));overflow:hidden;background:var(--bg)}
 .bar2 i{display:block;height:100%}
-.dt .bars>div.me.s-p u i{background:var(--ok)}.dt .bars>div.me.s-w u i{background:var(--warn)}.dt .bars>div.me.s-f u i{background:var(--red)}
+.dt .bars>div.me.s-u u i{background:#8C94A3}.dt .bars>div.me.s-p u i{background:var(--ok)}.dt .bars>div.me.s-w u i{background:var(--warn)}.dt .bars>div.me.s-f u i{background:var(--red)}
 .vstack{display:flex;height:calc(3.2*var(--u));border-radius:calc(1*var(--u));overflow:hidden;margin:calc(.6*var(--u)) 0 calc(1*var(--u))}
 .vstack i{display:block;height:100%}
 .vleg{display:flex;flex-direction:column;gap:calc(.9*var(--u))}
@@ -1213,7 +1216,7 @@ body.maplive.maptracked .scan4 .sweep{opacity:.8}
 .av{font:700 calc(1.15*var(--u)) var(--fu);color:var(--ink);font-variant-numeric:tabular-nums}
 .ac{justify-self:center;width:calc(1.9*var(--u));height:calc(1.9*var(--u));border-radius:50%;display:inline-grid;place-items:center;font:800 calc(1*var(--u)) var(--fb);vertical-align:middle}
 .ac.y{background:var(--ok);color:#fff}.ac.n{background:var(--bg);color:var(--grey)}.ac.u{box-shadow:inset 0 0 0 1.5px var(--grey);opacity:.5}
-.p-u{background:var(--bg);color:var(--muted)}
+.p-u{background:#EEF0F3;color:#5A647A}
 .alg{display:flex;flex-wrap:wrap;align-items:center;gap:calc(.6*var(--u)) calc(1.4*var(--u));padding-top:calc(.6*var(--u));border-top:1px solid var(--rule)}
 .alg.volnote{border-top:0;padding-top:calc(.3*var(--u));color:var(--mute,#6B7A90)}.alg.volnote b{font-weight:700;margin-right:.2em}
 .alg>span{display:inline-flex;align-items:center;gap:calc(.4*var(--u))}.alg .ac{width:calc(1.4*var(--u));height:calc(1.4*var(--u));font-size:calc(.75*var(--u))}
@@ -1481,11 +1484,11 @@ html,body,#stage{background:#fff}
 .lintro.out{opacity:0;transition:opacity .25s}html.lion{overflow:hidden}
 .lwrap{width:min(1000px,88vw,calc((100vh - 80px)*1.6));container-type:inline-size}
 .lic{position:relative;width:100%;aspect-ratio:16/10;border-radius:2.2cqw;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,#1D3C7A 0%,#13284A 40%,#0B1A2E 100%);color:#fff;box-shadow:0 3cqw 8cqw rgba(0,0,0,.35);display:flex;flex-direction:column;--u:1.55cqw;user-select:none;-webkit-user-select:none;touch-action:pan-y}
-.lintro.mob{place-items:stretch;background:#0B1A2E}.lintro.mob .lwrap{width:100%;height:100%}
+.lintro.mob{display:block;background:#0B1A2E}.lintro.mob .lwrap{width:100%;height:100%;min-height:0}
 .lintro.mob .lic{aspect-ratio:auto;height:100%;border-radius:0;box-shadow:none;--u:2.75cqw;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .lprog{display:flex;gap:calc(.5*var(--u));padding:calc(2*var(--u)) calc(2.4*var(--u)) 0}
 .lprog i{flex:1;height:calc(.45*var(--u));min-height:3px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}.lprog i b{display:block;height:100%;width:0;background:#fff;border-radius:99px}
-.lprog i.done b{width:100%}.lprog i.on b{animation:lfill var(--dur,6s) linear forwards}.lic.paused .lprog i.on b{animation-play-state:paused}
+.lprog i.done b{width:100%}.lprog i b{transition:width .35s ease}
 .ltop{display:flex;align-items:center;justify-content:space-between;padding:calc(1.3*var(--u)) calc(2.4*var(--u)) 0;font:600 calc(1.05*var(--u)) var(--fb);color:rgba(255,255,255,.75)}
 .llogo{display:flex;align-items:center;gap:calc(.6*var(--u))}.llogo svg{width:calc(1.3*var(--u));height:calc(1.3*var(--u))}
 .lskip{font:600 calc(1.05*var(--u)) var(--fb);color:rgba(255,255,255,.9);background:rgba(255,255,255,.1);border:0;border-radius:99px;padding:calc(.5*var(--u)) calc(1.1*var(--u));cursor:pointer;position:relative;z-index:5}
@@ -1494,7 +1497,12 @@ html,body,#stage{background:#fff}
 .lk{font:700 calc(1*var(--u)) var(--fb);letter-spacing:.14em;text-transform:uppercase;color:#B3C3F5}
 .lh{margin:0;font:500 calc(3.4*var(--u))/1.08 "Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance;color:#fff}.lh em{font-style:normal;color:#B3C3F5}
 .ls{margin:0;font:400 calc(1.4*var(--u))/1.45 var(--fb);color:rgba(255,255,255,.75);max-width:52ch}.ls b{color:#fff}
-.ltap{position:absolute;inset:18% 0 0 0;display:flex;z-index:2}.ltap span{flex:1}.ltap span:first-child{flex:.45}
+.lfoot{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:calc(1*var(--u));padding:0 calc(2.4*var(--u)) calc(2*var(--u))}
+.lfoot button{font:600 calc(1.2*var(--u)) var(--fb);border:0;border-radius:99px;cursor:pointer;padding:calc(.8*var(--u)) calc(1.6*var(--u))}
+.lback{background:none;color:rgba(255,255,255,.75)}.lnext{background:#fff;color:#0B1A2E;min-width:calc(9*var(--u));box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:lnudge 2.4s ease-in-out 3s infinite}
+@keyframes lnudge{0%,70%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}85%{box-shadow:0 0 0 calc(.8*var(--u)) rgba(255,255,255,0)}}
+.lcount{font:600 calc(.95*var(--u)) var(--fb);color:rgba(255,255,255,.55)}.lfoot button:focus-visible{outline:2px solid #B3C3F5;outline-offset:2px}
+.ltap{position:absolute;inset:18% 0 calc(7*var(--u)) 0;display:flex;z-index:2}.ltap span{flex:1}.ltap span:first-child{flex:.45}
 .lintro .rise{animation:lrise .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes lrise{from{opacity:0;transform:translateY(calc(1.6*var(--u)))}to{opacity:1;transform:none}}
 @keyframes lfade{from{opacity:0}to{opacity:1}}@keyframes lfill{from{width:0}to{width:100%}}@keyframes lpop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
@@ -1519,7 +1527,7 @@ html,body,#stage{background:#fff}
 .llg{display:flex;gap:calc(1.2*var(--u));flex-wrap:wrap;font-size:calc(.95*var(--u));color:rgba(255,255,255,.7)}.llg span{display:flex;align-items:center;gap:calc(.45*var(--u))}.llg i{width:calc(.8*var(--u));height:calc(.8*var(--u));border-radius:50%}
 .llg i.b{background:#6F8FEF}.llg i.c{background:#FFB3A3}
 .lchips{display:flex;gap:calc(.5*var(--u));flex-wrap:wrap}.lchips span{font:700 calc(1*var(--u)) var(--fb);padding:calc(.45*var(--u)) calc(.9*var(--u));border-radius:99px}
-.lchips .p{background:rgba(47,191,133,.18);color:#7FE0B6}.lchips .w{background:rgba(227,169,59,.18);color:#F2C979}.lchips .f{background:rgba(255,90,60,.18);color:#FF9C88}
+.lchips .p{background:rgba(47,191,133,.18);color:#7FE0B6}.lchips .w{background:rgba(227,169,59,.18);color:#F2C979}.lchips .f{background:rgba(255,90,60,.18);color:#FF9C88}.lchips .u{background:rgba(140,148,163,.2);color:#C3C9D3}
 .lwh{width:100%;max-height:calc(21*var(--u))}.lwh .nd{fill:#6F8FEF;animation:lturn .5s ease forwards}@keyframes lturn{to{fill:var(--c)}}
 .lfig{display:flex;flex-wrap:wrap;gap:calc(.8*var(--u));align-items:flex-end}.lfig i{width:calc(3*var(--u));height:calc(3.9*var(--u));position:relative;display:block;opacity:0;animation:lpop .4s cubic-bezier(.2,1.4,.4,1) forwards}
 .lfig i:before{content:"";position:absolute;left:24%;top:0;width:52%;height:38%;border-radius:50%}.lfig i:after{content:"";position:absolute;left:3%;bottom:0;width:94%;height:55%;border-radius:calc(1.4*var(--u)) calc(1.4*var(--u)) calc(.5*var(--u)) calc(.5*var(--u))}
@@ -1547,14 +1555,14 @@ html,body,#stage{background:#fff}
 .lintro.mob .lscene{padding:calc(2.4*var(--u)) calc(2.2*var(--u)) calc(3*var(--u));justify-content:flex-start;gap:calc(1.8*var(--u))}.lintro.mob .lscene.s0{justify-content:center}
 .lintro.mob .lh{font-size:calc(3.4*var(--u))}.lintro.mob .ls{font-size:calc(1.5*var(--u))}.lintro.mob .lk{font-size:calc(1.05*var(--u))}
 .lintro.mob .ltwo{flex:1;display:flex;flex-direction:column;gap:calc(2*var(--u));min-height:0}.lintro.mob .ltwo .lh{font-size:calc(3.1*var(--u))}
-.lintro.mob .lviz{flex:1;justify-content:center;gap:calc(1.2*var(--u))}.lintro.mob .lgz{max-height:none}.lintro.mob .lwh{max-height:none;width:92%;align-self:center}
+.lintro.mob .lviz{flex:1;justify-content:center;gap:calc(1.2*var(--u));min-height:0}.lintro.mob .lgz,.lintro.mob .lwh{flex:1 1 0;min-height:0;max-height:calc(38*var(--u));width:100%}.lintro.mob .lcol{flex:none}.lintro.mob .lic{min-height:0}
 .lintro.mob .lrb{gap:calc(.9*var(--u))}.lintro.mob .lrb div{font-size:calc(1.2*var(--u));grid-template-columns:44% 1fr calc(2.6*var(--u))}.lintro.mob .lrb u{height:calc(1*var(--u))}
 .lintro.mob .lgrid{font-size:calc(1.2*var(--u));gap:calc(1*var(--u)) calc(.8*var(--u))}.lintro.mob .lgrid em{font-size:calc(.95*var(--u))}.lintro.mob .lgrid i{width:calc(2*var(--u));height:calc(2*var(--u))}
 .lintro.mob .llg,.lintro.mob .llb{font-size:calc(1.1*var(--u))}.lintro.mob .lfine{font-size:calc(1*var(--u))}
 .lintro.mob .lfig{gap:calc(.7*var(--u));justify-content:center}.lintro.mob .lfig i{width:calc(3.9*var(--u));height:calc(5*var(--u))}
 .lintro.mob .lai{font-size:calc(1.3*var(--u));padding:calc(.7*var(--u)) calc(1.3*var(--u))}.lintro.mob .lq{font-size:calc(1.6*var(--u))}
-.lintro.mob .lgo{flex-direction:column;margin-top:auto}.lintro.mob .lgo button{width:100%}
-@media (prefers-reduced-motion:reduce){.lintro,.lintro *{animation-duration:.01ms!important;animation-iteration-count:1!important}.lprog i.on b{animation:none;width:100%}.lgz .arc{stroke-dashoffset:0}.lrb u i{width:var(--w)}.lgrid i,.lfig i,.lai,.lfx li{opacity:1}.lwh .nd{fill:var(--c)}}
+.lintro.mob .lfoot{padding:0 max(calc(2.2*var(--u)),env(safe-area-inset-right,0px)) calc(1.6*var(--u)) max(calc(2.2*var(--u)),env(safe-area-inset-left,0px))}.lintro.mob .lfoot .lnext{padding:calc(1.1*var(--u)) calc(2.4*var(--u));font-size:calc(1.4*var(--u))}.lintro.mob .lgo{flex-direction:column;margin-top:auto}.lintro.mob .lgo button{width:100%}
+@media (prefers-reduced-motion:reduce){.lintro,.lintro *{animation-duration:.01ms!important;animation-iteration-count:1!important}.lnext{animation:none}.lgz .arc{stroke-dashoffset:0}.lrb u i{width:var(--w)}.lgrid i,.lfig i,.lai,.lfx li{opacity:1}.lwh .nd{fill:var(--c)}}
 </style>
 </head>
 <body>
@@ -1644,6 +1652,10 @@ const ansLabel=id=>{const d=QDEF.find(x=>x.id===id),v=ANS[id];if(v==null||!d)ret
 const qText=d=>typeof d.q==='function'?d.q():d.q;
 
 const SCANNED=new Set(); /* live audits: already scanned, so the scan screen opens finished */
+/* presenting a scan the team ran before the call: when a rep opens a saved audit (picking a business that already has one, or
+   ?audit=<id>&present=1), the Scan screen replays the scan while the owner answers the questions, holds on the last step until the
+   last one is answered or skipped, then shows "Analyzing your results" for 15 seconds and finishes. Nothing on screen says it was saved. */
+let PRES=null;const PRES_MS=15000;
 let REUSE=null; /* set when lair-api opened a saved audit of this place instead of scanning it again: {at, id} */
 /* live scans run on lair-api; the team key comes from ?team=<key> once and is kept in this browser only.
    Only our team scans: a visitor without a key gets the lead card (book a call with Bridgette, or text us). */
@@ -1698,8 +1710,8 @@ function setBiz(slug){SLUG=slug;D=SETS[slug];hubSel=0;B=D.biz;ME=D.hit.short;S=D
  PRICE0=(D.vp&&D.vp[0]&&D.vp[0][3])||(D.price&&D.price.value)||null;PRICE0=PRICE0==null?null:Math.max(1,Math.round(PRICE0));NOTES=Array.isArray(D.notes)?D.notes.filter(Boolean):[];
  AIT=aiTally();SHARE=AIT?AIT.n/AIT.m:null;
  document.title=ME+' · AI Visibility Audit';price=PRICE0;queueMicrotask(applyAns);RMIN=PRICE0?Math.max(5,Math.round(PRICE0/4)):10;RMAX=PRICE0?Math.max(150,Math.round(PRICE0*3)):1500}
-const stName=st=>/^P/.test(st)?'p':/^F/.test(st)?'f':'w';
-const ST={f:['Failed','p-f','#D7261B'],w:['Needs work','p-w','#E3A93B'],p:['Passed','p-p','#0E8A5F']}; /* same three statuses and colors on every screen */
+const stName=st=>st==null||st===''?'u':/^P/.test(st)?'p':/^F/.test(st)?'f':'w'; /* no status: lair-api couldn't score the check (e.g. the speed test timed out twice) */
+const ST={f:['Failed','p-f','#D7261B'],w:['Needs work','p-w','#E3A93B'],p:['Passed','p-p','#0E8A5F'],u:['Not scored','p-u','#8C94A3']}; /* same statuses and colors on every screen; Not scored only when lair-api sends no status */
 
 /* ---------- map ---------- */
 const STREETS='<svg class="streets" viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" fill="none"><path d="M0 18 L100 22" stroke-width="1.6"/><path d="M0 40 L100 36" stroke-width="1.2"/><path d="M30 0 L36 56" stroke-width="1.4"/><path d="M70 0 L64 56" stroke-width="1.8"/><path d="M48 0 L52 56" stroke-width=".7"/><path d="M0 30 L100 30" stroke-width=".6"/><path d="M84 0 L90 56" stroke-width=".6"/><path d="M12 0 L18 56" stroke-width=".6"/><path d="M0 9 L100 12" stroke-width=".5"/><path d="M0 48 L60 46" stroke-width=".5"/></g><g fill="#DDE6D5"><rect x="38" y="42" width="9" height="7" rx="1"/><rect x="74" y="6" width="8" height="9" rx="1"/><rect x="5" y="22" width="6" height="6" rx="1"/></g><path d="M0 50 Q30 45 55 52 T100 49 L100 56 L0 56Z" fill="#CFE0EA"/></svg>';
@@ -1775,6 +1787,8 @@ function vScan(){let LV=LIVE&&!D?LIVE:null;
   (TEAM?'<div class="ready" style="display:flex"><div class="sub" style="color:var(--ink);font-weight:600">'+X(LV.err)+'</div><div class="sub">Nothing was saved for this scan.</div>'+(LV.id?'<a class="btn" style="text-decoration:none" href="?id='+encodeURIComponent(LV.id)+'#scan">Try again →</a>':'')+'<div class="sub"><a style="color:var(--blue);font-weight:600;text-decoration:none" href="./" data-home>Search another business</a></div></div></div></div></div>':
   '<div class="ready" style="display:flex"><div class="sub" style="color:var(--ink);font-weight:600">'+X(LV.err)+'</div><div class="sub">Text us and we\'ll send your audit, usually the same day.</div><a class="btn" href="sms:+12139315633?body='+encodeURIComponent('Please send my AI visibility audit for '+(LV.name||LV.q||'my business')+(LV.id?' ('+LV.id+')':''))+'">Text us for my audit →</a></div></div></div></div>'));return}
  const FIND=LV?[[],[],[],[],[],[]]:findings();let k=0,q=0,paused=RM&&!LV,seq=0,lastEng='';const mob=MOB();
+ if(!LV&&TEAM&&SCANNED.has(SLUG)&&(REUSE||QP.get('present')==='1')&&(!PRES||PRES.slug!==SLUG))PRES={slug:SLUG,k:0,q:0,ana:null,done:false};
+ const P=!LV&&PRES&&PRES.slug===SLUG&&!PRES.done?PRES:null,presented=!LV&&PRES&&PRES.slug===SLUG;
  /* layout: where "you" sits on the map, and where competitors go around it */
  const C0=mob?[50,40]:[64,50],POS=mob?[[24,34],[78,37],[76,50]]:[[50,22],[86,27],[80,70]];
  const pins=[[ME,RAT[0]!=null?'★ '+RAT[0]:'',C0[0],C0[1],1]].concat(WHO.slice(1).map((n,i)=>[n,RAT[i+1]!=null?'★ '+RAT[i+1]:'',POS[i][0],POS[i][1]]));
@@ -1788,13 +1802,13 @@ function vScan(){let LV=LIVE&&!D?LIVE:null;
   '<div class="feed" id="feed" aria-live="polite"></div><div class="qmap" id="qmap"></div>'+
   '<div class="sp" id="sp"><a class="lg" href="./" data-home>'+LOGO+'Local AI Registry</a><div class="sph"><div class="kick">Building your AI visibility audit</div><div class="spn">'+X(ME)+'</div></div>'+
    '<div class="ph4" id="ph4">'+PH.map((x,i)=>'<div class="p" id="phs'+i+'"><i></i><div><b>'+x[0]+'</b><span>'+x[1]+'</span><div class="quip" id="qp'+i+'"></div></div></div>').join('')+'</div>'+
-   '<div class="ready"><div class="rt">Your audit is ready.</div><div class="sub">We checked 11 things AI looks at before it recommends you.</div><button type="button" class="btn" data-go="score">See your score →</button>'+(REUSE&&TEAM&&SCANNED.has(SLUG)?'<div class="sub reuse">Saved audit'+(REUSE.at?' from '+fmtDay(String(REUSE.at).slice(0,10)):'')+', so this didn\'t use a scan. <button type="button" class="lnk" data-fresh>Run a fresh scan</button></div>':'')+'</div>'+
+   '<div class="ready"><div class="rt">Your audit is ready.</div><div class="sub">We checked 11 things AI looks at before it recommends you.</div><button type="button" class="btn" data-go="score">See your score →</button>'+(REUSE&&TEAM&&SCANNED.has(SLUG)&&!presented?'<div class="sub reuse">Saved audit'+(REUSE.at?' from '+fmtDay(String(REUSE.at).slice(0,10)):'')+', so this didn\'t use a scan. <button type="button" class="lnk" data-fresh>Run a fresh scan</button></div>':'')+'</div>'+
    '<div class="qpanel" id="qpanel"></div><div class="pct"><div class="rowx" style="justify-content:space-between"><b id="pct">0%</b><span class="hint" id="eta"></span></div><div class="pbar"><i id="pbar" style="width:0"></i></div>'+(LV&&TEAM&&!LV.done?'<button type="button" class="lnk scstop" data-scstop>Stop this scan</button>':'')+'</div></div>'+
   (LV||SCANNED.has(SLUG)?'':'<div class="ctl"><button type="button" data-c="p" aria-label="Previous step">‹</button><button type="button" data-c="t" id="ctl-t" aria-label="Pause">⏸</button><button type="button" data-c="n" aria-label="Next step">›</button></div>'+
   '<button type="button" class="skip" data-go="score">Skip to results →</button>')+'</div></div>';
  const $$=id=>document.getElementById(id);
  const plen=i=>Math.max(4,PH[Math.min(i,PH.length-1)][2].length);
- function update(){if(LV){k=LV.done?PH.length:LV.k;if(LV.done&&D)LV=null}const done=k>=PH.length;$$('sp').classList.toggle('done',done);const kk=STAGE.querySelector('.sph .kick');if(kk)kk.textContent=done?'Your AI visibility audit':'Building your AI visibility audit';
+ function update(){if(LV){k=LV.done?PH.length:LV.k;if(LV.done&&D)LV=null}const done=k>=PH.length;$$('sp').classList.toggle('done',done);const kk=STAGE.querySelector('.sph .kick');if(kk)kk.textContent=done?'Your AI visibility audit':P&&P.ana!=null?'Analyzing your results':'Building your AI visibility audit';
   PH.forEach((x,i)=>{const r=$$('phs'+i);r.className=i<k?'d':i===k?'n':'p';if(i!==k){if(r.dataset.q){r.dataset.q='';$$('qp'+i).textContent=''}return}
    const t=(LV&&LV.label?LV.label:x[2][Math.min(x[2].length-1,Math.floor(q*x[2].length/plen(i)))])+'…';if(r.dataset.q!==t){r.dataset.q=t;$$('qp'+i).innerHTML='<em>'+X(t)+'</em>'}});
   for(let i=1;i<pins.length;i++)$$('pin'+i).classList.toggle('in',k>=1);
@@ -1804,6 +1818,8 @@ function vScan(){let LV=LIVE&&!D?LIVE:null;
   if(LV){const el=(Date.now()-LV.t0)/1000,w=LSTEP.reduce((a,x,i)=>a+(LV.ok.has(i)?x[1]:0),0),cw=(LSTEP[LV.cur]||[0,0])[1],into=Math.min(cw*.9,Math.max(0,(Date.now()-LV.tc)/1000));
    pct=done?100:Math.min(99,Math.round((w+into)/LTOTAL*100));const left=Math.max(10,Math.round(Math.max(LTOTAL-el,LTOTAL*(1-pct/100))/10)*10);
    eta=done?'Ready':'Step '+(k+1)+' of '+PH.length+' · about '+(left>=90?Math.round(left/60)+' min':left+'s')+' left'}
+  else if(P){const f=P.ana!=null?Math.min(1,(Date.now()-P.ana)/PRES_MS):0;pct=done?100:P.ana!=null?Math.min(99,Math.round(P.pct0+(100-P.pct0)*f)):Math.min(90,Math.round(Math.min(PH.length,k+q/plen(k))/PH.length*100));
+   eta=done?'Ready':P.ana!=null?'Analyzing your results · about '+Math.max(1,Math.ceil((PRES_MS-(Date.now()-P.ana))/1000))+'s left':'Step '+(k+1)+' of '+PH.length}
   else{pct=Math.round(Math.min(PH.length,k+(done?0:q/plen(k)))/PH.length*100);eta=done?'Ready':'Step '+(k+1)+' of '+PH.length+' · about '+Math.max(1,Math.round(((PH.length-k)*plen(k)-q)*1.25))+'s left'}
   $$('pbar').style.width=pct+'%';$$('pct').textContent=pct+'%';$$('eta').textContent=eta;drawQ(done);
   const t=$$('ctl-t');if(t){t.textContent=paused?'▶':'⏸';t.setAttribute('aria-label',paused?'Play':'Pause')}}
@@ -1862,10 +1878,18 @@ function vScan(){let LV=LIVE&&!D?LIVE:null;
   card.addEventListener('input',e=>{if(e.target.id==='q-other')sel=e.target.value.trim()?[e.target.value.trim()]:[];if(e.target.id==='q-num'){e.target.value=e.target.value.replace(/\D/g,'');card.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed','false'))}ready()});
   card.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){const g=card.querySelector('.qgo:not([disabled])');if(g){e.preventDefault();g.click()}}})}
  STAGE.onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=b.dataset.c;if(c==='t')paused=!paused;else{paused=true;q=0;$$('feed').textContent='';k=c==='p'?Math.max(0,k-1):Math.min(PH.length,k+1)}update()};
- if(RM||(!LV&&SCANNED.has(SLUG)))k=PH.length;update();requestAnimationFrame(()=>requestAnimationFrame(()=>STAGE.querySelector('.scan4').classList.add('ready-in')));clearInterval(scanTimer);
+ if(P){k=P.k;q=P.q}else if(RM||(!LV&&SCANNED.has(SLUG)))k=PH.length;update();requestAnimationFrame(()=>requestAnimationFrame(()=>STAGE.querySelector('.scan4').classList.add('ready-in')));clearInterval(scanTimer);
  scanTimer=setInterval(()=>{if(cur!=='scan'){clearInterval(scanTimer);return}
   if(LV){q=(q+1)%999;if((q%2===0||LV.queue.length>3)&&LV.queue.length)addFinding(LV.queue.shift());update();return}
-  if(paused||k>=PH.length)return;q++;const FL=FIND[k]||[];const j=q===1?0:q===3?1:-1;if(j>=0&&FL[j])addFinding(FL[j]);if(q>=plen(k)){q=0;k++}update()},1250)}
+  if(P){presTick();return}
+  if(paused||k>=PH.length)return;q++;const FL=FIND[k]||[];const j=q===1?0:q===3?1:-1;if(j>=0&&FL[j])addFinding(FL[j]);if(q>=plen(k)){q=0;k++}update()},P?500:1250);
+ /* presenting: walk the steps at the demo's pace, hold on the last one while questions remain, then 15 seconds of analyzing */
+ function presTick(){const step=()=>{const FL=FIND[k]||[];const j=q===1?0:q===3?1:-1;if(j>=0&&FL[j])addFinding(FL[j])};
+  if(P.ana==null){if(!qNext(false)){P.ana=Date.now();P.k0=k+q/plen(k);P.pct0=Math.min(90,Math.round(P.k0/PH.length*100))}
+   else{P.tick=(P.tick||0)+1;if(P.tick%3===0){if(k<PH.length-1){q++;step();if(q>=plen(k)){q=0;k++}}else{q=(q+1)%plen(k)}}}}
+  if(P.ana!=null){const f=Math.min(1,(Date.now()-P.ana)/PRES_MS),pos=P.k0+(PH.length-P.k0)*f,nk=Math.floor(pos);
+   if(nk>k){k=nk;q=0;if(k<PH.length)step()}else q=Math.floor((pos-k)*plen(k));if(f>=1){k=PH.length;P.done=true;clearInterval(scanTimer)}}
+  P.k=k;P.q=q;update()}}
 let wasMob=MOB();addEventListener('resize',()=>{const m=MOB();if(m!==wasMob){wasMob=m;if(D||LIVE)render()}});
 
 /* ---------- SCORE ---------- */
@@ -1903,7 +1927,7 @@ const better=(m,a,b)=>m.low?a<b:a>b;
 function ckGap(c){let g=0;(AUD[c.c]||[]).forEach(m=>{const v=m.v||[];if(v[0]==null)return;const r=v.slice(1).filter(x=>x!=null);if(!r.length)return;
  if(m.t==='bool'){if(!v[0]&&r.some(Boolean))g=Math.max(g,1);return}if(m.t!=='num')return;
  const best=m.low?Math.min(...r):Math.max(...r);if(!better(m,best,v[0]))return;g=Math.max(g,Math.min(1,m.low?(v[0]-best)/(v[0]||1):(best-v[0])/Math.max(v[0],1)))});return g}
-function sumFixes(){return CK.map((c,i)=>({c,i,s:stName(c.st),g:ckGap(c)})).filter(x=>x.s!=='p')
+function sumFixes(){return CK.map((c,i)=>({c,i,s:stName(c.st),g:ckGap(c)})).filter(x=>x.s!=='p'&&x.s!=='u')
  .sort((a,b)=>((a.s==='f'?0:1)-(b.s==='f'?0:1))||(b.g-a.g)||((SPRIO.indexOf(a.c.c)+99)%99-(SPRIO.indexOf(b.c.c)+99)%99))}
 /* what they already lead on: measures where they beat every rival nearby, then passed checks */
 function sumAhead(){const L=[];Object.keys(AUD).forEach(c=>{if(c==='AI monitoring')return;(AUD[c]||[]).forEach(m=>{const v=m.v||[];if(m.t!=='num'||v[0]==null)return;const r=v.slice(1).filter(x=>x!=null);if(!r.length)return;
@@ -1953,7 +1977,7 @@ function vSum(){const sc=D.score,noun=qnoun(),nn=c=>one(fmt(c))?noun:noun+'s',F=
  STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div><div class="kick">Executive summary · '+X(B.full||ME)+(ANS_AID||QP.get('intro')==='1'?' <button type="button" class="lnk lwatch" data-intro>Watch the intro</button>':'')+'</div><div class="ttl">Where you are, what it would take, <em>and what we fix first.</em></div></div><div class="smx">'+K1+K2+K3+'</div></div></div>'}
 STAGE.addEventListener('click',e=>{if(cur!=='prop'||step!==0)return;const v=e.target.closest('[data-sumv]');if(v){ANS.visits=+v.dataset.sumv;QDONE.add('visits');ansSave();render();return}const b=e.target.closest('[data-sumck]');if(!b)return;hubSel=+b.dataset.sumck;hubFound=0;go('checks',1)});
 function vScore(){const sc=D.score,ab=sc.you-sc.avg;const sv=S[0]&&S[0].v||[],last=sv[sv.length-1],first=sv[0],gr=first?Math.round((last/first-1)*100):null;
- const cnt={p:0,w:0,f:0};CK.forEach(c=>cnt[stName(c.st)]++);
+ const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
  const T=[sc.top==null||sc.avg==null?'Your AI score: <em style="white-space:nowrap">'+sc.you+' out of 100</em>':sc.you>sc.top?'Your AI score is '+sc.you+', <em>ahead of every rival nearby.</em>':sc.you===sc.top?'Your AI score is '+sc.you+', <em>level with the top rival nearby.</em>':'Your AI score is '+sc.you+'. <em>The top rival nearby is at '+sc.top+'.</em>',lead1()][step];
  function lead1(){const rv=AIM?AIM.slice(1).filter(v=>v!=null):[];if(!AIM||AIM[0]==null||!rv.length)return 'How you <em>stack up</em>';const me=AIM[0],best=Math.max(...rv);
   const vb=S.slice(1).map(s=>s&&s.v&&s.v[s.v.length-1]).filter(v=>v!=null),g=last==null||!vb.length?'':last>Math.max(...vb)?'You lead on Google too.':last===Math.max(...vb)?'You\'re level on Google.':'A rival out-draws you on Google.';
@@ -2212,19 +2236,23 @@ let FIXILL=null,fixP=null;
 function fixLoad(){if(FIXILL||fixP)return;fixP=fetch('fix-ill.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;FIXILL=j;STAGE.querySelectorAll('.fixill').forEach(e=>{e.innerHTML=j[e.dataset.c]||''})}).catch(()=>{fixP=null})}
 /* replay the drawing every 7 seconds while the Blueprint slide is on screen (redrawing restarts the moving dots too) */
 setInterval(()=>{if(RM||cur!=='checks'||document.visibilityState!=='visible')return;STAGE.querySelectorAll('.fixill').forEach(e=>{if(e.firstChild&&e.getBoundingClientRect().bottom>0&&e.getBoundingClientRect().top<innerHeight)e.innerHTML=e.innerHTML})},7000);
+/* Web management: the address that was tested (the page test's own URL when the scan saved one, else the business's website) */
+function webTested(c,m){if(c.c!=='Web management')return '';const F=(D.found||{})[c.c]||{},u=String((m&&m.url)||F.url||D.site_url||B.site||'').trim();if(!u)return '';
+ const href=/^https?:\/\//i.test(u)?u:'https://'+u,show=u.replace(/^https?:\/\//i,'').replace(/\/$/,'');
+ return '<div class="tested">Website tested: <a href="'+X(href)+'" target="_blank" rel="noopener">'+X(show)+'</a></div>'}
 function hubCard(i,mode){if(mode==='svc')fixLoad();const c=CK[i],st=ST[stName(c.st)],nm=SHORTC[c.c]||c.c,nav='<span class="cnav"><button type="button" class="tbtn" data-d="-1" aria-label="Previous check">←</button><span>'+(i+1)+' / 11</span><button type="button" class="tbtn" data-d="1" aria-label="Next check">→</button></span>';
  if(mode==='svc'){const sv=SVC[i]||[[],''];return '<div class="card dt"><div class="rowx"><span class="kick">What we do · check '+String(i+1).padStart(2,'0')+'</span>'+nav+'</div><div class="ttl" style="font-size:calc(2.5*var(--u))">'+X(nm)+'</div><ul class="svc">'+sv[0].map(x=>'<li>'+X(x)+'</li>').join('')+'</ul><div class="diff"><b>Why it\'s different:</b> '+X(sv[1])+'</div><div class="fixill" data-c="'+X(c.c)+'" aria-hidden="true">'+(FIXILL&&FIXILL[c.c]||'')+'</div></div>'}
  const ms=AUD[c.c]||[],m=ms.find(x=>x.t==='num'&&x.v&&x.v[0]!=null)||ms[0];let hero='',bars='';
  if(m){const v=m.v||[];const nums=v.filter(x=>x!=null&&typeof x==='number');const mx=Math.max(...nums,m.t==='bool'?1:0)||1;
-  hero='<div class="hero"><div class="big" style="color:'+(st[0]==='Passed'?'var(--ok)':st[0]==='Failed'?'var(--red)':'var(--amber)')+'">'+fmtM(m,v[0])+'</div><div class="cap">'+X(m.m)+'</div></div>';
+  hero=v[0]==null?'<div class="hero nm"><div class="big">Not measured</div><div class="cap">'+X(m.m)+'</div></div>':'<div class="hero"><div class="big" style="color:'+(st[0]==='Passed'?'var(--ok)':st[0]==='Failed'?'var(--red)':st[0]==='Not scored'?'var(--muted)':'var(--amber)')+'">'+fmtM(m,v[0])+'</div><div class="cap">'+X(m.m)+'</div></div>';
   const lead0=st[0]!=='Passed'&&m.t==='num'&&v[0]!=null&&v.slice(1).some(x=>x!=null)&&v.slice(1).every(x=>x==null||(m.low?x>=v[0]:x<=v[0]));
-  bars=!v.slice(1).some(x=>x!=null)?'':'<div class="lbl" style="margin-top:calc(.4*var(--u))">You vs. '+cmpN()+(m.low?' · lower is better':'')+(lead0?' · nobody nearby does better yet, so the first to fix it gets the edge':'')+'</div><div class="bars">'+v.map((x,k)=>x==null?'':'<div class="'+(k?'':'me s-'+stName(c.st))+'"><span>'+X(WHO[k]||'')+'</span><u><i style="width:'+(m.t==='bool'?(x?100:4):Math.max(3,x/mx*100))+'%"></i></u><b>'+fmtM(m,x)+'</b></div>').join('')+'</div>'}
+  bars=!v.slice(1).some(x=>x!=null)?'':'<div class="lbl" style="margin-top:calc(.4*var(--u))">You vs. '+cmpN()+(m.low?' · lower is better':'')+(lead0?' · nobody nearby does better yet, so the first to fix it gets the edge':'')+'</div><div class="bars">'+v.map((x,k)=>x==null?(k?'':'<div class="me nm"><span>'+X(WHO[0]||'')+'</span><u></u><b>–</b></div>'):'<div class="'+(k?'':'me s-'+stName(c.st))+'"><span>'+X(WHO[k]||'')+'</span><u><i style="width:'+(m.t==='bool'?(x?100:4):Math.max(3,x/mx*100))+'%"></i></u><b>'+fmtM(m,x)+'</b></div>').join('')+'</div>'}
  const F=(D.found||{})[c.c],nf=F&&F.r?F.r.length:0,tg=nf?'<div class="hfv" role="tablist"><button type="button" role="tab" data-hf="0" class="'+(hubFound?'':'on')+'" aria-selected="'+!hubFound+'">Summary</button><button type="button" role="tab" data-hf="1" class="'+(hubFound?'on':'')+'" aria-selected="'+!!hubFound+'">What we found · '+nf+'</button></div>':'';
- return '<div class="card dt"><div class="rowx"><span class="kick">Check '+String(i+1).padStart(2,'0')+'</span><span class="pill '+st[1]+'">'+st[0]+'</span>'+nav+'</div><div class="ttl" style="font-size:calc(2.3*var(--u))">'+(c.c==='Google profile'&&(B.addr||B.full)?'<button type="button" class="gplink" data-gp title="See your Google profile">'+X(nm)+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':X(nm))+'</div>'+tg+(hubFound&&nf?'<div class="fwrap">'+foundHTML(c)+'</div>':hero+'<div class="say">'+X(c.i)+'</div>'+bars)+'</div>'}
+ return '<div class="card dt"><div class="rowx"><span class="kick">Check '+String(i+1).padStart(2,'0')+'</span><span class="pill '+st[1]+'">'+st[0]+'</span>'+nav+'</div><div class="ttl" style="font-size:calc(2.3*var(--u))">'+(c.c==='Google profile'&&(B.addr||B.full)?'<button type="button" class="gplink" data-gp title="See your Google profile">'+X(nm)+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':X(nm))+'</div>'+tg+(hubFound&&nf?'<div class="fwrap">'+foundHTML(c)+'</div>':hero+webTested(c,m)+'<div class="say">'+X(c.i)+'</div>'+bars)+'</div>'}
 let WMODE=null; /* the wheel's last mode: switching between What we do (blue) and Your results (red, amber, green) animates the color change */
-function vChecks(){const mode=step===0?'svc':'status';const flip=WMODE&&WMODE!==mode;WMODE=mode;const cnt={p:0,w:0,f:0};CK.forEach(c=>cnt[stName(c.st)]++);
+function vChecks(){const mode=step===0?'svc':'status';const flip=WMODE&&WMODE!==mode;WMODE=mode;const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
  STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:calc(2*var(--u))"><div><div class="kick">'+(mode==='status'?'How we analyze your business':'What makes us different')+'</div><div class="ttl">'+(mode==='status'?'The 11 things AI checks, <em>and how you did</em>':'One Blueprint. <em>Powering all 11.</em>')+'</div></div>'+
- '<div class="col" style="align-items:flex-end;gap:calc(.6*var(--u))"><div class="tabs" role="tablist"><button type="button" role="tab" class="'+(mode==='svc'?'on':'')+'" data-step-set="0" aria-selected="'+(mode==='svc')+'">1 · What we do</button><button type="button" role="tab" class="'+(mode==='status'?'on':'')+'" data-step-set="1" aria-selected="'+(mode==='status')+'">2 · Your results</button></div>'+(mode==='status'?'<div class="chips"><span class="pill p-p">'+cnt.p+' passed</span><span class="pill p-w">'+cnt.w+' need work</span><span class="pill p-f">'+cnt.f+' failed</span></div>':'<div class="hint">Next: see how you did on each →</div>')+'</div></div>'+
+ '<div class="col" style="align-items:flex-end;gap:calc(.6*var(--u))"><div class="tabs" role="tablist"><button type="button" role="tab" class="'+(mode==='svc'?'on':'')+'" data-step-set="0" aria-selected="'+(mode==='svc')+'">1 · What we do</button><button type="button" role="tab" class="'+(mode==='status'?'on':'')+'" data-step-set="1" aria-selected="'+(mode==='status')+'">2 · Your results</button></div>'+(mode==='status'?'<div class="chips"><span class="pill p-p">'+cnt.p+' passed</span><span class="pill p-w">'+cnt.w+' need work</span><span class="pill p-f">'+cnt.f+' failed</span>'+(cnt.u?'<span class="pill p-u">'+cnt.u+' not scored</span>':'')+'</div>':'<div class="hint">Next: see how you did on each →</div>')+'</div></div>'+
  '<div class="hub"><div class="card" style="display:grid;place-items:center;padding:calc(.4*var(--u))">'+wheel(mode,hubSel,flip)+'</div>'+hubCard(hubSel,mode)+'</div></div></div>'}
 STAGE.addEventListener('click',e=>{const pt=e.target.closest('.ptabs [data-step-set],.pnext [data-step-set]');if(pt&&cur==='plan'){step=+pt.dataset.stepSet;render();return}});
 STAGE.addEventListener('click',e=>{if(cur!=='checks')return;const n=e.target.closest('.nd'),t=e.target.closest('[data-step-set]'),b=e.target.closest('.tbtn'),hf=e.target.closest('[data-hf]');
@@ -2318,7 +2346,7 @@ function vPlan(){if(step===1)return vPlanCompare();if(step===2)return vPlan12();
  '<div class="pnext">'+pnextCards()+'</div></div></div>'+ckHTML()}
 /* the proposal: one page to decide on, or to talk over first; payment only when they choose it */
 function vProp(){if(step===0)return vSum();const sc=D.score;const tally={};CRN.concat(NB).forEach(r=>(r.c||[]).forEach(n=>{if(!nameIsMe(n))tally[n]=(tally[n]||0)+1}));
- const tp=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0],rival=ANS.rival||(tp&&tp[0]);const cnt={p:0,w:0,f:0};CK.forEach(c=>cnt[stName(c.st)]++);
+ const tp=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0],rival=ANS.rival||(tp&&tp[0]);const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
  const VL=D.vol_loc&&D.vol_loc.level,ok$=price!=null&&TOTAL&&VL!=='country',full=ok$?TOTAL*0.023*price:null,stake=ok$&&SHARE!=null?full*(1-SHARE):null;
  const row=(k,v,sm)=>'<div class="prr"><span>'+k+'</span><b>'+v+'</b>'+(sm?'<small>'+sm+'</small>':'')+'</div>';
  const BEV=beText();
@@ -2329,7 +2357,7 @@ function vProp(){if(step===0)return vSum();const sc=D.score;const tally={};CRN.c
   row('AI score','<em style="color:'+(sc.you>=70?'var(--ok)':sc.you>=40?'var(--warn)':'var(--red)')+'">'+sc.you+'</em><small> / 100</small>',sc.avg!=null?'Area average '+sc.avg+' · top nearby '+sc.top:'')+
   (AIT&&!rival&&!(ANS.newpm!=null||ANS.source||ANS.mspend!=null)?row('AI answers that name you',AIT.n+'<small> of '+AIT.m+'</small>','Everyday searches, AI assistants only'):'')+
   (rival?row(ANS.rival?'Who you lose '+qnoun()+'s to <span class="fromu">From you</span>':'Named most when AI skips you',X(rival),''):'')+
-  row('The 11 checks','<em style="color:var(--ok)">'+cnt.p+'</em><small> passed · </small><em style="color:var(--warn)">'+cnt.w+'</em><small> need work · </small><em style="color:var(--red)">'+cnt.f+'</em><small> failed</small>','')+
+  row('The 11 checks','<em style="color:var(--ok)">'+cnt.p+'</em><small> passed · </small><em style="color:var(--warn)">'+cnt.w+'</em><small> need work · </small><em style="color:var(--red)">'+cnt.f+'</em><small> failed</small>'+(cnt.u?'<small> · </small><em style="color:#8C94A3">'+cnt.u+'</em><small> not scored</small>':''),'')+
   (ANS.newpm!=null||ANS.source||ANS.mspend!=null?'<div class="prr prtold"><span>What you told us <span class="fromu">From you</span></span><ul>'+(ANS.newpm!=null?'<li><b>'+X(ansText('newpm')).replace(/^\w/,c=>c.toUpperCase())+'</b> new '+qnoun()+'s a month</li>':'')+(ANS.source?'<li>Most find you through <b>'+X(ansText('source'))+'</b></li>':'')+(ANS.mspend!=null?'<li>'+(ANS.mspend===0?'<b>Nothing</b> on marketing now':'<b>'+X(ansLabel('mspend'))+'</b> a month on marketing now')+'</li>':'')+'</ul></div>':'')+
   (stake>0?row('Going to others each month','$'+fmt(stake),'Estimated from your searches and average spend'+(ANS.spend?' (from you)':'')):'')+
   row('Worst case','Billing stops at day 90','If AI isn\'t naming you by then, and we keep working')+'</div>';
@@ -2535,7 +2563,7 @@ function introData(j){const sc=D.score,E=engs().filter(e=>e[0]!==0),SN={'Google 
  const miss=rows.filter(r=>!r[1].some(Boolean)),mi=miss.find(r=>r[2].length);
  const ms=momStats(),hk=ms?WHO.map((_,k)=>k).slice(1).find(k=>ms.st[k]&&ms.st[k].lab==='hot'&&ms.st[k].L&&ms.st[k].last>ms.st[k].prev):null;
  const riv=AIM?WHO.map((n,k)=>({n:k?n:'You',v:AIM[k],me:!k,hot:k===hk})).filter(r=>r.v!=null).sort((a,b)=>b.v-a.v).slice(0,4):[];
- const cnt={p:0,w:0,f:0};CK.forEach(c=>cnt[stName(c.st)]++);
+ const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
  const VL=D.vol_loc&&D.vol_loc.level,lostC=TOTAL&&VL!=='country'&&SHARE!=null?TOTAL*0.023*(1-SHARE):null,VO=vopt(),sv=ANS.visits>0?ANS.visits:VO[1][0];
  const be=price!=null?Math.ceil(planPrice()/(price*sv)):null,lost=lostC!=null?Math.round(lostC):null;
  return {name:B.full||ME,town:String(B.city||'').split(',')[0],q,eng:E.map(e=>SN[e[3]]||e[3]),eclr:E.map(e=>e[2]),date:introDate(j),sc,riv,hot:hk!=null?{n:WHO[hk],now:ms.st[hk].last,before:ms.st[hk].prev,from:ms.from}:null,
@@ -2546,7 +2574,7 @@ function introGauge(A){const cx=110,cy=112,R=88,pt=(v,r)=>{const a=Math.PI*(1-Ma
  const near=A.sc.avg!=null&&A.sc.top!=null&&Math.abs(A.sc.top-A.sc.avg)<9;
  return '<svg class="lgz" viewBox="0 -10 220 132" aria-hidden="true"><path d="M22 112 A88 88 0 0 1 198 112" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="15" stroke-linecap="round"/>'+(A.sc.you>0?'<path class="arc" d="M22 112 A88 88 0 0 1 '+e[0].toFixed(1)+' '+e[1].toFixed(1)+'" fill="none" stroke="'+(A.sc.you>=70?'#2FBF85':A.sc.you>=40?'#E3A93B':'#FF5A3C')+'" stroke-width="15" stroke-linecap="round" pathLength="100"/>':'')+
   mk(A.sc.avg,'rgba(255,255,255,.7)','avg '+A.sc.avg,near?-10:0)+(A.sc.top!=null&&A.sc.top!==A.sc.you?mk(A.sc.top,'#FF8A70','top '+A.sc.top,near?10:8):'')+'<text x="110" y="102" text-anchor="middle" fill="#fff" font-size="38" font-weight="600">'+A.sc.you+'</text></svg>'}
-function introWheel(A){const C={p:'#2FBF85',w:'#E3A93B',f:'#FF5A3C'},n=A.checks.length;return '<svg class="lwh" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="120" cy="120" r="34" fill="rgba(111,143,239,.25)"/><text x="120" y="117" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">YOUR</text><text x="120" y="131" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">BLUEPRINT</text>'+
+function introWheel(A){const C={p:'#2FBF85',w:'#E3A93B',f:'#FF5A3C',u:'#8C94A3'},n=A.checks.length;return '<svg class="lwh" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="120" cy="120" r="34" fill="rgba(111,143,239,.25)"/><text x="120" y="117" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">YOUR</text><text x="120" y="131" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">BLUEPRINT</text>'+
  A.checks.map((s,k)=>{const a=-Math.PI/2+k*2*Math.PI/n,x=120+84*Math.cos(a),y=120+84*Math.sin(a);return '<circle class="nd" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="12" style="--c:'+C[s]+';animation-delay:'+(.6+k*.12)+'s"/><text x="'+x.toFixed(1)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="middle" fill="#0B1A2E" font-size="9.5" font-weight="700">'+(k+1)+'</text>'}).join('')+'</svg>'}
 function introScenes(A,ph){const S=[],nn=c=>one(String(c))?A.noun:A.noun+'s',list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
  S.push(()=>'<div class="lk rise">Your AI visibility audit is ready</div><h2 class="lh rise" style="animation-delay:.08s">'+X(A.name)+'</h2>'+
@@ -2562,9 +2590,9 @@ function introScenes(A,ph){const S=[],nn=c=>one(String(c))?A.noun:A.noun+'s',lis
   (A.miss.length?'<p class="ls rise" style="animation-delay:.2s">No AI assistant named you for '+X(list(A.miss.slice(0,3)))+'.'+(A.mi?' For '+X(A.mi.q)+' it named '+X(list(A.mi.c.slice(0,3)))+'.':'')+'</p>':'')+'</div>'+
   '<div class="lviz rise" style="animation-delay:.3s"><div class="lgrid" style="--n:'+A.eng.length+'"><span></span>'+A.eng.map(n=>'<em>'+X(n)+'</em>').join('')+
   A.rows.map((r,i)=>'<span>'+X(r[0])+'</span>'+r[1].map((v,j)=>'<i class="'+(v?'y':'n')+'" style="animation-delay:'+(.6+i*.12+j*.05)+'s"></i>').join('')).join('')+'</div><div class="llg"><span><i class="y"></i>Named you</span><span><i class="n"></i>Named someone else</span></div></div></div>');
- if(A.checks.length)parts.push(k=>'<div class="ltwo"><div class="lcol"><div class="lk rise">'+k+' · The 11 checks</div><h2 class="lh rise" style="animation-delay:.08s">'+(A.cnt.f?A.cnt.f+(A.cnt.f===1?' check':' checks')+' failed.'+(A.cnt.w?' <em>'+A.cnt.w+' need work.</em>':''):A.cnt.w?A.cnt.w+(A.cnt.w===1?' check needs':' checks need')+' work.':'All 11 checks passed.')+'</h2>'+
+ if(A.checks.length)parts.push(k=>'<div class="ltwo"><div class="lcol"><div class="lk rise">'+k+' · The 11 checks</div><h2 class="lh rise" style="animation-delay:.08s">'+(A.cnt.f?A.cnt.f+(A.cnt.f===1?' check':' checks')+' failed.'+(A.cnt.w?' <em>'+A.cnt.w+' need work.</em>':''):A.cnt.w?A.cnt.w+(A.cnt.w===1?' check needs':' checks need')+' work.':A.cnt.u?'Every check we could score passed.':'All 11 checks passed.')+'</h2>'+
   '<p class="ls rise" style="animation-delay:.2s">We checked the 11 things AI reads before it recommends a business.'+(A.failed.length?' Failed: '+X(list(A.failed))+'.':'')+'</p>'+
-  '<div class="lchips rise" style="animation-delay:.35s"><span class="p">'+A.cnt.p+' passed</span><span class="w">'+A.cnt.w+' need work</span><span class="f">'+A.cnt.f+' failed</span></div></div><div class="lviz rise" style="animation-delay:.3s">'+introWheel(A)+'</div></div>');
+  '<div class="lchips rise" style="animation-delay:.35s"><span class="p">'+A.cnt.p+' passed</span><span class="w">'+A.cnt.w+' need work</span><span class="f">'+A.cnt.f+' failed</span>'+(A.cnt.u?'<span class="u">'+A.cnt.u+' not scored</span>':'')+'</div></div><div class="lviz rise" style="animation-delay:.3s">'+introWheel(A)+'</div></div>');
  if(A.first.length)parts.push(k=>{const win=A.be!=null&&A.lost!=null&&A.lost>=1&&A.be<=A.lost,sh=win?Math.min(A.lost,12):0;
   return '<div class="ltwo"><div class="lcol"><div class="lk rise">'+k+' · Your plan</div><h2 class="lh rise" style="animation-delay:.08s">'+(win?'Win back '+A.be+' of the '+A.lost+' <em>and it pays for itself.</em>':'We start with '+X(A.first[0])+'.')+'</h2>'+
   '<p class="ls rise" style="animation-delay:.2s">'+(win?'AI sends '+A.lost+' new '+nn(A.lost)+' a month to others. At $'+fmt(A.fy)+' each in their first year, '+A.be+' cover the $'+fmt(planPrice())+' plan. ':'')+'We start with '+X(list(A.first))+'.</p></div>'+
@@ -2579,25 +2607,26 @@ function introScenes(A,ph){const S=[],nn=c=>one(String(c))?A.noun:A.noun+'s',lis
   '<div class="lgo rise" style="animation-delay:.3s"><button type="button" class="p" data-lgo="score">See your results →</button><button type="button" class="g" data-lgo="sum">See the summary first</button></div>'+
   '<div class="lsv rise" style="animation-delay:.45s"><i></i>Your audit stays at this link, so you can come back to it or share it.</div>');
  return S}
-function introOpen(j){if(document.querySelector('.lintro'))return;const ph=MOB(),A=introData(j),SC=introScenes(A,ph),n=SC.length,DUR=SC.map((_,i)=>i===n-1?0:i===0?5200:i>=n-2?6000:6800);
+function introOpen(j){if(document.querySelector('.lintro'))return;const ph=MOB(),A=introData(j),SC=introScenes(A,ph),n=SC.length;
+ /* each scene waits for the viewer: Next (or a tap on the right, a swipe, the arrow keys) moves on, Back returns */
  const w=document.createElement('div');w.className='lintro'+(ph?' mob':'');w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','About your audit');
- w.innerHTML='<div class="lwrap"><div class="lic"><div class="lprog">'+SC.map(()=>'<i><b></b></i>').join('')+'</div><div class="ltop"><span class="llogo">'+LOGO+'Local AI Registry</span><button type="button" class="lskip">Skip</button></div><div class="lscene"></div><div class="ltap" aria-hidden="true"><span data-d="-1"></span><span data-d="1"></span></div></div></div>';
+ w.innerHTML='<div class="lwrap"><div class="lic"><div class="lprog">'+SC.map(()=>'<i><b></b></i>').join('')+'</div><div class="ltop"><span class="llogo">'+LOGO+'Local AI Registry</span><button type="button" class="lskip">Skip intro</button></div><div class="lscene"></div><div class="ltap" aria-hidden="true"><span data-d="-1"></span><span data-d="1"></span></div>'+
+  '<div class="lfoot"><button type="button" class="lback" data-d="-1">‹ Back</button><span class="lcount"></span><button type="button" class="lnext" data-d="1">Next ›</button></div></div></div>';
  document.body.appendChild(w);document.documentElement.classList.add('lion');const prevF=document.activeElement;
- const ic=w.querySelector('.lic'),sc=w.querySelector('.lscene'),bars=[...w.querySelectorAll('.lprog i')];let i=0,t=null,left=0,t0=0,held=false;
- const show=k=>{i=Math.max(0,Math.min(n-1,k));clearTimeout(t);sc.innerHTML=SC[i]();sc.className='lscene s'+i;held=false;ic.classList.remove('paused');
-  bars.forEach((b,x)=>{b.className=x<i?'done':''});const d=DUR[i];requestAnimationFrame(()=>{bars[i].style.setProperty('--dur',d+'ms');bars[i].className=d?'on':'done'});
-  w.querySelector('.ltap').hidden=i===n-1;if(d){left=d;t0=Date.now();t=setTimeout(()=>show(i+1),d)}else{const b=sc.querySelector('[data-lgo]');b&&b.focus({preventScroll:true})}};
- const close=to=>{clearTimeout(t);document.removeEventListener('keydown',key,true);w.classList.add('out');setTimeout(()=>w.remove(),250);document.documentElement.classList.remove('lion');
+ const ic=w.querySelector('.lic'),sc=w.querySelector('.lscene'),bars=[...w.querySelectorAll('.lprog i')],nx=w.querySelector('.lnext'),bk=w.querySelector('.lback'),ct=w.querySelector('.lcount');let i=0;
+ const show=k=>{i=Math.max(0,Math.min(n-1,k));sc.innerHTML=SC[i]();sc.className='lscene s'+i;bars.forEach((b,x)=>{b.className=x<=i?'done':''});
+  const last=i===n-1;w.querySelector('.ltap').hidden=last;nx.hidden=last;bk.style.visibility=i?'visible':'hidden';ct.textContent=(i+1)+' of '+n;
+  if(last){const b=sc.querySelector('[data-lgo]');b&&b.focus({preventScroll:true})}else nx.focus({preventScroll:true})};
+ const close=to=>{document.removeEventListener('keydown',key,true);w.classList.add('out');setTimeout(()=>w.remove(),250);document.documentElement.classList.remove('lion');
   if(to==='score')go('score');else if(to==='sum')go('prop',0);else if(prevF&&document.contains(prevF))prevF.focus()};
- const pause=()=>{if(!DUR[i]||held)return;held=true;clearTimeout(t);left-=Date.now()-t0;ic.classList.add('paused')};
- const resume=()=>{if(!held)return;held=false;ic.classList.remove('paused');t0=Date.now();t=setTimeout(()=>show(i+1),Math.max(300,left))};
  const key=e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();e.stopPropagation();show(i+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();e.stopPropagation();show(i-1)}else if(e.key==='Escape'){e.stopPropagation();close()}else if(/^[0-9]$/.test(e.key))e.stopPropagation()};
  document.addEventListener('keydown',key,true);
- let x0=null,moved=false,down=0;
- ic.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;moved=false;down=Date.now();pause()});
+ let x0=null,moved=false;
+ ic.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;moved=false});
  ic.addEventListener('pointermove',e=>{if(x0!=null&&Math.abs(e.clientX-x0)>24)moved=true});
- ic.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,long=Date.now()-down>350;x0=null;if(moved&&Math.abs(dx)>40){show(i+(dx<0?1:-1));return}if(long){resume();return}const tp=e.target.closest('[data-d]');if(tp){show(i+ +tp.dataset.d);return}resume()});
- ic.addEventListener('pointercancel',()=>{x0=null;resume()});
+ ic.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(moved&&Math.abs(dx)>40){show(i+(dx<0?1:-1));return}const tp=e.target.closest('.ltap [data-d]');if(tp)show(i+ +tp.dataset.d)});
+ ic.addEventListener('pointercancel',()=>{x0=null});
+ w.querySelector('.lfoot').addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d)show(i+ +d.dataset.d)});
  w.querySelector('.lskip').addEventListener('click',()=>close());w.addEventListener('click',e=>{const g=e.target.closest('[data-lgo]');if(g)close(g.dataset.lgo)});
  show(0)}
 let INTRO_J=null;
