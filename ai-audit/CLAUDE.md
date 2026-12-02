@@ -2,10 +2,10 @@
 
 Live at https://audit.localairegistry.com/ai-audit/ (search box loads any business in it).
 This is the sales-call version: a light, 16:9 screen-share flow for walking a prospect through the audit on a call:
-Find → Scan → Score (2 steps) → Rivals → Ask AI (2 steps) → 11 checks (What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (3 steps) → Worth it? → Proposal.
+Find → Scan → Summary → Score (2 steps) → Rivals → Ask AI (2 steps) → 11 checks (What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (3 steps) → Worth it? → Proposal.
 The order follows the owner's questions: am I winning, is my rival moving, what do customers see, what's wrong, has it worked, what does it cost, will it pay.
 Worth it? comes right after the price: every plan page links to it ("Will it pay for itself? See the math"), and the plan overview's third card goes there.
-← → keys step through everything; 1 to 9 jump to a chapter; `?b=<slug>#<chapter>` links straight in (chapter ids: score, rival, ask, checks, why, plan, worth, prop).
+← → keys step through everything; 1 to 9 (and 0 for the 10th, Proposal) jump to a chapter; `?b=<slug>#<chapter>` links straight in (chapter ids: sum, score, rival, ask, checks, why, plan, worth, prop).
 The older dark version stays at https://audit.localairegistry.com/ai-audit/classic.html. `v2/index.html` only forwards to the main page.
 
 `index.html`, `classic.html`, `map-bg.html`, `map-light.html`, `three.min.js`, `fix-ill.json` and `sets/` here are BUILT files. Never hand-edit them.
@@ -74,6 +74,14 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   the badge row (their list already says it), and Why us is titled "Our clients' results" (all case studies are medical).
 - Proposal: the rep's send button reads "Email or text this proposal" (it calls `/leads`), so nothing says "rep only" on screen.
 - Area exclusivity is described without a set distance ("one business like yours per area").
+
+## Summary (`vSum()`, executive summary)
+Right after the scan ("See the summary →"), one screen before the details, built only from the audit's own data:
+- Where you stand: AI score, AI answers that name you (`aiTally()`), the 11 checks count, Google rating, What AI sends elsewhere (Worth it? math).
+- What stood out (`sumStood()`), up to 4 each: Working for you / Holding you back, from AI answers, score vs the area, who AI names
+  instead, Google's map top 3, rivals heating up, measures where they lead everyone or trail the best rival by 50% or more, and passed checks.
+- Fix first (`sumFixes()`): the top 4 checks not passed, Failed before Needs work, then the biggest gap to the best rival (`ckGap()`),
+  then `SPRIO` as a tie-break. Tapping one opens it in the 11 checks' Your results.
 
 ## One count of "AI answers that name you"
 `aiTally()`: AI assistants only (not the Google search column) on everyday searches (not searches for the business's own name).
