@@ -2346,7 +2346,11 @@ function vPlan(){if(step===1)return vPlanCompare();if(step===2)return vPlan12();
  '<div class="ffb" data-ff hidden>'+FFTERMS+'</div><div class="rowx" style="margin-top:auto;justify-content:space-between;align-items:center"><button type="button" class="btn2" data-ckx="open">Get started →</button>'+promoBox()+'<span style="font-size:calc(1*var(--u));color:var(--blue3)">Multiple locations? Ask about pricing.</span></div></div></div>'+
  '<div class="pnext">'+pnextCards()+'</div></div></div>'+ckHTML()}
 /* the proposal: one page to decide on, or to talk over first; payment only when they choose it */
-function vProp(){if(step===0)return vSum();const sc=D.score;const tally={};CRN.concat(NB).forEach(r=>(r.c||[]).forEach(n=>{if(!nameIsMe(n))tally[n]=(tally[n]||0)+1}));
+/* Share links: /a/<id>/ previews with the practice's name (made by _build/share.py, automatically for new audits).
+   Copy that link once it exists; until then the plain ?audit= link. Checked ahead, so the copy stays inside the tap. */
+const SHOK={};function shareProbe(){const a=new URLSearchParams(location.search).get('audit');if(!a||a in SHOK)return;SHOK[a]=false;
+ fetch('/a/'+encodeURIComponent(a)+'/card.png',{method:'HEAD',cache:'no-store'}).then(r=>{SHOK[a]=r.ok}).catch(()=>{})}
+function vProp(){shareProbe();if(step===0)return vSum();const sc=D.score;const tally={};CRN.concat(NB).forEach(r=>(r.c||[]).forEach(n=>{if(!nameIsMe(n))tally[n]=(tally[n]||0)+1}));
  const tp=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0],rival=ANS.rival||(tp&&tp[0]);const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
  const VL=D.vol_loc&&D.vol_loc.level,ok$=price!=null&&TOTAL&&VL!=='country',full=ok$?TOTAL*0.023*price:null,stake=ok$&&SHARE!=null?full*(1-SHARE):null;
  const row=(k,v,sm)=>'<div class="prr"><span>'+k+'</span><b>'+v+'</b>'+(sm?'<small>'+sm+'</small>':'')+'</div>';
@@ -2374,7 +2378,7 @@ function vProp(){if(step===0)return vSum();const sc=D.score;const tally={};CRN.c
   '<div class="prcta"><a class="btn2 prbook" href="'+X(bookUrl(B.full||ME))+'" target="_blank" rel="noopener">Book a call to talk it over →</a><button type="button" class="prpay" data-ckx="open">Ready to start? Enter payment</button>'+promoBox()+'</div></div>';
  STAGE.innerHTML='<div class="scr">'+top()+'<div class="body" style="gap:calc(1.1*var(--u))"><div class="ttlrow"><div class="ttl">Your proposal, <em>'+X(ME)+'</em></div><div class="prmeta"><span class="hint">'+new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'</span><button type="button" class="lnk prshare">Copy link to this proposal</button>'+(TEAM?'<button type="button" class="lnk prlead">Email or text this proposal</button>':'')+'</div></div>'+
   '<div class="g3 prop">'+A+Bc+Cc+'</div><div class="hint prfoot">No pressure: this proposal stays at this link, so you can share it with your team and decide when you\'re ready.</div></div></div>'+ckHTML()}
-STAGE.addEventListener('click',e=>{const b=e.target.closest('.prshare');if(!b)return;const U0=new URL(location.href);U0.hash='prop';if(promo)U0.searchParams.set('promo',promo.code);else U0.searchParams.delete('promo');const u=U0.toString();const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent='Copy link to this proposal'},1800)};
+STAGE.addEventListener('click',e=>{const b=e.target.closest('.prshare');if(!b)return;const U0=new URL(location.href);U0.hash='prop';if(promo)U0.searchParams.set('promo',promo.code);else U0.searchParams.delete('promo');const sa=U0.searchParams.get('audit');let u=U0.toString();if(sa&&SHOK[sa]){const S=new URL('/a/'+encodeURIComponent(sa)+'/',location.origin);if(promo)S.searchParams.set('promo',promo.code);S.hash='prop';u=S.toString()}const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent='Copy link to this proposal'},1800)};
  (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>done('Link copied ✓')).catch(()=>{prompt('Copy this link:',u);done('Copy link to this proposal')})});
 /* rep only: enroll the prospect in the follow-up emails (and a text, if they agreed) for this audit */
 function leadOpen(){const w=document.createElement('div');w.className='gpx';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','Send follow-ups');
