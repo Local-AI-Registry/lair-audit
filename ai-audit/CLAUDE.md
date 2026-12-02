@@ -2,10 +2,10 @@
 
 Live at https://audit.localairegistry.com/ai-audit/ (search box loads any business in it).
 This is the sales-call version: a light, 16:9 screen-share flow for walking a prospect through the audit on a call:
-Find → Scan → Summary → Score (2 steps) → Rivals → Ask AI (2 steps) → 11 checks (What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (3 steps) → Worth it? → Proposal.
+Find → Scan → Score (2 steps) → Rivals → Ask AI (2 steps) → 11 checks (What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (3 steps) → Worth it? → Proposal (2 steps: the executive summary, then the proposal).
 The order follows the owner's questions: am I winning, is my rival moving, what do customers see, what's wrong, has it worked, what does it cost, will it pay.
 Worth it? comes right after the price: every plan page links to it ("Will it pay for itself? See the math"), and the plan overview's third card goes there.
-← → keys step through everything; 1 to 9 (and 0 for the 10th, Proposal) jump to a chapter; `?b=<slug>#<chapter>` links straight in (chapter ids: sum, score, rival, ask, checks, why, plan, worth, prop).
+← → keys step through everything; 1 to 9 jump to a chapter; `?b=<slug>#<chapter>` links straight in (chapter ids: score, rival, ask, checks, why, plan, worth, prop).
 The older dark version stays at https://audit.localairegistry.com/ai-audit/classic.html. `v2/index.html` only forwards to the main page.
 
 `index.html`, `classic.html`, `map-bg.html`, `map-light.html`, `three.min.js`, `fix-ill.json` and `sets/` here are BUILT files. Never hand-edit them.
@@ -76,13 +76,16 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - Area exclusivity is described without a set distance ("one business like yours per area").
 
 ## Summary (`vSum()`, executive summary)
-Right after the scan ("See the summary →"), one screen before the details, built only from the audit's own data:
-- Where you stand: AI score, AI answers that name you (`aiTally()`), the 11 checks count, Google rating, What AI sends elsewhere (Worth it? math).
-- What stood out (`sumStood()`), up to 4 each: Working for you / Holding you back, from AI answers ("AI names you in n of m" is always
-  under Holding you back, whatever the share), score vs the area, who AI names
-  instead, Google's map top 3, rivals heating up, measures where they lead everyone or trail the best rival by 50% or more, and passed checks.
-- Fix first (`sumFixes()`): the top 4 checks not passed, Failed before Needs work, then the biggest gap to the best rival (`ckGap()`),
-  then `SPRIO` as a tie-break. Tapping one opens it in the 11 checks' Your results.
+Step 1 of the Proposal (`#prop` opens it; Next goes to the proposal itself). Three beats, read left to right, from the audit's own data:
+- 01 Where you are: the AI score on a half gauge with the area average and top rival marked (`sumGauge()`), up to 3 "Already ahead on"
+  chips (measures where they beat every rival, then passed checks: `sumAhead()`), and a rival that is heating up.
+- 02 What it would take: new customers a month AI sends elsewhere (searches a month × 2.3% × the share AI gives someone else), drawn as
+  figures, then one row per return-visit option (`VOPT`, plus their own answer, tagged From you): "A year of them" (12 months of those
+  new customers, each counted for their first year: × average spend × visits a year) and how many new customers a month cover the plan.
+  First-visit dollars alone sit below the plan price, so the year view leads. Annual only: no lifetime value (no sourced retention figure).
+  No local search numbers: what one customer is worth in their first year. No average spend: a link to Worth it?.
+- 03 What we fix first (`sumFixes()`): the top 4 checks not passed, Failed before Needs work, then the biggest gap to the best rival
+  (`ckGap()`), then `SPRIO` as a tie-break; each shows its "you vs. best nearby" measure. Tapping one opens it in the 11 checks' Your results.
 
 ## One count of "AI answers that name you"
 `aiTally()`: AI assistants only (not the Google search column) on everyday searches (not searches for the business's own name).

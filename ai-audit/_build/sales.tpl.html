@@ -1430,7 +1430,7 @@ html,body,#stage{background:#fff}
 .vl.cov2 b{color:var(--ok)}
 .scstop{margin-top:10px;font-size:13px;color:var(--muted)}
 .new .wlink{align-self:flex-start;color:#fff;font-weight:700;font-size:calc(1.02*var(--u));margin:calc(.2*var(--u)) 0 calc(.4*var(--u))}.sub.reuse{font-size:14px;margin-top:6px}
-@media (min-width:761px) and (min-aspect-ratio:4/5) and (min-height:501px){.top{gap:calc(1.1*var(--u))}.top .chap{gap:calc(.12*var(--u))}.top .chap button{padding:calc(.38*var(--u)) calc(.5*var(--u)) calc(.38*var(--u)) calc(.34*var(--u));gap:calc(.36*var(--u));font-size:calc(.94*var(--u))}}
+@media (min-width:761px) and (min-aspect-ratio:4/5) and (min-height:501px){.top .chap button{padding:calc(.38*var(--u)) calc(.7*var(--u)) calc(.38*var(--u)) calc(.38*var(--u));gap:calc(.42*var(--u))}}
 .oldp.sm{font-size:calc(3.4*var(--u))}
 .new .ffb{background:none;padding:0;margin:calc(.4*var(--u)) 0 0;font-size:calc(.95*var(--u));color:#DCE4FF}
 .prcta .pcode{margin-top:calc(.2*var(--u))}
@@ -1447,36 +1447,34 @@ html,body,#stage{background:#fff}
  .chip,.mgc,.wpf,.wrisk,.wcase{font-size:14px}.wcase .g90{margin-left:0}
  .aft,.ffb,.pcode,.prrisk{font-size:13px}.pcin{width:120px;font-size:14px}.pcode .pbtn{font-size:14px}
 }
-/* executive summary (vSum) */
-.smx{grid-template-columns:1fr 1.25fr 1.25fr}
-.smk{gap:0;justify-content:space-between}
-.smr{display:flex;flex-direction:column;padding:calc(.65*var(--u)) 0;border-bottom:1px solid var(--rule)}
-.smr:last-child{border-bottom:0}
-.smr span{font-size:calc(1.05*var(--u));color:var(--muted)}
-.smr b{font:800 calc(2.1*var(--u))/1.1 var(--fu);color:var(--ink)}
-.smr b em{font-style:normal}.smr b small{font:500 calc(1.05*var(--u)) var(--fb);color:var(--muted)}
-.smr>small{font-size:calc(.95*var(--u));color:var(--muted)}
-.smr .lnk{align-self:flex-start;font-size:calc(1*var(--u))}
-.sms{gap:calc(.9*var(--u))}
-.smg ul{margin:calc(.4*var(--u)) 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(.45*var(--u))}
-.smg li{font-size:calc(1.08*var(--u));line-height:1.35;color:var(--body);padding-left:calc(1.1*var(--u));position:relative}
-.smg li:before{content:'';position:absolute;left:0;top:calc(.55*var(--u));width:calc(.4*var(--u));height:calc(.4*var(--u));border-radius:50%;background:var(--grey)}
-.smg li b{color:var(--ink)}.smg .yv{color:var(--muted)}
-.smh{display:flex;align-items:center;gap:calc(.5*var(--u));font:700 calc(1.15*var(--u)) var(--fb);color:var(--ink)}
-.smh i{width:calc(.75*var(--u));height:calc(.75*var(--u));border-radius:50%}
-.smh.ok i,.smg:has(.smh.ok) li:before{background:var(--ok)}.smh.bad i,.smg:has(.smh.bad) li:before{background:var(--red)}
-.smc{display:inline-block;margin-left:calc(.4*var(--u));font:600 calc(.85*var(--u))/1 var(--fb);color:var(--muted);background:var(--bg2,#F2F4F7);border-radius:99px;padding:calc(.25*var(--u)) calc(.55*var(--u));vertical-align:1px;white-space:nowrap}
-.smf ol{margin:0;padding:0;list-style:none;counter-reset:sf;display:flex;flex-direction:column;gap:calc(.45*var(--u))}
-.smf li{counter-increment:sf}
-.smf li button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:calc(2*var(--u)) 1fr;column-gap:calc(.6*var(--u));width:100%;padding:calc(.5*var(--u)) calc(.6*var(--u));border-radius:calc(.8*var(--u))}
-.smf li button:before{content:counter(sf);grid-row:1/4;width:calc(1.8*var(--u));height:calc(1.8*var(--u));border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 calc(.95*var(--u)) var(--fb)}
-.smf li button:hover,.smf li button:focus-visible{background:var(--bg2,#F2F4F7)}
-.smf li button:focus-visible{outline:2px solid var(--blue)}
-.smn{display:flex;align-items:center;gap:calc(.6*var(--u))}.smn b{font:700 calc(1.15*var(--u)) var(--fb);color:var(--ink)}
-.smi{font-size:calc(1*var(--u));line-height:1.35;color:var(--body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:calc(.2*var(--u))}
-.smf li small{font-size:calc(.9*var(--u));color:var(--muted);margin-top:calc(.15*var(--u));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.smnext{align-self:flex-end;white-space:nowrap}
-@media (max-width:760px),(max-aspect-ratio:4/5),(max-height:500px){.smr b{font-size:22px}.smr span,.smg li,.smi{font-size:14px}.smr>small,.smf li small,.smc{font-size:12px}.smh,.smn b{font-size:15px}.smnext{display:none}.smf li button{grid-template-columns:24px 1fr;column-gap:10px;padding:8px 6px}.smf li button:before{width:22px;height:22px;font-size:12px}.smg li:before{top:7px;width:6px;height:6px}.smh i{width:9px;height:9px}}
+/* executive summary (vSum, Proposal step 1) */
+.smx{display:grid;grid-template-columns:1fr 1.05fr 1.1fr;gap:calc(1.3*var(--u));flex:1;min-height:0}
+.smx>.card{padding:calc(1.8*var(--u)) calc(1.9*var(--u));display:flex;flex-direction:column;gap:calc(1*var(--u));min-height:0;overflow:hidden}
+.smh{display:flex;align-items:baseline;gap:calc(.7*var(--u))}.smh b{font:700 calc(.95*var(--u)) var(--fb);color:var(--blue);letter-spacing:.06em}.smh span{font:700 calc(1.35*var(--u)) var(--fb);color:var(--ink)}
+.sgauge{width:100%;max-height:calc(15*var(--u));margin:auto 0}.sgn{font:600 40px var(--fb);fill:var(--ink)}.sgc{font:500 11px var(--fb);fill:#5A647A}.sgl{font:600 10px var(--fb)}
+.smchips{display:flex;flex-wrap:wrap;gap:calc(.5*var(--u))}.smchips span{display:inline-flex;align-items:center;gap:calc(.4*var(--u));padding:calc(.45*var(--u)) calc(.85*var(--u));border-radius:99px;background:var(--ok-t);color:#0B6B4A;font:500 calc(.98*var(--u))/1.25 var(--fb)}
+.smchips span:before{content:"✓";font-weight:800}.smchips b{font-weight:700}
+.smhot{display:flex;align-items:center;gap:calc(.5*var(--u));font-size:calc(1*var(--u));color:var(--body)}.smhot i{width:calc(.7*var(--u));height:calc(.7*var(--u));border-radius:50%;background:var(--coral)}
+.smbig b{font:500 calc(3.3*var(--u))/1 var(--fb);letter-spacing:-.03em;color:var(--ink)}.smbig small{font:500 calc(1.2*var(--u)) var(--fb);color:var(--muted);margin-left:calc(.3*var(--u))}
+.smc2 .sub{font-size:calc(1.02*var(--u));color:var(--muted);margin-top:calc(-.4*var(--u))}
+.smppl{display:flex;flex-wrap:wrap;gap:calc(.55*var(--u));align-items:flex-end}.smppl i{width:calc(1.7*var(--u));height:calc(2.1*var(--u));position:relative;display:block}
+.smppl i:before{content:"";position:absolute;left:25%;top:0;width:50%;height:40%;border-radius:50%;background:#FF8A70}.smppl i:after{content:"";position:absolute;left:4%;bottom:0;width:92%;height:52%;border-radius:calc(.8*var(--u)) calc(.8*var(--u)) calc(.3*var(--u)) calc(.3*var(--u));background:#FF8A70}
+.smppl em{font:700 calc(1*var(--u)) var(--fb);color:#E0553A;font-style:normal}
+.smt{margin-top:auto;border-radius:calc(1*var(--u));background:#F7F8FA;padding:calc(.3*var(--u)) calc(1.1*var(--u))}
+.smr2{display:grid;grid-template-columns:1.3fr 1fr .8fr;align-items:center;gap:calc(.6*var(--u));padding:calc(.65*var(--u)) 0;border-bottom:1px solid var(--rule);font-size:calc(1*var(--u));color:var(--body)}
+.smr2:last-child{border:0}.smr2 b{font:600 calc(1.35*var(--u)) var(--fb);color:var(--ink);text-align:right}.smr2.h{font:600 calc(.85*var(--u)) var(--fb);color:var(--muted)}.smr2.h span+span{text-align:right}
+.smr2.on b{color:var(--blue)}
+.smfoot{font-size:calc(.85*var(--u));line-height:1.4;color:#8C94A3}
+.smfx{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.smfx li{border-bottom:1px solid var(--rule)}.smfx li:last-child{border:0}
+.smfx button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:calc(2.3*var(--u)) 1fr;gap:calc(.9*var(--u));width:100%;padding:calc(.85*var(--u)) calc(.4*var(--u));border-radius:calc(.7*var(--u))}
+.smfx button:hover,.smfx button:focus-visible{background:#F7F8FA}.smfx button:focus-visible{outline:2px solid var(--blue)}
+.smfx i{width:calc(2.1*var(--u));height:calc(2.1*var(--u));border-radius:50%;background:#EEF2FD;color:var(--blue);display:grid;place-items:center;font:700 calc(.95*var(--u)) var(--fb);font-style:normal}
+.smfx b{display:flex;align-items:center;gap:calc(.6*var(--u));flex-wrap:wrap;font:700 calc(1.15*var(--u)) var(--fb);color:var(--ink)}
+.smfx b+span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:calc(.98*var(--u));line-height:1.35;color:var(--body);margin-top:calc(.25*var(--u))}
+.smfx b+span b{display:inline;font:inherit;font-weight:700}
+@media (max-width:760px),(max-aspect-ratio:4/5),(max-height:500px){.smx{grid-template-columns:1fr;flex:none}.smx>.card{padding:20px;gap:12px;overflow:visible}.smh b{font-size:12px}.smh span{font-size:17px}.sgauge{max-height:none;margin:0}
+ .smchips span,.smhot,.smc2 .sub,.smr2,.smfx b+span{font-size:14px}.smbig b{font-size:40px}.smbig small{font-size:15px}.smppl i{width:20px;height:26px}.smr2 b{font-size:17px}.smr2.h{font-size:11.5px}.smfoot{font-size:12px}.smfx b{font-size:15px}.smfx i{width:26px;height:26px;font-size:12px}.smfx button{grid-template-columns:28px 1fr;gap:10px;padding:12px 4px}.smt{margin-top:4px}}
 </style>
 </head>
 <body>
@@ -1578,15 +1576,15 @@ const STAGE=$('#stage');
 
 /* ---------- chapters and routing ---------- */
 /* chapters follow the owner's questions: am I winning? is my rival moving? what do customers see? what's wrong? has it worked? what does it cost, and will it pay? */
-const CH=[['find','Find'],['scan','Scan'],['sum','Summary'],['score','Score'],['rival','Rivals'],['ask','Ask AI'],['checks','11 checks'],['why','Why us'],['plan','Plan'],['worth','Worth it?'],['prop','Proposal']];
-const STEPS={score:2,ask:2,checks:2,plan:3};
+const CH=[['find','Find'],['scan','Scan'],['score','Score'],['rival','Rivals'],['ask','Ask AI'],['checks','11 checks'],['why','Why us'],['plan','Plan'],['worth','Worth it?'],['prop','Proposal']];
+const STEPS={score:2,ask:2,checks:2,plan:3,prop:2};
 let cur='find',step=0;
 function go(id,s){if(!D&&id!=='find'&&!(id==='scan'&&LIVE))id='find';const moved=id!==cur;cur=id;step=s||0;if(moved&&matchMedia(MQ).matches)scrollTo(0,0);if(location.hash.slice(1)!==id){if(moved&&D&&cur!=='find'&&location.hash.length>1&&!go.pop)history.pushState(null,'',location.search+'#'+id);else history.replaceState(null,'',location.search+'#'+id)}render()}
 addEventListener('popstate',()=>{const h=location.hash.slice(1);if(D&&CH.some(c=>c[0]===h)&&h!==cur){go.pop=1;go(h);go.pop=0}});
 function next(){const n=STEPS[cur]||1;if(step<n-1){step++;render();return}const i=CH.findIndex(c=>c[0]===cur);if(i<CH.length-1)go(CH[i+1][0])}
 function prev(){if(step>0){step--;render();return}const i=CH.findIndex(c=>c[0]===cur);if(i>1)go(CH[i-1][0],(STEPS[CH[i-1][0]]||1)-1)}
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='Escape'){const ck=$('#ckx:not([hidden])');if(ck){const c=ck.querySelector('[data-ckx="close"]');c&&c.click();return}const p=$('.pop:not([hidden])');if(p){p.hidden=true;return}}
- if(!D)return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}else if(/^[0-9]$/.test(e.key)){const k=e.key==='0'?10:+e.key;if(CH[k])go(CH[k][0])}});
+ if(!D)return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}else if(/^[1-9]$/.test(e.key)&&CH[+e.key])go(CH[+e.key][0])});
 STAGE.addEventListener('click',e=>{const hm=e.target.closest('[data-home]');if(hm){e.preventDefault();go('find');return}const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}
  const nv=e.target.closest('[data-nav]');if(nv){nv.dataset.nav==='next'?next():prev();return}
  const st=e.target.closest('[data-step]');if(st){const n=STEPS[cur]||1;step=+st.dataset.step<0?Math.max(0,step-1):(step+1)%n;render()}});
@@ -1710,10 +1708,10 @@ function vScan(){let LV=LIVE&&!D?LIVE:null;
   '<div class="feed" id="feed" aria-live="polite"></div><div class="qmap" id="qmap"></div>'+
   '<div class="sp" id="sp"><a class="lg" href="./" data-home>'+LOGO+'Local AI Registry</a><div class="sph"><div class="kick">Building your AI visibility audit</div><div class="spn">'+X(ME)+'</div></div>'+
    '<div class="ph4" id="ph4">'+PH.map((x,i)=>'<div class="p" id="phs'+i+'"><i></i><div><b>'+x[0]+'</b><span>'+x[1]+'</span><div class="quip" id="qp'+i+'"></div></div></div>').join('')+'</div>'+
-   '<div class="ready"><div class="rt">Your audit is ready.</div><div class="sub">We checked 11 things AI looks at before it recommends you.</div><button type="button" class="btn" data-go="sum">See the summary →</button>'+(REUSE&&TEAM&&SCANNED.has(SLUG)?'<div class="sub reuse">Saved audit'+(REUSE.at?' from '+fmtDay(String(REUSE.at).slice(0,10)):'')+', so this didn\'t use a scan. <button type="button" class="lnk" data-fresh>Run a fresh scan</button></div>':'')+'</div>'+
+   '<div class="ready"><div class="rt">Your audit is ready.</div><div class="sub">We checked 11 things AI looks at before it recommends you.</div><button type="button" class="btn" data-go="score">See your score →</button>'+(REUSE&&TEAM&&SCANNED.has(SLUG)?'<div class="sub reuse">Saved audit'+(REUSE.at?' from '+fmtDay(String(REUSE.at).slice(0,10)):'')+', so this didn\'t use a scan. <button type="button" class="lnk" data-fresh>Run a fresh scan</button></div>':'')+'</div>'+
    '<div class="qpanel" id="qpanel"></div><div class="pct"><div class="rowx" style="justify-content:space-between"><b id="pct">0%</b><span class="hint" id="eta"></span></div><div class="pbar"><i id="pbar" style="width:0"></i></div>'+(LV&&TEAM&&!LV.done?'<button type="button" class="lnk scstop" data-scstop>Stop this scan</button>':'')+'</div></div>'+
   (LV||SCANNED.has(SLUG)?'':'<div class="ctl"><button type="button" data-c="p" aria-label="Previous step">‹</button><button type="button" data-c="t" id="ctl-t" aria-label="Pause">⏸</button><button type="button" data-c="n" aria-label="Next step">›</button></div>'+
-  '<button type="button" class="skip" data-go="sum">Skip to results →</button>')+'</div></div>';
+  '<button type="button" class="skip" data-go="score">Skip to results →</button>')+'</div></div>';
  const $$=id=>document.getElementById(id);
  const plen=i=>Math.max(4,PH[Math.min(i,PH.length-1)][2].length);
  function update(){if(LV){k=LV.done?PH.length:LV.k;if(LV.done&&D)LV=null}const done=k>=PH.length;$$('sp').classList.toggle('done',done);const kk=STAGE.querySelector('.sph .kick');if(kk)kk.textContent=done?'Your AI visibility audit':'Building your AI visibility audit';
@@ -1814,11 +1812,12 @@ function popHTML(){const cols=[[0,'Google top 20'],[4,'Google AI Overview'],[1,'
   :(cmpTxt?'<p class="hint">'+cmpTxt+'</p>':''))+lim+'</div>'}
 function lead(){const rows=WHO.map((n,i)=>({n,i,ai:AIM?AIM[i]:null,s:(S[i]||{}).v||[],r:RAT[i],c:REV[i]}));rows.sort((a,b)=>(b.ai??-1)-(a.ai??-1));const mx=Math.max(1,...rows.map(r=>r.ai||0),AIN||0),vm=Math.max(...rows.map(r=>r.s[r.s.length-1]||0),1);
  return '<div class="lead"><div class="h"><span>#</span><span>Business</span><span>AI answers naming them</span><span>'+(MONTHS.length?'Google visits, last '+MONTHS.length+' months':'Google visits a month')+'</span><span>Reviews</span></div>'+rows.map((r,k)=>{const me=r.i===0,last=r.s[r.s.length-1];return '<div class="'+(me?'me':'')+' fade" style="animation-delay:'+(RM?0:k*.12)+'s"><span class="rk">'+(k+1)+'</span><b style="font-size:calc(1.25*var(--u))">'+X(r.n)+(!me&&ANS.rival&&nameMatch(r.n,ANS.rival)?' <span class="fromu">Your pick</span>':'')+'</b><span><b>'+fmt(r.ai)+'</b>'+(AIN?'<small> of '+AIN+'</small>':'')+'<div class="minib"><i style="width:'+((r.ai||0)/mx*100)+'%"></i></div></span><span class="spk">'+(r.s.length?spark(r.s,me?'#FF5A3C':'#6F8FEF'):'')+'<span><b>'+fmtV(last)+'</b><small> /mo</small></span></span><span>'+(r.r!=null?'★ '+(+r.r).toFixed(1):'–')+' <small>· '+fmt(r.c)+'</small></span></div>'}).join('')+'</div>'}
-/* ---------- SUMMARY (executive summary): the whole audit on one screen, before the details ----------
-   Built only from this audit's own data: where they stand (score, AI answers, checks, rating, what AI sends elsewhere),
-   what stood out (good and bad: AI, Google's map top 3, rivals' momentum, and any measure where they lead everyone or
-   trail the best rival by half or more), and the checks to fix first: Failed before Needs work, then the biggest gap
-   to the best rival. Each fix opens that check in the 11 checks. */
+/* ---------- SUMMARY (executive summary): step 1 of the Proposal, three beats read left to right ----------
+   01 Where you are: the AI score on a half gauge (area average and top rival marked) and what they already lead on.
+   02 What it would take: new customers a month AI sends elsewhere, what they're worth over a year (by how often they come back),
+      and how many new customers a month cover the plan. First-visit dollars alone undersell it, so the year view leads.
+   03 What we fix first: the top 4 checks not passed (Failed first, then the biggest gap to the best rival). Tap one for its check.
+   Only this audit's own data and the same math as Worth it? (searches a month x 2.3% x average spend). */
 const SPRIO=['Google profile','Reputation management','Directory listings','Web management','SEO','Independent guides','Independent articles','PR','Video','Photo codifying','AI monitoring'];
 const better=(m,a,b)=>m.low?a<b:a>b;
 function ckGap(c){let g=0;(AUD[c.c]||[]).forEach(m=>{const v=m.v||[];if(v[0]==null)return;const r=v.slice(1).filter(x=>x!=null);if(!r.length)return;
@@ -1826,44 +1825,47 @@ function ckGap(c){let g=0;(AUD[c.c]||[]).forEach(m=>{const v=m.v||[];if(v[0]==nu
  const best=m.low?Math.min(...r):Math.max(...r);if(!better(m,best,v[0]))return;g=Math.max(g,Math.min(1,m.low?(v[0]-best)/(v[0]||1):(best-v[0])/Math.max(v[0],1)))});return g}
 function sumFixes(){return CK.map((c,i)=>({c,i,s:stName(c.st),g:ckGap(c)})).filter(x=>x.s!=='p')
  .sort((a,b)=>((a.s==='f'?0:1)-(b.s==='f'?0:1))||(b.g-a.g)||((SPRIO.indexOf(a.c.c)+99)%99-(SPRIO.indexOf(b.c.c)+99)%99))}
-function sumStood(){const good=[],bad=[],sc=D.score,ck=c=>'<span class="smc">'+X(SHORTC[c]||c)+'</span>';
- if(AIT){const t='AI names you in <b>'+AIT.n+' of '+AIT.m+'</b> answers to everyday searches';bad.push({w:10,t:t+ck('AI monitoring')})}
- if(AIM&&AIM[0]!=null){const rv=AIM.slice(1).filter(v=>v!=null);if(rv.length&&AIM[0]>Math.max(...rv))good.push({w:9,t:'AI names you more often than any rival nearby'})}
- if(sc.avg!=null){const ab=sc.you-sc.avg;if(ab>0)good.push({w:7,t:'AI score <b>'+sc.you+'</b>, '+ab+' above the area average'+(sc.you>sc.top?' and ahead of every rival':'')});
-  else if(ab<0||sc.top>sc.you)bad.push({w:7,t:'AI score <b>'+sc.you+'</b>'+(ab<0?', '+(-ab)+' below the area average ('+sc.avg+')':'')+(sc.top>sc.you?(ab<0?'; ':', ')+'the top rival nearby is at '+sc.top:'')})}
- const tally={};CRN.concat(NB).forEach(r=>(r.c||[]).forEach(n=>{if(!nameIsMe(n))tally[n]=(tally[n]||0)+1}));const tp=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0];
- if(tp&&tp[1]>1)bad.push({w:8,t:'When AI skips you, it names <b>'+X(tp[0])+'</b> most often ('+tp[1]+' searches)'});
- const pm=packSpots(ME,1);if(pm.of){if(pm.c===0)bad.push({w:6,t:'Not in Google\'s map top 3 for any of the '+pm.of+' searches we checked'});else if(pm.c*2>=pm.of)good.push({w:6,t:'In Google\'s map top 3 for <b>'+pm.c+' of '+pm.of+'</b> searches'+(pm.f?', #1 in '+pm.f:'')})}
- const ms=momStats();if(ms)WHO.forEach((n,k)=>{if(k&&ms.st[k]&&ms.st[k].lab==='hot'){const s=ms.st[k];bad.push({w:8.5,t:'<b>'+X(n)+'</b> is heating up: '+(s.L&&s.last>s.prev?fmt(s.last)+' new sites linking to them since '+ms.from+' (vs '+fmt(s.prev)+' before)':(s.r.kw_new||0)>=20?'ranks for '+fmt(s.r.kw_new)+' Google searches it didn\'t rank for before':'faster than the others nearby')})}});
- const lead=[],lag=[];Object.keys(AUD).forEach(c=>{if(c==='AI monitoring')return;(AUD[c]||[]).forEach(m=>{const v=m.v||[];if(v[0]==null)return;const ks=v.map((x,k)=>k).slice(1).filter(k=>v[k]!=null);if(!ks.length)return;
-  if(m.t==='bool'){const yes=ks.filter(k=>v[k]).length;if(!v[0]&&yes)lag.push({g:1,t:X(m.m)+': <b>No</b> <span class="yv">('+yes+' of '+ks.length+' rivals: Yes)</span>'+ck(c)});return}
-  if(m.t!=='num')return;const bk=ks.reduce((a,k)=>better(m,v[k],v[a])?k:a,ks[0]),best=v[bk];
-  if(better(m,v[0],best))lead.push({g:m.low?(best-v[0])/(best||1):(v[0]-best)/Math.max(best,1),t:X(m.m)+': <b>'+fmtM(m,v[0])+'</b>, the best nearby <span class="yv">(next: '+fmtM(m,best)+')</span>'+ck(c)});
-  else{const gap=m.low?(v[0]-best)/(v[0]||1):(best-v[0])/Math.max(v[0],1);if(gap>=.5)lag.push({g:gap,t:X(m.m)+': <b>'+fmtM(m,v[0])+'</b> <span class="yv">('+X(WHO[bk])+': '+fmtM(m,best)+')</span>'+ck(c)})}})});
- lead.sort((a,b)=>b.g-a.g).slice(0,3).forEach(x=>good.push({w:5,t:x.t}));lag.sort((a,b)=>b.g-a.g).slice(0,3).forEach(x=>bad.push({w:4+Math.min(1,x.g),t:x.t}));
- const P=CK.filter(c=>stName(c.st)==='p');if(P.length)good.push({w:4.5,t:'<b>'+P.length+' of 11</b> checks passed: '+P.map(c=>X(SHORTC[c.c]||c.c)).join(', ')});
- const top=a=>a.sort((x,y)=>y.w-x.w).slice(0,4);return {good:top(good),bad:top(bad)}}
-function vSum(){const sc=D.score,cnt={p:0,w:0,f:0};CK.forEach(c=>cnt[stName(c.st)]++);const F=sumFixes(),SD=sumStood(),nf=F.length;
- const VL=D.vol_loc&&D.vol_loc.level,stake=price!=null&&TOTAL&&VL!=='country'&&SHARE!=null?TOTAL*0.023*price*(1-SHARE):null;
- const T=(AIT?'AI names you in '+AIT.n+' of '+AIT.m+' answers.':'Your AI score is '+sc.you+' out of 100.')+' <em>'+(nf?(nf===1?'One thing':nf+' things')+' to fix, in order.':'Nothing failed. Now keep it that way.')+'</em>';
- const row=(k,v,sm,go)=>'<div class="smr"><span>'+k+'</span><b>'+v+'</b>'+(sm?'<small>'+sm+'</small>':'')+(go?'<button type="button" class="lnk" data-go="'+go[0]+'">'+go[1]+'</button>':'')+'</div>';
- const A='<div class="card pad col smk fade"><span class="kick">Where you stand</span>'+
-  row('AI score','<em style="color:'+(sc.you>=70?'var(--ok)':sc.you>=40?'var(--warn)':'var(--red)')+'">'+sc.you+'</em><small> / 100</small>',sc.avg!=null?'Area average '+sc.avg+' · top nearby '+sc.top:'')+
-  (AIT?row('AI answers that name you',AIT.n+'<small> of '+AIT.m+'</small>','Everyday searches, AI assistants only'):'')+
-  row('The 11 checks','<em style="color:var(--ok)">'+cnt.p+'</em><small> passed · </small><em style="color:var(--warn)">'+cnt.w+'</em><small> need work · </small><em style="color:var(--red)">'+cnt.f+'</em><small> failed</small>','')+
-  (B.rating?row('Google rating',B.rating+'★<small> from '+fmt(B.reviews)+(one(fmt(B.reviews))?' review':' reviews')+'</small>',''):'')+
-  (stake>0?row('What AI sends elsewhere','$'+fmt(stake)+'<small> /mo</small>','Estimated from your searches and average spend',['worth','See the math']):'')+'</div>';
- const li=a=>a.map(x=>'<li>'+x.t+'</li>').join('');
- const Bc='<div class="card pad col sms fade" style="animation-delay:.1s"><span class="kick">What stood out</span>'+
-  '<div class="smg"><div class="smh ok"><i></i>Working for you</div>'+(SD.good.length?'<ul>'+li(SD.good)+'</ul>':'<div class="hint">Nothing ahead of your rivals yet on what we measured.</div>')+'</div>'+
-  '<div class="smg"><div class="smh bad"><i></i>Holding you back</div>'+(SD.bad.length?'<ul>'+li(SD.bad)+'</ul>':'<div class="hint">Nothing behind your rivals on what we measured.</div>')+'</div></div>';
- const fx=x=>{const ms=AUD[x.c.c]||[],m=ms.find(y=>y.t==='num'&&y.v&&y.v[0]!=null)||ms.find(y=>y.v&&y.v[0]!=null),st=ST[x.s];let vs='';
-  if(m&&x.c.c!=='AI monitoring'){const v=m.v,ks=v.map((_,k)=>k).slice(1).filter(k=>v[k]!=null);if(ks.length){const bk=m.t==='bool'?(ks.find(k=>v[k])||ks[0]):ks.reduce((a,k)=>better(m,v[k],v[a])?k:a,ks[0]);vs='<small>'+X(m.m)+': you '+fmtM(m,v[0])+' · best nearby '+fmtM(m,v[bk])+'</small>'}}
-  return '<li><button type="button" data-sumck="'+x.i+'"><span class="smn"><b>'+X(SHORTC[x.c.c]||x.c.c)+'</b><span class="pill '+st[1]+'">'+st[0]+'</span></span><span class="smi">'+X(x.c.i)+'</span>'+vs+'</button></li>'};
- const Cc='<div class="card pad col smf fade" style="animation-delay:.2s"><span class="kick">Fix first</span>'+
-  (nf?'<ol>'+F.slice(0,4).map(fx).join('')+'</ol><div class="hint" style="margin-top:auto">Failed checks first, then where rivals are furthest ahead.'+(nf>4?' '+(nf-4)+' more in the 11 checks.':'')+' Tap one for the details.</div>':'<div class="sub">All 11 checks passed. The work now is staying ahead as rivals catch up.</div>')+'</div>';
- STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div class="ttlrow"><div><div class="kick">Executive summary · '+X(B.full||ME)+'</div><div class="ttl">'+T+'</div></div><div class="hint smnext">Next: the details, starting with your score →</div></div><div class="g3 smx">'+A+Bc+Cc+'</div></div></div>'}
-STAGE.addEventListener('click',e=>{if(cur!=='sum')return;const b=e.target.closest('[data-sumck]');if(!b)return;hubSel=+b.dataset.sumck;hubFound=0;go('checks',1)});
+/* what they already lead on: measures where they beat every rival nearby, then passed checks */
+function sumAhead(){const L=[];Object.keys(AUD).forEach(c=>{if(c==='AI monitoring')return;(AUD[c]||[]).forEach(m=>{const v=m.v||[];if(m.t!=='num'||v[0]==null)return;const r=v.slice(1).filter(x=>x!=null);if(!r.length)return;
+  const best=m.low?Math.min(...r):Math.max(...r);if(better(m,v[0],best))L.push({g:m.low?(best-v[0])/(best||1):(v[0]-best)/Math.max(best,1),t:'<b>'+fmtM(m,v[0])+'</b> '+X(m.m)})})});
+ L.sort((a,b)=>b.g-a.g);const out=L.slice(0,3).map(x=>x.t);
+ CK.filter(c=>stName(c.st)==='p').forEach(c=>{if(out.length<3)out.push(X(SHORTC[c.c]||c.c)+' passed')});return out}
+function sumGauge(){const sc=D.score,cx=110,cy=115,R=90,pt=(v,r)=>{const a=Math.PI*(1-Math.max(0,Math.min(100,v))/100);return [cx+r*Math.cos(a),cy-r*Math.sin(a)]};
+ const e=pt(sc.you,R),col=sc.you>=70?'var(--ok)':sc.you>=40?'#E3A93B':'var(--red)';
+ const mk=(v,c,lab,dx)=>{if(v==null)return '';const a=pt(v,78),b=pt(v,102),l=pt(v,114);return '<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="'+c+'" stroke-width="2.2"/><text x="'+(l[0]+dx).toFixed(1)+'" y="'+l[1].toFixed(1)+'" text-anchor="middle" fill="'+c+'" class="sgl">'+lab+'</text>'};
+ const same=sc.avg!=null&&sc.top!=null&&Math.abs(sc.top-sc.avg)<9;
+ return '<svg class="sgauge" viewBox="0 -8 220 136" role="img" aria-label="AI score '+sc.you+' out of 100'+(sc.avg!=null?', area average '+sc.avg+', top nearby '+sc.top:'')+'"><path d="M20 115 A90 90 0 0 1 200 115" fill="none" stroke="#EEF0F4" stroke-width="16" stroke-linecap="round"/>'+
+  (sc.you>0?'<path d="M20 115 A90 90 0 0 1 '+e[0].toFixed(1)+' '+e[1].toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="16" stroke-linecap="round"/>':'')+
+  mk(sc.avg,'#5A647A','avg '+sc.avg,same?-12:0)+(sc.top!=null&&sc.top!==sc.you?mk(sc.top,'#FF5A3C','top '+sc.top,same?12:sc.top>85?-6:6):'')+
+  '<text x="110" y="104" text-anchor="middle" class="sgn">'+sc.you+'</text><text x="110" y="122" text-anchor="middle" class="sgc">AI score</text></svg>'}
+function vSum(){const sc=D.score,noun=qnoun(),nn=c=>one(fmt(c))?noun:noun+'s',F=sumFixes(),nf=F.length,AH=sumAhead();
+ const VL=D.vol_loc&&D.vol_loc.level,local=TOTAL&&VL!=='country',sh=SHARE??0,lostC=local?TOTAL*0.023*(1-sh):null,PR=planPrice(),pm=promoMonths();
+ const vis=ANS.visits>0?ANS.visits:null,opts=VOPT.slice();if(vis&&!opts.some(o=>o[0]===vis))opts.push([vis,ansLabel('visits')||fmt1(vis)+' times a year']);opts.sort((a,b)=>a[0]-b[0]);
+ const ms=momStats(),hot=ms?WHO.map((_,k)=>k).slice(1).find(k=>ms.st[k]&&ms.st[k].lab==='hot'):null;
+ /* 01 */
+ const K1='<div class="card smc1 fade"><div class="smh"><b>01</b><span>Where you are</span></div>'+sumGauge()+
+  '<div class="col" style="gap:calc(.6*var(--u))"><div class="lbl">'+(AH.length?'Already ahead on':'Ahead on')+'</div>'+(AH.length?'<div class="smchips">'+AH.map(x=>'<span>'+x+'</span>').join('')+'</div>':'<div class="hint">Nobody nearby is behind you yet on what we measured.</div>')+
+  (hot!=null?'<div class="smhot"><i></i><b>'+X(WHO[hot])+'</b> is heating up</div>':'')+'</div></div>';
+ /* 02 */
+ let B2;
+ if(price==null){B2='<div class="smbig"><b>–</b></div><div class="sub">Set an average spend on Worth it? to see what new '+noun+'s are worth.</div><button type="button" class="lnk" data-go="worth">Go to Worth it?</button>'}
+ else{const yr=v=>lostC!=null?lostC*12*price*v:price*v,be=v=>Math.ceil(PR/(price*v));
+  const head=lostC!=null?'<div class="smbig"><b>'+fmt(lostC)+'</b><small> new '+nn(lostC)+' a month</small></div><div class="sub">go to others when AI names them instead of you</div>'+(Math.round(lostC)>=1?'<div class="smppl" aria-hidden="true">'+'<i></i>'.repeat(Math.min(12,Math.round(lostC)))+(Math.round(lostC)>12?'<em>+'+(Math.round(lostC)-12)+'</em>':'')+'</div>':''):
+   '<div class="smbig"><b>$'+fmt(price)+'</b><small> a visit</small></div><div class="sub">'+(TOTAL?'Google only has nationwide search numbers for these searches':'Google has no monthly search numbers for these searches in your area')+', so here is what one new '+noun+' is worth.</div>';
+  const rows=opts.map(o=>{const on=vis&&o[0]===vis;return '<div class="smr2'+(on?' on':'')+'"><span>'+X(o[1])+(on?' <span class="fromu">From you</span>':'')+'</span><b>$'+fmt(yr(o[0]))+'</b><b>'+be(o[0])+'</b></div>'}).join('');
+  B2=head+'<div class="smt"><div class="smr2 h"><span>How often they come back</span><span>'+(lostC!=null?'A year of them':'One '+noun+', first year')+'</span><span>To cover $'+fmt(PR)+'/mo</span></div>'+rows+'</div>'+
+   '<div class="smfoot">'+(lostC!=null?'A year of them: 12 months of new '+noun+'s, each counted for their first year. Your plan is $'+fmt(PR*12)+' a year'+(pm?' at this price':'')+'. ':'')+
+   'At $'+fmt(price)+' a visit'+(ANS.spend?' (from you)':D.priceLabel?' ('+X(String(D.priceLabel).replace(/^.*\(([^)]*)\)\s*$/,'$1'))+')':'')+'.'+(lostC!=null?' '+fmt(TOTAL)+(D.volx?' est.':'')+' searches a month × 2.3% × '+Math.round((1-sh)*100)+'% where AI names someone else.':'')+'</div>'}
+ const K2='<div class="card smc2 fade" style="animation-delay:.1s"><div class="smh"><b>02</b><span>What it would take</span></div>'+B2+'</div>';
+ /* 03 */
+ const fact=x=>{if(x.c.c==='AI monitoring'&&AIT)return 'AI names you in '+AIT.n+' of '+AIT.m+' answers';const ms=AUD[x.c.c]||[],m=ms.find(y=>y.t==='num'&&y.v&&y.v[0]!=null)||ms.find(y=>y.v&&y.v[0]!=null);
+  if(m){const v=m.v,ks=v.map((_,k)=>k).slice(1).filter(k=>v[k]!=null);if(ks.length){const bk=m.t==='bool'?(ks.find(k=>v[k])||ks[0]):ks.reduce((a,k)=>better(m,v[k],v[a])?k:a,ks[0]);return X(m.m)+': you <b>'+fmtM(m,v[0])+'</b> · best nearby <b>'+fmtM(m,v[bk])+'</b>'}}
+  return X(x.c.i)};
+ const K3='<div class="card smc3 fade" style="animation-delay:.2s"><div class="smh"><b>03</b><span>What we fix first</span></div>'+
+  (nf?'<ol class="smfx">'+F.slice(0,4).map((x,k)=>{const st=ST[x.s];return '<li><button type="button" data-sumck="'+x.i+'"><i>'+(k+1)+'</i><span><b>'+X(SHORTC[x.c.c]||x.c.c)+' <span class="pill '+st[1]+'">'+st[0]+'</span></b><span>'+fact(x)+'</span></span></button></li>'}).join('')+'</ol>'+(nf>4?'<div class="hint">'+(nf-4)+' more in the 11 checks.</div>':''):'<div class="sub">All 11 checks passed. The work now is staying ahead as rivals catch up.</div>')+
+  '<span class="g90" style="margin:auto 0 0;align-self:flex-start"><i></i>In AI answers by day 90, guaranteed</span></div>';
+ STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div><div class="kick">Executive summary · '+X(B.full||ME)+'</div><div class="ttl">Where you are, what it would take, <em>and what we fix first.</em></div></div><div class="smx">'+K1+K2+K3+'</div></div></div>'}
+STAGE.addEventListener('click',e=>{if(cur!=='prop'||step!==0)return;const b=e.target.closest('[data-sumck]');if(!b)return;hubSel=+b.dataset.sumck;hubFound=0;go('checks',1)});
 function vScore(){const sc=D.score,ab=sc.you-sc.avg;const sv=S[0]&&S[0].v||[],last=sv[sv.length-1],first=sv[0],gr=first?Math.round((last/first-1)*100):null;
  const cnt={p:0,w:0,f:0};CK.forEach(c=>cnt[stName(c.st)]++);
  const T=[sc.top==null||sc.avg==null?'Your AI score: <em style="white-space:nowrap">'+sc.you+' out of 100</em>':sc.you>sc.top?'Your AI score is '+sc.you+', <em>ahead of every rival nearby.</em>':sc.you===sc.top?'Your AI score is '+sc.you+', <em>level with the top rival nearby.</em>':'Your AI score is '+sc.you+'. <em>The top rival nearby is at '+sc.top+'.</em>',lead1()][step];
@@ -2226,7 +2228,7 @@ function vPlan(){if(step===1)return vPlanCompare();if(step===2)return vPlan12();
  '<div class="ffb" data-ff hidden>'+FFTERMS+'</div><div class="rowx" style="margin-top:auto;justify-content:space-between;align-items:center"><button type="button" class="btn2" data-ckx="open">Get started →</button>'+promoBox()+'<span style="font-size:calc(1*var(--u));color:var(--blue3)">Multiple locations? Ask about pricing.</span></div></div></div>'+
  '<div class="pnext">'+pnextCards()+'</div></div></div>'+ckHTML()}
 /* the proposal: one page to decide on, or to talk over first; payment only when they choose it */
-function vProp(){const sc=D.score;const tally={};CRN.concat(NB).forEach(r=>(r.c||[]).forEach(n=>{if(!nameIsMe(n))tally[n]=(tally[n]||0)+1}));
+function vProp(){if(step===0)return vSum();const sc=D.score;const tally={};CRN.concat(NB).forEach(r=>(r.c||[]).forEach(n=>{if(!nameIsMe(n))tally[n]=(tally[n]||0)+1}));
  const tp=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0],rival=ANS.rival||(tp&&tp[0]);const cnt={p:0,w:0,f:0};CK.forEach(c=>cnt[stName(c.st)]++);
  const VL=D.vol_loc&&D.vol_loc.level,ok$=price!=null&&TOTAL&&VL!=='country',full=ok$?TOTAL*0.023*price:null,stake=ok$&&SHARE!=null?full*(1-SHARE):null;
  const row=(k,v,sm)=>'<div class="prr"><span>'+k+'</span><b>'+v+'</b>'+(sm?'<small>'+sm+'</small>':'')+'</div>';
@@ -2410,7 +2412,7 @@ function priceUI(){const g=id=>document.getElementById(id),pr=planPrice();
 
 /* ---------- render ---------- */
 function chipify(root){root.querySelectorAll('.btn,.btn2,.stepper button,.ckgo,.prbook,.qgo').forEach(b=>{if(b.querySelector('.chv'))return;const t=b.lastChild;if(t&&t.nodeType===3&&/\s?→\s*$/.test(t.nodeValue)){t.nodeValue=t.nodeValue.replace(/\s?→\s*$/,'');const i=document.createElement('i');i.className='chv';i.setAttribute('aria-hidden','true');i.textContent='›';b.appendChild(i)}})}
-function render(){STAGE.onclick=null;if(cur!=='scan')clearInterval(scanTimer);const mo=cur==='find'||cur==='scan';document.body.classList.toggle('mapon',mo);mapPause(!mo);if(mo)mapEnsure();({find:vFind,scan:vScan,sum:vSum,score:vScore,rival:vRival,ask:vAsk,worth:vWorth,checks:vChecks,why:vWhy,plan:vPlan,prop:vProp})[cur]();if(cur==='scan')mapFocus();if(cur==='plan'||cur==='prop')ckWire();else if(cur==='worth')priceUI();if(cur==='plan'||cur==='prop'||cur==='worth')promoWire();
+function render(){STAGE.onclick=null;if(cur!=='scan')clearInterval(scanTimer);const mo=cur==='find'||cur==='scan';document.body.classList.toggle('mapon',mo);mapPause(!mo);if(mo)mapEnsure();({find:vFind,scan:vScan,score:vScore,rival:vRival,ask:vAsk,worth:vWorth,checks:vChecks,why:vWhy,plan:vPlan,prop:vProp})[cur]();if(cur==='scan')mapFocus();if(cur==='plan'||cur==='prop')ckWire();else if(cur==='worth')priceUI();if(cur==='plan'||cur==='prop'||cur==='worth')promoWire();
  STAGE.querySelectorAll('.chap button').forEach(b=>b.disabled=!D);
  chipify(STAGE);
  dock();
