@@ -3,6 +3,8 @@
 For EACH competitor store given (the specific location named, not the chain), find its listing on these 9 directories
 and compare it to that store's own Google Business Profile (the "truth"):
 Leafly, Weedmaps, Yelp, Facebook, Yellow Pages, MapQuest, Foursquare, Where's Weed, and the 9th directory named in your task.
+Weedmaps and Leafly are required for every competitor and always go first in "dirs": search each one directly, and if
+there's no listing still include the row ("found":false, with a note saying where you looked; "found":null if unreadable).
 
 Tools: WebSearch, WebFetch, and mcp__DataForSEO__serp_organic_live_advanced (load with ToolSearch "select:mcp__DataForSEO__serp_organic_live_advanced"),
 e.g. queries like "<store name> <town> site:leafly.com". First get the Google truth (name, address, phone, hours) from a Google/Maps result or DataForSEO.
