@@ -168,6 +168,13 @@ The Plan and Proposal show "What AI sends elsewhere" / "Pays for itself at", not
   A plain `?audit=<id>` link still opens finished. It plays once per page load, so going back to Scan shows it finished.
 - Test: `tests/serve.sh node tests/saved.js` (lair-api mocked).
 
+## Share links with the practice's name in the preview
+Link previews (iMessage, Slack, email, LinkedIn) don't run the page's script, so `?audit=<id>` always previews as the generic title.
+For an audit we send, run `python3 ai-audit/_build/share.py <audit id> [...]` from the repo root (optionally `--name "Exact Name"`):
+it writes `a/<id>/index.html` (title, description and image naming the business) and `a/<id>/card.png` (1200x630, drawn by
+`_build/share/card.js` with the site's fonts and the Local AI Registry logo), then commit them. Send https://audit.localairegistry.com/a/<id>/ ; it forwards to
+`/ai-audit/?audit=<id>` and keeps `?promo=`, `?intro=` and the `#chapter`. The intro still plays on first open.
+
 ## Questions during the scan (rep only)
 - With a team key, the Scan screen asks the owner up to 11 optional questions (`QDEF` in `sales.tpl.html`): who's joining
   (owner, marketing lead, clinician, a mix), who they lose customers to, whether that rival works with an agency, services to grow
