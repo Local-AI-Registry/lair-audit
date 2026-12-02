@@ -56,6 +56,9 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   phones the agency comparison has a Basic / Intermediate / Advanced picker, and each 12-month row puts its months on a
   full-width line. The test scripts click `#dock [data-nav="next"]` on phones.
 - Status names and colors are the same on every screen: Passed (green), Needs work (amber), Failed (red), in that order.
+  A check lair-api couldn't score has no status (`st` null or empty, e.g. Web management when the speed test times out twice): it reads
+  "Not scored" (grey, `stName()` returns 'u'), is counted on its own ("N not scored" beside the totals, only when N > 0), and is never
+  listed as something to fix. Test: `tests/serve.sh node tests/notscored.js` (lair-api mocked).
 - Why us: only the plastic surgery (New York) chart has real monthly data. The other cards have real start and end visits;
   the months between are a seeded path with its own shape per card (`shape` in `CARDS`, `cseries()`; flat year with a
   seasonal ripple, a lag, a climb with small pullbacks), drawn as a smooth line (`spath()`), labeled

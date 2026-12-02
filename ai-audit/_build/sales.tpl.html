@@ -512,7 +512,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);over
 .wins span.c{font-size:calc(1.1*var(--u));color:var(--muted)}
 .bar2{display:flex;height:calc(1.4*var(--u));border-radius:calc(9*var(--u));overflow:hidden;background:var(--bg)}
 .bar2 i{display:block;height:100%}
-.dt .bars>div.me.s-p u i{background:var(--ok)}.dt .bars>div.me.s-w u i{background:var(--warn)}.dt .bars>div.me.s-f u i{background:var(--red)}
+.dt .bars>div.me.s-u u i{background:#8C94A3}.dt .bars>div.me.s-p u i{background:var(--ok)}.dt .bars>div.me.s-w u i{background:var(--warn)}.dt .bars>div.me.s-f u i{background:var(--red)}
 .vstack{display:flex;height:calc(3.2*var(--u));border-radius:calc(1*var(--u));overflow:hidden;margin:calc(.6*var(--u)) 0 calc(1*var(--u))}
 .vstack i{display:block;height:100%}
 .vleg{display:flex;flex-direction:column;gap:calc(.9*var(--u))}
@@ -1216,7 +1216,7 @@ body.maplive.maptracked .scan4 .sweep{opacity:.8}
 .av{font:700 calc(1.15*var(--u)) var(--fu);color:var(--ink);font-variant-numeric:tabular-nums}
 .ac{justify-self:center;width:calc(1.9*var(--u));height:calc(1.9*var(--u));border-radius:50%;display:inline-grid;place-items:center;font:800 calc(1*var(--u)) var(--fb);vertical-align:middle}
 .ac.y{background:var(--ok);color:#fff}.ac.n{background:var(--bg);color:var(--grey)}.ac.u{box-shadow:inset 0 0 0 1.5px var(--grey);opacity:.5}
-.p-u{background:var(--bg);color:var(--muted)}
+.p-u{background:#EEF0F3;color:#5A647A}
 .alg{display:flex;flex-wrap:wrap;align-items:center;gap:calc(.6*var(--u)) calc(1.4*var(--u));padding-top:calc(.6*var(--u));border-top:1px solid var(--rule)}
 .alg.volnote{border-top:0;padding-top:calc(.3*var(--u));color:var(--mute,#6B7A90)}.alg.volnote b{font-weight:700;margin-right:.2em}
 .alg>span{display:inline-flex;align-items:center;gap:calc(.4*var(--u))}.alg .ac{width:calc(1.4*var(--u));height:calc(1.4*var(--u));font-size:calc(.75*var(--u))}
@@ -1527,7 +1527,7 @@ html,body,#stage{background:#fff}
 .llg{display:flex;gap:calc(1.2*var(--u));flex-wrap:wrap;font-size:calc(.95*var(--u));color:rgba(255,255,255,.7)}.llg span{display:flex;align-items:center;gap:calc(.45*var(--u))}.llg i{width:calc(.8*var(--u));height:calc(.8*var(--u));border-radius:50%}
 .llg i.b{background:#6F8FEF}.llg i.c{background:#FFB3A3}
 .lchips{display:flex;gap:calc(.5*var(--u));flex-wrap:wrap}.lchips span{font:700 calc(1*var(--u)) var(--fb);padding:calc(.45*var(--u)) calc(.9*var(--u));border-radius:99px}
-.lchips .p{background:rgba(47,191,133,.18);color:#7FE0B6}.lchips .w{background:rgba(227,169,59,.18);color:#F2C979}.lchips .f{background:rgba(255,90,60,.18);color:#FF9C88}
+.lchips .p{background:rgba(47,191,133,.18);color:#7FE0B6}.lchips .w{background:rgba(227,169,59,.18);color:#F2C979}.lchips .f{background:rgba(255,90,60,.18);color:#FF9C88}.lchips .u{background:rgba(140,148,163,.2);color:#C3C9D3}
 .lwh{width:100%;max-height:calc(21*var(--u))}.lwh .nd{fill:#6F8FEF;animation:lturn .5s ease forwards}@keyframes lturn{to{fill:var(--c)}}
 .lfig{display:flex;flex-wrap:wrap;gap:calc(.8*var(--u));align-items:flex-end}.lfig i{width:calc(3*var(--u));height:calc(3.9*var(--u));position:relative;display:block;opacity:0;animation:lpop .4s cubic-bezier(.2,1.4,.4,1) forwards}
 .lfig i:before{content:"";position:absolute;left:24%;top:0;width:52%;height:38%;border-radius:50%}.lfig i:after{content:"";position:absolute;left:3%;bottom:0;width:94%;height:55%;border-radius:calc(1.4*var(--u)) calc(1.4*var(--u)) calc(.5*var(--u)) calc(.5*var(--u))}
@@ -1710,8 +1710,8 @@ function setBiz(slug){SLUG=slug;D=SETS[slug];hubSel=0;B=D.biz;ME=D.hit.short;S=D
  PRICE0=(D.vp&&D.vp[0]&&D.vp[0][3])||(D.price&&D.price.value)||null;PRICE0=PRICE0==null?null:Math.max(1,Math.round(PRICE0));NOTES=Array.isArray(D.notes)?D.notes.filter(Boolean):[];
  AIT=aiTally();SHARE=AIT?AIT.n/AIT.m:null;
  document.title=ME+' · AI Visibility Audit';price=PRICE0;queueMicrotask(applyAns);RMIN=PRICE0?Math.max(5,Math.round(PRICE0/4)):10;RMAX=PRICE0?Math.max(150,Math.round(PRICE0*3)):1500}
-const stName=st=>/^P/.test(st)?'p':/^F/.test(st)?'f':'w';
-const ST={f:['Failed','p-f','#D7261B'],w:['Needs work','p-w','#E3A93B'],p:['Passed','p-p','#0E8A5F']}; /* same three statuses and colors on every screen */
+const stName=st=>st==null||st===''?'u':/^P/.test(st)?'p':/^F/.test(st)?'f':'w'; /* no status: lair-api couldn't score the check (e.g. the speed test timed out twice) */
+const ST={f:['Failed','p-f','#D7261B'],w:['Needs work','p-w','#E3A93B'],p:['Passed','p-p','#0E8A5F'],u:['Not scored','p-u','#8C94A3']}; /* same statuses and colors on every screen; Not scored only when lair-api sends no status */
 
 /* ---------- map ---------- */
 const STREETS='<svg class="streets" viewBox="0 0 100 56" preserveAspectRatio="none" aria-hidden="true"><g stroke="#fff" fill="none"><path d="M0 18 L100 22" stroke-width="1.6"/><path d="M0 40 L100 36" stroke-width="1.2"/><path d="M30 0 L36 56" stroke-width="1.4"/><path d="M70 0 L64 56" stroke-width="1.8"/><path d="M48 0 L52 56" stroke-width=".7"/><path d="M0 30 L100 30" stroke-width=".6"/><path d="M84 0 L90 56" stroke-width=".6"/><path d="M12 0 L18 56" stroke-width=".6"/><path d="M0 9 L100 12" stroke-width=".5"/><path d="M0 48 L60 46" stroke-width=".5"/></g><g fill="#DDE6D5"><rect x="38" y="42" width="9" height="7" rx="1"/><rect x="74" y="6" width="8" height="9" rx="1"/><rect x="5" y="22" width="6" height="6" rx="1"/></g><path d="M0 50 Q30 45 55 52 T100 49 L100 56 L0 56Z" fill="#CFE0EA"/></svg>';
@@ -1927,7 +1927,7 @@ const better=(m,a,b)=>m.low?a<b:a>b;
 function ckGap(c){let g=0;(AUD[c.c]||[]).forEach(m=>{const v=m.v||[];if(v[0]==null)return;const r=v.slice(1).filter(x=>x!=null);if(!r.length)return;
  if(m.t==='bool'){if(!v[0]&&r.some(Boolean))g=Math.max(g,1);return}if(m.t!=='num')return;
  const best=m.low?Math.min(...r):Math.max(...r);if(!better(m,best,v[0]))return;g=Math.max(g,Math.min(1,m.low?(v[0]-best)/(v[0]||1):(best-v[0])/Math.max(v[0],1)))});return g}
-function sumFixes(){return CK.map((c,i)=>({c,i,s:stName(c.st),g:ckGap(c)})).filter(x=>x.s!=='p')
+function sumFixes(){return CK.map((c,i)=>({c,i,s:stName(c.st),g:ckGap(c)})).filter(x=>x.s!=='p'&&x.s!=='u')
  .sort((a,b)=>((a.s==='f'?0:1)-(b.s==='f'?0:1))||(b.g-a.g)||((SPRIO.indexOf(a.c.c)+99)%99-(SPRIO.indexOf(b.c.c)+99)%99))}
 /* what they already lead on: measures where they beat every rival nearby, then passed checks */
 function sumAhead(){const L=[];Object.keys(AUD).forEach(c=>{if(c==='AI monitoring')return;(AUD[c]||[]).forEach(m=>{const v=m.v||[];if(m.t!=='num'||v[0]==null)return;const r=v.slice(1).filter(x=>x!=null);if(!r.length)return;
@@ -1977,7 +1977,7 @@ function vSum(){const sc=D.score,noun=qnoun(),nn=c=>one(fmt(c))?noun:noun+'s',F=
  STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div><div class="kick">Executive summary · '+X(B.full||ME)+(ANS_AID||QP.get('intro')==='1'?' <button type="button" class="lnk lwatch" data-intro>Watch the intro</button>':'')+'</div><div class="ttl">Where you are, what it would take, <em>and what we fix first.</em></div></div><div class="smx">'+K1+K2+K3+'</div></div></div>'}
 STAGE.addEventListener('click',e=>{if(cur!=='prop'||step!==0)return;const v=e.target.closest('[data-sumv]');if(v){ANS.visits=+v.dataset.sumv;QDONE.add('visits');ansSave();render();return}const b=e.target.closest('[data-sumck]');if(!b)return;hubSel=+b.dataset.sumck;hubFound=0;go('checks',1)});
 function vScore(){const sc=D.score,ab=sc.you-sc.avg;const sv=S[0]&&S[0].v||[],last=sv[sv.length-1],first=sv[0],gr=first?Math.round((last/first-1)*100):null;
- const cnt={p:0,w:0,f:0};CK.forEach(c=>cnt[stName(c.st)]++);
+ const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
  const T=[sc.top==null||sc.avg==null?'Your AI score: <em style="white-space:nowrap">'+sc.you+' out of 100</em>':sc.you>sc.top?'Your AI score is '+sc.you+', <em>ahead of every rival nearby.</em>':sc.you===sc.top?'Your AI score is '+sc.you+', <em>level with the top rival nearby.</em>':'Your AI score is '+sc.you+'. <em>The top rival nearby is at '+sc.top+'.</em>',lead1()][step];
  function lead1(){const rv=AIM?AIM.slice(1).filter(v=>v!=null):[];if(!AIM||AIM[0]==null||!rv.length)return 'How you <em>stack up</em>';const me=AIM[0],best=Math.max(...rv);
   const vb=S.slice(1).map(s=>s&&s.v&&s.v[s.v.length-1]).filter(v=>v!=null),g=last==null||!vb.length?'':last>Math.max(...vb)?'You lead on Google too.':last===Math.max(...vb)?'You\'re level on Google.':'A rival out-draws you on Google.';
@@ -2244,15 +2244,15 @@ function hubCard(i,mode){if(mode==='svc')fixLoad();const c=CK[i],st=ST[stName(c.
  if(mode==='svc'){const sv=SVC[i]||[[],''];return '<div class="card dt"><div class="rowx"><span class="kick">What we do · check '+String(i+1).padStart(2,'0')+'</span>'+nav+'</div><div class="ttl" style="font-size:calc(2.5*var(--u))">'+X(nm)+'</div><ul class="svc">'+sv[0].map(x=>'<li>'+X(x)+'</li>').join('')+'</ul><div class="diff"><b>Why it\'s different:</b> '+X(sv[1])+'</div><div class="fixill" data-c="'+X(c.c)+'" aria-hidden="true">'+(FIXILL&&FIXILL[c.c]||'')+'</div></div>'}
  const ms=AUD[c.c]||[],m=ms.find(x=>x.t==='num'&&x.v&&x.v[0]!=null)||ms[0];let hero='',bars='';
  if(m){const v=m.v||[];const nums=v.filter(x=>x!=null&&typeof x==='number');const mx=Math.max(...nums,m.t==='bool'?1:0)||1;
-  hero=v[0]==null?'<div class="hero nm"><div class="big">Not measured</div><div class="cap">'+X(m.m)+'</div></div>':'<div class="hero"><div class="big" style="color:'+(st[0]==='Passed'?'var(--ok)':st[0]==='Failed'?'var(--red)':'var(--amber)')+'">'+fmtM(m,v[0])+'</div><div class="cap">'+X(m.m)+'</div></div>';
+  hero=v[0]==null?'<div class="hero nm"><div class="big">Not measured</div><div class="cap">'+X(m.m)+'</div></div>':'<div class="hero"><div class="big" style="color:'+(st[0]==='Passed'?'var(--ok)':st[0]==='Failed'?'var(--red)':st[0]==='Not scored'?'var(--muted)':'var(--amber)')+'">'+fmtM(m,v[0])+'</div><div class="cap">'+X(m.m)+'</div></div>';
   const lead0=st[0]!=='Passed'&&m.t==='num'&&v[0]!=null&&v.slice(1).some(x=>x!=null)&&v.slice(1).every(x=>x==null||(m.low?x>=v[0]:x<=v[0]));
   bars=!v.slice(1).some(x=>x!=null)?'':'<div class="lbl" style="margin-top:calc(.4*var(--u))">You vs. '+cmpN()+(m.low?' · lower is better':'')+(lead0?' · nobody nearby does better yet, so the first to fix it gets the edge':'')+'</div><div class="bars">'+v.map((x,k)=>x==null?(k?'':'<div class="me nm"><span>'+X(WHO[0]||'')+'</span><u></u><b>–</b></div>'):'<div class="'+(k?'':'me s-'+stName(c.st))+'"><span>'+X(WHO[k]||'')+'</span><u><i style="width:'+(m.t==='bool'?(x?100:4):Math.max(3,x/mx*100))+'%"></i></u><b>'+fmtM(m,x)+'</b></div>').join('')+'</div>'}
  const F=(D.found||{})[c.c],nf=F&&F.r?F.r.length:0,tg=nf?'<div class="hfv" role="tablist"><button type="button" role="tab" data-hf="0" class="'+(hubFound?'':'on')+'" aria-selected="'+!hubFound+'">Summary</button><button type="button" role="tab" data-hf="1" class="'+(hubFound?'on':'')+'" aria-selected="'+!!hubFound+'">What we found · '+nf+'</button></div>':'';
  return '<div class="card dt"><div class="rowx"><span class="kick">Check '+String(i+1).padStart(2,'0')+'</span><span class="pill '+st[1]+'">'+st[0]+'</span>'+nav+'</div><div class="ttl" style="font-size:calc(2.3*var(--u))">'+(c.c==='Google profile'&&(B.addr||B.full)?'<button type="button" class="gplink" data-gp title="See your Google profile">'+X(nm)+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':X(nm))+'</div>'+tg+(hubFound&&nf?'<div class="fwrap">'+foundHTML(c)+'</div>':hero+webTested(c,m)+'<div class="say">'+X(c.i)+'</div>'+bars)+'</div>'}
 let WMODE=null; /* the wheel's last mode: switching between What we do (blue) and Your results (red, amber, green) animates the color change */
-function vChecks(){const mode=step===0?'svc':'status';const flip=WMODE&&WMODE!==mode;WMODE=mode;const cnt={p:0,w:0,f:0};CK.forEach(c=>cnt[stName(c.st)]++);
+function vChecks(){const mode=step===0?'svc':'status';const flip=WMODE&&WMODE!==mode;WMODE=mode;const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
  STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:calc(2*var(--u))"><div><div class="kick">'+(mode==='status'?'How we analyze your business':'What makes us different')+'</div><div class="ttl">'+(mode==='status'?'The 11 things AI checks, <em>and how you did</em>':'One Blueprint. <em>Powering all 11.</em>')+'</div></div>'+
- '<div class="col" style="align-items:flex-end;gap:calc(.6*var(--u))"><div class="tabs" role="tablist"><button type="button" role="tab" class="'+(mode==='svc'?'on':'')+'" data-step-set="0" aria-selected="'+(mode==='svc')+'">1 · What we do</button><button type="button" role="tab" class="'+(mode==='status'?'on':'')+'" data-step-set="1" aria-selected="'+(mode==='status')+'">2 · Your results</button></div>'+(mode==='status'?'<div class="chips"><span class="pill p-p">'+cnt.p+' passed</span><span class="pill p-w">'+cnt.w+' need work</span><span class="pill p-f">'+cnt.f+' failed</span></div>':'<div class="hint">Next: see how you did on each →</div>')+'</div></div>'+
+ '<div class="col" style="align-items:flex-end;gap:calc(.6*var(--u))"><div class="tabs" role="tablist"><button type="button" role="tab" class="'+(mode==='svc'?'on':'')+'" data-step-set="0" aria-selected="'+(mode==='svc')+'">1 · What we do</button><button type="button" role="tab" class="'+(mode==='status'?'on':'')+'" data-step-set="1" aria-selected="'+(mode==='status')+'">2 · Your results</button></div>'+(mode==='status'?'<div class="chips"><span class="pill p-p">'+cnt.p+' passed</span><span class="pill p-w">'+cnt.w+' need work</span><span class="pill p-f">'+cnt.f+' failed</span>'+(cnt.u?'<span class="pill p-u">'+cnt.u+' not scored</span>':'')+'</div>':'<div class="hint">Next: see how you did on each →</div>')+'</div></div>'+
  '<div class="hub"><div class="card" style="display:grid;place-items:center;padding:calc(.4*var(--u))">'+wheel(mode,hubSel,flip)+'</div>'+hubCard(hubSel,mode)+'</div></div></div>'}
 STAGE.addEventListener('click',e=>{const pt=e.target.closest('.ptabs [data-step-set],.pnext [data-step-set]');if(pt&&cur==='plan'){step=+pt.dataset.stepSet;render();return}});
 STAGE.addEventListener('click',e=>{if(cur!=='checks')return;const n=e.target.closest('.nd'),t=e.target.closest('[data-step-set]'),b=e.target.closest('.tbtn'),hf=e.target.closest('[data-hf]');
@@ -2346,7 +2346,7 @@ function vPlan(){if(step===1)return vPlanCompare();if(step===2)return vPlan12();
  '<div class="pnext">'+pnextCards()+'</div></div></div>'+ckHTML()}
 /* the proposal: one page to decide on, or to talk over first; payment only when they choose it */
 function vProp(){if(step===0)return vSum();const sc=D.score;const tally={};CRN.concat(NB).forEach(r=>(r.c||[]).forEach(n=>{if(!nameIsMe(n))tally[n]=(tally[n]||0)+1}));
- const tp=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0],rival=ANS.rival||(tp&&tp[0]);const cnt={p:0,w:0,f:0};CK.forEach(c=>cnt[stName(c.st)]++);
+ const tp=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0],rival=ANS.rival||(tp&&tp[0]);const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
  const VL=D.vol_loc&&D.vol_loc.level,ok$=price!=null&&TOTAL&&VL!=='country',full=ok$?TOTAL*0.023*price:null,stake=ok$&&SHARE!=null?full*(1-SHARE):null;
  const row=(k,v,sm)=>'<div class="prr"><span>'+k+'</span><b>'+v+'</b>'+(sm?'<small>'+sm+'</small>':'')+'</div>';
  const BEV=beText();
@@ -2357,7 +2357,7 @@ function vProp(){if(step===0)return vSum();const sc=D.score;const tally={};CRN.c
   row('AI score','<em style="color:'+(sc.you>=70?'var(--ok)':sc.you>=40?'var(--warn)':'var(--red)')+'">'+sc.you+'</em><small> / 100</small>',sc.avg!=null?'Area average '+sc.avg+' · top nearby '+sc.top:'')+
   (AIT&&!rival&&!(ANS.newpm!=null||ANS.source||ANS.mspend!=null)?row('AI answers that name you',AIT.n+'<small> of '+AIT.m+'</small>','Everyday searches, AI assistants only'):'')+
   (rival?row(ANS.rival?'Who you lose '+qnoun()+'s to <span class="fromu">From you</span>':'Named most when AI skips you',X(rival),''):'')+
-  row('The 11 checks','<em style="color:var(--ok)">'+cnt.p+'</em><small> passed · </small><em style="color:var(--warn)">'+cnt.w+'</em><small> need work · </small><em style="color:var(--red)">'+cnt.f+'</em><small> failed</small>','')+
+  row('The 11 checks','<em style="color:var(--ok)">'+cnt.p+'</em><small> passed · </small><em style="color:var(--warn)">'+cnt.w+'</em><small> need work · </small><em style="color:var(--red)">'+cnt.f+'</em><small> failed</small>'+(cnt.u?'<small> · </small><em style="color:#8C94A3">'+cnt.u+'</em><small> not scored</small>':''),'')+
   (ANS.newpm!=null||ANS.source||ANS.mspend!=null?'<div class="prr prtold"><span>What you told us <span class="fromu">From you</span></span><ul>'+(ANS.newpm!=null?'<li><b>'+X(ansText('newpm')).replace(/^\w/,c=>c.toUpperCase())+'</b> new '+qnoun()+'s a month</li>':'')+(ANS.source?'<li>Most find you through <b>'+X(ansText('source'))+'</b></li>':'')+(ANS.mspend!=null?'<li>'+(ANS.mspend===0?'<b>Nothing</b> on marketing now':'<b>'+X(ansLabel('mspend'))+'</b> a month on marketing now')+'</li>':'')+'</ul></div>':'')+
   (stake>0?row('Going to others each month','$'+fmt(stake),'Estimated from your searches and average spend'+(ANS.spend?' (from you)':'')):'')+
   row('Worst case','Billing stops at day 90','If AI isn\'t naming you by then, and we keep working')+'</div>';
@@ -2563,7 +2563,7 @@ function introData(j){const sc=D.score,E=engs().filter(e=>e[0]!==0),SN={'Google 
  const miss=rows.filter(r=>!r[1].some(Boolean)),mi=miss.find(r=>r[2].length);
  const ms=momStats(),hk=ms?WHO.map((_,k)=>k).slice(1).find(k=>ms.st[k]&&ms.st[k].lab==='hot'&&ms.st[k].L&&ms.st[k].last>ms.st[k].prev):null;
  const riv=AIM?WHO.map((n,k)=>({n:k?n:'You',v:AIM[k],me:!k,hot:k===hk})).filter(r=>r.v!=null).sort((a,b)=>b.v-a.v).slice(0,4):[];
- const cnt={p:0,w:0,f:0};CK.forEach(c=>cnt[stName(c.st)]++);
+ const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
  const VL=D.vol_loc&&D.vol_loc.level,lostC=TOTAL&&VL!=='country'&&SHARE!=null?TOTAL*0.023*(1-SHARE):null,VO=vopt(),sv=ANS.visits>0?ANS.visits:VO[1][0];
  const be=price!=null?Math.ceil(planPrice()/(price*sv)):null,lost=lostC!=null?Math.round(lostC):null;
  return {name:B.full||ME,town:String(B.city||'').split(',')[0],q,eng:E.map(e=>SN[e[3]]||e[3]),eclr:E.map(e=>e[2]),date:introDate(j),sc,riv,hot:hk!=null?{n:WHO[hk],now:ms.st[hk].last,before:ms.st[hk].prev,from:ms.from}:null,
@@ -2574,7 +2574,7 @@ function introGauge(A){const cx=110,cy=112,R=88,pt=(v,r)=>{const a=Math.PI*(1-Ma
  const near=A.sc.avg!=null&&A.sc.top!=null&&Math.abs(A.sc.top-A.sc.avg)<9;
  return '<svg class="lgz" viewBox="0 -10 220 132" aria-hidden="true"><path d="M22 112 A88 88 0 0 1 198 112" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="15" stroke-linecap="round"/>'+(A.sc.you>0?'<path class="arc" d="M22 112 A88 88 0 0 1 '+e[0].toFixed(1)+' '+e[1].toFixed(1)+'" fill="none" stroke="'+(A.sc.you>=70?'#2FBF85':A.sc.you>=40?'#E3A93B':'#FF5A3C')+'" stroke-width="15" stroke-linecap="round" pathLength="100"/>':'')+
   mk(A.sc.avg,'rgba(255,255,255,.7)','avg '+A.sc.avg,near?-10:0)+(A.sc.top!=null&&A.sc.top!==A.sc.you?mk(A.sc.top,'#FF8A70','top '+A.sc.top,near?10:8):'')+'<text x="110" y="102" text-anchor="middle" fill="#fff" font-size="38" font-weight="600">'+A.sc.you+'</text></svg>'}
-function introWheel(A){const C={p:'#2FBF85',w:'#E3A93B',f:'#FF5A3C'},n=A.checks.length;return '<svg class="lwh" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="120" cy="120" r="34" fill="rgba(111,143,239,.25)"/><text x="120" y="117" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">YOUR</text><text x="120" y="131" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">BLUEPRINT</text>'+
+function introWheel(A){const C={p:'#2FBF85',w:'#E3A93B',f:'#FF5A3C',u:'#8C94A3'},n=A.checks.length;return '<svg class="lwh" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="120" cy="120" r="34" fill="rgba(111,143,239,.25)"/><text x="120" y="117" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">YOUR</text><text x="120" y="131" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">BLUEPRINT</text>'+
  A.checks.map((s,k)=>{const a=-Math.PI/2+k*2*Math.PI/n,x=120+84*Math.cos(a),y=120+84*Math.sin(a);return '<circle class="nd" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="12" style="--c:'+C[s]+';animation-delay:'+(.6+k*.12)+'s"/><text x="'+x.toFixed(1)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="middle" fill="#0B1A2E" font-size="9.5" font-weight="700">'+(k+1)+'</text>'}).join('')+'</svg>'}
 function introScenes(A,ph){const S=[],nn=c=>one(String(c))?A.noun:A.noun+'s',list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
  S.push(()=>'<div class="lk rise">Your AI visibility audit is ready</div><h2 class="lh rise" style="animation-delay:.08s">'+X(A.name)+'</h2>'+
@@ -2590,9 +2590,9 @@ function introScenes(A,ph){const S=[],nn=c=>one(String(c))?A.noun:A.noun+'s',lis
   (A.miss.length?'<p class="ls rise" style="animation-delay:.2s">No AI assistant named you for '+X(list(A.miss.slice(0,3)))+'.'+(A.mi?' For '+X(A.mi.q)+' it named '+X(list(A.mi.c.slice(0,3)))+'.':'')+'</p>':'')+'</div>'+
   '<div class="lviz rise" style="animation-delay:.3s"><div class="lgrid" style="--n:'+A.eng.length+'"><span></span>'+A.eng.map(n=>'<em>'+X(n)+'</em>').join('')+
   A.rows.map((r,i)=>'<span>'+X(r[0])+'</span>'+r[1].map((v,j)=>'<i class="'+(v?'y':'n')+'" style="animation-delay:'+(.6+i*.12+j*.05)+'s"></i>').join('')).join('')+'</div><div class="llg"><span><i class="y"></i>Named you</span><span><i class="n"></i>Named someone else</span></div></div></div>');
- if(A.checks.length)parts.push(k=>'<div class="ltwo"><div class="lcol"><div class="lk rise">'+k+' · The 11 checks</div><h2 class="lh rise" style="animation-delay:.08s">'+(A.cnt.f?A.cnt.f+(A.cnt.f===1?' check':' checks')+' failed.'+(A.cnt.w?' <em>'+A.cnt.w+' need work.</em>':''):A.cnt.w?A.cnt.w+(A.cnt.w===1?' check needs':' checks need')+' work.':'All 11 checks passed.')+'</h2>'+
+ if(A.checks.length)parts.push(k=>'<div class="ltwo"><div class="lcol"><div class="lk rise">'+k+' · The 11 checks</div><h2 class="lh rise" style="animation-delay:.08s">'+(A.cnt.f?A.cnt.f+(A.cnt.f===1?' check':' checks')+' failed.'+(A.cnt.w?' <em>'+A.cnt.w+' need work.</em>':''):A.cnt.w?A.cnt.w+(A.cnt.w===1?' check needs':' checks need')+' work.':A.cnt.u?'Every check we could score passed.':'All 11 checks passed.')+'</h2>'+
   '<p class="ls rise" style="animation-delay:.2s">We checked the 11 things AI reads before it recommends a business.'+(A.failed.length?' Failed: '+X(list(A.failed))+'.':'')+'</p>'+
-  '<div class="lchips rise" style="animation-delay:.35s"><span class="p">'+A.cnt.p+' passed</span><span class="w">'+A.cnt.w+' need work</span><span class="f">'+A.cnt.f+' failed</span></div></div><div class="lviz rise" style="animation-delay:.3s">'+introWheel(A)+'</div></div>');
+  '<div class="lchips rise" style="animation-delay:.35s"><span class="p">'+A.cnt.p+' passed</span><span class="w">'+A.cnt.w+' need work</span><span class="f">'+A.cnt.f+' failed</span>'+(A.cnt.u?'<span class="u">'+A.cnt.u+' not scored</span>':'')+'</div></div><div class="lviz rise" style="animation-delay:.3s">'+introWheel(A)+'</div></div>');
  if(A.first.length)parts.push(k=>{const win=A.be!=null&&A.lost!=null&&A.lost>=1&&A.be<=A.lost,sh=win?Math.min(A.lost,12):0;
   return '<div class="ltwo"><div class="lcol"><div class="lk rise">'+k+' · Your plan</div><h2 class="lh rise" style="animation-delay:.08s">'+(win?'Win back '+A.be+' of the '+A.lost+' <em>and it pays for itself.</em>':'We start with '+X(A.first[0])+'.')+'</h2>'+
   '<p class="ls rise" style="animation-delay:.2s">'+(win?'AI sends '+A.lost+' new '+nn(A.lost)+' a month to others. At $'+fmt(A.fy)+' each in their first year, '+A.be+' cover the $'+fmt(planPrice())+' plan. ':'')+'We start with '+X(list(A.first))+'.</p></div>'+
