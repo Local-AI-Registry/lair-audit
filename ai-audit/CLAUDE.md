@@ -79,11 +79,12 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 Step 1 of the Proposal (`#prop` opens it; Next goes to the proposal itself). Three beats, read left to right, from the audit's own data:
 - 01 Where you are: the AI score on a half gauge with the area average and top rival marked (`sumGauge()`), up to 3 "Already ahead on"
   chips (measures where they beat every rival, then passed checks: `sumAhead()`), and a rival that is heating up.
-- 02 What it would take: new customers a month AI sends elsewhere (searches a month × 2.3% × the share AI gives someone else), drawn as
-  figures, then one row per return-visit option (`VOPT`, plus their own answer, tagged From you): "A year of them" (12 months of those
-  new customers, each counted for their first year: × average spend × visits a year) and how many new customers a month cover the plan.
-  First-visit dollars alone sit below the plan price, so the year view leads. Annual only: no lifetime value (no sourced retention figure).
-  No local search numbers: what one customer is worth in their first year. No average spend: a link to Worth it?.
+- 02 What it would take: "Win back N of the M and it pays for itself." M = new customers a month AI sends elsewhere (searches a month
+  × 2.3% × the share AI gives someone else), drawn as figures; N = new customers a month that cover the plan, in blue. Under it one line
+  of math: N × first-year value of one customer (average spend × visits a year) = what covers the plan. A switch picks how often they
+  come back (once, 2 to 3, 4 to 6 times a year; default 2 to 3 until the owner answers); tapping saves it as their answer, as on Worth it?.
+  When N is more than M the headline says so plainly. No lifetime value (no sourced retention figure). No local search numbers: the
+  headline is just "It pays for itself at N a month". No average spend: a link to Worth it?.
 - 03 What we fix first (`sumFixes()`): the top 4 checks not passed, Failed before Needs work, then the biggest gap to the best rival
   (`ckGap()`), then `SPRIO` as a tie-break; each shows its "you vs. best nearby" measure. Tapping one opens it in the 11 checks' Your results.
 
