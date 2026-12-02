@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Skin by Lovely × Local AI Registry</title>
+<meta name="description" content="What our AI scan of all five Skin by Lovely studios found, against local competitors, and what we would do.">
+<style>
+@font-face{font-family:'Hanken Grotesk';src:url(/home/assets/fonts/hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url(/home/assets/fonts/bricolage.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{
+  --bg:#EEF0F4; --paper:#FFFFFF; --ink:#0B1A2E; --ink2:#2B3A50; --mute:#6E7887; --line:#E2E5EB; --soft:#F5F7FA;
+  --blue:#1F4FE0; --blue-t:#E7EDFC; --coral:#FF5A3C; --coral-t:#FFE9E3;
+  --good:#0E8A5F; --good-t:#E3F3EC; --warn:#B5822A; --warn-t:#F8EFDC; --bad:#D7261B; --bad-t:#FDECEA;
+  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --shadow:0 1px 2px rgba(11,26,46,.06),0 12px 40px rgba(11,26,46,.10);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#060B14; --paper:#0E1726; --ink:#EEF2F8; --ink2:#C7D0DD; --mute:#8D99AB; --line:#1F2B3D; --soft:#131E30;
+  --blue:#6E93FF; --blue-t:#16244A; --coral:#FF7A5F; --coral-t:#3A1A14;
+  --good:#3CC48D; --good-t:#0F2E22; --warn:#E0AE52; --warn-t:#33270F; --bad:#FF6B5E; --bad-t:#3A1513;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 40px rgba(0,0,0,.45);
+}}
+:root[data-theme="dark"]{
+  --bg:#060B14; --paper:#0E1726; --ink:#EEF2F8; --ink2:#C7D0DD; --mute:#8D99AB; --line:#1F2B3D; --soft:#131E30;
+  --blue:#6E93FF; --blue-t:#16244A; --coral:#FF7A5F; --coral-t:#3A1A14;
+  --good:#3CC48D; --good-t:#0F2E22; --warn:#E0AE52; --warn-t:#33270F; --bad:#FF6B5E; --bad-t:#3A1513;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow:hidden}
+h1,h2,h3,h4{margin:0;font-weight:500;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:var(--blue)}
+button{font:inherit;color:inherit}
+
+/* ---------- stage ---------- */
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:var(--paper);border-radius:22px;box-shadow:var(--shadow);padding:56px 72px 64px;display:none;flex-direction:column;overflow:hidden}
+.slide.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+
+/* ---------- type ---------- */
+.eyebrow{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.eyebrow .pk{font-size:11px;letter-spacing:.1em;padding:3px 8px;border-radius:99px;background:var(--coral-t);color:var(--coral)}
+.h1{font-size:64px;line-height:1.02;letter-spacing:-.025em}
+.h2{font-size:42px;line-height:1.08;letter-spacing:-.02em;max-width:1050px}
+.h2 .g,.h1 .g{color:var(--mute)}
+.lede{font-size:20px;line-height:1.45;color:var(--ink2);max-width:880px;margin-top:16px}
+.small{font-size:13px;color:var(--mute);line-height:1.45}
+.foot{position:absolute;left:72px;right:72px;bottom:22px;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.foot .src{max-width:900px}
+.num{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.body{flex:1;min-height:0;margin-top:28px}
+
+/* ---------- building blocks ---------- */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:22px 22px}
+.card h3{font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-.01em}
+.card p{font-size:15.5px;line-height:1.45;color:var(--ink2);margin-top:8px}
+.card .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;letter-spacing:.02em}
+.p-good{background:var(--good-t);color:var(--good)}.p-warn{background:var(--warn-t);color:var(--warn)}.p-bad{background:var(--bad-t);color:var(--bad)}.p-blue{background:var(--blue-t);color:var(--blue)}.p-mute{background:var(--soft);color:var(--mute);border:1px dashed var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:9px 16px;border-radius:99px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+:root[data-theme="dark"] .btn:not(.ghost){color:#06102A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost){color:#06102A}}
+ul.ticks{list-style:none;margin:10px 0 0;padding:0}
+ul.ticks li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.45;color:var(--ink2);margin:6px 0}
+  .tight .card{padding:16px 20px}.tight ul.ticks li{font-size:14.5px;margin:4px 0}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+
+/* title slide */
+.title-wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;flex:1;align-items:end}
+.who{display:grid;gap:14px}
+.who div{border-top:1px solid var(--line);padding-top:12px}
+.who b{display:block;font-size:16px}.who span{font-size:14px;color:var(--mute)}
+.lockup{display:flex;align-items:center;gap:14px;font-family:var(--display);font-weight:700;font-size:20px}
+.lockup .x{color:var(--mute);font-weight:400}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#fff;font-size:15px}
+
+/* practice cards */
+.pc{display:flex;flex-direction:column;gap:10px;position:relative}
+.pc .score{display:flex;align-items:baseline;gap:8px}
+.pc .score .num{font-size:54px;line-height:1}
+.pc .score small{font-size:15px;color:var(--mute)}
+.pc .meta{font-size:14px;color:var(--mute)}
+.pc .vs{font-size:14px;color:var(--ink2);border-top:1px solid var(--line);padding-top:10px}
+.pc.pending{background:transparent;border-style:dashed}
+.pc a.btn{align-self:flex-start;margin-top:auto}
+
+/* scoreboard chart */
+.sb{display:grid;gap:22px;margin-top:6px}
+.sbr{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
+.sbr .nm b{display:block;font-size:17px}.sbr .nm span{font-size:13px;color:var(--mute)}
+.track{position:relative;height:46px}
+.track .bar{position:absolute;left:0;height:20px;border-radius:0 6px 6px 0}
+.track .you{top:0;background:var(--blue)}
+.track .top{top:24px;background:var(--line)}
+.track .lbl{position:absolute;font-size:13px;font-weight:600;white-space:nowrap;transform:translateX(8px)}
+.track .lbl.y{top:1px;color:var(--ink)}.track .lbl.t{top:25px;color:var(--mute);font-weight:500}
+.axis{display:grid;grid-template-columns:200px 1fr;gap:20px;font-size:12px;color:var(--mute)}
+.axis div:last-child{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:6px}
+
+/* heatmap */
+table.hm{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:14px}
+table.hm th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:left;font-weight:700;padding:0 10px 4px}
+table.hm td{padding:4px 10px;background:var(--soft)}
+table.hm td:first-child{border-radius:10px 0 0 10px;font-weight:600}
+table.hm td:last-child{border-radius:0 10px 10px 0}
+table.hm td.c{text-align:center;width:150px}
+table.hm tr.hot td:first-child{box-shadow:inset 3px 0 0 var(--coral)}
+.dot{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:99px}
+.d-Passed{background:var(--good-t);color:var(--good)}.d-Needs{background:var(--warn-t);color:var(--warn)}.d-Failed{background:var(--bad-t);color:var(--bad)}
+.d-q{background:transparent;border:1px dashed var(--line);color:var(--mute);font-weight:600}
+
+/* AI grid */
+.aig{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,32px);gap:5px;align-items:center;font-size:12.5px}
+.aig .h{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--mute);text-align:center;text-transform:uppercase}
+.aig i{display:block;height:22px;border-radius:6px;background:var(--bad-t);position:relative}
+.aig i.y{background:var(--good)}
+.aig i.u{background:repeating-linear-gradient(45deg,var(--soft) 0 5px,var(--line) 5px 10px)}
+.aig .q{color:var(--ink2);line-height:1.2;padding-right:4px}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--mute);margin-top:10px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:10px;border-radius:3px;display:inline-block}
+
+/* pattern */
+.pat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pat .card{display:flex;flex-direction:column;gap:6px}
+.pat .big{font-size:40px;line-height:1;color:var(--coral)}
+.pat ul{margin:6px 0 0;padding-left:16px;font-size:14px;color:var(--ink2);line-height:1.5}
+
+/* worth */
+.wgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:start}
+.card .wbig,.wbig{font-size:72px;line-height:1;color:var(--good);margin-top:6px}
+.wbig small{font-size:20px;color:var(--mute);font-weight:500}
+.wrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.wrow b{font-family:var(--display);font-size:28px;display:block}
+.lab,.card .lab{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0}
+.card .small{font-size:13px;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--blue);margin:8px 0 2px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-weight:700}
+table.t td{padding:8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+table.t .r{text-align:right}
+table.t tr.tot td{font-weight:700;border-bottom:0}
+
+/* diagrams */
+svg text{font-family:var(--body)}
+.dg-stroke{stroke:var(--line)}
+.dg-ink{fill:var(--ink)}.dg-mute{fill:var(--mute)}.dg-blue{fill:var(--blue)}.dg-card{fill:var(--soft);stroke:var(--line)}
+.dg-bluet{fill:var(--blue-t)}.dg-coral{fill:var(--coral)}.dg-coralt{fill:var(--coral-t)}.dg-good{fill:var(--good)}
+.flowline{stroke:var(--blue);stroke-width:2;fill:none;stroke-dasharray:5 6;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+@media (prefers-reduced-motion:reduce){.flowline{animation:none}}
+
+/* questions */
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.qs .card{padding:18px 18px 14px;display:flex;flex-direction:column;gap:6px}
+.qs .n{font-family:var(--display);font-weight:700;color:var(--blue);font-size:14px}
+.qs h3{font-size:18px;line-height:1.25}
+.qs p{font-size:13.5px;margin-top:2px}
+.qs textarea{margin-top:auto;width:100%;min-height:40px;resize:none;border:1px dashed var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:13px;padding:7px 9px}
+.qs textarea::placeholder{color:var(--mute)}
+
+/* structures */
+.st{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.st .card{padding:18px;display:flex;flex-direction:column;gap:8px}
+.st h3{font-size:18px}
+.st .fit{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+.st .react{margin-top:auto}
+.react{display:flex;gap:6px;margin-top:6px}
+.react button{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:5px 0;font-size:12px;font-weight:700;cursor:pointer;color:var(--mute)}
+.react button[aria-pressed="true"].y{background:var(--good-t);color:var(--good);border-color:var(--good)}
+.react button[aria-pressed="true"].m{background:var(--warn-t);color:var(--warn);border-color:var(--warn)}
+.react button[aria-pressed="true"].n{background:var(--bad-t);color:var(--bad);border-color:var(--bad)}
+
+/* matrix */
+table.mx{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+table.mx th,table.mx td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:center}
+table.mx th:first-child,table.mx td:first-child{text-align:left}
+table.mx thead th{font-family:var(--display);font-size:16px;font-weight:600;border-bottom:2px solid var(--ink)}
+table.mx thead th small{display:block;font-family:var(--body);font-size:12px;color:var(--mute);font-weight:500}
+table.mx td.y{color:var(--good);font-weight:700}table.mx td.d{color:var(--mute)}
+table.mx col.hl{background:var(--blue-t)}
+
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:16px;height:2px;background:var(--line)}
+.tl .st2{position:relative;padding-top:42px}
+.tl .st2::before{content:attr(data-n);position:absolute;top:0;left:0;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-family:var(--display);font-weight:700;display:grid;place-items:center;font-size:14px}
+.tl h3{font-family:var(--display);font-size:19px;font-weight:600}
+.tl .when{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin:2px 0 6px}
+.tl p{font-size:14.5px;color:var(--ink2);line-height:1.45}
+
+/* divider */
+.slide.divider{background:var(--ink);color:var(--paper)}
+.slide.divider .eyebrow{color:var(--coral)}
+.slide.divider .lede{color:color-mix(in srgb,var(--paper) 75%,transparent)}
+.slide.divider .foot{color:color-mix(in srgb,var(--paper) 55%,transparent)}
+
+/* ---------- chrome ---------- */
+#bar{position:fixed;left:0;right:0;bottom:0;height:4px;background:transparent;z-index:5}
+#bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+#ctl{position:fixed;right:14px;bottom:12px;display:flex;gap:6px;z-index:6;align-items:center}
+#ctl button,#ctl span{background:var(--paper);border:1px solid var(--line);border-radius:99px;height:34px;min-width:34px;padding:0 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);display:grid;place-items:center}
+#ctl span{cursor:default;font-variant-numeric:tabular-nums}
+#menu{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);z-index:10;display:none;overflow:auto;padding:40px 24px}
+#menu.on{display:block}
+#menu .in{max-width:900px;margin:0 auto}
+#menu h2{font-family:var(--display);font-size:22px;margin:18px 0 10px}
+#menu ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+#menu li button{width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;font-size:14px}
+#menu li button b{color:var(--mute);margin-right:8px;font-variant-numeric:tabular-nums}
+#menu .keys{font-size:13px;color:var(--mute);margin-top:22px}
+kbd{font-family:inherit;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:12px}
+
+/* ---------- phone / narrow: slides stack and scroll ---------- */
+@media (max-width:820px),(max-height:430px) and (max-width:960px){
+  body{overflow:auto}
+  #viewport{position:static;display:block;padding:12px 16px 80px}
+  #stage{width:100%!important;max-width:100%;height:auto;transform:none!important}
+  .slide{max-width:100%;min-width:0}
+  .body,.grid>*,.card{min-width:0}
+  .slide{position:relative;display:flex!important;inset:auto;padding:28px 20px 44px;margin-bottom:14px;animation:none!important;border-radius:18px}
+  .h1{font-size:40px}.h2{font-size:28px}.lede{font-size:17px}
+  .g2,.g3,.g4,.pat,.st,.qs,.wgrid,.title-wrap,.tl{grid-template-columns:1fr}
+  .tl::before{display:none}
+  .title-wrap{margin-top:28px}
+  .sbr,.axis{grid-template-columns:1fr;gap:6px}
+  .axis div:first-child{display:none}
+  .foot{position:static;margin-top:20px;flex-direction:column;gap:4px}
+  table.hm{font-size:13px}table.hm td.c{width:auto}
+  .tblw{overflow-x:auto}
+  .aig{grid-template-columns:1fr repeat(5,34px)}
+  .aig .h{font-size:9px}
+  #ctl{display:none}#bar{display:none}
+  .wbig,.card .wbig{font-size:52px}
+  .track .lbl.t{left:auto!important;right:0;transform:none;top:46px}
+  .track{height:66px}
+  table.t{font-size:12.5px}table.t th,table.t td{padding:6px 4px}table.t th{font-size:10px;letter-spacing:.02em}
+  .wrow b{font-size:22px}
+  svg.dg{width:100%;height:auto}
+}
+@media print{
+  body{overflow:visible;background:#fff}
+  #viewport{position:static;display:block}#stage{transform:none!important;width:1280px;height:auto}
+  .slide{display:flex!important;position:relative;page-break-after:always;box-shadow:none;height:720px;animation:none}
+  #ctl,#bar,#menu{display:none!important}
+}
+
+/* ===== story layer: chapters, motion, new explainers ===== */
+.slide.chapter{background:radial-gradient(120% 90% at 85% 15%,#2a4fd6 0%,#0d1d47 42%,#060b18 100%);color:#fff;justify-content:center}
+.slide.chapter .eyebrow{color:#ff8a70}
+.slide.chapter .foot{color:rgba(255,255,255,.55)}
+.ch-num{position:absolute;right:64px;bottom:-40px;font-family:var(--display);font-weight:800;font-size:340px;line-height:1;color:rgba(255,255,255,.06);letter-spacing:-.04em}
+.ch-title{font-family:var(--display);font-weight:700;font-size:92px;line-height:.98;letter-spacing:-.035em;max-width:900px}
+.ch-hook{font-size:30px;line-height:1.3;margin-top:26px;color:rgba(255,255,255,.82);max-width:900px}
+.ch-hook .hl{color:#fff;background:linear-gradient(90deg,rgba(255,90,60,.0),rgba(255,90,60,.0));box-shadow:inset 0 -12px 0 rgba(255,90,60,.55)}
+.ch-orbits{position:absolute;right:-180px;top:-180px;width:760px;height:760px;pointer-events:none}
+.ch-orbits i{position:absolute;inset:0;border:1px solid rgba(255,255,255,.12);border-radius:50%;animation:spin 40s linear infinite}
+.ch-orbits i:nth-child(2){inset:90px;border-color:rgba(255,255,255,.18);animation-duration:28s;animation-direction:reverse}
+.ch-orbits i:nth-child(3){inset:190px;border-color:rgba(255,138,112,.35);animation-duration:18s}
+.ch-orbits i::after{content:"";position:absolute;top:50%;left:-5px;width:10px;height:10px;border-radius:50%;background:#ff8a70;box-shadow:0 0 18px #ff5a3c}
+.ch-orbits i:nth-child(2)::after{background:#8fb0ff;box-shadow:0 0 18px #6e93ff;left:auto;right:-5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.slide.chapter .ch-title,.slide.chapter .ch-hook,.slide.chapter .eyebrow{position:relative}
+.slide.on.chapter .eyebrow{animation:rise .6s .05s both}
+.slide.on.chapter .ch-title{animation:rise .8s .15s cubic-bezier(.2,.7,.2,1) both}
+.slide.on.chapter .ch-hook{animation:rise .8s .45s cubic-bezier(.2,.7,.2,1) both}
+.slide.on.chapter .ch-num{animation:fadein 1.2s .1s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* staggered entrances on every slide */
+.slide.on .ani{animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 80ms + 120ms)}
+.slide.on .track .bar{transform-origin:left center;animation:grow 1s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .track .bar.top{animation-delay:.25s}
+.slide.on .track .lbl{animation:fadein .4s .9s both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.slide.on .aig i.y{animation:pop .35s both;animation-delay:calc(var(--j,0) * 22ms + 300ms)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+
+/* chapter tag in footers */
+.foot .chtag{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.04em}
+.foot .chtag b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px}
+.chdots{display:inline-flex;gap:4px;margin-left:6px}.chdots i{width:18px;height:3px;border-radius:2px;background:var(--line)}.chdots i.on{background:var(--blue)}
+
+/* title hero */
+.hero-bg{position:absolute;right:-60px;top:-60px;width:620px;height:620px;pointer-events:none;opacity:.55}
+.hero-bg circle{fill:none;stroke:var(--line)}
+.hero-bg .ping{fill:var(--blue);animation:ping 3.2s ease-out infinite}
+@keyframes ping{0%{r:4;opacity:.9}100%{r:60;opacity:0}}
+
+/* two worlds */
+.worlds{display:grid;grid-template-columns:1fr 60px 1fr;gap:10px;align-items:start;margin-top:26px}
+.phone{min-height:330px}
+.phone{background:var(--soft);border:1px solid var(--line);border-radius:26px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.ph-top{font-size:12.5px;font-weight:700;color:var(--mute);display:flex;align-items:center;gap:8px;letter-spacing:.02em}
+.dot-l{width:9px;height:9px;border-radius:50%;background:var(--good)}.dot-l.bad{background:var(--bad)}
+.msg{border-radius:18px;padding:12px 16px;font-size:16px;max-width:88%}
+.msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.msg.ai{background:var(--paper);border:1px solid var(--line);border-bottom-left-radius:6px;max-width:100%}
+.ai-h{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13.5px;padding:5px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
+.chip.win{background:var(--good);color:#fff;border-color:var(--good);font-weight:700}
+.chip.miss{background:var(--bad-t);color:var(--bad);border:1px dashed var(--bad);font-weight:700}
+.ph-foot{font-size:14.5px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.ph-foot.good{color:var(--good)}.ph-foot.bad{color:var(--bad)}
+.vs-mark{align-self:center;justify-self:center;font-family:var(--display);font-weight:800;font-size:22px;color:var(--mute);width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:var(--paper)}
+.typing{display:flex;gap:5px;padding:6px 2px;height:0;overflow:hidden;opacity:0}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.slide.on .phone .msg.me{animation:rise .45s .3s both}
+.slide.on .phone .typing{animation:typing 1.1s .75s both}
+@keyframes typing{0%{opacity:0;height:0}15%,85%{opacity:1;height:18px}100%{opacity:0;height:0}}
+.slide.on .phone .msg.ai{animation:rise .5s 1.85s both}
+.slide.on .phone .chip{animation:pop .35s both;animation-delay:calc(var(--k,0) * 90ms + 2.1s)}
+.slide.on .phone .ph-foot{animation:fadein .6s 3s both}
+.slide.on .phone:nth-of-type(3) .msg.me{animation-delay:1.1s}
+.slide.on .phone:nth-of-type(3) .typing{animation-delay:1.55s}
+.slide.on .phone:nth-of-type(3) .msg.ai{animation-delay:2.65s}
+.slide.on .phone:nth-of-type(3) .chip{animation-delay:calc(var(--k,0) * 90ms + 2.9s)}
+.slide.on .phone:nth-of-type(3) .ph-foot{animation-delay:3.7s}
+
+/* footprint tilemap */
+.foot-grid{display:grid;grid-template-columns:1fr 250px;gap:24px;align-items:center;margin-top:10px}
+.tilemap{width:100%;max-height:450px}
+.tilemap .t rect{fill:var(--soft);stroke:var(--paper);stroke-width:3}
+.tilemap .t text{font-size:12px;font-weight:700;fill:var(--mute);text-anchor:middle}
+.tilemap .t.a1 rect{fill:var(--blue-t);stroke:var(--paper)}
+.tilemap .t.a1 text{fill:var(--blue)}
+.tilemap .t.a3 rect{fill:var(--blue)}.tilemap .t.a3 text{fill:#fff}
+.tilemap .t.aud rect{fill:var(--coral)}.tilemap .t.aud text{fill:#fff}
+.tilemap .pin text{font-size:13px;font-weight:700;fill:var(--ink)}
+.tilemap .pin .pl{stroke:var(--coral);stroke-width:1.5;fill:none}
+.tilemap .pin .pr{fill:none;stroke:var(--coral);stroke-width:2;animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{r:10;opacity:1}100%{r:34;opacity:0}}
+.slide.on .tilemap .t{animation:pop .4s both;animation-delay:calc(var(--d,0) * 14ms + 150ms)}
+.fp-side{display:flex;flex-direction:column;gap:16px}
+.fp-stat .num{font-size:64px;line-height:1;color:var(--blue)}
+.fp-stat p{font-size:15px;color:var(--mute)}
+
+/* share of voice */
+.sov-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
+.sov{display:grid;gap:11px}
+.sv{display:grid;grid-template-columns:210px 1fr 40px;gap:12px;align-items:center;font-size:14.5px}
+.sv .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv .bw{height:27px;background:var(--soft);border-radius:6px;position:relative;overflow:hidden}
+.sv .bf{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--line)}
+.sv.me .bf{background:var(--blue)}.sv.amp .bf{background:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.sv.me .nm{font-weight:700}
+.sv .n{font-family:var(--display);font-weight:700;text-align:right}
+.slide.on .sv .bf{transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 70ms + 200ms)}
+.sov-note{display:grid;gap:14px}
+.tagamp{font-size:10.5px;font-weight:700;color:var(--blue);background:var(--blue-t);border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+
+/* identity constellations */
+.idg{gap:14px 26px;margin-top:20px}
+.idc{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:12px 14px 10px;position:relative}
+.idc h3{font-family:var(--display);font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.idc svg{width:100%;height:auto;display:block}
+.idc .ctr{fill:var(--ink)}.idc .ctrt{fill:var(--paper);font-weight:700;font-size:13px;text-anchor:middle}
+.idc .ln{stroke:var(--bad);stroke-width:1.4;stroke-dasharray:4 4;fill:none}
+.idc .sat rect{fill:var(--paper);stroke:var(--line)}
+.idc .sat text{font-size:11.5px;fill:var(--ink)}
+.idc .sat text tspan.s{fill:var(--mute);font-size:10.5px}
+.idc .sat.bad rect{stroke:var(--bad);fill:var(--bad-t)}
+.slide.on .idc .ln{stroke-dashoffset:60;animation:draw 1s both;animation-delay:calc(var(--q,0) * 120ms + 350ms)}
+@keyframes draw{from{stroke-dashoffset:120;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+.slide.on .idc .sat{animation:pop .4s both;animation-delay:calc(var(--q,0) * 120ms + 500ms)}
+.slide.on .idc .ctrg{animation:pop .5s .2s both}
+.idc .sat,.idc .ctrg{transform-box:fill-box;transform-origin:center}
+
+/* waffles + slope */
+.waffles{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.wf b{display:block;font-family:var(--display);font-size:17px;margin-top:2px}
+.wf p .num{font-size:32px;color:var(--bad)}
+.wfg{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-bottom:10px}
+.wfg i{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.wfg i.x{background:var(--bad)}
+.slide.on .wfg i.x{animation:pop .3s both;animation-delay:calc(var(--w,0) * 9ms + 300ms)}
+#slope text{font-family:var(--body)}
+#slope .sl{stroke-width:3;fill:none}
+#slope .lab1{font-size:13px;fill:var(--mute)}
+#slope .v{font-family:var(--display);font-weight:700;font-size:20px}
+.slide.on #slope .sl{stroke-dasharray:600;animation:draw2 1.4s .4s both}
+@keyframes draw2{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+
+@media (max-width:820px),(max-height:430px) and (max-width:960px){
+  .ch-title{font-size:48px}.ch-hook{font-size:20px}.ch-num{font-size:160px;right:10px;bottom:-20px}.ch-orbits{width:420px;height:420px;right:-200px;top:-140px}
+  .slide.chapter{min-height:420px}
+  .worlds,.foot-grid,.sov-wrap,.waffles{grid-template-columns:1fr}
+  .vs-mark{justify-self:center}
+  .sv{grid-template-columns:120px 1fr 30px;font-size:12.5px}
+  .typing{display:none}
+  .fp-side{flex-direction:row;flex-wrap:wrap}.fp-stat .num{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ch-orbits i,.hero-bg .ping,.tilemap .pin .pr,.typing i{animation:none!important}
+  .slide.on .ani,.slide.on *{animation-duration:.01s!important;animation-delay:0s!important}
+}
+
+/* why now: migration flow */
+.mig{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;gap:8px;align-items:stretch;align-content:center;margin-top:24px}
+.mg{min-height:300px}
+.mg{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.mg-k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.mg h3{font-family:var(--display);font-size:22px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.mg-p{font-size:15.5px;color:var(--ink2);line-height:1.45;margin-top:auto}
+.mg.risk{background:var(--coral-t);border-color:transparent}.mg.risk .mg-k{color:var(--coral)}
+.mg-big .num{font-size:58px;color:var(--bad);line-height:1}.mg-big small{font-size:16px;color:var(--ink2);font-family:var(--body);font-weight:500}
+.mg.win{background:var(--blue);border-color:var(--blue);color:#fff}.mg.win .mg-k{color:rgba(255,255,255,.75)}.mg.win .mg-p{color:rgba(255,255,255,.9)}
+.mg.win .chip{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff}
+.chip.ok{background:var(--good-t);color:var(--good);border-color:transparent;font-weight:700}
+.mg-ar{display:grid;place-items:center}.mg-ar svg{width:40px;height:24px}.mg-ar path{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+/* field: map + four practice cards */
+.field{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:center;margin-top:6px}
+.field .tilemap{max-height:430px}
+.pcs{display:grid;gap:8px}
+.pc2{display:block;text-decoration:none;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:9px 14px;transition:border-color .15s,transform .15s}
+.pc2:hover{border-color:var(--blue);transform:translateY(-1px)}
+.pc2-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pc2-h b{font-family:var(--display);font-size:18px;margin-right:auto}
+.pc2-h .pill{font-size:11px;padding:2px 8px}
+.pc2-r{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-top:2px}
+.pc2-r .num{font-size:38px;line-height:1;min-width:52px}
+.pc2-b{display:grid;gap:4px}
+.track2{position:relative;height:16px}
+.track2 i{position:absolute;left:0;height:7px;border-radius:0 4px 4px 0}
+.track2 .you{top:0;background:var(--blue)}.track2 .riv{top:9px;background:var(--line)}
+.slide.on .track2 i{transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:.6s}
+.pc2 .go{color:var(--blue);font-weight:700}
+/* system + offers */
+.loop{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr;align-items:stretch;gap:6px;margin-top:20px}
+.lp{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative}
+.lp b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;margin-bottom:6px}
+.lp h3{font-family:var(--display);font-size:18px;font-weight:600}.lp p{font-size:13.5px;color:var(--ink2);margin-top:3px;line-height:1.35}
+.lp.on{background:var(--blue);border-color:var(--blue);color:#fff}.lp.on b{background:#fff;color:var(--blue)}.lp.on p{color:rgba(255,255,255,.9)}
+.lp-ar{display:grid;place-items:center;color:var(--blue);font-weight:700;font-size:20px}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.of{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.of h3{font-family:var(--display);font-size:16px;font-weight:600}.of p{font-size:13.5px;color:var(--ink2);margin-top:3px;line-height:1.4}
+.assure{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.assure span{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:99px;background:var(--good-t);color:var(--good)}
+@media (max-width:820px),(max-height:430px) and (max-width:960px){
+  .grid,.g2,.g3,.g4{grid-template-columns:1fr!important}
+  .mig,.field,.loop,.offers{grid-template-columns:1fr}
+  .mg-ar svg,.lp-ar{transform:rotate(90deg)}.mg-ar{height:28px}.lp-ar{height:18px}
+  .mg{min-height:0}.mg h3{font-size:19px}.mg-big .num{font-size:44px}
+  .pc2-r .num{font-size:34px}
+}
+
+/* ===== portfolio chapter ===== */
+.pf1{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start;margin-top:18px}
+.pfb{display:grid;grid-template-columns:1fr 1fr;gap:5px 22px}
+.pfb .r{display:grid;grid-template-columns:150px 1fr 30px;gap:8px;align-items:center;font-size:12.5px}
+.pfb .r .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfb .r .tr{height:12px;background:var(--soft);border-radius:4px;position:relative;overflow:hidden}
+.pfb .r .tr i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.pfb .r .v{font-family:var(--display);font-weight:700;text-align:right}
+.slide.on .pfb .tr i{transform-origin:left;animation:grow .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*30ms + 200ms)}
+.pfk{display:grid;gap:12px}
+.pk{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.pk .num{font-size:48px;line-height:1;color:var(--blue)}.pk b{font-family:var(--display);font-size:24px;color:var(--blue)}
+.pk.bad .num{color:var(--bad)}.pk p{font-size:14px;color:var(--ink2);margin-top:4px}
+.pf2{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;align-content:center;margin-top:10px}
+.qcols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;height:330px}
+.qc{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.qc .col{border-radius:12px 12px 4px 4px;background:var(--line);position:relative;display:flex;align-items:flex-start;justify-content:center;padding-top:10px}
+.qc.hot .col{background:var(--bad)}.qc.hot .col .num{color:#fff}
+.qc .col .num{font-size:30px}
+.qc p{font-size:12.5px;color:var(--mute);margin-top:8px;line-height:1.3}.qc p b{color:var(--ink);display:block;font-size:14px}
+.slide.on .qc .col{transform-origin:bottom;animation:growy .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*120ms + 200ms)}
+@keyframes growy{from{transform:scaleY(0)}to{transform:none}}
+.w1{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.w1 .it{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.w1 .it:last-child{border-bottom:0}.w1 .it b{font-weight:700}.w1 .it .s{color:var(--bad);font-family:var(--display);font-weight:700}
+.w1 .it .x{grid-column:1/-1;font-size:12px;color:var(--mute)}
+.pf3{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:center;margin-top:16px}
+.dumb{display:grid;gap:12px}
+.db{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;font-size:13.5px}
+.db .nm b{display:block;font-size:14px}
+.db .ln{position:relative;height:30px}
+.db .ln .base{position:absolute;left:0;right:0;top:14px;height:2px;background:var(--line)}
+.db .ln .gap{position:absolute;top:13px;height:4px;background:linear-gradient(90deg,var(--bad),var(--good));border-radius:2px}
+.db .ln .pt{position:absolute;top:5px;width:20px;height:20px;border-radius:50%;transform:translateX(-50%);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line)}
+.db .ln .pt.lo{background:var(--bad)}.db .ln .pt.hi{background:var(--good)}
+.db .ln .lb{position:absolute;top:-12px;font-size:11px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
+.db .ln .lb.hi{transform:translateX(-100%)}.db .ln .lb.lo{transform:translateX(-10%)}
+.slide.on .db .gap{transform-origin:left;animation:grow .9s both;animation-delay:calc(var(--i,0)*90ms + 300ms)}
+.cur .cmp{display:grid;grid-template-columns:1fr 70px 70px;gap:6px 10px;margin-top:10px;font-size:14px}
+.cur .cmp .h{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);text-align:right}
+.cur .cmp .v{text-align:right;font-family:var(--display);font-weight:700}
+.cur .cmp .g1{color:var(--good)}.cur .cmp .b1{color:var(--bad)}
+.mk{margin-top:16px;gap:12px}.mk .card{padding:16px 18px}.mk h3{font-size:17px}.mk p{font-size:13.5px}
+.mk .card.hot{border-left:4px solid var(--coral)}
+.pf5{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:start;margin-top:18px}
+.corr{display:grid;gap:12px}
+.cr{display:grid;grid-template-columns:200px 1fr 50px;gap:12px;align-items:center;font-size:14.5px}
+.cr .ax{position:relative;height:26px;background:var(--soft);border-radius:6px}
+.cr .ax::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--line)}
+.cr .ax i{position:absolute;top:3px;bottom:3px;border-radius:4px}
+.cr .v{font-family:var(--display);font-weight:700;text-align:right}
+.slide.on .cr .ax i{animation:fadein .6s both;animation-delay:calc(var(--i,0)*100ms + 300ms)}
+.engs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.engs div{text-align:center}.engs .num{font-size:26px;display:block}.engs span.l{font-size:11.5px;color:var(--mute)}
+.pf6{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start;margin-top:16px}
+.div{display:grid;gap:8px}
+.dv{display:grid;grid-template-columns:130px 1fr 54px;gap:10px;align-items:center;font-size:14px}
+.dv .ax{position:relative;height:22px}
+.dv .ax::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--line)}
+.dv .ax i{position:absolute;top:2px;bottom:2px;border-radius:4px}
+.dv .v{font-family:var(--display);font-weight:700;text-align:right}
+.pf6 .card{padding:14px 16px}.pf6 .card p{font-size:14px}
+.waves{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;margin-top:20px;align-items:stretch}
+.wv{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.wv.one{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.wv .wk{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.wv.one .wk{color:#ff8a70}
+.wv .num{font-size:64px;line-height:1}.wv .wl{font-size:14.5px;opacity:.85}
+.wv .wv-m{font-family:var(--display);font-weight:700;font-size:22px;color:#7ee2b0}
+.wx{margin-top:auto;display:grid;gap:5px;font-size:12.5px;padding-top:10px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.wx span{opacity:.85}
+@media (max-width:820px),(max-height:430px) and (max-width:960px){
+  .pf1,.pf2,.pf3,.pf5,.pf6,.waves,.pfb{grid-template-columns:1fr}
+  .qcols{height:240px;gap:8px}.qc .col .num{font-size:20px}.qc p{font-size:10.5px}
+  .db{grid-template-columns:1fr}.cr{grid-template-columns:1fr 1fr 40px;font-size:12.5px}.dv{grid-template-columns:100px 1fr 44px;font-size:12.5px}
+  .pfb .r{grid-template-columns:120px 1fr 28px}
+}
+
+/* ===== portfolio story v2 ===== */
+.h2hbar{display:flex;height:40px;border-radius:12px;overflow:hidden;font-size:14px;font-weight:700;color:#fff}
+.h2hbar span{display:flex;align-items:center;padding:0 12px;white-space:nowrap}
+.races{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px;margin-top:22px}
+.race{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.race .rh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}.race .rh b{font-size:15px}
+.rb{display:grid;grid-template-columns:150px 1fr 26px;gap:8px;align-items:center;font-size:12px;margin:3px 0}
+.rb .small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb i{display:block;height:11px;border-radius:6px}.rb i.you{background:var(--blue)}.rb i.riv{background:var(--coral)}
+.rb b{font-family:var(--display);text-align:right}
+.slide.on .rb i{transform-origin:left;animation:grow .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms + 300ms)}
+.trust{display:grid;gap:4px}
+.tr-h,.tr-r{display:grid;grid-template-columns:1fr 110px 110px 100px;gap:10px;align-items:center}
+.tr-h .h{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);text-align:right}
+.tr-r{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.tr-r b{display:block;font-size:14.5px}.tr-r .v{text-align:right;font-family:var(--display);font-weight:700;font-size:20px}
+.tr-r .g1{color:var(--good)}.tr-r .b1{color:var(--bad);font-size:16px}
+.rv{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px;margin-top:22px}
+.rvr{display:grid;grid-template-columns:230px 1fr 40px;gap:12px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.rvr b{display:block;font-size:15px}.rvr .tr{height:14px;background:var(--paper);border-radius:7px;overflow:hidden}.rvr .tr i{display:block;height:100%;background:var(--coral);border-radius:7px}
+.rvr .v{font-family:var(--display);font-weight:700;font-size:20px;text-align:right}
+.slide.on .rvr .tr i{transform-origin:left;animation:grow .8s both;animation-delay:calc(var(--i,0)*70ms + 300ms)}
+.pbt{display:grid;gap:6px}
+.pbh,.pbr{display:grid;grid-template-columns:150px 1fr 60px 76px;gap:10px;align-items:center}
+.pbh span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}.pbh span:nth-child(n+3){text-align:right}
+.pbr{font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
+.pbv{position:relative;height:22px;background:var(--soft);border-radius:6px;overflow:hidden}
+.pbv i{position:absolute;inset:0 auto 0 0;background:var(--blue-t)}.pbv em{position:relative;font-style:normal;font-size:12.5px;padding-left:8px;line-height:22px;font-weight:600}
+.pbr .v{text-align:right;font-family:var(--display);font-weight:700}
+.slide.on .pbv i{transform-origin:left;animation:grow .8s both;animation-delay:calc(var(--i,0)*60ms + 250ms)}
+@media (max-width:820px),(max-height:430px) and (max-width:960px){
+  .races,.rv{grid-template-columns:1fr}.rb{grid-template-columns:100px 1fr 24px}
+  .tr-h,.tr-r{grid-template-columns:1fr 64px 64px 60px}.tr-r .v{font-size:15px}
+  .rvr{grid-template-columns:1fr 1fr 32px}.pbh,.pbr{grid-template-columns:100px 1fr 44px 56px;font-size:12.5px}
+}
+
+/* opportunity scatter */
+.scw{display:grid;grid-template-columns:1fr 330px;gap:26px;align-items:start}
+.sc-tabs{display:flex;gap:6px;margin-bottom:6px;align-items:center;flex-wrap:wrap}
+.sc-tabs button{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);cursor:pointer}
+.sc-tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sc-box{position:relative}
+#sc{width:100%;height:auto;display:block;overflow:visible}
+#sc .gl{stroke:var(--line);stroke-width:1}
+#sc .zl{stroke:var(--mute);stroke-width:1.2;stroke-dasharray:4 4}
+#sc .ax{font-size:11px;fill:var(--mute)}
+#sc .at{font-size:12px;font-weight:600;fill:var(--ink2)}
+#sc .qz{fill:var(--coral-t);opacity:.55}
+#sc .ql{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;fill:var(--mute)}
+#sc .ql.hot{fill:var(--coral)}
+#sc .pt{stroke:var(--paper);stroke-width:2;cursor:pointer;transition:opacity .2s}
+#sc .pt.lead{fill:var(--good)}#sc .pt.tie{fill:var(--warn)}#sc .pt.trail{fill:var(--bad)}
+#sc .pt:hover,#sc .pt.on{stroke:var(--ink);stroke-width:2.5}
+#sc .dl{font-size:11px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px;pointer-events:none}
+#sc .dll{stroke:var(--mute);stroke-width:1;pointer-events:none}
+.sc-tip{position:absolute;z-index:5;pointer-events:none;background:var(--ink);color:var(--paper);border-radius:10px;padding:8px 11px;font-size:12px;line-height:1.45;max-width:250px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.sc-tip b{display:block;font-size:12.5px}
+.sc-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin-left:auto;align-items:center}
+.lg{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+.lg.lead{background:var(--good);border-radius:50%}.lg.tie{background:var(--warn);transform:rotate(45deg) scale(.85)}.lg.trail{background:var(--bad);clip-path:polygon(0 0,100% 0,50% 100%)}
+.sc-side{display:flex;flex-direction:column;gap:12px}
+.sc-side .card{padding:16px 18px}
+.sc-side .num{font-family:var(--display);font-size:34px;font-weight:700;line-height:1}
+.sc-side .ex{font-size:12.5px;color:var(--ink2);margin-top:8px;line-height:1.45}
+.sc-side .ex b{color:var(--ink)}
+/* AMP vs AMP */
+.sib{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+.sib-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sbc{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.sbc h3{font-size:15px;margin:0}
+.sbc .small{display:block}
+.sbc svg{width:100%;height:auto;display:block;margin:8px 0 4px}
+.sbc svg .dot{stroke:var(--paper);stroke-width:2}
+.sbc svg text{font-size:12px;font-weight:600;fill:var(--ink)}
+.sbc svg .km{font-size:11px;font-weight:700;fill:var(--mute)}
+.sbc svg .ln{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:3 4}
+.sbc p{font-size:12.5px;line-height:1.45;color:var(--ink2);margin:4px 0 0}
+.sbc p b{color:var(--ink)}
+.sib-side{display:flex;flex-direction:column;gap:12px}
+.sib-side .card{padding:16px 18px}
+.sib-side .card p{font-size:13px;line-height:1.5}
+.sib-stat{display:flex;gap:12px;align-items:center;margin-top:10px;font-size:13px;color:var(--ink2)}
+.sib-stat .num{font-family:var(--display);font-size:30px;font-weight:700;color:var(--ink);min-width:44px}
+.sib-cl{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.sib-cl span{font-size:11.5px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--ink2)}
+/* how AMP is built */
+.fr{display:grid;grid-template-columns:1fr 330px 1fr;gap:20px;align-items:stretch}
+.fr-col{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.fr-l{list-style:none;margin:10px 0 0;padding:0}
+.fr-l li{padding:8px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.35}
+.fr-l li:first-child{border-top:0}
+.fr-l li>b{display:block;font-size:14px;color:var(--ink)}.fr-l span b{color:var(--ink)}
+.fr-col .k,.lv-col .k,.sib-side .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
+.fr-l span{color:var(--mute)}
+.fr-mid{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.fr-ai{background:var(--blue-t);border-radius:18px;padding:18px}
+.fr-row{display:flex;align-items:center;gap:8px;margin-top:10px;justify-content:center}
+.fr-row .tag{font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:10px;flex:1;text-align:center}
+.fr-row .tag.c{background:var(--paper);color:var(--ink)}
+.fr-row .tag.p{background:var(--ink);color:var(--paper)}
+.fr-row .ar{color:var(--blue);font-weight:700;font-size:18px}
+.fr-gap{font-size:13px;line-height:1.45;color:var(--ink2);background:var(--coral-t);border-radius:14px;padding:12px 14px;margin:0}
+.fr-gap b{color:var(--bad);font-size:16px}
+/* two levels */
+.lv{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.lv-col{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--soft);display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;align-content:space-between}
+.lv-col .k{grid-column:1/-1;margin-bottom:4px}
+.lv-col.lead{background:#0B1A2E;border-color:#0B1A2E}
+.lv-col.lead .k{color:#9FB6FF}.lv-col.lead b{color:#fff}.lv-col.lead p{color:#C7D0DD}
+.lv-i{padding:9px 0;border-top:1px solid var(--line)}
+.lv-col.lead .lv-i{border-top-color:rgba(255,255,255,.14)}
+.lv-i>b{font-size:14px;display:block}
+.lv-i p{font-size:12.5px;line-height:1.42;margin:3px 0 0;color:var(--ink2)}
+@media (max-width:820px){
+ .scw,.sib,.fr,.lv{grid-template-columns:1fr!important}
+ .sib-cards{grid-template-columns:1fr!important}
+ .lv-col{grid-template-columns:1fr!important}
+ .sc-side .num{font-size:28px}
+}
+/* ===== Skin by Lovely deck ===== */
+.ga{display:grid;grid-template-columns:1.5fr 1fr;gap:26px;align-items:start}
+.gar{display:grid;grid-template-columns:150px 1fr 1fr;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.gar.h{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding-top:0}
+.gar b{font-size:16px}.gar b .small{display:block;font-weight:500}
+.gb{position:relative;height:26px;background:var(--line);border-radius:8px;overflow:hidden}
+.gb i{position:absolute;inset:0 auto 0 0;border-radius:8px}
+.gb em{position:relative;font-style:normal;font-size:12.5px;font-weight:700;line-height:26px;padding-left:10px;color:var(--ink);mix-blend-mode:normal}
+.engr{display:grid;grid-template-columns:90px 1fr 1fr;gap:6px 10px;align-items:center;font-size:13px;margin-top:8px}
+.engr .h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.engr .c{border-radius:8px;padding:6px 8px;font-family:var(--display);font-weight:700;text-align:center;font-size:13px}
+.sc5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:start}.s5n{min-height:72px}
+.s5{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.s5h{display:flex;justify-content:space-between;align-items:center;gap:6px}.s5h b{font-size:15px}
+.s5b{display:grid;grid-template-columns:1fr;gap:3px;font-size:12px;color:var(--ink2)}
+.s5b span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s5b i{display:block;height:9px;background:var(--line);border-radius:5px;overflow:hidden}.s5b i b{display:block;height:100%;border-radius:5px}
+.s5b em{font-style:normal;font-family:var(--display);font-weight:700;color:var(--ink);font-size:14px;margin-top:-2px}
+.s5n{font-size:12.5px;line-height:1.4;color:var(--ink2);flex:1}
+.s5v{font-family:var(--display);font-weight:700;font-size:22px;color:var(--good)}.s5v small{font-size:12px;color:var(--mute)}
+table.hm3{width:100%;border-collapse:separate;border-spacing:6px}
+.hm3 th{font-size:13px;text-align:left;font-weight:600;vertical-align:bottom}
+.hm3 thead th{font-size:13px}.k2{display:block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.k2.injectables{color:var(--blue)}.k2.skin{color:var(--coral)}
+.hm3 td{border-radius:10px;padding:10px;height:54px;border:1px solid var(--line)}
+.lgm{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:12px;align-items:center;justify-content:center;margin-right:8px;vertical-align:middle}
+.lgm.off{background:transparent;border:1.5px dashed var(--line)}
+.dots{display:inline-flex;gap:4px;vertical-align:middle}.dots i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink2)}.dots i.on{background:var(--ink);border-color:var(--ink)}.dots i.na{border-style:dotted;opacity:.4}
+.rv5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.r5{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:7px 0;border-bottom:1px solid var(--line)}.r5 b{font-family:var(--display)}
+.r5.me{color:var(--blue);font-weight:700;border-bottom:0}
+.idn{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.idn p{font-size:13.5px;margin-top:6px;line-height:1.45}
+.warnc{color:var(--bad);font-weight:700}
+.ec{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:start}.ec-r{display:flex;flex-direction:column;gap:12px}
+.rxr{display:grid;grid-template-columns:110px 1fr 50px 110px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rxr i{display:block;height:12px;background:var(--line);border-radius:6px;overflow:hidden}.rxr i b{display:block;height:100%;background:var(--good);border-radius:6px}
+.rxr em{font-style:normal;font-family:var(--display);font-weight:700;font-size:18px}
+.ws{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:start}
+#ws{width:100%;height:auto;display:block;margin-top:8px}#ws .gl{stroke:var(--line)}#ws .ax{font-size:11px;fill:var(--mute)}
+#ws .l1{fill:none;stroke:var(--blue);stroke-width:2.5}#ws .l2{fill:none;stroke:var(--coral);stroke-width:2.5;stroke-dasharray:6 4}#ws .lb{font-size:12px;font-weight:700}
+.trr{display:grid;grid-template-columns:120px 1fr 48px;gap:10px;align-items:center;font-size:13px;padding:5px 0}
+.ax2{position:relative;height:12px;background:var(--soft);border-radius:6px}.ax2::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mute)}
+.ax2 i{position:absolute;top:0;bottom:0;border-radius:6px}.trr b{text-align:right;font-family:var(--display)}
+.lv-col{align-content:start!important}
+@media (max-width:820px){.ga,.ec,.ws,.idn{grid-template-columns:1fr!important}.sc5,.rv5{grid-template-columns:1fr 1fr!important}.gar{grid-template-columns:90px 1fr 1fr}.hm3 td{padding:4px;height:auto}.dots i{width:8px;height:8px}.rxr{grid-template-columns:90px 1fr 44px}.rxr .small{display:none}}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<section class="slide" data-t="Title">
+  <svg class="hero-bg" viewBox="0 0 620 620" aria-hidden="true"><circle cx="310" cy="310" r="300"/><circle cx="310" cy="310" r="220"/><circle cx="310" cy="310" r="140"/><circle cx="310" cy="310" r="60"/>
+  <circle class="ping" cx="310" cy="310" r="4"/><circle class="ping" cx="190" cy="250" r="4" style="animation-delay:.8s"/><circle class="ping" cx="420" cy="380" r="4" style="animation-delay:1.6s"/><circle class="ping" cx="360" cy="170" r="4" style="animation-delay:2.4s"/></svg>
+  <div class="lockup"><span class="mark">AI</span>Local AI Registry <span class="x">×</span> Skin by Lovely</div>
+  <div class="title-wrap">
+    <div>
+      <p class="eyebrow">AI visibility audit · December 2026</p>
+      <h1 class="h1">Google already puts Skin by Lovely first.<br><span class="g">Now make AI say it too.</span></h1>
+      <p class="lede">All five studios, six searches each, on Google and on ChatGPT, Gemini, Claude and Perplexity, measured against the local competitors in each city.</p>
+    </div>
+    <div class="who">
+      <div><b>Skin by Lovely</b><span>Bend · Camas · Lake Oswego · Portland · Santa Monica</span></div>
+      <div><b>Steve Lee &amp; Aneesh Patel</b><span>CEO · Chief Growth Officer · Local AI Registry</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Confidential. Prepared for Skin by Lovely.</span><span>← → to move · M for menu</span></div>
+</section>
+
+<section class="slide chapter" data-t="Chapter 1 · Two answers" data-ch="1">
+  <div class="ch-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="ch-num">01</p>
+  <p class="eyebrow">Chapter one</p>
+  <h2 class="ch-title">Two answers</h2>
+  <p class="ch-hook">Google's map pack says Skin by Lovely.<br>AI often says <span class="hl">someone else.</span></p>
+  <div class="foot"><span>Where patients now start</span><span></span></div>
+</section>
+
+<section class="slide" data-t="Same search, two answers">
+  <p class="eyebrow">Same search, two answers</p>
+  <h2 class="h2">For "botox Portland," Google ranks Skin by Lovely first. <span class="g">ChatGPT names six other places.</span></h2>
+  <div class="body worlds">
+    <div class="phone ani">
+      <div class="ph-top"><span class="dot-l"></span>Google map pack · Portland, OR</div>
+      <div class="msg me">botox Portland OR</div>
+      <div class="typing"><i></i><i></i><i></i></div>
+      <div class="msg ai"><p class="ai-h">Top 3 on the map</p><div class="chips" id="pb-map"></div></div>
+      <p class="ph-foot good">#1 on Google's map, with 649 reviews at 4.9★.</p>
+    </div>
+    <div class="vs-mark ani">vs</div>
+    <div class="phone ani">
+      <div class="ph-top"><span class="dot-l bad"></span>ChatGPT · Portland, OR</div>
+      <div class="msg me">botox Portland OR</div>
+      <div class="typing"><i></i><i></i><i></i></div>
+      <div class="msg ai"><p class="ai-h">Places it recommended</p><div class="chips" id="pb-gpt"></div></div>
+      <p class="ph-foot bad">Claude and Perplexity left Skin by Lovely out too. Only Gemini named it. <b>1 of 4</b> AI tools, for the treatment it's known for.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Real answers from the scan, Dec 2 2026 (business names as listed, not in rank order). Skin by Lovely describes itself as the #1 BOTOX® Cosmetic provider in Oregon.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="Google vs AI">
+  <p class="eyebrow">Google vs AI, studio by studio</p>
+  <h2 class="h2">Skin by Lovely is in <span id="ga-map">67%</span> of Google map packs. <span class="g">AI names it in <span id="ga-ai">37%</span> of answers.</span></h2>
+  <div class="body ga">
+    <div class="ani" id="ga"></div>
+    <div class="card ani"><p class="k">By AI tool (4 established studios)</p><div id="engs"></div><p class="small" style="margin-top:8px">ChatGPT and Perplexity name Skin by Lovely least, on both lines.</p></div>
+  </div>
+  <div class="foot"><span>Map pack: Google's local top 3 for the 6 searches in each city. AI: answers from ChatGPT, Gemini, Claude and Perplexity (6 searches × 4 tools = 24 per studio).</span><span></span></div>
+</section>
+
+<section class="slide chapter" data-t="Chapter 2 · Studio by studio" data-ch="2">
+  <div class="ch-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="ch-num">02</p>
+  <p class="eyebrow">Chapter two</p>
+  <h2 class="ch-title">Studio by studio</h2>
+  <p class="ch-hook">Three studios lead their city.<br><span class="hl">Two have a clear rival to beat.</span></p>
+  <div class="foot"><span>Against local competitors</span><span></span></div>
+</section>
+
+<section class="slide" data-t="Five studios">
+  <p class="eyebrow">Five studios, five local races</p>
+  <h2 class="h2">Lake Oswego, Santa Monica and Portland lead their cities. <span class="g">Camas trails Glow Med Spa, and Bend starts from zero.</span></h2>
+  <div class="body sc5" id="sc5"></div>
+  <div class="foot"><span>Mentions = times AI (24 answers) and Google's map pack (6 searches) named the studio, vs its most-named local competitor. Value: local searches × 2.3% × $527.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="Every search">
+  <p class="eyebrow">Every search, every studio</p>
+  <h2 class="h2">Injectables: Google and AI mostly agree on Skin by Lovely. <span class="g">Skin and body: Google still ranks it, AI rarely names it.</span></h2>
+  <div class="body"><div class="hm2 ani" id="hm2"></div>
+    <p class="small" style="margin-top:10px"><span class="lgm">1</span> Google map pack position (blank: not in the top 3). Dots: ChatGPT, Gemini, Claude, Perplexity; filled = named Skin by Lovely.</p></div>
+  <div class="foot"><span>Searches from each studio's city, Dec 2 2026. "best botox injector" runs as "near me" on Google from the city, and as "who is the best botox injector in [city]" on AI.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="The competitors to beat">
+  <p class="eyebrow">The competitors to beat</p>
+  <h2 class="h2">A different rival in every city. <span class="g">Glow Med Spa in Camas is the one to beat first.</span></h2>
+  <div class="body rv5" id="rv5"></div>
+  <div class="foot"><span>Most-named local competitors per studio across the same 24 AI answers and 6 map packs.</span><span></span></div>
+</section>
+
+<section class="slide chapter" data-t="Chapter 3 · What AI reads" data-ch="3">
+  <div class="ch-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="ch-num">03</p>
+  <p class="eyebrow">Chapter three</p>
+  <h2 class="ch-title">What AI reads</h2>
+  <p class="ch-hook">The reputation is earned.<br>AI needs it <span class="hl">written down where it looks.</span></p>
+  <div class="foot"><span>The levers</span><span></span></div>
+</section>
+
+<section class="slide" data-t="One brand, five profiles">
+  <p class="eyebrow">One brand, five profiles</p>
+  <h2 class="h2">AI trusts details that match. <span class="g">Skin by Lovely's five profiles describe five different businesses.</span></h2>
+  <div class="body"><table class="t ani" id="idt"><thead><tr><th>Studio</th><th>Google profile name</th><th>Category</th><th>Phone</th><th class="r">Reviews</th><th class="r">Prices</th></tr></thead><tbody></tbody></table>
+    <div class="idn">
+      <div class="card ani"><p class="k">Three categories</p><p>Medical spa, Medical clinic and Skin care clinic. AI groups businesses by category; "med spa" searches favor the first.</p></div>
+      <div class="card ani"><p class="k">Two names without a city</p><p>Portland and Santa Monica are just "Skin by Lovely", so AI can't tell which studio a review or article is about.</p></div>
+      <div class="card ani" style="background:var(--coral-t);border-color:transparent"><p class="k" style="color:var(--coral)">Camas, OR or Vancouver, WA?</p><p>The About page lists "Camas, OR". The address is Vancouver, WA. The studio is in Camas searches' map pack, but ChatGPT named it in 0 of 6.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Google Business Profile data via DataForSEO and skinbylovely.com (About, Locations), Dec 2 2026.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="Earned, not yet cited">
+  <p class="eyebrow">Earned, not yet cited</p>
+  <h2 class="h2">Up to 18× the reviews of local competitors, national-trainer injectors, an Allergan Top 10 clinic. <span class="g">AI repeats almost none of it.</span></h2>
+  <div class="body ec">
+    <div class="card ani"><p class="k">Reviews vs the local median</p><div id="rx"></div><p class="small" style="margin-top:6px">Competitors Google shows as "people also search for" next to each studio.</p></div>
+    <div class="ec-r">
+      <div class="card ani"><p class="k">Claims on skinbylovely.com</p><ul class="ticks"><li>Allergan Top 10 most-experienced clinic in the US</li><li>#1 BOTOX® Cosmetic provider in Oregon and in Santa Monica</li><li>Providers who are national trainers for the injectables</li></ul></div>
+      <div class="card ani" style="background:var(--blue-t);border-color:transparent"><p class="k" style="color:var(--blue)">What AI needs</p><p>The same facts on pages it trusts: Allergan's locator, press and local guides, provider pages with credentials, and structured data on every studio page. A claim on your own site is a start; AI repeats what others confirm.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Reviews: Google Business Profile via DataForSEO. Claims as stated on skinbylovely.com/about, Dec 2 2026.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="Website and demand">
+  <p class="eyebrow">The website and what patients search</p>
+  <h2 class="h2">skinbylovely.com ranks for 36% fewer searches than in January. <span class="g">Meanwhile Daxxify, Sculptra and microneedling are growing.</span></h2>
+  <div class="body ws">
+    <div class="card ani"><p class="k">Searches the site ranks for, and estimated monthly visits</p><svg id="ws" viewBox="0 0 640 300" role="img" aria-label="Line chart: ranking keywords and estimated traffic, Dec 2025 to Nov 2026"></svg></div>
+    <div class="card ani"><p class="k">US demand, last 3 months vs a year earlier</p><div id="tr"></div><p class="small" style="margin-top:6px">Google Trends and US monthly searches via DataForSEO. Only <b id="ws-br">10</b> broken backlinks: the site's link profile is clean.</p></div>
+  </div>
+  <div class="foot"><span>DataForSEO Labs (rank overview, monthly history), backlink index and Google Trends, Dec 2 2026. Visits are estimates.</span><span></span></div>
+</section>
+
+<section class="slide chapter" data-t="Chapter 4 · The prize and the path" data-ch="4">
+  <div class="ch-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="ch-num">04</p>
+  <p class="eyebrow">Chapter four</p>
+  <h2 class="ch-title">The prize and the path</h2>
+  <p class="ch-hook"><span class="hl">$<span data-count="57574">57,574</span> a month</span><br>in local searches across five studios.</p>
+  <div class="foot"><span>What it's worth, and where to start</span><span></span></div>
+</section>
+
+<section class="slide" data-t="What being AI's answer is worth">
+  <p class="eyebrow">What being AI's answer is worth</p>
+  <h2 class="h2">Being AI's answer is worth about <span id="w-h">$58,000</span> a month. <span class="g">Two thirds of it is Portland.</span></h2>
+  <div class="body wgrid">
+    <div class="card" style="background:var(--paper)">
+      <p class="lab">Added revenue, five studios</p>
+      <p class="num wbig"><span id="w-total">$57,574</span><small>/mo</small></p>
+      <div class="wrow"><div><p class="lab">Searches/mo</p><b id="w-s">4,750</b></div><div><p class="lab">× Conversion</p><b>2.3%</b></div><div><p class="lab">= New patients</p><b id="w-c">109</b></div></div>
+      <p class="lab" style="margin-top:18px">Average spend per visit: <span id="w-p" style="color:var(--ink)">$527</span></p>
+      <input type="range" id="w-slider" min="150" max="1500" step="1" value="527" aria-label="Average spend per visit">
+      <p class="small">Starts at $527, the average spend per US med spa visit (American Med Spa Association, 2024). Conversion: Ruler Analytics. With a $350/yr Self-Love Club membership on top, a converted patient is worth more; move it to your real number.</p>
+    </div>
+    <div><table class="t" id="w-tbl"><thead><tr><th>Studio</th><th class="r">Injectables</th><th class="r">Skin &amp; body</th><th class="r">Total/mo</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="foot"><span class="src">Searches: "botox", "lip filler", "sculptra" (injectables) and "med spa", "microneedling", "skin tightening" (skin &amp; body), each + town (state level) and "near me" (city level), DataForSEO Google Ads, Dec 2 2026. Estimates, not a forecast.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="What we'd do">
+  <p class="eyebrow">What we'd do</p>
+  <h2 class="h2">One brand-wide fix, then each studio's race. <span class="g">Portland and Camas first.</span></h2>
+  <div class="body lv">
+    <div class="lv-col lead ani">
+      <p class="k">Brand-wide</p>
+      <div class="lv-i"><b>One identity, five studios</b><p>"Skin by Lovely [City]" on every profile, one category, one phone rule, Camas fixed to WA.</p></div>
+      <div class="lv-i"><b>Claims AI can confirm</b><p>Allergan Top 10, national trainers and the #1 Botox claims placed in press, guides and directories AI cites.</p></div>
+      <div class="lv-i"><b>Provider pages</b><p>Each injector with credentials, trainings and treatments, marked up so AI can quote them.</p></div>
+      <div class="lv-i"><b>Treatment pages that rank</b><p>Win back the 36% of searches lost this year; lead with Daxxify, Sculptra, microneedling.</p></div>
+      <div class="lv-i"><b>ChatGPT and Perplexity</b><p>Sources those two lean on, where Skin by Lovely is named least today.</p></div>
+      <div class="lv-i"><b>Weekly AI tracking</b><p>Every studio, every tool, every rival, in one report.</p></div>
+    </div>
+    <div class="lv-col ani">
+      <p class="k">Studio by studio</p>
+      <div class="lv-i"><b>Portland</b><p>Two thirds of the value. Turn the #1 map spot into AI answers for Botox and filler.</p></div>
+      <div class="lv-i"><b>Camas</b><p>Overtake Glow Med Spa: in every map pack, still behind in AI.</p></div>
+      <div class="lv-i"><b>Bend</b><p>New studio, 3 reviews. Launch kit so AI knows it before the competition settles in.</p></div>
+      <div class="lv-i"><b>Santa Monica</b><p>Leads on injectables; the skin and body searches go to Self Care LA and Cienega.</p></div>
+      <div class="lv-i"><b>Lake Oswego</b><p>The strongest studio. Defend it, and win "skin tightening", where it isn't named.</p></div>
+      <div class="lv-i"><b>Reviews that name the treatment</b><p>Post-visit asks so reviews say "microneedling" and "Sofwave," not only "great experience."</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Guaranteed in AI by day 90 · month to month · works with your team and website.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="Questions for you">
+  <p class="eyebrow">Help us tailor this</p>
+  <h2 class="h2">Five questions <span class="g">that shape what we propose.</span></h2>
+  <div class="body qs" id="qs"></div>
+  <div class="foot"><span>Notes typed here stay in this browser only.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="Next steps">
+  <p class="eyebrow">Next steps</p>
+  <h2 class="h2">A simple path from here.</h2>
+  <div class="body tl">
+    <div class="st2" data-n="1"><p class="when">This week</p><h3>Pick the first studios</h3><p>Portland and Camas by the data; adjust with your priorities.</p></div>
+    <div class="st2" data-n="2"><p class="when">Next 2 weeks</p><h3>Fix the identity</h3><p>Names, categories, phones and the Camas location, across Google and the site.</p></div>
+    <div class="st2" data-n="3"><p class="when">Month 1 to 2</p><h3>Build the proof</h3><p>Provider pages, claims placed where AI looks, treatment pages.</p></div>
+    <div class="st2" data-n="4"><p class="when">Day 90</p><h3>Prove it</h3><p>Named by ChatGPT and Perplexity for Botox and filler in Portland, reported weekly.</p></div>
+  </div>
+  <div class="card" style="margin-top:34px;display:flex;gap:24px;align-items:center;justify-content:space-between">
+    <div><p class="k">Full data</p><p style="margin-top:4px">Every studio, search and rival in the <a href="portfolio/" target="_blank" rel="noopener">studio report ↗</a></p></div>
+    <div><p class="k">Contact</p><p style="margin-top:4px"><b>Steve Lee</b> &amp; <b>Aneesh Patel</b>, Local AI Registry</p></div>
+  </div>
+  <div class="foot"><span>Thank you.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="Method" data-back>
+  <p class="eyebrow">How we measured <span class="pk">Appendix</span></p>
+  <h2 class="h2">Real answers, from every studio's city.</h2>
+  <div class="body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+    <div class="card"><h3>Studios</h3><p>Five studios from skinbylovely.com/locations, Dec 2 2026. Bend is listed as opening October 2026.</p></div>
+    <div class="card"><h3>Searches</h3><p>Injectables: "botox", "lip filler", "best botox injector". Skin &amp; body: "med spa", "microneedling", "skin tightening". Live Google plus ChatGPT, Gemini, Claude and Perplexity with web search.</p></div>
+    <div class="card"><h3>Scoring</h3><p>Named = the answer names Skin by Lovely. Lead = more mentions than the most-named local competitor across AI answers and map packs.</p></div>
+    <div class="card"><h3>Value</h3><p>DataForSEO Google Ads volumes × 2.3% (Ruler Analytics) × $527 average med spa visit (AmSpa 2024).</p></div>
+    <div class="card"><h3>Website</h3><p>DataForSEO Labs keywords and estimated traffic, 12 months; backlink index.</p></div>
+    <div class="card"><h3>Limits</h3><p>AI answers vary run to run; one run per search on Dec 2 2026. Value estimates are for sizing, not a forecast.</p></div>
+  </div>
+  <div class="foot"><span>Data: DataForSEO, Dec 2 2026.</span><span></span></div>
+</section>
+
+</div></div>
+
+<div id="bar"><i></i></div>
+<div id="ctl"><button data-a="prev" aria-label="Previous slide">←</button><span id="pg">1 / 1</span><button data-a="next" aria-label="Next slide">→</button><button data-a="menu" aria-label="All slides">☰</button><button data-a="theme" aria-label="Switch light or dark">◐</button></div>
+<div id="menu" role="dialog" aria-label="All slides"><div class="in"><h2>Meeting</h2><ol id="m-core"></ol><h2>Back pocket</h2><ol id="m-back"></ol>
+<p class="keys"><kbd>←</kbd> <kbd>→</kbd> move · <kbd>M</kbd> this menu · <kbd>B</kbd> jump to back pocket · <kbd>F</kbd> full screen · <kbd>Esc</kbd> close</p></div></div>
+
+<script>
+(function(){
+function $(s,r){return (r||document).querySelector(s)||{innerHTML:'',textContent:'',style:{},value:'',dataset:{},addEventListener:function(){},querySelector:function(){return null},querySelectorAll:function(){return []},insertAdjacentHTML:function(){}}}
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function money(n){return '$'+fmt(n)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var Q=[
+ ['Priorities','Which studios matter most for growth in 2027, and is Bend the next to scale?','Sets the order: Portland and Camas by the data.'],
+ ['Treatments','Which treatments do you most want to be AI\'s answer for: Botox, filler, Sculptra, Sofwave, microneedling?','Decides which treatment pages and proof we build first.'],
+ ['Identity','Is Camas meant to read as Camas, WA (Vancouver address), and can each Google profile carry the studio name?','Unlocks the brand-wide identity fix.'],
+ ['Proof','Can we publish the Allergan Top 10 status, national-trainer credentials and press with links AI can check?','Turns claims into citations.'],
+ ['Team','Who runs marketing, the website and Google profiles today: in-house, an agency, or the founder?','Determines who we work with day to day.']
+];
+$('#qs').innerHTML=Q.map(function(q,i){var k='sbl-q'+i;return '<div class="card"><span class="n">'+(i+1)+' · '+q[0]+'</span><h3>'+esc(q[1])+'</h3><p>'+esc(q[2])+'</p><textarea data-k="'+k+'" placeholder="Notes" aria-label="Notes for question '+(i+1)+'">'+esc(store(k)||'')+'</textarea></div>'}).join('');
+document.querySelectorAll('#qs textarea').forEach(function(t){t.addEventListener('input',function(){store(t.dataset.k,t.value)})});
+var B={"kpi": {"n": 5, "ai": 37, "map": 67, "lead": 3, "trail": 2, "worth": 57574, "vol": 4750, "any_price": 4, "reviews": 2190, "rating": 4.98}, "lines": {"injectables": {"name": "Injectables", "value": 527, "worth": 35635, "vol": 2940, "ai_rate": 50, "map_rate": 80, "lead": 2, "tie": 0, "trail": 3}, "skin": {"name": "Skin & body", "value": 527, "worth": 21939, "vol": 1810, "ai_rate": 23, "map_rate": 53, "lead": 0, "tie": 0, "trail": 5}}, "eng": {"injectables": {"chat_gpt": [5, 12], "gemini": [11, 12], "claude": [10, 12], "perplexity": [4, 12]}, "skin": {"chat_gpt": [3, 12], "gemini": [3, 12], "claude": [6, 12], "perplexity": [2, 12]}}, "studios": [{"slug": "skin-by-lovely-portland", "city": "Portland", "state": "OR", "title": "Skin by Lovely", "category": "Skin care clinic", "phone": "+1971-303-8060", "reviews": 649, "rating": 4.9, "review_x": 1.7, "comp": 385.0, "prices": 3, "ai": [9, 24], "map": [5, 6], "h2h": "lead", "own": 14, "rival": "Aura Aesthetics", "rival_n": 13, "inj": ["trail", 8, "Aura Aesthetics", 10], "skin": ["trail", 6, "Fresh Faces Rx", 8], "worth": 38544, "vol": 3180, "searches": [["botox", "injectables", 1.0, [0, 1, 0, 0]], ["lip filler", "injectables", 1.0, [0, 0, 0, 0]], ["best botox injector near me", "injectables", 1.0, [1, 1, 1, 1]], ["med spa", "skin", null, [1, 0, 0, 0]], ["microneedling", "skin", 1.0, [0, 0, 0, 0]], ["skin tightening", "skin", 2.0, [1, 1, 1, 0]]], "rivals": [["Aura Aesthetics", 13], ["Fresh Faces Rx", 11], ["Cosmetiq Medicine Med Spa", 10]]}, {"slug": "skin-by-lovely-santa-monica", "city": "Santa Monica", "state": "CA", "title": "Skin by Lovely", "category": "Medical spa", "phone": "+1310-566-0858", "reviews": 638, "rating": 5.0, "review_x": 15.6, "comp": 41.0, "prices": 4, "ai": [10, 24], "map": [5, 6], "h2h": "lead", "own": 15, "rival": "Cienega Med Spa", "rival_n": 8, "inj": ["lead", 11, "NakedMD Med Spa Santa Monica", 4], "skin": ["trail", 4, "Self Care LA", 6], "worth": 9818, "vol": 810, "searches": [["botox", "injectables", 1.0, [0, 1, 1, 0]], ["lip filler", "injectables", 1.0, [0, 1, 1, 0]], ["best botox injector near me", "injectables", 1.0, [1, 1, 1, 1]], ["med spa", "skin", null, [0, 0, 1, 1]], ["microneedling", "skin", 1.0, [0, 0, 0, 0]], ["skin tightening", "skin", 2.0, [0, 0, 0, 0]]], "rivals": [["Cienega Med Spa", 8], ["Santa Monica Medical Aesthetics", 8], ["NakedMD Med Spa Santa Monica", 7]]}, {"slug": "skin-by-lovely-lake-oswego", "city": "Lake Oswego", "state": "OR", "title": "Skin by Lovely Lake Oswego", "category": "Skin care clinic", "phone": "+1877-568-3594", "reviews": 626, "rating": 5.0, "review_x": 17.9, "comp": 35.0, "prices": 5, "ai": [15, 24], "map": [4, 6], "h2h": "lead", "own": 19, "rival": "SkinSpirit Lake Oswego", "rival_n": 12, "inj": ["lead", 14, "Summer Med Spa", 7], "skin": ["trail", 5, "Beam Aesthetics", 8], "worth": 3151, "vol": 260, "searches": [["botox", "injectables", 1.0, [1, 1, 1, 0]], ["lip filler", "injectables", 1.0, [1, 1, 1, 1]], ["best botox injector near me", "injectables", 1.0, [1, 1, 1, 1]], ["med spa", "skin", null, [1, 0, 1, 1]], ["microneedling", "skin", 1.0, [0, 0, 1, 0]], ["skin tightening", "skin", null, [0, 0, 0, 0]]], "rivals": [["SkinSpirit Lake Oswego", 12], ["Premier Med Spa of Lake Oswego", 10], ["Summer Med Spa", 9]]}, {"slug": "skin-by-lovely-camas", "city": "Camas", "state": "WA", "title": "Skin by Lovely Camas", "category": "Medical clinic", "phone": "+1877-568-3594", "reviews": 274, "rating": 5.0, "review_x": 1.2, "comp": 220.0, "prices": 5, "ai": [10, 24], "map": [6, 6], "h2h": "trail", "own": 16, "rival": "Glow Med Spa", "rival_n": 24, "inj": ["trail", 9, "Glow Med Spa", 13], "skin": ["trail", 7, "Glow Med Spa", 11], "worth": 849, "vol": 70, "searches": [["botox", "injectables", 2.0, [0, 1, 1, 0]], ["lip filler", "injectables", 1.0, [0, 1, 1, 0]], ["best botox injector near me", "injectables", 1.0, [0, 1, 1, 0]], ["med spa", "skin", 3.0, [0, 1, 1, 0]], ["microneedling", "skin", 2.0, [0, 0, 0, 0]], ["skin tightening", "skin", 1.0, [0, 1, 1, 0]]], "rivals": [["Glow Med Spa", 24], ["Pins & Needles Aesthetics", 18], ["Body Balance Health and Aesthetics Medicine", 15]]}, {"slug": "skin-by-lovely-bend", "city": "Bend", "state": "OR", "title": "Skin by Lovely Bend", "category": "Medical spa", "phone": "+1877-568-3594", "reviews": 3, "rating": 5.0, "review_x": null, "comp": null, "prices": 0, "ai": [0, 24], "map": [0, 6], "h2h": "trail", "own": 0, "rival": "Salt Medical Aesthetics", "rival_n": 19, "inj": ["trail", 0, "Salt Medical Aesthetics", 12], "skin": ["trail", 0, "Elite Medi Spa", 10], "worth": 5212, "vol": 430, "searches": [["botox", "injectables", null, [0, 0, 0, 0]], ["lip filler", "injectables", null, [0, 0, 0, 0]], ["best botox injector near me", "injectables", null, [0, 0, 0, 0]], ["med spa", "skin", null, [0, 0, 0, 0]], ["microneedling", "skin", null, [0, 0, 0, 0]], ["skin tightening", "skin", null, [0, 0, 0, 0]]], "rivals": [["Salt Medical Aesthetics", 19], ["Juniper Dermatology", 19], ["Elite Medi Spa", 16]]}], "portland_botox": {"map": ["Skin by Lovely", "Fresh Faces Rx", "Prime MedSpa PDX"], "gpt": ["The Natural Path", "Cosmetiq Medicine Med Spa", "LAGŌM Functional Aesthetics", "Dr. Hetal Fichadia, MD, FACS", "Venya Medical Spa", "Aura Aesthetics"], "claude": ["Portland Face Doctor", "Waldorf Center", "Knott Street Dermatology", "Key Laser Institute", "SANTÉ Aesthetics & Wellness"], "perplexity": ["Aura Aesthetics", "Cosmetiq Medicine", "Portland Face Doctor", "The Waldorf Center", "Knott Street Dermatology"], "gemini": ["Skin by Lovely", "SkinSpirit", "Aura Aesthetics", "Cosmetiq Medicine", "The Waldorf Center for Plastic Surgery"]}, "site": {"hist": [["2025-12", 4384, 5559], ["2026-01", 3208, 5693], ["2026-02", 3710, 5617], ["2026-03", 3720, 5548], ["2026-04", 3607, 4856], ["2026-05", 3805, 4803], ["2026-06", 3946, 4978], ["2026-07", 3373, 4734], ["2026-08", 3119, 4570], ["2026-09", 3439, 4950], ["2026-10", 3018, 3819], ["2026-11", 3202, 3648]], "broken": 10, "backlinks": 4477, "ref": 762}, "wb": [["skin-by-lovely-portland", 23878, 14666], ["skin-by-lovely-santa-monica", 5333, 4485], ["skin-by-lovely-lake-oswego", 1818, 1333], ["skin-by-lovely-camas", 485, 364], ["skin-by-lovely-bend", 4121, 1091]], "trends": [["botox", 165000, -6.7], ["dermal filler", 27100, -7.1], ["sculptra", 110000, 6.7], ["kybella", 33100, -7.1], ["daxxify", 27100, 52.9], ["microneedling", 201000, 9.0], ["chemical peel", 60500, -9.6], ["diamondglow", 6600, 0.0], ["sofwave", 12100, -35.9], ["hair restoration", 8100, -13.0]]};
+
+/* ---------- Skin by Lovely deck renderers (data: B, from skin-by-lovely/deck_data.py) ---------- */
+(function(){
+ function el(id){return document.getElementById(id)}
+ function set(id,v){var e=el(id);if(e)e.textContent=v}
+ var K=B.kpi,ST=B.studios,me=/skin by lovely/i;
+ function chips(id,names,mark){if(el(id))el(id).innerHTML=names.map(function(n){return '<span class="chip'+(me.test(n)?' win':'')+'">'+esc(n)+(me.test(n)?' ✓':'')+'</span>'}).join('')+(mark&&!names.some(function(n){return me.test(n)})?'<span class="chip miss">Skin by Lovely ✗ not mentioned</span>':'')}
+ chips('pb-map',B.portland_botox.map);chips('pb-gpt',B.portland_botox.gpt,true);
+ set('ga-map',K.map+'%');set('ga-ai',K.ai+'%');
+ /* google vs ai per studio */
+ if(el('ga'))el('ga').innerHTML='<div class="gar h"><span></span><span>Google map pack</span><span>AI answers</span></div>'+ST.map(function(s,i){var m=100*s.map[0]/s.map[1],a=100*s.ai[0]/s.ai[1];
+   return '<div class="gar ani" style="--i:'+(i+2)+'"><b>'+esc(s.city)+'<span class="small">'+fmt(s.reviews)+' reviews</span></b><span class="gb"><i style="width:'+m+'%;background:var(--blue)"></i><em>'+s.map[0]+' of '+s.map[1]+'</em></span><span class="gb"><i style="width:'+a+'%;background:var(--coral)"></i><em>'+s.ai[0]+' of '+s.ai[1]+'</em></span></div>'}).join('');
+ var EN=[['chat_gpt','ChatGPT'],['gemini','Gemini'],['claude','Claude'],['perplexity','Perplexity']];
+ function heat(v){return 'background:color-mix(in oklab,var(--good) '+Math.round(v*0.9)+'%,var(--bad-t));color:'+(v>55?'#fff':'var(--ink)')}
+ function cell(x){var v=Math.round(100*x[0]/x[1]);return '<span class="c" style="'+heat(v)+'">'+x[0]+' of '+x[1]+'</span>'}
+ if(el('engs'))el('engs').innerHTML='<div class="engr"><span></span><span class="h">Injectables</span><span class="h">Skin &amp; body</span>'+EN.map(function(e){return '<span>'+e[1]+'</span>'+cell(B.eng.injectables[e[0]])+cell(B.eng.skin[e[0]])}).join('')+'</div>';
+ /* five studio cards */
+ var col={lead:'var(--good)',tie:'var(--warn)',trail:'var(--bad)'},word={lead:'Leads',tie:'Tied with',trail:'Trails'};
+ var note={'skin-by-lovely-portland':'Biggest market: two thirds of the value. #1 on Google for Botox, lip filler and microneedling.','skin-by-lovely-santa-monica':'#1 on Google for Botox, lip filler and "best injector". Leads the city; skin & body goes to others.','skin-by-lovely-lake-oswego':'The strongest studio: named in 15 of 24 AI answers, '+'18× the local competitors\' reviews.','skin-by-lovely-camas':'In all 6 Google map packs, yet ChatGPT named it in 0 of 6 answers. Glow Med Spa leads AI.','skin-by-lovely-bend':'New studio (3 reviews). Not yet named by AI or Google in Bend.'};
+ if(el('sc5'))el('sc5').innerHTML=ST.map(function(s,i){var mx=Math.max(s.own,s.rival_n,1);return '<div class="s5 ani" style="--i:'+(i+2)+'"><div class="s5h"><b>'+esc(s.city)+', '+s.state+'</b><span class="pill" style="background:'+col[s.h2h]+';color:#fff">'+word[s.h2h]+'</span></div>'+
+   '<div class="s5b"><span>Skin by Lovely</span><i><b style="width:'+(100*s.own/mx)+'%;background:var(--blue)"></b></i><em>'+s.own+'</em></div>'+
+   '<div class="s5b"><span title="'+esc(s.rival||'')+'">'+esc(s.rival||'')+'</span><i><b style="width:'+(100*s.rival_n/mx)+'%;background:var(--coral)"></b></i><em>'+s.rival_n+'</em></div>'+
+   '<p class="s5n">'+esc(note[s.slug]||'')+'</p><p class="s5v">'+money(s.worth)+'<small>/mo</small></p></div>'}).join('');
+ /* heat matrix */
+ var Q=ST[0].searches.map(function(q){return [q[0],q[1]]});
+ if(el('hm2'))el('hm2').innerHTML='<table class="hm3"><thead><tr><th></th>'+Q.map(function(q){return '<th><span class="k2 '+q[1]+'">'+(q[1]==='injectables'?'Injectables':'Skin & body')+'</span>'+esc(q[0].replace(' near me',''))+'</th>'}).join('')+'</tr></thead><tbody>'+
+   ST.map(function(s){return '<tr><th>'+esc(s.city)+'</th>'+s.searches.map(function(q){var n=q[3].filter(function(v){return v===1}).length;return '<td style="background:color-mix(in oklab,var(--good) '+Math.round(n/4*70)+'%,var(--soft))"><span class="lgm'+(q[2]?'':' off')+'">'+(q[2]||'')+'</span><span class="dots">'+q[3].map(function(v){return '<i class="'+(v===1?'on':v===null?'na':'')+'"></i>'}).join('')+'</span></td>'}).join('')+'</tr>'}).join('')+'</tbody></table>';
+ /* rivals per studio */
+ if(el('rv5'))el('rv5').innerHTML=ST.map(function(s,i){return '<div class="card ani" style="--i:'+(i+2)+'"><p class="k">'+esc(s.city)+'</p>'+s.rivals.map(function(r,j){return '<div class="r5"><span>'+(j+1)+'. '+esc(r[0])+'</span><b>'+r[1]+'</b></div>'}).join('')+'<div class="r5 me"><span>Skin by Lovely</span><b>'+s.own+'</b></div></div>'}).join('');
+ /* identity table */
+ if(el('idt'))el('idt').querySelector('tbody').innerHTML=ST.map(function(s){var bare=!/ (bend|camas|lake oswego|portland|santa monica)/i.test(s.title||'');return '<tr><td>'+esc(s.city)+'</td><td'+(bare?' class="warnc"':'')+'>'+esc(s.title||'')+'</td><td>'+esc(s.category||'')+'</td><td'+(/877/.test(s.phone||'')?'':' class="warnc"')+'>'+esc(s.phone||'')+'</td><td class="r">'+fmt(s.reviews)+'</td><td class="r">'+s.prices+'</td></tr>'}).join('');
+ /* reviews vs local */
+ if(el('rx'))el('rx').innerHTML=ST.filter(function(s){return s.review_x}).sort(function(a,b){return b.review_x-a.review_x}).map(function(s){return '<div class="rxr"><span>'+esc(s.city)+'</span><i><b style="width:'+Math.min(100,100*s.review_x/18)+'%"></b></i><em>'+s.review_x+'×</em><span class="small">'+fmt(s.reviews)+' vs '+fmt(s.comp)+'</span></div>'}).join('');
+ /* website */
+ var H=B.site.hist;if(el('ws')&&H.length){var W=640,Hh=300,ml=40,mr=40,mt=24,mb=34,pw=W-ml-mr,ph=Hh-mt-mb,n=H.length;
+  var kmax=Math.max.apply(null,H.map(function(h){return h[2]}))*1.08,emax=Math.max.apply(null,H.map(function(h){return h[1]}))*1.08;
+  var x=function(i){return ml+i*pw/(n-1)},yk=function(v){return mt+ph-(v/kmax)*ph},ye=function(v){return mt+ph-(v/emax)*ph},s='';
+  [0,.25,.5,.75,1].forEach(function(f){var y=mt+ph*(1-f);s+='<line class="gl" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+y+'" y2="'+y+'"/>'});
+  H.forEach(function(h,i){if(i%2===0)s+='<text class="ax" x="'+x(i)+'" y="'+(Hh-10)+'" text-anchor="middle">'+h[0].slice(2).replace('-','/')+'</text>'});
+  s+='<path class="l1" d="'+H.map(function(h,i){return (i?'L':'M')+x(i)+','+yk(h[2])}).join(' ')+'"/><path class="l2" d="'+H.map(function(h,i){return (i?'L':'M')+x(i)+','+ye(h[1])}).join(' ')+'"/>';
+  var l=H[n-1];s+='<circle cx="'+x(n-1)+'" cy="'+yk(l[2])+'" r="5" fill="var(--blue)"/><circle cx="'+x(n-1)+'" cy="'+ye(l[1])+'" r="5" fill="var(--coral)"/>';
+  s+='<text class="lb" x="'+(ml+4)+'" y="'+(mt-8)+'" fill="var(--blue)">Ranking keywords ('+fmt(l[2])+' now)</text><text class="lb" x="'+(W-mr)+'" y="'+(mt-8)+'" fill="var(--coral)" text-anchor="end">Est. visits/mo ('+fmt(l[1])+' now)</text>';el('ws').innerHTML=s}
+ set('ws-br',B.site.broken);
+ var TR=B.trends.slice().sort(function(a,b){return b[2]-a[2]});
+ if(el('tr'))el('tr').innerHTML=TR.map(function(t){var v=t[2],w=Math.min(50,Math.abs(v)*50/55);return '<div class="trr"><span>'+esc(t[0])+'</span><span class="ax2"><i style="'+(v>=0?'left:50%':'left:'+(50-w)+'%')+';width:'+w+'%;background:'+(v>=0?'var(--good)':'var(--bad)')+'"></i></span><b>'+(v>0?'+':'')+Math.round(v)+'%</b></div>'}).join('');
+ /* worth */
+ if(el('w-tbl')){var R=0.023,base=527,P=ST.map(function(s){var raw=s.worth;return [s.city,s.slug]});
+  var WB={};B.wb.forEach(function(r){WB[r[0]]=r});
+  function upd(){var p=+el('w-slider').value,k=p/base,t=0,tb='';ST.forEach(function(s){var r=WB[s.slug]||[0,0,0],a=r[1]*k,b=r[2]*k;t+=a+b;tb+='<tr><td>'+esc(s.city)+'</td><td class="r">'+money(a)+'</td><td class="r">'+money(b)+'</td><td class="r" style="color:var(--good);font-weight:700">'+money(a+b)+'</td></tr>'});
+   tb+='<tr class="tot"><td>All five studios</td><td class="r">'+money(B.lines.injectables.worth*k)+'</td><td class="r">'+money(B.lines.skin.worth*k)+'</td><td class="r" style="color:var(--good)">'+money(t)+'</td></tr>';
+   el('w-tbl').querySelector('tbody').innerHTML=tb;set('w-total',money(t));set('w-p',money(p));set('w-h',money(Math.round(t/1000)*1000))}
+  set('w-s',fmt(K.vol));set('w-c',fmt(K.vol*R));el('w-slider').addEventListener('input',upd);upd()}
+})();
+
+/* auto-stagger entrances */
+document.querySelectorAll('.slide:not(.chapter)').forEach(function(sl){
+  var k=0;sl.querySelectorAll('.eyebrow,.h2,.lede,.body > .card,.body > div > .card,.grid > .card,.pat > .card,.qs > .card,.st > .card,.tl > .st2,.sbr,table.hm tbody tr,table.mx tbody tr,svg.dg:not(.ani),#w-tbl,.wgrid > .card,.title-wrap > div,.who > div').forEach(function(e){if(!e.classList.contains('ani')){e.classList.add('ani')}e.style.setProperty('--i',k++)});
+  sl.querySelectorAll('.ani').forEach(function(e){if(!e.style.getPropertyValue('--i'))e.style.setProperty('--i',k++)});
+});
+/* count-ups */
+function countUp(sl){sl.querySelectorAll('[data-count]').forEach(function(e){var to=+e.dataset.count,t0=null,d=1400;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){e.textContent=to.toLocaleString('en-US');return}
+  function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/d),v=to*(1-Math.pow(1-p,3));e.textContent=Math.round(v).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)}
+  e.textContent='0';setTimeout(function(){requestAnimationFrame(f)},350)})}
+/* chapter tags in footers */
+(function(){var ch=0,names={1:'Two answers',2:'Studio by studio',3:'What AI reads',4:'The prize and the path'};
+  document.querySelectorAll('.slide').forEach(function(sl){if(sl.dataset.ch)ch=+sl.dataset.ch;if(sl.hasAttribute('data-back'))ch=0;
+    var sp=sl.querySelector('.foot span:last-child');if(!sp||!ch||sl.classList.contains('chapter'))return;
+    sp.innerHTML='<span class="chtag"><b>'+ch+'</b>'+names[ch]+'<span class="chdots">'+[1,2,3,4].map(function(n){return '<i'+(n<=ch?' class="on"':'')+'></i>'}).join('')+'</span></span>'})})();
+document.querySelectorAll('[data-count]').forEach(function(e){e.textContent=(+e.dataset.count).toLocaleString('en-US')});
+
+/* ---------- deck engine ---------- */
+var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0,stage=$('#stage');
+function narrow(){return matchMedia('(max-width:820px),(max-height:430px) and (max-width:960px)').matches}
+function fit(){if(narrow()){stage.style.transform='';return}var s=Math.min((innerWidth-32)/1280,(innerHeight-60)/720);stage.style.transform='scale('+s+')'}
+function go(i,push){i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('on');cur=i;slides[cur].classList.add('on');countUp(slides[cur]);
+  $('#pg').textContent=(cur+1)+' / '+slides.length;$('#bar i').style.width=((cur+1)/slides.length*100)+'%';
+  if(push!==false)history.replaceState(null,'','#'+(cur+1));}
+var core=$('#m-core'),back=$('#m-back');
+slides.forEach(function(s,i){var li=document.createElement('li');li.innerHTML='<button><b>'+(i+1)+'</b>'+esc(s.dataset.t||'')+'</button>';li.firstChild.onclick=function(){go(i);menu(false)};(s.hasAttribute('data-back')?back:core).appendChild(li)});
+function menu(on){$('#menu').classList.toggle('on',on===undefined?!$('#menu').classList.contains('on'):on)}
+function theme(){var r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark';store('sbl-theme',r.dataset.theme)}
+var th=store('sbl-theme');if(th)document.documentElement.dataset.theme=th;
+document.addEventListener('keydown',function(e){
+  if(e.target.matches('textarea,input'))return;
+  var k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
+  else if(k==='m'||k==='M')menu();else if(k==='Escape')menu(false);
+  else if(k==='b'||k==='B')go(slides.findIndex(function(s){return s.hasAttribute('data-back')}));
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+});
+$('#ctl').addEventListener('click',function(e){var a=e.target.closest('button');if(!a)return;a=a.dataset.a;if(a==='prev')go(cur-1);if(a==='next')go(cur+1);if(a==='menu')menu();if(a==='theme')theme()});
+$('#menu').addEventListener('click',function(e){if(e.target.id==='menu')menu(false)});
+var tx=null;document.addEventListener('touchstart',function(e){if(narrow())return;tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){if(tx==null||narrow())return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1));tx=null});
+addEventListener('resize',fit);fit();
+var h=parseInt(location.hash.slice(1),10);go(isNaN(h)?0:h-1,false);
+})();
+</script>
+</body>
+</html>
