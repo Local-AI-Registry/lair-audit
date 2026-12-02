@@ -1481,11 +1481,11 @@ html,body,#stage{background:#fff}
 .lintro.out{opacity:0;transition:opacity .25s}html.lion{overflow:hidden}
 .lwrap{width:min(1000px,88vw,calc((100vh - 80px)*1.6));container-type:inline-size}
 .lic{position:relative;width:100%;aspect-ratio:16/10;border-radius:2.2cqw;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,#1D3C7A 0%,#13284A 40%,#0B1A2E 100%);color:#fff;box-shadow:0 3cqw 8cqw rgba(0,0,0,.35);display:flex;flex-direction:column;--u:1.55cqw;user-select:none;-webkit-user-select:none;touch-action:pan-y}
-.lintro.mob{place-items:stretch;background:#0B1A2E}.lintro.mob .lwrap{width:100%;height:100%}
+.lintro.mob{display:block;background:#0B1A2E}.lintro.mob .lwrap{width:100%;height:100%;min-height:0}
 .lintro.mob .lic{aspect-ratio:auto;height:100%;border-radius:0;box-shadow:none;--u:2.75cqw;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .lprog{display:flex;gap:calc(.5*var(--u));padding:calc(2*var(--u)) calc(2.4*var(--u)) 0}
 .lprog i{flex:1;height:calc(.45*var(--u));min-height:3px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}.lprog i b{display:block;height:100%;width:0;background:#fff;border-radius:99px}
-.lprog i.done b{width:100%}.lprog i.on b{animation:lfill var(--dur,6s) linear forwards}.lic.paused .lprog i.on b{animation-play-state:paused}
+.lprog i.done b{width:100%}.lprog i b{transition:width .35s ease}
 .ltop{display:flex;align-items:center;justify-content:space-between;padding:calc(1.3*var(--u)) calc(2.4*var(--u)) 0;font:600 calc(1.05*var(--u)) var(--fb);color:rgba(255,255,255,.75)}
 .llogo{display:flex;align-items:center;gap:calc(.6*var(--u))}.llogo svg{width:calc(1.3*var(--u));height:calc(1.3*var(--u))}
 .lskip{font:600 calc(1.05*var(--u)) var(--fb);color:rgba(255,255,255,.9);background:rgba(255,255,255,.1);border:0;border-radius:99px;padding:calc(.5*var(--u)) calc(1.1*var(--u));cursor:pointer;position:relative;z-index:5}
@@ -1494,7 +1494,12 @@ html,body,#stage{background:#fff}
 .lk{font:700 calc(1*var(--u)) var(--fb);letter-spacing:.14em;text-transform:uppercase;color:#B3C3F5}
 .lh{margin:0;font:500 calc(3.4*var(--u))/1.08 "Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance;color:#fff}.lh em{font-style:normal;color:#B3C3F5}
 .ls{margin:0;font:400 calc(1.4*var(--u))/1.45 var(--fb);color:rgba(255,255,255,.75);max-width:52ch}.ls b{color:#fff}
-.ltap{position:absolute;inset:18% 0 0 0;display:flex;z-index:2}.ltap span{flex:1}.ltap span:first-child{flex:.45}
+.lfoot{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:calc(1*var(--u));padding:0 calc(2.4*var(--u)) calc(2*var(--u))}
+.lfoot button{font:600 calc(1.2*var(--u)) var(--fb);border:0;border-radius:99px;cursor:pointer;padding:calc(.8*var(--u)) calc(1.6*var(--u))}
+.lback{background:none;color:rgba(255,255,255,.75)}.lnext{background:#fff;color:#0B1A2E;min-width:calc(9*var(--u));box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:lnudge 2.4s ease-in-out 3s infinite}
+@keyframes lnudge{0%,70%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}85%{box-shadow:0 0 0 calc(.8*var(--u)) rgba(255,255,255,0)}}
+.lcount{font:600 calc(.95*var(--u)) var(--fb);color:rgba(255,255,255,.55)}.lfoot button:focus-visible{outline:2px solid #B3C3F5;outline-offset:2px}
+.ltap{position:absolute;inset:18% 0 calc(7*var(--u)) 0;display:flex;z-index:2}.ltap span{flex:1}.ltap span:first-child{flex:.45}
 .lintro .rise{animation:lrise .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes lrise{from{opacity:0;transform:translateY(calc(1.6*var(--u)))}to{opacity:1;transform:none}}
 @keyframes lfade{from{opacity:0}to{opacity:1}}@keyframes lfill{from{width:0}to{width:100%}}@keyframes lpop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
@@ -1547,14 +1552,14 @@ html,body,#stage{background:#fff}
 .lintro.mob .lscene{padding:calc(2.4*var(--u)) calc(2.2*var(--u)) calc(3*var(--u));justify-content:flex-start;gap:calc(1.8*var(--u))}.lintro.mob .lscene.s0{justify-content:center}
 .lintro.mob .lh{font-size:calc(3.4*var(--u))}.lintro.mob .ls{font-size:calc(1.5*var(--u))}.lintro.mob .lk{font-size:calc(1.05*var(--u))}
 .lintro.mob .ltwo{flex:1;display:flex;flex-direction:column;gap:calc(2*var(--u));min-height:0}.lintro.mob .ltwo .lh{font-size:calc(3.1*var(--u))}
-.lintro.mob .lviz{flex:1;justify-content:center;gap:calc(1.2*var(--u))}.lintro.mob .lgz{max-height:none}.lintro.mob .lwh{max-height:none;width:92%;align-self:center}
+.lintro.mob .lviz{flex:1;justify-content:center;gap:calc(1.2*var(--u));min-height:0}.lintro.mob .lgz,.lintro.mob .lwh{flex:1 1 0;min-height:0;max-height:calc(38*var(--u));width:100%}.lintro.mob .lcol{flex:none}.lintro.mob .lic{min-height:0}
 .lintro.mob .lrb{gap:calc(.9*var(--u))}.lintro.mob .lrb div{font-size:calc(1.2*var(--u));grid-template-columns:44% 1fr calc(2.6*var(--u))}.lintro.mob .lrb u{height:calc(1*var(--u))}
 .lintro.mob .lgrid{font-size:calc(1.2*var(--u));gap:calc(1*var(--u)) calc(.8*var(--u))}.lintro.mob .lgrid em{font-size:calc(.95*var(--u))}.lintro.mob .lgrid i{width:calc(2*var(--u));height:calc(2*var(--u))}
 .lintro.mob .llg,.lintro.mob .llb{font-size:calc(1.1*var(--u))}.lintro.mob .lfine{font-size:calc(1*var(--u))}
 .lintro.mob .lfig{gap:calc(.7*var(--u));justify-content:center}.lintro.mob .lfig i{width:calc(3.9*var(--u));height:calc(5*var(--u))}
 .lintro.mob .lai{font-size:calc(1.3*var(--u));padding:calc(.7*var(--u)) calc(1.3*var(--u))}.lintro.mob .lq{font-size:calc(1.6*var(--u))}
-.lintro.mob .lgo{flex-direction:column;margin-top:auto}.lintro.mob .lgo button{width:100%}
-@media (prefers-reduced-motion:reduce){.lintro,.lintro *{animation-duration:.01ms!important;animation-iteration-count:1!important}.lprog i.on b{animation:none;width:100%}.lgz .arc{stroke-dashoffset:0}.lrb u i{width:var(--w)}.lgrid i,.lfig i,.lai,.lfx li{opacity:1}.lwh .nd{fill:var(--c)}}
+.lintro.mob .lfoot{padding:0 max(calc(2.2*var(--u)),env(safe-area-inset-right,0px)) calc(1.6*var(--u)) max(calc(2.2*var(--u)),env(safe-area-inset-left,0px))}.lintro.mob .lfoot .lnext{padding:calc(1.1*var(--u)) calc(2.4*var(--u));font-size:calc(1.4*var(--u))}.lintro.mob .lgo{flex-direction:column;margin-top:auto}.lintro.mob .lgo button{width:100%}
+@media (prefers-reduced-motion:reduce){.lintro,.lintro *{animation-duration:.01ms!important;animation-iteration-count:1!important}.lnext{animation:none}.lgz .arc{stroke-dashoffset:0}.lrb u i{width:var(--w)}.lgrid i,.lfig i,.lai,.lfx li{opacity:1}.lwh .nd{fill:var(--c)}}
 </style>
 </head>
 <body>
@@ -2579,25 +2584,26 @@ function introScenes(A,ph){const S=[],nn=c=>one(String(c))?A.noun:A.noun+'s',lis
   '<div class="lgo rise" style="animation-delay:.3s"><button type="button" class="p" data-lgo="score">See your results →</button><button type="button" class="g" data-lgo="sum">See the summary first</button></div>'+
   '<div class="lsv rise" style="animation-delay:.45s"><i></i>Your audit stays at this link, so you can come back to it or share it.</div>');
  return S}
-function introOpen(j){if(document.querySelector('.lintro'))return;const ph=MOB(),A=introData(j),SC=introScenes(A,ph),n=SC.length,DUR=SC.map((_,i)=>i===n-1?0:i===0?5200:i>=n-2?6000:6800);
+function introOpen(j){if(document.querySelector('.lintro'))return;const ph=MOB(),A=introData(j),SC=introScenes(A,ph),n=SC.length;
+ /* each scene waits for the viewer: Next (or a tap on the right, a swipe, the arrow keys) moves on, Back returns */
  const w=document.createElement('div');w.className='lintro'+(ph?' mob':'');w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','About your audit');
- w.innerHTML='<div class="lwrap"><div class="lic"><div class="lprog">'+SC.map(()=>'<i><b></b></i>').join('')+'</div><div class="ltop"><span class="llogo">'+LOGO+'Local AI Registry</span><button type="button" class="lskip">Skip</button></div><div class="lscene"></div><div class="ltap" aria-hidden="true"><span data-d="-1"></span><span data-d="1"></span></div></div></div>';
+ w.innerHTML='<div class="lwrap"><div class="lic"><div class="lprog">'+SC.map(()=>'<i><b></b></i>').join('')+'</div><div class="ltop"><span class="llogo">'+LOGO+'Local AI Registry</span><button type="button" class="lskip">Skip intro</button></div><div class="lscene"></div><div class="ltap" aria-hidden="true"><span data-d="-1"></span><span data-d="1"></span></div>'+
+  '<div class="lfoot"><button type="button" class="lback" data-d="-1">‹ Back</button><span class="lcount"></span><button type="button" class="lnext" data-d="1">Next ›</button></div></div></div>';
  document.body.appendChild(w);document.documentElement.classList.add('lion');const prevF=document.activeElement;
- const ic=w.querySelector('.lic'),sc=w.querySelector('.lscene'),bars=[...w.querySelectorAll('.lprog i')];let i=0,t=null,left=0,t0=0,held=false;
- const show=k=>{i=Math.max(0,Math.min(n-1,k));clearTimeout(t);sc.innerHTML=SC[i]();sc.className='lscene s'+i;held=false;ic.classList.remove('paused');
-  bars.forEach((b,x)=>{b.className=x<i?'done':''});const d=DUR[i];requestAnimationFrame(()=>{bars[i].style.setProperty('--dur',d+'ms');bars[i].className=d?'on':'done'});
-  w.querySelector('.ltap').hidden=i===n-1;if(d){left=d;t0=Date.now();t=setTimeout(()=>show(i+1),d)}else{const b=sc.querySelector('[data-lgo]');b&&b.focus({preventScroll:true})}};
- const close=to=>{clearTimeout(t);document.removeEventListener('keydown',key,true);w.classList.add('out');setTimeout(()=>w.remove(),250);document.documentElement.classList.remove('lion');
+ const ic=w.querySelector('.lic'),sc=w.querySelector('.lscene'),bars=[...w.querySelectorAll('.lprog i')],nx=w.querySelector('.lnext'),bk=w.querySelector('.lback'),ct=w.querySelector('.lcount');let i=0;
+ const show=k=>{i=Math.max(0,Math.min(n-1,k));sc.innerHTML=SC[i]();sc.className='lscene s'+i;bars.forEach((b,x)=>{b.className=x<=i?'done':''});
+  const last=i===n-1;w.querySelector('.ltap').hidden=last;nx.hidden=last;bk.style.visibility=i?'visible':'hidden';ct.textContent=(i+1)+' of '+n;
+  if(last){const b=sc.querySelector('[data-lgo]');b&&b.focus({preventScroll:true})}else nx.focus({preventScroll:true})};
+ const close=to=>{document.removeEventListener('keydown',key,true);w.classList.add('out');setTimeout(()=>w.remove(),250);document.documentElement.classList.remove('lion');
   if(to==='score')go('score');else if(to==='sum')go('prop',0);else if(prevF&&document.contains(prevF))prevF.focus()};
- const pause=()=>{if(!DUR[i]||held)return;held=true;clearTimeout(t);left-=Date.now()-t0;ic.classList.add('paused')};
- const resume=()=>{if(!held)return;held=false;ic.classList.remove('paused');t0=Date.now();t=setTimeout(()=>show(i+1),Math.max(300,left))};
  const key=e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();e.stopPropagation();show(i+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();e.stopPropagation();show(i-1)}else if(e.key==='Escape'){e.stopPropagation();close()}else if(/^[0-9]$/.test(e.key))e.stopPropagation()};
  document.addEventListener('keydown',key,true);
- let x0=null,moved=false,down=0;
- ic.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;moved=false;down=Date.now();pause()});
+ let x0=null,moved=false;
+ ic.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;moved=false});
  ic.addEventListener('pointermove',e=>{if(x0!=null&&Math.abs(e.clientX-x0)>24)moved=true});
- ic.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,long=Date.now()-down>350;x0=null;if(moved&&Math.abs(dx)>40){show(i+(dx<0?1:-1));return}if(long){resume();return}const tp=e.target.closest('[data-d]');if(tp){show(i+ +tp.dataset.d);return}resume()});
- ic.addEventListener('pointercancel',()=>{x0=null;resume()});
+ ic.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(moved&&Math.abs(dx)>40){show(i+(dx<0?1:-1));return}const tp=e.target.closest('.ltap [data-d]');if(tp)show(i+ +tp.dataset.d)});
+ ic.addEventListener('pointercancel',()=>{x0=null});
+ w.querySelector('.lfoot').addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d)show(i+ +d.dataset.d)});
  w.querySelector('.lskip').addEventListener('click',()=>close());w.addEventListener('click',e=>{const g=e.target.closest('[data-lgo]');if(g)close(g.dataset.lgo)});
  show(0)}
 let INTRO_J=null;

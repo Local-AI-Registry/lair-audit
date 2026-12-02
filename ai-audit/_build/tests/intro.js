@@ -1,4 +1,4 @@
-// The intro story on saved audit links (lair-api mocked): it opens once per audit for visitors, never for reps with a team key,
+// The intro story on saved audit links (lair-api mocked): it opens once per audit for visitors, waits for Next on each scene, never for reps with a team key,
 // every scene fits its card on a laptop and full screen on a phone, its buttons land on Score and the Summary, and
 // "Watch the intro" on the Summary replays it. Run from _build: tests/serve.sh node tests/intro.js [<slug> ...]
 const {chromium,devices}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();let bad=0;const fail=(...a)=>{bad++;console.log('FAIL',...a)};
@@ -19,6 +19,9 @@ for(const s of slugs){
   const p=await open(s,{dev});const n=await p.$$eval('.lintro .lprog i',x=>x.length).catch(()=>0);
   if(!n){fail(s,mode,'intro did not open');await p.context().close();continue}
   if(mode==='phone'){const full=await p.evaluate(()=>{const r=document.querySelector('.lintro .lic').getBoundingClientRect();return r.width>=innerWidth-1&&r.height>=innerHeight-1});if(!full)fail(s,'phone: not full screen')}
+  await p.waitForTimeout(7000);const c1=await p.$eval('.lintro .lcount',e=>e.textContent);if(c1!=='1 of '+n)fail(s,mode,'moved on by itself:',c1);
+  await p.click('.lintro .lnext');await p.waitForTimeout(500);const c2=await p.$eval('.lintro .lcount',e=>e.textContent);if(c2!=='2 of '+n)fail(s,mode,'Next did not advance:',c2);
+  await p.click('.lintro .lback');await p.waitForTimeout(500);
   for(let k=0;k<n;k++){await p.waitForTimeout(k?1900:2200);const t=await p.$eval('.lintro .lscene',e=>e.innerText);if(BADTXT.test(t))fail(s,mode,'scene',k,'bad text:',t.slice(0,160));
    const o=await fits(p);if(o.length)fail(s,mode,'scene',k,'spills:',o);if(s===slugs[0])await p.screenshot({path:D+'intro-'+mode+'-'+k+'.png'});
    if(k<n-1)await p.keyboard.press('ArrowRight')}

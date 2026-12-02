@@ -98,7 +98,8 @@ any audit or demo, for checking. "Watch the intro" in the Summary's heading repl
   rival heating up), what AI tells customers (searches × assistants grid, searches where nobody named them), the 11 checks (the wheel,
   passed / need work / failed), the plan (the Summary's win-back math, or the first fixes when it doesn't cover the plan), getting
   around (arrow keys on laptops, swipe and the bottom bar on phones), then See your results (Score) / See the summary first.
-- Plays on its own with a progress bar per scene; tap or click right / left, swipe, or arrow keys to move; hold to pause; Skip or Esc closes.
+- Each scene waits for the viewer: Next (a gentle pulse after 3 seconds), Back, a tap on the right / left, a swipe or the arrow keys
+  move between scenes; the bar at the top and "n of 7" show where they are. Skip intro or Esc closes.
   Laptops get a 16:10 card over the dimmed audit; phones (`MOB()`) get it full screen, text on top and the picture filling the rest.
 - Test: `tests/serve.sh node tests/intro.js [<slug> ...]` (lair-api mocked): opens once, not for reps or demos, nothing spills, buttons land right.
 
