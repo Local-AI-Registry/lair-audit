@@ -184,12 +184,12 @@ if(LK.length>1){
  M+=sec('lines','Service lines','<p class="eyebrow">Two businesses, two scoreboards</p><h2>How each service line shows up in AI, <span class="g">against its own local competitors.</span></h2>'+
   '<p class="sub">Searches are split by line: patients looking for medical care and patients looking for cosmetic treatments ask different questions and meet different competitors.</p>'+
   '<div class="lines2">'+LK.map(function(k){var x=K.lines[k],tot=x.lead+x.tie+x.trail||1;
-   var rv={};D.locations.forEach(function(l){var b=(l.by_kind||{})[k];if(b&&b.rival&&b.h2h!=='lead')rv[b.rival]=(rv[b.rival]||0)+1});
+   var rv={},sn={};D.locations.forEach(function(l){var b=(l.by_kind||{})[k],ck=l.city+'|'+l.state+'|'+(b&&b.rival);if(b&&b.rival&&b.h2h!=='lead'&&!sn[ck]){sn[ck]=1;rv[b.rival]=(rv[b.rival]||0)+1}});
    var top=Object.keys(rv).sort(function(a,b){return rv[b]-rv[a]}).slice(0,4);
    return '<div class="card"><p class="eyebrow" style="margin:0">'+esc(x.name)+'</p>'+
     '<div class="lstat"><div><span class="num">'+x.ai_rate+'%</span><p>of AI answers name the '+esc(SHORT)+' location</p></div><div><span class="num">'+x.map_rate+'%</span><p>of Google map packs include it</p></div><div><span class="num" style="color:var(--good)">'+money(x.worth)+'</span><p>a month in local searches ('+fmt(x.vol)+' searches × 2.3% × '+money(x.value)+')</p></div></div>'+
     '<div class="h2hbar"><span style="flex:'+x.lead+';background:var(--good)">'+x.lead+' lead</span><span style="flex:'+x.tie+';background:var(--warn)">'+x.tie+'</span><span style="flex:'+x.trail+';background:var(--bad)">'+x.trail+' trail</span></div>'+
-    (top.length?'<p class="small" style="margin-top:10px">Most often ahead of '+esc(SHORT)+': '+top.map(function(n){return esc(n)+' ('+rv[n]+')'}).join(', ')+'</p>':'')+'</div>'}).join('')+'</div>');
+    (top.length?'<p class="small" style="margin-top:10px">Most often ahead of '+esc(SHORT)+' (markets): '+top.map(function(n){return esc(n)+' ('+rv[n]+')'}).join(', ')+'</p>':'')+'</div>'}).join('')+'</div>');
 }
 
 /* 1c head to head */

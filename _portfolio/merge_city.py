@@ -55,6 +55,7 @@ def main(cfg_path):
         r = json.load(open(p)) if os.path.exists(p) else {"slug": l["slug"], "listing": {"found": False}, "notes": ["no listing file"]}
         lst = r.get("listing") or {}
         keys = {an(lst.get("title")), an(l["name"])} | set(extra if l["brand"] == cfg["account"]["name"] else [])
+        keys |= {an(x) for x in (cfg.get("brand_aliases_by_brand") or {}).get(l["brand"], [])}
         if len(an(l["brand"])) >= 10:  # short generic brand keys ("skincare") would match other businesses
             keys.add(an(l["brand"]))
         keys = {k for k in keys if len(k) >= 6}
