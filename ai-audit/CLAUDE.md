@@ -201,6 +201,21 @@ The Plan and Proposal show "What AI sends elsewhere" / "Pays for itself at", not
   AI named instead (or the closest competitor), from the "you vs. competitors" measures, gaps first; who AI recommended and
   Google's map top 3. "See your 11 checks" goes to the results. Modeled on /ai-flow/ (an illustrative explainer).
 
+## QA before a call (`tests/qa.py`)
+Catches results that rest on a test that never ran (false negatives) or that contradict their own numbers. Run from `_build`:
+`python3 tests/qa.py` (every demo), `python3 tests/qa.py --audit <id>` (a saved audit, fetched from lair-api, no key needed).
+ERROR means the prospect would see a wrong result; fix it before the call. Exit code 1 on any ERROR.
+- A check marked down when none of its measures has a value for the business (e.g. the page speed test timed out).
+- A finding that says the test didn't run ("could not", "timed out"), and parts of a check that couldn't be checked.
+- A status that contradicts the check's own thresholds (Failed while every measure passes): usually relative scoring; check the wording.
+- AI: an assistant that returned nothing; no assistant answered at all; named for its own name but in 0 everyday answers. For a
+  practice named for a doctor that last one is an ERROR: AI usually names the doctor ("Yash Avashia, MD", not "Dr. Yash Plastic
+  Surgery"), which the scan's name match misses.
+How to re-verify a flag (with the DataForSEO connector): re-run the page test with JavaScript on (`on_page_instant_pages`); re-ask the
+zero searches (`ai_optimization_chat_gpt_scraper`, `force_web_search`) and look for the website's domain, the phone number and the
+owner's own name. If the flag holds up, the fix belongs in lair-api (retry timed-out tests; match AI answers on domain, phone and
+owner name), then run a fresh scan with `?id=<place>&fresh=1`.
+
 ## Add a business
 1. Run the scan per `biz/SPEC.md` (plus DIR_SPEC and DIRC_SPEC), writing `biz/<slug>.json` and its sidecars.
 2. Add `biz/<slug>.json` to both lists in `build.sh`, run it, run the tests, check it at `?b=<slug>` (and `classic.html?b=<slug>`).
