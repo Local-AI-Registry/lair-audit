@@ -7,7 +7,7 @@ and which forwards straight to the audit (keeping ?promo= and the #chapter).
 
   python3 ai-audit/_build/share.py <audit id> [<audit id> ...] [--name "Eyedea Optometry"]   (run from the repo root)
 
-Writes a/<id>/index.html and a/<id>/card.png (1200x630, drawn by share/card.js with the site's own fonts).
+Writes a/<id>/index.html and a/<id>/card.png (1200x630, drawn by share/card.js with the site's own fonts and the Local AI Registry logo).
 Reads the saved audit from lair-api (no team key needed). Share: https://audit.localairegistry.com/a/<id>/
 """
 import html, json, os, re, subprocess, sys, urllib.request
@@ -93,7 +93,8 @@ def main(argv):
         with open(os.path.join(out, "index.html"), "w") as f:
             f.write(page(aid, name, city))
         subprocess.run(["node", os.path.join(HERE, "share", "card.js"), os.path.join(out, "card.png"), name, city,
-                        os.path.join(ROOT, "home", "assets", "fonts")], check=True)
+                        os.path.join(ROOT, "home", "assets", "fonts"),
+                        os.path.join(ROOT, "home", "research", "local-answer-gap", "images", "local-ai-registry-logo.svg")], check=True)
         print("%s/a/%s/  (%s, %s)" % (SITE, aid, name, city))
 
 
