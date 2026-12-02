@@ -2236,8 +2236,9 @@ let FIXILL=null,fixP=null;
 function fixLoad(){if(FIXILL||fixP)return;fixP=fetch('fix-ill.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;FIXILL=j;STAGE.querySelectorAll('.fixill').forEach(e=>{e.innerHTML=j[e.dataset.c]||''})}).catch(()=>{fixP=null})}
 /* replay the drawing every 7 seconds while the Blueprint slide is on screen (redrawing restarts the moving dots too) */
 setInterval(()=>{if(RM||cur!=='checks'||document.visibilityState!=='visible')return;STAGE.querySelectorAll('.fixill').forEach(e=>{if(e.firstChild&&e.getBoundingClientRect().bottom>0&&e.getBoundingClientRect().top<innerHeight)e.innerHTML=e.innerHTML})},7000);
-/* Web management: the address that was tested (the page test's own URL when the scan saved one, else the business's website) */
-function webTested(c,m){if(c.c!=='Web management')return '';const F=(D.found||{})[c.c]||{},u=String((m&&m.url)||F.url||D.site_url||B.site||'').trim();if(!u)return '';
+/* Web management: the address that was tested (lair-api's page_test.url, the exact address its speed test used; older audits
+   and demos without it fall back to the business's website) */
+function webTested(c,m){if(c.c!=='Web management')return '';const F=(D.found||{})[c.c]||{},u=String((D.page_test&&D.page_test.url)||(m&&m.url)||F.url||D.site_url||B.site||'').trim();if(!u)return '';
  const href=/^https?:\/\//i.test(u)?u:'https://'+u,show=u.replace(/^https?:\/\//i,'').replace(/\/$/,'');
  return '<div class="tested">Website tested: <a href="'+X(href)+'" target="_blank" rel="noopener">'+X(show)+'</a></div>'}
 function hubCard(i,mode){if(mode==='svc')fixLoad();const c=CK[i],st=ST[stName(c.st)],nm=SHORTC[c.c]||c.c,nav='<span class="cnav"><button type="button" class="tbtn" data-d="-1" aria-label="Previous check">←</button><span>'+(i+1)+' / 11</span><button type="button" class="tbtn" data-d="1" aria-label="Next check">→</button></span>';

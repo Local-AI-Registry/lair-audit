@@ -13,12 +13,22 @@ Writes:
 
 A location counts as named when an answer names its brand or its own Google listing title. For a brand with several
 locations in one city, the brand name counts for each of them (the same rule as the per-location scan).
+It also counts when a name has the location's website or phone number, or, for a practice named after its doctor
+("Dr. Yash Plastic Surgery"), the doctor: "Dr. Yash ..." or "Yash Avashia, MD" (also DO, DDS, DMD, FACS, PhD).
+The doctor's first name alone never counts. Same rules as lair-api's live audits (app/audit/mentions.py).
 """
 import json, os, re, sys, glob, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from build import norm  # noqa: E402
+from build import norm, digits  # noqa: E402
+
+TITLE = r"(?:dr\.?|doctor)"
+CRED = r"(?:M\.?D|D\.?O|D\.?D\.?S|D\.?M\.?D|FACS|Ph\.?D)\.?(?![A-Za-z])"
+PHONE_RE = re.compile(r"(?:\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]?\d{3}[\s.\-]?\d{4}(?!\d)")
+GENERIC_WORDS = {"plastic", "surgery", "surgeon", "surgeons", "cosmetic", "dermatology", "dermatologist", "dental", "dentistry",
+                 "med", "medical", "spa", "medspa", "aesthetics", "aesthetic", "wellness", "skin", "laser", "clinic", "center",
+                 "centre", "institute", "family", "and", "the", "of", "group", "associates", "partners", "care", "health"}
 
 
 def an(x):
@@ -31,6 +41,27 @@ def ckey(city, state):
 
 def domain(u):
     return re.sub(r"^https?://(www\.)?", "", u or "").split("/")[0].lower()
+
+
+def doctor_word(name):
+    """The doctor's name in a practice named "Dr. Yash ..." -> "Yash"; "" when the name doesn't start with a title."""
+    m = re.match(r"\s*" + TITLE + r"\s+([A-Za-z][A-Za-z'\-]{2,})\b", name or "", re.I)
+    return m.group(1) if m and m.group(1).lower() not in GENERIC_WORDS else ""
+
+
+def doctor_hit(n, word):
+    """An answer's name is that doctor: "Dr. Yash Avashia", "Dr Yash", "Yash Avashia, MD", "Yash J. Avashia MD"."""
+    w = re.escape(word)
+    return bool(re.search(r"(?i:\b" + TITLE + r"\s*" + w + r")\b", n) or
+                re.search(r"\b(?i:" + w + r")(?:\s+[A-Z]\.)?\s+[A-Z][A-Za-z'\-]+,?\s+" + CRED, n))
+
+
+def contact_hit(n, doms, phones):
+    """An answer's name carries the location's website or phone number."""
+    low = n.lower()
+    if any(re.search(r"(?<![a-z0-9.\-])(?:www\.)?" + re.escape(d) + r"(?![a-z0-9\-])", low) for d in doms if "." in d):
+        return True
+    return bool(phones) and any(digits(m.group(0)) in phones for m in PHONE_RE.finditer(n))
 
 
 def main(cfg_path):
@@ -60,7 +91,15 @@ def main(cfg_path):
             keys.add(an(l["brand"]))
         keys = {k for k in keys if len(k) >= 6}
         doms = {domain(l.get("website")), domain(lst.get("site_url"))} - {""}
-        hit = lambda n: bool(an(n)) and any(k in an(n) for k in keys)  # the answer's name contains our key, never the reverse
+        phones = {d for d in (digits(l.get("phone")), digits(lst.get("google_phone"))) if len(d) == 10}
+        docs = {w for w in (doctor_word(l.get("name")), doctor_word(lst.get("title"))) if w}
+
+        def hit(n):
+            if not n:
+                return False
+            if an(n) and any(k in an(n) for k in keys):  # the answer's name contains our key, never the reverse
+                return True
+            return contact_hit(n, doms, phones) or any(doctor_hit(n, w) for w in docs)
         k = ckey(l["city"], l["state"])
         c = cities.get(k)
         if l.get("lat") is None and lst.get("lat") is not None:
