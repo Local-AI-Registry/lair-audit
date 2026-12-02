@@ -6,6 +6,8 @@ title. This writes a small page per saved audit, /a/<id>/, whose title, descript
 and which forwards straight to the audit (keeping ?promo= and the #chapter).
 
   python3 ai-audit/_build/share.py <audit id> [<audit id> ...] [--name "Eyedea Optometry"]   (run from the repo root)
+  python3 ai-audit/_build/share.py --new [--days 14]   every audit finished in the last 14 days that has no page yet
+                                                       (needs a team key in LAIR_TEAM_KEY; the share-links workflow runs this)
 
 Writes a/<id>/index.html and a/<id>/card.png (1200x630, drawn by share/card.js with the site's own fonts and the Local AI Registry logo).
 Reads the saved audit from lair-api (no team key needed). Share: https://audit.localairegistry.com/a/<id>/
@@ -68,7 +70,31 @@ def page(aid: str, name: str, city: str) -> str:
 """.format(t=e(t), d=e(d), url=e(url), img=e(img), aid=json.dumps(aid), n=e(name), aq=e(aid))
 
 
+def new_ids(days: int) -> list[str]:
+    """Finished audits from lair-api's team-only list that don't have a share page yet."""
+    import datetime as dt
+    key = os.environ.get("LAIR_TEAM_KEY")
+    if not key:
+        sys.exit("--new needs a team key in LAIR_TEAM_KEY")
+    since = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).strftime("%Y-%m-%d")
+    req = urllib.request.Request("%s/audits?since=%s" % (API, since), headers={"X-Team-Key": key})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        rows = json.load(r).get("audits") or []
+    return [x["id"] for x in rows if re.fullmatch(r"[A-Za-z0-9_-]{6,40}", x.get("id") or "")
+            and not os.path.exists(os.path.join(ROOT, "a", x["id"], "card.png"))]
+
+
 def main(argv):
+    if "--new" in argv:
+        days = int(argv[argv.index("--days") + 1]) if "--days" in argv else 14
+        ids = new_ids(days)
+        print("%d new audit%s" % (len(ids), "" if len(ids) == 1 else "s"))
+        for aid in ids:
+            try:
+                main([aid])
+            except (SystemExit, Exception) as e:  # one bad audit never stops the rest
+                print("skipped %s: %s" % (aid, e))
+        return
     name_override = None
     if "--name" in argv:
         i = argv.index("--name")

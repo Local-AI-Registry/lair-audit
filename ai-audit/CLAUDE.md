@@ -170,10 +170,14 @@ The Plan and Proposal show "What AI sends elsewhere" / "Pays for itself at", not
 
 ## Share links with the practice's name in the preview
 Link previews (iMessage, Slack, email, LinkedIn) don't run the page's script, so `?audit=<id>` always previews as the generic title.
-For an audit we send, run `python3 ai-audit/_build/share.py <audit id> [...]` from the repo root (optionally `--name "Exact Name"`):
-it writes `a/<id>/index.html` (title, description and image naming the business) and `a/<id>/card.png` (1200x630, drawn by
-`_build/share/card.js` with the site's fonts and the Local AI Registry logo), then commit them. Send https://audit.localairegistry.com/a/<id>/ ; it forwards to
+Each audit gets https://audit.localairegistry.com/a/<id>/ : `a/<id>/index.html` (title, description and image naming the business)
+and `a/<id>/card.png` (1200x630, drawn by `_build/share/card.js` with the site's fonts and the Local AI Registry logo). It forwards to
 `/ai-audit/?audit=<id>` and keeps `?promo=`, `?intro=` and the `#chapter`. The intro still plays on first open.
+- Automatic: `.github/workflows/share-links.yml` runs every 10 minutes, asks lair-api (`GET /audits?since=`, team key in the
+  `LAIR_TEAM_KEY` repository secret) for audits finished in the last 14 days and runs `_build/share.py --new` for those without a page,
+  then commits and publishes. Actions tab > "Share links for new audits" > Run workflow runs it right away.
+- By hand (a different name, an older audit): `python3 ai-audit/_build/share.py <audit id> [--name "Exact Name"]` from the repo root.
+- The proposal's "Copy link to this proposal" copies the `/a/<id>/` link once its card exists, otherwise the `?audit=` link.
 
 ## Questions during the scan (rep only)
 - With a team key, the Scan screen asks the owner up to 11 optional questions (`QDEF` in `sales.tpl.html`): who's joining

@@ -1,0 +1,61 @@
+name: Share links for new audits
+
+# Every new AI audit gets a share link whose preview (iMessage, Slack, email) names the practice:
+# https://audit.localairegistry.com/a/<audit id>/ . Every 10 minutes this asks lair-api which audits finished
+# in the last 14 days, makes a/<id>/index.html and a/<id>/card.png for any that don't have one
+# (ai-audit/_build/share.py), commits them and publishes the site.
+# Needs the repository secret LAIR_TEAM_KEY (a lair-api team key). Actions tab > this workflow > Run workflow runs it now.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/10 * * * *'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: share-links
+  cancel-in-progress: false
+
+jobs:
+  share:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Find new audits
+        id: find
+        env:
+          LAIR_TEAM_KEY: ${{ secrets.LAIR_TEAM_KEY }}
+        run: |
+          if [ -z "$LAIR_TEAM_KEY" ]; then echo "Add the LAIR_TEAM_KEY repository secret"; exit 1; fi
+          N=$(curl -fsS -H "X-Team-Key: $LAIR_TEAM_KEY" \
+            "https://lair-api-hps5or6egq-uw.a.run.app/audits?since=$(date -u -d '14 days ago' +%F)" \
+            | python3 -c "import json,os,sys;print(sum(1 for a in json.load(sys.stdin)['audits'] if not os.path.exists('a/%s/card.png'%a['id'])))")
+          echo "new=$N" >> "$GITHUB_OUTPUT"; echo "$N new audits"
+      - name: Install the card renderer
+        if: steps.find.outputs.new != '0'
+        run: |
+          cd "$RUNNER_TEMP" && npm init -y >/dev/null && npm install playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          echo "NODE_PATH=$RUNNER_TEMP/node_modules" >> "$GITHUB_ENV"
+      - name: Make share pages
+        if: steps.find.outputs.new != '0'
+        env:
+          LAIR_TEAM_KEY: ${{ secrets.LAIR_TEAM_KEY }}
+        run: python3 ai-audit/_build/share.py --new
+      - name: Commit and publish
+        if: steps.find.outputs.new != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add a/
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git -c user.name="lair-share-links" -c user.email="actions@users.noreply.github.com" \
+            commit -m "Share links for new audits: $(git diff --cached --name-only | grep -o 'a/[^/]*/' | sort -u | tr '\n' ' ')"
+          git pull --rebase -q origin main && git push -q origin HEAD:main
+          # pushes made with this token don't start a publish on their own
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" --jq '.status'
