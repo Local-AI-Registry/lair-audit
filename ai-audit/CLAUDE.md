@@ -89,6 +89,19 @@ Step 1 of the Proposal (`#prop` opens it; Next goes to the proposal itself). Thr
 - 03 What we fix first (`sumFixes()`): the top 4 checks not passed, Failed before Needs work, then the biggest gap to the best rival
   (`ckGap()`), then `SPRIO` as a tie-break; each shows its "you vs. best nearby" measure. Tapping one opens it in the 11 checks' Your results.
 
+## Intro story (`introOpen()`)
+A short story that plays the first time a saved audit link (`?audit=<id>`) is opened in a browser (`lair-intro:<audit>` in
+localStorage), before the audit itself. Never for reps signed in with a team key, never on demo links (`?b=`); `?intro=1` forces it on
+any audit or demo, for checking. "Watch the intro" in the Summary's heading replays it.
+- Scenes, each built only from the audit's own data (a scene without its data is left out): ready (the name, its highest-volume real
+  search, the AI assistants this audit actually read, the date it was finished), score and rivals (gauge, AI answers per business, a
+  rival heating up), what AI tells customers (searches × assistants grid, searches where nobody named them), the 11 checks (the wheel,
+  passed / need work / failed), the plan (the Summary's win-back math, or the first fixes when it doesn't cover the plan), getting
+  around (arrow keys on laptops, swipe and the bottom bar on phones), then See your results (Score) / See the summary first.
+- Plays on its own with a progress bar per scene; tap or click right / left, swipe, or arrow keys to move; hold to pause; Skip or Esc closes.
+  Laptops get a 16:10 card over the dimmed audit; phones (`MOB()`) get it full screen, text on top and the picture filling the rest.
+- Test: `tests/serve.sh node tests/intro.js [<slug> ...]` (lair-api mocked): opens once, not for reps or demos, nothing spills, buttons land right.
+
 ## One count of "AI answers that name you"
 `aiTally()`: AI assistants only (not the Google search column) on everyday searches (not searches for the business's own name).
 Score, Ask AI, Worth it? and the Proposal all use it, and the money math uses it as the share AI gives you. Ask AI's result column
