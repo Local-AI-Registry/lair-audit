@@ -7,18 +7,25 @@ async function page(audit){const p=await b.newPage({viewport:{width:1440,height:
  await p.route('**/places/**',r=>r.fulfill({status:200,headers:CORS,contentType:'application/json',body:JSON.stringify({full:'Illumé Med Spa',short:'Illumé Med Spa',lat:39.003,lng:-94.359})}));
  await p.route('**/audits/**',r=>r.fulfill({status:200,headers:CORS,contentType:'application/json',body:JSON.stringify({id:'RUN1',status:'running'})}));
  await p.route(/\/audit\?/,audit);await p.goto(U);await p.evaluate(()=>localStorage.setItem('lair-team','test-key'));return p}
-// 1. saved audit: no scan, its answers come back, and a fresh scan needs a deliberate click
+// 1. saved audit: no scan, presented as a live scan (questions, then 15 seconds of analyzing), its answers come back; ?fresh=1 asks for a new scan
 let seen='';let p=await page(r=>{seen=r.request().url();if(/fresh=1/.test(seen))return r.fulfill({status:503,headers:CORS,contentType:'application/json',body:'{"detail":"fresh"}'});
  r.fulfill({status:200,headers:CORS,contentType:'application/x-ndjson',body:JSON.stringify({id:'NEW',reused:true,finished:'2026-11-20T10:00:00+00:00',answers:{spend:400,visits:2.5}})+'\n'+JSON.stringify({id:'NEW',slug:'illume-med-spa',d:SET})+'\n'})});
 await p.goto(U+'?id=ChIJplace1#scan');await p.waitForTimeout(2500);
 let t=await p.$eval('#stage',e=>e.innerText);
-if(!/Saved audit from Nov 20, 2026, so this didn't use a scan/.test(t))fail('saved audit notice missing:',t.slice(0,300));
+// the saved audit is presented as if it were scanning now: steps and questions, no word that it was saved, then 15 seconds of analyzing
+if(/Saved audit|didn't use a scan/.test(t))fail('presenting a saved audit says it was saved:',t.slice(0,300));
+if(!/Building your AI visibility audit/i.test(t)||!(await p.$('.qcard')))fail('saved audit did not replay with questions:',t.slice(0,300));
+for(let i=0;i<20&&await p.$('.qcard .qskip');i++){await p.click('.qcard .qskip');await p.waitForTimeout(800)}
+await p.waitForTimeout(1500);t=await p.$eval('#stage',e=>e.innerText);if(!/Analyzing your results/i.test(t))fail('no analyzing step after the last question:',t.slice(0,300));
+const ta=Date.now();while(Date.now()-ta<25000&&!/Your audit is ready/.test(await p.$eval('#stage',e=>e.innerText)))await p.waitForTimeout(500);
+const secs=(Date.now()-ta)/1000+1.5;if(secs<13||secs>19)fail('analyzing took',secs,'seconds, not about 15');
+t=await p.$eval('#stage',e=>e.innerText);if(/Saved audit|didn't use a scan/.test(t))fail('finished screen says it was saved');
 if(!/audit=NEW/.test(p.url()))fail('url not the saved audit:',p.url());
 await p.screenshot({path:D+'saved-reused.png'});
 await p.evaluate(()=>{location.hash='worth'});await p.waitForTimeout(900);const tw=await p.$eval('#stage',e=>e.innerText);
 if(!/\$400/.test(tw)||!/From you/.test(tw))fail('saved answers not loaded:',tw.slice(0,300));
-await p.evaluate(()=>{location.hash='scan'});await p.waitForTimeout(900);
-p.once('dialog',d=>d.accept());await p.click('[data-fresh]');await p.waitForTimeout(1500);if(!/fresh=1/.test(seen))fail('fresh scan not requested:',seen);
+await p.evaluate(()=>{location.hash='scan'});await p.waitForTimeout(900);if(/Building your AI/i.test(await p.$eval('#stage',e=>e.innerText)))fail('scan replayed a second time');
+await p.goto(U+'?id=ChIJplace1&fresh=1#scan');await p.waitForTimeout(1500);if(!/fresh=1/.test(seen))fail('fresh scan not requested:',seen);
 if(p.errs.length)fail('errors',p.errs);await p.close();
 // 2. already being scanned: open that scan instead
 p=await page(r=>r.fulfill({status:409,headers:CORS,contentType:'application/json',body:JSON.stringify({detail:'busy',audit_id:'RUN1'})}));

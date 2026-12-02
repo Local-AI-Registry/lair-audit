@@ -157,6 +157,12 @@ The Plan and Proposal show "What AI sends elsewhere" / "Pays for itself at", not
   back too), and the Scan screen says "Saved audit from <date>, so this didn't use a scan" with "Run a fresh scan" (asks first, then
   `?id=<place>&fresh=1`). A place being scanned right now (another tab or rep) answers 409 and the page opens that scan at `?audit=<id>`.
 - "Stop this scan" (reps, while a live scan runs) asks first, then closes the connection, which makes lair-api cancel the scan.
+- Presenting a pre-run scan (`PRES` in `vScan()`): run the scan before the call, then on the call pick the business again (lair-api
+  reuses the saved audit) or open `?audit=<id>&present=1#scan`. For a rep, the Scan screen replays the scan as if it were happening now:
+  the steps and finds at the demo's pace while the owner answers the questions, holding on the last step until the last question is
+  answered or skipped; then "Analyzing your results" for exactly 15 seconds (`PRES_MS`), then "Your audit is ready". Nothing on screen
+  says it was saved (the "Saved audit from..." line and its fresh-scan button are hidden); for a new scan use `?id=<place>&fresh=1`.
+  A plain `?audit=<id>` link still opens finished. It plays once per page load, so going back to Scan shows it finished.
 - Test: `tests/serve.sh node tests/saved.js` (lair-api mocked).
 
 ## Questions during the scan (rep only)
