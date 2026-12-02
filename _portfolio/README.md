@@ -58,3 +58,21 @@ numbers and the competitor named instead. Recommendations reuse the same example
 AI answers, Google map packs and "people also search for" in one location's searches named the other (`ai_instead` = named the
 sister and not the location itself). `deck_data.py` passes it to the deck as `PF.sispairs` / `PF.sis`, plus `PF.pts` for the
 opportunity scatter (reviews vs local median × head-to-head margin; search demand × AI share).
+
+## Large accounts: one scan per city, two service lines
+For accounts where several locations share a city (e.g. U.S. Dermatology Partners: 146 locations in 122 cities), use
+`scan-city.workflow.js` (saved as the `portfolio-scan-city` workflow). Each city's searches run once on Google and the four AI
+tools, and every location still gets its own Google listing check. Args: `account`, `out_dir`, `run_date`, `searches`
+(`[{key, kind, q, prompt}]` with `{city}`/`{state}`), `volume_terms`, `trend_terms`, `domains`, `locations`.
+
+Then:
+    python3 _portfolio/merge_city.py <account>/portfolio.config.json   # city results -> per-location raw files + volumes
+    python3 _portfolio/build.py <account>/portfolio.config.json
+
+Config keys for this flow:
+- `"city_shared": true` counts portfolio rivals once per city.
+- `"lines": [{kind, name, value, label, source, url, match: [regex on the search term]}]` scores and values each service
+  line separately (e.g. reimbursed medical vs cash-pay cosmetic). Searches carry `kind`; `worth.py` renders one slider per line.
+- `"brand_aliases"` / `"brand_aliases_by_brand"`: other ways AI writes the account's names.
+- `"worth_left_out"`: the sentence under the worth table.
+DataForSEO's search-volume response lists at most 10 keywords, so volume calls send 8 or fewer.

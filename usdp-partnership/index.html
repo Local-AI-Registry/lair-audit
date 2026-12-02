@@ -1,0 +1,1285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<title>USDP × Local AI Registry</title>
+<meta name="description" content="What our AI scan of all 146 U.S. Dermatology Partners locations found, for medical and cosmetic dermatology, and how we could partner.">
+<style>
+@font-face{font-family:'Hanken Grotesk';src:url(/home/assets/fonts/hanken.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url(/home/assets/fonts/bricolage.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{
+  --bg:#EEF0F4; --paper:#FFFFFF; --ink:#0B1A2E; --ink2:#2B3A50; --mute:#6E7887; --line:#E2E5EB; --soft:#F5F7FA;
+  --blue:#1F4FE0; --blue-t:#E7EDFC; --coral:#FF5A3C; --coral-t:#FFE9E3;
+  --good:#0E8A5F; --good-t:#E3F3EC; --warn:#B5822A; --warn-t:#F8EFDC; --bad:#D7261B; --bad-t:#FDECEA;
+  --display:'Bricolage Grotesque',system-ui,sans-serif; --body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --shadow:0 1px 2px rgba(11,26,46,.06),0 12px 40px rgba(11,26,46,.10);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#060B14; --paper:#0E1726; --ink:#EEF2F8; --ink2:#C7D0DD; --mute:#8D99AB; --line:#1F2B3D; --soft:#131E30;
+  --blue:#6E93FF; --blue-t:#16244A; --coral:#FF7A5F; --coral-t:#3A1A14;
+  --good:#3CC48D; --good-t:#0F2E22; --warn:#E0AE52; --warn-t:#33270F; --bad:#FF6B5E; --bad-t:#3A1513;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 40px rgba(0,0,0,.45);
+}}
+:root[data-theme="dark"]{
+  --bg:#060B14; --paper:#0E1726; --ink:#EEF2F8; --ink2:#C7D0DD; --mute:#8D99AB; --line:#1F2B3D; --soft:#131E30;
+  --blue:#6E93FF; --blue-t:#16244A; --coral:#FF7A5F; --coral-t:#3A1A14;
+  --good:#3CC48D; --good-t:#0F2E22; --warn:#E0AE52; --warn-t:#33270F; --bad:#FF6B5E; --bad-t:#3A1513;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow:hidden}
+h1,h2,h3,h4{margin:0;font-weight:500;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:var(--blue)}
+button{font:inherit;color:inherit}
+
+/* ---------- stage ---------- */
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1280px;height:720px;position:relative;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;background:var(--paper);border-radius:22px;box-shadow:var(--shadow);padding:56px 72px 64px;display:none;flex-direction:column;overflow:hidden}
+.slide.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.slide.on{animation:none}}
+
+/* ---------- type ---------- */
+.eyebrow{font-family:var(--display);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.eyebrow .pk{font-size:11px;letter-spacing:.1em;padding:3px 8px;border-radius:99px;background:var(--coral-t);color:var(--coral)}
+.h1{font-size:64px;line-height:1.02;letter-spacing:-.025em}
+.h2{font-size:42px;line-height:1.08;letter-spacing:-.02em;max-width:1050px}
+.h2 .g,.h1 .g{color:var(--mute)}
+.lede{font-size:20px;line-height:1.45;color:var(--ink2);max-width:880px;margin-top:16px}
+.small{font-size:13px;color:var(--mute);line-height:1.45}
+.foot{position:absolute;left:72px;right:72px;bottom:22px;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.foot .src{max-width:900px}
+.num{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.body{flex:1;min-height:0;margin-top:28px}
+
+/* ---------- building blocks ---------- */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:22px 22px}
+.card h3{font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:-.01em}
+.card p{font-size:15.5px;line-height:1.45;color:var(--ink2);margin-top:8px}
+.card .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;letter-spacing:.02em}
+.p-good{background:var(--good-t);color:var(--good)}.p-warn{background:var(--warn-t);color:var(--warn)}.p-bad{background:var(--bad-t);color:var(--bad)}.p-blue{background:var(--blue-t);color:var(--blue)}.p-mute{background:var(--soft);color:var(--mute);border:1px dashed var(--line)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:9px 16px;border-radius:99px;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+:root[data-theme="dark"] .btn:not(.ghost){color:#06102A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.ghost){color:#06102A}}
+ul.ticks{list-style:none;margin:10px 0 0;padding:0}
+ul.ticks li{position:relative;padding-left:22px;font-size:15.5px;line-height:1.45;color:var(--ink2);margin:6px 0}
+  .tight .card{padding:16px 20px}.tight ul.ticks li{font-size:14.5px;margin:4px 0}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+
+/* title slide */
+.title-wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;flex:1;align-items:end}
+.who{display:grid;gap:14px}
+.who div{border-top:1px solid var(--line);padding-top:12px}
+.who b{display:block;font-size:16px}.who span{font-size:14px;color:var(--mute)}
+.lockup{display:flex;align-items:center;gap:14px;font-family:var(--display);font-weight:700;font-size:20px}
+.lockup .x{color:var(--mute);font-weight:400}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#fff;font-size:15px}
+
+/* practice cards */
+.pc{display:flex;flex-direction:column;gap:10px;position:relative}
+.pc .score{display:flex;align-items:baseline;gap:8px}
+.pc .score .num{font-size:54px;line-height:1}
+.pc .score small{font-size:15px;color:var(--mute)}
+.pc .meta{font-size:14px;color:var(--mute)}
+.pc .vs{font-size:14px;color:var(--ink2);border-top:1px solid var(--line);padding-top:10px}
+.pc.pending{background:transparent;border-style:dashed}
+.pc a.btn{align-self:flex-start;margin-top:auto}
+
+/* scoreboard chart */
+.sb{display:grid;gap:22px;margin-top:6px}
+.sbr{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
+.sbr .nm b{display:block;font-size:17px}.sbr .nm span{font-size:13px;color:var(--mute)}
+.track{position:relative;height:46px}
+.track .bar{position:absolute;left:0;height:20px;border-radius:0 6px 6px 0}
+.track .you{top:0;background:var(--blue)}
+.track .top{top:24px;background:var(--line)}
+.track .lbl{position:absolute;font-size:13px;font-weight:600;white-space:nowrap;transform:translateX(8px)}
+.track .lbl.y{top:1px;color:var(--ink)}.track .lbl.t{top:25px;color:var(--mute);font-weight:500}
+.axis{display:grid;grid-template-columns:200px 1fr;gap:20px;font-size:12px;color:var(--mute)}
+.axis div:last-child{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:6px}
+
+/* heatmap */
+table.hm{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:14px}
+table.hm th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:left;font-weight:700;padding:0 10px 4px}
+table.hm td{padding:4px 10px;background:var(--soft)}
+table.hm td:first-child{border-radius:10px 0 0 10px;font-weight:600}
+table.hm td:last-child{border-radius:0 10px 10px 0}
+table.hm td.c{text-align:center;width:150px}
+table.hm tr.hot td:first-child{box-shadow:inset 3px 0 0 var(--coral)}
+.dot{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:99px}
+.d-Passed{background:var(--good-t);color:var(--good)}.d-Needs{background:var(--warn-t);color:var(--warn)}.d-Failed{background:var(--bad-t);color:var(--bad)}
+.d-q{background:transparent;border:1px dashed var(--line);color:var(--mute);font-weight:600}
+
+/* AI grid */
+.aig{display:grid;grid-template-columns:minmax(0,1fr) repeat(5,32px);gap:5px;align-items:center;font-size:12.5px}
+.aig .h{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--mute);text-align:center;text-transform:uppercase}
+.aig i{display:block;height:22px;border-radius:6px;background:var(--bad-t);position:relative}
+.aig i.y{background:var(--good)}
+.aig i.u{background:repeating-linear-gradient(45deg,var(--soft) 0 5px,var(--line) 5px 10px)}
+.aig .q{color:var(--ink2);line-height:1.2;padding-right:4px}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--mute);margin-top:10px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:10px;border-radius:3px;display:inline-block}
+
+/* pattern */
+.pat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pat .card{display:flex;flex-direction:column;gap:6px}
+.pat .big{font-size:40px;line-height:1;color:var(--coral)}
+.pat ul{margin:6px 0 0;padding-left:16px;font-size:14px;color:var(--ink2);line-height:1.5}
+
+/* worth */
+.wgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:start}
+.card .wbig,.wbig{font-size:72px;line-height:1;color:var(--good);margin-top:6px}
+.wbig small{font-size:20px;color:var(--mute);font-weight:500}
+.wrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.wrow b{font-family:var(--display);font-size:28px;display:block}
+.lab,.card .lab{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:0}
+.card .small{font-size:13px;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--blue);margin:8px 0 2px}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);font-weight:700}
+table.t td{padding:8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+table.t .r{text-align:right}
+table.t tr.tot td{font-weight:700;border-bottom:0}
+
+/* diagrams */
+svg text{font-family:var(--body)}
+.dg-stroke{stroke:var(--line)}
+.dg-ink{fill:var(--ink)}.dg-mute{fill:var(--mute)}.dg-blue{fill:var(--blue)}.dg-card{fill:var(--soft);stroke:var(--line)}
+.dg-bluet{fill:var(--blue-t)}.dg-coral{fill:var(--coral)}.dg-coralt{fill:var(--coral-t)}.dg-good{fill:var(--good)}
+.flowline{stroke:var(--blue);stroke-width:2;fill:none;stroke-dasharray:5 6;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-22}}
+@media (prefers-reduced-motion:reduce){.flowline{animation:none}}
+
+/* questions */
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.qs .card{padding:18px 18px 14px;display:flex;flex-direction:column;gap:6px}
+.qs .n{font-family:var(--display);font-weight:700;color:var(--blue);font-size:14px}
+.qs h3{font-size:18px;line-height:1.25}
+.qs p{font-size:13.5px;margin-top:2px}
+.qs textarea{margin-top:auto;width:100%;min-height:40px;resize:none;border:1px dashed var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:13px;padding:7px 9px}
+.qs textarea::placeholder{color:var(--mute)}
+
+/* structures */
+.st{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.st .card{padding:18px;display:flex;flex-direction:column;gap:8px}
+.st h3{font-size:18px}
+.st .fit{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+.st .react{margin-top:auto}
+.react{display:flex;gap:6px;margin-top:6px}
+.react button{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:5px 0;font-size:12px;font-weight:700;cursor:pointer;color:var(--mute)}
+.react button[aria-pressed="true"].y{background:var(--good-t);color:var(--good);border-color:var(--good)}
+.react button[aria-pressed="true"].m{background:var(--warn-t);color:var(--warn);border-color:var(--warn)}
+.react button[aria-pressed="true"].n{background:var(--bad-t);color:var(--bad);border-color:var(--bad)}
+
+/* matrix */
+table.mx{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+table.mx th,table.mx td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:center}
+table.mx th:first-child,table.mx td:first-child{text-align:left}
+table.mx thead th{font-family:var(--display);font-size:16px;font-weight:600;border-bottom:2px solid var(--ink)}
+table.mx thead th small{display:block;font-family:var(--body);font-size:12px;color:var(--mute);font-weight:500}
+table.mx td.y{color:var(--good);font-weight:700}table.mx td.d{color:var(--mute)}
+table.mx col.hl{background:var(--blue-t)}
+
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px}
+.tl::before{content:"";position:absolute;left:0;right:0;top:16px;height:2px;background:var(--line)}
+.tl .st2{position:relative;padding-top:42px}
+.tl .st2::before{content:attr(data-n);position:absolute;top:0;left:0;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-family:var(--display);font-weight:700;display:grid;place-items:center;font-size:14px}
+.tl h3{font-family:var(--display);font-size:19px;font-weight:600}
+.tl .when{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin:2px 0 6px}
+.tl p{font-size:14.5px;color:var(--ink2);line-height:1.45}
+
+/* divider */
+.slide.divider{background:var(--ink);color:var(--paper)}
+.slide.divider .eyebrow{color:var(--coral)}
+.slide.divider .lede{color:color-mix(in srgb,var(--paper) 75%,transparent)}
+.slide.divider .foot{color:color-mix(in srgb,var(--paper) 55%,transparent)}
+
+/* ---------- chrome ---------- */
+#bar{position:fixed;left:0;right:0;bottom:0;height:4px;background:transparent;z-index:5}
+#bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+#ctl{position:fixed;right:14px;bottom:12px;display:flex;gap:6px;z-index:6;align-items:center}
+#ctl button,#ctl span{background:var(--paper);border:1px solid var(--line);border-radius:99px;height:34px;min-width:34px;padding:0 12px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);display:grid;place-items:center}
+#ctl span{cursor:default;font-variant-numeric:tabular-nums}
+#menu{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);z-index:10;display:none;overflow:auto;padding:40px 24px}
+#menu.on{display:block}
+#menu .in{max-width:900px;margin:0 auto}
+#menu h2{font-family:var(--display);font-size:22px;margin:18px 0 10px}
+#menu ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+#menu li button{width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;font-size:14px}
+#menu li button b{color:var(--mute);margin-right:8px;font-variant-numeric:tabular-nums}
+#menu .keys{font-size:13px;color:var(--mute);margin-top:22px}
+kbd{font-family:inherit;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:12px}
+
+/* ---------- phone / narrow: slides stack and scroll ---------- */
+@media (max-width:820px),(max-height:430px) and (max-width:960px){
+  body{overflow:auto}
+  #viewport{position:static;display:block;padding:12px 16px 80px}
+  #stage{width:100%!important;max-width:100%;height:auto;transform:none!important}
+  .slide{max-width:100%;min-width:0}
+  .body,.grid>*,.card{min-width:0}
+  .slide{position:relative;display:flex!important;inset:auto;padding:28px 20px 44px;margin-bottom:14px;animation:none!important;border-radius:18px}
+  .h1{font-size:40px}.h2{font-size:28px}.lede{font-size:17px}
+  .g2,.g3,.g4,.pat,.st,.qs,.wgrid,.title-wrap,.tl{grid-template-columns:1fr}
+  .tl::before{display:none}
+  .title-wrap{margin-top:28px}
+  .sbr,.axis{grid-template-columns:1fr;gap:6px}
+  .axis div:first-child{display:none}
+  .foot{position:static;margin-top:20px;flex-direction:column;gap:4px}
+  table.hm{font-size:13px}table.hm td.c{width:auto}
+  .tblw{overflow-x:auto}
+  .aig{grid-template-columns:1fr repeat(5,34px)}
+  .aig .h{font-size:9px}
+  #ctl{display:none}#bar{display:none}
+  .wbig,.card .wbig{font-size:52px}
+  .track .lbl.t{left:auto!important;right:0;transform:none;top:46px}
+  .track{height:66px}
+  table.t{font-size:12.5px}table.t th,table.t td{padding:6px 4px}table.t th{font-size:10px;letter-spacing:.02em}
+  .wrow b{font-size:22px}
+  svg.dg{width:100%;height:auto}
+}
+@media print{
+  body{overflow:visible;background:#fff}
+  #viewport{position:static;display:block}#stage{transform:none!important;width:1280px;height:auto}
+  .slide{display:flex!important;position:relative;page-break-after:always;box-shadow:none;height:720px;animation:none}
+  #ctl,#bar,#menu{display:none!important}
+}
+
+/* ===== story layer: chapters, motion, new explainers ===== */
+.slide.chapter{background:radial-gradient(120% 90% at 85% 15%,#2a4fd6 0%,#0d1d47 42%,#060b18 100%);color:#fff;justify-content:center}
+.slide.chapter .eyebrow{color:#ff8a70}
+.slide.chapter .foot{color:rgba(255,255,255,.55)}
+.ch-num{position:absolute;right:64px;bottom:-40px;font-family:var(--display);font-weight:800;font-size:340px;line-height:1;color:rgba(255,255,255,.06);letter-spacing:-.04em}
+.ch-title{font-family:var(--display);font-weight:700;font-size:92px;line-height:.98;letter-spacing:-.035em;max-width:900px}
+.ch-hook{font-size:30px;line-height:1.3;margin-top:26px;color:rgba(255,255,255,.82);max-width:900px}
+.ch-hook .hl{color:#fff;background:linear-gradient(90deg,rgba(255,90,60,.0),rgba(255,90,60,.0));box-shadow:inset 0 -12px 0 rgba(255,90,60,.55)}
+.ch-orbits{position:absolute;right:-180px;top:-180px;width:760px;height:760px;pointer-events:none}
+.ch-orbits i{position:absolute;inset:0;border:1px solid rgba(255,255,255,.12);border-radius:50%;animation:spin 40s linear infinite}
+.ch-orbits i:nth-child(2){inset:90px;border-color:rgba(255,255,255,.18);animation-duration:28s;animation-direction:reverse}
+.ch-orbits i:nth-child(3){inset:190px;border-color:rgba(255,138,112,.35);animation-duration:18s}
+.ch-orbits i::after{content:"";position:absolute;top:50%;left:-5px;width:10px;height:10px;border-radius:50%;background:#ff8a70;box-shadow:0 0 18px #ff5a3c}
+.ch-orbits i:nth-child(2)::after{background:#8fb0ff;box-shadow:0 0 18px #6e93ff;left:auto;right:-5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.slide.chapter .ch-title,.slide.chapter .ch-hook,.slide.chapter .eyebrow{position:relative}
+.slide.on.chapter .eyebrow{animation:rise .6s .05s both}
+.slide.on.chapter .ch-title{animation:rise .8s .15s cubic-bezier(.2,.7,.2,1) both}
+.slide.on.chapter .ch-hook{animation:rise .8s .45s cubic-bezier(.2,.7,.2,1) both}
+.slide.on.chapter .ch-num{animation:fadein 1.2s .1s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* staggered entrances on every slide */
+.slide.on .ani{animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 80ms + 120ms)}
+.slide.on .track .bar{transform-origin:left center;animation:grow 1s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .track .bar.top{animation-delay:.25s}
+.slide.on .track .lbl{animation:fadein .4s .9s both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.slide.on .aig i.y{animation:pop .35s both;animation-delay:calc(var(--j,0) * 22ms + 300ms)}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+
+/* chapter tag in footers */
+.foot .chtag{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;font-weight:600;letter-spacing:.04em}
+.foot .chtag b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:11px}
+.chdots{display:inline-flex;gap:4px;margin-left:6px}.chdots i{width:18px;height:3px;border-radius:2px;background:var(--line)}.chdots i.on{background:var(--blue)}
+
+/* title hero */
+.hero-bg{position:absolute;right:-60px;top:-60px;width:620px;height:620px;pointer-events:none;opacity:.55}
+.hero-bg circle{fill:none;stroke:var(--line)}
+.hero-bg .ping{fill:var(--blue);animation:ping 3.2s ease-out infinite}
+@keyframes ping{0%{r:4;opacity:.9}100%{r:60;opacity:0}}
+
+/* two worlds */
+.worlds{display:grid;grid-template-columns:1fr 60px 1fr;gap:10px;align-items:start;margin-top:26px}
+.phone{min-height:330px}
+.phone{background:var(--soft);border:1px solid var(--line);border-radius:26px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.ph-top{font-size:12.5px;font-weight:700;color:var(--mute);display:flex;align-items:center;gap:8px;letter-spacing:.02em}
+.dot-l{width:9px;height:9px;border-radius:50%;background:var(--good)}.dot-l.bad{background:var(--bad)}
+.msg{border-radius:18px;padding:12px 16px;font-size:16px;max-width:88%}
+.msg.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+.msg.ai{background:var(--paper);border:1px solid var(--line);border-bottom-left-radius:6px;max-width:100%}
+.ai-h{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13.5px;padding:5px 11px;border-radius:99px;background:var(--soft);border:1px solid var(--line)}
+.chip.win{background:var(--good);color:#fff;border-color:var(--good);font-weight:700}
+.chip.miss{background:var(--bad-t);color:var(--bad);border:1px dashed var(--bad);font-weight:700}
+.ph-foot{font-size:14.5px;margin-top:4px;padding-top:10px;border-top:1px solid var(--line)}
+.ph-foot.good{color:var(--good)}.ph-foot.bad{color:var(--bad)}
+.vs-mark{align-self:center;justify-self:center;font-family:var(--display);font-weight:800;font-size:22px;color:var(--mute);width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;background:var(--paper)}
+.typing{display:flex;gap:5px;padding:6px 2px;height:0;overflow:hidden;opacity:0}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.slide.on .phone .msg.me{animation:rise .45s .3s both}
+.slide.on .phone .typing{animation:typing 1.1s .75s both}
+@keyframes typing{0%{opacity:0;height:0}15%,85%{opacity:1;height:18px}100%{opacity:0;height:0}}
+.slide.on .phone .msg.ai{animation:rise .5s 1.85s both}
+.slide.on .phone .chip{animation:pop .35s both;animation-delay:calc(var(--k,0) * 90ms + 2.1s)}
+.slide.on .phone .ph-foot{animation:fadein .6s 3s both}
+.slide.on .phone:nth-of-type(3) .msg.me{animation-delay:1.1s}
+.slide.on .phone:nth-of-type(3) .typing{animation-delay:1.55s}
+.slide.on .phone:nth-of-type(3) .msg.ai{animation-delay:2.65s}
+.slide.on .phone:nth-of-type(3) .chip{animation-delay:calc(var(--k,0) * 90ms + 2.9s)}
+.slide.on .phone:nth-of-type(3) .ph-foot{animation-delay:3.7s}
+
+/* footprint tilemap */
+.foot-grid{display:grid;grid-template-columns:1fr 250px;gap:24px;align-items:center;margin-top:10px}
+.tilemap{width:100%;max-height:450px}
+.tilemap .t rect{fill:var(--soft);stroke:var(--paper);stroke-width:3}
+.tilemap .t text{font-size:12px;font-weight:700;fill:var(--mute);text-anchor:middle}
+.tilemap .t.a1 rect{fill:var(--blue-t);stroke:var(--paper)}
+.tilemap .t.a1 text{fill:var(--blue)}
+.tilemap .t.a3 rect{fill:var(--blue)}.tilemap .t.a3 text{fill:#fff}
+.tilemap .t.aud rect{fill:var(--coral)}.tilemap .t.aud text{fill:#fff}
+.tilemap .pin text{font-size:13px;font-weight:700;fill:var(--ink)}
+.tilemap .pin .pl{stroke:var(--coral);stroke-width:1.5;fill:none}
+.tilemap .pin .pr{fill:none;stroke:var(--coral);stroke-width:2;animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{r:10;opacity:1}100%{r:34;opacity:0}}
+.slide.on .tilemap .t{animation:pop .4s both;animation-delay:calc(var(--d,0) * 14ms + 150ms)}
+.fp-side{display:flex;flex-direction:column;gap:16px}
+.fp-stat .num{font-size:64px;line-height:1;color:var(--blue)}
+.fp-stat p{font-size:15px;color:var(--mute)}
+
+/* share of voice */
+.sov-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start}
+.sov{display:grid;gap:11px}
+.sv{display:grid;grid-template-columns:210px 1fr 40px;gap:12px;align-items:center;font-size:14.5px}
+.sv .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sv .bw{height:27px;background:var(--soft);border-radius:6px;position:relative;overflow:hidden}
+.sv .bf{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--line)}
+.sv.me .bf{background:var(--blue)}.sv.amp .bf{background:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.sv.me .nm{font-weight:700}
+.sv .n{font-family:var(--display);font-weight:700;text-align:right}
+.slide.on .sv .bf{transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 70ms + 200ms)}
+.sov-note{display:grid;gap:14px}
+.tagamp{font-size:10.5px;font-weight:700;color:var(--blue);background:var(--blue-t);border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+
+/* identity constellations */
+.idg{gap:14px 26px;margin-top:20px}
+.idc{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:12px 14px 10px;position:relative}
+.idc h3{font-family:var(--display);font-size:17px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.idc svg{width:100%;height:auto;display:block}
+.idc .ctr{fill:var(--ink)}.idc .ctrt{fill:var(--paper);font-weight:700;font-size:13px;text-anchor:middle}
+.idc .ln{stroke:var(--bad);stroke-width:1.4;stroke-dasharray:4 4;fill:none}
+.idc .sat rect{fill:var(--paper);stroke:var(--line)}
+.idc .sat text{font-size:11.5px;fill:var(--ink)}
+.idc .sat text tspan.s{fill:var(--mute);font-size:10.5px}
+.idc .sat.bad rect{stroke:var(--bad);fill:var(--bad-t)}
+.slide.on .idc .ln{stroke-dashoffset:60;animation:draw 1s both;animation-delay:calc(var(--q,0) * 120ms + 350ms)}
+@keyframes draw{from{stroke-dashoffset:120;opacity:0}to{stroke-dashoffset:0;opacity:1}}
+.slide.on .idc .sat{animation:pop .4s both;animation-delay:calc(var(--q,0) * 120ms + 500ms)}
+.slide.on .idc .ctrg{animation:pop .5s .2s both}
+.idc .sat,.idc .ctrg{transform-box:fill-box;transform-origin:center}
+
+/* waffles + slope */
+.waffles{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.wf b{display:block;font-family:var(--display);font-size:17px;margin-top:2px}
+.wf p .num{font-size:32px;color:var(--bad)}
+.wfg{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-bottom:10px}
+.wfg i{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.wfg i.x{background:var(--bad)}
+.slide.on .wfg i.x{animation:pop .3s both;animation-delay:calc(var(--w,0) * 9ms + 300ms)}
+#slope text{font-family:var(--body)}
+#slope .sl{stroke-width:3;fill:none}
+#slope .lab1{font-size:13px;fill:var(--mute)}
+#slope .v{font-family:var(--display);font-weight:700;font-size:20px}
+.slide.on #slope .sl{stroke-dasharray:600;animation:draw2 1.4s .4s both}
+@keyframes draw2{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
+
+@media (max-width:820px),(max-height:430px) and (max-width:960px){
+  .ch-title{font-size:48px}.ch-hook{font-size:20px}.ch-num{font-size:160px;right:10px;bottom:-20px}.ch-orbits{width:420px;height:420px;right:-200px;top:-140px}
+  .slide.chapter{min-height:420px}
+  .worlds,.foot-grid,.sov-wrap,.waffles{grid-template-columns:1fr}
+  .vs-mark{justify-self:center}
+  .sv{grid-template-columns:120px 1fr 30px;font-size:12.5px}
+  .typing{display:none}
+  .fp-side{flex-direction:row;flex-wrap:wrap}.fp-stat .num{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ch-orbits i,.hero-bg .ping,.tilemap .pin .pr,.typing i{animation:none!important}
+  .slide.on .ani,.slide.on *{animation-duration:.01s!important;animation-delay:0s!important}
+}
+
+/* why now: migration flow */
+.mig{display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr;gap:8px;align-items:stretch;align-content:center;margin-top:24px}
+.mg{min-height:300px}
+.mg{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.mg-k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.mg h3{font-family:var(--display);font-size:22px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.mg-p{font-size:15.5px;color:var(--ink2);line-height:1.45;margin-top:auto}
+.mg.risk{background:var(--coral-t);border-color:transparent}.mg.risk .mg-k{color:var(--coral)}
+.mg-big .num{font-size:58px;color:var(--bad);line-height:1}.mg-big small{font-size:16px;color:var(--ink2);font-family:var(--body);font-weight:500}
+.mg.win{background:var(--blue);border-color:var(--blue);color:#fff}.mg.win .mg-k{color:rgba(255,255,255,.75)}.mg.win .mg-p{color:rgba(255,255,255,.9)}
+.mg.win .chip{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:#fff}
+.chip.ok{background:var(--good-t);color:var(--good);border-color:transparent;font-weight:700}
+.mg-ar{display:grid;place-items:center}.mg-ar svg{width:40px;height:24px}.mg-ar path{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+/* field: map + four practice cards */
+.field{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:center;margin-top:6px}
+.field .tilemap{max-height:430px}
+.pcs{display:grid;gap:8px}
+.pc2{display:block;text-decoration:none;color:inherit;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:9px 14px;transition:border-color .15s,transform .15s}
+.pc2:hover{border-color:var(--blue);transform:translateY(-1px)}
+.pc2-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pc2-h b{font-family:var(--display);font-size:18px;margin-right:auto}
+.pc2-h .pill{font-size:11px;padding:2px 8px}
+.pc2-r{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;margin-top:2px}
+.pc2-r .num{font-size:38px;line-height:1;min-width:52px}
+.pc2-b{display:grid;gap:4px}
+.track2{position:relative;height:16px}
+.track2 i{position:absolute;left:0;height:7px;border-radius:0 4px 4px 0}
+.track2 .you{top:0;background:var(--blue)}.track2 .riv{top:9px;background:var(--line)}
+.slide.on .track2 i{transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:.6s}
+.pc2 .go{color:var(--blue);font-weight:700}
+/* system + offers */
+.loop{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr 26px 1fr;align-items:stretch;gap:6px;margin-top:20px}
+.lp{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 16px;position:relative}
+.lp b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:13px;margin-bottom:6px}
+.lp h3{font-family:var(--display);font-size:18px;font-weight:600}.lp p{font-size:13.5px;color:var(--ink2);margin-top:3px;line-height:1.35}
+.lp.on{background:var(--blue);border-color:var(--blue);color:#fff}.lp.on b{background:#fff;color:var(--blue)}.lp.on p{color:rgba(255,255,255,.9)}
+.lp-ar{display:grid;place-items:center;color:var(--blue);font-weight:700;font-size:20px}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.of{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.of h3{font-family:var(--display);font-size:16px;font-weight:600}.of p{font-size:13.5px;color:var(--ink2);margin-top:3px;line-height:1.4}
+.assure{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.assure span{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:99px;background:var(--good-t);color:var(--good)}
+@media (max-width:820px),(max-height:430px) and (max-width:960px){
+  .grid,.g2,.g3,.g4{grid-template-columns:1fr!important}
+  .mig,.field,.loop,.offers{grid-template-columns:1fr}
+  .mg-ar svg,.lp-ar{transform:rotate(90deg)}.mg-ar{height:28px}.lp-ar{height:18px}
+  .mg{min-height:0}.mg h3{font-size:19px}.mg-big .num{font-size:44px}
+  .pc2-r .num{font-size:34px}
+}
+
+/* ===== portfolio chapter ===== */
+.pf1{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:start;margin-top:18px}
+.pfb{display:grid;grid-template-columns:1fr 1fr;gap:5px 22px}
+.pfb .r{display:grid;grid-template-columns:150px 1fr 30px;gap:8px;align-items:center;font-size:12.5px}
+.pfb .r .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pfb .r .tr{height:12px;background:var(--soft);border-radius:4px;position:relative;overflow:hidden}
+.pfb .r .tr i{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.pfb .r .v{font-family:var(--display);font-weight:700;text-align:right}
+.slide.on .pfb .tr i{transform-origin:left;animation:grow .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*30ms + 200ms)}
+.pfk{display:grid;gap:12px}
+.pk{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.pk .num{font-size:48px;line-height:1;color:var(--blue)}.pk b{font-family:var(--display);font-size:24px;color:var(--blue)}
+.pk.bad .num{color:var(--bad)}.pk p{font-size:14px;color:var(--ink2);margin-top:4px}
+.pf2{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center;align-content:center;margin-top:10px}
+.qcols{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;height:330px}
+.qc{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.qc .col{border-radius:12px 12px 4px 4px;background:var(--line);position:relative;display:flex;align-items:flex-start;justify-content:center;padding-top:10px}
+.qc.hot .col{background:var(--bad)}.qc.hot .col .num{color:#fff}
+.qc .col .num{font-size:30px}
+.qc p{font-size:12.5px;color:var(--mute);margin-top:8px;line-height:1.3}.qc p b{color:var(--ink);display:block;font-size:14px}
+.slide.on .qc .col{transform-origin:bottom;animation:growy .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*120ms + 200ms)}
+@keyframes growy{from{transform:scaleY(0)}to{transform:none}}
+.w1{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.w1 .it{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.w1 .it:last-child{border-bottom:0}.w1 .it b{font-weight:700}.w1 .it .s{color:var(--bad);font-family:var(--display);font-weight:700}
+.w1 .it .x{grid-column:1/-1;font-size:12px;color:var(--mute)}
+.pf3{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:center;margin-top:16px}
+.dumb{display:grid;gap:12px}
+.db{display:grid;grid-template-columns:170px 1fr;gap:12px;align-items:center;font-size:13.5px}
+.db .nm b{display:block;font-size:14px}
+.db .ln{position:relative;height:30px}
+.db .ln .base{position:absolute;left:0;right:0;top:14px;height:2px;background:var(--line)}
+.db .ln .gap{position:absolute;top:13px;height:4px;background:linear-gradient(90deg,var(--bad),var(--good));border-radius:2px}
+.db .ln .pt{position:absolute;top:5px;width:20px;height:20px;border-radius:50%;transform:translateX(-50%);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--line)}
+.db .ln .pt.lo{background:var(--bad)}.db .ln .pt.hi{background:var(--good)}
+.db .ln .lb{position:absolute;top:-12px;font-size:11px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
+.db .ln .lb.hi{transform:translateX(-100%)}.db .ln .lb.lo{transform:translateX(-10%)}
+.slide.on .db .gap{transform-origin:left;animation:grow .9s both;animation-delay:calc(var(--i,0)*90ms + 300ms)}
+.cur .cmp{display:grid;grid-template-columns:1fr 70px 70px;gap:6px 10px;margin-top:10px;font-size:14px}
+.cur .cmp .h{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);text-align:right}
+.cur .cmp .v{text-align:right;font-family:var(--display);font-weight:700}
+.cur .cmp .g1{color:var(--good)}.cur .cmp .b1{color:var(--bad)}
+.mk{margin-top:16px;gap:12px}.mk .card{padding:16px 18px}.mk h3{font-size:17px}.mk p{font-size:13.5px}
+.mk .card.hot{border-left:4px solid var(--coral)}
+.pf5{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:start;margin-top:18px}
+.corr{display:grid;gap:12px}
+.cr{display:grid;grid-template-columns:200px 1fr 50px;gap:12px;align-items:center;font-size:14.5px}
+.cr .ax{position:relative;height:26px;background:var(--soft);border-radius:6px}
+.cr .ax::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--line)}
+.cr .ax i{position:absolute;top:3px;bottom:3px;border-radius:4px}
+.cr .v{font-family:var(--display);font-weight:700;text-align:right}
+.slide.on .cr .ax i{animation:fadein .6s both;animation-delay:calc(var(--i,0)*100ms + 300ms)}
+.engs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.engs div{text-align:center}.engs .num{font-size:26px;display:block}.engs span.l{font-size:11.5px;color:var(--mute)}
+.pf6{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start;margin-top:16px}
+.div{display:grid;gap:8px}
+.dv{display:grid;grid-template-columns:130px 1fr 54px;gap:10px;align-items:center;font-size:14px}
+.dv .ax{position:relative;height:22px}
+.dv .ax::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--line)}
+.dv .ax i{position:absolute;top:2px;bottom:2px;border-radius:4px}
+.dv .v{font-family:var(--display);font-weight:700;text-align:right}
+.pf6 .card{padding:14px 16px}.pf6 .card p{font-size:14px}
+.waves{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;margin-top:20px;align-items:stretch}
+.wv{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.wv.one{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.wv .wk{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.wv.one .wk{color:#ff8a70}
+.wv .num{font-size:64px;line-height:1}.wv .wl{font-size:14.5px;opacity:.85}
+.wv .wv-m{font-family:var(--display);font-weight:700;font-size:22px;color:#7ee2b0}
+.wx{margin-top:auto;display:grid;gap:5px;font-size:12.5px;padding-top:10px;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.wx span{opacity:.85}
+@media (max-width:820px),(max-height:430px) and (max-width:960px){
+  .pf1,.pf2,.pf3,.pf5,.pf6,.waves,.pfb{grid-template-columns:1fr}
+  .qcols{height:240px;gap:8px}.qc .col .num{font-size:20px}.qc p{font-size:10.5px}
+  .db{grid-template-columns:1fr}.cr{grid-template-columns:1fr 1fr 40px;font-size:12.5px}.dv{grid-template-columns:100px 1fr 44px;font-size:12.5px}
+  .pfb .r{grid-template-columns:120px 1fr 28px}
+}
+
+/* ===== portfolio story v2 ===== */
+.h2hbar{display:flex;height:40px;border-radius:12px;overflow:hidden;font-size:14px;font-weight:700;color:#fff}
+.h2hbar span{display:flex;align-items:center;padding:0 12px;white-space:nowrap}
+.races{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px;margin-top:22px}
+.race{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.race .rh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}.race .rh b{font-size:15px}
+.rb{display:grid;grid-template-columns:150px 1fr 26px;gap:8px;align-items:center;font-size:12px;margin:3px 0}
+.rb .small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb i{display:block;height:11px;border-radius:6px}.rb i.you{background:var(--blue)}.rb i.riv{background:var(--coral)}
+.rb b{font-family:var(--display);text-align:right}
+.slide.on .rb i{transform-origin:left;animation:grow .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms + 300ms)}
+.trust{display:grid;gap:4px}
+.tr-h,.tr-r{display:grid;grid-template-columns:1fr 110px 110px 100px;gap:10px;align-items:center}
+.tr-h .h{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);text-align:right}
+.tr-r{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.tr-r b{display:block;font-size:14.5px}.tr-r .v{text-align:right;font-family:var(--display);font-weight:700;font-size:20px}
+.tr-r .g1{color:var(--good)}.tr-r .b1{color:var(--bad);font-size:16px}
+.rv{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px;margin-top:22px}
+.rvr{display:grid;grid-template-columns:230px 1fr 40px;gap:12px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.rvr b{display:block;font-size:15px}.rvr .tr{height:14px;background:var(--paper);border-radius:7px;overflow:hidden}.rvr .tr i{display:block;height:100%;background:var(--coral);border-radius:7px}
+.rvr .v{font-family:var(--display);font-weight:700;font-size:20px;text-align:right}
+.slide.on .rvr .tr i{transform-origin:left;animation:grow .8s both;animation-delay:calc(var(--i,0)*70ms + 300ms)}
+.pbt{display:grid;gap:6px}
+.pbh,.pbr{display:grid;grid-template-columns:150px 1fr 60px 76px;gap:10px;align-items:center}
+.pbh span{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}.pbh span:nth-child(n+3){text-align:right}
+.pbr{font-size:14px;padding:4px 0;border-bottom:1px solid var(--line)}
+.pbv{position:relative;height:22px;background:var(--soft);border-radius:6px;overflow:hidden}
+.pbv i{position:absolute;inset:0 auto 0 0;background:var(--blue-t)}.pbv em{position:relative;font-style:normal;font-size:12.5px;padding-left:8px;line-height:22px;font-weight:600}
+.pbr .v{text-align:right;font-family:var(--display);font-weight:700}
+.slide.on .pbv i{transform-origin:left;animation:grow .8s both;animation-delay:calc(var(--i,0)*60ms + 250ms)}
+@media (max-width:820px),(max-height:430px) and (max-width:960px){
+  .races,.rv{grid-template-columns:1fr}.rb{grid-template-columns:100px 1fr 24px}
+  .tr-h,.tr-r{grid-template-columns:1fr 64px 64px 60px}.tr-r .v{font-size:15px}
+  .rvr{grid-template-columns:1fr 1fr 32px}.pbh,.pbr{grid-template-columns:100px 1fr 44px 56px;font-size:12.5px}
+}
+
+/* opportunity scatter */
+.scw{display:grid;grid-template-columns:1fr 330px;gap:26px;align-items:start}
+.sc-tabs{display:flex;gap:6px;margin-bottom:6px;align-items:center;flex-wrap:wrap}
+.sc-tabs button{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--paper);color:var(--ink2);cursor:pointer}
+.sc-tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sc-box{position:relative}
+#sc{width:100%;height:auto;display:block;overflow:visible}
+#sc .gl{stroke:var(--line);stroke-width:1}
+#sc .zl{stroke:var(--mute);stroke-width:1.2;stroke-dasharray:4 4}
+#sc .ax{font-size:11px;fill:var(--mute)}
+#sc .at{font-size:12px;font-weight:600;fill:var(--ink2)}
+#sc .qz{fill:var(--coral-t);opacity:.55}
+#sc .ql{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;fill:var(--mute)}
+#sc .ql.hot{fill:var(--coral)}
+#sc .pt{stroke:var(--paper);stroke-width:2;cursor:pointer;transition:opacity .2s}
+#sc .pt.lead{fill:var(--good)}#sc .pt.tie{fill:var(--warn)}#sc .pt.trail{fill:var(--bad)}
+#sc .pt:hover,#sc .pt.on{stroke:var(--ink);stroke-width:2.5}
+#sc .dl{font-size:11px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px;pointer-events:none}
+#sc .dll{stroke:var(--mute);stroke-width:1;pointer-events:none}
+.sc-tip{position:absolute;z-index:5;pointer-events:none;background:var(--ink);color:var(--paper);border-radius:10px;padding:8px 11px;font-size:12px;line-height:1.45;max-width:250px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.sc-tip b{display:block;font-size:12.5px}
+.sc-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink2);margin-left:auto;align-items:center}
+.lg{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+.lg.lead{background:var(--good);border-radius:50%}.lg.tie{background:var(--warn);transform:rotate(45deg) scale(.85)}.lg.trail{background:var(--bad);clip-path:polygon(0 0,100% 0,50% 100%)}
+.sc-side{display:flex;flex-direction:column;gap:12px}
+.sc-side .card{padding:16px 18px}
+.sc-side .num{font-family:var(--display);font-size:34px;font-weight:700;line-height:1}
+.sc-side .ex{font-size:12.5px;color:var(--ink2);margin-top:8px;line-height:1.45}
+.sc-side .ex b{color:var(--ink)}
+/* AMP vs AMP */
+.sib{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start}
+.sib-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sbc{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.sbc h3{font-size:15px;margin:0}
+.sbc .small{display:block}
+.sbc svg{width:100%;height:auto;display:block;margin:8px 0 4px}
+.sbc svg .dot{stroke:var(--paper);stroke-width:2}
+.sbc svg text{font-size:12px;font-weight:600;fill:var(--ink)}
+.sbc svg .km{font-size:11px;font-weight:700;fill:var(--mute)}
+.sbc svg .ln{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:3 4}
+.sbc p{font-size:12.5px;line-height:1.45;color:var(--ink2);margin:4px 0 0}
+.sbc p b{color:var(--ink)}
+.sib-side{display:flex;flex-direction:column;gap:12px}
+.sib-side .card{padding:16px 18px}
+.sib-side .card p{font-size:13px;line-height:1.5}
+.sib-stat{display:flex;gap:12px;align-items:center;margin-top:10px;font-size:13px;color:var(--ink2)}
+.sib-stat .num{font-family:var(--display);font-size:30px;font-weight:700;color:var(--ink);min-width:44px}
+.sib-cl{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.sib-cl span{font-size:11.5px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--ink2)}
+/* how AMP is built */
+.fr{display:grid;grid-template-columns:1fr 330px 1fr;gap:20px;align-items:stretch}
+.fr-col{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.fr-l{list-style:none;margin:10px 0 0;padding:0}
+.fr-l li{padding:8px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.35}
+.fr-l li:first-child{border-top:0}
+.fr-l li>b{display:block;font-size:14px;color:var(--ink)}.fr-l span b{color:var(--ink)}
+.fr-col .k,.lv-col .k,.sib-side .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
+.fr-l span{color:var(--mute)}
+.fr-mid{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.fr-ai{background:var(--blue-t);border-radius:18px;padding:18px}
+.fr-row{display:flex;align-items:center;gap:8px;margin-top:10px;justify-content:center}
+.fr-row .tag{font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:10px;flex:1;text-align:center}
+.fr-row .tag.c{background:var(--paper);color:var(--ink)}
+.fr-row .tag.p{background:var(--ink);color:var(--paper)}
+.fr-row .ar{color:var(--blue);font-weight:700;font-size:18px}
+.fr-gap{font-size:13px;line-height:1.45;color:var(--ink2);background:var(--coral-t);border-radius:14px;padding:12px 14px;margin:0}
+.fr-gap b{color:var(--bad);font-size:16px}
+/* two levels */
+.lv{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.lv-col{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--soft);display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;align-content:space-between}
+.lv-col .k{grid-column:1/-1;margin-bottom:4px}
+.lv-col.lead{background:#0B1A2E;border-color:#0B1A2E}
+.lv-col.lead .k{color:#9FB6FF}.lv-col.lead b{color:#fff}.lv-col.lead p{color:#C7D0DD}
+.lv-i{padding:9px 0;border-top:1px solid var(--line)}
+.lv-col.lead .lv-i{border-top-color:rgba(255,255,255,.14)}
+.lv-i>b{font-size:14px;display:block}
+.lv-i p{font-size:12.5px;line-height:1.42;margin:3px 0 0;color:var(--ink2)}
+@media (max-width:820px){
+ .scw,.sib,.fr,.lv{grid-template-columns:1fr!important}
+ .sib-cards{grid-template-columns:1fr!important}
+ .lv-col{grid-template-columns:1fr!important}
+ .sc-side .num{font-size:28px}
+}
+/* ===== USDP deck ===== */
+.lcs{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.lc{border:1px solid var(--line);border-radius:20px;padding:22px 24px;background:var(--soft);display:flex;flex-direction:column;gap:14px}
+.lc.cos{background:var(--paper);border-color:var(--coral)}
+.lc h3{font-family:var(--display);font-size:22px;font-weight:600}
+.lc .tag2{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.lc-s{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.lc-s .num{font-size:40px;line-height:1}
+.lc-s p{font-size:12.5px;color:var(--ink2);margin-top:4px}
+.lc .h2hbar{margin-top:0}
+.h2hbar{display:flex;height:34px;border-radius:10px;overflow:hidden;font-size:13px;font-weight:700;color:#fff}
+.h2hbar span{display:flex;align-items:center;padding:0 10px;white-space:nowrap;min-width:0;overflow:hidden}
+.lc .val{display:flex;align-items:baseline;gap:8px}
+.lc .val .num{font-size:30px;color:var(--good)}
+.q4{display:grid;grid-template-columns:1.35fr 1fr;gap:26px;align-items:start}
+.q4r{display:grid;grid-template-columns:230px 1fr;gap:6px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.q4r .q{font-weight:600;font-size:15px}.q4r .q small{display:block;font-weight:500;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.q4b{display:grid;grid-template-columns:70px 1fr 44px;gap:8px;align-items:center;font-size:12px;color:var(--mute)}
+.q4b i{display:block;height:12px;border-radius:6px;background:var(--line);position:relative;overflow:hidden}
+.q4b i b{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.q4b .v{font-family:var(--display);font-weight:700;color:var(--ink);font-size:15px;text-align:right}
+.q4-side{display:flex;flex-direction:column;gap:12px}
+.engr{display:grid;grid-template-columns:90px 1fr 1fr;gap:6px 10px;align-items:center;font-size:13px;margin-top:8px}
+.engr .h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.engr .c{border-radius:8px;padding:6px 8px;font-family:var(--display);font-weight:700;text-align:center}
+.bc{display:grid;grid-template-columns:1fr 1.3fr;gap:28px;align-items:start}
+.bcq{display:flex;gap:14px;align-items:flex-end;height:280px;margin-top:14px}
+.bcq .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;height:100%}
+.bcq .bar{width:100%;border-radius:10px 10px 4px 4px;background:var(--good);display:flex;align-items:flex-start;justify-content:center;color:#fff;font-family:var(--display);font-weight:700;font-size:22px;padding-top:8px;min-height:40px}
+.bcq .bar.hot{background:var(--bad)}
+.bcq p{font-size:12px;color:var(--mute);text-align:center;line-height:1.35}.bcq p b{color:var(--ink);display:block;font-size:13px}
+#bc-t td:nth-child(4){font-size:12.5px;color:var(--ink2)}
+.zero{color:var(--bad);font-weight:700}
+.riv2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.rv{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.rvr{display:grid;grid-template-columns:1fr 160px 34px;gap:12px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 14px}
+.rvr b{font-size:14px;display:block}.rvr .small{font-size:12px}
+.rvr .tr{height:9px;background:var(--line);border-radius:5px;overflow:hidden}.rvr .tr i{display:block;height:100%;background:var(--coral);border-radius:5px}
+.rvr .n{font-family:var(--display);font-weight:700;text-align:right}
+.nm{display:grid;grid-template-columns:1fr 1.25fr;gap:26px;align-items:start}
+.peo-r{display:grid;grid-template-columns:1fr 90px 120px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.peo-r b{font-size:14.5px}.peo-r .small{display:block}
+.peo-r .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.peo-r .bar i{display:block;height:100%;border-radius:6px}
+.peo-r .n{font-family:var(--display);font-weight:700;font-size:20px;text-align:right}
+#lg-t td{font-size:13px;padding:6px 8px}
+.pctc{display:inline-block;min-width:44px;text-align:center;border-radius:7px;padding:2px 6px;font-weight:700}
+.rp{display:grid;grid-template-columns:1.3fr 1fr;gap:26px;align-items:start}
+.tpr{display:grid;grid-template-columns:170px 1fr 70px;gap:10px;align-items:center;font-size:13.5px;padding:5px 0}
+.tpr i{display:block;height:12px;border-radius:6px;background:var(--blue)}
+.tpr.cos i{background:var(--coral)}
+.tpr .n{text-align:right;font-family:var(--display);font-weight:700}
+.rp-side,.ws-side{display:flex;flex-direction:column;gap:12px}
+.big2{font-size:40px;line-height:1.05;margin:6px 0}
+.ws{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}
+#ws{width:100%;height:auto;display:block;margin-top:8px}
+#ws .gl{stroke:var(--line)}#ws .ax{font-size:11px;fill:var(--mute)}
+#ws .l1{fill:none;stroke:var(--blue);stroke-width:2.5}#ws .l2{fill:none;stroke:var(--coral);stroke-width:2.5;stroke-dasharray:6 4}
+#ws .lb{font-size:12px;font-weight:700}
+.sib2{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.sib-r{display:flex;flex-direction:column;gap:14px}
+.sib-stat{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:14px;color:var(--ink2)}
+.sib-stat .num{font-size:34px;color:var(--ink);min-width:52px}
+.wl2{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+.wmid{font-size:28px;margin:4px 0;color:var(--good)}
+.wl2 input{width:100%;margin-top:6px}
+.lvk{font-weight:700}
+.lv-col{align-content:start!important}
+@media (max-width:820px){
+ .lcs,.q4,.bc,.riv2,.nm,.rp,.ws,.sib2,.wl2{grid-template-columns:1fr!important}
+ .lc-s{grid-template-columns:1fr 1fr 1fr}.lc-s .num{font-size:28px}
+ .q4r{grid-template-columns:1fr}.rvr{grid-template-columns:1fr 80px 30px}
+ .bcq{height:200px}.tpr{grid-template-columns:120px 1fr 50px}
+}
+#om{width:100%;height:auto;display:block;overflow:visible}
+#om .gl{stroke:var(--line);stroke-width:1}
+#om .zl{stroke:var(--mute);stroke-width:1.2;stroke-dasharray:4 4}
+#om .ax{font-size:11px;fill:var(--mute)}
+#om .at{font-size:12px;font-weight:600;fill:var(--ink2)}
+#om .qz{fill:var(--coral-t);opacity:.55}
+#om .ql{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;fill:var(--mute)}
+#om .ql.hot{fill:var(--coral)}
+#om .pt{stroke:var(--paper);stroke-width:2;cursor:pointer;transition:opacity .2s}
+#om .pt.lead{fill:var(--good)}#om .pt.tie{fill:var(--warn)}#om .pt.trail{fill:var(--bad)}
+#om .pt:hover,#om .pt.on{stroke:var(--ink);stroke-width:2.5}
+#om .dl{font-size:11px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px;pointer-events:none}
+#om .dll{stroke:var(--mute);stroke-width:1;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+<section class="slide" data-t="Title">
+  <svg class="hero-bg" viewBox="0 0 620 620" aria-hidden="true"><circle cx="310" cy="310" r="300"/><circle cx="310" cy="310" r="220"/><circle cx="310" cy="310" r="140"/><circle cx="310" cy="310" r="60"/>
+  <circle class="ping" cx="310" cy="310" r="4"/><circle class="ping" cx="190" cy="250" r="4" style="animation-delay:.8s"/><circle class="ping" cx="420" cy="380" r="4" style="animation-delay:1.6s"/><circle class="ping" cx="360" cy="170" r="4" style="animation-delay:2.4s"/></svg>
+  <div class="lockup"><span class="mark">AI</span>Local AI Registry <span class="x">×</span> U.S. Dermatology Partners</div>
+  <div class="title-wrap">
+    <div>
+      <p class="eyebrow">Partnership conversation · December 2026</p>
+      <h1 class="h1">USDP is already AI's dermatologist.<br><span class="g">Next: its cosmetic practice and its biggest cities.</span></h1>
+      <p class="lede">What we found across all 146 USDP locations in 122 cities, for both medical dermatology and cash-pay cosmetic care, measured against local competitors.</p>
+    </div>
+    <div class="who">
+      <div><b>U.S. Dermatology Partners</b><span>Leadership and marketing</span></div>
+      <div><b>Steve Lee &amp; Aneesh Patel</b><span>CEO · Chief Growth Officer · Local AI Registry</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>Confidential. Prepared for USDP.</span><span>← → to move · M for menu</span></div>
+</section>
+
+<section class="slide chapter" data-t="Chapter 1 · Two front doors" data-ch="1">
+  <div class="ch-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="ch-num">01</p>
+  <p class="eyebrow">Chapter one</p>
+  <h2 class="ch-title">Two front doors</h2>
+  <p class="ch-hook">Patients ask AI for a dermatologist,<br>or for a <span class="hl">treatment</span>. USDP answers one of them.</p>
+  <div class="foot"><span>Where patients now start</span><span></span></div>
+</section>
+
+<section class="slide" data-t="Same city, two questions">
+  <p class="eyebrow">Same city, two questions</p>
+  <h2 class="h2">In Dallas, AI sends a skin patient to USDP. <span class="g">It sends a Botox patient to a med spa.</span></h2>
+  <div class="body worlds">
+    <div class="phone ani">
+      <div class="ph-top"><span class="dot-l"></span>ChatGPT · Dallas, TX</div>
+      <div class="msg me">dermatologist Dallas TX</div>
+      <div class="typing"><i></i><i></i><i></i></div>
+      <div class="msg ai">
+        <p class="ai-h">Places it recommended</p>
+        <div class="chips"><span class="chip">Dermatology Specialists of Dallas</span><span class="chip">Dr. Brigitte Sallee</span><span class="chip">Dallas Derm Center</span><span class="chip">Samuel E. Steinmetz, MD</span><span class="chip win">U.S. Dermatology Partners Dallas Uptown ✓</span><span class="chip">Bare Dermatology</span></div>
+      </div>
+      <p class="ph-foot good">USDP is in the answer and in Google's map pack. Medical searches name USDP in <b id="tw-med">76%</b> of AI answers across all 122 cities.</p>
+    </div>
+    <div class="vs-mark ani">vs</div>
+    <div class="phone ani">
+      <div class="ph-top"><span class="dot-l bad"></span>ChatGPT · Dallas, TX</div>
+      <div class="msg me">botox Dallas TX</div>
+      <div class="typing"><i></i><i></i><i></i></div>
+      <div class="msg ai">
+        <p class="ai-h">Places it recommended</p>
+        <div class="chips"><span class="chip">LaserAway Dallas</span><span class="chip">Lily Aesthetics &amp; Wellness</span><span class="chip">Just Injected</span><span class="chip">Skyn Lab Med Spa</span><span class="chip">D'Allure Medspa</span><span class="chip miss">USDP ✗ not mentioned</span></div>
+      </div>
+      <p class="ph-foot bad">Google's map pack: three med spas. Across all 122 cities, "botox [city]" names USDP in only <b id="tw-btx">21%</b> of AI answers.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Real ChatGPT answers from the portfolio scan, Dec 2 2026 (business names as listed in the answer, not in rank order).</span><span></span></div>
+</section>
+
+<section class="slide" data-t="How USDP is built">
+  <p class="eyebrow">How USDP is built</p>
+  <h2 class="h2">Corporate runs the marketing engine. Physicians run the care. <span class="g">That makes AI visibility a portfolio decision, not 146 local ones.</span></h2>
+  <div class="body fr">
+    <div class="fr-col ani">
+      <p class="k">USDP corporate handles</p>
+      <ul class="fr-l">
+        <li><b>Marketing &amp; community outreach</b><span>"tailored to your market"</span></li>
+        <li><b>Website &amp; brand</b><span>usdermatologypartners.com, 146 location pages</span></li>
+        <li><b>Scheduling &amp; patient growth</b><span>online booking, call handling</span></li>
+        <li><b>Payer contracting &amp; billing</b><span>revenue cycle, in-house</span></li>
+        <li><b>Analytics, IT, HR, recruiting</b><span>including new openings and partnerships</span></li>
+      </ul>
+    </div>
+    <div class="fr-mid ani">
+      <div class="fr-ai">
+        <p class="k" style="color:var(--blue)">What AI reads</p>
+        <div class="fr-row"><span class="tag c">Site, schema, location pages</span><span class="ar">←</span></div>
+        <div class="fr-row"><span class="tag c">Google profiles, names, prices</span><span class="ar">←</span></div>
+        <div class="fr-row"><span class="tag c">Press, guides, directories</span><span class="ar">←</span></div>
+        <div class="fr-row"><span class="ar">→</span><span class="tag p">Reviews, providers, procedures</span></div>
+      </div>
+      <p class="fr-gap" style="background:var(--good-t)"><b style="color:var(--good)" id="fr-ph">139 of 139</b> Google profiles carry the same phone as the USDP site. The central data discipline already works.</p>
+    </div>
+    <div class="fr-col ani">
+      <p class="k">Each clinic keeps</p>
+      <ul class="fr-l">
+        <li><b>Clinical autonomy</b><span>"you retain clinical autonomy"</span></li>
+        <li><b>Its physicians and providers</b><span>the names patients search</span></li>
+        <li><b>Its reputation</b><span><b id="fr-rv">164,028</b> Google reviews, <b id="fr-rt">4.87</b>★ average</span></li>
+        <li><b>Its procedures</b><span>Mohs, skin checks, cosmetic menu</span></li>
+        <li><b>Some legacy names</b><span>Apex, Beatrice Keller, Southwest Skin, CALM…</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>USDP's model as described on usdermatologypartners.com (Partnerships, About), Dec 2 2026. To confirm in the room: who owns Google profiles, cosmetic pricing and location pages today?</span><span></span></div>
+</section>
+
+<section class="slide chapter" data-t="Chapter 2 · The scoreboard" data-ch="2">
+  <div class="ch-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="ch-num">02</p>
+  <p class="eyebrow">Chapter two</p>
+  <h2 class="ch-title">The scoreboard</h2>
+  <p class="ch-hook">146 locations, 122 cities, 4 AI tools.<br>USDP already leads <span class="hl"><span data-count="89">89</span> local markets.</span></p>
+  <div class="foot"><span>Against local competitors</span><span></span></div>
+</section>
+
+<section class="slide" data-t="Two businesses, two scoreboards">
+  <p class="eyebrow">Two businesses, two scoreboards</p>
+  <h2 class="h2">Medical dermatology: USDP leads <span id="ln-ml">93</span> markets. <span class="g">Cosmetic: it trails in <span id="ln-ct">75</span>, the growth lane.</span></h2>
+  <div class="body lcs" id="ln-cards"></div>
+  <div class="foot"><span>Lead = AI tools and Google's map pack named the USDP location more often than its most-named local competitor for that line's searches (2 searches × ChatGPT, Gemini, Claude, Perplexity + Google). Value: searches × 2.3% × $510 medical patient-year / $527 cosmetic visit.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="The four questions">
+  <p class="eyebrow">The four questions patients ask</p>
+  <h2 class="h2">Ask AI for a dermatologist and it names USDP 4 times in 5. <span class="g">Ask for Botox and it names USDP 1 time in 5.</span></h2>
+  <div class="body q4">
+    <div class="q4-chart ani" id="q4"></div>
+    <div class="q4-side">
+      <div class="card ani"><p class="k">By AI tool</p><div id="engs"></div><p class="small" style="margin-top:8px">Share of answers naming the USDP location, per line. ChatGPT, the most used, is the weakest on cosmetic.</p></div>
+      <div class="card ani" style="background:var(--blue-t);border-color:transparent"><p class="k" style="color:var(--blue)">The tell</p><p style="margin-top:6px">"Best <b>cosmetic dermatologist</b>" still names USDP <b id="q4-cd">69%</b> of the time. The word "dermatologist" carries USDP. The treatment name doesn't, yet.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Searches run from each of the 122 cities, Dec 2 2026. Bars: share of AI answers (ChatGPT, Gemini, Claude, Perplexity) and of Google map packs that include the USDP location.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="The big-city prize">
+  <p class="eyebrow">The big-city prize</p>
+  <h2 class="h2">USDP wins the small towns. <span class="g">The 7 biggest markets, worth <span id="bc-w">$835,000</span> a month, are still open.</span></h2>
+  <div class="body bc">
+    <div class="ani"><p class="lab">Locations grouped by local search value · share leading their local rival</p><div class="bcq" id="bcq"></div></div>
+    <div class="ani"><table class="t" id="bc-t"><thead><tr><th>Market</th><th class="r">Locations</th><th class="r">Led</th><th>Leader today</th><th class="r">Value/mo</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div class="foot"><span>Value: medical and cosmetic searches in the city × 2.3% × $510 / $527; shared cities split between USDP locations. Leader today: the competitor AI and Google name most for that location.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="The opportunity map">
+  <p class="eyebrow">The opportunity map · all 146 locations</p>
+  <h2 class="h2"><span id="om-n">46</span> locations already lead on medical care <span class="g">and still trail a med spa or rival on cosmetic.</span></h2>
+  <div class="body scw">
+    <div class="scc">
+      <div class="sc-tabs"><div class="sc-leg" style="margin-left:0"><span><i class="lg lead"></i>USDP brand</span><span><i class="lg tie"></i>Legacy brand</span><span class="small">Size = value of local searches · hover for detail</span></div></div>
+      <div class="sc-box"><svg id="om" viewBox="0 0 820 372" role="img" aria-label="Scatter plot: each USDP location's medical lead or deficit against its cosmetic lead or deficit"></svg><div class="sc-tip" id="om-tip" hidden></div></div>
+    </div>
+    <div class="sc-side" id="om-side"></div>
+  </div>
+  <div class="foot"><span>Each mark is one location. X: medical mentions minus the top local medical rival; Y: cosmetic mentions minus the top local cosmetic rival (AI answers + Google map packs). Points are nudged slightly so overlapping locations stay visible.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="The competitors to beat">
+  <p class="eyebrow">The competitors to beat</p>
+  <h2 class="h2">Each side of the business has its own rivals. <span class="g">On cosmetic, USDP loses to practices that sell aesthetics harder.</span></h2>
+  <div class="body riv2">
+    <div class="ani"><p class="lab">Medical: most often ahead of USDP</p><div class="rv" id="rv-med"></div></div>
+    <div class="ani"><p class="lab">Cosmetic: most often ahead of USDP</p><div class="rv" id="rv-cos"></div></div>
+  </div>
+  <div class="foot"><span>Mentions across the AI answers and Google map packs where the competitor leads a USDP location, counted once per city. Other USDP locations and brands are not counted as competitors.</span><span></span></div>
+</section>
+
+<section class="slide chapter" data-t="Chapter 3 · What holds it back" data-ch="3">
+  <div class="ch-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="ch-num">03</p>
+  <p class="eyebrow">Chapter three</p>
+  <h2 class="ch-title">What holds it back</h2>
+  <p class="ch-hook">Four things AI reads, all of them<br><span class="hl">in USDP's own hands.</span></p>
+  <div class="foot"><span>The levers</span><span></span></div>
+</section>
+
+<section class="slide" data-t="The names AI knows">
+  <p class="eyebrow">The names AI knows</p>
+  <h2 class="h2">AI knows the USDP name. <span class="g">The practices that kept their old names get a third of the mentions, with 3× the reviews.</span></h2>
+  <div class="body nm">
+    <div class="card ani nm-peo">
+      <p class="k">Peoria, AZ · same 16 answers for all three</p>
+      <div id="peo"></div>
+      <p class="small" style="margin-top:8px">Same city, same AI answers. The two older names have 5 to 6 times the reviews and still appear less.</p>
+    </div>
+    <div class="ani"><table class="t" id="lg-t"><thead><tr><th>Kept its name</th><th class="r">Locations</th><th class="r">Reviews</th><th class="r">Medical</th><th class="r">Cosmetic</th></tr></thead><tbody></tbody></table>
+      <p class="small" style="margin-top:8px">Share of AI answers naming the location, by line. USDP-branded locations: <b id="lg-us">84% medical · 49% cosmetic</b>.</p></div>
+  </div>
+  <div class="foot"><span>In the 10 cities where a USDP-branded and a legacy-branded location share a market (and the same AI answers), the USDP name was mentioned 92 times and the legacy names 29.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="Reviews and prices">
+  <p class="eyebrow">What AI reads about USDP</p>
+  <h2 class="h2">164,000 reviews say "great dermatologist." <span class="g">Almost none say "great Botox," and no profile shows a price.</span></h2>
+  <div class="body rp">
+    <div class="ani"><p class="lab">What patients write about, all 146 Google profiles</p><div id="tp"></div></div>
+    <div class="rp-side">
+      <div class="card ani"><p class="k">Cosmetic in the reviews</p><div class="num big2"><span id="rp-cos">114</span></div><p class="small">review-topic mentions of Botox, filler, laser, injectors or facials, out of <b id="rp-all">69,767</b>. AI reads reviews to decide who does what.</p></div>
+      <div class="card ani" style="background:var(--coral-t);border-color:transparent"><p class="k" style="color:var(--coral)">Prices AI can quote</p><div class="num big2"><span id="rp-pr">0</span> of 146</div><p class="small">Google profiles show any price. When a patient asks what Botox costs nearby, AI quotes the med spas that publish one.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Google Business Profile review topics and price lists via DataForSEO, Dec 2 2026.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="The website">
+  <p class="eyebrow">The website</p>
+  <h2 class="h2">usdermatologypartners.com lost 42% of its ranking searches this year. <span class="g">62% of the links pointing at it land on dead pages.</span></h2>
+  <div class="body ws">
+    <div class="card ani"><p class="k">Searches the site ranks for, and estimated monthly visits</p><svg id="ws" viewBox="0 0 640 300" role="img" aria-label="Line chart: ranking keywords and estimated traffic, Nov 2025 to Nov 2026"></svg></div>
+    <div class="ws-side">
+      <div class="card ani"><div class="num big2" id="ws-kw">−42%</div><p class="small">ranking keywords, <span id="ws-kw2"></span></p></div>
+      <div class="card ani"><div class="num big2" id="ws-etv">−35%</div><p class="small">estimated visits since the March peak</p></div>
+      <div class="card ani" style="background:var(--coral-t);border-color:transparent"><div class="num big2" id="ws-br">16,729</div><p class="small">of <span id="ws-bl">26,837</span> backlinks point to broken pages: authority AI and Google would credit, lost on old URLs</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>DataForSEO Labs (rank overview, monthly history) and backlink index, United States, Dec 2 2026. Visits are DataForSEO estimates, not analytics.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="USDP next to USDP">
+  <p class="eyebrow">USDP next to USDP</p>
+  <h2 class="h2">Several USDP locations share the same city searches. <span class="g">In Austin, six of them split one answer, and a local rival takes it.</span></h2>
+  <div class="body sib2">
+    <div class="card ani"><p class="k">Close neighbours</p>
+      <div class="sib-stat"><span class="num" id="sb-15">48</span><span>of 146 locations have another USDP location within 15 km</span></div>
+      <div class="sib-stat"><span class="num" id="sb-x">31</span><span>of them sit next to a different USDP brand</span></div>
+      <div class="sib-stat"><span class="num">6</span><span>USDP locations in Austin; none leads its top local rival</span></div></div>
+    <div class="sib-r">
+    <div class="card ani"><p class="k">Austin, same answers for all six</p>
+      <div class="peo-r"><span><b>Revelus Dermatology</b><span class="small">top local rival</span></span><span class="bar"><i style="width:100%;background:var(--coral)"></i></span><span class="n">11</span></div>
+      <div class="peo-r"><span><b>U.S. Dermatology Partners</b><span class="small">6 locations, 9,238 Google reviews</span></span><span class="bar"><i style="width:36%;background:var(--good)"></i></span><span class="n">4</span></div>
+      <p class="small" style="margin-top:8px">Mentions across AI answers and Google map packs, 4 searches. On medical searches the leader is Pure Dermatology; on cosmetic, Revelus.</p></div>
+    <div class="card ani" style="background:var(--blue-t);border-color:transparent"><p class="k" style="color:var(--blue)">The fix is a portfolio decision</p>
+      <p style="margin-top:6px">Give each location its own lane AI can tell apart: neighborhood pages, its own providers and procedures (Mohs in one, cosmetic in another), and a clear brand. Then one city can hold two or three USDP answers instead of none.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Distances between Google listing locations. Austin: Brodie Lane, Four Points, Jollyville, Mueller, Spicewood Springs, Townsend.</span><span></span></div>
+</section>
+
+<section class="slide chapter" data-t="Chapter 4 · The prize and the path" data-ch="4">
+  <div class="ch-orbits" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p class="ch-num">04</p>
+  <p class="eyebrow">Chapter four</p>
+  <h2 class="ch-title">The prize and the path</h2>
+  <p class="ch-hook"><span class="hl">$<span data-count="1849375">1,849,375</span> a month</span><br>in local searches across all 146 locations.</p>
+  <div class="foot"><span>What it's worth, and where to start</span><span></span></div>
+</section>
+
+<section class="slide" data-t="What being AI's answer is worth">
+  <p class="eyebrow">What being AI's answer is worth</p>
+  <h2 class="h2">Being AI's answer is worth about <span id="w-h">$1,849,000</span> a month <span class="g">across both service lines.</span></h2>
+  <div class="body wgrid">
+    <div class="card" style="background:var(--paper)">
+      <p class="lab">Added revenue, all 146 locations</p>
+      <p class="num wbig"><span id="w-total">$1,849,375</span><small>/mo</small></p>
+      <div class="wl2">
+        <div><p class="lab">Medical dermatology</p><p class="num wmid" id="w-mt">$1,545,997</p><p class="small"><span id="w-mv">131,799</span> searches × 2.3% × <b id="w-mp">$510</b> a patient-year</p>
+          <input type="range" id="w-ms" min="100" max="1500" step="1" value="510" aria-label="Medical value per patient"></div>
+        <div><p class="lab">Cosmetic (cash pay)</p><p class="num wmid" id="w-ct">$303,378</p><p class="small"><span id="w-cv">25,030</span> searches × 2.3% × <b id="w-cp">$527</b> a visit</p>
+          <input type="range" id="w-cs" min="100" max="1500" step="1" value="527" aria-label="Cosmetic value per visit"></div>
+      </div>
+      <p class="small" style="margin-top:12px">Medical: $509.98 average revenue per dermatology patient per year (National Database Benchmarks, via Practical Dermatology). Cosmetic: $527 average spend per med spa visit (American Med Spa Association, 2024). Conversion: Ruler Analytics. Move the sliders to USDP's own numbers.</p>
+    </div>
+    <div>
+      <table class="t" id="w-tbl"><thead><tr><th>Market</th><th class="r">Medical</th><th class="r">Cosmetic</th><th class="r">Total/mo</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+  <div class="foot"><span class="src">Searches × 2.3% × value per patient. Medical: "dermatologist", "skin cancer screening"; cosmetic: "botox", "cosmetic dermatologist"; each + town (state level) and "near me" (city level). DataForSEO, Dec 2 2026. Shared cities split between USDP locations. Estimates, not a forecast.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="Two levels of help">
+  <p class="eyebrow">What we do, at each level</p>
+  <h2 class="h2">One program run with corporate. <span class="g">A playbook every clinic benefits from.</span></h2>
+  <div class="body lv">
+    <div class="lv-col lead ani">
+      <p class="k">With USDP corporate</p>
+      <div class="lv-i"><b>A cosmetic lane in AI</b><p>Treatment pages, price menus and profile services so "botox [city]" finds the dermatologist, not only the med spa.</p></div>
+      <div class="lv-i"><b>Site recovery</b><p>Redirects for <span class="lvk">16,729</span> broken links, schema on all 146 location pages, keywords back.</p></div>
+      <div class="lv-i"><b>Brand bridge</b><p>Tie legacy names to USDP everywhere AI looks, without forcing a rebrand.</p></div>
+      <div class="lv-i"><b>AI in the analytics stack</b><p>Weekly AI share by location, line and rival, next to the scheduling data you already run.</p></div>
+      <div class="lv-i"><b>Launch kit for new clinics</b><p>Every outreach opening and new partner practice found by AI from day one.</p></div>
+      <div class="lv-i"><b>Metro programs</b><p>Houston, Dallas, Austin, Denver, Phoenix: press, guides and directories that the AI tools cite.</p></div>
+    </div>
+    <div class="lv-col ani">
+      <p class="k">For every clinic</p>
+      <div class="lv-i"><b>Win the local head-to-head</b><p>Aimed at the one rival AI names first in that city, per line.</p></div>
+      <div class="lv-i"><b>Provider profiles</b><p>Each dermatologist, PA and NP, with the procedures they do, in a form AI can quote.</p></div>
+      <div class="lv-i"><b>Reviews that name the treatment</b><p>Post-visit asks for cosmetic patients, so reviews say "Botox" and "laser".</p></div>
+      <div class="lv-i"><b>A complete Google profile</b><p>Services, prices, photos, and listings for the 7 locations not found.</p></div>
+      <div class="lv-i"><b>Local proof</b><p>Community outreach, skin-check events and local press, written up where AI looks.</p></div>
+      <div class="lv-i"><b>A weekly scorecard</b><p>Each clinic sees its AI answers and rival, in plain English.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>Guaranteed in AI by day 90 · HIPAA BAA · month to month · works with USDP's marketing and web teams.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="Where to start: three waves">
+  <p class="eyebrow">Where to start</p>
+  <h2 class="h2">Three waves, picked by the data. <span class="g">The first one is worth $<span id="wv1w2">0</span> a month.</span></h2>
+  <div class="body waves">
+    <div class="wv one ani"><p class="wk">Wave 1 · The big cities</p><p class="num" id="wv1n">0</p><p class="wl">locations in the busiest quarter of markets where a rival leads today, medical and cosmetic</p><p class="wv-m">$<span id="wv1w">0</span>/mo at stake</p><div id="wv1x" class="wx"></div></div>
+    <div class="wv ani"><p class="wk">Wave 2 · The cosmetic lane</p><p class="num" id="wv2n">0</p><p class="wl">more locations that lead on medical but not cosmetic: the trust is there, the treatment pages aren't</p><p class="wv-m" style="color:var(--good)">$<span id="wv2w">0</span>/mo cosmetic</p><div id="wv2x" class="wx"></div></div>
+    <div class="wv three ani"><p class="wk">Wave 3 · The brand bridge</p><p class="num" id="wv3n">22</p><p class="wl">locations under legacy names, linked to USDP where AI looks</p><div id="wv3x" class="wx"></div></div>
+  </div>
+  <div class="foot"><span>From the portfolio scan. Wave 1: top quarter of locations by local search value that don't lead their market. Wave 2: other locations leading medical but not cosmetic. Wave 3: the remaining legacy-brand locations.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="Questions for you">
+  <p class="eyebrow">Help us tailor this</p>
+  <h2 class="h2">Six questions <span class="g">that shape what we propose.</span></h2>
+  <div class="body qs" id="qs"></div>
+  <div class="foot"><span>Notes typed here stay in this browser only.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="Next steps">
+  <p class="eyebrow">Next steps</p>
+  <h2 class="h2">A simple path from here.</h2>
+  <div class="body tl">
+    <div class="st2" data-n="1"><p class="when">This week</p><h3>Pick the starting markets</h3><p>Start from the waves and adjust with your answers on cosmetic priority, brands and budget.</p></div>
+    <div class="st2" data-n="2"><p class="when">Next 2 weeks</p><h3>Go deep on one metro</h3><p>Full 35-check audit for every location in one big city, medical and cosmetic, at no cost.</p></div>
+    <div class="st2" data-n="3"><p class="when">Follow-up meeting</p><h3>Agree the shape</h3><p>Partnership structure, rollout order, and how we work with corporate marketing and the web team.</p></div>
+    <div class="st2" data-n="4"><p class="when">Day 1 to 90</p><h3>Prove it</h3><p>First locations named for their treatments by day 90, reported weekly, then expand.</p></div>
+  </div>
+  <div class="card" style="margin-top:34px;display:flex;gap:24px;align-items:center;justify-content:space-between">
+    <div><p class="k">Full data</p><p style="margin-top:4px">Every location, rival and search in the <a href="portfolio/" target="_blank" rel="noopener">146-location report ↗</a></p></div>
+    <div><p class="k">Contact</p><p style="margin-top:4px"><b>Steve Lee</b> &amp; <b>Aneesh Patel</b>, Local AI Registry</p></div>
+  </div>
+  <div class="foot"><span>Thank you.</span><span></span></div>
+</section>
+
+<section class="slide divider" data-t="Back pocket" data-back>
+  <p class="eyebrow">Back pocket</p>
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+    <h2 class="h1" style="color:inherit">Ways we could partner.</h2>
+    <p class="lede">Structures to react to. No pricing here: numbers follow once we know scope, cosmetic priority and how marketing is budgeted.</p>
+  </div>
+  <div class="foot"><span>Use if the conversation goes there.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="Partnership structures" data-back>
+  <p class="eyebrow">Partnership structures <span class="pk">Back pocket</span></p>
+  <h2 class="h2">Five ways to work together. <span class="g">Which feel right?</span></h2>
+  <div class="body st" id="st"></div>
+  <div class="foot"><span>Tap a reaction on each to capture where the room lands. Saved in this browser only.</span><span></span></div>
+</section>
+
+<section class="slide" data-t="Method" data-back>
+  <p class="eyebrow">How we measured <span class="pk">Appendix</span></p>
+  <h2 class="h2">Real answers, from every city, <span class="g">for both sides of the practice.</span></h2>
+  <div class="body grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+    <div class="card"><h3>Locations</h3><p>146 locations from usdermatologypartners.com/locations, Dec 2 2026, in 122 cities across 9 states. Google Business Profile data for each via DataForSEO; 7 not found.</p></div>
+    <div class="card"><h3>Searches</h3><p>From each city: "dermatologist [city]", "skin cancer screening [city]" (medical), "botox [city]", "best cosmetic dermatologist" (cosmetic). Live Google results plus ChatGPT, Gemini, Claude and Perplexity with web search. Locations in one city share its answers.</p></div>
+    <div class="card"><h3>Scoring</h3><p>Named = the answer names the location's brand or its Google listing. Lead = more mentions than the most-named local competitor. Other USDP locations never count as competitors.</p></div>
+    <div class="card"><h3>Value</h3><p>DataForSEO Google Ads volumes × 2.3% conversion (Ruler Analytics) × $510 per medical patient-year (National Database Benchmarks via Practical Dermatology; method not published) or $527 per cosmetic visit (AmSpa 2024).</p></div>
+    <div class="card"><h3>Website</h3><p>DataForSEO Labs ranking keywords and estimated traffic, 12-month history; backlink index for broken links.</p></div>
+    <div class="card"><h3>Limits</h3><p>AI answers vary run to run; one run per search on Dec 2 2026. Estimates of value are for sizing, not a forecast.</p></div>
+  </div>
+  <div class="foot"><span>Data: DataForSEO, Dec 2 2026.</span><span></span></div>
+</section>
+
+</div></div>
+
+<div id="bar"><i></i></div>
+<div id="ctl"><button data-a="prev" aria-label="Previous slide">←</button><span id="pg">1 / 1</span><button data-a="next" aria-label="Next slide">→</button><button data-a="menu" aria-label="All slides">☰</button><button data-a="theme" aria-label="Switch light or dark">◐</button></div>
+<div id="menu" role="dialog" aria-label="All slides"><div class="in"><h2>Meeting</h2><ol id="m-core"></ol><h2>Back pocket</h2><ol id="m-back"></ol>
+<p class="keys"><kbd>←</kbd> <kbd>→</kbd> move · <kbd>M</kbd> this menu · <kbd>B</kbd> jump to back pocket · <kbd>F</kbd> full screen · <kbd>Esc</kbd> close</p></div></div>
+
+<script>
+(function(){
+function $(s,r){return (r||document).querySelector(s)||{innerHTML:'',textContent:'',style:{},value:'',dataset:{},addEventListener:function(){},querySelector:function(){return null},querySelectorAll:function(){return []},insertAdjacentHTML:function(){}}}
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function money(n){return '$'+fmt(n)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var Q=[
+ ['Scope','Do you see this for all 146 locations, or one region or metro first (Houston, Dallas, Austin)?','Tells us whether to plan a pilot, waves, or a portfolio build.'],
+ ['Cosmetic','How big a priority is growing cash-pay cosmetic, and in which markets?','Sets how much of the work goes to treatment pages, pricing and cosmetic reviews.'],
+ ['Brands','Are the legacy names (Apex, Beatrice Keller, Southwest Skin, CALM, Skin Care Center) staying, or moving to USDP over time?','Decides between a brand bridge and a rebrand plan.'],
+ ['Who runs what','Which parts of local marketing are central, regional or clinic-level? Who owns Google profiles, location pages and review requests?','Determines approvals, reporting and who we work with day to day.'],
+ ['Budget','How is marketing budgeted today: centrally, by region, or by clinic?','Decides who the agreement is with and how it is billed.'],
+ ['Growth','How many openings and new partner practices are planned for 2027?','Sizes the launch kit and acquisition audits.']
+];
+$('#qs').innerHTML=Q.map(function(q,i){var k='usdp-q'+i;return '<div class="card"><span class="n">'+(i+1)+' · '+q[0]+'</span><h3>'+esc(q[1])+'</h3><p>'+esc(q[2])+'</p><textarea data-k="'+k+'" placeholder="Notes" aria-label="Notes for question '+(i+1)+'">'+esc(store(k)||'')+'</textarea></div>'}).join('');
+document.querySelectorAll('#qs textarea').forEach(function(t){t.addEventListener('input',function(){store(t.dataset.k,t.value)})});
+var S=[
+ ['Metro pilot','One big city (all its locations, both lines) for 90 days. Prove it, then decide.','Fits if USDP wants proof before a portfolio decision.'],
+ ['Cosmetic growth program','The cosmetic lane across every location that already leads on medical care.','Fits if cash-pay growth is the priority.'],
+ ['Portfolio rollout','All 146 locations in planned waves, one contract, one dashboard.','Fits if marketing is run centrally, which it is today.'],
+ ['Platform + USDP team','We provide the system, records and tracking; USDP marketing runs local work with our playbook.','Fits if USDP wants to keep the work in-house.'],
+ ['Strategic partner','Portfolio rollout plus launch kits for new clinics, acquisition audits and co-branded research.','Fits if USDP wants a long-term AI partner, not a vendor.']
+];
+$('#st').innerHTML=S.map(function(s,i){var k='usdp-s'+i,v=store(k)||'';return '<div class="card"><span class="k">Option '+String.fromCharCode(65+i)+'</span><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p><p class="fit">'+esc(s[2])+'</p><div class="react" data-k="'+k+'">'+
+ [['y','Yes'],['m','Maybe'],['n','No']].map(function(b){return '<button class="'+b[0]+'" aria-pressed="'+(v===b[0])+'">'+b[1]+'</button>'}).join('')+'</div></div>'}).join('');
+document.querySelectorAll('.react').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var on=b.getAttribute('aria-pressed')!=='true';g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed',on);store(g.dataset.k,on?b.className:'')})});
+var U={"kpi": {"n": 146, "cities": 122, "worth": 1849375, "vol": 156826, "lead": 89, "tie": 7, "trail": 50, "ai": 60, "reviews": 164028, "rating": 4.87, "review_adv": 84, "review_cmp": 104, "any_price": 0, "phone_ok": 139, "phone_checked": 139, "notfound": 7, "nonlead_worth": 1360856}, "lines": {"medical": {"name": "Medical dermatology", "value": 510, "worth": 1545997, "vol": 131799, "ai_rate": 76, "map_rate": 59, "lead": 93, "tie": 13, "trail": 40}, "cosmetic": {"name": "Cosmetic (cash pay)", "value": 527, "worth": 303378, "vol": 25030, "ai_rate": 45, "map_rate": 37, "lead": 51, "tie": 20, "trail": 75}}, "lines_nonlead": {"medical": 1071192, "cosmetic": 259556}, "lines_close": {"medical": 23, "cosmetic": 50}, "sk": [["dermatologist [city]", "medical", 80, 66], ["skin cancer screening [city]", "medical", 72, 53], ["best cosmetic dermatologist", "cosmetic", 69, 64], ["botox [city]", "cosmetic", 21, 9]], "eng": {"medical": {"chat_gpt": 68, "gemini": 88, "claude": 69, "perplexity": 77}, "cosmetic": {"chat_gpt": 27, "gemini": 57, "claude": 49, "perplexity": 47}}, "markets": [["Houston, TX", 230744, 2, 0, 0, 0, "Elite Dermatology & Plastic Surgery", 193896, 36848], ["Dallas, TX", 129440, 2, 0, 0, 0, "Dermatology Specialists of Dallas", 105804, 23636], ["Austin, TX", 122826, 6, 0, 0, 0, "Revelus Dermatology", 94098, 28728], ["Denver, CO", 105449, 1, 0, 0, 0, "Denver Dermatology Center", 76480, 28969], ["Phoenix, AZ", 102699, 3, 0, 0, 0, "Phoenix Surgical Dermatology Group", 85863, 16836], ["Fort Worth, TX", 83756, 2, 0, 0, 0, "Warthan Dermatology", 76362, 7394], ["Tucson, AZ", 60652, 1, 0, 0, 1, "Pima Dermatology", 49501, 11151], ["Scottsdale, AZ", 50012, 2, 1, 1, 0, "Clear Dermatology & Aesthetics Center", 37770, 12242], ["Plano, TX", 49942, 2, 1, 1, 1, "Evolve Dermatology", 43518, 6424], ["Wichita, KS", 46064, 1, 0, 0, 0, "Wichita Dermatology & Aesthetics, LLC", 39882, 6182]], "markets_top10": 981584, "markets_rest": [112, 867791], "quart": [[19, 1303481], [56, 380444], [72, 134946], [95, 30504]], "brand_split": {"us_n": 124, "leg_n": 22, "us_med": 84, "us_cos": 49, "leg_med": 30, "leg_cos": 22, "us_rev": 505.0, "leg_rev": 1449.0}, "legacy": [["Beatrice Keller Clinic", 2, 6462, 4.9, 50, 31, 0, ["Goodyear", "Peoria"]], ["Apex Dermatology", 2, 5086, 4.8, 44, 25, 1, ["Denver", "Littleton"]], ["Southwest Skin Specialists", 3, 5032, 4.9, 38, 17, 1, ["Phoenix", "Scottsdale"]], ["North Valley Dermatology", 1, 4607, 4.9, 75, 25, 1, ["Peoria"]], ["Center for Advanced Dermatology", 2, 3963, 4.8, 75, 19, 1, ["Arvada", "Lakewood"]], ["Annapolis Dermatology Center", 1, 3675, 5.0, 75, 38, 0, ["Annapolis"]], ["Medical Dermatology Specialists", 1, 2488, 4.9, 12, 0, 0, ["Phoenix"]], ["Center for Aesthetic and Laser Medicine", 3, 1974, 4.5, 8, 46, 1, ["Plano", "Scottsdale", "Tyler"]], ["Skin Spectrum", 1, 844, 4.9, 12, 50, 0, ["Tucson"]], ["Skin Care Center", 4, 380, 4.9, 3, 9, 0, ["Kansas City", "Leawood", "Lee's Summit", "Overland Park"]], ["Surek Plastic Surgery", 2, 155, 4.8, 0, 0, 0, ["Leawood", "Overland Park"]]], "riv_med": [["Arizona Dermatology Specialists", 13, ["Goodyear", "Surprise"]], ["Epiphany Dermatology", 11, ["Overland Park", "Tyler"]], ["Cornerstone Dermatology & Surgery Group", 10, ["Lee's Summit"]], ["Integrated Dermatology of Fairfax", 10, ["Fairfax"]], ["Flower Mound Dermatology", 10, ["Flower Mound"]], ["Kansas City Skin & Cancer Center", 9, ["Kansas City"]], ["Bare Dermatology", 9, ["Gainesville"]], ["Northstar Dermatology", 9, ["Keller"]]], "riv_cos": [["Bare Dermatology", 12, ["Gainesville", "Granbury"]], ["Elite Dermatology & Plastic Surgery", 10, ["Houston", "Kingwood"]], ["Northstar Dermatology", 9, ["Fort Worth", "Keller"]], ["PRECISION DERMATOLOGY, PA", 9, ["Kerrville"]], ["Cutis Center for Dermatology and Aesthetics", 8, ["Alexandria"]], ["Metroplex Dermatology", 8, ["Arlington"]], ["4D Aesthetic Medicine- Medspa", 8, ["Canton"]], ["Evolve Dermatology", 8, ["Forney"]]], "riv_all": [["Epiphany Dermatology", 103, ["College Station", "Forney", "Georgetown", "Muskogee"]], ["Preferred Dermatology", 47, ["Forney", "Greenville", "Sherman", "Sulphur Springs"]], ["Cornerstone Dermatology & Surgery Group", 37, ["Belton", "Harrisonville", "Lee's Summit", "Sedalia"]], ["Bare Dermatology", 30, ["Gainesville", "Granbury"]], ["Wallis Dermatology Associates", 28, ["Longview", "Marshall"]], ["ReNu Medical & Spa", 25, ["Parsons", "Pittsburg"]], ["Evolve Dermatology", 23, ["Forney", "Plano"]], ["Northstar Dermatology", 22, ["Fort Worth", "Keller"]]], "pts": [["Annapolis Dermatology Center", "Annapolis", "MD", 2, -2, 34369, 30733, 3636, "Current Dermatology and Cosmetic Center", "Current Dermatology and Cosmetic Center", 6, 3, 3675, true], ["Apex Dermatology Denver", "Denver", "CO", -6, -2, 105449, 76480, 28969, "Denver Dermatology Center", "Aesthetic Surgery & Dermatology of Cherry Creek", 1, 1, 2402, true], ["Apex Dermatology Littleton", "Littleton", "CO", 5, 0, 21302, 15484, 5818, "Clearview Dermatology - Dakota Ridge", "Dandelion Medical Aesthetics", 6, 3, 2684, true], ["Beatrice Keller Clinic Goodyear", "Goodyear", "AZ", -1, -1, 12247, 10792, 1455, "Arizona Dermatology Specialists", "The Collective Medspa", 3, 3, 2487, true], ["Beatrice Keller Dermatology Peoria", "Peoria", "AZ", -3, -3, 3104, 2498, 606, "Advanced Desert Dermatology", "Lavi Aesthetics", 5, 2, 3975, true], ["Center for Advanced Dermatology Arvada", "Arvada", "CO", 6, -1, 10749, 8446, 2303, "Clearview Dermatology Candelas Skin Cancer and Aesthetics Center", "Clearview Dermatology", 7, 2, 1349, true], ["Center for Advanced Dermatology Lakewood", "Lakewood", "CO", 0, -2, 17708, 14193, 3515, "Elevation Dermatology", "Injectables by Selena", 5, 1, 2614, true], ["Center for Aesthetic and Laser Medicine Plano", "Plano", "TX", -5, 1, 24971, 21759, 3212, "Evolve Dermatology", "MEDSPA 33", 0, 3, 41, true], ["Center for Aesthetic and Laser Medicine Scottsdale", "Scottsdale", "AZ", -4, 0, 25006, 18885, 6121, "Scottsdale Skin Boutique & Dermatology", "Clear Dermatology & Aesthetics Center", 0, 3, 384, true], ["Center for Aesthetic and Laser Medicine Tyler", "Tyler", "TX", -3, 3, 11737, 10440, 1297, "Epiphany Dermatology", "Pure Radiance Med Spa", 2, 5, 1549, true], ["Medical Dermatology Specialists Phoenix", "Phoenix", "AZ", -2, -2, 34233, 28621, 5612, "Dermatology Associates", "Suddenly Slimmer Med Spa", 1, 0, 2488, true], ["North Valley Dermatology Peoria", "Peoria", "AZ", 0, -2, 3104, 2498, 606, "Advanced Desert Dermatology", "Lavi Aesthetics", 6, 2, 4607, true], ["Plastic & Reconstructive Surgery", "Overland Park", "KS", -6, -3, 5210, 3671, 1539, "Epiphany Dermatology", "Esse Aesthetics", 0, 0, 0, true], ["Skin Care Center Leawood", "Leawood", "KS", -3, -2, 1135, 856, 279, "KMC Dermatology (Leawood)", "SOKO Aesthetics & Wellness", 1, 2, 111, true], ["Skin Care Center Lee's Summit", "Lee's Summit", "MO", -10, -3, 7813, 7449, 364, "Cornerstone Dermatology & Surgery Group", "KC Injectables Med Spa", 0, 1, 132, true], ["Skin Care Center Overland Park", "Overland Park", "KS", -6, -3, 5210, 3671, 1539, "Epiphany Dermatology", "Esse Aesthetics", 0, 0, 92, true], ["Skin Care Center Shoal Creek", "Kansas City", "MO", -9, -5, 10885, 7976, 2909, "Kansas City Skin & Cancer Center", "Kansas City Skin & Cancer Center", 0, 0, 45, true], ["Skin Spectrum", "Tucson", "AZ", -3, 1, 60652, 49501, 11151, "Specialists In Dermatology PLLC", "Dr. Sheila Farhang", 1, 4, 844, true], ["Southwest Skin Specialists Phoenix Biltmore", "Phoenix", "AZ", -3, -2, 34233, 28621, 5612, "Dermatology Associates", "Suddenly Slimmer Med Spa", 2, 1, 1230, true], ["Southwest Skin Specialists Phoenix Tatum Blvd", "Phoenix", "AZ", -3, -2, 34233, 28621, 5612, "Dermatology Associates", "Suddenly Slimmer Med Spa", 2, 1, 1731, true], ["Southwest Skin Specialists Scottsdale", "Scottsdale", "AZ", 3, -1, 25006, 18885, 6121, "Scottsdale Skin Boutique & Dermatology", "Clear Dermatology & Aesthetics Center", 5, 2, 2071, true], ["Surek Plastic Surgery", "Leawood", "KS", -4, -4, 1135, 856, 279, "KMC Dermatology (Leawood)", "SOKO Aesthetics & Wellness", 0, 0, 155, true], ["U.S. Dermatology Partners Alexandria", "Alexandria", "VA", -4, -8, 29447, 25689, 3758, "Braun Dermatology & Skin Cancer Center", "Cutis Center for Dermatology and Aesthetics", 3, 0, 59, false], ["U.S. Dermatology Partners Alva", "Alva", "OK", 7, 4, 238, 117, 121, "Share Medical Center", "Cinthias Aesthetics", 8, 7, 143, false], ["U.S. Dermatology Partners Arlington", "Arlington", "TX", -3, -5, 13791, 11730, 2061, "Arlington Center for Dermatology", "Metroplex Dermatology", 4, 2, 96, false], ["U.S. Dermatology Partners Atchison", "Atchison", "KS", 3, 3, 356, 235, 121, "Amberwell Atchison Hospital", "BeYOUthful IV Med Spa", 8, 7, 51, false], ["U.S. Dermatology Partners Athens", "Athens", "TX", 6, 3, 1063, 821, 242, "Jessica Edwards, FNP-C", "JR Skin Spa", 8, 7, 204, false], ["U.S. Dermatology Partners Austin Mueller", "Austin", "TX", -4, -4, 20471, 15683, 4788, "Pure Dermatology", "Revelus Dermatology", 3, 1, 685, false], ["U.S. Dermatology Partners Baytown", "Baytown", "TX", 0, 2, 23730, 22639, 1091, "Baytown Dermatology", "Bloom Aesthetics Med Spa", 6, 5, 1155, false], ["U.S. Dermatology Partners Belton MO", "Belton", "MO", 5, 2, 1767, 1525, 242, "Belton Regional Medical Center", "Luminare Aesthetics & Wellness", 8, 4, 11, false], ["U.S. Dermatology Partners Belton TX", "Belton", "TX", 4, 0, 5056, 4692, 364, "Baylor Scott & White Clinic – Belton", "C&D Medical Aesthetics", 7, 4, 2616, false], ["U.S. Dermatology Partners Brodie Lane", "Austin", "TX", -4, -4, 20471, 15683, 4788, "Pure Dermatology", "Revelus Dermatology", 3, 1, 2597, false], ["U.S. Dermatology Partners Canton", "Canton", "TX", 4, -4, 828, 586, 242, "CHRISTUS Trinity Clinic", "4D Aesthetic Medicine- Medspa", 7, 4, 172, false], ["U.S. Dermatology Partners Canyon Lake", "Canyon Lake", "TX", 6, 0, 3894, 3167, 727, "Elect Dermatology", "Empower Aesthetics", 8, 5, 111, false], ["U.S. Dermatology Partners Carrollton", "Carrollton", "TX", 2, -1, 12473, 11261, 1212, "Song Dermatology", "Song Dermatology", 8, 3, 1552, false], ["U.S. Dermatology Partners Cedar Park", "Cedar Park", "TX", 4, 1, 13674, 11613, 2061, "Tru-Skin Dermatology - Cedar Park", "Skin by Deep Roots", 7, 4, 3710, false], ["U.S. Dermatology Partners Centreville", "Centreville", "VA", 1, 4, 10107, 9501, 606, "Pinnacle Dermatology - Centreville", "Reston Aesthetics", 8, 6, 2727, false], ["U.S. Dermatology Partners Chesterfield North", "Chesterfield", "MO", -1, -5, 3243, 2698, 545, "Schweiger Dermatology Group - Chesterfield 201", "Synergi MedSpa", 5, 0, 0, false], ["U.S. Dermatology Partners Chesterfield West", "Chesterfield", "MO", -1, -5, 3243, 2698, 545, "Schweiger Dermatology Group - Chesterfield 201", "Synergi MedSpa", 5, 0, 0, false], ["U.S. Dermatology Partners Chillicothe", "Chillicothe", "MO", 7, 5, 1998, 1877, 121, "Cleaver Dermatology", "JEM Aesthetics Med Spa", 8, 8, 193, false], ["U.S. Dermatology Partners Clarksville", "Clarksville", "AR", 8, 3, 594, 352, 242, "Styles Angela MD", "Gazenko Surgical & Cosmetics Center", 8, 6, 154, false], ["U.S. Dermatology Partners College Station", "College Station", "TX", 2, 0, 4841, 3871, 970, "Childs Dermatology", "Skin Edit Medical Aesthetics", 7, 3, 786, false], ["U.S. Dermatology Partners Corsicana", "Corsicana", "TX", 7, 4, 5403, 5161, 242, "Dermatology Associates", "Revive Wellness Center", 8, 7, 869, false], ["U.S. Dermatology Partners Crockett", "Crockett", "TX", 5, 4, 356, 235, 121, "Destiny New, FNP-C", "Pineywoods Health & Wellness Clinic", 8, 7, 163, false], ["U.S. Dermatology Partners Cushing", "Cushing", "OK", 6, 4, 238, 117, 121, "Dr. Kristyna Iyer, MD", "Crossroads Wellness Center", 8, 7, 69, false], ["U.S. Dermatology Partners Dallas Uptown", "Dallas", "TX", -1, -5, 64720, 52902, 11818, "Dermatology Specialists of Dallas", "Dallas Center for Dermatology and Aesthetics", 3, 0, 1938, false], ["U.S. Dermatology Partners Decatur", "Decatur", "TX", 7, -2, 1302, 938, 364, "Dermatology Solutions Decatur & Skin Cancer Surgery Center", "Ideal Skin MedSpa", 8, 4, 121, false], ["U.S. Dermatology Partners Enid", "Enid", "OK", 2, 1, 6459, 6217, 242, "SSM Health Dermatology", "Blossom Beauty Bar PLLC", 8, 4, 437, false], ["U.S. Dermatology Partners Fairfax", "Fairfax", "VA", -7, -5, 24832, 22287, 2545, "Integrated Dermatology of Fairfax", "Integrated Dermatology of Fairfax", 3, 0, 1280, false], ["U.S. Dermatology Partners Flower Mound", "Flower Mound", "TX", -1, -2, 15441, 13138, 2303, "Flower Mound Dermatology", "Flower Mound Dermatology", 7, 3, 1237, false], ["U.S. Dermatology Partners Forney", "Forney", "TX", 2, -5, 12919, 12434, 485, "Preferred Dermatology", "Evolve Dermatology", 8, 3, 508, false], ["U.S. Dermatology Partners Fort Worth Cultural District", "Fort Worth", "TX", 0, -1, 41878, 38181, 3697, "Warthan Dermatology", "Northstar Dermatology", 4, 2, 1248, false], ["U.S. Dermatology Partners Four Points", "Austin", "TX", -4, -4, 20471, 15683, 4788, "Pure Dermatology", "Revelus Dermatology", 3, 1, 917, false], ["U.S. Dermatology Partners Frederick", "Frederick", "MD", 2, -6, 28121, 25454, 2667, "Frederick Dermatology Associates", "The Cosmetic & Skin Surgery Center", 7, 0, 955, false], ["U.S. Dermatology Partners Fredericksburg TX", "Fredericksburg", "TX", 1, 0, 1786, 938, 848, "Clear Creek Dermatology", "Clear Creek Dermatology", 6, 5, 632, false], ["U.S. Dermatology Partners Fredericksburg VA", "Fredericksburg", "VA", -2, -5, 9197, 7742, 1455, "Mary Washington Dermatology", "Mary Washington Dermatology", 6, 1, 0, false], ["U.S. Dermatology Partners Gainesville", "Gainesville", "TX", 0, -2, 1650, 1408, 242, "Bare Dermatology", "Bare Dermatology", 7, 4, 63, false], ["U.S. Dermatology Partners Georgetown", "Georgetown", "TX", 5, -1, 14365, 12668, 1697, "Epiphany Dermatology", "Aurora Medical Spa", 8, 2, 2397, false], ["U.S. Dermatology Partners Golden", "Golden", "CO", 1, -2, 7206, 5630, 1576, "Accent Dermatology and Laser Institute", "Radiant Skin RN", 7, 3, 272, false], ["U.S. Dermatology Partners Graham", "Graham", "TX", 7, 2, 477, 235, 242, "Skin Essentials", "B. Radiant Wellness", 8, 6, 240, false], ["U.S. Dermatology Partners Granbury", "Granbury", "TX", 1, -1, 8133, 6921, 1212, "Bare Dermatology", "Bare Dermatology", 8, 3, 933, false], ["U.S. Dermatology Partners Grapevine", "Grapevine", "TX", 3, 0, 11085, 9267, 1818, "Dermatology Solutions Grapevine", "The MedSpa of DFW", 6, 3, 1943, false], ["U.S. Dermatology Partners Greenville", "Greenville", "TX", 4, -2, 3652, 3167, 485, "Preferred Dermatology", "Western Wellness & Aesthetics", 8, 2, 119, false], ["U.S. Dermatology Partners Grove", "Grove", "OK", 5, 0, 594, 352, 242, "Paige Taylor, PA-C", "Musuma Aesthetics & Wellness PLLC", 8, 5, 666, false], ["U.S. Dermatology Partners Guthrie", "Guthrie", "OK", 7, 2, 711, 469, 242, "Mercy Primary Care - Guthrie Division", "Serenity Now Spa", 8, 7, 13, false], ["U.S. Dermatology Partners Harrisonville", "Harrisonville", "MO", 4, 1, 1298, 1056, 242, "Cass Regional Medical Center", "Amazingly Ageless Medspa", 8, 6, 0, false], ["U.S. Dermatology Partners Henderson", "Henderson", "TX", 6, 1, 833, 469, 364, "UT Health Henderson Hospital", "Allure Aesthetics & Medical Spa", 8, 5, 310, false], ["U.S. Dermatology Partners Houston Clear Lake", "Houston", "TX", -2, -4, 115372, 96948, 18424, "Houston Dermatology Associates", "Elite Dermatology & Plastic Surgery", 0, 0, 2505, false], ["U.S. Dermatology Partners Idabel", "Idabel", "OK", 1, 0, 356, 235, 121, "McCurtain Memorial Hospital", "Opulence Medical Spa", 7, 6, 0, false], ["U.S. Dermatology Partners Independence", "Independence", "KS", 7, 5, 7112, 1173, 5939, "Labette Health Independence Healthcare Center", "Brio Med Spa & Wellness", 8, 7, 56, false], ["U.S. Dermatology Partners Jacksonville", "Jacksonville", "TX", 4, 0, 1068, 704, 364, "Dermatology Associates", "Landmark Aesthetics", 7, 4, 638, false], ["U.S. Dermatology Partners Jollyville", "Austin", "TX", -4, -4, 20471, 15683, 4788, "Pure Dermatology", "Revelus Dermatology", 3, 1, 1017, false], ["U.S. Dermatology Partners Joplin", "Joplin", "MO", 5, -1, 6594, 5806, 788, "Phelan Dermatology", "Derma-Tech", 8, 3, 1933, false], ["U.S. Dermatology Partners Joplin 7th St", "Joplin", "MO", 5, -1, 6594, 5806, 788, "Phelan Dermatology", "Derma-Tech", 8, 3, 994, false], ["U.S. Dermatology Partners Kaufman", "Kaufman", "TX", 7, 4, 828, 586, 242, "Davis Dermatology / Texas Melanoma Institute (Kaufman Office)", "The Pretty House", 8, 7, 69, false], ["U.S. Dermatology Partners Keller", "Keller", "TX", -2, -4, 12825, 11613, 1212, "Northstar Dermatology", "Northstar Dermatology", 5, 2, 1096, false], ["U.S. Dermatology Partners Kerrville", "Kerrville", "TX", 1, -4, 7992, 7507, 485, "PRECISION DERMATOLOGY, PA", "PRECISION DERMATOLOGY, PA", 6, 4, 1230, false], ["U.S. Dermatology Partners Kingwood", "Kingwood", "TX", 0, -2, 18615, 16070, 2545, "Elite Dermatology & Plastic Surgery", "Elite Dermatology & Plastic Surgery", 6, 3, 901, false], ["U.S. Dermatology Partners Kyle", "Kyle", "TX", 4, -1, 8469, 7742, 727, "Pure Dermatology", "Splendid Aesthetics", 8, 4, 1692, false], ["U.S. Dermatology Partners Lampasas", "Lampasas", "TX", 7, 3, 711, 469, 242, "Dermatology Associates", "Elisa Grace Medspa + Wellness", 8, 6, 119, false], ["U.S. Dermatology Partners Leawood", "Leawood", "KS", 5, 0, 1135, 856, 279, "KMC Dermatology (Leawood)", "SOKO Aesthetics & Wellness", 7, 3, 3033, false], ["U.S. Dermatology Partners Lee's Summit", "Lee's Summit", "MO", 0, 0, 7813, 7449, 364, "Cornerstone Dermatology & Surgery Group", "KC Injectables Med Spa", 8, 4, 5780, false], ["U.S. Dermatology Partners Liberty Hill", "Liberty Hill", "TX", 0, -5, 1767, 1525, 242, "Gavino Dermatology", "Gavino Dermatology", 7, 2, 0, false], ["U.S. Dermatology Partners Lindale", "Lindale", "TX", 8, 2, 707, 586, 121, "Elizabeth Wilson, PA", "Revive Aesthetics and Wellness", 8, 6, 1215, false], ["U.S. Dermatology Partners Livingston", "Livingston", "TX", 5, -3, 946, 704, 242, "Dr. G Medical Solutions", "Serenity Med Spa", 8, 4, 155, false], ["U.S. Dermatology Partners Longview", "Longview", "TX", 1, 0, 15683, 13138, 2545, "Wallis Dermatology Associates", "Wallis Dermatology Associates", 8, 4, 2604, false], ["U.S. Dermatology Partners Lufkin", "Lufkin", "TX", 3, 2, 4230, 3988, 242, "Dermatology of East Texas", "Premier Medical Spa of Lufkin", 8, 7, 1287, false], ["U.S. Dermatology Partners Marshall", "Marshall", "TX", 2, 1, 3053, 2932, 121, "Wallis Dermatology Associates", "Clarity Laser and Med Spa", 8, 6, 349, false], ["U.S. Dermatology Partners McKinney", "McKinney", "TX", -1, -4, 36606, 32727, 3879, "Dermatology Center of McKinney", "Dermatology Center of McKinney", 5, 1, 1581, false], ["U.S. Dermatology Partners Medical District", "Houston", "TX", -2, -4, 115372, 96948, 18424, "Houston Dermatology Associates", "Elite Dermatology & Plastic Surgery", 0, 0, 1542, false], ["U.S. Dermatology Partners Midlothian TX", "Midlothian", "TX", 2, -3, 2956, 2229, 727, "Prestige Dermatology of Midlothian", "Lift Medical Aesthetics", 8, 3, 0, false], ["U.S. Dermatology Partners Midlothian VA", "Midlothian", "VA", 1, 1, 6252, 5161, 1091, "James River Dermatology", "Beauty Awakened", 7, 4, 317, false], ["U.S. Dermatology Partners Mineral Wells", "Mineral Wells", "TX", 5, 4, 473, 352, 121, "Colby Koenig, FNP-C", "The Aesthetics Society", 8, 7, 96, false], ["U.S. Dermatology Partners Mount Pleasant", "Mount Pleasant", "TX", 7, 1, 1185, 821, 364, "Dermatology Center of Northeast Texas", "NEWU By Bello Medical Spa", 8, 5, 778, false], ["U.S. Dermatology Partners Muskogee", "Muskogee", "OK", 1, 0, 7871, 7507, 364, "Epiphany Dermatology", "Epiphany Dermatology", 7, 5, 179, false], ["U.S. Dermatology Partners Nacogdoches", "Nacogdoches", "TX", 5, 3, 6694, 6452, 242, "Warthan Dermatology Center", "Warthan Dermatology Center", 7, 6, 1152, false], ["U.S. Dermatology Partners North Dallas", "Dallas", "TX", -1, -5, 64720, 52902, 11818, "Dermatology Specialists of Dallas", "Dallas Center for Dermatology and Aesthetics", 3, 0, 2488, false], ["U.S. Dermatology Partners Odessa", "Odessa", "TX", 3, -1, 20133, 17830, 2303, "Texas Dermatology and Facial Plastics", "West Texas Dermatology Center", 7, 2, 306, false], ["U.S. Dermatology Partners Okeene", "Okeene", "OK", 3, 7, 238, 117, 121, "Okeene Municipal Hospital", "Okeene Municipal Hospital", 8, 7, 0, false], ["U.S. Dermatology Partners Okmulgee", "Okmulgee", "OK", 6, 6, 1177, 1056, 121, "Dr. Martha Milner Robinson, M.D.", "Okmulgee Family Dentist", 8, 8, 205, false], ["U.S. Dermatology Partners Olathe", "Olathe", "KS", 1, 0, 11077, 9501, 1576, "Johnson County Dermatology", "Radiant Med Spa", 8, 3, 382, false], ["U.S. Dermatology Partners Osage Beach", "Osage Beach", "MO", 5, 1, 2115, 1994, 121, "Forefront Dermatology", "Forefront Dermatology", 8, 4, 256, false], ["U.S. Dermatology Partners Overland Park", "Overland Park", "KS", 0, 0, 5210, 3671, 1539, "Epiphany Dermatology", "Esse Aesthetics", 4, 2, 3536, false], ["U.S. Dermatology Partners Palestine", "Palestine", "TX", 5, 2, 1302, 938, 364, "United Dermatology Associates of Palestine", "Refresh & Renew", 8, 5, 407, false], ["U.S. Dermatology Partners Paris", "Paris", "TX", 2, 0, 6823, 6217, 606, "Paris Dermatology", "Skin Deep Aesthetics", 8, 5, 945, false], ["U.S. Dermatology Partners Parsons", "Parsons", "KS", 6, 2, 711, 469, 242, "ReNu Medical & Spa", "ReNu Medical & Spa", 8, 7, 0, false], ["U.S. Dermatology Partners Pasadena", "Pasadena", "TX", 1, -3, 11300, 10088, 1212, "Bayshore Dermatology Clinic", "Southeast Dermatology", 7, 3, 186, false], ["U.S. Dermatology Partners Peoria on Thunderbird", "Peoria", "AZ", 0, -1, 3104, 2498, 606, "Advanced Desert Dermatology", "Lavi Aesthetics", 6, 4, 722, false], ["U.S. Dermatology Partners Pittsburg", "Pittsburg", "KS", 1, -1, 3053, 2932, 121, "ReNu Medical & Spa", "ReNu Medical & Spa", 7, 5, 182, false], ["U.S. Dermatology Partners Plano", "Plano", "TX", 3, -1, 24971, 21759, 3212, "Evolve Dermatology", "MEDSPA 33", 6, 1, 3375, false], ["U.S. Dermatology Partners Platte City", "Platte City", "MO", 5, -2, 711, 469, 242, "Dermatology and Skin Cancer Specialists LLC", "Absolute Aesthetics & Wellness", 7, 5, 66, false], ["U.S. Dermatology Partners Ponca City", "Ponca City", "OK", 8, 1, 2115, 1994, 121, "Deanna Cummings, PA", "Aesthetic State of Mind", 8, 7, 406, false], ["U.S. Dermatology Partners Richardson", "Richardson", "TX", 0, -3, 14001, 12668, 1333, "Arborshade Dermatology", "Premier Med Spa", 6, 2, 1152, false], ["U.S. Dermatology Partners Rockville", "Rockville", "MD", -1, -2, 19781, 17478, 2303, "Shady Grove Dermatology", "Butterfly Medical Spa", 4, 1, 4413, false], ["U.S. Dermatology Partners Russellville", "Russellville", "AR", 5, -3, 1180, 938, 242, "Pinnacle Dermatology", "Gilded Glow Aesthetics", 8, 2, 184, false], ["U.S. Dermatology Partners San Augustine", "San Augustine", "TX", 7, 4, 238, 117, 121, "Brandi Hernandez, PA-C", "Elase Med Spa", 8, 6, 0, false], ["U.S. Dermatology Partners Sedalia", "Sedalia", "MO", 5, 2, 1068, 704, 364, "Cornerstone Dermatology & Surgery Group", "Rejuvv Luxury Spa - Sedalia", 8, 4, 225, false], ["U.S. Dermatology Partners Shattuck", "Shattuck", "OK", 7, 5, 117, 117, 0, "Newman Physicians Group", "Newman Physicians Group", 8, 7, 0, false], ["U.S. Dermatology Partners Sherman", "Sherman", "TX", 2, 1, 10706, 9736, 970, "Texoma Associated Dermatologists", "Nourished MedSpa and Wellness Center", 8, 5, 2954, false], ["U.S. Dermatology Partners Shoal Creek", "Kansas City", "MO", -3, -1, 10885, 7976, 2909, "Kansas City Skin & Cancer Center", "Kansas City Skin & Cancer Center", 5, 4, 3577, false], ["U.S. Dermatology Partners Silver Spring", "Silver Spring", "MD", 3, 5, 14956, 13138, 1818, "Sapphire Dermatology", "District Laser", 6, 6, 4238, false], ["U.S. Dermatology Partners South Hulen", "Fort Worth", "TX", 0, -1, 41878, 38181, 3697, "Warthan Dermatology", "Northstar Dermatology", 4, 2, 2335, false], ["U.S. Dermatology Partners Spicewood Springs", "Austin", "TX", -4, -4, 20471, 15683, 4788, "Pure Dermatology", "Revelus Dermatology", 3, 1, 3079, false], ["U.S. Dermatology Partners St Joseph", "St. Joseph", "MO", -1, -3, 8575, 8211, 364, "Advanced Dermatology & Skin Cancer Center", "Advanced Dermatology & Skin Cancer Center", 5, 2, 435, false], ["U.S. Dermatology Partners Stephenville", "Stephenville", "TX", 3, -3, 3644, 3402, 242, "Epiphany Dermatology", "Everlasting Beauty & Wellness LLC", 8, 3, 193, false], ["U.S. Dermatology Partners Sterling", "Sterling", "VA", 1, -1, 5540, 4692, 848, "Clear Dermatology", "Clear Dermatology", 7, 3, 824, false], ["U.S. Dermatology Partners Sterling CO", "Sterling", "CO", 8, 3, 833, 469, 364, "Castle Dermatology & Laser Center", "Fresh Faced Aesthetics", 8, 6, 207, false], ["U.S. Dermatology Partners Stillwater", "Stillwater", "OK", 6, 2, 2236, 1994, 242, "Dr. Thomas Hall", "Pure Skin and Aesthetics", 8, 6, 1608, false], ["U.S. Dermatology Partners Sugar Land", "Sugar Land", "TX", -1, -3, 9607, 6334, 3273, "Sweetwater Dermatology", "Sweetwater Dermatology", 4, 2, 4039, false], ["U.S. Dermatology Partners Sulphur Springs", "Sulphur Springs", "TX", 2, 0, 2471, 2229, 242, "Preferred Dermatology", "Ellevate Aesthetics", 8, 6, 500, false], ["U.S. Dermatology Partners Surprise", "Surprise", "AZ", 0, -2, 6846, 5513, 1333, "Arizona Dermatology Specialists", "Arizona Dermatology Specialists", 6, 3, 3972, false], ["U.S. Dermatology Partners Taylor", "Taylor", "TX", 5, 3, 1532, 1290, 242, "Baylor Scott & White Clinic-Taylor", "Tori's Treatments", 8, 6, 208, false], ["U.S. Dermatology Partners Texarkana", "Texarkana", "TX", 3, -3, 2119, 1877, 242, "Epiphany Dermatology", "LoneStar Aesthetics & Wellness", 6, 2, 319, false], ["U.S. Dermatology Partners Townsend", "Austin", "TX", -4, -4, 20471, 15683, 4788, "Pure Dermatology", "Revelus Dermatology", 3, 1, 943, false], ["U.S. Dermatology Partners Tyler on Beckham", "Tyler", "TX", 4, 2, 11737, 10440, 1297, "Epiphany Dermatology", "Pure Radiance Med Spa", 7, 5, 2135, false], ["U.S. Dermatology Partners Tyler on Dominion Plaza", "Tyler", "TX", 4, 2, 11737, 10440, 1297, "Epiphany Dermatology", "Pure Radiance Med Spa", 7, 5, 4170, false], ["U.S. Dermatology Partners Waco", "Waco", "TX", 3, 0, 14177, 11026, 3151, "Epiphany Dermatology", "Revitalize SkinMD", 7, 4, 2013, false], ["U.S. Dermatology Partners Warrensburg", "Warrensburg", "MO", 3, 3, 1180, 938, 242, "Western Missouri Dermatology & Medical Aesthetics", "WMMC Dermatology & Medical Aesthetics", 7, 6, 542, false], ["U.S. Dermatology Partners Waxahachie", "Waxahachie", "TX", 3, 1, 12860, 10557, 2303, "Word Dermatology", "Revive Aesthetics & Wellness Clinic", 7, 4, 967, false], ["U.S. Dermatology Partners Weatherford", "Weatherford", "TX", 6, 1, 16129, 14311, 1818, "Epiphany Dermatology", "Radiant Aesthetics LLC", 8, 4, 2437, false], ["U.S. Dermatology Partners Weatherford, OK", "Weatherford", "OK", 7, -3, 828, 586, 242, "Custer County Health Department", "Sites Aesthetics", 8, 4, 48, false], ["U.S. Dermatology Partners Wichita", "Wichita", "KS", -4, -2, 46064, 39882, 6182, "Wichita Dermatology & Aesthetics, LLC", "Wichita Dermatology & Aesthetics, LLC", 5, 3, 282, false], ["U.S. Dermatology Partners Wichita Falls", "Wichita Falls", "TX", 3, -3, 6033, 4457, 1576, "Dermatology of North Texas", "Cosmetic Laser Center", 8, 4, 502, false], ["U.S. Dermatology Partners Winnsboro", "Winnsboro", "TX", 6, 0, 1177, 1056, 121, "June E. Beamer, MD", "Directional Wellness", 8, 5, 134, false], ["U.S. Dermatology Partners Woodward", "Woodward", "OK", 6, 1, 1177, 1056, 121, "Woodward County Health Department", "BeautyRx Oklahoma", 8, 7, 174, false], ["U.S. Dermatology Partners Wylie", "Wylie", "TX", 4, 2, 4708, 4223, 485, "Bluebonnet Dermatology", "LMC Aesthetic Medspa & Wellness", 8, 5, 421, false]], "quad": {"M+C-": 46, "M-C-": 49, "M-C+": 4, "M+C+": 47}, "mlct_n": 46, "mlct_cos": 56395, "topics": [["friendly staff", 29702], ["thoroughness", 11168], ["caring staff", 6809], ["wait time", 3975], ["efficient staff", 1907], ["bedside manner", 1617], ["kind staff", 1529], ["answering questions", 1342], ["knowledgeable doctor", 1134], ["clear explanations", 834]], "cos_topic": 114, "all_topic": 69767, "botox_mentions": 29, "site": {"kw_now": 51024, "kw_peak": 88404, "etv_now": 103685.5, "etv_peak": 158948.0, "hist": [["2025-11", 126150, 80304], ["2025-12", 141038, 81732], ["2026-01", 143632, 88404], ["2026-02", 156094, 85405], ["2026-03", 158948, 81367], ["2026-04", 147250, 66777], ["2026-05", 144877, 64068], ["2026-06", 134095, 65546], ["2026-07", 118900, 63247], ["2026-08", 114606, 62524], ["2026-09", 121065, 67291], ["2026-10", 94274, 53112], ["2026-11", 103686, 51024]], "backlinks": 26837, "broken": 16729, "ref": 3898}, "trends": [["dermatologist", "medical", 450000, -1.7], ["skin cancer screening", "medical", 6600, 7.5], ["mohs surgery", "medical", 165000, -0.4], ["eczema treatment", "medical", 246000, -36.2], ["psoriasis treatment", "medical", 201000, -35.6], ["botox", "aesthetic", 165000, -6.3], ["dermal filler", "aesthetic", 27100, -11.8], ["laser hair removal", "aesthetic", 201000, 0.9], ["chemical peel", "aesthetic", 60500, -10.8], ["microneedling", "aesthetic", 201000, 9.3]], "sis": {"radius_km": 30, "near5": 25, "near10": 32, "near15": 48, "cross10": 23, "cross15": 31}, "states": [["AR", 2, 2], ["AZ", 11, 3], ["CO", 6, 4], ["KS", 12, 5], ["MD", 4, 1], ["MO", 16, 9], ["OK", 14, 14], ["TX", 75, 49], ["VA", 6, 2]]};
+
+/* ---------- USDP deck renderers (data: U, from usdp-partnership/deck_data.py) ---------- */
+(function(){
+ function el(id){return document.getElementById(id)}
+ var K=U.kpi,LN=U.lines,M=LN.medical,C=LN.cosmetic;
+ function pc(v){return v+'%'}
+ function set(id,v){var e=el(id);if(e)e.textContent=v}
+ /* two worlds + framing */
+ set('tw-med',M.ai_rate+'%');set('tw-btx',U.sk[3][2]+'%');
+ set('fr-ph',K.phone_ok+' of '+K.phone_checked);set('fr-rv',fmt(K.reviews));set('fr-rt',K.rating);
+ /* two scoreboards */
+ set('ln-ml',M.lead);set('ln-ct',C.trail);
+ function card(x,k){var t=x.lead+x.tie+x.trail;return '<div class="lc ani'+(k==='cosmetic'?' cos':'')+'"><div><p class="tag2">'+(k==='medical'?'Reimbursed':'Cash pay')+'</p><h3>'+esc(x.name)+'</h3></div>'+
+  '<div class="lc-s"><div><span class="num">'+x.ai_rate+'%</span><p>of AI answers name the USDP location</p></div><div><span class="num">'+x.map_rate+'%</span><p>of Google map packs include it</p></div><div><span class="num">'+x.lead+'</span><p>of '+t+' locations lead their top local rival</p></div></div>'+
+  '<div class="h2hbar"><span style="flex:'+x.lead+';background:var(--good)">'+x.lead+' lead</span><span style="flex:'+x.tie+';background:var(--warn)">'+x.tie+'</span><span style="flex:'+x.trail+';background:var(--bad)">'+x.trail+' trail</span></div>'+
+  '<div class="val"><span class="num">'+money(x.worth)+'</span><span class="small">a month in local searches · '+money(U.lines_nonlead[k])+' where a rival leads · '+U.lines_close[k]+' close races</span></div></div>'}
+ if(el('ln-cards'))el('ln-cards').innerHTML=card(M,'medical')+card(C,'cosmetic');
+ /* four questions */
+ if(el('q4'))el('q4').innerHTML=U.sk.map(function(r,i){var col=r[1]==='medical'?'var(--blue)':'var(--coral)';return '<div class="q4r ani" style="--i:'+(i+2)+'"><div class="q">"'+esc(r[0])+'"<small>'+r[1]+'</small></div><div>'+
+   '<div class="q4b"><span>AI tools</span><i><b style="width:'+r[2]+'%;background:'+col+'"></b></i><span class="v">'+r[2]+'%</span></div>'+
+   '<div class="q4b"><span>Map pack</span><i><b style="width:'+r[3]+'%;background:'+col+';opacity:.55"></b></i><span class="v">'+r[3]+'%</span></div></div></div>'}).join('');
+ set('q4-cd',U.sk[2][2]+'%');
+ var EN=[['chat_gpt','ChatGPT'],['gemini','Gemini'],['claude','Claude'],['perplexity','Perplexity']];
+ function heat(v){return 'background:color-mix(in oklab,var(--good) '+Math.round(v*0.9)+'%,var(--bad-t));color:'+(v>55?'#fff':'var(--ink)')}
+ if(el('engs'))el('engs').innerHTML='<div class="engr"><span></span><span class="h">Medical</span><span class="h">Cosmetic</span>'+EN.map(function(e){return '<span>'+e[1]+'</span><span class="c" style="'+heat(U.eng.medical[e[0]])+'">'+U.eng.medical[e[0]]+'%</span><span class="c" style="'+heat(U.eng.cosmetic[e[0]])+'">'+U.eng.cosmetic[e[0]]+'%</span>'}).join('')+'</div>';
+ /* big cities */
+ var lab=['Top 25% by value','Next 25%','Next 25%','Smallest 25%'];
+ if(el('bcq'))el('bcq').innerHTML=U.quart.map(function(q,i){return '<div class="col"><div class="bar'+(i===0?' hot':'')+'" style="height:'+Math.max(14,q[0]*2.3)+'px">'+q[0]+'%</div><p><b>'+lab[i]+'</b>'+money(q[1])+'/mo</p></div>'}).join('');
+ var top7=U.markets.slice(0,7),w7=top7.reduce(function(a,m){return a+m[1]},0);set('bc-w',money(Math.round(w7/1000)*1000));
+ if(el('bc-t'))el('bc-t').querySelector('tbody').innerHTML=U.markets.slice(0,8).map(function(m){return '<tr><td>'+esc(m[0])+'</td><td class="r">'+m[2]+'</td><td class="r'+(m[3]?'':' zero')+'">'+m[3]+' of '+m[2]+'</td><td>'+esc(m[6]||'')+'</td><td class="r" style="color:var(--good);font-weight:700">'+money(m[1])+'</td></tr>'}).join('')+
+   '<tr class="tot"><td>Other '+U.markets_rest[0]+' markets</td><td></td><td></td><td></td><td class="r">'+money(U.markets_rest[1])+'</td></tr>';
+ /* competitors */
+ function rv(id,R){var mx=Math.max.apply(null,R.map(function(r){return r[1]}).concat([1]));if(el(id))el(id).innerHTML=R.slice(0,5).map(function(r,i){return '<div class="rvr ani" style="--i:'+(i+2)+'"><span><b>'+esc(r[0])+'</b><span class="small">'+esc(r[2].join(', '))+'</span></span><span class="tr"><i style="width:'+(100*r[1]/mx)+'%"></i></span><span class="n">'+r[1]+'</span></div>'}).join('')}
+ rv('rv-med',U.riv_med);rv('rv-cos',U.riv_cos);
+ /* names AI knows */
+ var PE=[['U.S. Dermatology Partners Peoria on Thunderbird',722,10,true],['North Valley Dermatology Peoria',4607,8,false],['Beatrice Keller Dermatology Peoria',3975,7,false]];
+ if(el('peo'))el('peo').innerHTML=PE.map(function(p){return '<div class="peo-r"><span><b>'+esc(p[0])+'</b><span class="small">'+fmt(p[1])+' Google reviews</span></span><span class="bar"><i style="width:'+(100*p[2]/16)+'%;background:'+(p[3]?'var(--good)':'var(--warn)')+'"></i></span><span class="n">'+p[2]+' <small class="small">of 16</small></span></div>'}).join('');
+ function tint(v){return '<span class="pctc" style="background:'+(v>=60?'var(--good-t)':v>=35?'var(--warn-t)':'var(--bad-t)')+';color:'+(v>=60?'var(--good)':v>=35?'var(--warn)':'var(--bad)')+'">'+v+'%</span>'}
+ if(el('lg-t'))el('lg-t').querySelector('tbody').innerHTML=U.legacy.slice(0,6).map(function(b){return '<tr><td><b>'+esc(b[0])+'</b><br><span class="small">'+esc(b[7].join(', '))+'</span></td><td class="r">'+b[1]+'</td><td class="r">'+fmt(b[2])+'</td><td class="r">'+tint(b[4])+'</td><td class="r">'+tint(b[5])+'</td></tr>'}).join('')+(U.legacy.length>6?'<tr><td colspan="5" class="small">+ '+U.legacy.slice(6).map(function(b){return b[0]+' ('+b[4]+'% / '+b[5]+'%)'}).join(', ')+'</td></tr>':'');
+ var BS=U.brand_split;set('lg-us',BS.us_med+'% medical · '+BS.us_cos+'% cosmetic');
+ /* reviews and prices */
+ var cw=/botox|filler|cosmetic|laser|injector|aesthetic|facial|peel/;var tmx=U.topics[0][1];
+ if(el('tp'))el('tp').innerHTML=U.topics.slice(0,9).map(function(t){return '<div class="tpr"><span>'+esc(t[0])+'</span><i style="width:'+Math.max(1,100*t[1]/tmx)+'%"></i><span class="n">'+fmt(t[1])+'</span></div>'}).join('')+
+   '<div class="tpr cos"><span><b>Botox</b> (in review text)</span><i style="width:'+Math.max(1,100*U.botox_mentions/tmx)+'%"></i><span class="n">'+U.botox_mentions+'</span></div>';
+ set('rp-cos',fmt(U.cos_topic));set('rp-all',fmt(U.all_topic));set('rp-pr',K.any_price);
+ /* website */
+ var S_=U.site,H=S_.hist;
+ if(el('ws')&&H.length){var W=640,Hh=300,ml=40,mr=40,mt=24,mb=34,pw=W-ml-mr,ph=Hh-mt-mb,n=H.length;
+  var kmax=Math.max.apply(null,H.map(function(h){return h[2]}))*1.08,emax=Math.max.apply(null,H.map(function(h){return h[1]}))*1.08;
+  var x=function(i){return ml+i*pw/(n-1)},yk=function(v){return mt+ph-(v/kmax)*ph},ye=function(v){return mt+ph-(v/emax)*ph},s='';
+  [0,.25,.5,.75,1].forEach(function(f){var y=mt+ph*(1-f);s+='<line class="gl" x1="'+ml+'" x2="'+(W-mr)+'" y1="'+y+'" y2="'+y+'"/>'});
+  H.forEach(function(h,i){if(i%2===0)s+='<text class="ax" x="'+x(i)+'" y="'+(Hh-10)+'" text-anchor="middle">'+h[0].slice(2).replace('-','/')+'</text>'});
+  s+='<path class="l1" d="'+H.map(function(h,i){return (i?'L':'M')+x(i)+','+yk(h[2])}).join(' ')+'"/>';
+  s+='<path class="l2" d="'+H.map(function(h,i){return (i?'L':'M')+x(i)+','+ye(h[1])}).join(' ')+'"/>';
+  var l=H[n-1];s+='<circle cx="'+x(n-1)+'" cy="'+yk(l[2])+'" r="5" fill="var(--blue)"/><circle cx="'+x(n-1)+'" cy="'+ye(l[1])+'" r="5" fill="var(--coral)"/>';
+  s+='<text class="lb" x="'+(ml+4)+'" y="'+(mt-8)+'" fill="var(--blue)">Ranking keywords ('+fmt(l[2])+' now)</text><text class="lb" x="'+(W-mr)+'" y="'+(mt-8)+'" fill="var(--coral)" text-anchor="end">Est. visits/mo ('+fmt(l[1])+' now)</text>';
+  el('ws').innerHTML=s}
+ set('ws-kw','−'+Math.round(100*(1-S_.kw_now/S_.kw_peak))+'%');set('ws-kw2',fmt(S_.kw_peak)+' at the January peak, '+fmt(S_.kw_now)+' in November');
+ set('ws-etv','−'+Math.round(100*(1-S_.etv_now/S_.etv_peak))+'%');set('ws-br',fmt(S_.broken));set('ws-bl',fmt(S_.backlinks));
+ /* sisters */
+ set('sb-15',U.sis.near15);set('sb-x',U.sis.cross15);
+ /* worth: two lines */
+ if(el('w-tbl')){var R=0.023,rows=U.markets.slice(0,8).map(function(m){return [m[0],m[7],m[8]]});
+  var rest=U.markets_rest;
+  function upd(){var pm=+el('w-ms').value,pcv=+el('w-cs').value,km=pm/M.value,kc=pcv/C.value,mt_=M.worth*km,ct_=C.worth*kc;
+   set('w-mp',money(pm));set('w-cp',money(pcv));set('w-mt',money(mt_));set('w-ct',money(ct_));set('w-total',money(mt_+ct_));set('w-h',money(Math.round((mt_+ct_)/1000)*1000));
+   var restW=M.worth*km+C.worth*kc;var tb='';rows.forEach(function(r){var a=r[1]*km,b=r[2]*kc;restW-=a+b;tb+='<tr><td>'+esc(r[0])+'</td><td class="r">'+money(a)+'</td><td class="r">'+money(b)+'</td><td class="r" style="color:var(--good);font-weight:700">'+money(a+b)+'</td></tr>'});
+   tb+='<tr><td>Other '+rest[0]+' markets</td><td></td><td></td><td class="r" style="color:var(--good)">'+money(restW)+'</td></tr><tr class="tot"><td>All '+K.n+' locations</td><td class="r">'+money(M.worth*km)+'</td><td class="r">'+money(C.worth*kc)+'</td><td class="r" style="color:var(--good)">'+money(mt_+ct_)+'</td></tr>';
+   el('w-tbl').querySelector('tbody').innerHTML=tb}
+  set('w-mv',fmt(M.vol));set('w-cv',fmt(C.vol));
+  el('w-ms').addEventListener('input',upd);el('w-cs').addEventListener('input',upd);upd()}
+ /* waves: pts [name,city,state,medM,cosM,worth,wMed,wCos,medRival,cosRival,medNamed,cosNamed,reviews,legacy] */
+ var P=U.pts.slice().sort(function(a,b){return b[5]-a[5]}),q=Math.floor(P.length/4);
+ var w1=P.slice(0,q).filter(function(p){return p[3]<=0||p[4]<=0});var in1={};w1.forEach(function(p){in1[p[0]]=1});
+ var w2=P.filter(function(p){return !in1[p[0]]&&p[3]>0&&p[4]<=0}),in2={};w2.forEach(function(p){in2[p[0]]=1});
+ var w3=P.filter(function(p){return p[13]&&!in1[p[0]]&&!in2[p[0]]});
+ var w1w=w1.reduce(function(a,p){return a+(p[3]<=0?p[6]:0)+(p[4]<=0?p[7]:0)},0),w2w=w2.reduce(function(a,p){return a+p[7]},0);
+ set('wv1n',w1.length);set('wv1w',fmt(w1w));set('wv1w2',fmt(w1w));set('wv2n',w2.length);set('wv2w',fmt(w2w));set('wv3n',w3.length);
+ if(el('wv1x'))el('wv1x').innerHTML=w1.slice(0,4).map(function(p){return '<span>'+esc(p[0])+' · '+money(p[5])+'/mo</span>'}).join('')+(w1.length>4?'<span>+'+(w1.length-4)+' more</span>':'');
+ if(el('wv2x'))el('wv2x').innerHTML=w2.slice(0,4).map(function(p){return '<span>'+esc(p[0])+' · cosmetic vs '+esc(p[9]||'rival')+'</span>'}).join('')+(w2.length>4?'<span>+'+(w2.length-4)+' more</span>':'');
+ if(el('wv3x'))el('wv3x').innerHTML=w3.slice(0,4).map(function(p){return '<span>'+esc(p[0])+'</span>'}).join('')+(w3.length>4?'<span>+'+(w3.length-4)+' more</span>':'');
+ /* opportunity map */
+ var svg=el('om');if(svg){var Wd=820,Hd=372,ml2=56,mr2=14,mt2=10,mb2=42,pw2=Wd-ml2-mr2,ph2=Hd-mt2-mb2,tip=el('om-tip');
+  var xs=U.pts.map(function(p){return p[3]}),ys=U.pts.map(function(p){return p[4]});
+  var xd=[Math.min.apply(null,xs)-1,Math.max.apply(null,xs)+1],yd=[Math.min.apply(null,ys)-1,Math.max.apply(null,ys)+1];
+  var sx=function(v){return ml2+(v-xd[0])/(xd[1]-xd[0])*pw2},sy=function(v){return mt2+(1-(v-yd[0])/(yd[1]-yd[0]))*ph2};
+  var wmax=Math.max.apply(null,U.pts.map(function(p){return p[5]})),rr=function(p){return 4+10*Math.sqrt(p[5]/wmax)};
+  var h='<rect class="qz" x="'+sx(0)+'" y="'+sy(0)+'" width="'+(ml2+pw2-sx(0))+'" height="'+(mt2+ph2-sy(0))+'" rx="6"/>';
+  for(var t=Math.ceil(xd[0]/4)*4;t<=xd[1];t+=4){h+='<line class="gl" x1="'+sx(t)+'" x2="'+sx(t)+'" y1="'+mt2+'" y2="'+(mt2+ph2)+'"/><text class="ax" x="'+sx(t)+'" y="'+(mt2+ph2+16)+'" text-anchor="middle">'+(t>0?'+':'')+t+'</text>'}
+  for(t=Math.ceil(yd[0]/4)*4;t<=yd[1];t+=4){h+='<line class="gl" x1="'+ml2+'" x2="'+(ml2+pw2)+'" y1="'+sy(t)+'" y2="'+sy(t)+'"/><text class="ax" x="'+(ml2-8)+'" y="'+(sy(t)+4)+'" text-anchor="end">'+(t>0?'+':'')+t+'</text>'}
+  h+='<line class="zl" x1="'+sx(0)+'" x2="'+sx(0)+'" y1="'+mt2+'" y2="'+(mt2+ph2)+'"/><line class="zl" x1="'+ml2+'" x2="'+(ml2+pw2)+'" y1="'+sy(0)+'" y2="'+sy(0)+'"/>';
+  h+='<text class="at" x="'+(ml2+pw2/2)+'" y="'+(Hd-6)+'" text-anchor="middle">Medical: mentions vs the top local rival</text><text class="at" transform="translate(14,'+(mt2+ph2/2)+') rotate(-90)" text-anchor="middle">Cosmetic: mentions vs the top local rival</text>';
+  h+='<text class="ql hot" x="'+(ml2+pw2-8)+'" y="'+(mt2+ph2-8)+'" text-anchor="end">Medical leader, cosmetic trails</text><text class="ql" x="'+(ml2+pw2-8)+'" y="'+(mt2+16)+'" text-anchor="end">Leads both</text><text class="ql" x="'+(ml2+8)+'" y="'+(mt2+ph2-8)+'">Build both</text><text class="ql" x="'+(ml2+8)+'" y="'+(mt2+16)+'">Cosmetic first</text>';
+  var ord=U.pts.map(function(p,i){return [p,i]}).sort(function(a,b){return b[0][5]-a[0][5]});
+  ord.forEach(function(o){var p=o[0],i=o[1],jx=((i*37)%9-4)*.09,jy=((i*53)%9-4)*.09;h+='<circle class="pt '+(p[13]?'tie':'lead')+'" data-i="'+i+'" cx="'+sx(p[3]+jx)+'" cy="'+sy(p[4]+jy)+'" r="'+rr(p)+'" style="fill-opacity:.85"/>'});
+  svg.innerHTML=h;
+  svg.querySelectorAll('.pt').forEach(function(n){function show(){var p=U.pts[+n.dataset.i],bb=n.getBoundingClientRect(),box=svg.parentNode.getBoundingClientRect();
+    tip.innerHTML='<b>'+esc(p[0])+'</b>'+esc(p[1])+', '+p[2]+'<br>Medical: '+(p[3]>0?'+':'')+p[3]+' vs '+esc(p[8]||'rivals')+'<br>Cosmetic: '+(p[4]>0?'+':'')+p[4]+' vs '+esc(p[9]||'rivals')+'<br>'+fmt(p[12])+' reviews · '+money(p[5])+'/mo';
+    tip.hidden=false;var x=bb.left-box.left+bb.width/2,y=bb.top-box.top;tip.style.left=Math.min(Math.max(x-125,0),box.width-250)+'px';tip.style.top=Math.max(y-tip.offsetHeight-10,0)+'px'}
+   n.addEventListener('mouseenter',show);n.addEventListener('click',show);n.addEventListener('mouseleave',function(){tip.hidden=true})});
+  var Q=U.quad,ml_=U.pts.filter(function(p){return p[3]>0&&p[4]<=0}).sort(function(a,b){return b[7]-a[7]});set('om-n',ml_.length);
+  el('om-side').innerHTML='<div class="card" style="background:var(--coral-t);border-color:transparent"><p class="k" style="color:var(--coral)">Medical leader, cosmetic trails</p><div class="num">'+ml_.length+'</div><p class="small">locations where patients already trust USDP for skin care but AI sends cosmetic patients elsewhere</p><div class="num" style="font-size:24px;margin-top:10px;color:var(--good)">'+money(ml_.reduce(function(a,p){return a+p[7]},0))+'<small style="font-size:13px;color:var(--mute)">/mo</small></div><p class="small">in cosmetic searches at stake</p></div>'+
+   '<div class="card"><p class="k">The rest of the map</p><div class="ex"><b>'+(Q['M+C+']||0)+'</b> lead both · <b>'+(Q['M-C-']||0)+'</b> trail on both, mostly the big metros · <b>'+(Q['M-C+']||0)+'</b> lead cosmetic only.<br><br>Biggest cosmetic gaps: '+ml_.slice(0,3).map(function(p){return '<b>'+esc(p[0])+'</b> (vs '+esc(p[9]||'a rival')+')'}).join(', ')+'.</div></div>'}
+})();
+
+/* auto-stagger entrances */
+document.querySelectorAll('.slide:not(.chapter)').forEach(function(sl){
+  var k=0;sl.querySelectorAll('.eyebrow,.h2,.lede,.body > .card,.body > div > .card,.grid > .card,.pat > .card,.qs > .card,.st > .card,.tl > .st2,.sbr,table.hm tbody tr,table.mx tbody tr,svg.dg:not(.ani),#w-tbl,.wgrid > .card,.title-wrap > div,.who > div').forEach(function(e){if(!e.classList.contains('ani')){e.classList.add('ani')}e.style.setProperty('--i',k++)});
+  sl.querySelectorAll('.ani').forEach(function(e){if(!e.style.getPropertyValue('--i'))e.style.setProperty('--i',k++)});
+});
+/* count-ups */
+function countUp(sl){sl.querySelectorAll('[data-count]').forEach(function(e){var to=+e.dataset.count,t0=null,d=1400;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){e.textContent=to.toLocaleString('en-US');return}
+  function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/d),v=to*(1-Math.pow(1-p,3));e.textContent=Math.round(v).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)}
+  e.textContent='0';setTimeout(function(){requestAnimationFrame(f)},350)})}
+/* chapter tags in footers */
+(function(){var ch=0,names={1:'Two front doors',2:'The scoreboard',3:'What holds it back',4:'The prize and the path'};
+  document.querySelectorAll('.slide').forEach(function(sl){if(sl.dataset.ch)ch=+sl.dataset.ch;if(sl.hasAttribute('data-back'))ch=0;
+    var sp=sl.querySelector('.foot span:last-child');if(!sp||!ch||sl.classList.contains('chapter'))return;
+    sp.innerHTML='<span class="chtag"><b>'+ch+'</b>'+names[ch]+'<span class="chdots">'+[1,2,3,4].map(function(n){return '<i'+(n<=ch?' class="on"':'')+'></i>'}).join('')+'</span></span>'})})();
+document.querySelectorAll('[data-count]').forEach(function(e){e.textContent=(+e.dataset.count).toLocaleString('en-US')});
+
+/* ---------- deck engine ---------- */
+var slides=[].slice.call(document.querySelectorAll('.slide')),cur=0,stage=$('#stage');
+function narrow(){return matchMedia('(max-width:820px),(max-height:430px) and (max-width:960px)').matches}
+function fit(){if(narrow()){stage.style.transform='';return}var s=Math.min((innerWidth-32)/1280,(innerHeight-60)/720);stage.style.transform='scale('+s+')'}
+function go(i,push){i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('on');cur=i;slides[cur].classList.add('on');countUp(slides[cur]);
+  $('#pg').textContent=(cur+1)+' / '+slides.length;$('#bar i').style.width=((cur+1)/slides.length*100)+'%';
+  if(push!==false)history.replaceState(null,'','#'+(cur+1));}
+var core=$('#m-core'),back=$('#m-back');
+slides.forEach(function(s,i){var li=document.createElement('li');li.innerHTML='<button><b>'+(i+1)+'</b>'+esc(s.dataset.t||'')+'</button>';li.firstChild.onclick=function(){go(i);menu(false)};(s.hasAttribute('data-back')?back:core).appendChild(li)});
+function menu(on){$('#menu').classList.toggle('on',on===undefined?!$('#menu').classList.contains('on'):on)}
+function theme(){var r=document.documentElement,d=r.dataset.theme==='dark'||(!r.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);r.dataset.theme=d?'light':'dark';store('usdp-theme',r.dataset.theme)}
+var th=store('usdp-theme');if(th)document.documentElement.dataset.theme=th;
+document.addEventListener('keydown',function(e){
+  if(e.target.matches('textarea,input'))return;
+  var k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
+  else if(k==='m'||k==='M')menu();else if(k==='Escape')menu(false);
+  else if(k==='b'||k==='B')go(slides.findIndex(function(s){return s.hasAttribute('data-back')}));
+  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}
+});
+$('#ctl').addEventListener('click',function(e){var a=e.target.closest('button');if(!a)return;a=a.dataset.a;if(a==='prev')go(cur-1);if(a==='next')go(cur+1);if(a==='menu')menu();if(a==='theme')theme()});
+$('#menu').addEventListener('click',function(e){if(e.target.id==='menu')menu(false)});
+var tx=null;document.addEventListener('touchstart',function(e){if(narrow())return;tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){if(tx==null||narrow())return;var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1));tx=null});
+addEventListener('resize',fit);fit();
+var h=parseInt(location.hash.slice(1),10);go(isNaN(h)?0:h-1,false);
+})();
+</script>
+</body>
+</html>

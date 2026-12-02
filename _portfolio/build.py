@@ -143,15 +143,18 @@ def score_location(loc, raw, family=frozenset()):
     rivals = Counter()
     rival_names = {}
     per_search = []
+    bk = {}  # per search kind (e.g. medical / cosmetic)
     for s in searches:
+        kd = bk.setdefault(s.get("kind") or "all", {"named": 0, "total": 0, "map": 0, "g_total": 0, "riv": Counter()})
         gg = s.get("google") or {}
         mp = num(gg.get("map_pos"))
         op = num(gg.get("organic_pos"))
         if gg:
             hit = 1 if (mp is not None or (op is not None and op <= 10)) else 0
             hits += hit; slots += 1; g_hits += hit; g_total += 1
+            kd["g_total"] += 1
             if mp is not None:
-                map_hits += 1
+                map_hits += 1; kd["map"] += 1
         aio = (gg.get("aio") or "").lower()
         if aio in ("named", "not_named"):
             aio_seen += 1; slots += 1
@@ -159,9 +162,9 @@ def score_location(loc, raw, family=frozenset()):
                 aio_named += 1; hits += 1
         for name in gg.get("map_pack") or []:
             if not is_self(name):
-                k = norm(name); rivals[k] += 1; rival_names.setdefault(k, name)
+                k = norm(name); rivals[k] += 1; rival_names.setdefault(k, name); kd["riv"][k] += 1
         llm = s.get("llm") or {}
-        row = {"q": s.get("q") or s.get("prompt"), "map": mp, "org": op, "aio": aio or None, "e": {}}
+        row = {"q": s.get("q") or s.get("prompt"), "kind": s.get("kind"), "map": mp, "org": op, "aio": aio or None, "e": {}}
         for e in ENGINES:
             a = llm.get(e) or {}
             v = a.get("named")
@@ -170,16 +173,23 @@ def score_location(loc, raw, family=frozenset()):
                 continue
             v = 1 if v in (1, True, "1") else 0
             row["e"][e] = v
-            llm_total += 1; llm_named += v; slots += 1; hits += v
+            llm_total += 1; llm_named += v; slots += 1; hits += v; kd["total"] += 1; kd["named"] += v
             eng[e][1] += 1; eng[e][0] += v
             for name in a.get("others") or []:
                 if not is_self(name):
                     k = norm(name)
                     if k:
-                        rivals[k] += 1; rival_names.setdefault(k, name)
+                        rivals[k] += 1; rival_names.setdefault(k, name); kd["riv"][k] += 1
         per_search.append(row)
 
     top_rivals = [{"name": rival_names[k], "n": n} for k, n in rivals.most_common(5)]
+    by_kind = {}
+    for kn, kd in bk.items():
+        own = kd["named"] + kd["map"]
+        rk, rn = (kd["riv"].most_common(1) or [(None, 0)])[0]
+        by_kind[kn] = {"named": kd["named"], "total": kd["total"], "map": kd["map"], "g_total": kd["g_total"], "own_n": own,
+                       "rival": rival_names.get(rk) if rk else None, "rival_n": rn, "margin": own - rn,
+                       "h2h": "lead" if own > rn else "tie" if own == rn else "trail"}
     stars = lst.get("stars") or {}
     phone_ok = g(lst, "phone_matches_source", "phone_matches_amp")
     if phone_ok is None and lst.get("google_phone"):
@@ -209,7 +219,7 @@ def score_location(loc, raw, family=frozenset()):
         "eng": {e: eng[e] for e in ENGINES},
         "google_hits": g_hits, "google_total": g_total, "map_hits": map_hits,
         "aio_named": aio_named, "aio_seen": aio_seen,
-        "rivals": top_rivals, "searches": per_search, "notes": raw.get("notes") or [],
+        "rivals": top_rivals, "searches": per_search, "notes": raw.get("notes") or [], "by_kind": by_kind,
     }
 
 
@@ -292,7 +302,7 @@ def spotlights(L, acc_short):
     if c:
         l = max(c, key=lambda x: (x["margin"], x["reviews"]))
         add({"k": "champion", "tag": "Already the local answer", "loc": l["name"], "slug": l["slug"], "big": f"{l['own_n']} vs {l['rival_n']}",
-             "text": f"{l['name']} is named {l['own_n']} times against {l['rival_n']} for its closest rival, {l['rival']} ({eng_line(l)}). This is what every AMP location can look like, and it's worth defending."}, l)
+             "text": f"{l['name']} is named {l['own_n']} times against {l['rival_n']} for its closest rival, {l['rival']} ({eng_line(l)}). This is what every {acc_short} location can look like, and it's worth defending."}, l)
     # 5. Ready for AI: wins Google maps, not AI
     c = [l for l in scored if l["map_hits"] >= 2 and l["llm_total"] and l["llm_named"] / l["llm_total"] <= 0.5 and l["slug"] not in used]
     if c:
@@ -392,6 +402,12 @@ def main(cfg_path):
                                   "source": "American Med Spa Association, 2024 Medical Spa State of the Industry report",
                                   "url": "https://www.americanmedspa.org/news/2024-medical-spa-state-of-the-industry-executive-report-recap/"}
     worth_rows = []
+    lines = cfg.get("lines") or []  # [{kind,name,value,label,source,url,match:[regex on the search term]}]
+    def kind_of(term):
+        for ln in lines:
+            if any(re.search(m, term, re.I) for m in ln.get("match") or []):
+                return ln["kind"]
+        return lines[0]["kind"] if lines else None
     # locations of the same account in the same city share that city's searches (no double counting)
     share_near, share_town = Counter(), Counter()
     for l in L:
@@ -407,6 +423,20 @@ def main(cfg_path):
         town, near = round(town), round(near)
         l["vol"] = town + near
         l["vol_town"], l["vol_near"] = town, near
+        if lines:
+            st_, sn_ = share_town[(l["city"].lower(), l["state"])], share_near[nk]
+            vb = defaultdict(float)
+            for term, x in (v.get("town") or {}).items():
+                vb[kind_of(term)] += int(num(x) or 0) / st_
+            for term, x in (v.get("near_me") or {}).items():
+                vb[kind_of(term)] += int(num(x) or 0) / sn_
+            l["vol_by"] = {ln["kind"]: round(vb[ln["kind"]]) for ln in lines}
+            l["worth_by"] = {ln["kind"]: round(l["vol_by"][ln["kind"]] * RATE * ln["value"]) for ln in lines}
+            l["worth"] = sum(l["worth_by"].values())
+            for ln in lines:
+                if l["vol_by"][ln["kind"]]:
+                    worth_rows.append([f"local {ln['name'].lower()} searches" + (f" (city split {l['shared_with'] + 1} ways)" if l["shared_with"] else ""), l["vol_by"][ln["kind"]], l["name"], ln["kind"]])
+            continue
         l["worth"] = round(l["vol"] * RATE * price["value"])
         if l["vol"]:
             worth_rows.append([f"local {l['svc']}, Botox, lip filler and laser hair searches" + (f" (city split {l['shared_with'] + 1} ways)" if l["shared_with"] else ""), l["vol"], l["name"]])
@@ -437,10 +467,14 @@ def main(cfg_path):
         states.append({"st": st, "n": len(sl), "score": round(avg([l["score"] for l in sl]) or 0)})
 
     # rivals across portfolio (business AI names instead, counted once per location)
-    riv = Counter(); riv_where = defaultdict(list)
+    # when locations share a city's searches (city-level scans), count each city once
+    riv = Counter(); riv_where = defaultdict(list); seen_cr = set()
     for l in L:
         for r in l["rivals"][:3]:
-            riv[r["name"]] += r["n"]; riv_where[r["name"]].append(l["city"])
+            ck = (l["city"], l["state"], r["name"]) if cfg.get("city_shared") else (l["slug"], r["name"])
+            if ck in seen_cr:
+                continue
+            seen_cr.add(ck); riv[r["name"]] += r["n"]; riv_where[r["name"]].append(l["city"])
 
     # services coverage
     cov = Counter(); price_by = defaultdict(list)
@@ -482,7 +516,16 @@ def main(cfg_path):
 
     eng_tot = {e: [sum(l["eng"][e][0] for l in L), sum(l["eng"][e][1] for l in L)] for e in ENGINES}
     sc = [l["score"] for l in L if l["score"] is not None]
+    line_kpi = {}
+    for ln in lines:
+        k = ln["kind"]; bk_ = [l["by_kind"].get(k) for l in L if l.get("by_kind", {}).get(k)]
+        line_kpi[k] = {"name": ln["name"], "value": ln["value"],
+                       "worth": sum((l.get("worth_by") or {}).get(k, 0) for l in L), "vol": sum((l.get("vol_by") or {}).get(k, 0) for l in L),
+                       "ai_rate": pct(sum(b["named"] for b in bk_), sum(b["total"] for b in bk_)),
+                       "map_rate": pct(sum(b["map"] for b in bk_), sum(b["g_total"] for b in bk_)),
+                       "lead": sum(1 for b in bk_ if b["h2h"] == "lead"), "tie": sum(1 for b in bk_ if b["h2h"] == "tie"), "trail": sum(1 for b in bk_ if b["h2h"] == "trail")}
     kpi = {
+        "lines": line_kpi,
         "locations": len(L), "brands": len(brands), "states": len(states), "missing": missing,
         "avg_score": round(avg(sc) or 0), "median_score": sorted(sc)[len(sc) // 2] if sc else None,
         "ai_rate": pct(sum(l["llm_named"] for l in L), sum(l["llm_total"] for l in L)),
@@ -546,8 +589,9 @@ def main(cfg_path):
     worth_html = ""
     if worth_rows:
         wj = {"client": acc.get("name"), "rows": worth_rows, "price": price,
+              **({"lines": [{k: ln[k] for k in ("kind", "name", "value", "label", "source", "url")} for ln in lines]} if lines else {}),
               "vol_source": cfg.get("vol_source", "DataForSEO, Google Ads search volume; town searches at state level, 'near me' at city level"),
-              "left_out": "One row per location: the sum of its town searches (med spa, Botox, lip filler, laser hair removal + town) and the same four 'near me' searches in its city. Where several locations share a city, that city's searches are split evenly between them. Searches with no volume are left out."}
+              "left_out": cfg.get("worth_left_out") or "One row per location: the sum of its town searches (med spa, Botox, lip filler, laser hair removal + town) and the same four 'near me' searches in its city. Where several locations share a city, that city's searches are split evenly between them. Searches with no volume are left out."}
         wdir = os.path.dirname(rp(cfg["out"])); os.makedirs(wdir, exist_ok=True)
         wpath = os.path.join(wdir, "worth.json")
         with open(wpath, "w", encoding="utf-8") as f:

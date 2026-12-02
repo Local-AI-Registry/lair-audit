@@ -123,6 +123,7 @@ table.demand{font-size:13.5px}
 .hb2 b{font-family:var(--display);text-align:right}
 .hb2 .small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:900px){.h2h{grid-template-columns:1fr}.hr{grid-template-columns:1fr}}
+.lines2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.lstat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.lstat .num{font-family:var(--display);font-size:28px;font-weight:700}.lstat p{font-size:12.5px;color:var(--ink2);margin:4px 0 0}@media (max-width:900px){.lines2,.lstat{grid-template-columns:1fr}}
 /*{{WORTH_CSS}}*/
 footer{padding:60px 0 80px;color:var(--mute);font-size:13px}
 button.th{position:fixed;right:14px;bottom:14px;z-index:30;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;height:36px;padding:0 13px;cursor:pointer;font:inherit}
@@ -177,6 +178,20 @@ M+=sec('examples','Real examples','<p class="eyebrow">Where '+esc(SHORT)+' can g
 /* 1b owner insights */
 if((D.insights||[]).length)M+=sec('insights','Insights','<p class="eyebrow">What the data says about growth</p><h2>Where the upside is, <span class="g">in five numbers.</span></h2>'+
  '<div class="ins">'+D.insights.map(function(x){return '<div class="card insc"><span class="num">'+esc(x.big)+'</span><div><h3>'+esc(x.h)+'</h3><p>'+esc(x.p)+'</p></div></div>'}).join('')+'</div>');
+/* 1b service lines (accounts with more than one line, e.g. reimbursed medical + cash-pay cosmetic) */
+var LK=Object.keys(K.lines||{});
+if(LK.length>1){
+ M+=sec('lines','Service lines','<p class="eyebrow">Two businesses, two scoreboards</p><h2>How each service line shows up in AI, <span class="g">against its own local competitors.</span></h2>'+
+  '<p class="sub">Searches are split by line: patients looking for medical care and patients looking for cosmetic treatments ask different questions and meet different competitors.</p>'+
+  '<div class="lines2">'+LK.map(function(k){var x=K.lines[k],tot=x.lead+x.tie+x.trail||1;
+   var rv={},sn={};D.locations.forEach(function(l){var b=(l.by_kind||{})[k],ck=l.city+'|'+l.state+'|'+(b&&b.rival);if(b&&b.rival&&b.h2h!=='lead'&&!sn[ck]){sn[ck]=1;rv[b.rival]=(rv[b.rival]||0)+1}});
+   var top=Object.keys(rv).sort(function(a,b){return rv[b]-rv[a]}).slice(0,4);
+   return '<div class="card"><p class="eyebrow" style="margin:0">'+esc(x.name)+'</p>'+
+    '<div class="lstat"><div><span class="num">'+x.ai_rate+'%</span><p>of AI answers name the '+esc(SHORT)+' location</p></div><div><span class="num">'+x.map_rate+'%</span><p>of Google map packs include it</p></div><div><span class="num" style="color:var(--good)">'+money(x.worth)+'</span><p>a month in local searches ('+fmt(x.vol)+' searches × 2.3% × '+money(x.value)+')</p></div></div>'+
+    '<div class="h2hbar"><span style="flex:'+x.lead+';background:var(--good)">'+x.lead+' lead</span><span style="flex:'+x.tie+';background:var(--warn)">'+x.tie+'</span><span style="flex:'+x.trail+';background:var(--bad)">'+x.trail+' trail</span></div>'+
+    (top.length?'<p class="small" style="margin-top:10px">Most often ahead of '+esc(SHORT)+' (markets): '+top.map(function(n){return esc(n)+' ('+rv[n]+')'}).join(', ')+'</p>':'')+'</div>'}).join('')+'</div>');
+}
+
 /* 1c head to head */
 var H=D.locations.filter(function(l){return l.h2h!=='lead'}).sort(function(a,b){return (b.worth||0)-(a.worth||0)}).slice(0,12);
 var hmax=Math.max.apply(null,H.map(function(l){return Math.max(l.own_n,l.rival_n)}).concat([1]));
@@ -235,7 +250,7 @@ $('#main').innerHTML=M;
 
 /* recommendations + method go after the worth section */
 $('#tail').innerHTML=sec('recs','Recommendations','<p class="eyebrow">Growth plan for '+esc(SHORT)+' leadership</p><h2>Where to act first, <span class="g">and what it unlocks.</span></h2><div class="recs" id="reclist"></div>')+
- sec('method','Method','<p class="eyebrow">How we measured</p><h2>Method and sources</h2><div class="card" style="margin-top:18px"><p style="color:var(--ink2)">For every location we ran three searches from its own market: "'+esc(L[0]?L[0].svc:'med spa')+' [city]", "botox [city]" and "best '+esc(L[0]?L[0].svc:'med spa')+' near me". Each was checked on live Google (map pack, organic top 10, AI Overview) and asked to ChatGPT, Gemini, Claude and Perplexity with web search on. The AI score is the share of those checks that named the location (unreadable AI Overviews are left out). Google listing data, prices and review topics come from Google Business Profile data. Website data: DataForSEO rankings, traffic estimates and backlink index. Trends: Google Trends via DataForSEO. Location list: '+esc(A.source||'')+'. All data collected '+esc(D.date||'')+' via DataForSEO.'+(K.missing.length?' Not scanned: '+K.missing.length+' locations.':'')+'</p></div>');
+ sec('method','Method','<p class="eyebrow">How we measured</p><h2>Method and sources</h2><div class="card" style="margin-top:18px"><p style="color:var(--ink2)">For every location we ran '+((L[0]&&L[0].searches||[]).length||3)+' searches from its own market: '+(L[0]&&L[0].searches&&L[0].searches[0]&&L[0].searches[0].kind?L[0].searches.map(function(q){return '"'+esc(q.q)+'" ('+esc(q.kind)+')'}).join(', ')+' (shown for '+esc(L[0].city)+'; every city used its own name). Locations that share a city share that city\'s searches':'"'+esc(L[0]?L[0].svc:'med spa')+' [city]", "botox [city]" and "best '+esc(L[0]?L[0].svc:'med spa')+' near me"')+'. Each was checked on live Google (map pack, organic top 10, AI Overview) and asked to ChatGPT, Gemini, Claude and Perplexity with web search on. The AI score is the share of those checks that named the location (unreadable AI Overviews are left out). Google listing data, prices and review topics come from Google Business Profile data. Website data: DataForSEO rankings, traffic estimates and backlink index. Trends: Google Trends via DataForSEO. Location list: '+esc(A.source||'')+'. All data collected '+esc(D.date||'')+' via DataForSEO.'+(K.missing.length?' Not scanned: '+K.missing.length+' locations.':'')+'</p></div>');
 var navs=S.concat([['worth','Worth']]);
 $('#nav').innerHTML='<span class="brand">'+esc(SHORT)+'</span>'+S.slice(0,10).map(function(s){return '<a href="#'+s[0]+'">'+esc(s[1])+'</a>'}).join('')+'<a href="#worth">Worth</a><a href="#recs">Recommendations</a>';
 

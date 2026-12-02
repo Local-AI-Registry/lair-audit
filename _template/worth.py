@@ -19,6 +19,8 @@ worth.json:
   "vol_source": "DataForSEO, Google Ads search volume, Pennsylvania and city level, November 13, 2026",
   "left_out": "optional sentence about searches deliberately left out"
 }
+Two service lines (e.g. reimbursed medical + cash-pay cosmetic): add "lines": [{"kind","name","value","label","source","url"}, ...]
+and give each row a 4th element, its kind. Each line gets its own cited price and slider; "price" is then ignored.
 Every volume must come from DataForSEO (never estimated). Searches with no volume are left out.
 """
 import json, sys, html
@@ -80,6 +82,68 @@ def build(d):
   </script>
 </section>'''
 
+def build_lines(d):
+    """Two or more service lines (e.g. reimbursed medical + cash-pay cosmetic), each with its own cited price.
+    worth.json adds "lines": [{"kind","name","value","label","source","url"}] and rows become [search, volume, place, kind]."""
+    lines = d["lines"]; P = {l["kind"]: l for l in lines}
+    rows = sorted([r for r in d["rows"] if r[1] and len(r) > 3 and r[3] in P], key=lambda r: -r[1])
+    e = html.escape
+    tot = {k: sum(r[1] for r in rows if r[3] == k) for k in P}
+    rev = {k: tot[k] * RATE * P[k]["value"] for k in P}
+    searches = sum(tot.values())
+    trs = []
+    for i, (q, v, loc, k) in enumerate(rows, 1):
+        c = v * RATE
+        label = e(q) + (f' <span class="small">· {e(loc)}</span>' if loc else "")
+        trs.append(f'<tr data-v="{v}" data-k="{e(k)}"><td class="ix">{i:02d}</td><td>{label}</td><td class="small">{e(P[k]["name"])}</td><td class="r">{v:,}</td>'
+                   f'<td class="r">{c:.1f}</td><td class="r w-p">{money(P[k]["value"])}</td><td class="r w-r">{money(c * P[k]["value"])}</td></tr>')
+    cards = []
+    for l in lines:
+        k = l["kind"]; src = f'<a href="{e(l["url"])}">{e(l["source"])}</a>' if l.get("url") else e(l["source"])
+        cards.append(f'''<div class="w-line">
+        <p class="lab">{e(l["name"])}</p>
+        <p class="w-mid"><span id="w-total-{e(k)}">{money(rev[k])}</span><small>/mo</small></p>
+        <p class="small">{tot[k]:,} searches &times; 2.3% &times; <b id="w-price-{e(k)}">{money(l["value"])}</b></p>
+        <input type="range" class="w-sl" data-k="{e(k)}" min="50" max="2500" step="5" value="{l["value"]}" aria-label="Average value per patient, {e(l["name"])}">
+        <p class="small">Starts at {money(l["value"])}, the {e(l["label"])}. Source: {src}</p>
+      </div>''')
+    left = f'<p class="small">{e(d["left_out"])}</p>' if d.get("left_out") else ""
+    return f'''<section class="worth" id="worth">
+  <div class="wrap">
+    <h2>What being AI&rsquo;s answer is worth</h2>
+    <p class="sub">Searches &times; average conversion rate &times; average value per patient, for each service line. Move the sliders to your own numbers.</p>
+    <div class="w-calc">
+      <p class="lab">Added revenue, all lines</p>
+      <p class="w-big"><span id="w-total">{money(sum(rev.values()))}</span><small>/mo</small></p>
+      <div class="w-row">
+        <div><p class="lab">Searches a month</p><b>{searches:,}</b></div>
+        <div><p class="lab">&times; Conversion</p><b>2.3<small>%</small></b></div>
+        <div><p class="lab">= Patients</p><b>{round(searches * RATE):,}</b></div>
+      </div>
+      <p class="small">Average conversion rate. Source: <a href="{RULER}">Ruler Analytics</a></p>
+      <div class="w-lines">{"".join(cards)}</div>
+    </div>
+    <div class="tw"><table class="demand w-tbl">
+      <caption>Your searches, {len(rows)} in all</caption>
+      <thead><tr><th>#</th><th>Search</th><th>Line</th><th class="r">Searches/mo</th><th class="r">Patients</th><th class="r">Value</th><th class="r">Rev/mo</th></tr></thead>
+      <tbody>
+        {chr(10).join("        " + t for t in trs).lstrip()}
+      </tbody>
+    </table></div>
+    <p class="small">Search volumes: {e(d["vol_source"])}. Patients and revenue are estimates.</p>
+    {left}
+  </div>
+  <script>
+  (function(){{var R={RATE},f=function(n){{return '$'+Math.round(n).toLocaleString('en-US')}},P={{}};
+   var sl=document.querySelectorAll('#worth .w-sl');if(!sl.length)return;
+   function upd(){{var all=0,by={{}};sl.forEach(function(s){{P[s.dataset.k]=+s.value;by[s.dataset.k]=0;document.getElementById('w-price-'+s.dataset.k).textContent=f(+s.value)}});
+    document.querySelectorAll('#worth .w-tbl tr[data-v]').forEach(function(r){{var p=P[r.dataset.k],c=+r.dataset.v*R;by[r.dataset.k]+=c*p;r.querySelector('.w-p').textContent=f(p);r.querySelector('.w-r').textContent=f(c*p)}});
+    Object.keys(by).forEach(function(k){{all+=by[k];document.getElementById('w-total-'+k).textContent=f(by[k])}});document.getElementById('w-total').textContent=f(all)}}
+   sl.forEach(function(s){{s.addEventListener('input',upd)}})}})();
+  </script>
+</section>'''
+
+
 if __name__ == "__main__":
     d = json.load(open(sys.argv[1]))
-    print(build(d))
+    print(build_lines(d) if d.get("lines") else build(d))
