@@ -334,20 +334,20 @@ mk(sc.avg,'#5A647A','avg '+sc.avg,same?-12:0)+(sc.top!=null&&sc.top!==sc.you?mk(
 '<text x="110" y="104" text-anchor="middle" class="sgn">'+sc.you+'</text><text x="110" y="122" text-anchor="middle" class="sgc">AI score</text></svg>'}
 function vSum(){const sc=D.score,noun=qnoun(),nn=c=>one(fmt(c))?noun:noun+'s',F=sumFixes(),nf=F.length,AH=sumAhead();
 const VL=D.vol_loc&&D.vol_loc.level,local=TOTAL&&VL!=='country',sh=SHARE??0,lostC=local?TOTAL*0.023*(1-sh):null,PR=planPrice(),pm=promoMonths();
-const vis=ANS.visits>0?ANS.visits:null,opts=VOPT.slice();if(vis&&!opts.some(o=>o[0]===vis))opts.push([vis,ansLabel('visits')||fmt1(vis)+' times a year']);opts.sort((a,b)=>a[0]-b[0]);
+const vis=ANS.visits>0?ANS.visits:null;
 const ms=momStats(),hot=ms?WHO.map((_,k)=>k).slice(1).find(k=>ms.st[k]&&ms.st[k].lab==='hot'):null;
 const K1='<div class="card smc1 fade"><div class="smh"><b>01</b><span>Where you are</span></div>'+sumGauge()+
 '<div class="col" style="gap:calc(.6*var(--u))"><div class="lbl">'+(AH.length?'Already ahead on':'Ahead on')+'</div>'+(AH.length?'<div class="smchips">'+AH.map(x=>'<span>'+x+'</span>').join('')+'</div>':'<div class="hint">Nobody nearby is behind you yet on what we measured.</div>')+
 (hot!=null?'<div class="smhot"><i></i><b>'+X(WHO[hot])+'</b> is heating up</div>':'')+'</div></div>';
 let B2;
 if(price==null){B2='<div class="smh2">What one new '+noun+' is worth <em>needs an average spend.</em></div><button type="button" class="lnk" data-go="worth" style="align-self:flex-start">Set it on Worth it?</button>'}
-else{const sv=vis||2.5,be=Math.ceil(PR/(price*sv)),fy=price*sv,lr=lostC!=null?Math.round(lostC):null,nb=c=>one(String(c))?noun:noun+'s';
+else{const VO=vopt(),sv=vis||VO[1][0],be=Math.ceil(PR/(price*sv)),fy=price*sv,lr=lostC!=null?Math.round(lostC):null,nb=c=>one(String(c))?noun:noun+'s';
 const H=lr==null||lr<1?'It pays for itself at <em>'+be+' new '+nb(be)+' a month.</em>':be<=lr?'Win back <em>'+be+' of the '+lr+'</em> and it pays for itself.':'It takes '+be+' new '+nb(be)+' a month, <em>more than the '+lr+' AI sends elsewhere.</em>';
 let figs='';if(lr!=null&&lr>=1){const shown=Math.min(lr,14),blue=be<=lr?Math.min(be,shown):0;
 figs='<div class="smfig" aria-hidden="true">'+Array.from({length:shown},(_,k)=>'<i class="'+(k<blue?'b':'c')+'"></i>').join('')+(lr>shown?'<em>+'+(lr-shown)+'</em>':'')+'</div>'+
 '<div class="smleg">'+(be<=lr?'<span><i class="b"></i>'+be+' cover your $'+fmt(PR)+' plan</span>'+(lr>be?'<span><i class="c"></i>'+(lr-be)+' more on top</span>':''):'<span><i class="c"></i>'+lr+' new '+nb(lr)+' a month go to others today</span>')+'</div>'}
 const eq='<div class="smeq"><div><b>'+be+'</b><span>new '+nb(be)+'<br>a month</span></div><i>×</i><div><b>$'+fmt(fy)+'</b><span>each in their<br>first year</span></div><i>=</i><div class="r"><b>$'+fmt(be*fy)+'</b><span>covers your<br>$'+fmt(PR)+' plan'+(pm?'*':'')+'</span></div></div>';
-const segs=VOPT.map(o=>[o[0],o[0]===1?'Once':o[0]===2.5?'2 to 3× a year':'4 to 6× a year']);if(vis&&!segs.some(o=>o[0]===vis))segs.push([vis,ansLabel('visits')||fmt1(vis)+'× a year']);segs.sort((a,b)=>a[0]-b[0]);
+const SHORT={1:'Once',2.5:'2 to 3× a year',5:'4 to 6× a year',4:'Few times a year',12:'Monthly',36:'Every week or two'},segs=VO.map(o=>[o[0],SHORT[o[0]]||o[1]]);if(vis&&!segs.some(o=>o[0]===vis))segs.push([vis,ansLabel('visits')||fmt1(vis)+'× a year']);segs.sort((a,b)=>a[0]-b[0]);
 const seg='<div class="smvc"><span class="lbl">If they come back'+(vis?' <span class="fromu">From you</span>':'')+'</span><div class="smseg" role="group" aria-label="How often they come back">'+segs.map(o=>'<button type="button" data-sumv="'+o[0]+'" aria-pressed="'+(o[0]===sv)+'" class="'+(o[0]===sv?'on':'')+'">'+X(o[1])+'</button>').join('')+'</div></div>';
 B2='<div class="smh2">'+H+'</div>'+figs+eq+seg+
 '<div class="smfoot">'+(lr!=null&&lr>=1?lr+' new '+nb(lr)+' a month go to others when AI names them instead of you: '+fmt(TOTAL)+(D.volx?' est.':'')+' searches a month × 2.3% × '+Math.round((1-sh)*100)+'% where AI names someone else. ':
@@ -420,11 +420,13 @@ body='<div class="rvg" style="--n:'+Math.min(3,idx.length)+'">'+idx.slice(0,3).m
 'From this audit\'s scan'+(ms?' and DataForSEO ('+fmtDay(ms.M.pulled)+')':'')+'. We work with one business like yours per area.</div>'}
 STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div class="kick">Your rivals, right now</div><div class="ttl">'+T+'</div>'+body+'</div></div>'}
 const VOPT=[[1,'Just once'],[2.5,'2 to 3 times a year'],[5,'4 to 6 times a year']];
+const VOPTD=[[4,'A few times a year'],[12,'About monthly'],[36,'Every week or two']];
+const vopt=()=>qcat()==='disp'?VOPTD:VOPT;
 const promoMonths=()=>promo&&promo.duration==='repeating'&&promo.months?promo.months:promo&&promo.duration==='once'?1:null;
 const promoTerm=()=>{const m=promoMonths();return !promo?'':promo.duration==='forever'?'for as long as you stay':m===3?'for your first 90 days':m===1?'for your first month':m?'for your first '+m+' months':''};
 function vWorth(){const noun=qnoun(),VL=D.vol_loc&&D.vol_loc.level,wide=VL==='country',noVol=!TOTAL,sh=SHARE??0,rivalAI=AIM&&AIM.slice(1).some(v=>v>0);
 const local=!noVol&&!wide,cust=local?TOTAL*0.023:null,lostC=local?cust*(1-sh):null,PR=planPrice(),pm=promoMonths(),AFT=pm?BASE:null;
-const vis=ANS.visits>0?ANS.visits:null,opts=VOPT.slice();if(vis&&!opts.some(o=>o[0]===vis))opts.push([vis,ansLabel('visits')||vis+' times a year']);opts.sort((a,b)=>a[0]-b[0]);
+const vis=ANS.visits>0?ANS.visits:null,opts=vopt().slice();if(vis&&!opts.some(o=>o[0]===vis))opts.push([vis,ansLabel('visits')||vis+' times a year']);opts.sort((a,b)=>a[0]-b[0]);
 const be=(v,p)=>price==null?null:Math.ceil((p||PR)/(price*v)),sel=vis?opts.find(o=>o[0]===vis):null;
 const where=rivalAI?'to rivals':'to someone else',nn=c=>one(fmt(c))?noun:noun+'s';
 const T=price==null?'Will it pay? <em>Set your average visit to see.</em>':
@@ -441,7 +443,7 @@ const left=local&&price!=null?
 '<div class="hint wmath">'+(noVol?'Google has no monthly search numbers for these searches in your area right now,':'Google only has nationwide search numbers for these searches, not ones for your area,')+' so we don\'t put a monthly dollar figure on it. What we do know: AI names someone else in '+Math.round((1-sh)*100)+'% of answers.</div>'+slider+'</div>';
 const rows=opts.map(o=>{const b=be(o[0]),ba=AFT&&price!=null?Math.ceil(AFT/(price*o[0])):null,on=sel&&sel[0]===o[0];
 return '<button type="button" class="bev'+(on?' on':'')+'" data-vis="'+o[0]+'" aria-pressed="'+!!on+'"><span>'+X(o[1])+(on&&ANS.visits?' <span class="fromu">From you</span>':'')+'</span><span>'+(price==null?'–':'$'+fmt(price*o[0]))+'</span><span><b>'+(b==null?'–':b)+'</b>'+(ba!=null&&ba!==b?'<small>then '+ba+'</small>':'')+'</span>'+(lostC!=null?'<span>'+(b==null?'–':b<=lostC?Math.round(b/lostC*100)+'%':'more than all')+'</span>':'')+'</button>'}).join('');
-const mg=ANS.margin>0?ANS.margin:null,ref=sel||opts.find(o=>o[0]===2.5)||opts[0];
+const mg=ANS.margin>0?ANS.margin:null,ref=sel||opts.find(o=>o[0]===vopt()[1][0])||opts[0];
 const profit=price==null||(ANS.role==='A clinician'&&!mg)?'':mg?'<div class="wpf">In profit, keeping $'+mg+' of every $100 <span class="fromu">From you</span>: <b>'+Math.ceil(PR/(price*ref[0]*mg/100))+' new '+noun+'s a month</b>'+(sel?'':' (at '+X(ref[1].toLowerCase())+')')+'. <button type="button" class="lnk" data-mgopen>Change</button></div>':
 '<div class="wpf"><button type="button" class="lnk" data-mgopen>Add what you keep from each $100 for the profit view</button></div>';
 const mgc='<div class="mgc" hidden><span>Of every $100 a '+noun+' spends, you keep about:</span>'+[20,30,40,50,60].map(v=>'<button type="button" class="chip'+(mg===v?' on':'')+'" data-mg="'+v+'">$'+v+'</button>').join('')+'<button type="button" class="lnk" data-mg="0">Not sure</button></div>';
@@ -461,7 +463,7 @@ if(g){const x=+g.dataset.mg;if(x)ANS.margin=x;else delete ANS.margin;QDONE.add('
 if(o){const c=STAGE.querySelector('.mgc');if(c){c.hidden=!c.hidden;o.hidden=!c.hidden}}});
 function beText(){if(price==null)return null;const PR=planPrice(),n=qnoun(),vis=ANS.visits>0?ANS.visits:null;
 if(vis){const b=Math.ceil(PR/(price*vis));return {t:b+' new '+(b===1?n:n+'s')+' a month',from:'At '+fmt1(vis)+' visits a year <span class="fromu">From you</span>'}}
-const lo=Math.ceil(PR/(price*5)),hi=Math.ceil(PR/price);return {t:lo+' to '+hi+' new '+n+'s a month',from:'Depending on how often they come back'}}
+const VO=vopt(),lo=Math.ceil(PR/(price*VO[VO.length-1][0])),hi=Math.ceil(PR/(price*VO[0][0]));return {t:lo+' to '+hi+' new '+n+'s a month',from:'Depending on how often they come back'}}
 const mkPromo=j=>({code:j.code,label:j.label,name:j.name||'',percent_off:j.percent_off,amount_off:j.amount_off,ends:j.redeem_by?j.redeem_by*1000:null,
 duration:j.duration||null,months:j.duration_in_months||(+(((j.label||'').match(/for (\d+) months/)||[])[1])||null),program:j.program||(/friend|family/i.test(j.name||'')?'ff':null)});
 const FFTERMS='Friends and family: refer 3 businesses that become paying clients in your first 90 days, and keep this price for life.';

@@ -82,7 +82,8 @@ Step 1 of the Proposal (`#prop` opens it; Next goes to the proposal itself). Thr
 - 02 What it would take: "Win back N of the M and it pays for itself." M = new customers a month AI sends elsewhere (searches a month
   × 2.3% × the share AI gives someone else), drawn as figures; N = new customers a month that cover the plan, in blue. Under it one line
   of math: N × first-year value of one customer (average spend × visits a year) = what covers the plan. A switch picks how often they
-  come back (once, 2 to 3, 4 to 6 times a year; default 2 to 3 until the owner answers); tapping saves it as their answer, as on Worth it?.
+  come back (`vopt()`: once, 2 to 3, 4 to 6 times a year; dispensaries a few times a year, monthly, every week or two; the middle one
+  until the owner answers); tapping saves it as their answer, as on Worth it?.
   When N is more than M the headline says so plainly. No lifetime value (no sourced retention figure). No local search numbers: the
   headline is just "It pays for itself at N a month". No average spend: a link to Worth it?.
 - 03 What we fix first (`sumFixes()`): the top 4 checks not passed, Failed before Needs work, then the biggest gap to the best rival
@@ -103,7 +104,8 @@ yet (the first to move gets the area) / a rival is ahead where AI looks. Without
 ## Worth it? (`vWorth()`)
 Gain first: what AI sends elsewhere (searches a month × 2.3% × average spend × the share AI gives someone else), with the math and any
 left-out searches written out. Then "Will it pay?": new customers a month to cover the plan, one row each for coming back once,
-2 to 3 and 4 to 6 times a year (tapping a row saves it as their answer), what share of the customers going elsewhere that is, a
+2 to 3 and 4 to 6 times a year (dispensaries: a few times a year, about monthly, every week or two: `vopt()`, matching the
+scan question; tapping a row saves it as their answer), what share of the customers going elsewhere that is, a
 profit line when they give their margin (tap to add it), and the worst case (billing stops at day 90, so the most at risk is the first 3
 months). A matched case study and the guarantee sit underneath. Every number has a fallback: no return visits = all rows plus "Tap the
 one that fits you" and a range in the headline; no local search numbers = what one customer is worth; no average spend = the slider.
