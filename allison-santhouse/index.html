@@ -466,6 +466,112 @@ footer{background:#FDFCFA;border-top:1px solid rgba(181,164,126,.2)}
   .js .rv{-webkit-filter:none;filter:none}
   .btn:after{display:none}
 }
+
+/* ===== Photos, gallery, marquee and varied motion ===== */
+.heroart{position:relative;padding:10px 0 60px 40px}
+.arch{margin:0 0 0 auto;width:82%;max-width:430px;position:relative;border-radius:240px 240px 28px 28px;overflow:hidden;box-shadow:0 50px 100px -50px rgba(11,26,46,.45);background:#EFE8DC}
+.arch:after{content:'';position:absolute;inset:0;left:0;top:0;right:0;bottom:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);pointer-events:none}
+.arch img{width:100%;height:auto;aspect-ratio:900/1040;object-fit:cover;object-position:50% 20%;-webkit-animation:kb 22s ease-in-out infinite alternate;animation:kb 22s ease-in-out infinite alternate}
+@-webkit-keyframes kb{from{-webkit-transform:scale(1)}to{-webkit-transform:scale(1.07) translateY(-1.5%)}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translateY(-1.5%)}}
+.arch figcaption{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(253,252,250,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:18px;padding:12px 16px;text-align:center}
+.arch figcaption b{display:block;font-family:Cormorant,Georgia,serif;font-size:24px;font-weight:600;line-height:1.1}
+.arch figcaption span{font-size:14px;color:#6B5F45}
+.minisea{position:absolute;left:0;bottom:0;width:48%;max-width:270px;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(31,79,224,.5);border:4px solid #fff;background:#fff}
+.minisea svg{display:block;width:100%;height:auto;border-radius:0;box-shadow:none}
+.seal17{position:absolute;right:-8px;top:26px;width:112px;height:112px;border-radius:50%;background:#0B1A2E;color:#F3ECDD;text-align:center;padding-top:22px;box-shadow:0 20px 40px -18px rgba(11,26,46,.6);border:1px solid rgba(217,203,168,.6)}
+.seal17 b{display:block;font-family:Cormorant,Georgia,serif;font-size:40px;line-height:1;font-weight:500;color:#fff}
+.seal17 span{font-size:12px;line-height:1.25;color:#D9CBA8;letter-spacing:.02em}
+.float-a{-webkit-animation:floatA 7s ease-in-out infinite;animation:floatA 7s ease-in-out infinite}
+.float-b{-webkit-animation:floatB 9s ease-in-out infinite;animation:floatB 9s ease-in-out infinite}
+@-webkit-keyframes floatA{0%,100%{-webkit-transform:translateY(0) rotate(0)}50%{-webkit-transform:translateY(-10px) rotate(4deg)}}
+@keyframes floatA{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(4deg)}}
+@-webkit-keyframes floatB{0%,100%{-webkit-transform:translate(0,0)}50%{-webkit-transform:translate(6px,-8px)}}
+@keyframes floatB{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,-8px)}}
+.fn{color:#C2361A;font-weight:700}
+/* Marquee */
+.marquee{background:#0B1A2E;overflow:hidden;padding:20px 0;white-space:nowrap;border-top:1px solid rgba(217,203,168,.25);border-bottom:1px solid rgba(217,203,168,.25)}
+.mtrack{display:inline-block;-webkit-animation:mq 55s linear infinite;animation:mq 55s linear infinite}
+.mtrack span{display:inline-block;font-family:Cormorant,Georgia,serif;font-style:italic;font-size:26px;color:#F3ECDD;margin:0 22px;vertical-align:middle}
+.mtrack svg{display:inline-block;width:12px;height:12px;vertical-align:middle}
+.mtrack .dup span{margin:0 22px}
+@-webkit-keyframes mq{from{-webkit-transform:translateX(0)}to{-webkit-transform:translateX(-50%)}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee:hover .mtrack{-webkit-animation-play-state:paused;animation-play-state:paused}
+/* Work gallery */
+.work{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:6px}
+.wvis{-webkit-flex:1 1 60%;flex:1 1 60%;min-width:0}
+.wtxt{-webkit-flex:1 1 34%;flex:1 1 34%;padding-left:44px}
+.cmp{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 40px 90px -45px rgba(11,26,46,.5);background:#EEE;-webkit-user-select:none;user-select:none}
+.cmp img{display:block;width:100%;height:auto}
+.cmp-b{position:absolute;left:0;top:0;bottom:0;width:50%;overflow:hidden;border-right:2px solid #fff}
+.cmp-b img{width:auto;height:100%;max-width:none}
+.cmp-h{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:rgba(253,252,250,.95);box-shadow:0 10px 26px rgba(11,26,46,.3);pointer-events:none}
+.cmp-h i{position:absolute;left:12px;top:19px;width:28px;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 14'%3E%3Cpath d='M8 2 2 7l6 5M20 2l6 5-6 5' fill='none' stroke='%230B1A2E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center}
+.cmp input{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.tagb,.taga{position:absolute;top:14px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(253,252,250,.9);border-radius:999px;padding:6px 12px;color:#0B1A2E;pointer-events:none}
+.tagb{left:14px}.taga{right:14px}
+.dip{display:-webkit-box;display:-webkit-flex;display:flex;margin:0 -8px}
+.dip figure{-webkit-flex:1 1 50%;flex:1 1 50%;margin:0 8px;position:relative;border-radius:24px;overflow:hidden;box-shadow:0 30px 70px -40px rgba(11,26,46,.5)}
+.dip img{width:100%;height:auto;aspect-ratio:1/1.35;object-fit:cover;object-position:50% 35%}
+.dip figcaption{position:absolute;left:12px;bottom:12px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(253,252,250,.9);border-radius:999px;padding:6px 12px}
+.wcap{margin-top:18px;font-size:17px;color:#4A5568}
+.wcap .serif{font-size:24px;color:#0B1A2E;font-style:italic}
+.traits{list-style:none;padding:0;margin:10px 0 20px}
+.traits li{padding:16px 0;border-top:1px solid rgba(181,164,126,.3)}
+.traits li:last-child{border-bottom:1px solid rgba(181,164,126,.3)}
+.traits b{display:block;font-family:Cormorant,Georgia,serif;font-size:32px;font-weight:500;line-height:1.1}
+.traits span{font-size:17px;color:#4A5568}
+/* Varied reveals */
+.js .rv.wipe{opacity:1;-webkit-filter:none;filter:none;-webkit-transform:none;transform:none;-webkit-clip-path:inset(0 0 100% 0);clip-path:inset(0 0 100% 0);-webkit-transition:-webkit-clip-path 1.3s cubic-bezier(.77,0,.18,1);transition:clip-path 1.3s cubic-bezier(.77,0,.18,1)}
+.js .rv.wipe.in{-webkit-clip-path:inset(0 0 -10% 0);clip-path:inset(0 0 -10% 0)}
+.js .rv.from-l{-webkit-transform:translateX(-48px);transform:translateX(-48px)}
+.js .rv.from-r{-webkit-transform:translateX(48px);transform:translateX(48px)}
+.js .rv.zoom{-webkit-transform:scale(.9);transform:scale(.9)}
+.js .rv.from-l.in,.js .rv.from-r.in,.js .rv.zoom.in{-webkit-transform:none;transform:none}
+.js .rv.imgrev{opacity:1;-webkit-filter:none;filter:none;-webkit-transform:none;transform:none;-webkit-clip-path:inset(12% 12% 12% 12% round 28px);clip-path:inset(12% 12% 12% 12% round 28px);-webkit-transition:-webkit-clip-path 1.5s cubic-bezier(.77,0,.18,1);transition:clip-path 1.5s cubic-bezier(.77,0,.18,1)}
+.js .rv.imgrev.in{-webkit-clip-path:inset(0 0 0 0 round 0);clip-path:inset(0 0 0 0 round 0)}
+.js .rv.imgrev img{-webkit-transform:scale(1.15);transform:scale(1.15);-webkit-transition:-webkit-transform 2.2s cubic-bezier(.16,.84,.3,1);transition:transform 2.2s cubic-bezier(.16,.84,.3,1)}
+.js .rv.imgrev.in img{-webkit-transform:none;transform:none}
+.js .arch.rv.imgrev.in img{-webkit-transform:none;transform:none;-webkit-animation:kb 22s 2.2s ease-in-out infinite alternate;animation:kb 22s 2.2s ease-in-out infinite alternate}
+.js .rv.tilt{-webkit-transform:perspective(900px) rotateX(10deg) translateY(30px);transform:perspective(900px) rotateX(10deg) translateY(30px);-webkit-transform-origin:50% 100%;transform-origin:50% 100%}
+.js .rv.tilt.in{-webkit-transform:none;transform:none}
+@media (max-width:900px){
+  .heroart{padding:10px 0 40px 0}
+  .arch{width:86%;margin:0 auto}
+  .minisea{width:44%;left:-4px}
+  .seal17{right:0;width:96px;height:96px;padding-top:18px}
+  .seal17 b{font-size:34px}
+  .work{-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column}
+  .wvis,.wtxt{width:100%}
+  .wtxt{padding-left:0;margin-top:30px}
+  .mtrack span{font-size:21px;margin:0 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .arch img,.float-a,.float-b,.mtrack{-webkit-animation:none!important;animation:none!important}
+  .js .rv.wipe,.js .rv.imgrev{-webkit-clip-path:none;clip-path:none}
+  .js .rv.imgrev img{-webkit-transform:none;transform:none}
+}
+
+/* hero composition fixes */
+html,body{overflow-x:hidden}
+.hero .art.heroart{-webkit-align-self:flex-start;align-self:flex-start;margin-top:24px}
+.minisea{top:46%;bottom:auto}
+.seal17{width:124px;height:124px;padding-top:26px;top:8px;right:-6px}
+.seal17 span{font-size:12px}
+@media (max-width:900px){.hero .art.heroart{margin-top:36px}.minisea{top:auto;bottom:70px}.seal17{width:104px;height:104px;padding-top:20px}}
+
+.minisea{top:30%;width:42%}
+.seal17{padding-top:24px}
+.seal17 b{font-size:36px}
+.seal17 span{display:block;line-height:1.2;margin-top:4px}
+@media (max-width:900px){.minisea{top:auto;bottom:96px;width:44%}}
+
+.js .arch.rv.imgrev{-webkit-clip-path:inset(14% 14% 14% 14% round 200px 200px 28px 28px);clip-path:inset(14% 14% 14% 14% round 200px 200px 28px 28px)}
+.js .arch.rv.imgrev.in,.arch{-webkit-clip-path:inset(0 round 240px 240px 28px 28px);clip-path:inset(0 round 240px 240px 28px 28px)}
+.js .dip .rv.imgrev.in,.js .cmp.rv.imgrev.in{-webkit-clip-path:inset(0 round 24px);clip-path:inset(0 round 24px)}
+
+@media (max-width:900px){.minisea{top:47%;bottom:auto;width:34%;left:-6px}.arch figcaption{padding:10px 12px}.arch figcaption b{font-size:20px}.arch figcaption span{font-size:12px}}
 </style>
 </head>
 <body class="nojs">
@@ -507,7 +613,7 @@ footer{background:#FDFCFA;border-top:1px solid rgba(181,164,126,.2)}
           <ul>
             <li><span class="dot g" aria-hidden="true">&#10003;</span><span>You start clean. No old listings to&nbsp;fix.</span></li>
             <li><span class="dot g" aria-hidden="true">&#10003;</span><span>For skin and hormones in one place, ChatGPT suggested two practices. That gap is&nbsp;yours.</span></li>
-            <li><span class="dot b" aria-hidden="true">!</span><span>150 med spa listings sit within 3 miles of your&nbsp;door.</span></li>
+            <li><span class="dot b" aria-hidden="true">!</span><span>150 med spa listings sit within 3 miles of your&nbsp;door.<sup class="fn">*</sup></span></li>
             <li><span class="dot b" aria-hidden="true">!</span><span>ChatGPT recommends about 1 in 100 local&nbsp;businesses.</span></li>
           </ul>
         </div>
@@ -515,9 +621,14 @@ footer{background:#FDFCFA;border-top:1px solid rgba(181,164,126,.2)}
           <a class="btn" href="#plan">See the plan</a>
           <a class="tlink" href="#told">What you told us &rsaquo;</a>
         </div>
+        <p class="small" style="margin-top:14px">* Google lists 150 claimed med spas within 5&nbsp;km (3 miles) of 2700 Hollywood Blvd. DataForSEO, Dec&nbsp;2,&nbsp;2026.</p>
       </div>
-      <div class="art ocean parallax" id="heroArt">
-        <svg viewBox="0 0 600 460" role="img" aria-labelledby="oceanT oceanD">
+      <div class="art heroart" id="heroArt">
+        <figure class="arch rv imgrev">
+          <img src="img/allison-portrait.jpg" alt="Allison Santhouse, PA-C" width="900" height="927">
+          <figcaption><b>Allison Santhouse, PA-C</b><span>Board-certified dermatology PA &middot; 17+&nbsp;years</span></figcaption>
+        </figure>
+        <div class="minisea float-b rv from-l"><svg viewBox="0 0 600 460" role="img" aria-labelledby="oceanT oceanD">
           <title id="oceanT">Red ocean and blue ocean</title>
           <desc id="oceanD">A crowded patch of coral dots stands for 150 med spas. Out in open blue water, one glowing dot stands for you.</desc>
           <defs>
@@ -554,12 +665,15 @@ footer{background:#FDFCFA;border-top:1px solid rgba(181,164,126,.2)}
           <circle cx="486" cy="318" r="20" fill="url(#pearl)" stroke="#1F4FE0" stroke-width="3"/>
           <text x="486" y="388" text-anchor="middle" font-family="Hanken Grotesk, Arial" font-size="28" font-weight="700" fill="#0B1A2E">You</text>
           <text x="486" y="420" text-anchor="middle" font-family="Cormorant, Georgia" font-style="italic" font-size="28" fill="#0B1A2E">open water</text>
-        </svg>
-        <p class="small" style="text-align:center;margin-top:10px">Google lists 150 claimed med spas within 5&nbsp;km (3 miles) of 2700 Hollywood Blvd. DataForSEO, Dec&nbsp;2,&nbsp;2026.</p>
+        </svg></div>
+        <div class="seal17 float-a rv zoom"><b>17+</b><span>years in<br>dermatology</span></div>
       </div>
     </div>
   </div>
 </section>
+
+
+<div class="marquee" aria-label="Allison&rsquo;s credentials"><div class="mtrack"><span>Board-certified dermatology PA</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>17+ years</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Cornell-trained</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Fifth Avenue &amp; Upper West Side</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Aesthetic trainer</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Natural lips</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Facial balancing</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Lasers</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Regenerative injectables</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Women&rsquo;s hormones</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span aria-hidden="true" class="dup"><span>Board-certified dermatology PA</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>17+ years</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Cornell-trained</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Fifth Avenue &amp; Upper West Side</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Aesthetic trainer</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Natural lips</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Facial balancing</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Lasers</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Regenerative injectables</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Women&rsquo;s hormones</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg></span></div></div>
 
 <!-- WHAT YOU TOLD US -->
 <section id="told" class="warm">
@@ -601,6 +715,56 @@ footer{background:#FDFCFA;border-top:1px solid rgba(181,164,126,.2)}
           <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One team: brand, site, press, listings, reviews and videos. One&nbsp;price.</span></p></div>
         <div class="q"><blockquote>&ldquo;If our neighbor you&rsquo;re working with as well, how does that kind of play&nbsp;in?&rdquo;</blockquote>
           <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your area is exclusive for your services. We won&rsquo;t take a competitor&nbsp;nearby.</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HER WORK -->
+<section id="work">
+  <div class="wrap">
+    <h2 class="rv">Your work already <span class="serif">speaks.</span></h2>
+    <p class="sub rv">Natural. Measured. Precise. That&rsquo;s the story AI will learn to tell about you. These come from your own&nbsp;Instagram.</p>
+    <div class="seg rv" role="tablist" aria-label="Before and after">
+      <button type="button" class="on" role="tab" aria-selected="true" data-tab="w-lips">Lips</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="w-face">Face</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="w-nose">Nose</button>
+    </div>
+    <div class="work">
+      <div class="wvis">
+        <div class="pane on" id="w-lips" role="tabpanel">
+          <div class="cmp rv imgrev" id="cmp">
+            <img src="img/ba-lips-after.jpg" alt="After: softer, balanced lips" width="820" height="538" class="cmp-a">
+            <div class="cmp-b" id="cmpB"><img src="img/ba-lips-before.jpg" alt="Before" width="820" height="538"></div>
+            <span class="tagb">Before</span><span class="taga">After</span>
+            <span class="cmp-h" id="cmpH" aria-hidden="true"><i></i></span>
+            <input type="range" min="0" max="100" value="50" id="cmpR" aria-label="Drag to compare before and after">
+          </div>
+          <p class="wcap"><span class="serif">&ldquo;Isn&rsquo;t about adding more. It&rsquo;s about alignment.&rdquo;</span> Lip enhancement and lower-face&nbsp;rejuvenation.</p>
+        </div>
+        <div class="pane" id="w-face" role="tabpanel">
+          <div class="dip">
+            <figure class="rv imgrev"><img src="img/ba-face-before.jpg" alt="Before" width="414" height="880" loading="lazy"><figcaption>Before</figcaption></figure>
+            <figure class="rv imgrev"><img src="img/ba-face-after.jpg" alt="After: more balanced proportions" width="414" height="880" loading="lazy"><figcaption>After</figcaption></figure>
+          </div>
+          <p class="wcap"><span class="serif">&ldquo;Lip enhancement can shift overall facial&nbsp;harmony.&rdquo;</span></p>
+        </div>
+        <div class="pane" id="w-nose" role="tabpanel">
+          <div class="dip">
+            <figure class="rv imgrev"><img src="img/ba-nose-before.jpg" alt="Before" width="488" height="1030" loading="lazy"><figcaption>Before</figcaption></figure>
+            <figure class="rv imgrev"><img src="img/ba-nose-after.jpg" alt="After: a smoother profile, no surgery" width="488" height="1030" loading="lazy"><figcaption>After</figcaption></figure>
+          </div>
+          <p class="wcap"><span class="serif">&ldquo;The nose is the architectural center of the&nbsp;face.&rdquo;</span> Non-surgical, no&nbsp;downtime.</p>
+        </div>
+      </div>
+      <div class="wtxt rv from-r">
+        <p class="lab">What AI will learn about you</p>
+        <ul class="traits">
+          <li><b>Natural</b><span>Results people notice, not&nbsp;filler.</span></li>
+          <li><b>Precise</b><span>Millimeters, placed with&nbsp;intention.</span></li>
+          <li><b>Regenerative</b><span>Skin health first, inside and&nbsp;out.</span></li>
+        </ul>
+        <p class="small">We&rsquo;ll feature results like these on your new site and Google profile, with patient consent on file. Results vary. Shared publicly on <a href="https://www.instagram.com/skincultured/">@skincultured</a>.</p>
       </div>
     </div>
   </div>
@@ -1237,6 +1401,39 @@ footer{background:#FDFCFA;border-top:1px solid rgba(181,164,126,.2)}
   onScroll();
   /* Stagger siblings that reveal together */
   each(d.querySelectorAll('.quotes,.niches,.stats,.cards,.team,.ex'),function(g){ var k=0; each(g.children,function(c){ if(hasC(c,'rv')){ c.style.webkitTransitionDelay=c.style.transitionDelay=(k*110)+'ms'; k++; } }); });
+
+  /* Varied motion: assign a reveal style by role */
+  function tag(sel,c){ each(d.querySelectorAll(sel),function(el){ addC(el,c); if(!hasC(el,'rv')) addC(el,'rv'); }); }
+  tag('h2.rv','wipe');
+  tag('.ai .qs','from-l'); tag('.phone','from-r');
+  tag('.cake .ing','from-l'); tag('.cake .vis','zoom');
+  tag('.stat','zoom'); tag('.card','tilt'); tag('.niche','tilt');
+  tag('.collagen .t','from-l'); tag('.pcard','from-l'); tag('.pside > *','from-r');
+  tag('.later','zoom'); tag('.wcard','tilt');
+  each(d.querySelectorAll('.quotes .q'),function(q,k){ addC(q,k%2?'from-r':'from-l'); });
+  each(d.querySelectorAll('.step'),function(st,k){ addC(st,'from-l'); st.style.webkitTransitionDelay=st.style.transitionDelay=(k*90)+'ms'; });
+  each(d.querySelectorAll('.sub.rv'),function(x){ x.style.webkitTransitionDelay=x.style.transitionDelay='180ms'; });
+  if('IntersectionObserver' in w){ var io3=new IntersectionObserver(function(en){ each(en,function(e){ if(e.isIntersecting){ addC(e.target,'in'); io3.unobserve(e.target);} }); },{rootMargin:'0px 0px -8% 0px'});
+    each(d.querySelectorAll('.rv:not(.in)'),function(el){ io3.observe(el); }); }
+  else { each(d.querySelectorAll('.rv'),function(el){ addC(el,'in'); }); }
+
+  /* Count-up numbers */
+  function countUp(el){ if(el.getAttribute('data-done')) return; el.setAttribute('data-done','1');
+    var txt=el.textContent, m=txt.match(/([\d,]+(?:\.\d+)?)/); if(!m||hasC(d.body,'reduce')) return;
+    var raw=m[1], to=parseFloat(raw.replace(/,/g,'')), dec=(raw.split('.')[1]||'').length, comma=raw.indexOf(',')>-1, pre=txt.slice(0,m.index), post=txt.slice(m.index+raw.length), t0=null, dur=1600;
+    function fmt(v){ var s2=v.toFixed(dec); if(comma) s2=s2.replace(/\B(?=(\d{3})+(?!\d))/g,','); return pre+s2+post; }
+    function step(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/dur); k=1-Math.pow(1-k,3); el.textContent=fmt(to*k); if(k<1) (w.requestAnimationFrame||function(f){setTimeout(function(){f(+new Date());},16);})(step); else el.textContent=txt; }
+    el.textContent=fmt(0); (w.requestAnimationFrame||function(f){setTimeout(function(){f(+new Date());},16);})(step); }
+  var nums=d.querySelectorAll('.stat .n,.niche .num,.vs .n,.seal17 b');
+  if('IntersectionObserver' in w){ var io4=new IntersectionObserver(function(en){ each(en,function(e){ if(e.isIntersecting){ countUp(e.target); io4.unobserve(e.target);} }); },{threshold:.6}); each(nums,function(n){ io4.observe(n); }); }
+
+  /* Before/after compare slider */
+  var cr=$('cmpR'), cb=$('cmpB'), ch=$('cmpH'), cmp=$('cmp');
+  function setCmp(v){ cb.style.width=v+'%'; ch.style.left=v+'%'; var im=cb.querySelector('img'); im.style.width=cmp.offsetWidth+'px'; im.style.height='auto'; }
+  if(cr){ cr.oninput=function(){ setCmp(+cr.value); }; cr.onchange=cr.oninput; setCmp(50);
+    w.addEventListener('resize',function(){ setCmp(+cr.value); },false);
+    /* a gentle one-time sweep so people notice it moves */
+    if(!hasC(d.body,'reduce') && 'IntersectionObserver' in w){ var io5=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io5.disconnect(); var t0=null; (function sw(ts){ ts=ts||+new Date(); if(!t0) t0=ts; var k=(ts-t0)/2400; if(k>1){ setCmp(50); cr.value=50; return; } var v=50+Math.sin(k*Math.PI*2)*22; setCmp(v); cr.value=v; (w.requestAnimationFrame||function(f){setTimeout(f,16);})(sw); })(); } },{threshold:.6}); io5.observe(cmp); } }
 
   /* Worth calculator */
   var R=0.023, PLAN=4500, s=$('w-slider');
