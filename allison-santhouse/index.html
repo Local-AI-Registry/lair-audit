@@ -331,6 +331,14 @@ footer li{margin-bottom:6px}
 .acols .no li{color:#556070}
 .combo{background:#F7FAFE;border-radius:16px;padding:14px 18px;font-size:18px;margin-top:10px}
 
+
+.paybox{margin-top:22px;border-top:1px solid #EEF1F5;padding-top:20px}
+.code{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;background:#F3F7FF;border:1.5px dashed #1F4FE0;border-radius:14px;padding:10px 12px;margin:14px 0 0}
+.code b{font-size:20px;letter-spacing:.04em;color:#1F4FE0;margin-right:12px;font-variant-numeric:tabular-nums}
+.code span{font-size:15px;color:#3E4A5C;-webkit-flex:1 1 160px;flex:1 1 160px}
+.code button{font:inherit;font-size:15px;font-weight:700;border:0;background:#1F4FE0;color:#fff;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;margin-left:auto}
+.final .code{max-width:460px;margin:18px auto 0;text-align:left}
+
 /* Mobile sticky */
 .mbar{display:none}
 
@@ -404,7 +412,7 @@ footer li{margin-bottom:6px}
   </form>
 </div>
 
-<div class="promo">Referral rate: <b>$4,500 a month</b>, not $5,000. Good through Wednesday, Dec&nbsp;9.</div>
+<div class="promo">Referral rate: <b>$4,500 a month</b> with code <b>LAIR500OFF</b>. Good through Wednesday, Dec&nbsp;9.</div>
 
 <header class="hdr">
   <div class="wrap">
@@ -891,6 +899,11 @@ footer li{margin-bottom:6px}
           <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1F7A53" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Explainer videos, with Reels and Shorts&nbsp;cuts</li>
           <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1F7A53" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Your area held for your&nbsp;services</li>
         </ul>
+        <div class="paybox">
+          <a class="btn paylink" href="https://buy.stripe.com/00w14n3EV3NEcKC4aDejK03" target="_blank" rel="noopener">Start now for $4,500/mo</a>
+          <div class="code"><b>LAIR500OFF</b><span>Enter at checkout for $500 off: $4,500 instead of $5,000. Good through Dec&nbsp;9.</span><button type="button" class="copyc">Copy code</button></div>
+          <p class="small" style="margin-top:10px">Secure checkout by Stripe. Questions first? Text Bridgette at (561)&nbsp;436-0607.</p>
+        </div>
       </div>
       <div class="pside">
         <div class="math rv">
@@ -994,9 +1007,10 @@ footer li{margin-bottom:6px}
 <section class="final" id="next">
   <div class="wrap narrow">
     <h2 class="rv">Ready for open <span class="serif">water?</span></h2>
-    <p class="sub rv" style="margin-left:auto;margin-right:auto">Start by Wednesday, Dec&nbsp;9, 2026 to keep the $4,500 rate and hold Hollywood for your&nbsp;services.</p>
-    <p style="margin-top:28px" class="rv"><a class="btn" href="tel:+15614360607" id="ctaCall">Call or text Bridgette</a></p>
-    <p class="contact rv">(561) 436-0607 &middot; <a href="mailto:bridgette@localairegistry.com?subject=Allison%20Santhouse%20proposal">bridgette@localairegistry.com</a></p>
+    <p class="sub rv" style="margin-left:auto;margin-right:auto">Start by Wednesday, Dec&nbsp;9, 2026 with code LAIR500OFF to keep the $4,500 rate and hold Hollywood for your&nbsp;services.</p>
+    <p style="margin-top:28px" class="rv"><a class="btn paylink" href="https://buy.stripe.com/00w14n3EV3NEcKC4aDejK03" target="_blank" rel="noopener">Start now for $4,500/mo</a></p>
+    <div class="rv"><div class="code"><b>LAIR500OFF</b><span>Enter at checkout for $500 off: $4,500 instead of $5,000. Good through Dec&nbsp;9.</span><button type="button" class="copyc">Copy code</button></div></div>
+    <p class="contact rv">Rather talk first? <a href="tel:+15614360607" id="ctaCall">Call or text Bridgette</a> at (561) 436-0607 &middot; <a href="mailto:bridgette@localairegistry.com?subject=Allison%20Santhouse%20proposal">bridgette@localairegistry.com</a></p>
     <p class="sign rv">Steve &amp; Bridgette</p>
   </div>
 </section>
@@ -1121,6 +1135,13 @@ footer li{margin-bottom:6px}
   $('bpPrev').onclick=function(){ bp(bpSel-1); bpAuto=false; }; $('bpNext').onclick=function(){ bp(bpSel+1); bpAuto=false; };
   bp(0);
   setInterval(function(){ if(bpAuto && d.visibilityState!=='hidden'){ var r=$('blueprint').getBoundingClientRect(); if(r.top<w.innerHeight && r.bottom>0) bp(bpSel+1); } },4500);
+
+  /* Payment links + copy code */
+  each(d.querySelectorAll('.paylink'),function(a){ a.onclick=function(){ track('pay'); }; });
+  each(d.querySelectorAll('.copyc'),function(b){ b.onclick=function(){
+    var done=function(){ b.innerHTML='Copied'; setTimeout(function(){ b.innerHTML='Copy code'; },2000); };
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText('LAIR500OFF').then(done,function(){ b.innerHTML='LAIR500OFF'; }); return; } }catch(e){}
+    b.innerHTML='LAIR500OFF'; }; });
 
   /* Worth calculator */
   var R=0.023, PLAN=4500, s=$('w-slider');
