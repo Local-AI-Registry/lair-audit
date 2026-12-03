@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ciao Bella | Plastic-free hair ties made from pineapple leaves</title>
+<meta name="description" content="The Everyday Hair Halo: plastic-free hair ties made from pineapple leaf fiber. A strong, creaseless hold without pulling or snapping. 5% of every sale funds girls' sports.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Ciao Bella homepage concept v3. Her palette, pushed: aubergine #3B2430, plum #6E4B5E, blush #F2E6E1, cream #F7F2EC, gold #D9B45A. Her type: Playfair Display + Montserrat. */
+*{-webkit-box-sizing:border-box;box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;background:#F7F2EC;color:#2B1E25;font:15px/1.7 Montserrat,Helvetica,Arial,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.pf{font-family:"Playfair Display",Georgia,serif}
+.cap{text-transform:uppercase;letter-spacing:.26em;font-size:11px;font-weight:600}
+.w{max-width:1320px;margin:0 auto;padding:0 40px}
+.fx{display:-webkit-box;display:-webkit-flex;display:flex}
+.btn{display:inline-block;background:#D9B45A;color:#2B1E25;padding:18px 34px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
+.btn.pl{background:#3B2430;color:#F7F2EC}
+.ghost{display:inline-block;padding:17px 0;margin-left:28px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;border-bottom:1px solid currentColor}
+.grain{position:relative}
+.grain:after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;pointer-events:none;opacity:.09;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* marquee */
+.mq{overflow:hidden;white-space:nowrap}
+.mq .tr{display:inline-block;-webkit-animation:mq 38s linear infinite;animation:mq 38s linear infinite}
+@-webkit-keyframes mq{to{-webkit-transform:translateX(-50%)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+.ann{background:#3B2430;color:#E9DCD3;font-size:11px;letter-spacing:.24em;text-transform:uppercase;padding:11px 0}
+.ann span{margin:0 26px}
+.ann b{color:#D9B45A;font-weight:600}
+
+/* hero */
+.hero{position:relative;background:#4A2F3D;color:#F7F2EC;min-height:760px;overflow:hidden}
+.hero .ph{position:absolute;top:0;right:0;bottom:0;width:62%;background:#8A8080 url(img/hero-wide.jpg) 38% 30%/cover no-repeat}
+.hero .ph:after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:-webkit-linear-gradient(left,#4A2F3D 0%,rgba(74,47,61,.85) 14%,rgba(74,47,61,.15) 42%,rgba(74,47,61,0) 60%);background:linear-gradient(90deg,#4A2F3D 0%,rgba(74,47,61,.85) 14%,rgba(74,47,61,.15) 42%,rgba(74,47,61,0) 60%)}
+.nav{position:relative;z-index:3;height:92px;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+.nav .l span,.nav .r span{font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin-right:30px}
+.nav .r span{margin:0 0 0 30px}
+.logo{font-family:"Playfair Display",Georgia,serif;font-size:30px;letter-spacing:.2em;text-align:center;line-height:1}
+.logo small{display:block;font-family:Montserrat,Arial;font-size:8px;letter-spacing:.6em;opacity:.7;margin-top:6px}
+.hero .copy{position:relative;z-index:2;padding:96px 0 120px;max-width:720px}
+.hero .cap{color:#D9B45A}
+.hero h1{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:116px;line-height:.92;letter-spacing:-.02em;margin:26px 0 30px}
+.hero h1 em{display:block;font-style:italic;color:#D9B45A;padding-left:86px}
+.hero p{font-size:17px;max-width:420px;color:#E9DCD3;margin:0 0 40px}
+.badge{position:absolute;z-index:3;left:44%;bottom:64px;width:168px;height:168px}
+.badge svg{width:100%;height:100%;-webkit-animation:spin 26s linear infinite;animation:spin 26s linear infinite}
+.badge b{position:absolute;left:0;right:0;top:50%;margin-top:-26px;text-align:center;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:40px;line-height:52px;color:#D9B45A}
+@-webkit-keyframes spin{to{-webkit-transform:rotate(360deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.leafline{position:absolute;z-index:1;left:-40px;bottom:-30px;width:520px;opacity:.22}
+
+/* press */
+.press{background:#F7F2EC;border-bottom:1px solid #E7DCD3;padding:26px 0}
+.press span{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:22px;color:#8C7A83;margin:0 34px}
+.press i{font-style:normal;color:#D9B45A;font-size:14px}
+
+/* statement */
+.stmt{padding:150px 0 140px;text-align:center}
+.stmt p{font-family:"Playfair Display",Georgia,serif;font-size:50px;line-height:1.22;color:#2B1E25;max-width:1060px;margin:22px auto 0;letter-spacing:-.01em}
+.stmt em{color:#6E4B5E}
+.dot{display:inline-block;width:92px;height:56px;border-radius:999px;background-size:cover;background-position:center;vertical-align:middle;margin:0 6px;position:relative;top:-5px}
+
+/* product */
+.prod{background:#F4EAE8;overflow:hidden;position:relative}
+.prod .mono{position:absolute;right:-4%;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);font-family:"Playfair Display",Georgia,serif;font-size:560px;line-height:1;color:#ECDCD7;letter-spacing:-.06em;pointer-events:none}
+.prod .w{position:relative;-webkit-box-align:center;-webkit-align-items:center;align-items:center;padding-top:120px;padding-bottom:120px}
+.prod .pic{-webkit-box-flex:1;-webkit-flex:1 1 56%;flex:1 1 56%}
+.prod .pic img{width:100%;height:auto}
+.prod .info{-webkit-box-flex:1;-webkit-flex:1 1 44%;flex:1 1 44%;padding-left:70px}
+.prod h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:58px;line-height:1.02;margin:16px 0 14px;letter-spacing:-.01em}
+.prod h2 em{color:#6E4B5E}
+.prod .price{font-size:18px;color:#6E4B5E;margin-bottom:22px}
+.prod .lead{color:#5A4750;max-width:440px;margin:0}
+.sizes{margin:34px 0 30px;-webkit-box-align:end;-webkit-align-items:flex-end;align-items:flex-end}
+.sz{-webkit-box-flex:1;-webkit-flex:1;flex:1;text-align:center;padding:16px 4px 14px;border-bottom:1px solid #D9C9C1;cursor:pointer}
+.sz svg{display:block;margin:0 auto 10px;overflow:visible}
+.sz b{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.sz span{font-size:13px;color:#8C7A83}
+.sz.on{border-bottom:2px solid #3B2430}
+.sz.on ellipse{stroke:#6E4B5E}
+.perks{list-style:none;padding:0;margin:34px 0 0}
+.perks li{padding:14px 0;border-top:1px solid #E2D2CA;font-size:14px;color:#5A4750}
+.perks li b{display:inline-block;width:118px;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-style:italic;font-size:19px;color:#2B1E25}
+
+/* bento */
+.bento{padding:130px 0}
+.head{-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;-webkit-box-align:end;-webkit-align-items:flex-end;align-items:flex-end;margin-bottom:46px}
+.head h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:64px;line-height:1;letter-spacing:-.015em;margin:14px 0 0}
+.head h2 em{color:#6E4B5E}
+.head p{max-width:360px;color:#5A4750;margin:0}
+.grid{-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -8px}
+.cell{padding:8px}
+.grid .grid{margin:-8px}
+.tile{position:relative;height:100%;min-height:300px;background-size:cover;background-position:center;overflow:hidden}
+.tile:not(.sol):before{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:-webkit-linear-gradient(bottom,rgba(43,30,37,.72),rgba(43,30,37,0));background:linear-gradient(0deg,rgba(43,30,37,.72),rgba(43,30,37,0))}
+.tile .lab{position:absolute;left:24px;bottom:22px;right:24px;color:#fff;font-family:"Playfair Display",Georgia,serif;font-size:28px;line-height:1.1;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.tile .lab small{display:block;font-family:Montserrat,Arial;font-size:10px;letter-spacing:.26em;text-transform:uppercase;margin-bottom:8px;opacity:.9}
+.tile.sol{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;padding:34px}
+.tile.plum{background:#6E4B5E;color:#F7F2EC}
+.tile.gold{background:#D9B45A;color:#2B1E25}
+.tile.sol q{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:34px;line-height:1.15;quotes:none}
+.tile.sol .big{font-family:"Playfair Display",Georgia,serif;font-size:96px;line-height:.9}
+
+/* compare */
+.cmp{background:#FBF8F4;padding:120px 0;border-top:1px solid #EDE3DA}
+.ctbl{width:100%;max-width:900px;margin:0 auto;border-collapse:collapse}
+.ctbl th{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:22px;padding:0 0 18px;text-align:center}
+.ctbl th:first-child{text-align:left}
+.ctbl th.us{color:#6E4B5E;font-style:italic}
+.ctbl td{padding:20px 8px;border-top:1px solid #E7DCD3;text-align:center;font-size:15px}
+.ctbl td:first-child{text-align:left;color:#2B1E25}
+.ctbl td.us{background:#F2E6E1}
+.yes{color:#3F6B3A;font-weight:600}.no{color:#A9978F}
+
+/* impact */
+.imp{background:#3B2430;color:#E9DCD3;padding:150px 0;overflow:hidden}
+.imp .w{-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+.imp .n{font-family:"Playfair Display",Georgia,serif;font-size:280px;line-height:.8;color:#D9B45A;letter-spacing:-.04em;padding-right:70px;white-space:nowrap}
+.imp .n i{font-style:italic;font-size:.62em;vertical-align:.32em;margin-left:-.04em}
+.imp h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:58px;line-height:1.02;color:#F7F2EC;margin:16px 0 22px;letter-spacing:-.01em}
+.imp h2 em{color:#D9B45A}
+.imp p{max-width:520px;margin:0 0 34px;font-size:16px}
+.imp .cap{color:#D9B45A}
+
+/* leaf to loop */
+.loop{padding:140px 0}
+.steps{margin:0 -24px}
+.step{-webkit-box-flex:1;-webkit-flex:1 1 0;flex:1 1 0;padding:0 24px}
+.step svg{width:100%;height:170px;display:block;margin-bottom:28px;background:#F2E6E1}
+.step .no{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:#B38E3F;font-size:20px}
+.step h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:30px;margin:6px 0 10px;line-height:1.1}
+.step p{color:#5A4750;margin:0}
+
+/* faq */
+.faq{background:#F2E6E1;padding:130px 0}
+.faq .w{-webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start}
+.faq .l{-webkit-flex:0 0 38%;flex:0 0 38%;padding-right:60px}
+.faq .l h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:58px;line-height:1;margin:14px 0 18px}
+.faq .l h2 em{color:#6E4B5E}
+.faq .r{-webkit-box-flex:1;-webkit-flex:1;flex:1}
+.faq details{border-top:1px solid #D9C9C1;padding:22px 0}
+.faq details:last-child{border-bottom:1px solid #D9C9C1}
+.faq summary{list-style:none;cursor:pointer;font-family:"Playfair Display",Georgia,serif;font-size:23px;position:relative;padding-right:40px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";position:absolute;right:4px;top:-2px;font-family:Montserrat,Arial;font-weight:400;font-size:24px;color:#6E4B5E}
+.faq details[open] summary:after{content:"\2013"}
+.faq details p{margin:12px 0 0;color:#5A4750;max-width:620px}
+
+/* founding list */
+.join{background:#6E4B5E;color:#F7F2EC;padding:110px 0;text-align:center}
+.join h2{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:56px;line-height:1.05;margin:16px 0 14px}
+.join h2 em{color:#D9B45A}
+.join p{color:#E9DCD3;margin:0 auto 34px;max-width:480px}
+.join form{max-width:520px;margin:0 auto;border-bottom:1px solid rgba(247,242,236,.5);-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+.join input{-webkit-box-flex:1;-webkit-flex:1;flex:1;background:transparent;border:0;color:#fff;font:inherit;font-size:16px;padding:16px 0}
+.join input::placeholder{color:#D3C2C9}
+.join button{background:none;border:0;color:#D9B45A;font:inherit;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;cursor:pointer}
+
+/* footer */
+.foot{background:#2B1E25;color:#BFAEB6;padding:90px 0 0;font-size:13px;overflow:hidden}
+.foot .cols{-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.foot .c{margin-bottom:30px;min-width:170px}
+.foot .c .cap{display:block;color:#D9B45A;margin-bottom:14px}
+.foot .c span{display:block;margin-bottom:6px}
+.foot .huge{font-family:"Playfair Display",Georgia,serif;font-size:14.6vw;line-height:.8;letter-spacing:0;color:#3B2A33;white-space:nowrap;margin:40px 0 -2.2vw;text-align:center}
+
+/* reveal */
+.js .rv{opacity:0;-webkit-transform:translateY(26px);transform:translateY(26px);-webkit-transition:opacity 1s cubic-bezier(.2,.7,.2,1),-webkit-transform 1s cubic-bezier(.2,.7,.2,1);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;-webkit-transform:none;transform:none}
+@media (prefers-reduced-motion:reduce){.mq .tr,.badge svg{-webkit-animation:none;animation:none}.js .rv{opacity:1;-webkit-transform:none;transform:none}}
+
+@media(max-width:900px){
+ .w{padding:0 22px}
+ .nav{height:72px}.nav .l,.nav .r span.x{display:none}.logo{font-size:22px}
+ .hero{min-height:0}
+ .hero .ph{position:relative;width:100%;height:440px;background-image:url(img/hero-tall.jpg);background-position:50% 25%}
+ .hero .ph:after{background:-webkit-linear-gradient(bottom,#4A2F3D 0%,rgba(74,47,61,0) 45%);background:linear-gradient(0deg,#4A2F3D 0%,rgba(74,47,61,0) 45%)}
+ .nav{position:absolute;left:0;right:0;top:0;padding:0 22px}
+ .hero .copy{padding:0 0 72px;margin-top:-90px}
+ .hero h1{font-size:64px}.hero h1 em{padding-left:34px}
+ .badge{left:auto;right:16px;bottom:auto;top:190px;width:108px;height:108px}.badge b{font-size:28px}
+ .ghost{margin-left:18px}
+ .press span{font-size:18px;margin:0 20px}
+ .stmt{padding:90px 0}.stmt p{font-size:30px}.dot{width:62px;height:38px}
+ .prod .w{-webkit-flex-wrap:wrap;flex-wrap:wrap;padding-top:70px;padding-bottom:80px}
+ .prod .pic,.prod .info{-webkit-flex:1 1 100%;flex:1 1 100%}.prod .info{padding:20px 0 0}
+ .prod h2,.head h2,.faq .l h2,.join h2{font-size:42px}.imp h2{font-size:40px}
+ .prod .mono{font-size:300px;top:auto;bottom:-60px;-webkit-transform:none;transform:none}
+ .bento,.cmp,.loop,.faq{padding:80px 0}
+ .head{display:block}.head p{margin-top:14px}
+ .cell{width:100%!important}.tile{min-height:340px}
+ .ctbl td,.ctbl th{font-size:14px}.ctbl th{font-size:17px}
+ .imp{padding:90px 0}.imp .w{-webkit-flex-wrap:wrap;flex-wrap:wrap}.imp .n{font-size:180px;padding:0 0 26px}
+ .steps{-webkit-flex-wrap:wrap;flex-wrap:wrap}.step{-webkit-flex:1 1 100%;flex:1 1 100%;margin-bottom:40px}
+ .faq .w{-webkit-flex-wrap:wrap;flex-wrap:wrap}.faq .l{-webkit-flex:1 1 100%;flex:1 1 100%;padding:0 0 20px}
+ .join{padding:80px 0}
+ .faq .r{-webkit-flex:1 1 100%;flex:1 1 100%;width:100%}
+ .leafline{width:300px}
+}
+</style>
+<script>document.documentElement.className+=' js';</script>
+</head>
+<body>
+
+<div class="ann mq"><div class="tr">
+ <span>Plastic-free, always</span><span>Made from pineapple leaves</span><span><b>5% of every sale</b> to girls' sports</span><span>Free shipping over $35</span><span>Designed in Coronado</span>
+ <span>Plastic-free, always</span><span>Made from pineapple leaves</span><span><b>5% of every sale</b> to girls' sports</span><span>Free shipping over $35</span><span>Designed in Coronado</span>
+</div></div>
+
+<section class="hero grain">
+ <div class="ph" role="img" aria-label="Woman wearing a black Ciao Bella Hair Halo in a low bun"></div>
+ <div class="w">
+  <nav class="nav fx">
+   <div class="l"><span>Shop</span><span>Hair Halo™</span><span>Our story</span></div>
+   <div class="logo">CIAO BELLA<small>COLLECTIVE</small></div>
+   <div class="r"><span class="x">Impact</span><span class="x">Search</span><span>Bag (0)</span></div>
+  </nav>
+  <div class="copy">
+   <span class="cap">The Everyday Hair Halo™</span>
+   <h1>Better hair.<em>Less waste.</em></h1>
+   <p>Plastic-free hair ties made from pineapple leaves. A strong, creaseless hold that won't pull, snap or damage your hair.</p>
+   <a class="btn" href="#shop">Shop the Hair Halo</a><a class="ghost" href="#impact">Our story</a>
+  </div>
+ </div>
+ <div class="badge" aria-hidden="true">
+  <svg viewBox="0 0 200 200"><defs><path id="cir" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><circle cx="100" cy="100" r="98" fill="#3B2430" opacity=".55"/><text font-family="Montserrat,Arial" font-size="12" letter-spacing="2" fill="#F7F2EC"><textPath href="#cir" xlink:href="#cir">PLASTIC-FREE · PINEAPPLE FIBER · WOMEN-OWNED ·</textPath></text></svg>
+  <b>CB</b>
+ </div>
+ <svg class="leafline" viewBox="0 0 520 360" aria-hidden="true"><g fill="none" stroke="#D9B45A" stroke-width="1.4" stroke-linecap="round"><path d="M260 360 C 250 260 220 170 150 70"/><path d="M260 360 C 262 250 270 150 300 20"/><path d="M260 360 C 290 270 350 190 440 120"/><path d="M260 360 C 220 300 150 260 40 230"/><path d="M260 360 C 300 320 380 300 500 300"/><path d="M200 150 C 215 160 225 175 228 190"/><path d="M290 110 C 280 125 276 140 278 156"/><path d="M380 180 C 368 186 356 196 350 208"/></g></svg>
+</section>
+
+<div class="press mq"><div class="tr">
+ <span>Times of San Diego</span><i>✦</i><span>CBS 8</span><i>✦</i><span>Barchart</span><i>✦</i><span>Washington City Paper</span><i>✦</i><span>Salisbury Post</span><i>✦</i><span>Big News Network</span><i>✦</i>
+ <span>Times of San Diego</span><i>✦</i><span>CBS 8</span><i>✦</i><span>Barchart</span><i>✦</i><span>Washington City Paper</span><i>✦</i><span>Salisbury Post</span><i>✦</i><span>Big News Network</span><i>✦</i>
+</div></div>
+
+<section class="stmt"><div class="w rv">
+ <span class="cap" style="color:#8C7A83">Plastic-free hair ties</span>
+ <p>A hair tie made from <span class="dot" style="background-image:url(img/g-leaves.jpg)"></span> pineapple leaves. <em>Kind to your hair,</em> and kind to the planet when one <span class="dot" style="background-image:url(img/halo-stack.jpg);background-color:#F2E6E1"></span> inevitably goes missing.</p>
+</div></section>
+
+<section class="prod" id="shop">
+ <div class="mono" aria-hidden="true">CB</div>
+ <div class="w fx">
+  <div class="pic rv"><img src="img/halo-stack.jpg" alt="Three Natural Everyday Hair Halos stacked, gold CB embroidery" width="900" height="907"></div>
+  <div class="info rv">
+   <span class="cap" style="color:#6E4B5E">Shop the Hair Halo™</span>
+   <h2>The Everyday <em>Hair Halo.</em></h2>
+   <div class="price">From $5.99 · Natural</div>
+   <p class="lead">Soft and ruched, with a pineapple leaf fiber wrap around a natural rubber and cotton core. Made for thick, fine, curly and straight hair.</p>
+   <div class="sizes fx" role="radiogroup" aria-label="Size">
+    <div class="sz"><svg width="30" height="30"><ellipse cx="15" cy="15" rx="9" ry="9" fill="none" stroke="#B9A79F" stroke-width="3"/></svg><b>Teenie</b><span>$5.99</span></div>
+    <div class="sz"><svg width="38" height="38"><ellipse cx="19" cy="19" rx="13" ry="13" fill="none" stroke="#B9A79F" stroke-width="4"/></svg><b>Mini</b><span>$10.99</span></div>
+    <div class="sz on"><svg width="46" height="46"><ellipse cx="23" cy="23" rx="17" ry="17" fill="none" stroke="#B9A79F" stroke-width="5"/></svg><b>Regular</b><span>$12.99</span></div>
+    <div class="sz"><svg width="56" height="56"><ellipse cx="28" cy="28" rx="21" ry="21" fill="none" stroke="#B9A79F" stroke-width="6"/></svg><b>Biggie</b><span>$14.99</span></div>
+   </div>
+   <a class="btn pl" href="#shop">Add to bag · $12.99</a>
+   <ul class="perks">
+    <li><b>No creases.</b> Take it out and your hair stays smooth.</li>
+    <li><b>No snapping.</b> A strong hold that doesn't pull.</li>
+    <li><b>No plastic.</b> Pineapple leaf, natural rubber, cotton.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="bento"><div class="w">
+ <div class="head fx rv">
+  <div><span class="cap" style="color:#6E4B5E">Worn every day</span><h2>Every hair. <em>Every&nbsp;day.</em></h2></div>
+  <p>Ponytails, buns, twists and braids. And on your wrist, looking good off&nbsp;duty.</p>
+ </div>
+ <div class="grid fx">
+  <div class="cell rv" style="width:41.6%"><div class="tile" style="background-image:url(img/g-leaves.jpg);min-height:616px"><div class="lab"><small>The everyday pony</small>Holds all day. No&nbsp;dent.</div></div></div>
+  <div class="cell" style="width:58.4%">
+   <div class="grid fx" style="height:100%">
+    <div class="cell rv" style="width:50%"><div class="tile" style="background-image:url(img/g-braids.jpg)"><div class="lab"><small>Twists &amp; braids</small>Gentle on textured&nbsp;hair.</div></div></div>
+    <div class="cell rv" style="width:50%"><div class="tile sol plum"><span class="cap" style="color:#D9B45A">Our founder</span><q>"Profit, people, planet."</q><span style="font-size:13px;color:#E9DCD3">Sage, founder</span></div></div>
+    <div class="cell rv" style="width:50%"><div class="tile sol gold"><span class="cap">Four sizes</span><span class="big">4</span><span style="font-size:14px">Teenie, Mini, Regular, Biggie. One for every kind of&nbsp;hair.</span></div></div>
+    <div class="cell rv" style="width:50%"><div class="tile" style="background-image:url(img/g-palms.jpg);background-position:center 28%"><div class="lab"><small>Wrist, ready</small>Off duty, still&nbsp;chic.</div></div></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="cmp"><div class="w">
+ <div style="text-align:center;margin-bottom:50px" class="rv"><span class="cap" style="color:#6E4B5E">Why it's different</span><h2 class="pf" style="font-weight:400;font-size:52px;line-height:1.05;margin:14px 0 0">Not your <em style="color:#6E4B5E">drugstore</em> hair tie.</h2></div>
+ <table class="ctbl rv">
+  <tr><th></th><th>Ordinary hair ties</th><th class="us">The Hair Halo™</th></tr>
+  <tr><td>Made from</td><td class="no">Synthetic rubber, polyester</td><td class="us">Pineapple leaf fiber</td></tr>
+  <tr><td>Leaves a crease</td><td class="no">Often</td><td class="us yes">No</td></tr>
+  <tr><td>Snaps or pulls</td><td class="no">Often</td><td class="us yes">No</td></tr>
+  <tr><td>Plastic</td><td class="no">Yes</td><td class="us yes">None</td></tr>
+  <tr><td>Gives back</td><td class="no">No</td><td class="us yes">5% of every sale</td></tr>
+ </table>
+</div></section>
+
+<section class="imp grain" id="impact"><div class="w fx">
+ <div class="n rv">5<i>%</i></div>
+ <div class="rv">
+  <span class="cap">Every order counts</span>
+  <h2>Every order puts a girl <em>in the game.</em></h2>
+  <p>5% of every sale, not just profit, goes straight to girls' sports at Sage's hometown high school in Wyoming. No middleman and no overhead. Straight to the&nbsp;girls.</p>
+  <a class="btn" href="#story">Read our story</a>
+ </div>
+</div></section>
+
+<section class="loop"><div class="w">
+ <div class="head fx rv">
+  <div><span class="cap" style="color:#6E4B5E">From leaf to loop</span><h2>Grown, not <em>manufactured.</em></h2></div>
+  <p>Every Hair Halo starts as a pineapple leaf left over after&nbsp;harvest.</p>
+ </div>
+ <div class="steps fx">
+  <div class="step rv"><svg viewBox="0 0 300 170" aria-hidden="true"><g fill="none" stroke="#6E4B5E" stroke-width="1.6" stroke-linecap="round"><path d="M150 150 C 140 110 120 80 80 40"/><path d="M150 150 C 152 100 156 70 170 20"/><path d="M150 150 C 165 115 195 90 235 70"/><path d="M150 150 C 130 135 100 125 60 122"/><path d="M118 92 C 125 98 130 106 131 114"/><path d="M162 70 C 157 78 155 86 156 94"/></g></svg><span class="no">i.</span><h3>The leaf</h3><p>Pineapple leaves left over from harvest, instead of going to&nbsp;waste.</p></div>
+  <div class="step rv"><svg viewBox="0 0 300 170" aria-hidden="true"><g fill="none" stroke="#6E4B5E" stroke-width="1.6" stroke-linecap="round"><path d="M70 60 C 120 50 180 70 230 60"/><path d="M70 75 C 120 65 180 85 230 75"/><path d="M70 90 C 120 80 180 100 230 90"/><path d="M70 105 C 120 95 180 115 230 105"/><path d="M70 120 C 120 110 180 130 230 120"/></g></svg><span class="no">ii.</span><h3>The fiber</h3><p>Turned into a strong, soft plant fiber with a natural rubber and cotton&nbsp;core.</p></div>
+  <div class="step rv"><svg viewBox="0 0 300 170" aria-hidden="true"><g fill="none" stroke="#6E4B5E" stroke-width="1.6"><ellipse cx="150" cy="88" rx="70" ry="40"/><ellipse cx="150" cy="88" rx="56" ry="30"/><path d="M98 70 q6 8 0 16 M114 60 q6 9 0 18 M132 54 q6 10 0 20 M150 52 q6 10 0 20 M168 54 q6 10 0 20 M186 60 q6 9 0 18 M202 70 q6 8 0 16" stroke-linecap="round"/></g><text x="150" y="96" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-size="22" fill="#B38E3F">CB</text></svg><span class="no">iii.</span><h3>The Halo</h3><p>Ruched into a hair tie that holds strong, never creases, and isn't&nbsp;plastic.</p></div>
+ </div>
+</div></section>
+
+<section class="faq"><div class="w fx">
+ <div class="l rv"><span class="cap" style="color:#6E4B5E">Good questions</span><h2>Everything <em>you'd ask.</em></h2><p style="color:#5A4750">Can't find it here? Write to help@ciaobellacollective.com.</p></div>
+ <div class="r rv">
+  <details open><summary>What are Ciao Bella hair ties made of?</summary><p>Pineapple leaf fiber on the outside, with a natural rubber and cotton core. No plastic.</p></details>
+  <details><summary>Will they crease or damage my hair?</summary><p>No. The soft, ruched wrap spreads the hold, so there's no dent and no snapping.</p></details>
+  <details><summary>Which size is right for me?</summary><p>There are four, from Teenie to Biggie. Our hair tie finder helps you pick in a minute.</p></details>
+  <details><summary>Are they good for curly or thick hair?</summary><p>Yes. The Hair Halo is made for thick, fine, curly and straight hair.</p></details>
+  <details><summary>Where does the 5% go?</summary><p>Straight to girls' sports at Sage's hometown high school in Wyoming.</p></details>
+ </div>
+</div></section>
+
+<section class="join grain"><div class="w rv">
+ <span class="cap" style="color:#D9B45A">The founding list</span>
+ <h2>Be first to <em>every new color.</em></h2>
+ <p>New colors, the plant-based jaw clips, and 10% off your first&nbsp;order.</p>
+ <form class="fx" onsubmit="return false"><input type="email" placeholder="Your email" aria-label="Email"><button type="submit">Join</button></form>
+</div></section>
+
+<footer class="foot"><div class="w">
+ <div class="cols fx">
+  <div class="c" style="max-width:300px"><span class="cap">Ciao Bella Collective</span><span>Better hair. Less waste. Designed in Coronado, California. Women-owned.</span></div>
+  <div class="c"><span class="cap">Shop</span><span>Hair Halo™</span><span>Bundles</span><span>Gift card</span><span>Wholesale</span></div>
+  <div class="c"><span class="cap">About</span><span>Our story</span><span>Impact</span><span>Press</span><span>Clinical trials</span></div>
+  <div class="c"><span class="cap">Help</span><span>help@ciaobellacollective.com</span><span>(619) 273-3241</span><span>1172 Orange Ave, Coronado</span></div>
+ </div>
+ <div class="huge" aria-hidden="true">CIAO BELLA</div>
+</div></footer>
+
+<script>
+(function(){var e=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){for(var i=0;i<e.length;i++)e[i].className+=' in';return;}
+var io=new IntersectionObserver(function(en){for(var k=0;k<en.length;k++)if(en[k].isIntersecting){en[k].target.className+=' in';io.unobserve(en[k].target);}},{threshold:.12});for(var j=0;j<e.length;j++)io.observe(e[j]);
+var s=document.querySelectorAll('.sz');for(var m=0;m<s.length;m++)s[m].onclick=function(){for(var n=0;n<s.length;n++)s[n].className='sz';this.className='sz on';};})();
+</script>
+</body>
+</html>
