@@ -572,6 +572,45 @@ html,body{overflow-x:hidden}
 .js .dip .rv.imgrev.in,.js .cmp.rv.imgrev.in{-webkit-clip-path:inset(0 round 24px);clip-path:inset(0 round 24px)}
 
 @media (max-width:900px){.minisea{top:47%;bottom:auto;width:34%;left:-6px}.arch figcaption{padding:10px 12px}.arch figcaption b{font-size:20px}.arch figcaption span{font-size:12px}}
+
+/* ===== Final polish: entrance, chapter nav, day 90 ===== */
+.js .hero .ln{display:inline-block;opacity:0;-webkit-transform:translateY(60%);transform:translateY(60%);-webkit-transition:opacity 1s cubic-bezier(.16,.84,.3,1),-webkit-transform 1.1s cubic-bezier(.16,.84,.3,1);transition:opacity 1s cubic-bezier(.16,.84,.3,1),transform 1.1s cubic-bezier(.16,.84,.3,1)}
+.hero h1 .ln{white-space:nowrap}
+.js .hero .hi{opacity:0;-webkit-transform:translateY(18px);transform:translateY(18px);-webkit-transition:opacity .9s ease,-webkit-transform .9s cubic-bezier(.16,.84,.3,1);transition:opacity .9s ease,transform .9s cubic-bezier(.16,.84,.3,1)}
+.js .hero.ready .ln,.js .hero.ready .hi{opacity:1;-webkit-transform:none;transform:none}
+.hero .ln:nth-child(2){-webkit-transition-delay:.12s;transition-delay:.12s}
+.hero .serif .ln:nth-child(1){-webkit-transition-delay:.3s;transition-delay:.3s}
+.hero .serif .ln:nth-child(2){-webkit-transition-delay:.42s;transition-delay:.42s}
+.hero .pill.hi{-webkit-transition-delay:0s;transition-delay:0s}
+.hero .lead.hi{-webkit-transition-delay:.6s;transition-delay:.6s}
+.hero .tldr.hi{-webkit-transition-delay:.75s;transition-delay:.75s}
+.hero .cta-row.hi{-webkit-transition-delay:.9s;transition-delay:.9s}
+.veil{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9998;background:#FDFCFA;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;-webkit-transition:opacity .9s ease,-webkit-transform 1.1s cubic-bezier(.16,.84,.3,1);transition:opacity .9s ease,transform 1.1s cubic-bezier(.16,.84,.3,1)}
+.veil.go{opacity:0;-webkit-transform:scale(1.04);transform:scale(1.04)}
+.veil b{font-family:Cormorant,Georgia,serif;font-style:italic;font-weight:500;font-size:40px;color:#0B1A2E}
+.chap{position:fixed;right:22px;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);z-index:40;display:none}
+.chap a{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-direction:row-reverse;flex-direction:row-reverse;text-decoration:none;padding:7px 0;color:#556070}
+.chap i{width:8px;height:8px;border-radius:50%;background:rgba(11,26,46,.18);-webkit-transition:all .4s;transition:all .4s}
+.chap span{font-size:13px;margin-right:12px;opacity:0;-webkit-transform:translateX(6px);transform:translateX(6px);-webkit-transition:all .35s;transition:all .35s;white-space:nowrap;background:rgba(253,252,250,.92);padding:3px 8px;border-radius:999px}
+.chap a:hover span,.chap a.on span{opacity:1;-webkit-transform:none;transform:none}
+.chap a.on i{background:#1F4FE0;-webkit-transform:scale(1.5);transform:scale(1.5);box-shadow:0 0 0 4px rgba(31,79,224,.12)}
+.chap.show{display:block}
+@media (max-width:1200px){.chap.show{display:none}}
+.d90{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:34px}
+.d90 .phone{-webkit-flex:1 1 52%;flex:1 1 52%}
+.d90 .screen{min-height:360px}
+.d90t{-webkit-flex:1 1 40%;flex:1 1 40%;padding-left:48px}
+.arc{list-style:none;margin:0 0 18px;padding:0}
+.arc li{padding:18px 0;border-top:1px solid rgba(181,164,126,.3)}
+.arc li:last-child{border-bottom:1px solid rgba(181,164,126,.3)}
+.arc .k{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#1F4FE0;margin-bottom:4px}
+.arc .k.bad{color:#C2361A}.arc .k.good{color:#1F7A53}
+.arc b{display:block;font-family:Cormorant,Georgia,serif;font-size:32px;font-weight:500;line-height:1.1}
+.arc li>span:last-child{font-size:17px;color:#4A5568}
+.chip.you.on{background:#1F4FE0;color:#fff;border-color:#1F4FE0}
+.caret{display:inline-block;width:2px;height:1em;background:#1F4FE0;vertical-align:-2px;margin-left:2px;-webkit-animation:blink 1s steps(2) infinite;animation:blink 1s steps(2) infinite}
+@media (max-width:900px){.d90{-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column}.d90 .phone,.d90t{width:100%}.d90t{padding-left:0;margin-top:28px}.hero h1 .ln{white-space:normal}}
+@media (prefers-reduced-motion:reduce){.js .hero .ln,.js .hero .hi{opacity:1;-webkit-transform:none;transform:none;-webkit-transition:none;transition:none}}
 </style>
 </head>
 <body class="nojs">
@@ -600,15 +639,27 @@ html,body{overflow-x:hidden}
 </header>
 
 <main>
+<nav class="chap" aria-label="Sections">
+  <a href="#work"><i></i><span>Your work</span></a>
+  <a href="#told"><i></i><span>What you said</span></a>
+  <a href="#ocean"><i></i><span>Blue ocean</span></a>
+  <a href="#asked"><i></i><span>AI today</span></a>
+  <a href="#niche"><i></i><span>Your niche</span></a>
+  <a href="#worth"><i></i><span>What it&rsquo;s worth</span></a>
+  <a href="#plan"><i></i><span>The plan</span></a>
+  <a href="#day90"><i></i><span>Day ninety</span></a>
+  <a href="#price"><i></i><span>Price</span></a>
+</nav>
+
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
     <div class="row">
       <div class="copy">
-        <span class="pill">For Allison Santhouse, PA &amp; Ruben Salama &middot; Hollywood,&nbsp;FL</span>
-        <h1>Hi Allison and Ruben. <span class="serif">Let&rsquo;s find your blue&nbsp;ocean.</span></h1>
-        <p class="lead">You want fewer, better patients. Those patients now ask AI who to see. Here&rsquo;s how we make you the&nbsp;answer.</p>
-        <div class="tldr">
+        <span class="pill hi">For Allison Santhouse, PA &amp; Ruben Salama &middot; Hollywood,&nbsp;FL</span>
+        <h1><span class="ln">Hi Allison</span> <span class="ln">and Ruben.</span> <span class="serif"><span class="ln">Let&rsquo;s find your</span> <span class="ln">blue&nbsp;ocean.</span></span></h1>
+        <p class="lead hi">You want fewer, better patients. Those patients now ask AI who to see. Here&rsquo;s how we make you the&nbsp;answer.</p>
+        <div class="tldr hi">
           <p class="lab">The 20-second version</p>
           <ul>
             <li><span class="dot g" aria-hidden="true">&#10003;</span><span>You start clean. No old listings to&nbsp;fix.</span></li>
@@ -617,7 +668,7 @@ html,body{overflow-x:hidden}
             <li><span class="dot b" aria-hidden="true">!</span><span>ChatGPT recommends about 1 in 100 local&nbsp;businesses.</span></li>
           </ul>
         </div>
-        <div class="cta-row">
+        <div class="cta-row hi">
           <a class="btn" href="#plan">See the plan</a>
           <a class="tlink" href="#told">What you told us &rsaquo;</a>
         </div>
@@ -672,53 +723,7 @@ html,body{overflow-x:hidden}
   </div>
 </section>
 
-
 <div class="marquee" aria-label="Allison&rsquo;s credentials"><div class="mtrack"><span>Board-certified dermatology PA</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>17+ years</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Cornell-trained</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Fifth Avenue &amp; Upper West Side</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Aesthetic trainer</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Natural lips</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Facial balancing</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Lasers</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Regenerative injectables</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Women&rsquo;s hormones</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span aria-hidden="true" class="dup"><span>Board-certified dermatology PA</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>17+ years</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Cornell-trained</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Fifth Avenue &amp; Upper West Side</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Aesthetic trainer</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Natural lips</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Facial balancing</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Lasers</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Regenerative injectables</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg><span>Women&rsquo;s hormones</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 0l1.4 4.6L12 6 7.4 7.4 6 12 4.6 7.4 0 6l4.6-1.4z" fill="#D9CBA8"/></svg></span></div></div>
-
-<!-- WHAT YOU TOLD US -->
-<section id="told" class="warm">
-  <div class="wrap">
-    <h2 class="rv">You said it best.</h2>
-    <svg class="orn rv" viewBox="0 0 64 12" aria-hidden="true"><path d="M2 6c6-6 10-6 15 0s9 6 15 0 10-6 15 0 9 6 15 0" fill="none" stroke="#B5A47E" stroke-width="1.6" stroke-linecap="round"/></svg>
-    <p class="sub rv">Your words from our call on Dec&nbsp;2. Our answer sits under each&nbsp;one.</p>
-    <div class="seg rv" role="tablist" aria-label="Whose priorities">
-      <button type="button" class="on" role="tab" aria-selected="true" data-tab="t-allison">Allison</button>
-      <button type="button" role="tab" aria-selected="false" data-tab="t-ruben">Ruben</button>
-    </div>
-    <div class="pane on" id="t-allison" role="tabpanel">
-      <div class="quotes">
-        <div class="q rv"><blockquote>&ldquo;I&rsquo;d rather see four really high quality patients in a day than&hellip; 15&nbsp;patients.&rdquo;</blockquote>
-          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>We aim AI at patients who choose on trust, not&nbsp;coupons.</span></p></div>
-        <div class="q rv"><blockquote>&ldquo;I don&rsquo;t want to be a med spa that has every single&nbsp;offering.&rdquo;</blockquote>
-          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A short menu, led by one signature program we build&nbsp;together.</span></p></div>
-        <div class="q rv"><blockquote>&ldquo;Selling a treatment not based on really science, but&hellip; what you need to&nbsp;offload.&rdquo;</blockquote>
-          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your story leads with skin health and science, everywhere AI&nbsp;reads.</span></p></div>
-        <div class="q rv"><blockquote>&ldquo;It&rsquo;s okay that I have some lines around my&nbsp;eyes.&rdquo;</blockquote>
-          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A warm, positive voice. Healthy and beautiful, not &ldquo;what&rsquo;s&nbsp;wrong.&rdquo;</span></p></div>
-        <div class="q rv"><blockquote>&ldquo;I&rsquo;m not standing there with a camera&hellip; I just don&rsquo;t do&nbsp;that.&rdquo;</blockquote>
-          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>We make the videos. You never have to film&nbsp;one.</span></p></div>
-        <div class="q rv"><blockquote>&ldquo;I don&rsquo;t really want this to live and die as a med&nbsp;spa.&rdquo;</blockquote>
-          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>We build a brand that can travel: new locations, maybe one hero product&nbsp;later.</span></p></div>
-      </div>
-    </div>
-    <div class="pane" id="t-ruben" role="tabpanel">
-      <div class="quotes">
-        <div class="q"><blockquote>&ldquo;Once you have been pigeonholed in a certain category&hellip; it&rsquo;s very hard to break&nbsp;out.&rdquo;</blockquote>
-          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>So we position you high-end on day one, on every source AI&nbsp;checks.</span></p></div>
-        <div class="q"><blockquote>&ldquo;I&rsquo;ve struggled tremendously to book social media&nbsp;inquiries.&rdquo;</blockquote>
-          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>We don&rsquo;t sell you a social grind. Social stays simple and on&nbsp;brand.</span></p></div>
-        <div class="q"><blockquote>&ldquo;Google Ads&hellip; about $30,000 a month. I dropped that to $1,500&hellip; still generating the&nbsp;same.&rdquo;</blockquote>
-          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>You&rsquo;ve already proven it: owned beats rented. We build the owned&nbsp;part.</span></p></div>
-        <div class="q"><blockquote>&ldquo;As a new business without a track record&hellip; how do we&nbsp;[get recommended]?&rdquo;</blockquote>
-          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>New helps. No old data to clean. We tell your 17 years, the same way, on about 20&nbsp;sources.</span></p></div>
-        <div class="q"><blockquote>&ldquo;I&rsquo;d love to work with one group to kind of figure everything&nbsp;out.&rdquo;</blockquote>
-          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One team: brand, site, press, listings, reviews and videos. One&nbsp;price.</span></p></div>
-        <div class="q"><blockquote>&ldquo;If our neighbor you&rsquo;re working with as well, how does that kind of play&nbsp;in?&rdquo;</blockquote>
-          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your area is exclusive for your services. We won&rsquo;t take a competitor&nbsp;nearby.</span></p></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- HER WORK -->
 <section id="work">
@@ -765,6 +770,51 @@ html,body{overflow-x:hidden}
           <li><b>Regenerative</b><span>Skin health first, inside and&nbsp;out.</span></li>
         </ul>
         <p class="small">We&rsquo;ll feature results like these on your new site and Google profile, with patient consent on file. Results vary. Shared publicly on <a href="https://www.instagram.com/skincultured/">@skincultured</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU TOLD US -->
+<section id="told" class="warm">
+  <div class="wrap">
+    <h2 class="rv">You said it best.</h2>
+    <svg class="orn rv" viewBox="0 0 64 12" aria-hidden="true"><path d="M2 6c6-6 10-6 15 0s9 6 15 0 10-6 15 0 9 6 15 0" fill="none" stroke="#B5A47E" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <p class="sub rv">Your words from our call on Dec&nbsp;2. Our answer sits under each&nbsp;one.</p>
+    <div class="seg rv" role="tablist" aria-label="Whose priorities">
+      <button type="button" class="on" role="tab" aria-selected="true" data-tab="t-allison">Allison</button>
+      <button type="button" role="tab" aria-selected="false" data-tab="t-ruben">Ruben</button>
+    </div>
+    <div class="pane on" id="t-allison" role="tabpanel">
+      <div class="quotes">
+        <div class="q rv"><blockquote>&ldquo;I&rsquo;d rather see four really high quality patients in a day than&hellip; 15&nbsp;patients.&rdquo;</blockquote>
+          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>We aim AI at patients who choose on trust, not&nbsp;coupons.</span></p></div>
+        <div class="q rv"><blockquote>&ldquo;I don&rsquo;t want to be a med spa that has every single&nbsp;offering.&rdquo;</blockquote>
+          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A short menu, led by one signature program we build&nbsp;together.</span></p></div>
+        <div class="q rv"><blockquote>&ldquo;Selling a treatment not based on really science, but&hellip; what you need to&nbsp;offload.&rdquo;</blockquote>
+          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your story leads with skin health and science, everywhere AI&nbsp;reads.</span></p></div>
+        <div class="q rv"><blockquote>&ldquo;It&rsquo;s okay that I have some lines around my&nbsp;eyes.&rdquo;</blockquote>
+          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A warm, positive voice. Healthy and beautiful, not &ldquo;what&rsquo;s&nbsp;wrong.&rdquo;</span></p></div>
+        <div class="q rv"><blockquote>&ldquo;I&rsquo;m not standing there with a camera&hellip; I just don&rsquo;t do&nbsp;that.&rdquo;</blockquote>
+          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>We make the videos. You never have to film&nbsp;one.</span></p></div>
+        <div class="q rv"><blockquote>&ldquo;I don&rsquo;t really want this to live and die as a med&nbsp;spa.&rdquo;</blockquote>
+          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>We build a brand that can travel: new locations, maybe one hero product&nbsp;later.</span></p></div>
+      </div>
+    </div>
+    <div class="pane" id="t-ruben" role="tabpanel">
+      <div class="quotes">
+        <div class="q"><blockquote>&ldquo;Once you have been pigeonholed in a certain category&hellip; it&rsquo;s very hard to break&nbsp;out.&rdquo;</blockquote>
+          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>So we position you high-end on day one, on every source AI&nbsp;checks.</span></p></div>
+        <div class="q"><blockquote>&ldquo;I&rsquo;ve struggled tremendously to book social media&nbsp;inquiries.&rdquo;</blockquote>
+          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>We don&rsquo;t sell you a social grind. Social stays simple and on&nbsp;brand.</span></p></div>
+        <div class="q"><blockquote>&ldquo;Google Ads&hellip; about $30,000 a month. I dropped that to $1,500&hellip; still generating the&nbsp;same.&rdquo;</blockquote>
+          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>You&rsquo;ve already proven it: owned beats rented. We build the owned&nbsp;part.</span></p></div>
+        <div class="q"><blockquote>&ldquo;As a new business without a track record&hellip; how do we&nbsp;[get recommended]?&rdquo;</blockquote>
+          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>New helps. No old data to clean. We tell your 17 years, the same way, on about 20&nbsp;sources.</span></p></div>
+        <div class="q"><blockquote>&ldquo;I&rsquo;d love to work with one group to kind of figure everything&nbsp;out.&rdquo;</blockquote>
+          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One team: brand, site, press, listings, reviews and videos. One&nbsp;price.</span></p></div>
+        <div class="q"><blockquote>&ldquo;If our neighbor you&rsquo;re working with as well, how does that kind of play&nbsp;in?&rdquo;</blockquote>
+          <p class="ans"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#EAF2FE"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="#1F4FE0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your area is exclusive for your services. We won&rsquo;t take a competitor&nbsp;nearby.</span></p></div>
       </div>
     </div>
   </div>
@@ -866,6 +916,43 @@ html,body{overflow-x:hidden}
   </div>
 </section>
 
+<!-- NICHES -->
+<section id="niche" class="warm">
+  <div class="wrap">
+    <h2 class="rv">Niches make <span class="serif">riches.</span></h2>
+    <svg class="orn rv" viewBox="0 0 64 12" aria-hidden="true"><path d="M2 6c6-6 10-6 15 0s9 6 15 0 10-6 15 0 9 6 15 0" fill="none" stroke="#B5A47E" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <p class="sub rv">Three blue oceans that fit what you told us. Our early read is below. We pick the final one&nbsp;together.</p>
+    <div class="niches">
+      <div class="niche pick rv">
+        <span class="tag">Our early pick</span>
+        <div class="letter">A</div>
+        <h3>Midlife skin</h3>
+        <p style="margin-top:8px">Skin and hormones together, for women in their 40s and&nbsp;50s.</p>
+        <p class="num">2,790</p><p class="small">Florida searches a month for menopause and hormone&nbsp;care</p>
+        <ul><li>AI split this between two practices. Nobody owns&nbsp;it.</li><li>Fits your hero-product idea for women in their&nbsp;40s.</li><li>Highest ad prices we saw: $14 to $17 a&nbsp;click.</li></ul>
+      </div>
+      <div class="niche rv">
+        <div class="letter">B</div>
+        <h3>Grow your own collagen</h3>
+        <p style="margin-top:8px">Regenerative skin: PRP and PRF, biostimulators, polynucleotides,&nbsp;exosomes.</p>
+        <p class="num">2,610</p><p class="small">Florida searches a month for these&nbsp;treatments</p>
+        <ul><li>Eight Hollywood places already sell it as an&nbsp;add-on.</li><li>Wins as a named program, not a menu&nbsp;line.</li><li>Best as the ingredients inside&nbsp;A.</li></ul>
+      </div>
+      <div class="niche rv">
+        <div class="letter">C</div>
+        <h3>Skin longevity</h3>
+        <p style="margin-top:8px">Peptides and longevity care, with skin as the visible&nbsp;proof.</p>
+        <p class="num">2,600</p><p class="small">Florida searches a month for longevity clinics and&nbsp;peptides</p>
+        <ul><li>Already named nearby: Santana Elite Care, VITAL&nbsp;MedSpa.</li><li>Peptide searches more than doubled in&nbsp;October.</li><li>A strong second chapter for the&nbsp;brand.</li></ul>
+      </div>
+    </div>
+    <details class="rv" style="margin-top:30px;max-width:760px">
+      <summary>What&rsquo;s in each number</summary>
+      <p class="small">A: menopause doctor near me 1,000; hormone replacement therapy for women 720; perimenopause treatment 590; bioidentical hormones near me 480. B: sculptra near me 1,000; prp facial 720; biostimulator 390; polynucleotides 390; exosome facial 70; prf filler 40. C: peptide therapy near me 1,600 (4,400 in October, up from 1,900 in September); longevity clinic 1,000. All Florida, monthly average over 12 months, Google Ads data via DataForSEO, Dec&nbsp;2,&nbsp;2026.</p>
+    </details>
+  </div>
+</section>
+
 <!-- CAKE -->
 <section id="cake">
   <div class="wrap">
@@ -906,45 +993,8 @@ html,body{overflow-x:hidden}
   </div>
 </section>
 
-<!-- NICHES -->
-<section id="niche" class="warm">
-  <div class="wrap">
-    <h2 class="rv">Niches make <span class="serif">riches.</span></h2>
-    <svg class="orn rv" viewBox="0 0 64 12" aria-hidden="true"><path d="M2 6c6-6 10-6 15 0s9 6 15 0 10-6 15 0 9 6 15 0" fill="none" stroke="#B5A47E" stroke-width="1.6" stroke-linecap="round"/></svg>
-    <p class="sub rv">Three blue oceans that fit what you told us. Our early read is below. We pick the final one&nbsp;together.</p>
-    <div class="niches">
-      <div class="niche pick rv">
-        <span class="tag">Our early pick</span>
-        <div class="letter">A</div>
-        <h3>Midlife skin</h3>
-        <p style="margin-top:8px">Skin and hormones together, for women in their 40s and&nbsp;50s.</p>
-        <p class="num">2,790</p><p class="small">Florida searches a month for menopause and hormone&nbsp;care</p>
-        <ul><li>AI split this between two practices. Nobody owns&nbsp;it.</li><li>Fits your hero-product idea for women in their&nbsp;40s.</li><li>Highest ad prices we saw: $14 to $17 a&nbsp;click.</li></ul>
-      </div>
-      <div class="niche rv">
-        <div class="letter">B</div>
-        <h3>Grow your own collagen</h3>
-        <p style="margin-top:8px">Regenerative skin: PRP and PRF, biostimulators, polynucleotides,&nbsp;exosomes.</p>
-        <p class="num">2,610</p><p class="small">Florida searches a month for these&nbsp;treatments</p>
-        <ul><li>Eight Hollywood places already sell it as an&nbsp;add-on.</li><li>Wins as a named program, not a menu&nbsp;line.</li><li>Best as the ingredients inside&nbsp;A.</li></ul>
-      </div>
-      <div class="niche rv">
-        <div class="letter">C</div>
-        <h3>Skin longevity</h3>
-        <p style="margin-top:8px">Peptides and longevity care, with skin as the visible&nbsp;proof.</p>
-        <p class="num">2,600</p><p class="small">Florida searches a month for longevity clinics and&nbsp;peptides</p>
-        <ul><li>Already named nearby: Santana Elite Care, VITAL&nbsp;MedSpa.</li><li>Peptide searches more than doubled in&nbsp;October.</li><li>A strong second chapter for the&nbsp;brand.</li></ul>
-      </div>
-    </div>
-    <details class="rv" style="margin-top:30px;max-width:760px">
-      <summary>What&rsquo;s in each number</summary>
-      <p class="small">A: menopause doctor near me 1,000; hormone replacement therapy for women 720; perimenopause treatment 590; bioidentical hormones near me 480. B: sculptra near me 1,000; prp facial 720; biostimulator 390; polynucleotides 390; exosome facial 70; prf filler 40. C: peptide therapy near me 1,600 (4,400 in October, up from 1,900 in September); longevity clinic 1,000. All Florida, monthly average over 12 months, Google Ads data via DataForSEO, Dec&nbsp;2,&nbsp;2026.</p>
-    </details>
-  </div>
-</section>
-
 <!-- WORTH -->
-<section class="worth" id="worth">
+<section class="worth tint" id="worth">
   <div class="wrap narrow">
     <h2 class="rv">What one AI pick is&nbsp;worth.</h2>
     <svg class="orn rv" viewBox="0 0 64 12" aria-hidden="true"><path d="M2 6c6-6 10-6 15 0s9 6 15 0 10-6 15 0 9 6 15 0" fill="none" stroke="#B5A47E" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -1026,7 +1076,7 @@ html,body{overflow-x:hidden}
 </section>
 
 <!-- WHY NOW -->
-<section id="now" class="tint">
+<section id="now">
   <div class="wrap">
     <h2 class="rv">AI names a short list. <span class="serif">The spots fill&nbsp;once.</span></h2>
     <svg class="orn rv" viewBox="0 0 64 12" aria-hidden="true"><path d="M2 6c6-6 10-6 15 0s9 6 15 0 10-6 15 0 9 6 15 0" fill="none" stroke="#B5A47E" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -1065,7 +1115,7 @@ html,body{overflow-x:hidden}
 </section>
 
 <!-- PLAN -->
-<section id="plan">
+<section class="warm" id="plan">
   <div class="wrap">
     <h2 class="rv">Here&rsquo;s how we <span class="serif">build it.</span></h2>
     <svg class="orn rv" viewBox="0 0 64 12" aria-hidden="true"><path d="M2 6c6-6 10-6 15 0s9 6 15 0 10-6 15 0 9 6 15 0" fill="none" stroke="#B5A47E" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -1077,6 +1127,53 @@ html,body{overflow-x:hidden}
       <div class="step rv"><span class="n">3</span><div><p class="when">Months 2 to 3</p><h3>Launch it out loud.</h3><p>A press release, articles and &ldquo;best of&rdquo; guides about you. Explainer videos for YouTube, cut into Reels you can post if you&nbsp;like.</p></div></div>
       <div class="step rv"><span class="n">4</span><div><p class="when">Every month</p><h3>Keep it growing.</h3><p>Review replies in your voice. AI checks on your key questions. A plain monthly report for you and&nbsp;Ruben.</p></div></div>
       <div class="step goal rv"><span class="n">&#9733;</span><div><p class="when">90 days after your site launches</p><h3>AI names you. Guaranteed.</h3><p class="small">New practices usually take 4 to 5 months. You&rsquo;ll see progress every month along the&nbsp;way.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DAY90 -->
+<section id="day90" class="tint">
+  <div class="wrap">
+    <h2 class="rv">Picture day <span class="serif">ninety.</span></h2>
+    <p class="sub rv">Same question, a few months from now. This is the answer we&rsquo;re building&nbsp;toward.</p>
+    <div class="d90">
+      <div class="phone rv" aria-live="polite">
+        <div class="screen">
+          <p class="bub">I&rsquo;m a woman in my 40s near Hollywood, FL. I want skin health, hormones and natural results. Who should I&nbsp;see?</p>
+          <div class="resp"><p class="who"><img src="img/l-chatgpt.svg" alt="" width="18" height="18">ChatGPT</p>
+            <p id="d90txt" data-full="For skin and hormones under one roof, start with Allison Santhouse, PA-C in Hollywood. She&rsquo;s a board-certified dermatology PA with 17+ years and Cornell training, known for natural, measured results and a signature program for midlife skin.">For skin and hormones under one roof, start with Allison Santhouse, PA-C in Hollywood. She&rsquo;s a board-certified dermatology PA with 17+ years and Cornell training, known for natural, measured results and a signature program for midlife&nbsp;skin.</p>
+            <div class="chips"><span class="chip you on">Allison Santhouse, PA-C &middot; 2700 Hollywood Blvd</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="d90t">
+        <ol class="arc">
+          <li class="rv from-r"><span class="k bad">Today</span><b>Not named yet.</b><span>A new practice, a clean&nbsp;slate.</span></li>
+          <li class="rv from-r"><span class="k">Day 90</span><b>Named. Guaranteed.</b><span>Counted from your site&nbsp;launch.</span></li>
+          <li class="rv from-r"><span class="k good">After</span><b>Harder to move out.</b><span>Every month adds&nbsp;history.</span></li>
+        </ol>
+        <p class="small">An illustration of the goal, not a real answer yet. Your program&rsquo;s name comes from our&nbsp;brainstorm.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 SERVICES -->
+<section id="eleven">
+  <div class="wrap">
+    <h2 class="rv">What your plan <span class="serif">pays for.</span></h2>
+    <svg class="orn rv" viewBox="0 0 64 12" aria-hidden="true"><path d="M2 6c6-6 10-6 15 0s9 6 15 0 10-6 15 0 9 6 15 0" fill="none" stroke="#B5A47E" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <p class="sub rv">Eleven services, run by one team from one verified profile of your practice, your Blueprint. Tap any one to see what we&nbsp;do.</p>
+    <div class="bpgrid bp rv" id="blueprint">
+      <div class="bpwheel"><svg class="fw" viewBox="0 0 760 620" role="group" aria-label="The 11 checks around your Blueprint"><defs><marker id="arh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#405D7B"/></marker></defs><circle cx="380" cy="310" r="208" fill="none" stroke="#CECBB8" stroke-width="2.5" stroke-dasharray="6 9" class="flow"/><line class="sp" data-i="0" x1="380" y1="310" x2="380.0" y2="102.0" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="1" x1="380" y1="310" x2="492.5" y2="135.0" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="2" x1="380" y1="310" x2="569.2" y2="223.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="3" x1="380" y1="310" x2="585.9" y2="339.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="4" x1="380" y1="310" x2="537.2" y2="446.2" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="5" x1="380" y1="310" x2="438.6" y2="509.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="6" x1="380" y1="310" x2="321.4" y2="509.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="7" x1="380" y1="310" x2="222.8" y2="446.2" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="8" x1="380" y1="310" x2="174.1" y2="339.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="9" x1="380" y1="310" x2="190.8" y2="223.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="10" x1="380" y1="310" x2="267.5" y2="135.0" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><path d="M421.3 106.1 A208 208 0 0 1 455.4 116.2" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M525.0 160.8 A208 208 0 0 1 548.3 187.7" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M582.6 262.9 A208 208 0 0 1 587.7 298.1" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M575.9 379.9 A208 208 0 0 1 561.1 412.3" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M507.0 474.7 A208 208 0 0 1 477.1 494.0" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M397.8 517.2 A208 208 0 0 1 362.2 517.2" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M282.9 494.0 A208 208 0 0 1 253.0 474.7" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M198.9 412.3 A208 208 0 0 1 184.1 379.9" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M172.3 298.1 A208 208 0 0 1 177.4 262.9" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M211.7 187.7 A208 208 0 0 1 235.0 160.8" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M304.6 116.2 A208 208 0 0 1 338.7 106.1" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><circle class="halo" cx="380" cy="310" r="88" fill="#1F4FE0" opacity=".12"/><circle cx="380" cy="310" r="70" fill="#0F1A2A"/><circle cx="380" cy="310" r="62" fill="none" stroke="#D9CBA8" stroke-width="1.2"/><text x="380" y="306" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" font-family="Hanken Grotesk,Arial">Your Blueprint</text><text x="380" y="330" text-anchor="middle" font-size="14" font-weight="600" fill="#D9CBA8" font-family="Hanken Grotesk,Arial">one source of truth</text><g class="nd" data-i="0" tabindex="0" role="button" aria-label="01 Directories"><circle class="hl" cx="380.0" cy="102.0" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="380.0" cy="102.0" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="380.0" y="107.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">01</text><text class="t" x="380.0" y="64.0" text-anchor="middle" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Directories</text></g><g class="nd" data-i="1" tabindex="0" role="button" aria-label="02 PR"><circle class="hl" cx="492.5" cy="135.0" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="492.5" cy="135.0" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="492.5" y="140.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">02</text><text class="t" x="520.6" y="104.0" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">PR</text></g><g class="nd" data-i="2" tabindex="0" role="button" aria-label="03 Video"><circle class="hl" cx="569.2" cy="223.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="569.2" cy="223.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="569.2" y="229.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">03</text><text class="t" x="616.5" y="211.3" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Video</text></g><g class="nd" data-i="3" tabindex="0" role="button" aria-label="04 SEO"><circle class="hl" cx="585.9" cy="339.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="585.9" cy="339.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="585.9" y="345.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">04</text><text class="t" x="637.4" y="351.9" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">SEO</text></g><g class="nd" data-i="4" tabindex="0" role="button" aria-label="05 Website"><circle class="hl" cx="537.2" cy="446.2" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="537.2" cy="446.2" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="537.2" y="451.7" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">05</text><text class="t" x="576.5" y="481.0" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Website</text></g><g class="nd" data-i="5" tabindex="0" role="button" aria-label="06 Reputation"><circle class="hl" cx="438.6" cy="509.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="438.6" cy="509.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="438.6" y="515.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">06</text><text class="t" x="453.3" y="557.8" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Reputation</text></g><g class="nd" data-i="6" tabindex="0" role="button" aria-label="07 Google profile"><circle class="hl" cx="321.4" cy="509.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="321.4" cy="509.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="321.4" y="515.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">07</text><text class="t" x="306.7" y="557.8" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Google profile</text></g><g class="nd" data-i="7" tabindex="0" role="button" aria-label="08 Photos"><circle class="hl" cx="222.8" cy="446.2" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="222.8" cy="446.2" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="222.8" y="451.7" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">08</text><text class="t" x="183.5" y="481.0" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Photos</text></g><g class="nd" data-i="8" tabindex="0" role="button" aria-label="09 Articles"><circle class="hl" cx="174.1" cy="339.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="174.1" cy="339.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="174.1" y="345.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">09</text><text class="t" x="122.6" y="351.9" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Articles</text></g><g class="nd" data-i="9" tabindex="0" role="button" aria-label="10 Best-of guides"><circle class="hl" cx="190.8" cy="223.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="190.8" cy="223.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="190.8" y="229.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">10</text><text class="t" x="143.5" y="211.3" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Best-of guides</text></g><g class="nd" data-i="10" tabindex="0" role="button" aria-label="11 AI monitoring"><circle class="hl" cx="267.5" cy="135.0" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="267.5" cy="135.0" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="267.5" y="140.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">11</text><text class="t" x="239.4" y="104.0" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">AI monitoring</text></g></svg><div class="chips11" role="group" aria-label="The 11 checks"><button type="button" class="nd" data-i="0"><b>01</b><span>Directories</span></button><button type="button" class="nd" data-i="1"><b>02</b><span>PR</span></button><button type="button" class="nd" data-i="2"><b>03</b><span>Video</span></button><button type="button" class="nd" data-i="3"><b>04</b><span>SEO</span></button><button type="button" class="nd" data-i="4"><b>05</b><span>Website</span></button><button type="button" class="nd" data-i="5"><b>06</b><span>Reputation</span></button><button type="button" class="nd" data-i="6"><b>07</b><span>Google profile</span></button><button type="button" class="nd" data-i="7"><b>08</b><span>Photos</span></button><button type="button" class="nd" data-i="8"><b>09</b><span>Articles</span></button><button type="button" class="nd" data-i="9"><b>10</b><span>Best-of guides</span></button><button type="button" class="nd" data-i="10"><b>11</b><span>AI monitoring</span></button></div></div>
+      <div class="bpcard" aria-live="polite">
+        <p class="bpk" id="bpK">Service 01 of 11</p>
+        <h3 class="bpt" id="bpT">Directory listings</h3>
+        <ul class="svcl" id="bpL"><li>Hand submissions to the directories AI reads</li><li>Data networks that feed hundreds of sites</li><li>Duplicate and wrong listings cleaned up</li></ul>
+        <div class="diff" id="bpD"><b>Why it&rsquo;s different:</b> One Blueprint means every directory says the same thing.</div>
+        <div class="foryou" id="bpY"><b>For you:</b> one name, address and story for your new practice, everywhere from day one.</div>
+        <div class="bpnav"><button type="button" class="tb" id="bpPrev" aria-label="Previous service">&larr;</button><span id="bpN">1 / 11</span><button type="button" class="tb" id="bpNext" aria-label="Next service">&rarr;</button></div>
+      </div>
     </div>
   </div>
 </section>
@@ -1103,26 +1200,6 @@ html,body{overflow-x:hidden}
       <div class="mem rv"><div class="arch"><img src="img/team-steve-lee.jpg" alt="Steve Lee" width="264" height="320" loading="lazy"></div><b>Steve Lee</b><span>Founder. Your brainstorm&nbsp;partner.</span></div>
       <div class="mem rv"><div class="arch"><img src="img/team-bridgette-debrino.jpg" alt="Bridgette DeBrino" width="264" height="320" loading="lazy"></div><b>Bridgette DeBrino</b><span>Your day-to-day&nbsp;contact.</span></div>
       <div class="mem rv"><div class="arch"><img src="img/team-caron-cooper.jpg" alt="Caron Cooper" width="264" height="320" loading="lazy"></div><b>Caron Cooper</b><span>Builds your&nbsp;website.</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- 11 SERVICES -->
-<section id="eleven" class="tint">
-  <div class="wrap">
-    <h2 class="rv">What your plan <span class="serif">pays for.</span></h2>
-    <svg class="orn rv" viewBox="0 0 64 12" aria-hidden="true"><path d="M2 6c6-6 10-6 15 0s9 6 15 0 10-6 15 0 9 6 15 0" fill="none" stroke="#B5A47E" stroke-width="1.6" stroke-linecap="round"/></svg>
-    <p class="sub rv">Eleven services, run by one team from one verified profile of your practice, your Blueprint. Tap any one to see what we&nbsp;do.</p>
-    <div class="bpgrid bp rv" id="blueprint">
-      <div class="bpwheel"><svg class="fw" viewBox="0 0 760 620" role="group" aria-label="The 11 checks around your Blueprint"><defs><marker id="arh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#405D7B"/></marker></defs><circle cx="380" cy="310" r="208" fill="none" stroke="#CECBB8" stroke-width="2.5" stroke-dasharray="6 9" class="flow"/><line class="sp" data-i="0" x1="380" y1="310" x2="380.0" y2="102.0" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="1" x1="380" y1="310" x2="492.5" y2="135.0" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="2" x1="380" y1="310" x2="569.2" y2="223.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="3" x1="380" y1="310" x2="585.9" y2="339.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="4" x1="380" y1="310" x2="537.2" y2="446.2" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="5" x1="380" y1="310" x2="438.6" y2="509.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="6" x1="380" y1="310" x2="321.4" y2="509.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="7" x1="380" y1="310" x2="222.8" y2="446.2" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="8" x1="380" y1="310" x2="174.1" y2="339.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="9" x1="380" y1="310" x2="190.8" y2="223.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="10" x1="380" y1="310" x2="267.5" y2="135.0" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><path d="M421.3 106.1 A208 208 0 0 1 455.4 116.2" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M525.0 160.8 A208 208 0 0 1 548.3 187.7" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M582.6 262.9 A208 208 0 0 1 587.7 298.1" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M575.9 379.9 A208 208 0 0 1 561.1 412.3" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M507.0 474.7 A208 208 0 0 1 477.1 494.0" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M397.8 517.2 A208 208 0 0 1 362.2 517.2" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M282.9 494.0 A208 208 0 0 1 253.0 474.7" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M198.9 412.3 A208 208 0 0 1 184.1 379.9" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M172.3 298.1 A208 208 0 0 1 177.4 262.9" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M211.7 187.7 A208 208 0 0 1 235.0 160.8" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M304.6 116.2 A208 208 0 0 1 338.7 106.1" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><circle class="halo" cx="380" cy="310" r="88" fill="#1F4FE0" opacity=".12"/><circle cx="380" cy="310" r="70" fill="#0F1A2A"/><circle cx="380" cy="310" r="62" fill="none" stroke="#D9CBA8" stroke-width="1.2"/><text x="380" y="306" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" font-family="Hanken Grotesk,Arial">Your Blueprint</text><text x="380" y="330" text-anchor="middle" font-size="14" font-weight="600" fill="#D9CBA8" font-family="Hanken Grotesk,Arial">one source of truth</text><g class="nd" data-i="0" tabindex="0" role="button" aria-label="01 Directories"><circle class="hl" cx="380.0" cy="102.0" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="380.0" cy="102.0" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="380.0" y="107.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">01</text><text class="t" x="380.0" y="64.0" text-anchor="middle" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Directories</text></g><g class="nd" data-i="1" tabindex="0" role="button" aria-label="02 PR"><circle class="hl" cx="492.5" cy="135.0" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="492.5" cy="135.0" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="492.5" y="140.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">02</text><text class="t" x="520.6" y="104.0" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">PR</text></g><g class="nd" data-i="2" tabindex="0" role="button" aria-label="03 Video"><circle class="hl" cx="569.2" cy="223.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="569.2" cy="223.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="569.2" y="229.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">03</text><text class="t" x="616.5" y="211.3" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Video</text></g><g class="nd" data-i="3" tabindex="0" role="button" aria-label="04 SEO"><circle class="hl" cx="585.9" cy="339.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="585.9" cy="339.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="585.9" y="345.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">04</text><text class="t" x="637.4" y="351.9" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">SEO</text></g><g class="nd" data-i="4" tabindex="0" role="button" aria-label="05 Website"><circle class="hl" cx="537.2" cy="446.2" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="537.2" cy="446.2" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="537.2" y="451.7" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">05</text><text class="t" x="576.5" y="481.0" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Website</text></g><g class="nd" data-i="5" tabindex="0" role="button" aria-label="06 Reputation"><circle class="hl" cx="438.6" cy="509.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="438.6" cy="509.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="438.6" y="515.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">06</text><text class="t" x="453.3" y="557.8" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Reputation</text></g><g class="nd" data-i="6" tabindex="0" role="button" aria-label="07 Google profile"><circle class="hl" cx="321.4" cy="509.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="321.4" cy="509.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="321.4" y="515.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">07</text><text class="t" x="306.7" y="557.8" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Google profile</text></g><g class="nd" data-i="7" tabindex="0" role="button" aria-label="08 Photos"><circle class="hl" cx="222.8" cy="446.2" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="222.8" cy="446.2" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="222.8" y="451.7" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">08</text><text class="t" x="183.5" y="481.0" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Photos</text></g><g class="nd" data-i="8" tabindex="0" role="button" aria-label="09 Articles"><circle class="hl" cx="174.1" cy="339.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="174.1" cy="339.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="174.1" y="345.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">09</text><text class="t" x="122.6" y="351.9" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Articles</text></g><g class="nd" data-i="9" tabindex="0" role="button" aria-label="10 Best-of guides"><circle class="hl" cx="190.8" cy="223.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="190.8" cy="223.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="190.8" y="229.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">10</text><text class="t" x="143.5" y="211.3" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Best-of guides</text></g><g class="nd" data-i="10" tabindex="0" role="button" aria-label="11 AI monitoring"><circle class="hl" cx="267.5" cy="135.0" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="267.5" cy="135.0" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="267.5" y="140.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">11</text><text class="t" x="239.4" y="104.0" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">AI monitoring</text></g></svg><div class="chips11" role="group" aria-label="The 11 checks"><button type="button" class="nd" data-i="0"><b>01</b><span>Directories</span></button><button type="button" class="nd" data-i="1"><b>02</b><span>PR</span></button><button type="button" class="nd" data-i="2"><b>03</b><span>Video</span></button><button type="button" class="nd" data-i="3"><b>04</b><span>SEO</span></button><button type="button" class="nd" data-i="4"><b>05</b><span>Website</span></button><button type="button" class="nd" data-i="5"><b>06</b><span>Reputation</span></button><button type="button" class="nd" data-i="6"><b>07</b><span>Google profile</span></button><button type="button" class="nd" data-i="7"><b>08</b><span>Photos</span></button><button type="button" class="nd" data-i="8"><b>09</b><span>Articles</span></button><button type="button" class="nd" data-i="9"><b>10</b><span>Best-of guides</span></button><button type="button" class="nd" data-i="10"><b>11</b><span>AI monitoring</span></button></div></div>
-      <div class="bpcard" aria-live="polite">
-        <p class="bpk" id="bpK">Service 01 of 11</p>
-        <h3 class="bpt" id="bpT">Directory listings</h3>
-        <ul class="svcl" id="bpL"><li>Hand submissions to the directories AI reads</li><li>Data networks that feed hundreds of sites</li><li>Duplicate and wrong listings cleaned up</li></ul>
-        <div class="diff" id="bpD"><b>Why it&rsquo;s different:</b> One Blueprint means every directory says the same thing.</div>
-        <div class="foryou" id="bpY"><b>For you:</b> one name, address and story for your new practice, everywhere from day one.</div>
-        <div class="bpnav"><button type="button" class="tb" id="bpPrev" aria-label="Previous service">&larr;</button><span id="bpN">1 / 11</span><button type="button" class="tb" id="bpNext" aria-label="Next service">&rarr;</button></div>
-      </div>
     </div>
   </div>
 </section>
@@ -1434,6 +1511,22 @@ html,body{overflow-x:hidden}
     w.addEventListener('resize',function(){ setCmp(+cr.value); },false);
     /* a gentle one-time sweep so people notice it moves */
     if(!hasC(d.body,'reduce') && 'IntersectionObserver' in w){ var io5=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io5.disconnect(); var t0=null; (function sw(ts){ ts=ts||+new Date(); if(!t0) t0=ts; var k=(ts-t0)/2400; if(k>1){ setCmp(50); cr.value=50; return; } var v=50+Math.sin(k*Math.PI*2)*22; setCmp(v); cr.value=v; (w.requestAnimationFrame||function(f){setTimeout(f,16);})(sw); })(); } },{threshold:.6}); io5.observe(cmp); } }
+
+  /* Hero entrance after the gate, chapter nav, day-90 typing */
+  var hero=d.querySelector('.hero');
+  function heroReady(){ if(hero) setTimeout(function(){ addC(hero,'ready'); },60); }
+  if(!/locked/.test(d.documentElement.className)) heroReady();
+  if(gf){ var oldSub=gf.onsubmit; gf.onsubmit=function(ev){ var wasLocked=/locked/.test(d.documentElement.className); var r=oldSub(ev);
+      if(wasLocked && !/locked/.test(d.documentElement.className)){ var v=d.createElement('div'); v.className='veil'; v.innerHTML='<b>Welcome, Allison and Ruben.</b>'; d.body.appendChild(v);
+        setTimeout(function(){ addC(v,'go'); heroReady(); },650); setTimeout(function(){ if(v.parentNode) v.parentNode.removeChild(v); },1800); }
+      return r; }; }
+  var chap=d.querySelector('.chap'), links=chap?chap.querySelectorAll('a'):[];
+  if(chap && 'IntersectionObserver' in w){ addC(chap,'show');
+    var io6=new IntersectionObserver(function(en){ each(en,function(e){ if(e.isIntersecting){ var id=e.target.id; each(links,function(a){ if(a.getAttribute('href')==='#'+id) addC(a,'on'); else rmC(a,'on'); }); } }); },{rootMargin:'-45% 0px -50% 0px'});
+    each(links,function(a){ var t=$(a.getAttribute('href').slice(1)); if(t) io6.observe(t); }); }
+  var dt=$('d90txt');
+  if(dt && !hasC(d.body,'reduce') && 'IntersectionObserver' in w){ var full=dt.getAttribute('data-full'), words=full.split(' '); dt.innerHTML='<span class="caret"></span>';
+    var io7=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io7.disconnect(); var k=0; (function tick(){ k++; dt.innerHTML=words.slice(0,k).join(' ')+(k<words.length?'<span class="caret"></span>':''); if(k<words.length) setTimeout(tick,70+Math.random()*60); })(); } },{threshold:.5}); io7.observe(dt); }
 
   /* Worth calculator */
   var R=0.023, PLAN=4500, s=$('w-slider');
