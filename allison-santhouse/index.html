@@ -290,6 +290,47 @@ footer{padding:50px 0 120px;background:#FBFBFC;font-size:15px;color:#556070}
 footer ol{padding-left:20px;margin:10px 0}
 footer li{margin-bottom:6px}
 
+
+/* 11 services wheel (from the IFHO build) */
+.bpgrid{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;margin:26px -9px 0}
+.bpwheel{width:100%;padding:9px}
+.bpcard{width:100%;margin:9px;background:#fff;border-radius:24px;padding:26px 24px;box-shadow:0 14px 40px rgba(11,26,46,.07)}
+.fw{display:none;width:100%;height:auto}
+.fw .nd{cursor:pointer}
+.fw .nd .c,.fw .nd .hl,.fw .nd .n,.fw .nd .t{-webkit-transition:all .3s;transition:all .3s}
+.fw .nd:hover .c{stroke-width:4}
+.fw .nd.on .c{fill:#1F4FE0}
+.fw .nd.on .n{fill:#fff}
+.fw .nd.on .hl{opacity:.16}
+.fw .nd.on .t{fill:#0B1A2E;font-weight:800}
+.fw .flow{-webkit-animation:dash 30s linear infinite;animation:dash 30s linear infinite}
+@-webkit-keyframes dash{to{stroke-dashoffset:-300}}
+@keyframes dash{to{stroke-dashoffset:-300}}
+.chips11{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -4px}
+.chips11 button{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;width:calc(50% - 8px);margin:4px;background:#fff;border:1.5px solid #E3E9F2;border-radius:14px;padding:9px 10px;font:inherit;font-size:15px;color:#0B1A2E;cursor:pointer;min-height:48px;text-align:left}
+.chips11 button b{display:inline-block;width:30px;height:30px;border-radius:50%;border:2px solid #1F4FE0;color:#1F4FE0;text-align:center;line-height:26px;font-size:12px;margin-right:8px;-webkit-flex:none;flex:none}
+.chips11 button.on{border-color:#1F4FE0;background:#EEF2FE}
+.chips11 button.on b{background:#1F4FE0;color:#fff}
+.bpk{font-size:14px;font-weight:700;color:#556070;margin:0 0 6px}
+.bpt{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:36px;font-weight:600;line-height:1.05;margin:0 0 12px;color:#0B1A2E}
+.svcl{padding-left:20px;margin:0 0 12px;font-size:17px}
+.svcl li{margin-bottom:6px}
+.diff{background:#F7FAFE;border-radius:12px;padding:10px 12px;font-size:16px;color:#0B1A2E}
+.foryou{border-left:3px solid #1F4FE0;background:#F3F7FF;border-radius:0 12px 12px 0;padding:10px 12px;margin:12px 0;font-size:16px;color:#0B1A2E}
+.bpnav{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:flex-end;justify-content:flex-end;margin-top:12px;font-size:15px;color:#556070}
+.bpnav .tb{width:48px;height:48px;border-radius:50%;border:1.5px solid #DCE3EE;background:#fff;font-size:18px;cursor:pointer;margin:0 8px;color:#0B1A2E}
+@media (min-width:880px){.fw{display:block}.chips11{display:none}.bpwheel{width:58%}.bpcard{width:calc(42% - 18px)}}
+/* Social add-on */
+.addon{margin-top:10px;background:#fff;border-radius:28px;padding:30px;box-shadow:0 14px 40px rgba(11,26,46,.07);border:1.5px dashed #9DB6EE}
+.addon .top{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:flex-end;align-items:flex-end;-webkit-justify-content:space-between;justify-content:space-between}
+.addon .amt{font-size:48px}
+.acols{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:16px -12px 0}
+.acols>div{-webkit-flex:1 1 260px;flex:1 1 260px;margin:0 12px 10px}
+.acols ul{padding-left:20px;margin:6px 0 0;font-size:17px;line-height:1.45}
+.acols li{margin-bottom:6px}
+.acols .no li{color:#556070}
+.combo{background:#F7FAFE;border-radius:16px;padding:14px 18px;font-size:18px;margin-top:10px}
+
 /* Mobile sticky */
 .mbar{display:none}
 
@@ -813,6 +854,25 @@ footer li{margin-bottom:6px}
   </div>
 </section>
 
+<!-- 11 SERVICES -->
+<section id="eleven" class="tint">
+  <div class="wrap">
+    <h2 class="rv">What your plan <span class="serif">pays for.</span></h2>
+    <p class="sub rv">Eleven services, run by one team from one verified profile of your practice, your Blueprint. Tap any one to see what we&nbsp;do.</p>
+    <div class="bpgrid bp rv" id="blueprint">
+      <div class="bpwheel"><svg class="fw" viewBox="0 0 760 620" role="group" aria-label="The 11 checks around your Blueprint"><defs><marker id="arh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#405D7B"/></marker></defs><circle cx="380" cy="310" r="208" fill="none" stroke="#CECBB8" stroke-width="2.5" stroke-dasharray="6 9" class="flow"/><line class="sp" data-i="0" x1="380" y1="310" x2="380.0" y2="102.0" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="1" x1="380" y1="310" x2="492.5" y2="135.0" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="2" x1="380" y1="310" x2="569.2" y2="223.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="3" x1="380" y1="310" x2="585.9" y2="339.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="4" x1="380" y1="310" x2="537.2" y2="446.2" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="5" x1="380" y1="310" x2="438.6" y2="509.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="6" x1="380" y1="310" x2="321.4" y2="509.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="7" x1="380" y1="310" x2="222.8" y2="446.2" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="8" x1="380" y1="310" x2="174.1" y2="339.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="9" x1="380" y1="310" x2="190.8" y2="223.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="10" x1="380" y1="310" x2="267.5" y2="135.0" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><path d="M421.3 106.1 A208 208 0 0 1 455.4 116.2" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M525.0 160.8 A208 208 0 0 1 548.3 187.7" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M582.6 262.9 A208 208 0 0 1 587.7 298.1" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M575.9 379.9 A208 208 0 0 1 561.1 412.3" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M507.0 474.7 A208 208 0 0 1 477.1 494.0" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M397.8 517.2 A208 208 0 0 1 362.2 517.2" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M282.9 494.0 A208 208 0 0 1 253.0 474.7" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M198.9 412.3 A208 208 0 0 1 184.1 379.9" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M172.3 298.1 A208 208 0 0 1 177.4 262.9" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M211.7 187.7 A208 208 0 0 1 235.0 160.8" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M304.6 116.2 A208 208 0 0 1 338.7 106.1" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><circle class="halo" cx="380" cy="310" r="88" fill="#1F4FE0" opacity=".12"/><circle cx="380" cy="310" r="70" fill="#0F1A2A"/><circle cx="380" cy="310" r="62" fill="none" stroke="#D9CBA8" stroke-width="1.2"/><text x="380" y="306" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" font-family="Hanken Grotesk,Arial">Your Blueprint</text><text x="380" y="330" text-anchor="middle" font-size="14" font-weight="600" fill="#D9CBA8" font-family="Hanken Grotesk,Arial">one source of truth</text><g class="nd" data-i="0" tabindex="0" role="button" aria-label="01 Directories"><circle class="hl" cx="380.0" cy="102.0" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="380.0" cy="102.0" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="380.0" y="107.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">01</text><text class="t" x="380.0" y="64.0" text-anchor="middle" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Directories</text></g><g class="nd" data-i="1" tabindex="0" role="button" aria-label="02 PR"><circle class="hl" cx="492.5" cy="135.0" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="492.5" cy="135.0" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="492.5" y="140.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">02</text><text class="t" x="520.6" y="104.0" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">PR</text></g><g class="nd" data-i="2" tabindex="0" role="button" aria-label="03 Video"><circle class="hl" cx="569.2" cy="223.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="569.2" cy="223.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="569.2" y="229.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">03</text><text class="t" x="616.5" y="211.3" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Video</text></g><g class="nd" data-i="3" tabindex="0" role="button" aria-label="04 SEO"><circle class="hl" cx="585.9" cy="339.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="585.9" cy="339.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="585.9" y="345.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">04</text><text class="t" x="637.4" y="351.9" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">SEO</text></g><g class="nd" data-i="4" tabindex="0" role="button" aria-label="05 Website"><circle class="hl" cx="537.2" cy="446.2" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="537.2" cy="446.2" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="537.2" y="451.7" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">05</text><text class="t" x="576.5" y="481.0" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Website</text></g><g class="nd" data-i="5" tabindex="0" role="button" aria-label="06 Reputation"><circle class="hl" cx="438.6" cy="509.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="438.6" cy="509.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="438.6" y="515.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">06</text><text class="t" x="453.3" y="557.8" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Reputation</text></g><g class="nd" data-i="6" tabindex="0" role="button" aria-label="07 Google profile"><circle class="hl" cx="321.4" cy="509.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="321.4" cy="509.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="321.4" y="515.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">07</text><text class="t" x="306.7" y="557.8" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Google profile</text></g><g class="nd" data-i="7" tabindex="0" role="button" aria-label="08 Photos"><circle class="hl" cx="222.8" cy="446.2" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="222.8" cy="446.2" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="222.8" y="451.7" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">08</text><text class="t" x="183.5" y="481.0" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Photos</text></g><g class="nd" data-i="8" tabindex="0" role="button" aria-label="09 Articles"><circle class="hl" cx="174.1" cy="339.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="174.1" cy="339.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="174.1" y="345.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">09</text><text class="t" x="122.6" y="351.9" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Articles</text></g><g class="nd" data-i="9" tabindex="0" role="button" aria-label="10 Best-of guides"><circle class="hl" cx="190.8" cy="223.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="190.8" cy="223.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="190.8" y="229.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">10</text><text class="t" x="143.5" y="211.3" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Best-of guides</text></g><g class="nd" data-i="10" tabindex="0" role="button" aria-label="11 AI monitoring"><circle class="hl" cx="267.5" cy="135.0" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="267.5" cy="135.0" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="267.5" y="140.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">11</text><text class="t" x="239.4" y="104.0" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">AI monitoring</text></g></svg><div class="chips11" role="group" aria-label="The 11 checks"><button type="button" class="nd" data-i="0"><b>01</b><span>Directories</span></button><button type="button" class="nd" data-i="1"><b>02</b><span>PR</span></button><button type="button" class="nd" data-i="2"><b>03</b><span>Video</span></button><button type="button" class="nd" data-i="3"><b>04</b><span>SEO</span></button><button type="button" class="nd" data-i="4"><b>05</b><span>Website</span></button><button type="button" class="nd" data-i="5"><b>06</b><span>Reputation</span></button><button type="button" class="nd" data-i="6"><b>07</b><span>Google profile</span></button><button type="button" class="nd" data-i="7"><b>08</b><span>Photos</span></button><button type="button" class="nd" data-i="8"><b>09</b><span>Articles</span></button><button type="button" class="nd" data-i="9"><b>10</b><span>Best-of guides</span></button><button type="button" class="nd" data-i="10"><b>11</b><span>AI monitoring</span></button></div></div>
+      <div class="bpcard" aria-live="polite">
+        <p class="bpk" id="bpK">Service 01 of 11</p>
+        <h3 class="bpt" id="bpT">Directory listings</h3>
+        <ul class="svcl" id="bpL"><li>Hand submissions to the directories AI reads</li><li>Data networks that feed hundreds of sites</li><li>Duplicate and wrong listings cleaned up</li></ul>
+        <div class="diff" id="bpD"><b>Why it&rsquo;s different:</b> One Blueprint means every directory says the same thing.</div>
+        <div class="foryou" id="bpY"><b>For you:</b> one name, address and story for your new practice, everywhere from day one.</div>
+        <div class="bpnav"><button type="button" class="tb" id="bpPrev" aria-label="Previous service">&larr;</button><span id="bpN">1 / 11</span><button type="button" class="tb" id="bpNext" aria-label="Next service">&rarr;</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PRICE -->
 <section id="price">
   <div class="wrap">
@@ -826,11 +886,10 @@ footer li{margin-bottom:6px}
         <p class="small">Month to month. Thanks to Debra and Jill for the&nbsp;intro.</p>
         <ul class="incl">
           <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1F7A53" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Brand and niche strategy with Steve, plus your signature&nbsp;program</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1F7A53" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>All 11 services in the circle above, every&nbsp;month</li>
           <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1F7A53" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Your website, built or tuned so AI can read&nbsp;it</li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1F7A53" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Press releases, articles and &ldquo;best of&rdquo;&nbsp;guides</li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1F7A53" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Google profile, about 20 listings, review&nbsp;replies</li>
           <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1F7A53" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Explainer videos, with Reels and Shorts&nbsp;cuts</li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1F7A53" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Your area held for your services. Monthly AI&nbsp;checks.</li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#1F7A53" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Your area held for your&nbsp;services</li>
         </ul>
       </div>
       <div class="pside">
@@ -844,13 +903,54 @@ footer li{margin-bottom:6px}
           <p>No camera. We make every&nbsp;video.</p>
           <p>No ad treadmill. Ruben&rsquo;s already proven&nbsp;that.</p>
           <p>Branding is included, at the stage it matters&nbsp;most.</p>
-          <p style="margin:0">Social posting is an optional add-on. We&rsquo;ll also intro on-brand content&nbsp;partners.</p>
+          <p style="margin:0">Social is optional. If you want it, it&rsquo;s below, done with your AI&nbsp;avatar.</p>
         </div>
         <div class="seal rv">
           <svg viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="40" fill="#EAF2FE" stroke="#1F4FE0" stroke-width="3"/><circle cx="43" cy="43" r="31" fill="none" stroke="#1F4FE0" stroke-width="1.5" stroke-dasharray="3 4"/><text x="43" y="42" text-anchor="middle" font-family="Hanken Grotesk, Arial" font-size="20" font-weight="700" fill="#1F4FE0">90</text><text x="43" y="58" text-anchor="middle" font-family="Hanken Grotesk, Arial" font-size="10" font-weight="700" fill="#1F4FE0">DAYS</text></svg>
           <p style="margin:0;font-size:17px"><b>The 90-day guarantee</b> starts when your site launches. Brand-new practices need a little longer, and we&rsquo;ll be straight with you each&nbsp;month.</p>
         </div>
       </div>
+    </div>
+
+    <div class="addon rv" id="social">
+      <div class="top">
+        <div>
+          <p class="lab">Optional add-on</p>
+          <h3 style="font-size:30px">Social, without the&nbsp;camera.</h3>
+          <p style="margin-top:8px;max-width:560px">You said you&rsquo;re not standing there with a camera. One 5&#8209;minute recording builds your AI avatar and voice in HeyGen. Then Johnny on our team runs your social, on&nbsp;brand.</p>
+        </div>
+        <p class="amt">$2,000<small>/mo</small></p>
+      </div>
+      <div class="acols">
+        <div>
+          <p class="lab">Every month</p>
+          <ul>
+            <li><b>8 avatar videos</b>, 30 to 60 seconds, in your face and&nbsp;voice</li>
+            <li><b>8 posts or carousels</b>: results you supply, FAQs,&nbsp;reviews</li>
+            <li><b>12 stories</b>, about 3 a&nbsp;week</li>
+            <li>Posted to Instagram, Facebook, TikTok and YouTube Shorts. Key posts also go on your Google&nbsp;profile.</li>
+            <li>One calendar you approve before anything goes&nbsp;live</li>
+            <li>Comments answered within 1 business day. DMs go to your front&nbsp;desk.</li>
+            <li>A one-page report on reach, top posts and&nbsp;growth</li>
+          </ul>
+        </div>
+        <div>
+          <p class="lab">Setup, week 1</p>
+          <ul>
+            <li>About 5 minutes on camera, once, to build your avatar and voice&nbsp;clone</li>
+            <li>Brand kit, tone, topics and the claims you&rsquo;re OK&nbsp;with</li>
+            <li>Your accounts connected to our&nbsp;scheduler</li>
+          </ul>
+          <p class="lab" style="margin-top:16px">Not included</p>
+          <ul class="no">
+            <li>Ad spend or ad&nbsp;management</li>
+            <li>Filming on site or a&nbsp;photographer</li>
+            <li>Influencer outreach</li>
+            <li>More than 2 revision rounds a&nbsp;month</li>
+          </ul>
+        </div>
+      </div>
+      <p class="combo">Core plan plus social: <b>$6,500 a month</b> ($4,500 + $2,000). Add it now or any time&nbsp;later.</p>
     </div>
   </div>
 </section>
@@ -882,7 +982,7 @@ footer li{margin-bottom:6px}
     <h2 class="rv">Good questions from the&nbsp;call.</h2>
     <div style="margin-top:26px" class="rv">
       <details><summary>Can we talk about off-label treatments online?</summary><p>Yes, as long as nothing breaks the rules. Ad platforms and your payment processor are strictest, so we write copy that passes them. For medical-legal wording, check with your malpractice&nbsp;advisor.</p></details>
-      <details><summary>Do we still need social media?</summary><p>A simple, on-brand page, yes. Patients look there before a consult. We hand you Reels from your explainer videos. Posting for you is an optional&nbsp;add-on.</p></details>
+      <details><summary>Do we still need social media?</summary><p>A simple, on-brand page, yes. Patients look there before a consult. The core plan hands you Reels from your explainer videos. If you want us to run it, the $2,000 social add-on uses your AI avatar, so you never&nbsp;film.</p></details>
       <details><summary>Can Ruben keep building the site with Claude?</summary><p>Yes. Keep the design you love. We make sure AI can actually read and trust it, then keep it&nbsp;current.</p></details>
       <details><summary>What about the one hero product?</summary><p>Love it for stage two. Start with one thing done extremely well. Once your program is known, a product can carry its&nbsp;name.</p></details>
       <details><summary>How fast will we see results?</summary><p>The guarantee is 90 days from your site launch. Brand-new practices usually take 4 to 5 months to get named. You&rsquo;ll see the climb in your monthly&nbsp;report.</p></details>
@@ -997,6 +1097,30 @@ footer li{margin-bottom:6px}
     if(hasC(b,'on')){ rmC(b,'on'); b.setAttribute('aria-pressed','false'); rmC(L,'on'); } else { addC(b,'on'); b.setAttribute('aria-pressed','true'); addC(L,'on'); }
     cakeCount(); }; });
   cakeCount();
+
+  /* 11 services wheel */
+  var BP={"K": ["Directory listings", "Press releases", "Video", "SEO", "Website care", "Reputation", "Google profile", "Photo codifying", "Independent articles", "Best-of guides", "AI monitoring"], "L": [["Hand submissions to the directories AI reads", "Data networks that feed hundreds of sites", "Duplicate and wrong listings cleaned up"], ["Press releases built from your Blueprint", "Pitches to local news, magazines and podcasts"], ["Short explainer videos on YouTube", "Made from your Blueprint, news and services"], ["A topical map of every search your patients make", "Code that tells AI your services and hours", "Articles, trusted links and service pages"], ["A site that loads fast on phones", "Updates, security, backups and uptime every month"], ["Every review answered in your voice", "A review request after every visit"], ["Profile optimized from your Blueprint", "Weekly posts and review replies"], ["Every photo renamed to say who, what and where", "Your Blueprint written into each file and geotag", "Alt text on every image"], ["A feature article on an independent editorial site", "Vetted links to your own pages"], ["Placement in independent best-of guides", "Kept current as guides update"], ["Monthly report with screenshot proof of every AI answer", "Wrong facts found and fixed"]], "D": ["One Blueprint means every directory says the same thing.", "Most SEO agencies don't do PR at all.", "AI uses YouTube as a source.", "Same SEO basics as an agency, fed by one verified Blueprint.", "Fixed once, then watched every month.", "Protects the asset that already works.", "Kept current every week, not set up once.", "Almost no agency does this.", "Real editorial sites, not paid \"news\" placements.", "AI often quotes these guides directly.", "You see exactly what each AI says, every month."], "Y": ["one name, address and story for your new practice, everywhere from day one.", "your opening and signature program, announced to the press.", "\"Why does my skin change in my 40s?\" explained, without you filming.", "pages for women's hormones, regenerative skin and your signature program.", "Ruben's Claude build, made fast and readable to AI.", "a review request after every visit, so high-end reviews build early.", "set up with your real specialties, not just \"medical spa.\"", "your clinic and treatment-room photos labeled so AI knows what and where.", "a feature on your 17 years and your science-first approach.", "placement in South Florida skin and longevity guides.", "see each month what ChatGPT says when women ask for skin and hormones."]};
+  var bpSel=0, nds=d.querySelectorAll('.bp .nd'), sps=d.querySelectorAll('.bp .sp'), bpAuto=!hasC(d.body,'reduce');
+  function esc2(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function bp(i){
+    bpSel=(i+11)%11;
+    $('bpK').innerHTML='Service '+(bpSel<9?'0':'')+(bpSel+1)+' of 11';
+    $('bpT').innerHTML=esc2(BP.K[bpSel]);
+    var h=''; for(var k=0;k<BP.L[bpSel].length;k++) h+='<li>'+esc2(BP.L[bpSel][k])+'</li>';
+    $('bpL').innerHTML=h;
+    $('bpD').innerHTML='<b>Why it\'s different:</b> '+esc2(BP.D[bpSel]);
+    $('bpY').innerHTML='<b>For you:</b> '+esc2(BP.Y[bpSel]);
+    $('bpN').innerHTML=(bpSel+1)+' / 11';
+    for(var n=0;n<nds.length;n++){ var on=+nds[n].getAttribute('data-i')===bpSel; if(nds[n].tagName.toLowerCase()==='button') nds[n].className=on?'nd on':'nd'; else nds[n].setAttribute('class',on?'nd on':'nd'); }
+    for(var q=0;q<sps.length;q++){ var on2=+sps[q].getAttribute('data-i')===bpSel; sps[q].setAttribute('stroke',on2?'#1F4FE0':'rgba(11,26,46,.10)'); sps[q].setAttribute('stroke-width',on2?'3':'1.5'); sps[q].setAttribute('stroke-dasharray',on2?'2 6':''); }
+  }
+  for(var n2=0;n2<nds.length;n2++){
+    nds[n2].onclick=function(){ bp(+this.getAttribute('data-i')); bpAuto=false; };
+    nds[n2].onkeydown=function(e){ if(e.keyCode===13||e.keyCode===32){ if(e.preventDefault) e.preventDefault(); bp(+this.getAttribute('data-i')); bpAuto=false; } };
+  }
+  $('bpPrev').onclick=function(){ bp(bpSel-1); bpAuto=false; }; $('bpNext').onclick=function(){ bp(bpSel+1); bpAuto=false; };
+  bp(0);
+  setInterval(function(){ if(bpAuto && d.visibilityState!=='hidden'){ var r=$('blueprint').getBoundingClientRect(); if(r.top<w.innerHeight && r.bottom>0) bp(bpSel+1); } },4500);
 
   /* Worth calculator */
   var R=0.023, PLAN=4500, s=$('w-slider');
