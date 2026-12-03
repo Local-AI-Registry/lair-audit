@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ciao Bella Collective: relaunch proposal | Local AI Registry</title>
+<script>(function(){var ok=false;try{ok=sessionStorage.getItem('cbUnlocked')==='1';}catch(e){} document.documentElement.className+=' js'+(ok?'':' locked');})();</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: a warm, confident note from Steve to Sage. Friend first, numbers second.
+IDEA: her own brand book, upgraded. Plum, cream, gold, the leaf green of her photos.
+PICTURE: her real photography, and her new homepage running live in a browser frame.
+COLOUR and TYPE: cream #F7F4EF ground, plum #6E4B5E, deep plum #4F3443, gold #C9A24A, leaf #4E5B3C. Playfair Display + Hanken Grotesk.
+LAYOUT: editorial bands, generous air. Old-device safe: flexbox, no CSS variables, ES5.
+*/
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:#F7F4EF;color:#2A2226;font:18px/1.6 "Hanken Grotesk",Helvetica,Arial,sans-serif;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:#6E4B5E}
+a:focus,button:focus,summary:focus,input:focus{outline:3px solid #C9A24A;outline-offset:2px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;color:#2A2226;text-wrap:balance}
+h1{font-size:44px}h2{font-size:36px}h3{font-size:26px}
+h1 em,h2 em,h3 em{font-style:italic;color:#6E4B5E}
+p{margin:0 0 14px;text-wrap:pretty}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.read{max-width:700px}
+.lede{font-size:20px;color:#4A3F45}
+.small{font-size:14px;color:#6B5E64}
+.ey{display:block;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8A6F7E;margin-bottom:14px}
+.flex{display:-webkit-box;display:-webkit-flex;display:flex}
+.wrapf{-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.band{padding:72px 0}
+.btn{display:inline-block;background:#6E4B5E;color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:15px 28px;border-radius:999px;min-height:50px;line-height:20px;border:0;cursor:pointer}
+.btn:hover{background:#4F3443}
+.btn.sm{font-size:15px;padding:10px 18px;min-height:44px}
+@media(min-width:900px){h1{font-size:72px}h2{font-size:52px}.band{padding:112px 0}}
+
+/* promo + header */
+.promo{background:#4F3443;color:#EADFD6;text-align:center;font-size:15px;padding:10px 16px}
+.promo b{color:#E3C46F;font-weight:600}
+.hdr{background:#F7F4EF;border-bottom:1px solid #E6DDD3;position:-webkit-sticky;position:sticky;top:0;z-index:20}
+.hdr .wrap{height:64px;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+.brand{font-size:15px;font-weight:600;color:#2A2226;text-decoration:none;letter-spacing:.02em}
+.brand i{font-style:normal;color:#B7A9AF;margin:0 8px}
+.brand span{font-family:"Playfair Display",Georgia,serif;letter-spacing:.14em;font-size:16px;color:#6E4B5E}
+
+/* hero */
+.hero{background:#EDE6DD;-webkit-box-align:stretch;-webkit-align-items:stretch;align-items:stretch;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.hero .t{-webkit-box-flex:1;-webkit-flex:1 1 100%;flex:1 1 100%;padding:40px 22px 48px}
+.hero .p{-webkit-box-flex:1;-webkit-flex:1 1 100%;flex:1 1 100%;min-height:440px;-webkit-box-ordinal-group:0;-webkit-order:-1;order:-1}
+.hero h1{margin:0 0 20px}
+.tldr{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid #D8CDC4}
+.tldr li{padding:14px 0 14px 30px;border-bottom:1px solid #D8CDC4;position:relative;font-size:18px}
+.tldr li:before{content:"";position:absolute;left:2px;top:23px;width:12px;height:12px;border-radius:50%}
+.tldr li.g:before{background:#3F6B3A}
+.tldr li.b:before{background:#B03A1E}
+@media(min-width:900px){
+ .hero{min-height:640px;-webkit-flex-wrap:nowrap;flex-wrap:nowrap}
+ .hero .t{-webkit-flex:1 1 52%;flex:1 1 52%;padding:84px 56px 72px max(22px,calc((100vw - 1180px)/2 + 22px))}
+ .hero .p{-webkit-flex:1 1 48%;flex:1 1 48%;-webkit-box-ordinal-group:2;-webkit-order:1;order:1}
+}
+
+
+/* photo system: one grade, arches and circles that echo the Halo, gold hairline frames, clip reveals, gentle parallax */
+.ai{position:absolute;left:0;top:0;right:0;bottom:0;background-size:cover;background-position:center}
+.kb{-webkit-animation:kb 18s ease-in-out infinite alternate;animation:kb 18s ease-in-out infinite alternate}
+@-webkit-keyframes kb{from{-webkit-transform:scale(1.04)}to{-webkit-transform:scale(1.14)}}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.14)}}
+.gl{position:absolute;z-index:0;width:70%;left:-6%;bottom:-4%;opacity:.55;pointer-events:none}
+.gl path{stroke-dasharray:420;stroke-dashoffset:0}
+.hc{position:relative;overflow:hidden;background:#E5DACD}
+.hc .arch{position:absolute;z-index:1;left:17%;right:15%;top:56px;bottom:0;border-radius:999px 999px 0 0;overflow:hidden;background:#CFC3B6;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.hc .aln{position:absolute;z-index:0;left:calc(17% - 16px);right:calc(15% + 16px);top:40px;bottom:0;border:1px solid #C9A24A;border-bottom:0;border-radius:999px 999px 0 0}
+.hc .orb{position:absolute;z-index:2;left:5%;bottom:9%;width:30%;max-width:210px;border-radius:50%;overflow:hidden;background:#F4EAE8;box-shadow:0 24px 50px -18px rgba(79,52,67,.45),0 0 0 6px #EDE6DD}
+.hc .orb:before{content:"";display:block;padding-top:100%}
+.hc .orb .ai{-webkit-transform:scale(1.35);transform:scale(1.35)}
+.hb{position:absolute;z-index:3;right:7%;top:9%;width:120px;height:120px}
+.hb svg{width:100%;height:100%;-webkit-animation:spin2 26s linear infinite;animation:spin2 26s linear infinite}
+.hb b{position:absolute;left:0;right:0;top:50%;margin-top:-18px;text-align:center;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:28px;line-height:36px;color:#E3C46F}
+@-webkit-keyframes spin2{to{-webkit-transform:rotate(360deg)}}@keyframes spin2{to{transform:rotate(360deg)}}
+.clg{position:relative;height:500px;margin-top:40px}
+.clg .gl{width:80%;left:auto;right:-8%;bottom:-6%;-webkit-transform:scaleX(-1);transform:scaleX(-1)}
+.cl-a{position:absolute;z-index:1;left:0;top:30px;width:62%;height:86%;border-radius:999px 999px 0 0;overflow:hidden;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.cl-ln{position:absolute;z-index:0;left:16px;top:14px;width:62%;height:86%;border:1px solid #C9A24A;border-bottom:0;border-radius:999px 999px 0 0}
+.cl-b{position:absolute;z-index:2;right:0;top:0;width:40%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 6px #F7F4EF}
+.cl-b:before{content:"";display:block;padding-top:100%}
+.cl-c{position:absolute;z-index:3;right:8%;bottom:6%;width:30%;height:44%;border-radius:999px;overflow:hidden;box-shadow:0 0 0 6px #F7F4EF,0 24px 50px -20px rgba(79,52,67,.5)}
+.cl-cap{position:absolute;z-index:3;left:0;bottom:-46px;margin:0;font-family:"Playfair Display",Georgia,serif;font-size:20px;color:#4F3443}
+.cl-cap em{color:#B5832F}
+@media(min-width:900px){.hc .arch{top:84px;left:16%;right:14%}.hc .aln{top:66px;left:calc(16% - 18px);right:calc(14% + 18px)}.hb{width:150px;height:150px}.hb b{font-size:36px;margin-top:-22px;line-height:44px}.clg{height:640px;margin-top:0}}
+/* reveals */
+.js .fx-in .arch .ai,.js .fx-in .cl-a .ai,.js .fx-in .orb .ai,.js .fx-in .cl-b .ai,.js .fx-in .cl-c .ai{-webkit-clip-path:inset(100% 0 0 0);clip-path:inset(100% 0 0 0)}
+.js .fx-in .gl path{stroke-dashoffset:420}
+.js .fx-in .aln,.js .fx-in .cl-ln,.js .fx-in .hb,.js .fx-in .cl-cap{opacity:0}
+.js .fx-in.in .ai{-webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0);-webkit-transition:-webkit-clip-path 1.5s cubic-bezier(.7,0,.2,1);transition:clip-path 1.5s cubic-bezier(.7,0,.2,1)}
+.js .fx-in.in .orb .ai,.js .fx-in.in .cl-b .ai{-webkit-transition-delay:.35s;transition-delay:.35s}
+.js .fx-in.in .cl-c .ai{-webkit-transition-delay:.6s;transition-delay:.6s}
+.js .fx-in.in .gl path{stroke-dashoffset:0;-webkit-transition:stroke-dashoffset 3s cubic-bezier(.2,.7,.2,1) .4s;transition:stroke-dashoffset 3s cubic-bezier(.2,.7,.2,1) .4s}
+.js .fx-in.in .aln,.js .fx-in.in .cl-ln{opacity:1;-webkit-transition:opacity 1.6s ease .9s;transition:opacity 1.6s ease .9s}
+.js .fx-in.in .hb,.js .fx-in.in .cl-cap{opacity:1;-webkit-transition:opacity 1.2s ease 1.2s;transition:opacity 1.2s ease 1.2s}
+@media (prefers-reduced-motion:reduce){.kb,.hb svg{-webkit-animation:none!important;animation:none!important}.js .fx-in .ai{-webkit-clip-path:none!important;clip-path:none!important}.js .fx-in .gl path{stroke-dashoffset:0!important}.js .fx-in .aln,.js .fx-in .cl-ln,.js .fx-in .hb,.js .fx-in .cl-cap{opacity:1!important}}
+
+.story{overflow:hidden}
+
+/* ---------- personality layer ---------- */
+.prog{position:fixed;left:0;top:0;height:3px;width:100%;background:#C9A24A;z-index:60;-webkit-transform-origin:0 50%;transform-origin:0 50%;-webkit-transform:scaleX(0);transform:scaleX(0)}
+.rib{background:#4F3443;color:#F7F4EF;overflow:hidden;white-space:nowrap;padding:22px 0;border-top:1px solid #6E4B5E;border-bottom:1px solid #6E4B5E}
+.rib.rev{background:#C9A24A;color:#2A2226;border-color:#B5832F}
+.rib-t{display:inline-block;will-change:transform}
+.rib span{font-family:"Playfair Display",Georgia,serif;font-size:34px;line-height:1;margin:0 26px;vertical-align:middle}
+.rib em{font-style:italic;color:#E3C46F}
+.rib.rev em{color:#4F3443}
+.rib i{font-style:normal;font-size:16px;color:#C9A24A;vertical-align:middle}
+.rib.rev i{color:#4F3443}
+@media(min-width:900px){.rib span{font-size:52px}}
+.wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.js .wi{display:inline-block;-webkit-transform:translateY(110%);transform:translateY(110%);-webkit-transition:-webkit-transform 1s cubic-bezier(.2,.7,.2,1);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .h-in .wi{-webkit-transform:none;transform:none}
+.chat .q .cur{display:inline-block;width:2px;height:1em;background:#6E4B5E;vertical-align:-2px;margin-left:2px;-webkit-animation:blink 1s step-end infinite;animation:blink 1s step-end infinite}
+@-webkit-keyframes blink{50%{opacity:0}}@keyframes blink{50%{opacity:0}}
+.js .chat ol li,.js .chat .miss{opacity:0;-webkit-transform:translateX(-10px);transform:translateX(-10px);-webkit-transition:opacity .45s ease,-webkit-transform .45s ease;transition:opacity .45s ease,transform .45s ease}
+.js .chat li.on,.js .chat .miss.on{opacity:1;-webkit-transform:none;transform:none}
+.chat .miss.on{-webkit-animation:shake .5s ease .2s;animation:shake .5s ease .2s}
+@-webkit-keyframes shake{25%{-webkit-transform:translateX(-5px)}50%{-webkit-transform:translateX(5px)}75%{-webkit-transform:translateX(-3px)}}
+@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.tl{position:relative}
+.tl-fill{position:absolute;left:0;top:-1px;height:3px;background:#6E4B5E;width:0;-webkit-transition:width .2s linear;transition:width .2s linear}
+.js .tl li{opacity:.35;-webkit-transition:opacity .5s ease;transition:opacity .5s ease}
+.js .tl li.lit{opacity:1}
+.offer{position:relative;overflow:hidden}
+.offer:after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.7),rgba(255,255,255,0));-webkit-animation:hxsheen 5s ease-in-out 1s infinite;animation:hxsheen 5s ease-in-out 1s infinite}
+.pillars div{position:relative;-webkit-transition:padding-left .35s ease;transition:padding-left .35s ease}
+.pillars div:before{content:"";position:absolute;left:0;top:50%;width:0;height:1px;background:#C9A24A;-webkit-transition:width .35s ease;transition:width .35s ease}
+.pillars div:hover{padding-left:30px}.pillars div:hover:before{width:20px}
+.halo-cur{position:fixed;z-index:80;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border:2px solid #C9A24A;border-radius:50%;pointer-events:none;opacity:0;-webkit-transition:width .25s ease,height .25s ease,margin .25s ease,background .25s ease,opacity .3s ease,border-color .25s ease;transition:width .25s ease,height .25s ease,margin .25s ease,background .25s ease,opacity .3s ease,border-color .25s ease}
+.halo-cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(201,162,74,.12);border-color:#6E4B5E}
+.burst{position:fixed;z-index:90;width:18px;height:18px;margin:-9px 0 0 -9px;border:3px solid #C9A24A;border-radius:50%;pointer-events:none;-webkit-transition:-webkit-transform 1s cubic-bezier(.2,.7,.2,1),opacity 1s ease;transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity 1s ease}
+.burst.p{border-color:#6E4B5E}
+.btn{-webkit-transition:background .2s ease,-webkit-transform .25s ease;transition:background .2s ease,transform .25s ease}
+@media (prefers-reduced-motion:reduce){.js .wi,.js .chat li,.js .chat .miss,.js .tl li{opacity:1!important;-webkit-transform:none!important;transform:none!important}.offer:after,.chat .miss.on{-webkit-animation:none;animation:none}}
+
+/* mobile hero: one clean arch, small badge tucked at the base */
+@media(max-width:899px){
+ .hero .p{min-height:400px}
+ .hc .orb{display:none}
+ .hc .arch{left:14%;right:14%;top:36px}
+ .hc .aln{left:calc(14% - 12px);right:calc(14% + 12px);top:24px}
+ .hb{width:86px;height:86px;top:auto;bottom:18px;right:6%}
+ .hb b{font-size:21px;margin-top:-14px;line-height:28px}
+ .hc .gl{width:90%;left:-20%;opacity:.4}
+}
+/* gold ribbon: thin and simple */
+.rib.rev{padding:12px 0;border:0}
+.rib.rev span{font-family:"Hanken Grotesk",Arial,sans-serif;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;margin:0 18px}
+.rib.rev em{font-style:normal;color:#2A2226}
+.rib.rev i{font-size:9px}
+@media(max-width:899px){.promo{font-size:13px;padding:8px 12px}.rib{padding:14px 0}.rib span{font-size:24px;margin:0 16px}.rib.rev{padding:10px 0}.rib.rev span{font-size:11px;margin:0 14px}}
+
+.hb-img{background-position:42% 28%;-webkit-transform-origin:44% 40%;transform-origin:44% 40%}
+@media(min-width:900px){.hc .arch{left:9%;right:7%;top:150px}.hc .aln{left:calc(9% - 18px);right:calc(7% + 18px);top:132px}.hc .orb{left:2%;bottom:6%}.hb{top:5%;right:3%}}
+@media(max-width:899px){.hc .arch{left:9%;right:9%}.hc .aln{left:calc(9% - 12px);right:calc(9% + 12px)}}
+.pay{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin-top:6px}
+.pay .btn{margin:6px 18px 6px 0}
+.code{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;border:1.5px dashed #C9A24A;border-radius:8px;padding:6px 6px 6px 14px;margin:6px 0}
+.code .small{margin-right:10px}
+.code b{font-size:18px;letter-spacing:.08em;color:#4F3443;margin-right:10px}
+.cpy{background:#F6EBCB;border:0;border-radius:6px;font:inherit;font-size:14px;font-weight:600;color:#4F3443;padding:8px 12px;min-height:40px;cursor:pointer}
+.was{font-size:18px;color:#6B5E64;margin-bottom:6px}.was s{color:#B03A1E;text-decoration-thickness:2px}
+.save{display:inline-block;margin-top:10px;background:#E8F0E4;color:#2F5A2B;border-radius:999px;padding:6px 14px;font-size:15px}
+@media(max-width:899px){.amt{font-size:64px}.amt small{font-size:18px}}
+/* before / after */
+.ba{margin-top:56px}
+.ba-head{-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin-bottom:12px;font-family:"Playfair Display",Georgia,serif;font-size:20px}
+.ba-l{color:#8A7B82}.ba-r{color:#6E4B5E;font-style:italic}
+.ba-mid{font-family:"Hanken Grotesk",Arial,sans-serif}
+@media(max-width:600px){.ba-mid{display:none}.ba-head{font-size:18px}}
+.ba-frame{position:relative;overflow:hidden;border-radius:10px;box-shadow:0 40px 80px -40px rgba(79,52,67,.55),0 0 0 1px rgba(79,52,67,.08);-webkit-user-select:none;user-select:none;touch-action:pan-y;cursor:ew-resize;background:#4A2F3D}
+.ba-img{display:block;width:100%;height:auto;pointer-events:none}
+.ba-top{position:absolute;left:0;top:0;bottom:0;width:58%;overflow:hidden;border-right:2px solid #F7F4EF}
+.ba-top .ba-img{width:auto;height:100%;max-width:none}
+.ba-bar{position:absolute;top:0;bottom:0;left:58%;width:0;pointer-events:none}
+.ba-knob{position:absolute;top:50%;left:-26px;margin-top:-26px;width:52px;height:52px;border-radius:50%;background:#F7F4EF;box-shadow:0 8px 24px rgba(43,30,37,.35);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;color:#6E4B5E;font-size:22px}
+.ba-knob i{font-style:normal;margin:0 3px}
+.ba-frame input{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+/* google shelf */
+.gshelf{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:18px -3px 16px}
+.gshelf span{width:calc(16.666% - 6px);margin:3px;height:30px;border-radius:4px;background:linear-gradient(180deg,#EFE7DE 0 60%,#E3D8CD 60% 100%)}
+.gshelf .you{width:calc(33.333% - 6px);background:#fff;border:1.5px dashed #B03A1E;color:#B03A1E;font-size:12px;font-weight:700;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
+.js .gshelf span{opacity:0;-webkit-transform:scale(.6);transform:scale(.6);-webkit-transition:opacity .35s ease,-webkit-transform .35s ease;transition:opacity .35s ease,transform .35s ease}
+.js .gshelf.in span{opacity:1;-webkit-transform:none;transform:none}
+.js .gshelf.in .you{-webkit-animation:shake .5s ease 1.9s;animation:shake .5s ease 1.9s}
+@media (prefers-reduced-motion:reduce){.js .gshelf span{opacity:1!important;-webkit-transform:none!important;transform:none!important}}
+/* story */
+.story .cols{-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -22px;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+.story .c{-webkit-box-flex:1;-webkit-flex:1 1 360px;flex:1 1 360px;padding:0 22px}
+.story .ph{margin-top:28px}
+.quote{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:30px;line-height:1.25;color:#4F3443;margin:30px 0 8px}
+.pillars{margin-top:30px;border-top:1px solid #D8CDC4}
+.pillars div{padding:16px 0;border-bottom:1px solid #D8CDC4}
+.pillars b{font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:22px;display:block;color:#2A2226}
+.pillars span{font-size:17px;color:#5E5257}
+.impact{background:#6E4B5E;color:#EADFD6}
+.impact .wrap{-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+.impact .n{font-family:"Playfair Display",Georgia,serif;font-size:120px;line-height:.9;color:#E3C46F;padding-right:44px}
+.impact .t{-webkit-box-flex:1;-webkit-flex:1 1 400px;flex:1 1 400px}
+.impact h2{color:#fff}
+.impact p{color:#E6DAD3;margin:16px 0 0;max-width:620px}
+@media(min-width:900px){.impact .n{font-size:200px}}
+
+/* findings */
+.find .grid{margin:34px -12px 0;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.find .cell{-webkit-box-flex:1;-webkit-flex:1 1 340px;flex:1 1 340px;padding:0 12px;margin-bottom:24px}
+.panel{background:#FFFDFA;border:1px solid #E6DDD3;border-radius:6px;padding:28px 26px;height:100%}
+.panel h3{margin-bottom:12px}
+.chat{background:#F4F0EA;border-radius:6px;padding:18px 18px 8px;margin:16px 0}
+.chat .q{background:#fff;border:1px solid #E6DDD3;border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:16px;margin:0 0 14px 18%}
+.chat ol{margin:0 0 10px;padding-left:22px;font-size:16px}
+.chat ol li{padding:3px 0}
+.chat .miss{display:inline-block;color:#B03A1E;font-weight:700;font-size:16px;margin:4px 0 10px;border-top:1px dashed #E0A595;padding-top:8px}
+.big{font-family:"Playfair Display",Georgia,serif;font-size:76px;line-height:1;color:#B03A1E}
+.big small{font-size:22px;color:#6B5E64;font-family:"Hanken Grotesk",Arial,sans-serif}
+.shelf{margin:18px 0}
+.shelf span{display:inline-block;width:11.6%;height:38px;margin:0 1% 6px 0;border-radius:3px;background:#E6DDD3}
+.shelf span.y{background:#fff;border:2px dashed #B03A1E}
+details{margin-top:16px;font-size:16px;border-top:1px solid #E6DDD3}
+summary{cursor:pointer;font-weight:600;color:#6E4B5E;min-height:48px;line-height:48px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl td,.tbl th{padding:8px 6px;border-bottom:1px solid #EDE5DC;text-align:left}
+.tbl th{font-size:13px;color:#6B5E64;font-weight:600}
+.tbl .r{text-align:right;white-space:nowrap}
+.tbl .ix{color:#9A8C93}
+
+/* worth */
+.worth{background:#EDE6DD}
+.calc{background:#4F3443;color:#E6DAD3;border-radius:8px;padding:30px 24px;margin-top:34px}
+.calc .lab{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#C9B4BE;margin:0 0 6px}
+.calc .money{font-family:"Playfair Display",Georgia,serif;font-size:64px;line-height:1;color:#fff;margin:0 0 6px}
+.calc .money small{font-family:"Hanken Grotesk",Arial,sans-serif;font-size:20px;color:#C9B4BE}
+.calc .yr{font-size:17px;color:#E3C46F;margin-bottom:22px}
+.eq{-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-webkit-align-items:center;align-items:center;border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
+.eq .t{padding:6px 14px 6px 0}
+.eq .t b{display:block;color:#fff;font-size:26px;font-weight:600}
+.eq .t span{font-size:13px;color:#C9B4BE}
+.eq .op{color:#E3C46F;font-size:22px;padding:0 14px 0 0}
+.calc input[type=range]{width:100%;height:44px;margin:6px 0;accent-color:#E3C46F}
+.calc .price{font-family:"Playfair Display",Georgia,serif;font-size:40px;color:#fff;line-height:1}
+.presets{margin:6px 0 4px}
+.presets button{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:9px 14px;margin:4px 6px 4px 0;font:inherit;font-size:15px;min-height:44px;cursor:pointer}
+.presets button.on{background:#E3C46F;border-color:#E3C46F;color:#2A2226;font-weight:600}
+.calc a{color:#E3C46F}
+.calc .small{color:#C9B4BE}
+.calc details{border-color:rgba(255,255,255,.14)}
+.calc summary{color:#fff}
+.calc .tbl td,.calc .tbl th{border-color:rgba(255,255,255,.1);color:#E6DAD3}
+.calc .tbl th{color:#C9B4BE}
+.calc .tbl .w-r{color:#E3C46F}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.vs{background:#FFFDFA;border-radius:6px;padding:18px 20px;margin-top:16px;color:#2A2226;font-size:17px}
+@media(min-width:900px){.calc{padding:48px}.calc .money{font-size:96px}.calc .split{display:-webkit-box;display:-webkit-flex;display:flex}.calc .split>div{-webkit-flex:1;flex:1}.calc .split>div:first-child{padding-right:48px;border-right:1px solid rgba(255,255,255,.14)}.calc .split>div+div{padding-left:48px}}
+
+/* mockup */
+.mockband{background:#F7F4EF}
+.stage{margin-top:36px;-webkit-box-align:end;-webkit-align-items:flex-end;align-items:flex-end}
+.desk{-webkit-box-flex:1;-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0}
+.browser{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(79,52,67,.55),0 0 0 1px rgba(79,52,67,.08)}
+.chrome{background:#EFE9E2;padding:10px 14px;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+.dots i{display:inline-block;width:11px;height:11px;border-radius:50%;background:#D5C9BF;margin-right:6px}
+.url{-webkit-box-flex:1;-webkit-flex:1;flex:1;background:#fff;border-radius:999px;font-size:13px;color:#6B5E64;padding:5px 14px;margin-left:8px;white-space:nowrap;overflow:hidden}
+.fr{position:relative;overflow:hidden;background:#4A2F3D}
+.fr-d{height:0;padding-bottom:57.8%}
+.phone{-webkit-flex:none;flex:none;width:290px;margin-left:34px;background:#2A2226;border-radius:46px;padding:11px;box-shadow:0 40px 80px -40px rgba(79,52,67,.6)}
+.fr-p{border-radius:35px;height:0;padding-bottom:200%}
+@media(max-width:999px){.desk{display:none}.stage{-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}.phone{margin:0 auto;width:78vw;max-width:320px}}
+/* animated hero, drawn at a fixed size and scaled to its frame */
+.hx{position:absolute;left:0;top:0;-webkit-transform-origin:0 0;transform-origin:0 0;font-family:Montserrat,"Hanken Grotesk",Arial,sans-serif;color:#F7F2EC}
+.hx-d{width:1280px;height:740px}
+.hx-p{width:390px;height:780px}
+.hx-c{position:relative;width:100%;height:100%;overflow:hidden;background:#4A2F3D}
+.hx-ann{position:relative;z-index:4;background:#3B2430;color:#E9DCD3;font-size:11px;letter-spacing:.24em;text-transform:uppercase;height:40px;line-height:40px;overflow:hidden;white-space:nowrap}
+.hx-tr{display:inline-block;-webkit-animation:hxmq 34s linear infinite;animation:hxmq 34s linear infinite}
+.hx-ann span{margin:0 26px}.hx-ann b{color:#D9B45A;font-weight:600}
+@-webkit-keyframes hxmq{to{-webkit-transform:translateX(-50%)}}@keyframes hxmq{to{transform:translateX(-50%)}}
+.hx-stage{position:absolute;left:0;right:0;top:40px;bottom:0}
+.hx-ph{position:absolute;top:0;right:0;bottom:0;width:62%;overflow:hidden}
+.hx-p .hx-ph{width:100%;height:58%;bottom:auto}
+.hx-img{position:absolute;left:-3%;top:-3%;right:-3%;bottom:-3%;background-size:cover;background-position:38% 30%;-webkit-animation:hxzoom 16s ease-in-out infinite alternate;animation:hxzoom 16s ease-in-out infinite alternate}
+.hx-p .hx-img{background-position:50% 22%}
+@-webkit-keyframes hxzoom{from{-webkit-transform:scale(1.02)}to{-webkit-transform:scale(1.12) translate(-1.5%,1%)}}
+@keyframes hxzoom{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,1%)}}
+.hx-shade{position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(90deg,#4A2F3D 0%,rgba(74,47,61,.85) 14%,rgba(74,47,61,.15) 42%,rgba(74,47,61,0) 60%)}
+.hx-p .hx-shade{background:linear-gradient(0deg,#4A2F3D 0%,rgba(74,47,61,.4) 30%,rgba(74,47,61,0) 55%),linear-gradient(180deg,rgba(59,36,48,.55) 0%,rgba(59,36,48,0) 22%)}
+.hx-d .hx-stage:after{content:"";position:absolute;z-index:1;left:37.6%;top:0;bottom:0;width:10px;background:#4A2F3D;pointer-events:none}
+.hx-p .hx-stage:after{content:"";position:absolute;z-index:1;left:0;right:0;top:57.4%;height:10px;background:#4A2F3D;pointer-events:none}
+.hx-sheen{position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,rgba(255,240,214,0) 0%,rgba(255,240,214,.16) 50%,rgba(255,240,214,0) 100%);-webkit-animation:hxsheen 9s ease-in-out 2.4s infinite;animation:hxsheen 9s ease-in-out 2.4s infinite}
+@-webkit-keyframes hxsheen{0%{left:-40%}35%,100%{left:120%}}@keyframes hxsheen{0%{left:-40%}35%,100%{left:120%}}
+.hx-leaf{position:absolute;z-index:1;left:-40px;bottom:-30px;width:560px;opacity:.3}
+.hx-p .hx-leaf{width:320px;left:-60px;bottom:-40px}
+.hx-leaf path{stroke-dasharray:420;stroke-dashoffset:0}
+.hx-nav{position:relative;z-index:3;height:92px;padding:0 48px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+.hx-p .hx-nav{height:70px;padding:0 22px}
+.hx-l,.hx-r{-webkit-box-flex:1;-webkit-flex:1;flex:1}.hx-r{text-align:right}
+.hx-l span,.hx-r span{white-space:nowrap;font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin-right:30px}.hx-r span{margin:0 0 0 30px}
+.hx-logo{font-family:"Playfair Display",Georgia,serif;font-size:30px;letter-spacing:.2em;text-align:center;line-height:1;white-space:nowrap}
+.hx-p .hx-logo{font-size:22px;text-align:left;-webkit-box-ordinal-group:0;-webkit-order:-1;order:-1}
+.hx-logo small{display:block;font-family:Montserrat,Arial;font-size:8px;letter-spacing:.6em;opacity:.7;margin-top:6px}
+.hx-copy{position:absolute;z-index:2;left:48px;top:170px;width:640px}
+.hx-p .hx-copy{left:22px;right:22px;top:auto;bottom:40px;width:auto}
+.hx-ey{font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:#D9B45A}
+.hx-h{font-family:"Playfair Display",Georgia,serif;font-size:116px;line-height:.95;letter-spacing:-.02em;margin:22px 0 28px}
+.hx-p .hx-h{font-size:62px;margin:14px 0 18px}
+.hx-ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hx-gold{font-style:italic;padding-left:86px}
+.hx-p .hx-gold{padding-left:30px}
+.hx-gold .hx-w{color:#D9B45A;background:linear-gradient(100deg,#C99B3E 0%,#D9B45A 35%,#FFF1C9 50%,#D9B45A 65%,#C99B3E 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;-webkit-animation:hxgold 6s ease-in-out 2s infinite;animation:hxgold 6s ease-in-out 2s infinite}
+@-webkit-keyframes hxgold{0%{background-position:100% 0}45%,100%{background-position:-50% 0}}@keyframes hxgold{0%{background-position:100% 0}45%,100%{background-position:-50% 0}}
+.hx-w{display:inline-block}
+.hx-txt{font-size:17px;line-height:1.65;color:#E9DCD3;max-width:430px;margin:0 0 38px}
+.hx-p .hx-txt{font-size:15px;margin-bottom:24px}
+.hx-btn{display:inline-block;background:#D9B45A;color:#2B1E25;padding:18px 34px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600}
+.hx-gh{display:inline-block;margin-left:28px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;border-bottom:1px solid #F7F2EC;padding-bottom:4px}
+.hx-p .hx-btn{padding:15px 22px;font-size:11px}.hx-p .hx-gh{margin-left:18px;font-size:11px}
+.hx-badge{position:absolute;z-index:3;left:44%;bottom:60px;width:168px;height:168px}
+.hx-p .hx-badge{left:auto;right:18px;top:150px;bottom:auto;width:104px;height:104px}
+.hx-badge svg{width:100%;height:100%;-webkit-animation:spin 24s linear infinite;animation:spin 24s linear infinite}
+.hx-badge b{position:absolute;left:0;right:0;top:50%;margin-top:-26px;text-align:center;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:40px;line-height:52px;color:#D9B45A}
+.hx-p .hx-badge b{font-size:26px;margin-top:-17px;line-height:34px}
+@-webkit-keyframes spin{to{-webkit-transform:rotate(360deg)}}@keyframes spin{to{transform:rotate(360deg)}}
+/* intro, plays each time the frames come into view */
+.js .hx .hx-w,.js .hx .hx-ey,.js .hx .hx-txt,.js .hx .hx-cta,.js .hx .hx-badge,.js .hx .hx-nav{opacity:0}
+.js .hx .hx-w{-webkit-transform:translateY(105%);transform:translateY(105%)}
+.js .hx .hx-leaf path{stroke-dashoffset:420}
+.js .hx .hx-img{opacity:0}
+.hx.go .hx-img{opacity:1;-webkit-transition:opacity 1.4s ease;transition:opacity 1.4s ease}
+.hx.go .hx-nav{opacity:1;-webkit-transition:opacity 1s ease .2s;transition:opacity 1s ease .2s}
+.hx.go .hx-ey{opacity:1;-webkit-transition:opacity .8s ease .4s;transition:opacity .8s ease .4s}
+.hx.go .hx-w{opacity:1;-webkit-transform:none;transform:none;-webkit-transition:opacity .9s cubic-bezier(.2,.7,.2,1) .55s,-webkit-transform 1.1s cubic-bezier(.2,.7,.2,1) .55s;transition:opacity .9s cubic-bezier(.2,.7,.2,1) .55s,transform 1.1s cubic-bezier(.2,.7,.2,1) .55s}
+.hx.go .hx-w2{-webkit-transition-delay:.7s;transition-delay:.7s}
+.hx.go .hx-w3{-webkit-transition-delay:1s;transition-delay:1s}
+.hx.go .hx-txt{opacity:1;-webkit-transition:opacity 1s ease 1.4s;transition:opacity 1s ease 1.4s}
+.hx.go .hx-cta{opacity:1;-webkit-transition:opacity 1s ease 1.7s;transition:opacity 1s ease 1.7s}
+.hx.go .hx-badge{opacity:1;-webkit-transition:opacity 1.2s ease 1.9s;transition:opacity 1.2s ease 1.9s}
+.hx.go .hx-leaf path{stroke-dashoffset:0;-webkit-transition:stroke-dashoffset 3.2s cubic-bezier(.2,.7,.2,1) .8s;transition:stroke-dashoffset 3.2s cubic-bezier(.2,.7,.2,1) .8s}
+@media (prefers-reduced-motion:reduce){.hx *{-webkit-animation:none!important;animation:none!important;-webkit-transition:none!important;transition:none!important}.js .hx .hx-w,.js .hx .hx-ey,.js .hx .hx-txt,.js .hx .hx-cta,.js .hx .hx-badge,.js .hx .hx-nav,.js .hx .hx-img{opacity:1!important;-webkit-transform:none!important;transform:none!important}.js .hx .hx-leaf path{stroke-dashoffset:0!important}}
+.notes{margin:40px -16px 0;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.note{-webkit-box-flex:1;-webkit-flex:1 1 260px;flex:1 1 260px;padding:0 16px;margin-bottom:20px}
+.note b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:23px;margin-bottom:6px}
+.note b i{font-style:italic;color:#C9A24A;margin-right:8px}
+.note p{font-size:17px;color:#5E5257;margin:0}
+
+/* wheel (from the IFHO build, recolored) */
+.svc{background:#FFFDFA;border-top:1px solid #E6DDD3;border-bottom:1px solid #E6DDD3}
+.bpgrid{-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-webkit-align-items:center;align-items:center;margin:20px -9px 0}
+.bpwheel{width:100%;padding:9px}
+.bpcard{width:100%;margin:9px;background:#F7F4EF;border-radius:8px;padding:26px 24px}
+.fw{display:none;width:100%;height:auto}
+.fw .nd{cursor:pointer}
+.fw .nd .c,.fw .nd .hl,.fw .nd .n,.fw .nd .t{-webkit-transition:all .3s;transition:all .3s}
+.fw .nd:hover .c{stroke-width:4}
+.fw .nd.on .c{fill:#6E4B5E}
+.fw .nd.on .n{fill:#fff}
+.fw .nd.on .hl{opacity:.16}
+.fw .nd.on .t{fill:#2A2226;font-weight:800}
+.fw .flow{-webkit-animation:dash 30s linear infinite;animation:dash 30s linear infinite}
+@-webkit-keyframes dash{to{stroke-dashoffset:-300}}
+@keyframes dash{to{stroke-dashoffset:-300}}
+.chips11{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -4px}
+.chips11 button{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;width:calc(50% - 8px);margin:4px;background:#fff;border:1.5px solid #E6DDD3;border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;color:#2A2226;cursor:pointer;min-height:48px;text-align:left}
+.chips11 button b{display:inline-block;width:30px;height:30px;border-radius:50%;border:2px solid #6E4B5E;color:#6E4B5E;text-align:center;line-height:26px;font-size:12px;margin-right:8px;-webkit-flex:none;flex:none}
+.chips11 button.on{border-color:#6E4B5E;background:#F3ECEF}
+.chips11 button.on b{background:#6E4B5E;color:#fff}
+.bpk{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8A6F7E;margin:0 0 6px}
+.bpt{font-family:"Playfair Display",Georgia,serif;font-size:32px;line-height:1.05;margin:0 0 12px}
+.svcl{padding-left:20px;margin:0 0 14px;font-size:17px}
+.svcl li{margin-bottom:6px}
+.diff{background:#fff;border-radius:6px;padding:10px 12px;font-size:15px;color:#2A2226}
+.foryou{border-left:3px solid #C9A24A;background:#fff;border-radius:0 6px 6px 0;padding:10px 12px;margin:12px 0 0;font-size:15px;color:#2A2226}
+.bpnav{-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:end;-webkit-justify-content:flex-end;justify-content:flex-end;margin-top:14px;font-size:14px;color:#6B5E64}
+.bpnav .tb{width:44px;height:44px;border-radius:50%;border:1.5px solid #D8CDC4;background:#fff;font-size:18px;cursor:pointer;margin:0 8px;color:#2A2226}
+@media(min-width:880px){.fw{display:block}.chips11{display:none}.bpwheel{width:58%}.bpcard{width:calc(42% - 18px)}}
+
+/* plan */
+.parts{margin:36px -12px 0;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.part{-webkit-box-flex:1;-webkit-flex:1 1 300px;flex:1 1 300px;padding:0 12px;margin-bottom:24px}
+.part .in{border-top:2px solid #6E4B5E;padding-top:22px;height:100%}
+.part .no{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:22px;color:#C9A24A}
+.part h3{margin:4px 0 12px}
+.part ul{list-style:none;padding:0;margin:0;font-size:17px}
+.part li{padding:9px 0;border-bottom:1px solid #E6DDD3;color:#4A3F45}
+.tl{list-style:none;padding:0;margin:36px 0 0;-webkit-flex-wrap:wrap;flex-wrap:wrap;border-top:1px solid #D8CDC4}
+.tl li{-webkit-box-flex:1;-webkit-flex:1 1 200px;flex:1 1 200px;padding:18px 18px 0 0}
+.tl b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:400;font-size:22px;color:#6E4B5E}
+.tl span{font-size:16px;color:#4A3F45}
+.tl li.goal b{color:#B5832F}
+
+/* price */
+.price{background:#4F3443;color:#E6DAD3}
+.price h2{color:#fff}
+.price h2 em{color:#E3C46F}
+.ticket{background:#FFFDFA;color:#2A2226;border-radius:8px;padding:34px 28px;margin-top:34px;max-width:720px}
+.amt{font-family:"Playfair Display",Georgia,serif;font-size:80px;line-height:1}
+.amt small{font-family:"Hanken Grotesk",Arial,sans-serif;font-size:22px;color:#6B5E64}
+.inc{list-style:none;padding:0;margin:20px 0}
+.inc li{padding:11px 0 11px 30px;border-top:1px solid #EDE5DC;position:relative}
+.inc li:before{content:"";position:absolute;left:4px;top:19px;width:12px;height:7px;border-left:2.5px solid #3F6B3A;border-bottom:2.5px solid #3F6B3A;-webkit-transform:rotate(-45deg);transform:rotate(-45deg)}
+.offer{background:#F6EBCB;border-radius:6px;padding:16px 18px;margin:18px 0 14px;font-size:17px}
+
+.cta{text-align:center}
+.cta .read{margin:0 auto}
+.sign{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:28px;color:#4F3443;margin-top:28px}
+.foot{background:#EDE6DD;padding:30px 0;font-size:14px;color:#5E5257}
+.foot li{margin-bottom:6px}
+
+.sticky{display:none}
+@media(max-width:700px){.sticky{display:block;position:fixed;left:0;right:0;bottom:0;background:#F7F4EF;padding:10px 16px;border-top:1px solid #E6DDD3;z-index:30}.sticky .btn{display:block;text-align:center}body{padding-bottom:76px}.hdr .btn{display:none}}
+
+/* motion */
+.js .rv{opacity:0;-webkit-transform:translateY(18px);transform:translateY(18px);-webkit-transition:opacity .7s cubic-bezier(.2,.7,.2,1),-webkit-transform .7s cubic-bezier(.2,.7,.2,1);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;-webkit-transform:none;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1!important;-webkit-transform:none!important;transform:none!important;-webkit-transition:none!important;transition:none!important}.fw .flow{-webkit-animation:none;animation:none}}
+
+/* gate */
+#gate{display:none}
+.locked body{overflow:hidden}
+.locked body>*{visibility:hidden}
+.locked #gate{visibility:visible;display:-webkit-box;display:-webkit-flex;display:flex;position:fixed;left:0;top:0;right:0;bottom:0;z-index:9999;background:#4F3443 url(img/hero-bun.jpg) 46% 30%/cover;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:20px}
+#gate:before{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(79,52,67,.55)}
+#gate .gcard{position:relative;background:#F7F4EF;border-radius:10px;max-width:420px;width:100%;padding:36px 28px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#gate .mark{font-family:"Playfair Display",Georgia,serif;letter-spacing:.16em;color:#6E4B5E;font-size:15px;margin-bottom:16px}
+#gate h1{font-size:38px;margin-bottom:8px}
+#gate p{font-size:16px;color:#5E5257;margin:0 0 20px}
+#gate input{width:100%;font-size:18px;padding:14px 16px;border:1.5px solid #D8CDC4;border-radius:8px;background:#fff;color:#2A2226;margin-bottom:12px}
+#gate button{width:100%}
+#gate .gerr{color:#B03A1E;font-size:15px;min-height:20px;margin:10px 0 0}
+</style>
+</head>
+<body>
+
+<div id="gate" role="dialog" aria-labelledby="gateT">
+ <form class="gcard" id="gateF">
+  <div class="mark">CIAO BELLA</div>
+  <h1 id="gateT">Hey Sage.</h1>
+  <p>Your relaunch plan is ready. The password is in Steve's email.</p>
+  <label for="gatePw" class="small" style="display:block;text-align:left;margin-bottom:4px">Password</label>
+  <input id="gatePw" type="password" autocomplete="off" autocapitalize="none">
+  <button class="btn" type="submit">Open my plan</button>
+  <div class="gerr" id="gateErr" aria-live="polite"></div>
+ </form>
+</div>
+
+<div class="promo">Start by <b>Wednesday, December&nbsp;9</b>: $1,000 off with code <b>LAIR1KOFF</b>, and your $4,000 rate (normally $5,000) locked for&nbsp;2027.</div>
+<div class="prog" id="prog"></div>
+<header class="hdr"><div class="wrap flex">
+ <a class="brand" href="#top">Local AI Registry<i>×</i><span>CIAO BELLA</span></a>
+ <a class="btn sm" href="#price">Next step</a>
+</div></header>
+
+<main id="top">
+
+<section class="hero flex">
+ <div class="t">
+  <span class="ey">For Sage · Ciao Bella Collective</span>
+  <h1>Ciao Bella is ready. <em>Now let's get it&nbsp;found.</em></h1>
+  <p class="lede">Your Hair Halo is finally in, every size. Here's how we put it in front of the people already asking for&nbsp;it.</p>
+  <ul class="tldr">
+   <li class="g">Product is in stock, <b>all four sizes</b>.</li>
+   <li class="g">Your story is the kind <b>AI loves to repeat</b>.</li>
+   <li class="b">ChatGPT named <b>6 eco hair tie brands</b>. Not&nbsp;you.</li>
+   <li class="b">Google showed <b>30 eco hair ties</b> for sale. None were&nbsp;yours.</li>
+  </ul>
+ </div>
+ <div class="p hc fx-in" role="img" aria-label="Ciao Bella Hair Halo worn in a bun, with the Natural Hair Halo">
+  <svg class="gl" viewBox="0 0 520 360" aria-hidden="true"><g fill="none" stroke="#C9A24A" stroke-width="1.3" stroke-linecap="round"><path d="M260 360 C 250 260 220 170 150 70"/><path d="M260 360 C 262 250 270 150 300 20"/><path d="M260 360 C 290 270 350 190 440 120"/><path d="M260 360 C 220 300 150 260 40 230"/><path d="M260 360 C 300 320 380 300 500 300"/><path d="M200 150 C 215 160 225 175 228 190"/><path d="M290 110 C 280 125 276 140 278 156"/></g></svg>
+  <div class="aln" data-speed=".03"></div>
+  <div class="arch" data-speed=".06"><div class="ai kb hb-img" style="background-image:url(img/g-bun.jpg)"></div></div>
+  
+  <div class="hb" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="hbc" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><circle cx="100" cy="100" r="98" fill="#4F3443"/><text font-family="Montserrat,Arial" font-size="12" letter-spacing="2" fill="#F7F4EF"><textPath href="#hbc" xlink:href="#hbc">PLASTIC-FREE · PINEAPPLE FIBER · WOMEN-OWNED ·</textPath></text></svg><b>CB</b></div>
+ </div>
+</section>
+
+<!-- STORY -->
+<section class="band story" id="story"><div class="wrap">
+ <div class="cols flex">
+  <div class="c">
+   <span class="ey">The story worth telling</span>
+   <h2>A class project became <em>a&nbsp;cause.</em></h2>
+   <p class="lede" style="margin-top:22px">Ciao Bella started as a college class project. Your mom was a hairdresser. You're not great with scissors, so you found another way to stay in&nbsp;hair.</p>
+   <p>The result is a hair tie made from pineapple leaves. Good for hair. Good for the planet when it inevitably gets lost or&nbsp;tossed.</p>
+   <div class="quote">"Profit, people, planet. That's kind of me as a person,&nbsp;too."</div>
+   <p class="small">Sage, on our call, December 2, 2026</p>
+   <div class="pillars">
+    <div><b>Planet</b><span>Pineapple leaf fiber, natural rubber and cotton. No&nbsp;plastic.</span></div>
+    <div><b>People</b><span>Handmade headbands from a family you met in Colombia. No&nbsp;headaches.</span></div>
+    <div><b>Next</b><span>Plant-based jaw clips, in production&nbsp;now.</span></div>
+   </div>
+  </div>
+  <div class="c"><div class="clg fx-in" role="img" aria-label="Hair Halos worn in a ponytail, with twists, and on the wrist">
+   <svg class="gl" viewBox="0 0 520 360" aria-hidden="true"><g fill="none" stroke="#C9A24A" stroke-width="1.3" stroke-linecap="round"><path d="M260 360 C 250 260 220 170 150 70"/><path d="M260 360 C 262 250 270 150 300 20"/><path d="M260 360 C 290 270 350 190 440 120"/><path d="M260 360 C 220 300 150 260 40 230"/><path d="M260 360 C 300 320 380 300 500 300"/><path d="M200 150 C 215 160 225 175 228 190"/><path d="M290 110 C 280 125 276 140 278 156"/></g></svg>
+   <div class="cl-ln" data-speed=".04"></div>
+   <div class="cl-a" data-speed=".05"><div class="ai kb" style="background-image:url(img/g-leaves.jpg)"></div></div>
+   <div class="cl-b" data-speed="-.1"><div class="ai" style="background-image:url(img/g-braids.jpg)"></div></div>
+   <div class="cl-c" data-speed=".14"><div class="ai" style="background-image:url(img/g-palms.jpg);background-position:50% 28%"></div></div>
+   <p class="cl-cap">Ponytails, twists, wrists. <em>One Halo.</em></p>
+  </div></div>
+ </div>
+</div></section>
+
+<section class="band impact"><div class="wrap flex">
+ <div class="n"><span data-count="5">5</span>%</div>
+ <div class="t">
+  <h2>Of every sale. <em>Not just&nbsp;profit.</em></h2>
+  <p>It goes straight to girls' sports at your hometown high school in Wyoming, so it reaches the girls instead of an overhead budget. It's the best reason to buy from you. Right now, almost nobody gets to hear&nbsp;it.</p>
+ </div>
+</div></section>
+
+<!-- FINDINGS -->
+<section class="band find" id="today"><div class="wrap">
+ <div class="read">
+  <span class="ey">What shoppers see today</span>
+  <h2>A great product, <em>no sign on the&nbsp;door.</em></h2>
+  <p class="lede" style="margin-top:22px">Think of the best stylist in town working from a back room. The work is great. People just walk&nbsp;past.</p>
+ </div>
+ <div class="grid flex">
+  <div class="cell rv"><div class="panel">
+   <h3>We asked ChatGPT for&nbsp;you.</h3>
+   <div class="chat">
+    <div class="q">Best plastic-free, eco-friendly hair ties that won't damage my hair? Give me brands.</div>
+    <ol><li>KOOSHOO</li><li>Terra Ties</li><li>Sustain</li><li>Wild &amp; Stone</li><li>Abundance Naturally</li><li>Me Mother Earth</li></ol>
+    <span class="miss">Ciao Bella: not named</span>
+   </div>
+   <p style="margin:0">Perplexity named six too, and skipped you. Both leaned on the same roundup articles. That's where press and best-of guides earn their&nbsp;keep.</p>
+  </div></div>
+  <div class="cell rv"><div class="panel">
+   <h3>Google sells your shelf to&nbsp;others.</h3>
+   <div class="big"><span data-count="0" data-from="30">0</span> <small>of 30</small></div>
+   <div class="gshelf" id="gshelf" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="you">Ciao Bella</span></div>
+      <p>Search "eco friendly hair ties" and Google shows 30 products with photos and prices. None are Ciao Bella. Your Shopping feed is built. It never went&nbsp;live.</p>
+   <p style="margin:0">Your page also slipped to page 2 for that search. It was on page 1 when we last worked on&nbsp;it.</p>
+  </div></div>
+ </div>
+ <details>
+  <summary>Where your Google visits come from now</summary>
+  <p>Most of what you rank for is your own name. Your top search is "ciao bella hair extensions" (170 a month, you're #7): people looking for salons with a similar name. Your best product search is "pineapple hair ties" (50 a month), where you're #6. The rebuild fixes the mix-up and points Google at the words shoppers&nbsp;use.</p>
+  <p class="small">ChatGPT (gpt-5.5) and Perplexity (sonar) with web search, Google mobile results and ranked keywords: DataForSEO, United States, December 2, 2026.</p>
+ </details>
+</div></section>
+
+<div class="rib" aria-hidden="true"><div class="rib-t"><span>Better hair</span><i>✦</i><span><em>Less waste</em></span><i>✦</i><span>5% to girls' sports</span><i>✦</i><span><em>Found by AI</em></span><i>✦</i><span>Made from pineapple leaves</span><i>✦</i><span>Better hair</span><i>✦</i><span><em>Less waste</em></span><i>✦</i><span>5% to girls' sports</span><i>✦</i><span><em>Found by AI</em></span><i>✦</i><span>Made from pineapple leaves</span><i>✦</i><span>Better hair</span><i>✦</i><span><em>Less waste</em></span><i>✦</i><span>5% to girls' sports</span><i>✦</i><span><em>Found by AI</em></span><i>✦</i><span>Made from pineapple leaves</span><i>✦</i></div></div>
+<!-- WORTH -->
+<section class="band worth" id="worth"><div class="wrap">
+ <div class="read">
+  <span class="ey">What being found is worth</span>
+  <h2><span data-count="11390">11,390</span> searches a month. <em>Here's the&nbsp;math.</em></h2>
+  <p class="lede" style="margin-top:22px">Shoppers search for exactly what you make: hair ties for thick hair, no-crease ties, eco ties. Here's what showing up for them is worth, at your own&nbsp;prices.</p>
+ </div>
+ <div class="calc rv">
+  <div class="split">
+   <div>
+    <p class="lab">Added sales</p>
+    <p class="money"><span id="wTot">$3,403</span><small>/mo</small></p>
+    <p class="yr"><span id="wYr">$40,836</span> a year, from first orders&nbsp;alone</p>
+    <div class="eq flex">
+     <div class="t"><b>11,390</b><span>searches a month</span></div><div class="op">×</div>
+     <div class="t"><b>2.3%</b><span>who buy</span></div><div class="op">=</div>
+     <div class="t"><b>262</b><span>orders a month</span></div>
+    </div>
+    <p class="small" style="margin-top:10px">Average conversion rate: <a href="https://www.ruleranalytics.com/wp-content/uploads/Lead-conversion-rates-by-industry.pdf">Ruler Analytics</a>.</p>
+   </div>
+   <div>
+    <p class="lab">Average order</p>
+    <p class="price" id="wPrice">$12.99</p>
+    <input type="range" id="wSl" min="5" max="60" step="0.01" value="12.99" aria-label="Average order value">
+    <div class="presets" id="wPre">
+     <button type="button" class="on" data-p="12.99">One Regular, $12.99</button>
+     <button type="button" data-p="25.98">Two, $25.98</button>
+     <button type="button" data-p="35">Free-shipping cart, $35</button>
+    </div>
+    <p class="small">Starts at one Regular Hair Halo, your own price. Move it to your real average order.</p>
+   </div>
+  </div>
+  <details>
+   <summary>All 23 searches, one by one</summary>
+   <div class="scroll"><table class="tbl" id="wTbl"><thead><tr><th>#</th><th>Search</th><th class="r">Per month</th><th class="r">Orders</th><th class="r">Sales/mo</th></tr></thead><tbody><tr data-v="4400"><td class="ix">01</td><td>hair ties for thick hair</td><td class="r">4,400</td><td class="r">101.2</td><td class="r w-r">$1,315</td></tr><tr data-v="1600"><td class="ix">02</td><td>best hair ties</td><td class="r">1,600</td><td class="r">36.8</td><td class="r w-r">$478</td></tr><tr data-v="1000"><td class="ix">03</td><td>hair ties for curly hair</td><td class="r">1,000</td><td class="r">23.0</td><td class="r w-r">$299</td></tr><tr data-v="1000"><td class="ix">04</td><td>seamless hair ties</td><td class="r">1,000</td><td class="r">23.0</td><td class="r w-r">$299</td></tr><tr data-v="720"><td class="ix">05</td><td>cute hair ties</td><td class="r">720</td><td class="r">16.6</td><td class="r w-r">$215</td></tr><tr data-v="480"><td class="ix">06</td><td>hair ties for women</td><td class="r">480</td><td class="r">11.0</td><td class="r w-r">$143</td></tr><tr data-v="390"><td class="ix">07</td><td>hair ties that don&rsquo;t break hair</td><td class="r">390</td><td class="r">9.0</td><td class="r w-r">$117</td></tr><tr data-v="320"><td class="ix">08</td><td>no crease hair ties</td><td class="r">320</td><td class="r">7.4</td><td class="r w-r">$96</td></tr><tr data-v="320"><td class="ix">09</td><td>hair ties for fine hair</td><td class="r">320</td><td class="r">7.4</td><td class="r w-r">$96</td></tr><tr data-v="210"><td class="ix">10</td><td>hair ties that don&rsquo;t damage hair</td><td class="r">210</td><td class="r">4.8</td><td class="r w-r">$63</td></tr><tr data-v="170"><td class="ix">11</td><td>gentle hair ties</td><td class="r">170</td><td class="r">3.9</td><td class="r w-r">$51</td></tr><tr data-v="110"><td class="ix">12</td><td>eco friendly hair ties</td><td class="r">110</td><td class="r">2.5</td><td class="r w-r">$33</td></tr><tr data-v="110"><td class="ix">13</td><td>plastic free hair ties</td><td class="r">110</td><td class="r">2.5</td><td class="r w-r">$33</td></tr><tr data-v="110"><td class="ix">14</td><td>biodegradable hair ties</td><td class="r">110</td><td class="r">2.5</td><td class="r w-r">$33</td></tr><tr data-v="110"><td class="ix">15</td><td>natural hair ties</td><td class="r">110</td><td class="r">2.5</td><td class="r w-r">$33</td></tr><tr data-v="70"><td class="ix">16</td><td>eco friendly hair accessories</td><td class="r">70</td><td class="r">1.6</td><td class="r w-r">$21</td></tr><tr data-v="50"><td class="ix">17</td><td>organic hair ties</td><td class="r">50</td><td class="r">1.1</td><td class="r w-r">$15</td></tr><tr data-v="50"><td class="ix">18</td><td>pineapple hair ties</td><td class="r">50</td><td class="r">1.1</td><td class="r w-r">$15</td></tr><tr data-v="40"><td class="ix">19</td><td>sustainable hair ties</td><td class="r">40</td><td class="r">0.9</td><td class="r w-r">$12</td></tr><tr data-v="40"><td class="ix">20</td><td>sustainable hair accessories</td><td class="r">40</td><td class="r">0.9</td><td class="r w-r">$12</td></tr><tr data-v="40"><td class="ix">21</td><td>hair ties without metal</td><td class="r">40</td><td class="r">0.9</td><td class="r w-r">$12</td></tr><tr data-v="30"><td class="ix">22</td><td>non toxic hair ties</td><td class="r">30</td><td class="r">0.7</td><td class="r w-r">$9</td></tr><tr data-v="20"><td class="ix">23</td><td>crease free hair ties</td><td class="r">20</td><td class="r">0.5</td><td class="r w-r">$6</td></tr></tbody></table></div>
+   <p class="small" style="margin-top:12px">Search volumes: DataForSEO, Google Ads data, United States, 12-month average, December 2, 2026. Orders and sales are estimates.</p>
+   <p class="small">Left out to stay conservative: plain "hair ties" (40,500 a month), "scrunchies" (33,100) and "hair scrunchies" (8,100), because many of those shoppers want cheap multipacks; "hair ties for braids" (12,100 average, but it swung from 22,200 to 260 this year); your own brand name; and searches under 20 a month.</p>
+  </details>
+ </div>
+ <div class="vs rv">Not counted: repeat orders, and the 40,500 monthly "hair ties" searches your Shopping ads can reach. Hair ties get lost. That's the business&nbsp;model.</div>
+</div></section>
+
+<!-- MOCKUP -->
+<section class="band mockband" id="mockup"><div class="wrap">
+ <div class="read">
+  <span class="ey">Your new homepage</span>
+  <h2>Still Ciao&nbsp;Bella. <em>Just&nbsp;unforgettable.</em></h2>
+  <p class="lede" style="margin-top:22px">Your plum, your gold, your photos. Here's the first thing a shopper sees when she lands. The rest of the page makes it easy to fall for, and easy for Google and AI to&nbsp;read.</p>
+ </div>
+ <div class="stage flex rv" id="hxStage">
+  <div class="desk">
+   <div class="browser">
+    <div class="chrome flex"><span class="dots"><i></i><i></i><i></i></span><span class="url">ciaobellacollective.com</span></div>
+    <div class="fr fr-d" role="img" aria-label="Animated first screen of the new Ciao Bella homepage: Better hair. Less waste."><div class="hx hx-d" aria-hidden="true"><div class="hx-c">
+     <div class="hx-ann"><div class="hx-tr"><span>Plastic-free, always</span><span>Made from pineapple leaves</span><span><b>5% of every sale</b> to girls' sports</span><span>Free shipping over $35</span><span>Designed in Coronado</span><span>Plastic-free, always</span><span>Made from pineapple leaves</span><span><b>5% of every sale</b> to girls' sports</span><span>Free shipping over $35</span><span>Designed in Coronado</span></div></div>
+     <div class="hx-stage">
+      <div class="hx-ph"><div class="hx-img" style="background-image:url(img/hero-wide.jpg)"></div><div class="hx-shade"></div><div class="hx-sheen"></div></div>
+      <svg class="hx-leaf" viewBox="0 0 520 360"><g fill="none" stroke="#D9B45A" stroke-width="1.6" stroke-linecap="round"><path d="M260 360 C 250 260 220 170 150 70"/><path d="M260 360 C 262 250 270 150 300 20"/><path d="M260 360 C 290 270 350 190 440 120"/><path d="M260 360 C 220 300 150 260 40 230"/><path d="M260 360 C 300 320 380 300 500 300"/><path d="M200 150 C 215 160 225 175 228 190"/><path d="M290 110 C 280 125 276 140 278 156"/><path d="M380 180 C 368 186 356 196 350 208"/></g></svg>
+      <div class="hx-nav"><div class="hx-l"><span>Shop</span><span>Hair Halo™</span><span>Our story</span></div><div class="hx-logo">CIAO BELLA<small>COLLECTIVE</small></div><div class="hx-r"><span>Impact</span><span>Search</span><span>Bag (0)</span></div></div>
+      <div class="hx-copy">
+       <div class="hx-ey">The Everyday Hair Halo™</div>
+       <div class="hx-h"><span class="hx-ln"><span class="hx-w">Better</span> <span class="hx-w hx-w2">hair.</span></span><span class="hx-ln hx-gold"><span class="hx-w hx-w3">Less waste.</span></span></div>
+       <p class="hx-txt">Plastic-free hair ties made from pineapple leaves. A strong, creaseless hold that won't pull, snap or damage your&nbsp;hair.</p>
+       <div class="hx-cta"><span class="hx-btn">Shop the Hair Halo</span><span class="hx-gh">Our story</span></div>
+      </div>
+      <div class="hx-badge"><svg viewBox="0 0 200 200"><defs><path id="cird" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><circle cx="100" cy="100" r="98" fill="#3B2430" opacity=".6"/><text font-family="Montserrat,Arial" font-size="12" letter-spacing="2" fill="#F7F2EC"><textPath href="#cird" xlink:href="#cird">PLASTIC-FREE · PINEAPPLE FIBER · WOMEN-OWNED ·</textPath></text></svg><b>CB</b></div>
+     </div>
+    </div></div></div>
+   </div>
+  </div>
+  <div class="phone"><div class="fr fr-p" role="img" aria-label="The new homepage on a phone"><div class="hx hx-p" aria-hidden="true"><div class="hx-c">
+     <div class="hx-ann"><div class="hx-tr"><span>Plastic-free, always</span><span>Made from pineapple leaves</span><span><b>5% of every sale</b> to girls' sports</span><span>Free shipping over $35</span><span>Designed in Coronado</span><span>Plastic-free, always</span><span>Made from pineapple leaves</span><span><b>5% of every sale</b> to girls' sports</span><span>Free shipping over $35</span><span>Designed in Coronado</span></div></div>
+     <div class="hx-stage">
+      <div class="hx-ph"><div class="hx-img" style="background-image:url(img/hero-tall.jpg)"></div><div class="hx-shade"></div><div class="hx-sheen"></div></div>
+      <svg class="hx-leaf" viewBox="0 0 520 360"><g fill="none" stroke="#D9B45A" stroke-width="1.6" stroke-linecap="round"><path d="M260 360 C 250 260 220 170 150 70"/><path d="M260 360 C 262 250 270 150 300 20"/><path d="M260 360 C 290 270 350 190 440 120"/><path d="M260 360 C 220 300 150 260 40 230"/><path d="M260 360 C 300 320 380 300 500 300"/><path d="M200 150 C 215 160 225 175 228 190"/><path d="M290 110 C 280 125 276 140 278 156"/><path d="M380 180 C 368 186 356 196 350 208"/></g></svg>
+      <div class="hx-nav"><div class="hx-l"></div><div class="hx-logo">CIAO BELLA<small>COLLECTIVE</small></div><div class="hx-r"><span>Bag (0)</span></div></div>
+      <div class="hx-copy">
+       <div class="hx-ey">The Everyday Hair Halo™</div>
+       <div class="hx-h"><span class="hx-ln"><span class="hx-w">Better</span> <span class="hx-w hx-w2">hair.</span></span><span class="hx-ln hx-gold"><span class="hx-w hx-w3">Less waste.</span></span></div>
+       <p class="hx-txt">Plastic-free hair ties made from pineapple leaves. A strong, creaseless hold that won't pull, snap or damage your&nbsp;hair.</p>
+       <div class="hx-cta"><span class="hx-btn">Shop the Hair Halo</span><span class="hx-gh">Our story</span></div>
+      </div>
+      <div class="hx-badge"><svg viewBox="0 0 200 200"><defs><path id="cirp" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><circle cx="100" cy="100" r="98" fill="#3B2430" opacity=".6"/><text font-family="Montserrat,Arial" font-size="12" letter-spacing="2" fill="#F7F2EC"><textPath href="#cirp" xlink:href="#cirp">PLASTIC-FREE · PINEAPPLE FIBER · WOMEN-OWNED ·</textPath></text></svg><b>CB</b></div>
+     </div>
+    </div></div></div></div>
+ </div>
+
+ <div class="ba rv" id="ba">
+  <div class="ba-head flex"><span class="ba-r">The relaunch</span><span class="ey ba-mid" style="margin:0">Drag to compare</span><span class="ba-l">Today</span></div>
+  <div class="ba-frame" id="baF">
+   <img src="img/before.jpg" alt="Ciao Bella's homepage today" width="1200" height="630" class="ba-img">
+   <div class="ba-top" id="baTop"><img src="img/after.jpg" alt="The new Ciao Bella homepage" width="1200" height="630" class="ba-img"></div>
+   <div class="ba-bar" id="baBar"><span class="ba-knob"><i>‹</i><i>›</i></span></div>
+   <input type="range" min="0" max="100" value="58" id="baR" aria-label="Drag to compare today's homepage with the relaunch">
+  </div>
+  <p class="small" style="text-align:center;margin-top:12px">Same photo, same brand. A headline Google can read, your story up front, and a reason to&nbsp;stay.</p>
+ </div>
+ <p style="margin-top:22px;text-align:center"><a class="btn" href="mock.html">Open the live homepage</a></p>
+ <p class="small" style="text-align:center">Concept for discussion, built with your own photos, prices and press. Tap the button to scroll the whole page.</p>
+ <div class="notes flex">
+  <div class="note"><b><i>i.</i>Your best line, first</b><p>"Plastic-free hair ties that don't damage your hair" becomes a real headline Google can read, beside your best&nbsp;photo.</p></div>
+  <div class="note"><b><i>ii.</i>The 5%, front and center</b><p>Your girls' sports fund moves from the footer to the middle of the page. It's your best reason to&nbsp;buy.</p></div>
+  <div class="note"><b><i>iii.</i>Answers AI can quote</b><p>Plain answers to the questions shoppers ask ChatGPT, written so it can quote&nbsp;you.</p></div>
+ </div>
+</div></section>
+
+<!-- WHEEL -->
+<section class="band svc" id="services"><div class="wrap">
+ <div class="read">
+  <span class="ey">What your plan pays for</span>
+  <h2>Five things. <em>One&nbsp;goal.</em></h2>
+  <p class="lede" style="margin-top:22px">One team runs all five, every month, so shoppers and AI find Ciao Bella anywhere in the country. Tap any one to see what we&nbsp;do.</p>
+ </div>
+ <div class="bp" id="blueprint">
+  <div class="bpgrid flex">
+   <div class="bpwheel"><svg class="fw" viewBox="-70 0 800 520" role="group" aria-label="The five things we do, around Ciao Bella"><defs><marker id="arh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#8A6F7E"/></marker></defs><circle cx="330" cy="250" r="170" fill="none" stroke="#D8CDC4" stroke-width="2.5" stroke-dasharray="6 9" class="flow"/><line class="sp" data-i="0" x1="330" y1="250" x2="330.0" y2="80.0" stroke="rgba(79,52,67,.12)" stroke-width="1.5"/><line class="sp" data-i="1" x1="330" y1="250" x2="491.7" y2="197.5" stroke="rgba(79,52,67,.12)" stroke-width="1.5"/><line class="sp" data-i="2" x1="330" y1="250" x2="429.9" y2="387.5" stroke="rgba(79,52,67,.12)" stroke-width="1.5"/><line class="sp" data-i="3" x1="330" y1="250" x2="230.1" y2="387.5" stroke="rgba(79,52,67,.12)" stroke-width="1.5"/><line class="sp" data-i="4" x1="330" y1="250" x2="168.3" y2="197.5" stroke="rgba(79,52,67,.12)" stroke-width="1.5"/><path d="M376.9 86.6 A170 170 0 0 1 470.9 154.9" fill="none" stroke="#8A6F7E" stroke-opacity=".4" stroke-width="2" marker-end="url(#arh)"/><path d="M499.9 244.1 A170 170 0 0 1 464.0 354.7" fill="none" stroke="#8A6F7E" stroke-opacity=".4" stroke-width="2" marker-end="url(#arh)"/><path d="M388.1 409.7 A170 170 0 0 1 271.9 409.7" fill="none" stroke="#8A6F7E" stroke-opacity=".4" stroke-width="2" marker-end="url(#arh)"/><path d="M196.0 354.7 A170 170 0 0 1 160.1 244.1" fill="none" stroke="#8A6F7E" stroke-opacity=".4" stroke-width="2" marker-end="url(#arh)"/><path d="M189.1 154.9 A170 170 0 0 1 283.1 86.6" fill="none" stroke="#8A6F7E" stroke-opacity=".4" stroke-width="2" marker-end="url(#arh)"/><circle class="halo" cx="330" cy="250" r="92" fill="#6E4B5E" opacity=".12"/><circle cx="330" cy="250" r="74" fill="#4F3443"/><circle cx="330" cy="250" r="65" fill="none" stroke="#E3C46F" stroke-width="1.2"/><text x="330" y="248" text-anchor="middle" font-size="20" fill="#fff" font-family="Playfair Display,Georgia,serif">Ciao Bella</text><text x="330" y="272" text-anchor="middle" font-size="13" font-weight="600" fill="#E3C46F" font-family="Hanken Grotesk,Arial">found, nationwide</text><g class="nd" data-i="0" tabindex="0" role="button" aria-label="01 Site redesign"><circle class="hl" cx="330.0" cy="80.0" r="42" fill="#6E4B5E" opacity="0"/><circle class="c" cx="330.0" cy="80.0" r="30" fill="#fff" stroke="#6E4B5E" stroke-width="3"/><text class="n" x="330.0" y="86.0" text-anchor="middle" font-size="17" font-weight="800" fill="#6E4B5E" font-family="Hanken Grotesk,Arial">01</text><text class="t" x="330.0" y="36.0" text-anchor="middle" font-size="20" font-weight="600" fill="#3A2E33" font-family="Hanken Grotesk,Arial">Redesign</text></g><g class="nd" data-i="1" tabindex="0" role="button" aria-label="02 SEO"><circle class="hl" cx="491.7" cy="197.5" r="42" fill="#6E4B5E" opacity="0"/><circle class="c" cx="491.7" cy="197.5" r="30" fill="#fff" stroke="#6E4B5E" stroke-width="3"/><text class="n" x="491.7" y="203.5" text-anchor="middle" font-size="17" font-weight="800" fill="#6E4B5E" font-family="Hanken Grotesk,Arial">02</text><text class="t" x="535.7" y="203.5" text-anchor="start" font-size="20" font-weight="600" fill="#3A2E33" font-family="Hanken Grotesk,Arial">SEO</text></g><g class="nd" data-i="2" tabindex="0" role="button" aria-label="03 AI visibility"><circle class="hl" cx="429.9" cy="387.5" r="42" fill="#6E4B5E" opacity="0"/><circle class="c" cx="429.9" cy="387.5" r="30" fill="#fff" stroke="#6E4B5E" stroke-width="3"/><text class="n" x="429.9" y="393.5" text-anchor="middle" font-size="17" font-weight="800" fill="#6E4B5E" font-family="Hanken Grotesk,Arial">03</text><text class="t" x="473.9" y="393.5" text-anchor="start" font-size="20" font-weight="600" fill="#3A2E33" font-family="Hanken Grotesk,Arial">AI</text></g><g class="nd" data-i="3" tabindex="0" role="button" aria-label="04 Google Merchant"><circle class="hl" cx="230.1" cy="387.5" r="42" fill="#6E4B5E" opacity="0"/><circle class="c" cx="230.1" cy="387.5" r="30" fill="#fff" stroke="#6E4B5E" stroke-width="3"/><text class="n" x="230.1" y="393.5" text-anchor="middle" font-size="17" font-weight="800" fill="#6E4B5E" font-family="Hanken Grotesk,Arial">04</text><text class="t" x="186.1" y="393.5" text-anchor="end" font-size="20" font-weight="600" fill="#3A2E33" font-family="Hanken Grotesk,Arial">Google Merchant</text></g><g class="nd" data-i="4" tabindex="0" role="button" aria-label="05 Web management"><circle class="hl" cx="168.3" cy="197.5" r="42" fill="#6E4B5E" opacity="0"/><circle class="c" cx="168.3" cy="197.5" r="30" fill="#fff" stroke="#6E4B5E" stroke-width="3"/><text class="n" x="168.3" y="203.5" text-anchor="middle" font-size="17" font-weight="800" fill="#6E4B5E" font-family="Hanken Grotesk,Arial">05</text><text class="t" x="124.3" y="203.5" text-anchor="end" font-size="20" font-weight="600" fill="#3A2E33" font-family="Hanken Grotesk,Arial">Web management</text></g></svg><div class="chips11" role="group" aria-label="The five things we do"><button type="button" class="nd" data-i="0"><b>01</b><span>Redesign</span></button><button type="button" class="nd" data-i="1"><b>02</b><span>SEO</span></button><button type="button" class="nd" data-i="2"><b>03</b><span>AI</span></button><button type="button" class="nd" data-i="3"><b>04</b><span>Google Merchant</span></button><button type="button" class="nd" data-i="4"><b>05</b><span>Web management</span></button></div></div>
+   <div class="bpcard" aria-live="polite">
+    <p class="bpk" id="bpK">Service 01 of 5</p>
+    <h3 class="bpt" id="bpT">Site redesign</h3>
+    <ul class="svcl" id="bpL"></ul>
+    <div class="diff" id="bpD"></div>
+    <div class="foryou" id="bpY"></div>
+    <div class="bpnav flex"><button type="button" class="tb" id="bpPrev" aria-label="Previous service">&larr;</button><span id="bpN">1 / 5</span><button type="button" class="tb" id="bpNext" aria-label="Next service">&rarr;</button></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<!-- PLAN -->
+<section class="band" id="plan"><div class="wrap">
+ <div class="read">
+  <span class="ey">Your first 90 days</span>
+  <h2>From relaunch to <em>found.</em></h2>
+  <p class="lede" style="margin-top:22px">Same people as before: Steve and Eric, now with Bridgette, who started out as a cosmetologist&nbsp;herself.</p>
+ </div>
+ <ul class="tl flex" id="tl"><span class="tl-fill" id="tlF"></span>
+  <li><b>Week 1</b><span>Kickoff. Your photos and brand&nbsp;files.</span></li>
+  <li><b>Weeks 2–3</b><span>New site live. Shopping ads&nbsp;on.</span></li>
+  <li><b>Month 1</b><span>Launch press release goes&nbsp;out.</span></li>
+  <li><b>Months 2–3</b><span>Shopper Q&amp;A pages, second press release, ad&nbsp;tuning.</span></li>
+  <li class="goal"><b>Day 90</b><span>Back on page 1 for eco hair ties, and named by&nbsp;AI.</span></li>
+ </ul>
+ <div class="read" style="margin-top:44px">
+  <h3>Why start <em>now?</em></h3>
+  <p style="margin-top:12px">AI names a short list, and the brands on it got there first. Every month of pages, press and reviews stacks up. A brand that starts later has to outbuild all of it, so it gets harder to move you&nbsp;out.</p>
+  <p class="small">ChatGPT recommends about 1.2% of businesses in a category (SOCi, 2026). AI lists still shift, which is why the work is&nbsp;monthly.</p>
+ </div>
+</div></section>
+
+<div class="rib rev" aria-hidden="true"><div class="rib-t"><span>Site redesign</span><i>✦</i><span><em>SEO</em></span><i>✦</i><span>AI visibility</span><i>✦</i><span><em>Google Merchant</em></span><i>✦</i><span>Web management</span><i>✦</i><span>Site redesign</span><i>✦</i><span><em>SEO</em></span><i>✦</i><span>AI visibility</span><i>✦</i><span><em>Google Merchant</em></span><i>✦</i><span>Web management</span><i>✦</i><span>Site redesign</span><i>✦</i><span><em>SEO</em></span><i>✦</i><span>AI visibility</span><i>✦</i><span><em>Google Merchant</em></span><i>✦</i><span>Web management</span><i>✦</i><span>Site redesign</span><i>✦</i><span><em>SEO</em></span><i>✦</i><span>AI visibility</span><i>✦</i><span><em>Google Merchant</em></span><i>✦</i><span>Web management</span><i>✦</i></div></div>
+<!-- PRICE -->
+<section class="band price" id="price"><div class="wrap">
+ <span class="ey" style="color:#C9B4BE">Friends rate</span>
+ <h2>One price. <em>The deal we started&nbsp;with.</em></h2>
+ <p class="lede" style="margin-top:20px;color:#E6DAD3">This package is normally $5,000 a month. Like Steve said on our call, we're honoring the rate we set up through Kerrie, so it's $4,000 for&nbsp;you.</p>
+ <div class="ticket">
+  <div class="was">Normally <s>$5,000</s> a month</div>
+  <div class="amt">$4,000<small>/month</small></div>
+  <div class="save">Friends rate: <b>$1,000 less every&nbsp;month</b></div>
+  <ul class="inc">
+   <li>Website rebuild and new product photos, <b>free</b></li>
+   <li>All five services above, every month</li>
+   <li>Google Shopping ads, set up and managed</li>
+   <li>1 to 2 press releases a quarter</li>
+   <li>One sustainable hair brand per team. Yours, as of Dec&nbsp;2.</li>
+  </ul>
+  <div class="offer"><b>Start by Wednesday, December 9, 2026</b> and get <b>$1,000 off</b> with code LAIR1KOFF. Your $4,000 rate is also locked for all of&nbsp;2027.</div>
+  <div class="pay">
+   <a class="btn" href="https://buy.stripe.com/00w14n3EV3NEcKC4aDejK03?prefilled_promo_code=LAIR1KOFF" target="_blank" rel="noopener">Start the relaunch</a>
+   <div class="code"><span class="small">$1,000 off, applied for you</span><b id="code">LAIR1KOFF</b><button type="button" id="copyCode" class="cpy">Copy</button></div>
+  </div>
+  <p class="small" style="margin:14px 0 0">Secure checkout by Stripe. Ad budget is paid to Google directly, and you set it. We'll suggest a starting amount at&nbsp;kickoff.</p>
+ </div>
+</div></section>
+
+<section class="band cta"><div class="wrap"><div class="read">
+ <h2>Ready when you are, <em>Sage.</em></h2>
+ <p class="lede" style="margin-top:20px">Check out below and we'll book kickoff this&nbsp;week.</p>
+ <p style="margin-top:26px"><a class="btn" href="https://buy.stripe.com/00w14n3EV3NEcKC4aDejK03?prefilled_promo_code=LAIR1KOFF" target="_blank" rel="noopener">Start the relaunch</a></p>
+ <p class="small">Your $1,000-off code <b>LAIR1KOFF</b> is already applied at checkout, through Dec&nbsp;9. Questions first? <a href="mailto:bridgette@localairegistry.com?subject=Ciao%20Bella%20relaunch">bridgette@localairegistry.com</a> · (561)&nbsp;436-0607</p>
+ <div class="sign">Steve, Eric and Bridgette</div>
+ <p class="small" style="margin-top:26px">AI is evolving every day, and Local AI Registry's dedicated local AI research team is always figuring out the best&nbsp;approach.</p>
+</div></div></section>
+
+</main>
+
+<footer class="foot"><div class="wrap">
+ <details>
+  <summary>Sources and how we measured</summary>
+  <ul>
+   <li>Call notes: Fathom recording with Sage, Steve, Eric and Bridgette, December 2, 2026.</li>
+   <li>AI answers: ChatGPT (gpt-5.5) and Perplexity (sonar), web search on, asked "What are the best plastic-free, eco-friendly hair ties that won't damage my hair? Give me specific brands to buy." Run December 2, 2026 via DataForSEO. AI answers vary from run to run.</li>
+   <li>Google mobile results for "eco friendly hair ties," United States, December 2, 2026 via DataForSEO: 30 product cards, none from Ciao Bella; Ciao Bella not in the top 10.</li>
+   <li>Search volumes and rankings: DataForSEO (Google Ads data and Labs ranked keywords), United States, December 2, 2026.</li>
+   <li>Conversion rate 2.3%: Ruler Analytics. Prices, sizes, photos and press logos: ciaobellacollective.com, December 2, 2026.</li>
+   <li>ChatGPT recommends about 1.2% of local businesses: SOCi, 2026.</li>
+  </ul>
+ </details>
+</div></footer>
+
+<div class="sticky"><a class="btn" href="#price">Next step</a></div>
+
+<script>
+(function(){
+ var d=document,w=window;function $(id){return d.getElementById(id)}
+ var reduce=w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ /* gate + tracking */
+ var TRACK_URL='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec';
+ var SLUG='ciao-bella-collective', PW='pineapple', team=/[?&]team=1/.test(location.search);
+ try{if(team)localStorage.setItem('lairTeam','1');if(localStorage.getItem('lairTeam')==='1')team=true;}catch(e){}
+ function track(ev){if(!TRACK_URL||team)return;var i=new Image();i.src=TRACK_URL+'?p='+encodeURIComponent(SLUG)+'&e='+ev+'&t='+(+new Date());}
+ track('open');
+ $('gateF').onsubmit=function(e){if(e&&e.preventDefault)e.preventDefault();var v=($('gatePw').value||'').replace(/^\s+|\s+$/g,'').toLowerCase();
+  if(v===PW){track('unlock');try{sessionStorage.setItem('cbUnlocked','1');}catch(x){}d.documentElement.className=d.documentElement.className.replace(/\s*locked/g,'');w.scrollTo(0,0);if(w.fitHx)w.fitHx();}
+  else{track('wrong');$('gateErr').innerHTML='That password didn’t match. Check Steve’s email.';}return false;};
+
+ /* reveal */
+ var els=d.querySelectorAll('.rv');
+ if(!('IntersectionObserver' in w)||reduce){for(var i=0;i<els.length;i++)els[i].className+=' in';}
+ else{var io=new IntersectionObserver(function(en){for(var k=0;k<en.length;k++){if(en[k].isIntersecting){en[k].target.className+=' in';io.unobserve(en[k].target);}}},{threshold:.12});for(var j=0;j<els.length;j++)io.observe(els[j]);}
+
+ /* ---------- personality layer ---------- */
+ function onView(el,fn,th){if(!el)return;if(!('IntersectionObserver' in w)||reduce){fn();return;}var o=new IntersectionObserver(function(en){if(en[0].isIntersecting){fn();o.disconnect();}},{threshold:th||.35});o.observe(el);}
+ function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+ /* headline words rise */
+ var hs=d.querySelectorAll('main h2');
+ function splitNode(n,list){if(n.nodeType===3){var parts=n.nodeValue.split(/( +)/),fr=d.createDocumentFragment();for(var i=0;i<parts.length;i++){if(!parts[i])continue;if(/^ +$/.test(parts[i])){fr.appendChild(d.createTextNode(' '));continue;}var o=d.createElement('span');o.className='wd';var inn=d.createElement('span');inn.className='wi';inn.appendChild(d.createTextNode(parts[i]));o.appendChild(inn);list.push(inn);fr.appendChild(o);}n.parentNode.replaceChild(fr,n);}else if(n.nodeType===1&&!n.getAttribute('data-count')){var c=[];for(var k=0;k<n.childNodes.length;k++)c.push(n.childNodes[k]);for(var m=0;m<c.length;m++)splitNode(c[m],list);}else if(n.nodeType===1){var o2=d.createElement('span');o2.className='wd';var in2=d.createElement('span');in2.className='wi';n.parentNode.replaceChild(o2,n);in2.appendChild(n);o2.appendChild(in2);list.push(in2);}}
+ for(var hi=0;hi<hs.length;hi++){(function(h){if(reduce)return;var list=[],c=[];for(var k=0;k<h.childNodes.length;k++)c.push(h.childNodes[k]);for(var m=0;m<c.length;m++)splitNode(c[m],list);for(var q=0;q<list.length;q++){list[q].style.transitionDelay=(q*0.07)+'s';list[q].style.webkitTransitionDelay=(q*0.07)+'s';}onView(h,function(){h.className+=' h-in';},.4);})(hs[hi]);}
+ /* count-ups */
+ var cs=d.querySelectorAll('[data-count]');
+ for(var ci=0;ci<cs.length;ci++){(function(el){var to=+el.getAttribute('data-count'),from=+(el.getAttribute('data-from')||0);if(!reduce)el.innerHTML=fmt(from);onView(el,function(){if(reduce){el.innerHTML=fmt(to);return;}var t0=null;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1600),e=1-Math.pow(1-p,3);el.innerHTML=fmt(from+(to-from)*e);if(p<1)w.requestAnimationFrame(f);}w.requestAnimationFrame(f);},.6);})(cs[ci]);}
+ /* the ChatGPT card types and answers */
+ var ch=d.querySelector('.chat');
+ if(ch&&!reduce){var qd=ch.querySelector('.q'),qt=qd.textContent,lis=ch.querySelectorAll('li'),ms=ch.querySelector('.miss');qd.innerHTML='<span class="qt"></span><span class="cur"></span>';var qs=qd.querySelector('.qt');
+  onView(ch,function(){var i=0;var ty=setInterval(function(){i+=2;qs.textContent=qt.slice(0,i);if(i>=qt.length){clearInterval(ty);var j=0;var pop=setInterval(function(){if(j<lis.length){lis[j].className='on';j++;}else{clearInterval(pop);ms.className+=' on';}},260);}},28);},.5);}
+ /* timeline fills as you scroll */
+ var tl=$('tl'),tf=$('tlF'),tli=tl?tl.getElementsByTagName('li'):[];
+ function tlUp(){if(!tl)return;var r=tl.getBoundingClientRect(),p=Math.max(0,Math.min(1,(w.innerHeight*.8-r.top)/(r.height+w.innerHeight*.35)));tf.style.width=(p*100)+'%';for(var i=0;i<tli.length;i++){if(p>=i/tli.length)tli[i].className=tli[i].className.replace(/\s*lit/g,'')+' lit';}}
+ /* ribbons drift, and speed up when you scroll */
+ var ribs=d.querySelectorAll('.rib-t'),rpos=[0,0],boost=0,lastY=w.pageYOffset;
+ function ribUp(){var y=w.pageYOffset;boost+=Math.abs(y-lastY)*.06;lastY=y;boost*=.92;for(var i=0;i<ribs.length;i++){var dir=ribs[i].parentNode.className.indexOf('rev')>-1?1:-1,half=ribs[i].scrollWidth/2;rpos[i]=(rpos[i]||0)+dir*(0.5+boost);if(dir<0&&rpos[i]<-half)rpos[i]+=half;if(dir>0&&rpos[i]>0)rpos[i]-=half;ribs[i].style.transform='translate3d('+rpos[i].toFixed(1)+'px,0,0)';ribs[i].style.webkitTransform=ribs[i].style.transform;}}
+ for(var r0=0;r0<ribs.length;r0++)if(ribs[r0].parentNode.className.indexOf('rev')>-1)rpos[r0]=-ribs[r0].scrollWidth/2;
+ /* scroll progress */
+ var pg=$('prog');
+ function loop(){var h=d.documentElement.scrollHeight-w.innerHeight;if(pg){var k=h>0?w.pageYOffset/h:0;pg.style.transform='scaleX('+k+')';pg.style.webkitTransform=pg.style.transform;}tlUp();if(!reduce)ribUp();w.requestAnimationFrame(loop);}
+ if(w.requestAnimationFrame)w.requestAnimationFrame(loop);else{tlUp();}
+ /* a halo for a cursor, and magnetic buttons (mouse only) */
+ if(!reduce&&w.matchMedia&&w.matchMedia('(pointer:fine)').matches){var cur=d.createElement('div');cur.className='halo-cur';d.body.appendChild(cur);var mx=-100,my=-100,cx=-100,cy=-100;
+  d.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;cur.style.opacity='1';var t=e.target,hot=t.closest?t.closest('a,button,.nd,input,summary,.sz'):null;cur.className='halo-cur'+(hot?' big':'');});
+  d.addEventListener('mouseleave',function(){cur.style.opacity='0';});
+  (function mv(){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform='translate3d('+cx+'px,'+cy+'px,0)';w.requestAnimationFrame(mv);})();
+  var bs=d.querySelectorAll('.btn');for(var bi=0;bi<bs.length;bi++){bs[bi].addEventListener('mousemove',function(e){var r=this.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)*.18,y=(e.clientY-r.top-r.height/2)*.3;this.style.transform='translate('+x+'px,'+y+'px)';});bs[bi].addEventListener('mouseleave',function(){this.style.transform='';});}}
+ /* a burst of halos on the big yes */
+ function burst(el){if(reduce)return;var r=el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;for(var i=0;i<18;i++){(function(i){var b=d.createElement('span');b.className='burst'+(i%3?'':' p');b.style.left=x+'px';b.style.top=y+'px';d.body.appendChild(b);var a=Math.random()*Math.PI*2,dist=80+Math.random()*140,sc=.6+Math.random()*1.4;setTimeout(function(){b.style.transform='translate('+(Math.cos(a)*dist)+'px,'+(Math.sin(a)*dist-40)+'px) scale('+sc+')';b.style.opacity='0';},20);setTimeout(function(){b.parentNode&&b.parentNode.removeChild(b);},1200);})(i);}}
+ var bigs=d.querySelectorAll('.cta .btn,.pay .btn,.hdr .btn');for(var gi=0;gi<bigs.length;gi++)bigs[gi].addEventListener('click',function(){burst(this);});
+
+ var cb=$('copyCode');if(cb)cb.onclick=function(){var t='LAIR1KOFF',done=function(){cb.innerHTML='Copied';setTimeout(function(){cb.innerHTML='Copy';},1600);};try{navigator.clipboard.writeText(t).then(done,function(){cb.innerHTML='Hold to copy';});}catch(e){cb.innerHTML='Hold to copy';}};
+ /* before/after slider */
+ var baF=$('baF'),baR=$('baR'),baT=$('baTop'),baB=$('baBar'),baImg=baT?baT.querySelector('img'):null;
+ function baSet(v){v=Math.max(0,Math.min(100,v));baT.style.width=v+'%';baB.style.left=v+'%';}
+ function baSize(){if(baImg&&baF)baImg.style.width=baF.clientWidth+'px';}
+ if(baF){baSize();w.addEventListener('resize',baSize);baR.oninput=baR.onchange=function(){baSet(+baR.value);};
+  if(!reduce)onView(baF,function(){var t0=null;function sw(t){if(!t0)t0=t;var p=(t-t0)/2200;if(p>1){baSet(58);baR.value=58;return;}var v=58+Math.sin(p*Math.PI*2)*30;baSet(v);w.requestAnimationFrame(sw);}w.requestAnimationFrame(sw);},.5);}
+ /* google shelf fills, then her empty slot shakes */
+ var gs=$('gshelf');
+ if(gs){var gsp=gs.getElementsByTagName('span');for(var g1=0;g1<gsp.length;g1++){gsp[g1].style.transitionDelay=(g1*0.045)+'s';gsp[g1].style.webkitTransitionDelay=(g1*0.045)+'s';}onView(gs,function(){gs.className+=' in';},.4);}
+ /* photo reveals + parallax */
+ var fxs=d.querySelectorAll('.fx-in');
+ if(!('IntersectionObserver' in w)||reduce){for(var f1=0;f1<fxs.length;f1++)fxs[f1].className+=' in';}
+ else{var fio=new IntersectionObserver(function(en){for(var k=0;k<en.length;k++)if(en[k].isIntersecting){en[k].target.className+=' in';fio.unobserve(en[k].target);}},{threshold:.2});for(var f2=0;f2<fxs.length;f2++)fio.observe(fxs[f2]);}
+ var px=d.querySelectorAll('[data-speed]'),tick=false;
+ function para(){tick=false;var vh=w.innerHeight;for(var i=0;i<px.length;i++){var r=px[i].parentNode.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)continue;var c=(r.top+r.height/2)-vh/2,y=-c*parseFloat(px[i].getAttribute('data-speed'));px[i].style.transform='translate3d(0,'+y.toFixed(1)+'px,0)';px[i].style.webkitTransform=px[i].style.transform;}}
+ if(!reduce&&px.length){w.addEventListener('scroll',function(){if(!tick){tick=true;(w.requestAnimationFrame||setTimeout)(para);}},{passive:true});para();}
+
+ /* animated homepage hero: scale to frame, play when seen, gentle parallax */
+ var hxs=d.querySelectorAll('.hx');
+ function fitHx(){for(var i=0;i<hxs.length;i++){var fr=hxs[i].parentNode,W=fr.clientWidth,base=hxs[i].className.indexOf('hx-d')>-1?1280:390,k=W/base;hxs[i].style.transform='scale('+k+')';hxs[i].style.webkitTransform='scale('+k+')';}}
+ w.fitHx=fitHx;fitHx();w.addEventListener("resize",fitHx);
+ function play(){for(var i=0;i<hxs.length;i++){(function(h){h.className=h.className.replace(/\s*go/g,'');void h.offsetWidth;setTimeout(function(){h.className+=' go';},60);})(hxs[i]);}}
+ var st=$('hxStage');
+ if(!('IntersectionObserver' in w)){for(var q=0;q<hxs.length;q++)hxs[q].className+=' go';}
+ else{var seen=false,hio=new IntersectionObserver(function(en){for(var k=0;k<en.length;k++){if(en[k].isIntersecting&&!seen){seen=true;play();}else if(!en[k].isIntersecting&&en[k].intersectionRatio===0){seen=false;}}},{threshold:[0,.35]});hio.observe(st);}
+ var dimg=d.querySelector('.hx-d .hx-img'),dc=d.querySelector('.hx-d .hx-copy');
+ if(dimg&&!reduce){st.addEventListener('mousemove',function(e){var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;dimg.style.marginLeft=(-x*18)+'px';dimg.style.marginTop=(-y*12)+'px';if(dc){dc.style.marginLeft=(x*8)+'px';}});}
+
+ /* worth calculator */
+ var R=0.023,rows=$('wTbl').querySelectorAll('tr[data-v]'),sl=$('wSl'),pre=$('wPre').getElementsByTagName('button');
+ function f(n){return '$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');}
+ var tw={};function tween(el,to){var id=el.id,from=tw[id]===undefined?to:tw[id];tw[id]=to;if(reduce||!w.requestAnimationFrame){el.innerHTML=f(to);return;}var t0=null;function st(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/450),e=1-Math.pow(1-p,3);el.innerHTML=f(from+(to-from)*e);if(p<1&&tw[id]===to)w.requestAnimationFrame(st);}w.requestAnimationFrame(st);}
+ function upd(p){var t=0;for(var i=0;i<rows.length;i++){var c=+rows[i].getAttribute('data-v')*R;t+=c*p;rows[i].querySelector('.w-r').innerHTML=f(c*p);}
+  tween($('wTot'),t);tween($('wYr'),t*12);$('wPrice').innerHTML='$'+(+p).toFixed(2);
+  for(var b=0;b<pre.length;b++)pre[b].className=(Math.abs(+pre[b].getAttribute('data-p')-p)<.01)?'on':'';}
+ sl.oninput=sl.onchange=function(){upd(+sl.value)};
+ for(var b=0;b<pre.length;b++)pre[b].onclick=function(){sl.value=this.getAttribute('data-p');upd(+sl.value)};
+
+ /* 11-service wheel */
+ var BP={"K": ["Site redesign", "SEO", "AI visibility", "Google Merchant", "Web management"], "L": [["The new homepage, rebuilt in your plum and gold", "Product pages for every size, fast on phones", "Lifestyle photos made from your lightbox shots"], ["A map of every search shoppers make for hair ties", "Pages for thick, curly and fine hair, and no-crease ties", "Product code so Google reads price, sizes and stock", "Trusted links back to your pages"], ["Shopper Q&A written so ChatGPT can quote you", "Pitches to the eco hair tie roundups AI reads", "A monthly report with screenshots of what each AI says"], ["Your Merchant Center feed, finally live", "Shopping ads with your photo and price", "Bids and budget tuned every week", "A plain monthly report: spend, sales, next"], ["Updates, speed, backups and uptime every month", "New colors, sizes and the jaw clips added as they launch", "Fixes handled for you, no tickets"]], "D": ["Built for shoppers, Google and AI at the same time.", "Built around what shoppers type, not just your brand name.", "Most SEO agencies don't track AI answers at all.", "Ads that show the product, not just a link.", "Fixed once, then watched every month."], "Y": ["the homepage you just saw, live.", "back on page 1 for \"eco friendly hair ties,\" then the 11,390 searches above.", "named next to KOOSHOO and Terra Ties when someone asks ChatGPT.", "your Hair Halo on the 30-product shelf, where you're 0 today.", "you run Ciao Bella. We keep the site running."]};
+ var bpSel=0,bpAuto=!reduce,nds=d.querySelectorAll('.bp .nd'),sps=d.querySelectorAll('.bp .sp');
+ function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+ function bp(i){bpSel=(i+5)%5;
+  $('bpK').innerHTML='Service '+(bpSel<9?'0':'')+(bpSel+1)+' of 5';$('bpT').innerHTML=esc(BP.K[bpSel]);
+  var h='';for(var k=0;k<BP.L[bpSel].length;k++)h+='<li>'+esc(BP.L[bpSel][k])+'</li>';$('bpL').innerHTML=h;
+  $('bpD').innerHTML='<b>Why it’s different:</b> '+esc(BP.D[bpSel]);$('bpY').innerHTML='<b>For Ciao Bella:</b> '+esc(BP.Y[bpSel]);
+  $('bpN').innerHTML=(bpSel+1)+' / 5';
+  for(var n=0;n<nds.length;n++)nds[n].setAttribute('class',+nds[n].getAttribute('data-i')===bpSel?'nd on':'nd');
+  for(var q=0;q<sps.length;q++){var on=+sps[q].getAttribute('data-i')===bpSel;sps[q].setAttribute('stroke',on?'#6E4B5E':'rgba(79,52,67,.12)');sps[q].setAttribute('stroke-width',on?'3':'1.5');sps[q].setAttribute('stroke-dasharray',on?'2 6':'');}}
+ for(var n2=0;n2<nds.length;n2++){nds[n2].onclick=function(){bp(+this.getAttribute('data-i'));bpAuto=false;};
+  nds[n2].onkeydown=function(e){if(e.keyCode===13||e.keyCode===32){e.preventDefault();bp(+this.getAttribute('data-i'));bpAuto=false;}};}
+ $('bpPrev').onclick=function(){bp(bpSel-1);bpAuto=false;};$('bpNext').onclick=function(){bp(bpSel+1);bpAuto=false;};
+ bp(0);
+ setInterval(function(){if(bpAuto&&d.visibilityState!=='hidden'){var r=$('blueprint').getBoundingClientRect();if(r.top<w.innerHeight&&r.bottom>0)bp(bpSel+1);}},4500);
+
+})();
+</script>
+</body>
+</html>
