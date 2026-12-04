@@ -258,7 +258,7 @@ let rivAll=false,Z=null,R=0,picked=[],showAll=false,mode='zone',dem=null,demKey=
 async function api(path){
   const r=await fetch(API+path,{headers:{'X-Team-Key':TEAM}});
   if(r.status===401){signOut('That team key did not work.');throw new Error('auth')}
-  if(!r.ok){let m='';try{m=(await r.json()).detail}catch(e){}throw new Error(r.status===404&&!m?'Live zone data is not switched on yet.':(m||'Request failed ('+r.status+')'))}
+  if(!r.ok){let m='';try{m=(await r.json()).detail}catch(e){}throw new Error(r.status===404&&path.startsWith('/zone')?'Zone data is not switched on yet. It starts working once the lair-api update goes live.':(m||'Request failed ('+r.status+')'))}
   return r.json();
 }
 
