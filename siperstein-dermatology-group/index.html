@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siperstein Dermatology Group: AI visibility audit and proposal | Local AI Registry</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var ok=false;try{ok=sessionStorage.getItem('lair_sip_ok')==='1'}catch(e){}if(!ok){document.documentElement.className+=' locked'}})();</script>
+<style>
+/* VOICE: a calm clinical report from a trusted colleague. IDEA: the practice gets its own skin check, read like a dermatology chart.
+   PICTURE: a dermatoscope lens scanning an AI answer. COLOUR: paper, ink, Registry Blue; red only for findings, green only for healthy.
+   TYPE: Cormorant display, Hanken Grotesk text. LAYOUT: chart-style sections with hairlines, one idea per screen, light mode only.
+   Old-device safe: no CSS variables, no grid, ES5. */
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#FBFAF6;color:#3E4A5E;font-family:"Hanken Grotesk",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.55;overflow-x:hidden}
+img,svg{max-width:100%}
+a{color:#1F4FE0}
+a:focus,button:focus,summary:focus,input:focus{outline:3px solid #1F4FE0;outline-offset:3px}
+h1,h2,h3{color:#0B1A2E;margin:0 0 14px;line-height:1.08;text-wrap:balance}
+h1,h2{font-family:Cormorant,Georgia,serif;font-weight:600;letter-spacing:-.5px}
+h1{font-size:44px}
+h2{font-size:38px}
+h3{font-size:21px;font-weight:600;line-height:1.25}
+h2 em,h1 em{font-style:italic;font-weight:500;color:#1F4FE0}
+p{margin:0 0 14px;text-wrap:pretty}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.lead{font-size:20px;max-width:640px;color:#3E4A5E}
+.note{font-size:14px;color:#5A6474}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+section{padding:64px 0;position:relative}
+.ink{background:#0B1A2E;color:#C9D2E3}.ink h2,.ink h3{color:#fff}.ink h2 em{color:#9FBAFF}.ink .lead{color:#C9D2E3}.ink .note{color:#9FB0CC}
+.paper{background:#F4F1EA}
+.row{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -10px}
+.col{padding:10px;width:100%}
+.card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 1px 2px rgba(11,26,46,.05),0 12px 36px rgba(11,26,46,.07);height:100%}
+.label{display:block;font-size:14px;color:#5A6474;margin-bottom:10px}
+.label b{color:#0B1A2E}
+
+/* status chips, chart-style */
+.st{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:4px 11px;white-space:nowrap}
+.st.ok{background:#E3F4EC;color:#1F7A53}.st.watch{background:#FFF3D6;color:#8A5A00}.st.treat{background:#FFE7E1;color:#C2361A}.st.plain{background:#EEF0F3;color:#0B1A2E;font-weight:600}
+
+/* gate */
+#gate{display:none}
+.locked body{overflow:hidden}
+.locked #gate{display:-webkit-box;display:-webkit-flex;display:flex;position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;background:#0B1A2E;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:20px}
+#gate .box{background:#FBFAF6;border-radius:24px;padding:32px 26px;max-width:430px;width:100%;text-align:center}
+#gate input{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:1.5px solid #CBD2DC;border-radius:12px;margin:12px 0;min-height:50px;text-align:center}
+#gate .err{color:#C2361A;font-size:15px;min-height:22px}
+
+/* top */
+.promo{background:#0B1A2E;color:#fff;text-align:center;font-size:15px;padding:10px 14px}
+.promo b{color:#9FBAFF}
+header.bar{background:rgba(251,250,246,.94);position:-webkit-sticky;position:sticky;top:0;z-index:30;border-bottom:1px solid #ECE7DC}
+header.bar .wrap{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;min-height:62px}
+.logo{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;color:#0B1A2E;font-weight:700;font-size:17px;text-decoration:none}
+.logo svg{width:22px;height:22px;margin-right:8px}
+.nav{display:none}
+.nav a{color:#3E4A5E;text-decoration:none;font-size:15px;margin-right:22px}
+.nav a:hover{color:#1F4FE0}
+.btn{display:inline-block;background:#1F4FE0;color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:13px 24px;min-height:48px;font-size:16px;line-height:22px;border:0;cursor:pointer;font-family:inherit;-webkit-transition:background .2s,-webkit-transform .2s;transition:background .2s,transform .2s}
+.btn:hover{background:#163BAF;-webkit-transform:translateY(-1px);transform:translateY(-1px)}
+.btn.small{padding:10px 18px;min-height:44px;font-size:15px}
+.btn.ghost{background:transparent;color:#0B1A2E;border:1.5px solid #CBD2DC}
+.ink .btn.ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+
+/* hero */
+.hero{padding:48px 0 56px;overflow:hidden}
+.hero .kicker{display:inline-block;font-size:15px;color:#0B1A2E;border:1px solid #E1DACB;background:#fff;border-radius:999px;padding:7px 16px;margin-bottom:20px}
+.hero .kicker i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1F4FE0;margin-right:9px;vertical-align:middle;font-style:normal}
+.hero h1{font-size:50px}
+.vitals{margin:26px 0 0;padding:0;list-style:none;border-top:1px solid #E6E0D3}
+.vitals li{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:12px 0;border-bottom:1px solid #E6E0D3;font-size:17px;color:#0B1A2E}
+.vitals li span:first-child{padding-right:12px}
+.lens-wrap{max-width:460px;margin:30px auto 0}
+
+/* heard */
+.heard{position:relative;padding-left:22px;border-left:3px solid #1F4FE0}
+.heard .q{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:26px;color:#0B1A2E;line-height:1.2;margin-bottom:10px}
+.heard p{font-size:16px;margin:0}
+
+/* simulator */
+.sim{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(11,26,46,.18)}
+.tabs{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:14px;background:#F4F1EA}
+.tabs button{font:inherit;font-size:15px;background:#fff;border:1.5px solid #E1DACB;color:#0B1A2E;border-radius:999px;padding:10px 16px;margin:4px;min-height:44px;cursor:pointer;-webkit-transition:all .2s;transition:all .2s}
+.tabs button.on{background:#0B1A2E;border-color:#0B1A2E;color:#fff}
+.screen{padding:22px;min-height:440px}
+.ask{background:#1F4FE0;color:#fff;border-radius:18px 18px 4px 18px;padding:14px 18px;margin:0 0 18px auto;max-width:86%;font-size:17px}
+.ans-h{font-size:14px;color:#5A6474;margin-bottom:10px}
+.names{list-style:none;margin:0;padding:0}
+.names li{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:11px 14px;border-radius:12px;background:#F7F5EF;margin-bottom:8px;font-size:17px;color:#0B1A2E;opacity:1;-webkit-transition:opacity .35s,-webkit-transform .35s;transition:opacity .35s,transform .35s}
+.names li .n{display:inline-block;width:26px;height:26px;border-radius:50%;background:#DCDFE5;color:#0B1A2E;text-align:center;line-height:26px;font-size:13px;font-weight:700;margin-right:12px;-webkit-flex:none;flex:none}
+.names li.you{background:#E7EDFC}.names li.you .n{background:#1F4FE0;color:#fff}
+.names li.pre{opacity:0;-webkit-transform:translateY(8px);transform:translateY(8px)}
+.missing{border:2px dashed #FF8A70;border-radius:14px;padding:14px 16px;color:#C2361A;font-weight:700;font-size:17px;margin-top:6px}
+.missing.good{border-color:#7CC5A2;color:#1F7A53}
+.missing small{display:block;font-weight:400;color:#5A6474;font-size:15px;margin-top:4px}
+.typing{display:inline-block}.typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#9AA3B2;margin-right:4px;-webkit-animation:dot 1s infinite;animation:dot 1s infinite;font-style:normal}
+.typing i:nth-child(2){-webkit-animation-delay:.15s;animation-delay:.15s}.typing i:nth-child(3){-webkit-animation-delay:.3s;animation-delay:.3s}
+
+/* waiting calculator */
+.calc{background:#0B1A2E;border-radius:26px;padding:26px;color:#C9D2E3}
+.calc h2{color:#fff}.calc h2 em{color:#9FBAFF}.calc .lead{color:#C9D2E3}
+.vs{margin:22px 0 10px}
+.vs .lab{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;font-size:16px;color:#fff;margin:14px 0 6px}
+.vs .lab b{font-size:26px}.vs .lab span{padding-right:12px}
+.track{height:22px;border-radius:11px;background:rgba(255,255,255,.08);overflow:hidden}
+.fillb{height:100%;border-radius:11px;width:0;-webkit-transition:width .7s cubic-bezier(.2,.7,.2,1);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.fillb.red{background:#FF5A3C}.fillb.blue{background:#5B83FF}
+.slider label{display:block;color:#fff;font-weight:600;margin:20px 0 4px;font-size:17px}
+.slider .val{color:#9FBAFF}
+input[type=range]{width:100%;height:44px;background:transparent;accent-color:#5B83FF}
+.verdict{background:#FBFAF6;color:#0B1A2E;border-radius:16px;padding:16px 18px;margin-top:18px;font-size:18px}
+.verdict b{color:#C2361A}
+.calc .note{margin-top:14px}
+.calc a{color:#9FBAFF}
+
+/* proof */
+.big{font-family:Cormorant,Georgia,serif;font-size:54px;font-weight:600;color:#0B1A2E;line-height:1;letter-spacing:-1px;margin-bottom:8px}
+.big.blue{color:#1F4FE0}.big.red{color:#C2361A}
+
+/* findings (chart) */
+.spot{background:#fff;border-radius:20px;padding:22px;margin-bottom:16px;box-shadow:0 10px 32px rgba(11,26,46,.06)}
+.spot .top{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;-webkit-justify-content:space-between;justify-content:space-between}
+.spot .id{font-size:14px;color:#5A6474;margin-bottom:6px}
+.spot h3{font-size:23px;margin-bottom:6px}
+.spot .sub{font-size:17px;margin:0}
+.spot .ana{background:#F4F1EA;border-radius:14px;padding:14px 16px;margin-top:14px;font-size:17px;color:#0B1A2E}
+.spot .ana b{color:#1F4FE0}
+.board{list-style:none;margin:14px 0 0;padding:0}
+.board li{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;padding:10px 0;border-bottom:1px solid #EEF0F3;font-size:16px;color:#0B1A2E}
+.board li:last-child{border-bottom:0}
+.board small{display:block;color:#5A6474;font-size:14px}
+.board .w{padding-right:10px}
+details{border-top:1px solid #EEF0F3;margin-top:14px}
+details>summary{cursor:pointer;padding:12px 0 0;font-weight:600;color:#1F4FE0;min-height:44px;list-style:none;font-size:16px}
+details>summary::-webkit-details-marker{display:none}
+details>summary:after{content:" +"}
+details[open]>summary:after{content:" \2013"}
+details .in-d{padding:8px 0 0;font-size:16px}
+.hbar{height:26px;border-radius:8px;background:#EEF0F3;position:relative;margin:4px 0 14px}
+.hbar span{position:absolute;left:0;top:0;bottom:0;border-radius:8px}
+
+/* roadmap */
+.phases{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -8px}
+.phase{width:100%;padding:8px}
+.phase .card{cursor:pointer;border:2px solid transparent;-webkit-transition:border-color .2s,-webkit-transform .2s;transition:border-color .2s,transform .2s}
+.phase .card:hover{-webkit-transform:translateY(-2px);transform:translateY(-2px)}
+.phase.on .card{border-color:#1F4FE0}
+.phase .when{font-size:14px;color:#1F4FE0;font-weight:700;margin-bottom:6px}
+.phase .price{font-family:Cormorant,Georgia,serif;font-size:34px;color:#0B1A2E;font-weight:600;line-height:1;margin:6px 0 10px}
+.phase .price small{font-family:"Hanken Grotesk",Arial,sans-serif;font-size:15px;color:#5A6474;font-weight:400}
+.phase ul{padding-left:18px;margin:0;font-size:16px}.phase li{margin-bottom:6px}
+.curve{background:#fff;border-radius:22px;padding:18px;margin-top:16px;box-shadow:0 10px 32px rgba(11,26,46,.06)}
+.curve svg{width:100%;height:auto;display:block}
+
+/* questions accordion */
+.qa{background:#fff;border-radius:18px;margin-bottom:12px;box-shadow:0 6px 24px rgba(11,26,46,.05);border:0}
+.qa>summary{padding:20px 22px;font-family:Cormorant,Georgia,serif;font-style:italic;font-size:25px;color:#0B1A2E;font-weight:500;min-height:60px}
+.qa>summary:after{content:"+";float:right;font-family:"Hanken Grotesk",Arial;font-style:normal;color:#1F4FE0;font-size:26px;line-height:1}
+.qa[open]>summary:after{content:"\2013"}
+.qa .in-d{padding:0 22px 20px;font-size:17px}
+.qa .in-d b.num{display:block;font-family:Cormorant,Georgia,serif;font-size:36px;color:#1F4FE0;margin-bottom:6px;font-weight:600}
+
+/* price */
+.toggle{display:inline-block;background:#EEF0F3;border-radius:999px;padding:5px;margin:6px 0 22px}
+.toggle button{font:inherit;font-size:16px;border:0;background:transparent;color:#0B1A2E;padding:11px 20px;border-radius:999px;cursor:pointer;min-height:44px}
+.toggle button.on{background:#0B1A2E;color:#fff}
+.pcard{background:#fff;border-radius:26px;padding:28px;box-shadow:0 24px 70px rgba(31,79,224,.16);border:2px solid #1F4FE0;max-width:640px;margin:0 auto;text-align:left;position:relative}
+.pcard .tag{position:absolute;top:-14px;left:24px;background:#1F4FE0;color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:5px 13px}
+.pcard .amt{font-family:Cormorant,Georgia,serif;font-size:72px;color:#0B1A2E;font-weight:600;line-height:1;margin:6px 0 4px}
+.pcard .amt small{font-family:"Hanken Grotesk",Arial;font-size:18px;color:#5A6474;font-weight:400}
+.pcard ul{list-style:none;padding:0;margin:16px 0}
+.pcard li{position:relative;padding:8px 0 8px 32px;font-size:17px;border-bottom:1px solid #F0F1F4}
+.pcard li:before{content:"\2713";position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:#E7EDFC;color:#1F4FE0;text-align:center;line-height:22px;font-size:12px;font-weight:700}
+.photo{display:block;width:100%;height:auto;border-radius:22px}
+.figc{font-size:15px;color:#5A6474;margin-top:10px}
+/* team band: full bleed, edges dissolve into the page */
+.teamband{padding:0 0 70px;position:relative}
+.tb{position:relative;max-width:1440px;margin:0 auto;overflow:hidden}
+.tb img{display:block;width:100%;height:auto}
+.tb:after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:-webkit-linear-gradient(top,rgba(251,250,246,0),#FBFAF6);background:linear-gradient(to bottom,rgba(251,250,246,0),#FBFAF6)}
+.tb .sl,.tb .sr{position:absolute;top:0;bottom:0;width:10%;z-index:1}
+.tb .sl{left:0;background:-webkit-linear-gradient(left,#FBFAF6,rgba(251,250,246,0));background:linear-gradient(to right,#FBFAF6,rgba(251,250,246,0))}
+.tb .sr{right:0;background:-webkit-linear-gradient(right,#FBFAF6,rgba(251,250,246,0));background:linear-gradient(to left,#FBFAF6,rgba(251,250,246,0))}
+.tbcap{position:relative;z-index:2;margin-top:-28px;text-align:center}
+.tbcap h2{margin-bottom:8px}
+/* consult room: text sits on the photo's own soft white edge */
+.room{position:relative;border-radius:24px;overflow:hidden;background:#fff;margin-bottom:16px;box-shadow:0 10px 32px rgba(11,26,46,.06)}
+.room img{display:block;width:100%;height:auto}
+.room .txt{padding:20px 22px 24px}
+.room .txt h3{font-family:Cormorant,Georgia,serif;font-size:32px;font-weight:600;line-height:1.08}
+.room .txt h3 em{color:#1F4FE0}
+/* step cards with a photo header */
+.phase .card{padding:0;overflow:hidden}
+.phase .body{padding:20px 22px 22px}
+.phead{height:150px;position:relative;overflow:hidden;background:#E7EDFC}
+.phead img{width:100%;height:100%;object-fit:cover;display:block;-webkit-transition:-webkit-transform 1.2s cubic-bezier(.2,.7,.2,1);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.phase .card:hover .phead img,.phase.on .phead img{-webkit-transform:scale(1.05);transform:scale(1.05)}
+.phead:after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:-webkit-linear-gradient(top,rgba(255,255,255,0),#fff);background:linear-gradient(to bottom,rgba(255,255,255,0),#fff)}
+.phead .where{position:absolute;left:16px;top:14px;z-index:1;background:rgba(11,26,46,.78);color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:5px 11px}
+.phead svg{width:100%;height:100%;display:block}
+/* closing portrait */
+.arch{width:200px;height:250px;border-radius:100px 100px 20px 20px;overflow:hidden;margin:0 auto 22px;box-shadow:0 0 0 6px rgba(255,255,255,.06),0 20px 50px rgba(0,0,0,.35)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:86% 35%;display:block}
+.js .ph{opacity:0;-webkit-transition:opacity 1.2s ease-out;transition:opacity 1.2s ease-out}
+.js .ph.in{opacity:1}
+@media (min-width:900px){
+  .tb img{height:auto}
+  
+  .room .txt{position:absolute;left:0;top:0;bottom:0;width:33%;z-index:2;padding:40px 0 40px 44px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center}
+  .room .txt h3{font-size:40px}
+  .room img{margin-left:auto;width:76%}
+  .room:before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:24%;width:16%;background:-webkit-linear-gradient(left,#fff,rgba(255,255,255,0));background:linear-gradient(to right,#fff,rgba(255,255,255,0))}
+  .tbcap{margin-top:-90px}
+}
+.save{display:inline-block;background:#E3F4EC;color:#1F7A53;font-weight:700;font-size:15px;border-radius:999px;padding:5px 12px;margin:-2px 0 12px}
+.cmp2{max-width:760px;margin:30px auto 0;background:#0B1A2E;border-radius:24px;padding:26px;color:#C9D2E3;text-align:left}
+.cmp2 h3{color:#fff;font-size:26px}
+.cmp2 .rowb{margin:14px 0}
+.cmp2 .rowb .t{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;font-size:17px;color:#fff;margin-bottom:6px}
+.cmp2 .rowb .t b{font-size:24px}
+.cmp2 .bar2{height:26px;border-radius:10px;background:rgba(255,255,255,.08);overflow:hidden}
+.cmp2 .bar2 span{display:block;height:100%;border-radius:10px}
+.cmp2 .win{background:#E3F4EC;color:#1F7A53;border-radius:16px;padding:16px 18px;margin-top:16px;font-size:19px}
+.cmp2 .win b{font-size:26px}
+.gift{background:#FFF3D6;border-radius:14px;padding:14px 16px;font-size:17px;color:#0B1A2E}
+.gift s{color:#8A93A3}
+
+/* cta */
+.cta h2{font-size:46px}
+.contact{margin-top:18px;font-size:17px}.contact b{color:#fff}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(251,250,246,.97);border-top:1px solid #E6E0D3;padding:10px 16px;z-index:40;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;-webkit-transform:translateY(110%);transform:translateY(110%);-webkit-transition:-webkit-transform .3s;transition:transform .3s}
+.sticky.show{-webkit-transform:none;transform:none}
+.sticky span{font-size:15px;color:#0B1A2E;font-weight:600;padding-right:10px}
+footer{padding:34px 0 100px;font-size:14px;color:#5A6474}
+.progress{position:fixed;top:0;left:0;height:3px;background:#1F4FE0;width:0;z-index:50}
+
+/* motion */
+@-webkit-keyframes up{from{opacity:0;-webkit-transform:translateY(22px)}to{opacity:1;-webkit-transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@-webkit-keyframes draw{to{stroke-dashoffset:0}}@keyframes draw{to{stroke-dashoffset:0}}
+@-webkit-keyframes dot{0%,80%,100%{opacity:.25}40%{opacity:1}}@keyframes dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@-webkit-keyframes scan{0%,100%{-webkit-transform:translate(0,0)}25%{-webkit-transform:translate(0,64px)}50%{-webkit-transform:translate(0,128px)}75%{-webkit-transform:translate(0,192px)}}
+@keyframes scan{0%,100%{transform:translate(0,0)}25%{transform:translate(0,64px)}50%{transform:translate(0,128px)}75%{transform:translate(0,192px)}}
+@-webkit-keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@-webkit-keyframes growx{from{-webkit-transform:scaleX(0)}to{-webkit-transform:scaleX(1)}}@keyframes growx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.js .rv{opacity:0}
+.js .rv.in{-webkit-animation:up .6s cubic-bezier(.2,.7,.2,1) both;animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+.js .rv.in.d1{-webkit-animation-delay:.1s;animation-delay:.1s}.js .rv.in.d2{-webkit-animation-delay:.2s;animation-delay:.2s}.js .rv.in.d3{-webkit-animation-delay:.3s;animation-delay:.3s}
+.js .in .draw{stroke-dasharray:900;stroke-dashoffset:900;-webkit-animation:draw 2.2s ease-out .2s forwards;animation:draw 2.2s ease-out .2s forwards}
+.js .in .gx{transform-box:fill-box;-webkit-transform-origin:0 50%;transform-origin:0 50%;-webkit-animation:growx 1.2s cubic-bezier(.2,.8,.2,1) both;animation:growx 1.2s cubic-bezier(.2,.8,.2,1) both}
+.lens{-webkit-animation:scan 9s cubic-bezier(.45,.05,.35,1) infinite;animation:scan 9s cubic-bezier(.45,.05,.35,1) infinite}
+.pulse{-webkit-animation:pulse 2s ease-in-out infinite;animation:pulse 2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{-webkit-animation:none!important;animation:none!important;-webkit-transition:none!important;transition:none!important}.js .rv{opacity:1!important}.js .in .draw{stroke-dashoffset:0!important}.names li.pre{opacity:1;transform:none}}
+
+@media (min-width:600px){.c2{width:50%}.phase{width:33.333%}}
+@media (min-width:900px){
+  h1,.hero h1{font-size:76px;letter-spacing:-1.5px}
+  h2{font-size:56px;letter-spacing:-1px}
+  .c3{width:33.333%}.c4{width:25%}.c6{width:50%}.c5{width:41.666%}.c7{width:58.333%}
+  .nav{display:block}
+  .hero .wrap{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+  .hero .txt{width:56%;padding-right:40px}.hero .art{width:44%}
+  .lens-wrap{margin-top:0}
+  section{padding:96px 0}
+  .calc{padding:44px}
+  .split{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start}
+  .split>div{width:50%}.split>div:first-child{padding-right:28px}
+  .sticky{display:none}
+  .cta h2{font-size:64px}
+  footer{padding-bottom:40px}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="prog" aria-hidden="true"></div>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
+  <form class="box" id="gateForm">
+    <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><path d="M12 2 22 21h-6.2L12 13.6 8.2 21H2z" fill="#1F4FE0"/><path d="M12 2l2.7 5.1H9.3z" fill="#FF5A3C"/></svg>
+    <h2 id="gateT" style="font-size:34px;margin-top:12px">For the Siperstein&nbsp;team</h2>
+    <p style="font-size:16px">Enter the password from our email.</p>
+    <label for="pw" class="note">Password</label>
+    <input id="pw" type="password" autocomplete="off">
+    <div class="err" id="gateErr" aria-live="polite"></div>
+    <button class="btn" type="submit" style="width:100%">Open your proposal</button>
+  </form>
+</div>
+
+<div class="promo">Start by <b>Friday, December 11</b> and your $15,000 website rebuild is&nbsp;included.</div>
+<header class="bar">
+  <div class="wrap">
+    <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 21h-6.2L12 13.6 8.2 21H2z" fill="#1F4FE0"/><path d="M12 2l2.7 5.1H9.3z" fill="#FF5A3C"/></svg>Local AI Registry</span>
+    <nav class="nav" aria-label="Sections"><a href="#ask">Ask AI</a><a href="#wait">Cost of waiting</a><a href="#findings">Findings</a><a href="#plan">The plan</a><a href="#price">Investment</a></nav>
+    <a class="btn small" href="#next">Next step</a>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="txt rv">
+      <span class="kicker"><i></i>Prepared for the Siperstein Dermatology Group team</span>
+      <h1>We gave your practice a skin&nbsp;check. <em>Here's what we&nbsp;found.</em></h1>
+      <p class="lead">You check patients for what they can't see. We did the same for how AI sees you in Boynton Beach and Boca&nbsp;Raton.</p>
+      <ul class="vitals" aria-label="Summary">
+        <li><span>4.8 stars from 1,341 reviews</span><span class="st ok">Healthy</span></li>
+        <li><span>6,759 Google visits a month, up 64%</span><span class="st ok">Healthy</span></li>
+        <li><span>Named in 14 of 29 AI answers</span><span class="st watch">Watch</span></li>
+        <li><span>Named for lasers and Botox: 0 of 15&nbsp;spots</span><span class="st treat">Treat now</span></li>
+      </ul>
+      <p style="margin-top:24px"><a class="btn" href="#ask">See what patients see</a></p>
+    </div>
+    <div class="art rv d2">
+      <div class="lens-wrap">
+        <svg viewBox="0 0 440 470" role="img" aria-labelledby="hT hD">
+          <title id="hT">A dermatoscope lens scans an AI answer about lasers and Botox in Boynton Beach</title>
+          <desc id="hD">The answer lists six practices. The lens finds Siperstein missing.</desc>
+          <defs>
+            <clipPath id="lensClip"><circle cx="330" cy="120" r="70"/></clipPath>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7EDFC"/><stop offset="1" stop-color="#F4F1EA"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="440" height="470" rx="36" fill="url(#sky)"/>
+          <rect x="40" y="40" width="300" height="400" rx="24" fill="#fff"/>
+          <rect x="62" y="62" width="256" height="58" rx="16" fill="#1F4FE0"/>
+          <text x="80" y="89" font-family="Hanken Grotesk,Arial" font-size="17" fill="#fff">Lasers and Botox in</text>
+          <text x="80" y="110" font-family="Hanken Grotesk,Arial" font-size="17" fill="#fff">Boynton Beach?</text>
+          <g font-family="Hanken Grotesk,Arial" font-size="17" fill="#0B1A2E">
+            <rect x="62" y="138" width="256" height="40" rx="10" fill="#F7F5EF"/><text x="78" y="164">Boynton Beach Skin</text>
+            <rect x="62" y="186" width="256" height="40" rx="10" fill="#F7F5EF"/><text x="78" y="212">Premier Dermatology</text>
+            <rect x="62" y="234" width="256" height="40" rx="10" fill="#F7F5EF"/><text x="78" y="260">AlluraMD</text>
+            <rect x="62" y="282" width="256" height="40" rx="10" fill="#F7F5EF"/><text x="78" y="308">Beauty Within</text>
+            <rect x="62" y="330" width="256" height="40" rx="10" fill="#F7F5EF"/><text x="78" y="356">Oceans Dermatology</text>
+          </g>
+          <rect x="62" y="380" width="256" height="44" rx="10" fill="#fff" stroke="#FF5A3C" stroke-width="2.5" stroke-dasharray="6 5"/>
+          <text x="190" y="408" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-size="17" font-weight="700" fill="#C2361A">Siperstein: not found</text>
+          <g class="lens">
+            <line x1="380" y1="170" x2="420" y2="215" stroke="#0B1A2E" stroke-width="14" stroke-linecap="round"/>
+            <circle cx="330" cy="120" r="70" fill="rgba(255,255,255,.35)" stroke="#0B1A2E" stroke-width="10"/>
+            <circle cx="330" cy="120" r="56" fill="none" stroke="#1F4FE0" stroke-width="2" stroke-dasharray="3 7" class="pulse"/>
+            <path d="M318 120h24M330 108v24" stroke="#1F4FE0" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="teamband">
+  <div class="tb"><img class="ph" src="img/team.jpg" width="1200" height="471" alt="The Siperstein Dermatology Group physicians and providers in white coats"><span class="sl" aria-hidden="true"></span><span class="sr" aria-hidden="true"></span></div>
+  <div class="wrap tbcap rv">
+    <h2>Patients already trust this&nbsp;team. <em>AI hasn't met&nbsp;them.</em></h2>
+    <p class="lead" style="margin:0 auto">1,341 reviews at 4.8 stars say the care is there. The rest of this page is about getting AI to say it&nbsp;too.</p>
+  </div>
+</section>
+
+<!-- WE HEARD YOU -->
+<section class="paper">
+  <div class="wrap">
+    <div class="rv" style="max-width:760px">
+      <h2>We heard you. <em>2027 changes the&nbsp;math.</em></h2>
+      <p class="lead">From January 1, Medicare pays 20% less on the smaller service when a visit and a quick procedure happen the same day. A skin exam with a biopsy or liquid nitrogen is the textbook case. The specialty's association expects about a 6% Medicare cut for&nbsp;dermatology.</p>
+    </div>
+    <div class="row" style="margin-top:24px">
+      <div class="col c2 c4 rv d1"><div class="heard"><div class="q">"Our core is getting&nbsp;cut."</div><p>So we grow what no fee schedule touches: lasers, injectables, body&nbsp;contouring.</p></div></div>
+      <div class="col c2 c4 rv d2"><div class="heard"><div class="q">"More cosmetics in&nbsp;Boynton."</div><p>So Boynton is where we start, and where we prove&nbsp;it.</p></div></div>
+      <div class="col c2 c4 rv d3"><div class="heard"><div class="q">"Nobody owns the&nbsp;website."</div><p>So we rebuild it, then run it. New doctor? We add&nbsp;them.</p></div></div>
+      <div class="col c2 c4 rv d1"><div class="heard"><div class="q">"Every dollar has to earn its&nbsp;place."</div><p>So you start with one office, then add the second at $7,500 for both, not&nbsp;$10,000.</p></div></div>
+    </div>
+    <p class="note rv" style="margin-top:18px">Source: CMS 2027 Physician Fee Schedule final rule (Nov 4, 2026), AMA summary; AADA estimate reported by Dermatology Times (Nov 5,&nbsp;2026).</p>
+  </div>
+</section>
+
+<!-- AI SIMULATOR -->
+<section id="ask">
+  <div class="wrap">
+    <div class="row" style="-webkit-align-items:center;align-items:center">
+      <div class="col c5 rv">
+        <h2>Ask AI what your patients&nbsp;ask. <em>Tap a&nbsp;question.</em></h2>
+        <p class="lead">These are real answers, pulled live from ChatGPT on December 3. Four questions a new patient in your area might&nbsp;type.</p>
+        <p style="font-size:17px">Notice the last one. AI already trusts you as a dermatologist. It just doesn't know the rest of what you&nbsp;do.</p>
+        <p class="note">ChatGPT (gpt-5.5) with web search, via DataForSEO. Answers vary by person and day, which is why we measure every&nbsp;month.</p>
+      </div>
+      <div class="col c7 rv d2">
+        <div class="sim">
+          <div class="tabs" role="tablist" aria-label="Patient questions">
+            <button type="button" class="on" data-q="0" role="tab">Lasers, Boynton</button>
+            <button type="button" data-q="1" role="tab">Botox, Boca</button>
+            <button type="button" data-q="2" role="tab">New patient skin check</button>
+            <button type="button" data-q="3" role="tab">Dermatologist, Boynton</button>
+          </div>
+          <div class="screen" aria-live="polite" id="screen">
+            <div class="ask" id="askText">Where should I go for laser skin treatments and Botox in Boynton Beach?</div>
+            <div class="ans-h" id="ansH">ChatGPT named 6 practices</div>
+            <ul class="names" id="names">
+              <li><span class="n">1</span>Boynton Beach Skin</li><li><span class="n">2</span>Premier Dermatology Partners</li><li><span class="n">3</span>AlluraMD Aesthetics</li><li><span class="n">4</span>Beauty Within</li><li><span class="n">5</span>Oceans Dermatology</li><li><span class="n">6</span>TOCC Aesthetics</li>
+            </ul>
+            <div class="missing" id="miss">Siperstein Dermatology: not named<small>Even with more reviews than all six combined.</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COST OF WAITING -->
+<section class="paper" id="wait">
+  <div class="wrap">
+    <div class="calc rv">
+      <div class="row">
+        <div class="col c6">
+          <h2>Waiting has a price too. <em>Slide to see&nbsp;it.</em></h2>
+          <p class="lead">Every month AI names someone else, new Boynton patients book with them. Starting has a cost. So does waiting. Here they are side by&nbsp;side.</p>
+          <div class="slider">
+            <label for="months">If we wait <span class="val" id="mv">3 months</span></label>
+            <input type="range" id="months" min="1" max="12" step="1" value="3" aria-describedby="vText">
+          </div>
+          <div class="slider">
+            <label for="spend">Average first visit <span class="val" id="sv">$500</span></label>
+            <input type="range" id="spend" min="250" max="1000" step="50" value="500">
+          </div>
+        </div>
+        <div class="col c6">
+          <div class="vs">
+            <div class="lab"><span>Patients AI sends elsewhere</span><b id="lostAmt">$30,158</b></div>
+            <div class="track"><div class="fillb red" id="lostBar"></div></div>
+            <div class="lab"><span>Starting the Boynton plan</span><b id="costAmt">$15,000</b></div>
+            <div class="track"><div class="fillb blue" id="costBar"></div></div>
+          </div>
+          <div class="verdict" id="vText">Waiting 3 months costs about <b>$30,158</b> in first visits alone. That's about 60 patients, before any repeat visits. And the 90-day build hasn't started.</div>
+        </div>
+      </div>
+      <p class="note">How we got it: 1,690 Boynton skin searches a month &times; 2.3% who book (Ruler Analytics) &times; 52% of AI answers that name someone else (our audit, Dec 3, 2026) &times; first visit. That's about 20 patients a month. Cosmetic searches are left out to stay conservative. Estimates, not&nbsp;promises.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section>
+  <div class="wrap">
+    <div class="center rv" style="margin-bottom:30px">
+      <h2>Your patients already moved. <em>Some rivals&nbsp;too.</em></h2>
+      <p class="lead">The practices AI names today aren't bigger than you. They just showed up&nbsp;first.</p>
+    </div>
+    <div class="row">
+      <div class="col c3 rv d1"><div class="card">
+        <div class="big blue">6% &rarr; 45%</div>
+        <p style="font-size:17px">Of people used AI to find a local business, in one&nbsp;year.</p><p class="note">BrightLocal, March 2026</p>
+      </div></div>
+      <div class="col c3 rv d2"><div class="card">
+        <div class="big">16 vs 10</div>
+        <p style="font-size:17px">AI answers naming Boynton Beach Skin vs you. They have 363 reviews. You have&nbsp;1,341.</p><p class="note">Our audit, Dec 3, 2026</p>
+      </div></div>
+      <div class="col c3 rv d3"><div class="card">
+        <div class="big">1.2%</div>
+        <p style="font-size:17px">Of local businesses get recommended by ChatGPT at all. Those spots go&nbsp;early.</p><p class="note">SOCi Local Visibility Index, 2026</p>
+      </div></div>
+    </div>
+    <div class="card rv" style="margin-top:20px;background:#0B1A2E;color:#C9D2E3">
+      <div class="row" style="-webkit-align-items:center;align-items:center">
+        <div class="col c7">
+          <span class="label" style="color:#9FB0CC">A dermatology practice like yours, New York</span>
+          <h3 style="color:#fff;font-size:26px">AI score 29 to 64. Search and AI visits 520 to 1,912 a month. First 90&nbsp;days.</h3>
+          <p style="margin:0">Same plan, same 90-day build. Then the curve kept&nbsp;climbing.</p>
+        </div>
+        <div class="col c5">
+          <svg viewBox="0 0 300 150" role="img" aria-label="Monthly visits rose from 520 to 1,912 in 90 days" style="width:100%">
+            <line x1="20" y1="130" x2="290" y2="130" stroke="rgba(255,255,255,.15)" stroke-width="2"/>
+            <path class="draw" d="M20 120 C90 118 140 104 180 80 S260 30 290 22" stroke="#5B83FF" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <text x="20" y="104" font-family="Hanken Grotesk,Arial" font-size="17" fill="#C9D2E3">520</text>
+            <text x="290" y="54" text-anchor="end" font-family="Hanken Grotesk,Arial" font-size="20" font-weight="700" fill="#fff">1,912</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINDINGS -->
+<section class="paper" id="findings">
+  <div class="wrap">
+    <div class="rv" style="max-width:760px;margin-bottom:26px">
+      <h2>Your chart. <em>Five spots to&nbsp;treat.</em></h2>
+      <p class="lead">Your reputation is the healthiest we've seen in your area. These five spots keep it from reaching new patients, cosmetic and&nbsp;medical.</p>
+    </div>
+
+    <div class="room rv">
+      <img class="ph" src="img/consult-room.jpg" width="900" height="354" alt="A cosmetic consultation with VISIA skin analysis at Siperstein Dermatology">
+      <div class="txt">
+        <h3>Your consult room is ready. <em>AI has never been&nbsp;inside.</em></h3>
+        <p style="font-size:17px;margin:0">VISIA analysis, lasers, injectables, a team trained at Yale, Columbia and Cornell. None of it shows up when a patient asks AI where to&nbsp;go.</p>
+      </div>
+    </div>
+
+    <article class="spot rv">
+      <div class="top"><div><div class="id">Spot 1</div><h3>AI knows the dermatologist. Not the laser&nbsp;place.</h3></div><span class="st treat">Treat now</span></div>
+      <p class="sub">You're named everywhere for "dermatologist Boynton Beach." Ask about lasers or Botox and you&nbsp;vanish.</p>
+      <div class="ana"><b>Think of an intake form.</b> If it doesn't say "interested in lasers," nobody offers one. AI's form on you says "medical dermatology." Secret RF, CoolSculpting and Daxxify aren't on it&nbsp;yet.</div>
+      <details><summary>The detail</summary><div class="in-d"><p>The practices AI names have one page per treatment, per town: who performs it, price range, recovery, FAQs. AI quotes those pages. Your site lists the treatments without that&nbsp;depth.</p><p class="note">Source: our audit (6 searches across 6 AI and search tools) and live ChatGPT and Perplexity answers, Dec 3, 2026.</p></div></details>
+    </article>
+
+    <article class="spot rv">
+      <div class="top"><div><div class="id">Spot 2</div><h3>A smaller rival gets picked more&nbsp;often.</h3></div><span class="st treat">Treat now</span></div>
+      <div class="split" style="margin-top:10px">
+        <div>
+          <span class="label">AI answers that name them, out of 24</span>
+          <div style="font-size:16px;color:#0B1A2E">Boynton Beach Skin &middot; 16</div><div class="hbar"><span class="gx" style="width:66.7%;background:#5A6474"></span></div>
+          <div style="font-size:16px;color:#0B1A2E">Siperstein &middot; 10</div><div class="hbar"><span class="gx" style="width:41.7%;background:#1F4FE0"></span></div>
+          <div style="font-size:16px;color:#0B1A2E">Premier Dermatology &middot; 10</div><div class="hbar"><span class="gx" style="width:41.7%;background:#9AA3B2"></span></div>
+        </div>
+        <div><div class="ana" style="margin-top:0"><b>Like a second opinion.</b> AI isn't counting reviews. It goes with the practice it can confirm fastest, from sources that all agree.</div></div>
+      </div>
+      <details><summary>The detail</summary><div class="in-d"><p>Boynton AI score: 54. Area average 65, top nearby 77. Boca: 57, already ahead of every nearby rival (average 35). That's why Boynton goes&nbsp;first.</p><p class="note">Source: our audits for both offices, Dec 3, 2026.</p></div></details>
+    </article>
+
+    <article class="spot rv">
+      <div class="top"><div><div class="id">Spot 3</div><h3>New medical patients can't find you&nbsp;either.</h3></div><span class="st treat">Treat now</span></div>
+      <ul class="board">
+        <li><span class="w">"dermatologist near me," Boynton<small>480 searches a month</small></span><span class="st treat">0 of 6 places</span></li>
+        <li><span class="w">"New to the area, skin cancer check"<small>ChatGPT named 7 dermatologists</small></span><span class="st treat">Not named</span></li>
+        <li><span class="w">"dermatologist near me," Boca<small>720 searches a month</small></span><span class="st watch">4 of 6 places</span></li>
+      </ul>
+      <div class="ana">The one page about your practice ChatGPT read for that skin check question was a doctor profile on Healthgrades, topped by a harsh review from 2021. Your 1,341 Google reviews never came&nbsp;up.</div>
+    </article>
+
+    <article class="spot rv">
+      <div class="top"><div><div class="id">Spot 4</div><h3>The website is slow and&nbsp;unmanaged.</h3></div><span class="st treat">Treat now</span></div>
+      <div class="row" style="margin-top:8px">
+        <div class="col c2 c4"><div class="big red">6.8s</div><p style="font-size:16px">To load. Needs to be under&nbsp;2.</p></div>
+        <div class="col c2 c4"><div class="big">90</div><p style="font-size:16px">Site health. Good bones to build&nbsp;on.</p></div>
+        <div class="col c2 c4"><div class="big red">21%</div><p style="font-size:16px">Of links pointing to you are&nbsp;spam.</p></div>
+        <div class="col c2 c4"><div class="big red">1</div><p style="font-size:16px">Check failed of 11: website&nbsp;management.</p></div>
+      </div>
+      <div class="ana"><b>Like a front desk with nobody at it.</b> The building is beautiful. But when a patient walks up, no one checks them&nbsp;in.</div>
+    </article>
+
+    <article class="spot rv">
+      <div class="top"><div><div class="id">Spot 5</div><h3>Ads mostly reach people who know&nbsp;you.</h3></div><span class="st watch">Watch</span></div>
+      <p class="sub">We heard most ad calls come from existing patients who saved the number. The ads still pay for themselves. They also stop the day you stop&nbsp;paying.</p>
+      <div class="ana"><b>Renting vs. owning.</b> Ads rent the top spot each month. This work builds a spot you own. Our VP saw it at a cosmetic practice she helped run: once patients found them on the map and page one, ad spend fell from about $15,000 a month to $9,000 to $12,000, with nothing else&nbsp;changed.</div>
+    </article>
+  </div>
+</section>
+
+<!-- PLAN / ROADMAP -->
+<section id="plan">
+  <div class="wrap">
+    <div class="rv" style="max-width:780px;margin-bottom:26px">
+      <h2>Start with Boynton. <em>Let us prove&nbsp;it.</em></h2>
+      <p class="lead">You have a lot moving right now. So we start small, in the office with the biggest gap, and let the numbers make the next decision for&nbsp;you.</p>
+    </div>
+    <div class="phases" role="tablist" aria-label="The three steps">
+      <div class="phase on rv d1" data-ph="0"><div class="card" role="tab" tabindex="0">
+        <div class="phead"><img src="img/boynton-office.jpg" alt="Siperstein Dermatology Group, Boynton Beach office" style="object-position:50% 52%"><span class="where">Boynton Beach</span></div><div class="body">
+        <div class="when">Step 1 &middot; Days 1 to 90</div><h3>Build Boynton</h3><div class="price">$5,000<small> / month</small></div>
+        <ul><li>New website, live in January</li><li>Treatment pages for lasers and injectables</li><li>40+ listings synced weekly</li><li>Google posts 3x a week, review QR code</li></ul>
+      </div></div></div>
+      <div class="phase rv d2" data-ph="1"><div class="card" role="tab" tabindex="0">
+        <div class="phead"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="150" fill="#E7EDFC"/><path d="M0 130 C120 125 180 110 240 80 S340 20 400 12" stroke="#1F4FE0" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="240" cy="80" r="8" fill="#1F4FE0"/></svg><span class="where">Day 90 on</span></div><div class="body">
+        <div class="when">Step 2 &middot; Day 90 on</div><h3>Uphill growth</h3><div class="price">$5,000<small> / month</small></div>
+        <ul><li>Named in AI answers, guaranteed</li><li>Monthly videos and press build on it</li><li>Report shows new patients next to your ads</li><li>Each month compounds the last</li></ul>
+      </div></div></div>
+      <div class="phase rv d3" data-ph="2"><div class="card" role="tab" tabindex="0">
+        <div class="phead"><img src="img/boca-office.jpg" alt="Siperstein Dermatology, Boca Raton office on Federal Highway" style="object-position:45% 42%"><span class="where">Boca Raton</span></div><div class="body">
+        <div class="when">Step 3 &middot; When you see it</div><h3>Add Boca</h3><div class="price"><s style="color:#9AA3B2;font-size:24px;font-weight:500">$10,000</s> $7,500<small> / month, both</small></div><div class="save">You save $2,500 a month</div>
+        <ul><li>Same work for the Boca office</li><li>The website already serves both</li><li>$30,000 a year less than two separate plans</li><li>Your call, on your timeline</li></ul>
+      </div></div></div>
+    </div>
+    <div class="curve rv">
+      <svg viewBox="0 0 900 300" role="img" aria-labelledby="cvT">
+        <title id="cvT">New patients from AI and search: a steady build for 90 days, then climbing. Boca adds a second curve when you choose.</title>
+        <rect x="60" y="30" width="250" height="220" fill="#F4F1EA" id="z0"/>
+        <rect x="310" y="30" width="300" height="220" fill="#fff" id="z1"/>
+        <rect x="610" y="30" width="270" height="220" fill="#fff" id="z2"/>
+        <line x1="60" y1="250" x2="880" y2="250" stroke="#DCDFE5" stroke-width="2"/>
+        <line x1="310" y1="40" x2="310" y2="250" stroke="#1F4FE0" stroke-width="2" stroke-dasharray="4 6"/>
+        <line x1="610" y1="40" x2="610" y2="250" stroke="#9AA3B2" stroke-width="2" stroke-dasharray="4 6"/>
+        <path class="draw" d="M60 240 C140 236 230 228 310 210 S520 120 880 50" stroke="#1F4FE0" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <path class="draw" d="M610 246 C680 240 760 220 880 160" stroke="#0B1A2E" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="1 10"/>
+        <text x="74" y="62" font-family="Hanken Grotesk,Arial" font-size="18" font-weight="700" fill="#0B1A2E">Build</text>
+        <text x="74" y="86" font-family="Hanken Grotesk,Arial" font-size="16" fill="#5A6474">Days 1 to 90</text>
+        <text x="324" y="62" font-family="Hanken Grotesk,Arial" font-size="18" font-weight="700" fill="#1F4FE0">Uphill growth</text>
+        <text x="624" y="62" font-family="Hanken Grotesk,Arial" font-size="18" font-weight="700" fill="#0B1A2E">+ Boca</text>
+        <text x="870" y="40" text-anchor="end" font-family="Hanken Grotesk,Arial" font-size="16" fill="#1F4FE0">Boynton</text>
+        <text x="790" y="240" font-family="Hanken Grotesk,Arial" font-size="16" font-weight="700" fill="#0B1A2E">Boca</text>
+        <text x="310" y="276" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-size="16" fill="#5A6474">Day 90</text>
+        <text x="60" y="276" font-family="Hanken Grotesk,Arial" font-size="16" fill="#5A6474">Start</text>
+      </svg>
+      <p class="note" style="margin:6px 10px 0">Illustration of how the work builds, not a forecast. The first 90 days are the build: listings, pages, reviews and the new site all have to settle. After that, every month stacks on the&nbsp;last.</p>
+    </div>
+    <div class="row" style="margin-top:20px">
+      <div class="col c6 rv d1"><div class="card">
+        <h3>Why the first 90 days matter</h3>
+        <p style="font-size:17px">AI only names a practice once dozens of sources agree on it. Building that takes about 90 days. After that, the history works for you: reviews, replies, pages and press pile up, and a rival who starts later has to outbuild all of&nbsp;it.</p>
+        <p style="font-size:17px;margin:0">It's like sunscreen. It works because you start before the&nbsp;burn.</p>
+      </div></div>
+      <div class="col c6 rv d2"><div class="card">
+        <h3>Light on your team</h3>
+        <p style="font-size:17px">We know the calls and scheduling system and the loyalty app are rolling out now. So the asks are small: one kickoff hour, a short style sheet each partner can fill in, and drafts to approve. Once you trust us, set them to&nbsp;auto-approve.</p>
+        <p style="font-size:17px;margin:0">HIPAA business associate agreement signed. US-based team. Replies within a&nbsp;day.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section class="paper" id="questions">
+  <div class="wrap" style="max-width:860px">
+    <div class="rv" style="margin-bottom:22px">
+      <h2>Fair questions. <em>Straight&nbsp;answers.</em></h2>
+      <p class="lead">Three equal owners, one tight year. These are the questions we'd ask&nbsp;too.</p>
+    </div>
+    <details class="qa rv" open><summary>"Shouldn't we wait and see what 2027&nbsp;does?"</summary><div class="in-d"><b class="num">~$10,000 a month</b><p>That's what AI sends to other Boynton practices while we wait. And the 90-day build starts the day you do. Start in March and the growth starts in&nbsp;June.</p><p style="margin:0">You'd never tell a patient to watch a changing spot for six months. This is the same&nbsp;call.</p></div></details>
+    <details class="qa rv"><summary>"Isn't this just another check to&nbsp;write?"</summary><div class="in-d"><b class="num">$15,000 back on day one</b><p>The website you need either way is included if you start by December 11. That covers the first three months of the&nbsp;plan.</p><p style="margin:0">It can also be a move, not a new line item. Shift part of the ad budget here, and we'll show both side by side every month.</p></div></details>
+    <details class="qa rv"><summary>"What if it doesn't&nbsp;work?"</summary><div class="in-d"><b class="num">Our 90-day guarantee</b><p>If AI isn't naming you for your target searches by day 90, we stop billing and keep working until it does. Month to month, no contract. The new website is yours either&nbsp;way.</p></div></details>
+    <details class="qa rv"><summary>"Why not both offices&nbsp;now?"</summary><div class="in-d"><b class="num">Prove it in one first</b><p>Boca already leads its area. Boynton has the gap and the cosmetic goal. Win there, see the numbers, then add Boca. Both offices come to $7,500 a month instead of $10,000: $30,000 a year back. The site already serves&nbsp;both.</p></div></details>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section id="price">
+  <div class="wrap center">
+    <div class="rv">
+      <h2>Start at $5,000. <em>Grow when it&nbsp;pays.</em></h2>
+      <p class="lead">Four new Boynton patients a month cover it, counting 2 to 3 visits a year at a $500 first&nbsp;visit.</p>
+      <div class="toggle" role="tablist" aria-label="Choose offices">
+        <button type="button" class="on" data-o="0">Boynton to start</button><button type="button" data-o="1">Both offices, later</button>
+      </div>
+    </div>
+    <div class="pcard rv">
+      <span class="tag" id="ptag">RECOMMENDED TO START</span>
+      <h3 id="pname" style="font-size:24px;margin-top:8px">Boynton Beach</h3>
+      <div class="amt" id="pamt">$5,000<small> / month</small></div>
+      <p id="pline" style="font-size:17px;margin:0">One office first. Prove the value, then decide on Boca.</p>
+      <ul id="plist">
+        <li>New website built to load in under 2 seconds, then fully managed</li>
+        <li>Treatment pages, explainer videos and press for Boynton cosmetics</li>
+        <li>40+ listings synced weekly to your Google profile</li>
+        <li>Google posts 3x a week, review QR code, review replies</li>
+        <li>Monthly report: AI screenshots and new patients, next to your ads</li>
+        <li>One dermatology group per area. 90-day guarantee</li>
+      </ul>
+      <div class="gift"><b>Start by Friday, December 11, 2026:</b> website rebuild <s>$15,000</s> included. After that, the plan is the same and the rebuild is&nbsp;$15,000.</div>
+    </div>
+    <div class="cmp2 rv">
+      <h3>Two offices, one brand, one rate.</h3>
+      <p style="margin:0">Most groups pay per location. You share one name and one website, so Boca costs a fraction of Boynton.</p>
+      <div class="rowb"><div class="t"><span>Two separate plans</span><b><s style="color:#9AA3B2">$10,000/mo</s></b></div><div class="bar2"><span class="gx" style="width:100%;background:#5A6474"></span></div></div>
+      <div class="rowb"><div class="t"><span>Siperstein, both offices</span><b>$7,500/mo</b></div><div class="bar2"><span class="gx" style="width:75%;background:#5B83FF"></span></div></div>
+      <div class="win"><b>$2,500 off every month.</b> That's $30,000 a year back, and Boca's add-on is half the price of Boynton's plan.</div>
+    </div>
+    <p class="note rv" style="margin-top:18px">Month to month. No setup fee. You approve everything before it goes live. The Boynton spot is open as of December 4.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="next" class="ink">
+  <div class="wrap center rv">
+    <div class="arch"><img src="img/dr-siperstein.jpg" width="600" height="481" alt="Dr. Robyn Siperstein"></div>
+    <h2>30 minutes. <em>All three&nbsp;partners.</em></h2>
+    <p class="lead" style="margin:0 auto 22px">Steve Lee, our founder, walks the partners and your CEO through this live and answers every hard question. Pick a time before December&nbsp;11.</p>
+    <a class="btn" href="sms:+15614360607">Text Bridgette to book</a>
+    <div class="contact"><b>Bridgette DeBrino</b>, VP Marketing and Sales<br>(561) 436-0607 &middot; bridgette@localairegistry.com<br><span style="font-size:15px">Grew up in Boynton. 14 years helping run a cosmetic dermatology practice nearby.</span></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <details><summary>Sources</summary><div class="in-d">
+      <p>Our conversation with the Siperstein team, Dec 3, 2026. sipderm.com, read Dec 3, 2026. Local AI Registry AI visibility audits for the Boynton Beach and Boca Raton offices, Dec 3, 2026 (AI score, 29 AI answers across 6 searches and 6 tools, competitors, reviews, 11 checks, site speed, links; visit estimates from DataForSEO). DataForSEO, Dec 3, 2026: live ChatGPT (gpt-5.5, web search) answers for lasers and Botox in Boynton Beach and Boca Raton and a new-patient skin check in Boynton Beach; Perplexity (sonar) answer for Boynton Beach; Google Ads search volumes. CMS CY 2027 Medicare Physician Fee Schedule final rule (Nov 4, 2026) and AMA summary; AADA estimate in Dermatology Times (Nov 5, 2026). Ruler Analytics average lead conversion rate (2.3%). BrightLocal Local Consumer Review Survey (March 2026). SOCi Local Visibility Index (2026). New York dermatology results from Local AI Registry client reporting. Patient and revenue figures are&nbsp;estimates.</p>
+      <p>AI is evolving every day, and Local AI Registry's dedicated local AI research team is always figuring out the best&nbsp;approach.</p>
+    </div></details>
+    <p style="margin-top:16px">&copy; 2026 Local AI Registry &middot; Prepared for Siperstein Dermatology Group</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><span>Partners' call before Dec 11?</span><a class="btn small" href="#next">Next step</a></div>
+
+<script>
+(function(){
+  var d=document, root=d.documentElement;
+  var SLUG='siperstein-dermatology-group', PW='Sip2027';
+  var TRACK_URL='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec';
+  var isTeam=/[?&]team=1/.test(location.search);
+  function track(ev){ if(isTeam) return; try{ var i=new Image(); i.src=TRACK_URL+'?slug='+encodeURIComponent(SLUG)+'&event='+encodeURIComponent(ev)+'&t='+(new Date().getTime()); }catch(e){} }
+  var form=d.getElementById('gateForm');
+  if(form){ form.onsubmit=function(e){ if(e&&e.preventDefault) e.preventDefault();
+    if(d.getElementById('pw').value===PW){ try{sessionStorage.setItem('lair_sip_ok','1')}catch(x){} root.className=root.className.replace(/\s*locked/g,''); track('open'); }
+    else { d.getElementById('gateErr').innerHTML='That didn\'t match. Check our email for the password.'; track('wrong'); }
+    return false; }; }
+  if(root.className.indexOf('locked')<0) track('open');
+  root.className+=' js';
+
+  function money(n){ n=Math.round(n); var s=String(n), o=''; while(s.length>3){ o=','+s.slice(-3)+o; s=s.slice(0,-3);} return '$'+s+o; }
+
+  /* reveal */
+  var els=d.querySelectorAll('.rv,.spot,.curve,.ph');
+  function show(el){ if((' '+el.className+' ').indexOf(' in ')<0) el.className+=' in'; }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){ for(var i=0;i<en.length;i++){ if(en[i].isIntersecting){ show(en[i].target); io.unobserve(en[i].target);} } },{rootMargin:'0px 0px -8% 0px'});
+    for(var i=0;i<els.length;i++) io.observe(els[i]);
+  } else { for(var j=0;j<els.length;j++) show(els[j]); }
+
+  /* AI simulator */
+  var Q=[
+    {q:'Where should I go for laser skin treatments and Botox in Boynton Beach?',h:'ChatGPT named 6 practices',n:['Boynton Beach Skin','Premier Dermatology Partners','AlluraMD Aesthetics','Beauty Within','Oceans Dermatology','TOCC Aesthetics'],m:'Siperstein Dermatology: not named',s:'Even with more reviews than all six combined.',good:false},
+    {q:'Where should I go for laser skin treatments and Botox in Boca Raton?',h:'ChatGPT named 7 practices',n:['Rendon Center','Sukal Skin Institute','Barnett Dermatology','Lex Dermatology','Schweiger Dermatology','Sanctuary Medical','Pearl Med Spa'],m:'Siperstein Dermatology: not named',s:'Your Boca office is on Federal Highway, minutes from most of them.',good:false},
+    {q:'I\'m new to the area. Which dermatologist should I see for a skin cancer check in Boynton Beach?',h:'ChatGPT named 7 dermatologists',n:['Dr. Andrei Gherghina','Dr. Parul Shah','Dr. Amanda Bienenfeld','Dr. Eric Moum','Dr. Michael Shelling','Dr. Timothy Nielsen','Dr. James DeVoursney'],m:'No Siperstein doctor named',s:'The core of your practice, and the new patients 2027 needs.',good:false},
+    {q:'dermatologist boynton beach',h:'Our audit: 6 of 6 places name you',n:['Siperstein Dermatology Group'],m:'Named by Google, ChatGPT, Gemini, Perplexity, Google AI and Claude',s:'Proof AI already trusts you. Now it needs to learn the rest.',good:true}
+  ];
+  var tabs=d.querySelectorAll('.tabs button'), list=d.getElementById('names'), timers=[];
+  function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function play(k){
+    for(var t=0;t<timers.length;t++) clearTimeout(timers[t]); timers=[];
+    for(var b=0;b<tabs.length;b++) tabs[b].className=(b===k)?'on':'';
+    var o=Q[k];
+    d.getElementById('askText').innerHTML=esc(o.q);
+    d.getElementById('ansH').innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+    var h='';
+    for(var i=0;i<o.n.length;i++) h+='<li class="pre'+(o.good?' you':'')+'"><span class="n">'+(i+1)+'</span>'+esc(o.n[i])+'</li>';
+    list.innerHTML=h;
+    var miss=d.getElementById('miss'); miss.style.visibility='hidden';
+    miss.className=o.good?'missing good':'missing';
+    miss.innerHTML=esc(o.m)+'<small>'+esc(o.s)+'</small>';
+    var items=list.getElementsByTagName('li');
+    timers.push(setTimeout(function(){ d.getElementById('ansH').innerHTML=esc(o.h); },700));
+    for(var x=0;x<items.length;x++){ (function(el,delay){ timers.push(setTimeout(function(){ el.className=el.className.replace('pre',''); },delay)); })(items[x],800+x*180); }
+    timers.push(setTimeout(function(){ miss.style.visibility='visible'; },900+items.length*180));
+  }
+  for(var b2=0;b2<tabs.length;b2++){ tabs[b2].onclick=function(){ play(+this.getAttribute('data-q')); track('ask'); }; }
+  var simStarted=false, simEl=d.getElementById('ask');
+  if('IntersectionObserver' in window){ var io2=new IntersectionObserver(function(en){ if(en[0].isIntersecting && !simStarted){ simStarted=true; play(0);} },{threshold:.35}); io2.observe(simEl); }
+
+  /* cost of waiting */
+  var PER=1690*0.023*(15/29), PLAN=5000;
+  var mR=d.getElementById('months'), sR=d.getElementById('spend');
+  function calc(){
+    var m=+mR.value, s=+sR.value, lost=PER*s*m, cost=PLAN*m, pts=Math.round(PER*m);
+    d.getElementById('mv').innerHTML=m+(m===1?' month':' months');
+    d.getElementById('sv').innerHTML=money(s);
+    d.getElementById('lostAmt').innerHTML=money(lost);
+    d.getElementById('costAmt').innerHTML=money(cost);
+    var mx=Math.max(lost,cost);
+    d.getElementById('lostBar').style.width=(lost/mx*100)+'%';
+    d.getElementById('costBar').style.width=(cost/mx*100)+'%';
+    var v='Waiting '+m+(m===1?' month':' months')+' costs about <b>'+money(lost)+'</b> in first visits alone. That\'s about '+pts+' patients, before any repeat visits.';
+    v+=(lost>cost)?' Starting would have cost '+money(cost)+', and the 90-day build would be '+(m>=3?'done.':'underway.'):' And the 90-day build hasn\'t started.';
+    d.getElementById('vText').innerHTML=v;
+  }
+  mR.oninput=calc; mR.onchange=calc; sR.oninput=calc; sR.onchange=calc; calc();
+
+  /* roadmap */
+  var ph=d.querySelectorAll('.phase');
+  function pick(k){ for(var i=0;i<ph.length;i++){ ph[i].className=ph[i].className.replace(' on',''); if(i===k) ph[i].className+=' on'; }
+    var z=['z0','z1','z2']; for(var j=0;j<3;j++) d.getElementById(z[j]).setAttribute('fill',j===k?'#E7EDFC':'#fff'); }
+  for(var p=0;p<ph.length;p++){ (function(k){ var c=ph[k].getElementsByTagName('div')[0]; c.onclick=function(){pick(k)}; c.onkeydown=function(e){ if(e.keyCode===13||e.keyCode===32){ if(e.preventDefault)e.preventDefault(); pick(k);} }; })(p); }
+  pick(0);
+
+  /* price toggle */
+  var P=[
+    {tag:'RECOMMENDED TO START',name:'Boynton Beach',amt:'$5,000',line:'One office first. Prove the value, then decide on Boca.'},
+    {tag:'WHEN YOU SEE THE RESULTS',name:'Boynton Beach + Boca Raton',amt:'<s style="color:#9AA3B2;font-size:40px">$10,000</s> $7,500',line:'<b style="color:#1F7A53">You save $2,500 a month, $30,000 a year.</b> One brand, one website, one rate.'}
+  ];
+  var ob=d.querySelectorAll('.toggle button');
+  function office(k){ for(var i=0;i<ob.length;i++) ob[i].className=(i===k)?'on':'';
+    d.getElementById('ptag').innerHTML=P[k].tag; d.getElementById('pname').innerHTML=P[k].name;
+    d.getElementById('pamt').innerHTML=P[k].amt+'<small> / month</small>'; d.getElementById('pline').innerHTML=P[k].line; }
+  for(var q=0;q<ob.length;q++){ ob[q].onclick=function(){ office(+this.getAttribute('data-o')); }; }
+
+  /* progress + sticky */
+  var st=d.getElementById('sticky'), nx=d.getElementById('next'), pr=d.getElementById('prog');
+  function onScroll(){
+    var y=window.pageYOffset||root.scrollTop, h=(d.body.scrollHeight-window.innerHeight)||1;
+    pr.style.width=Math.min(100,y/h*100)+'%';
+    st.className=(y>600 && nx.getBoundingClientRect().top>window.innerHeight)?'sticky show':'sticky';
+  }
+  window.addEventListener('scroll',onScroll,false); onScroll();
+})();
+</script>
+</body>
+</html>
