@@ -227,6 +227,11 @@ details .in-d{padding:8px 0 0;font-size:16px}
 .cmp2 .bar2 span{display:block;height:100%;border-radius:10px}
 .cmp2 .win{background:#E3F4EC;color:#1F7A53;border-radius:16px;padding:16px 18px;margin-top:16px;font-size:19px}
 .cmp2 .win b{font-size:26px}
+.rcpt{margin:14px 0 2px;border-top:1px solid #EEF0F3}
+.rcpt div{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;padding:10px 0;border-bottom:1px solid #EEF0F3;font-size:17px;color:#0B1A2E}
+.rcpt div span{padding-right:12px}
+.rcpt .cp{color:#1F7A53}
+.rcpt .tot{border-bottom:0;font-weight:700;font-size:19px}
 .gift{background:#FFF3D6;border-radius:14px;padding:14px 16px;font-size:17px;color:#0B1A2E}
 .gift s{color:#8A93A3}
 
@@ -568,7 +573,7 @@ footer{padding:34px 0 100px;font-size:14px;color:#5A6474}
       </div></div></div>
       <div class="phase rv d3" data-ph="2"><div class="card" role="tab" tabindex="0">
         <div class="phead"><img src="img/boca-office.jpg" alt="Siperstein Dermatology, Boca Raton office on Federal Highway" style="object-position:45% 42%"><span class="where">Boca Raton</span></div><div class="body">
-        <div class="when">Step 3 &middot; When you see it</div><h3>Add Boca</h3><div class="price"><s style="color:#9AA3B2;font-size:24px;font-weight:500">$10,000</s> $7,500<small> / month, both</small></div><div class="save">You save $2,500 a month</div>
+        <div class="when">Step 3 &middot; When you see it</div><h3>Add Boca</h3><div class="price">$7,500<small> / month, both</small></div><div class="save">$5,000 &times; 2, then a $2,500 coupon</div>
         <ul><li>Same work for the Boca office</li><li>The website already serves both</li><li>$30,000 a year less than two separate plans</li><li>Your call, on your timeline</li></ul>
       </div></div></div>
     </div>
@@ -637,7 +642,7 @@ footer{padding:34px 0 100px;font-size:14px;color:#5A6474}
       <span class="tag" id="ptag">RECOMMENDED TO START</span>
       <h3 id="pname" style="font-size:24px;margin-top:8px">Boynton Beach</h3>
       <div class="amt" id="pamt">$5,000<small> / month</small></div>
-      <p id="pline" style="font-size:17px;margin:0">One office first. Prove the value, then decide on Boca.</p>
+      <div id="pline" style="font-size:17px;margin:0">One office first. Prove the value, then decide on Boca.</div>
       <ul id="plist">
         <li>New website built to load in under 2 seconds, then fully managed</li>
         <li>Treatment pages, explainer videos and press for Boynton cosmetics</li>
@@ -647,13 +652,15 @@ footer{padding:34px 0 100px;font-size:14px;color:#5A6474}
         <li>One dermatology group per area. 90-day guarantee</li>
       </ul>
       <div class="gift"><b>Start by Friday, December 11, 2026:</b> website rebuild <s>$15,000</s> included. After that, the plan is the same and the rebuild is&nbsp;$15,000.</div>
+      <p style="margin:20px 0 0;text-align:center"><a class="btn" id="pay" href="https://buy.stripe.com/00w14n3EV3NEcKC4aDejK03" target="_blank" rel="noopener" style="width:100%;max-width:420px">Start Boynton: $5,000 a month</a></p>
+      <p class="note" id="payNote" style="text-align:center;margin:8px 0 0">Secure checkout by Stripe.</p>
     </div>
     <div class="cmp2 rv">
       <h3>Two offices, one brand, one rate.</h3>
       <p style="margin:0">Most groups pay per location. You share one name and one website, so Boca costs a fraction of Boynton.</p>
-      <div class="rowb"><div class="t"><span>Two separate plans</span><b><s style="color:#9AA3B2">$10,000/mo</s></b></div><div class="bar2"><span class="gx" style="width:100%;background:#5A6474"></span></div></div>
+      <div class="rowb"><div class="t"><span>Two plans at $5,000</span><b><s style="color:#9AA3B2">$10,000/mo</s></b></div><div class="bar2"><span class="gx" style="width:100%;background:#5A6474"></span></div></div>
       <div class="rowb"><div class="t"><span>Siperstein, both offices</span><b>$7,500/mo</b></div><div class="bar2"><span class="gx" style="width:75%;background:#5B83FF"></span></div></div>
-      <div class="win"><b>$2,500 off every month.</b> That's $30,000 a year back, and Boca's add-on is half the price of Boynton's plan.</div>
+      <div class="win"><b>A $2,500 coupon, every month.</b> That's $30,000 a year back, and Boca's add-on is half the price of Boynton's plan.</div>
     </div>
     <p class="note rv" style="margin-top:18px">Month to month. No setup fee. You approve everything before it goes live. The Boynton spot is open as of December 4.</p>
   </div>
@@ -766,12 +773,16 @@ footer{padding:34px 0 100px;font-size:14px;color:#5A6474}
   /* price toggle */
   var P=[
     {tag:'RECOMMENDED TO START',name:'Boynton Beach',amt:'$5,000',line:'One office first. Prove the value, then decide on Boca.'},
-    {tag:'WHEN YOU SEE THE RESULTS',name:'Boynton Beach + Boca Raton',amt:'<s style="color:#9AA3B2;font-size:40px">$10,000</s> $7,500',line:'<b style="color:#1F7A53">You save $2,500 a month, $30,000 a year.</b> One brand, one website, one rate.'}
+    {tag:'WHEN YOU SEE THE RESULTS',name:'Boynton Beach + Boca Raton',amt:'$7,500',line:'<div class="rcpt"><div><span>Boynton Beach plan</span><b>$5,000</b></div><div><span>Boca Raton plan</span><b>$5,000</b></div><div class="cp"><span>Two-office coupon</span><b>&minus;$2,500</b></div><div class="tot"><span>You pay each month</span><b>$7,500</b></div></div>'}
   ];
   var ob=d.querySelectorAll('.toggle button');
   function office(k){ for(var i=0;i<ob.length;i++) ob[i].className=(i===k)?'on':'';
     d.getElementById('ptag').innerHTML=P[k].tag; d.getElementById('pname').innerHTML=P[k].name;
-    d.getElementById('pamt').innerHTML=P[k].amt+'<small> / month</small>'; d.getElementById('pline').innerHTML=P[k].line; }
+    d.getElementById('pamt').innerHTML=P[k].amt+'<small> / month</small>'; d.getElementById('pline').innerHTML=P[k].line;
+    var pay=d.getElementById('pay'), pn=d.getElementById('payNote');
+    if(k===0){ pay.href='https://buy.stripe.com/00w14n3EV3NEcKC4aDejK03'; pay.target='_blank'; pay.innerHTML='Start Boynton: $5,000 a month'; pn.innerHTML='Secure checkout by Stripe.'; }
+    else { pay.href='#next'; pay.removeAttribute('target'); pay.innerHTML='Talk to us about both offices'; pn.innerHTML='Start with one office now. Add Boca whenever you&rsquo;re ready.'; } }
+  var payBtn=d.getElementById('pay'); if(payBtn){ payBtn.onclick=function(){ if(this.getAttribute('href').indexOf('stripe')>-1) track('checkout'); }; }
   for(var q=0;q<ob.length;q++){ ob[q].onclick=function(){ office(+this.getAttribute('data-o')); }; }
 
   /* progress + sticky */
