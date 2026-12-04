@@ -1378,18 +1378,18 @@ html,body,#stage{background:#fff}
  .chap button{font-size:13px}
 }
 /* ---------- rivals, worth it?, promo codes (Dec 2026) ---------- */
-.rvg{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:calc(1.3*var(--u));flex:1;min-height:0;margin-top:calc(1*var(--u))}
-.rvc{gap:calc(.9*var(--u));min-height:0}
-.rvc.lead1{box-shadow:inset 0 0 0 calc(.2*var(--u)) var(--coral),var(--shadow)}
-.rvh{display:flex;align-items:center;justify-content:space-between;gap:calc(.8*var(--u))}
-.rvh b{font:800 calc(1.5*var(--u))/1.2 var(--fu);color:var(--ink)}
-.rvs{display:flex;align-items:center;gap:calc(.8*var(--u));font-size:calc(.92*var(--u));color:var(--muted)}
-.rvs svg{width:calc(11*var(--u));height:calc(3.2*var(--u));flex:none}
-.rvf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(.55*var(--u))}
-.rvf li{font-size:calc(1.08*var(--u));line-height:1.4;color:var(--body);padding:calc(.55*var(--u)) 0 0;border-top:1px solid var(--rule)}
-.rvf li b{color:var(--ink);font-family:var(--fu)}
+
+
+
+
+
+
+
+
+
+
 .yv{color:var(--muted);white-space:nowrap}
-.rvfoot{margin-top:calc(.6*var(--u))}
+
 .wg{grid-template-columns:1fr 1.25fr}
 .wl,.wr{gap:calc(.8*var(--u));min-height:0}
 .wbig b{font:800 calc(4.6*var(--u))/1 var(--fu);letter-spacing:-.02em;color:var(--coral);font-variant-numeric:tabular-nums}
@@ -1408,6 +1408,7 @@ html,body,#stage{background:#fff}
 .bev.on{background:var(--blue-t);box-shadow:inset 0 0 0 calc(.2*var(--u)) var(--blue);color:var(--ink)}
 .bev b{font:800 calc(1.7*var(--u))/1 var(--fu);color:var(--ink);font-variant-numeric:tabular-nums}
 .bev small{display:block;font-size:calc(.85*var(--u));color:var(--muted);margin-top:2px}
+.bevt.tight{gap:calc(.3*var(--u))}.bevt.tight .bev{padding:calc(.5*var(--u)) calc(1*var(--u))}.bevt.tight .bev b{font-size:calc(1.45*var(--u))}
 .wpf{font-size:calc(1.05*var(--u));color:var(--body)}
 .mgc{display:flex;flex-wrap:wrap;align-items:center;gap:calc(.5*var(--u));font-size:calc(1*var(--u));color:var(--muted)}
 .mgc[hidden]{display:none}
@@ -1432,7 +1433,7 @@ html,body,#stage{background:#fff}
 .vl.cov{grid-template-columns:1fr}
 .vl.cov2 b{color:var(--ok)}
 .scstop{margin-top:10px;font-size:13px;color:var(--muted)}
-.new .wlink{align-self:flex-start;color:#fff;font-weight:700;font-size:calc(1.02*var(--u));margin:calc(.2*var(--u)) 0 calc(.4*var(--u))}.sub.reuse{font-size:14px;margin-top:6px}
+.new .wlink{align-self:flex-start;color:#fff;font-weight:700;font-size:calc(1.02*var(--u));margin:calc(.2*var(--u)) 0 calc(.4*var(--u))}.bel .wlink{margin:0 0 0 calc(.6*var(--u));font-size:inherit;text-transform:none;letter-spacing:0}.sub.reuse{font-size:14px;margin-top:6px}
 @media (min-width:761px) and (min-aspect-ratio:4/5) and (min-height:501px){.top .chap button{padding:calc(.38*var(--u)) calc(.7*var(--u)) calc(.38*var(--u)) calc(.38*var(--u));gap:calc(.42*var(--u))}}
 .oldp.sm{font-size:calc(3.4*var(--u))}
 .new .ffb{background:none;padding:0;margin:calc(.4*var(--u)) 0 0;font-size:calc(.95*var(--u));color:#DCE4FF}
@@ -1443,8 +1444,7 @@ html,body,#stage{background:#fff}
 .prn .ffb{margin:calc(.3*var(--u)) 0}
 .vl.cov b{color:var(--ok)}
 @media (max-width:760px),(max-aspect-ratio:4/5),(max-height:500px){
- .rvg,.wg{grid-template-columns:1fr}
- .rvh b{font-size:17px}.rvf li{font-size:14px}.rvs{font-size:12px}.rvs svg{width:110px;height:32px}
+ .wg{grid-template-columns:1fr}
  .wbig b{font-size:40px}.wh{font-size:18px}
  .bevh{display:none}.bev,.bevt.c4 .bev{grid-template-columns:1fr auto;font-size:14px}.bev>span:nth-child(2),.bev>span:nth-child(4){font-size:12px;color:var(--muted)}.bev b{font-size:20px}
  .chip,.mgc,.wpf,.wrisk,.wcase{font-size:14px}.wcase .g90{margin-left:0}
@@ -1668,19 +1668,22 @@ const STAGE=$('#stage');
 
 /* ---------- chapters and routing ---------- */
 /* chapters follow the owner's questions: am I winning? is my rival moving? what do customers see? what's wrong? has it worked? what does it cost, and will it pay? */
-const CH=[['find','Find'],['scan','Scan'],['score','Score'],['rival','Rivals'],['ask','Ask AI'],['checks','11 checks'],['why','Why us'],['plan','Plan'],['worth','Worth it?'],['prop','Proposal']];
-const STEPS={score:2,ask:2,checks:2,plan:3,prop:2};
+const CH=[['find','Find'],['scan','Scan'],['score','Score'],['ask','Ask AI'],['checks','11 checks'],['why','Why us'],['plan','Plan'],['prop','Proposal']];
+/* links to chapters that were folded in: Rivals is on the Score leaderboard, Worth it? is the Plan's "Will it pay?" step */
+const HALIAS={rival:['score',1],worth:['plan',1],value:['score',2]};
+const hgo=h=>{const a=HALIAS[h];if(a){go(a[0],a[1]);return true}if(CH.some(c=>c[0]===h)){go(h);return true}return false};
+const STEPS={score:3,ask:2,checks:2,plan:4,prop:2};
 let cur='find',step=0;
 function go(id,s){if(!D&&id!=='find'&&!(id==='scan'&&LIVE))id='find';const moved=id!==cur;cur=id;step=s||0;if(moved&&matchMedia(MQ).matches)scrollTo(0,0);if(location.hash.slice(1)!==id){if(moved&&D&&cur!=='find'&&location.hash.length>1&&!go.pop)history.pushState(null,'',location.search+'#'+id);else history.replaceState(null,'',location.search+'#'+id)}render()}
-addEventListener('popstate',()=>{const h=location.hash.slice(1);if(D&&CH.some(c=>c[0]===h)&&h!==cur){go.pop=1;go(h);go.pop=0}});
+addEventListener('popstate',()=>{const h=location.hash.slice(1);if(D&&h!==cur){go.pop=1;hgo(h);go.pop=0}});
 function next(){const n=STEPS[cur]||1;if(step<n-1){step++;render();return}const i=CH.findIndex(c=>c[0]===cur);if(i<CH.length-1)go(CH[i+1][0])}
 function prev(){if(step>0){step--;render();return}const i=CH.findIndex(c=>c[0]===cur);if(i>1)go(CH[i-1][0],(STEPS[CH[i-1][0]]||1)-1)}
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='Escape'){const ck=$('#ckx:not([hidden])');if(ck){const c=ck.querySelector('[data-ckx="close"]');c&&c.click();return}const p=$('.pop:not([hidden])');if(p){p.hidden=true;return}}
  if(!D)return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}else if(/^[1-9]$/.test(e.key)&&CH[+e.key])go(CH[+e.key][0])});
-STAGE.addEventListener('click',e=>{const hm=e.target.closest('[data-home]');if(hm){e.preventDefault();go('find');return}const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}
+STAGE.addEventListener('click',e=>{const hm=e.target.closest('[data-home]');if(hm){e.preventDefault();go('find');return}const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go,+(g.dataset.gs||0));return}
  const nv=e.target.closest('[data-nav]');if(nv){nv.dataset.nav==='next'?next():prev();return}
  const st=e.target.closest('[data-step]');if(st){const n=STEPS[cur]||1;step=+st.dataset.step<0?Math.max(0,step-1):(step+1)%n;render()}});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==cur&&CH.some(c=>c[0]===h))go(h)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==cur)hgo(h)});
 
 function top(){const i=CH.findIndex(c=>c[0]===cur),n=STEPS[cur]||1;
  const chap='<nav class="chap" aria-label="Chapters">'+CH.slice(1).map((c,k)=>{const j=k+1;return '<button type="button" data-go="'+c[0]+'" class="'+(j===i?'on':j<i?'done':'')+'"'+(j===i?' aria-current="step"':'')+'><i>'+(j<i?'✓':j)+'</i>'+c[1]+'</button>'}).join('')+'</nav>';
@@ -1914,8 +1917,8 @@ function popHTML(){const cols=[[0,'Google top 20'],[4,'Google AI Overview'],[1,'
  (fits?'<div class="sgrid"><span></span>'+cols.map(h=>'<span class="hd">'+h[1]+'</span>').join('')+rows.map(r=>'<span>'+X(r[0])+'</span>'+cols.map(c=>{const v=r[1][c[0]];return '<i class="'+(v?'y':v==null?'u':'')+'" title="'+(v?'Names you':v==null?'Could not be read':'Doesn\'t name you')+'"></i>'}).join('')).join('')+'</div>'+
   '<div class="eq"><span><b>'+named+'</b> of '+slots+' name you</span><span>=</span><span><b style="color:var(--ok)">'+D.score.you+'</b> / 100</span><span class="hint" style="margin-left:auto;max-width:calc(26*var(--u))">'+(unread?(byM?'Answers we could not read (blank) are left out of the score. ':'Google AI Overview could not be read in this scan and counts as not naming you. '):'')+cmpTxt+'</span></div>'
   :(cmpTxt?'<p class="hint">'+cmpTxt+'</p>':''))+lim+'</div>'}
-function lead(){const rows=WHO.map((n,i)=>({n,i,ai:AIM?AIM[i]:null,s:(S[i]||{}).v||[],r:RAT[i],c:REV[i]}));rows.sort((a,b)=>(b.ai??-1)-(a.ai??-1));const mx=Math.max(1,...rows.map(r=>r.ai||0),AIN||0),vm=Math.max(...rows.map(r=>r.s[r.s.length-1]||0),1);
- return '<div class="lead"><div class="h"><span>#</span><span>Business</span><span>AI answers naming them</span><span>'+(MONTHS.length?'Google visits, last '+MONTHS.length+' months':'Google visits a month')+'</span><span>Reviews</span></div>'+rows.map((r,k)=>{const me=r.i===0,last=r.s[r.s.length-1];return '<div class="'+(me?'me':'')+' fade" style="animation-delay:'+(RM?0:k*.12)+'s"><span class="rk">'+(k+1)+'</span><b style="font-size:calc(1.25*var(--u))">'+X(r.n)+(!me&&ANS.rival&&nameMatch(r.n,ANS.rival)?' <span class="fromu">Your pick</span>':'')+'</b><span><b>'+fmt(r.ai)+'</b>'+(AIN?'<small> of '+AIN+'</small>':'')+'<div class="minib"><i style="width:'+((r.ai||0)/mx*100)+'%"></i></div></span><span class="spk">'+(r.s.length?spark(r.s,me?'#FF5A3C':'#6F8FEF'):'')+'<span><b>'+fmtV(last)+'</b><small> /mo</small></span></span><span>'+(r.r!=null?'★ '+(+r.r).toFixed(1):'–')+' <small>· '+fmt(r.c)+'</small></span></div>'}).join('')+'</div>'}
+function lead(){const ms=momStats(),hot=i=>i>0&&ms&&ms.st[i]&&ms.st[i].lab==='hot';const rows=WHO.map((n,i)=>({n,i,ai:AIM?AIM[i]:null,s:(S[i]||{}).v||[],r:RAT[i],c:REV[i]}));rows.sort((a,b)=>(b.ai??-1)-(a.ai??-1));const mx=Math.max(1,...rows.map(r=>r.ai||0),AIN||0),vm=Math.max(...rows.map(r=>r.s[r.s.length-1]||0),1);
+ return '<div class="lead"><div class="h"><span>#</span><span>Business</span><span>AI answers naming them</span><span>'+(MONTHS.length?'Google visits, last '+MONTHS.length+' months':'Google visits a month')+'</span><span>Reviews</span></div>'+rows.map((r,k)=>{const me=r.i===0,last=r.s[r.s.length-1];return '<div class="'+(me?'me':'')+' fade" style="animation-delay:'+(RM?0:k*.12)+'s"><span class="rk">'+(k+1)+'</span><b style="font-size:calc(1.25*var(--u))">'+X(r.n)+(!me&&ANS.rival&&nameMatch(r.n,ANS.rival)?' <span class="fromu">Your pick</span>':'')+(hot(r.i)?' <span class="pill p-f hotp" title="More new sites linking to them in the last 6 months than is usual nearby">Heating up</span>':'')+'</b><span><b>'+fmt(r.ai)+'</b>'+(AIN?'<small> of '+AIN+'</small>':'')+'<div class="minib"><i style="width:'+((r.ai||0)/mx*100)+'%"></i></div></span><span class="spk">'+(r.s.length?spark(r.s,me?'#FF5A3C':'#6F8FEF'):'')+'<span><b>'+fmtV(last)+'</b><small> /mo</small></span></span><span>'+(r.r!=null?'★ '+(+r.r).toFixed(1):'–')+' <small>· '+fmt(r.c)+'</small></span></div>'}).join('')+'</div>'}
 /* ---------- SUMMARY (executive summary): step 1 of the Proposal, three beats read left to right ----------
    01 Where you are: the AI score on a half gauge (area average and top rival marked) and what they already lead on.
    02 What it would take: new customers a month AI sends elsewhere, what they're worth over a year (by how often they come back),
@@ -1952,7 +1955,7 @@ function vSum(){const sc=D.score,noun=qnoun(),nn=c=>one(fmt(c))?noun:noun+'s',F=
   (hot!=null?'<div class="smhot"><i></i><b>'+X(WHO[hot])+'</b> is heating up</div>':'')+'</div></div>';
  /* 02 */
  let B2;
- if(price==null){B2='<div class="smh2">What one new '+noun+' is worth <em>needs an average spend.</em></div><button type="button" class="lnk" data-go="worth" style="align-self:flex-start">Set it on Worth it?</button>'}
+ if(price==null){B2='<div class="smh2">What one new '+noun+' is worth <em>needs an average spend.</em></div><button type="button" class="lnk" data-go="score" data-gs="2" style="align-self:flex-start">Set it on What it\'s worth</button>'}
  else{const VO=vopt(),sv=vis||VO[1][0],be=Math.ceil(PR/(price*sv)),fy=price*sv,lr=lostC!=null?Math.round(lostC):null,nb=c=>one(String(c))?noun:noun+'s';
   /* the headline: win back N of the M AI sends elsewhere (or say plainly when it takes more than that) */
   const H=lr==null||lr<1?'It pays for itself at <em>'+be+' new '+nb(be)+' a month.</em>':be<=lr?'Win back <em>'+be+' of the '+lr+'</em> and it pays for itself.':'It takes '+be+' new '+nb(be)+' a month, <em>more than the '+lr+' AI sends elsewhere.</em>';
@@ -1978,7 +1981,7 @@ function vSum(){const sc=D.score,noun=qnoun(),nn=c=>one(fmt(c))?noun:noun+'s',F=
 STAGE.addEventListener('click',e=>{if(cur!=='prop'||step!==0)return;const v=e.target.closest('[data-sumv]');if(v){ANS.visits=+v.dataset.sumv;QDONE.add('visits');ansSave();render();return}const b=e.target.closest('[data-sumck]');if(!b)return;hubSel=+b.dataset.sumck;hubFound=0;go('checks',1)});
 function vScore(){const sc=D.score,ab=sc.you-sc.avg;const sv=S[0]&&S[0].v||[],last=sv[sv.length-1],first=sv[0],gr=first?Math.round((last/first-1)*100):null;
  const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
- const T=[sc.top==null||sc.avg==null?'Your AI score: <em style="white-space:nowrap">'+sc.you+' out of 100</em>':sc.you>sc.top?'Your AI score is '+sc.you+', <em>ahead of every rival nearby.</em>':sc.you===sc.top?'Your AI score is '+sc.you+', <em>level with the top rival nearby.</em>':'Your AI score is '+sc.you+'. <em>The top rival nearby is at '+sc.top+'.</em>',lead1()][step];
+ const T=[sc.top==null||sc.avg==null?'Your AI score: <em style="white-space:nowrap">'+sc.you+' out of 100</em>':sc.you>sc.top?'Your AI score is '+sc.you+', <em>ahead of every rival nearby.</em>':sc.you===sc.top?'Your AI score is '+sc.you+', <em>level with the top rival nearby.</em>':'Your AI score is '+sc.you+'. <em>The top rival nearby is at '+sc.top+'.</em>',lead1(),'What it\'s worth: <em>what you could make, and where it goes now</em>'][step];
  function lead1(){const rv=AIM?AIM.slice(1).filter(v=>v!=null):[];if(!AIM||AIM[0]==null||!rv.length)return 'How you <em>stack up</em>';const me=AIM[0],best=Math.max(...rv);
   const vb=S.slice(1).map(s=>s&&s.v&&s.v[s.v.length-1]).filter(v=>v!=null),g=last==null||!vb.length?'':last>Math.max(...vb)?'You lead on Google too.':last===Math.max(...vb)?'You\'re level on Google.':'A rival out-draws you on Google.';
   return (me>best?'You lead on AI.':me===best?'You\'re level with the top rival on AI.':'AI names a rival more often.')+(g?' <em>'+g+'</em>':'')}
@@ -1987,7 +1990,33 @@ function vScore(){const sc=D.score,ab=sc.you-sc.avg;const sv=S[0]&&S[0].v||[],la
   '<div class="col" style="gap:calc(1*var(--u))"><div class="lbl">What\'s behind it</div><div class="stat4">'+
   [[SHARE!=null?Math.round(SHARE*100)+'%':'–','of AI answers name you',AIT?AIT.n+' of '+AIT.m+' answers to everyday searches':''],[fmtV(last),'Google visits a month',gr!=null&&first>=1&&isFinite(gr)?(gr>=0?'+':'')+gr+'% in '+sv.length+' months':'Estimated by DataForSEO'],[B.rating?B.rating+'★':'–','from '+fmt(B.reviews)+(one(fmt(B.reviews))?' review':' reviews'),''],['<span style="color:var(--ok)">'+cnt.p+'</span><span style="color:var(--grey);font-weight:500"> / </span><span style="color:var(--warn)">'+cnt.w+'</span><span style="color:var(--grey);font-weight:500"> / </span><span style="color:var(--red)">'+cnt.f+'</span>','checks passed · need work · failed','details in the 11 checks']].map((x,i)=>'<div class="card fade" style="animation-delay:'+(RM?0:.15+i*.12)+'s"><b>'+x[0]+'</b><span style="color:var(--ink);font-weight:600">'+x[1]+'</span><span>'+x[2]+'</span></div>').join('')+'</div><div class="hint" style="margin-top:auto">'+(NOTES.length?'<b>Data limits:</b> '+X(NOTES[0])+(NOTES.length>1?' <button type="button" class="lnk" data-info>See all '+NOTES.length+'</button>':''):WHO.length>1?'Next: how that compares with '+cmpN()+'.':'')+'</div></div></div>';
  else if(step===1)body='<div class="g2 sc2" style="grid-template-columns:calc(25*var(--u)) 1fr"><div class="card pad col gcard" style="align-items:center;justify-content:center"><div class="rowx" style="align-self:stretch;justify-content:space-between"><span class="lbl">AI score</span>'+IB+'</div>'+gauge('100%')+(sc.avg!=null?'<div class="hint" style="text-align:center">Area average '+sc.avg+' · top nearby '+sc.top+'</div>':'')+'</div><div class="card pad col">'+lead()+'<div class="hint" style="margin-top:auto">Ranked by how often AI names each business. '+X(((AUD['AI monitoring']||[])[0]||{}).m||'')+'. Visits: DataForSEO\'s estimate of monthly visits from the Google searches it tracks for each website. It doesn\'t count Google Maps, so a small local site can show under 1. A standard SEO report stops at Google visits: the AI column is what we track every week.</div></div></div>';
- STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div class="ttl">'+T+'</div>'+body+'</div>'+popHTML()+'</div>';}
+ else body=valueBody(sc,last);
+ STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div class="ttl">'+T+'</div>'+body+'</div>'+popHTML()+'</div>';
+ if(step===2)valueWire()}
+/* ---------- WHAT IT'S WORTH (Score, step 3): the value before any price ----------
+   Searches a month for what they offer x 2.3% become customers (Ruler Analytics) x average spend = what they could make,
+   then where it goes now: the share AI sends to someone else, and the share AI gives them. The slider sets the average spend.
+   No local search numbers (none for the area, or only nationwide): what one new customer is worth instead, never a guess. */
+function valueBody(sc,last){const tot=price==null?null:TOTAL*0.023*price,cust=TOTAL*0.023,sh=SHARE??0,noun=qnoun(),VL=D.vol_loc&&D.vol_loc.level,wide=VL==='country',noVol=!TOTAL,
+  rivalAI=AIM&&AIM.slice(1).some(v=>v>0),$$=v=>v==null||wide||noVol?'–':'$'+fmt(v),nn=c=>one(fmt(c))?noun:noun+'s',vy=ANS.visits>1?ANS.visits:0;
+ const towns=D.vol_loc&&D.vol_loc.towns&&D.vol_loc.towns.length>1?D.vol_loc.towns:null;
+ const slider='<div class="col" style="gap:calc(.5*var(--u));margin-top:calc(1.2*var(--u))"><input class="rng" type="range" min="'+RMIN+'" max="'+RMAX+'" step="1" value="'+(price==null?Math.round((RMIN+RMAX)/2):price)+'" id="sc-r" aria-label="Average spend per '+noun+'"><div class="sl"><span>$'+fmt(RMIN)+'</span><span>'+(ANS.spend?'Your answer: $'+fmt(ANS.spend):PRICE0==null?'No published average for your category: set yours':'Starting point: $'+fmt(PRICE0))+'</span><span>$'+fmt(RMAX)+'</span></div></div>';
+ const where='<span>'+(noVol?'Search volume isn\'t available for this area':D.volx?'4× the measured volume: Google hides most searches in this category':(D.vp||[]).length+(one((D.vp||[]).length)?' search ':' searches ')+(wide?'nationwide (no local numbers for your area)':towns?'across '+towns.length+' towns around you':VL==='state'?'statewide':'in your area'))+'</span>';
+ const ALT='<div class="card pad col fade novol" style="flex:1;gap:calc(1*var(--u));justify-content:center"><span class="lbl" style="color:var(--ink);font-weight:700">What one new '+noun+' is worth to you</span><div class="nvv"><b id="sc-v">'+(price==null?'–':'$'+fmt(price*(vy||1)))+'</b><span class="c">'+(vy?'in their first year: average spend × '+vy+(one(vy)?' visit':' visits')+(ANS.visits?' <span class="fromu">From you</span>':''):'on their first visit')+'</span></div>'+
+  '<div class="sub">'+(wide?'Google only has nationwide search numbers for these searches, not ones for your area,':'Google has no monthly search numbers for these searches in your area right now,')+' so we don\'t put a monthly dollar figure on it. What we do know: AI names you in '+Math.round(sh*100)+'% of answers, and every '+noun+' it sends to someone else is worth about this much.</div>'+
+  '<div class="bar2" aria-hidden="true"><i style="width:'+(sh*100)+'%;background:var(--ok)"></i><i style="width:'+((1-sh)*100)+'%;background:var(--coral)"></i></div><div class="sl"><span>AI names you: '+Math.round(sh*100)+'%</span><span>Someone else: '+Math.round((1-sh)*100)+'%</span></div>'+slider+'</div>';
+ return '<div class="mini3 fade"><span style="display:inline-flex;align-items:center;gap:calc(.6*var(--u))">AI score <b>'+sc.you+'</b>'+IB+'</span>'+(SHARE!=null?'<span><b>'+Math.round(sh*100)+'%</b> of AI answers name you</span>':'')+(last?'<span><b>'+fmtV(last)+'</b> Google visits /mo</span>':'')+'</div>'+
+  '<div class="chain fade"><div class="card"><span>'+(D.volx?'Est. searches':'Searches')+' a month for what you offer</span><b>'+(noVol?'–':fmt(TOTAL))+'</b>'+where+'</div><div class="op">×</div><div class="card"><span>Become '+noun+'s</span><b>2.3%</b><span>average conversion rate (Ruler Analytics)</span></div><div class="op">×</div><div class="card" style="box-shadow:inset 0 0 0 calc(.2*var(--u)) var(--ok),var(--shadow)"><span>Your average spend per '+noun+'</span><b id="sc-p">'+(price==null?'–':'$'+fmt(price))+'</b><span>'+(price==null?'Set your average spend with the slider below':ANS.spend?'What you told us <span class="fromu">From you</span>':X(D.priceLabel||'Drag the slider below to match your business'))+'</span></div></div>'+
+  ((noVol||wide)?ALT:'<div class="card pad col fade" style="flex:1;gap:calc(1*var(--u));justify-content:center">'+
+  '<div class="wins"><div class="t"><span class="lbl">What you could make</span><b><span id="sc-t">'+$$(tot)+'</span><small> /mo</small></b><span class="c">'+fmt(cust)+' new '+nn(cust)+' a month from these searches</span></div>'+
+  '<div class="g"><span class="lbl">Where it goes now</span><b><span id="sc-g">'+$$(tot==null?null:tot*(1-sh))+'</span><small> /mo</small></b><span class="c">'+fmt(cust*(1-sh))+' '+(one(fmt(cust*(1-sh)))?'goes':'go')+(rivalAI?' to a competitor AI names instead':' to someone else')+'</span></div>'+
+  '<div class="w"><span class="lbl">Yours now</span><b>'+(sh>0?'<span id="sc-w">'+$$(tot==null?null:tot*sh)+'</span><small> /mo</small>':'Nothing yet')+'</b><span class="c">AI names you in '+Math.round(sh*100)+'% of answers</span></div></div>'+
+  '<div class="bar2" aria-hidden="true"><i style="width:'+(sh*100)+'%;background:var(--ok)"></i><i style="width:'+((1-sh)*100)+'%;background:var(--coral)"></i></div>'+
+  (ANS.newpm>0?'<div class="hint nowl">You get <b>'+ansText('newpm')+'</b> new '+noun+'s a month now <span class="fromu">From you</span>. AI could send about <b>'+fmt(cust)+'</b> a month.</div>':'')+
+  (towns?'<div class="hint">Searches like “near me” added up across '+towns.map(X).join(', ')+'.</div>':'')+slider+'</div>')}
+function valueWire(){const r=$('#sc-r');if(!r)return;const hide=!TOTAL||(D.vol_loc&&D.vol_loc.level==='country'),upd=set=>{if(set)price=+r.value;const pv=price==null?+r.value:price;r.style.setProperty('--p',((pv-RMIN)/(RMAX-RMIN)*100)+'%');if(price==null)return;
+ const tot=TOTAL*0.023*price,sh=SHARE??0,d=v=>hide?'–':'$'+fmt(v);$('#sc-p').textContent='$'+fmt(price);const w=$('#sc-w'),g=$('#sc-g'),t=$('#sc-t');if(w)w.textContent=d(tot*sh);if(g)g.textContent=d(tot*(1-sh));if(t)t.textContent=d(tot);const v=$('#sc-v');if(v)v.textContent='$'+fmt(price*(ANS.visits>1?ANS.visits:1))};
+ r.addEventListener('input',()=>upd(1));upd(0)}
 STAGE.addEventListener('click',e=>{const b=e.target.closest('[data-info]');if(!b)return;const p=STAGE.querySelector('.pop');if(!p)return;p.hidden=!p.hidden;if(!p.hidden)p.querySelector('.x').focus()});
 
 /* ---------- RIVALS, RIGHT NOW: what changed for each rival recently ----------
@@ -2008,40 +2037,6 @@ function momStats(){const M=D.mom;if(!M||!Array.isArray(M.rows)||!M.rows.length)
   if(med!=null&&s.ratio!=null)s.rel=s.ratio/med;
   s.lab=(s.rel>=1.4&&s.last>=20)||((r.kw_new||0)>=100&&ks>=.5)?'hot':s.rel==null?null:(s.last<10&&(r.kw_new||0)<20)?'quiet':'steady'});
  return {st,med,M,from:mName(M.months&&M.months[6]),to:mName(M.months&&M.months[11])}}
-const MLAB={hot:['Heating up','p-f'],steady:['Steady','p-u'],quiet:['Quiet','p-p']};
-/* map top 3 spots per business, from Google's map pack on the scan's searches */
-function packSpots(n,me){const P=(D.packs||[]).filter(p=>p.pack&&p.pack.length);let c=0,f=0;
- P.forEach(p=>{if(me){if(p.you!=null){c++;if(String(p.you).replace('#','')==='1')f++}return}const i=p.pack.findIndex(x=>nameMatch(String(x).replace(/^#\d+\s*/,''),n));if(i>=0){c++;if(i===0)f++}});return {c,f,of:P.length}}
-const theirs=t=>String(t).replace(/\byour\b/gi,'their').replace(/\babout you\b/gi,'about them').replace(/\byou rank\b/gi,'they rank').replace(/\bname you\b/gi,'name them').replace(/\bto you\b/gi,'to them');
-function rivalFacts(k,ms){const F=[],n=WHO[k],s=ms&&ms.st[k];
- if(s&&!s.r.chain){const r=s.r;
-  if(s.lab==='hot'&&s.L&&s.last>s.prev)F.push({w:9,t:'<b>'+fmt(s.last)+'</b> new sites linking to them since '+ms.from+', vs '+fmt(s.prev)+' in the 6 months before'});
-  if((r.kw_new||0)>=20)F.push({w:7,t:'Ranks for <b>'+fmt(r.kw_new)+'</b> Google searches it didn\'t rank for before'});
-  if(!D.volx&&r.ad_value>0)F.push({w:6,t:'Its Google traffic would cost <b>$'+fmt(r.ad_value)+'</b> a month to buy as ads'})}
- if(AIM&&AIM[k]!=null&&AIM[0]!=null&&AIM[k]>AIM[0])F.push({w:10,t:'AI names them in <b>'+AIM[k]+'</b>'+(AIN?' of '+AIN:'')+' answers <span class="yv">(you: '+AIM[0]+')</span>'});
- const pk=packSpots(n),pm=packSpots(ME,1);if(pk.of&&pk.c>pm.c)F.push({w:8,t:'In Google\'s map top 3 for <b>'+pk.c+'</b> of '+pk.of+' searches'+(pk.f?', #1 in '+pk.f:'')+' <span class="yv">(you: '+pm.c+')</span>'});
- Object.keys(AUD).forEach(c=>(AUD[c]||[]).forEach(m=>{if(m.t!=='num'||!m.v)return;const a=m.v[k],b=m.v[0];if(a==null||b==null||a===b)return;
-  const better=m.low?a<b:a>b,gap=m.low?(b-a)/(b||1):(a-b)/Math.max(b,1);if(!better||gap<.5)return;
-  F.push({w:Math.min(5,2+gap),t:X(theirs(m.m))+': <b>'+fmtM(m,a)+'</b> <span class="yv">(you: '+fmtM(m,b)+')</span>'})}));
- return F.sort((a,b)=>b.w-a.w).slice(0,4)}
-function vRival(){const ms=momStats(),n=WHO.length-1;let body,T;
- if(n<1){T='Your rivals, <em>right now</em>';body='<div class="card pad col"><div class="sub">We found no nearby competitors to compare you with on this scan.</div></div>'}
- else{const idx=WHO.map((_,k)=>k).slice(1),pick=ANS.rival,isPick=k=>pick&&nameMatch(WHO[k],pick);
-  const lab=k=>ms&&ms.st[k]?ms.st[k].lab:null,hot=idx.filter(k=>lab(k)==='hot');
-  idx.sort((a,b)=>(isPick(b)-isPick(a))||((lab(b)==='hot')-(lab(a)==='hot'))||((AIM&&AIM[b]||0)-(AIM&&AIM[a]||0)));
-  const ahead=idx.filter(k=>AIM&&AIM[k]!=null&&AIM[0]!=null&&AIM[k]>AIM[0]);
-  T=hot.length===1?X(WHO[hot[0]])+' picked up speed <em>in the last 6 months.</em>':hot.length>1?hot.length+' rivals picked up speed <em>in the last 6 months.</em>':
-   ms&&ms.med!=null?'Nobody near you is pulling ahead yet. <em>The first to move gets the area.</em>':ahead.length?X(WHO[ahead[0]])+' is ahead of you <em>where AI looks.</em>':'Your rivals, <em>and what they have that you don\'t.</em>';
-  const card=(k,i)=>{const s=ms&&ms.st[k],L=lab(k),F=rivalFacts(k,ms),ag=isPick(k)&&ANS.agency?ANS.agency:null;
-   return '<div class="card pad col rvc fade'+(i===0&&(isPick(k)||L==='hot')?' lead1':'')+'" style="animation-delay:'+(RM?0:i*.12)+'s"><div class="rvh"><b>'+X(WHO[k])+'</b>'+(L?'<span class="pill '+MLAB[L][1]+'">'+MLAB[L][0]+'</span>':'')+'</div>'+
-    (isPick(k)?'<div><span class="fromu">You said you lose '+qnoun()+'s to them</span></div>':'')+(ag?'<div class="hint">Do they use a marketing agency? <b style="color:var(--ink)">'+X(ag)+'</b> <span class="fromu">From you</span></div>':'')+
-    (s&&s.L&&!s.r.chain?'<div class="rvs">'+spark(s.L,L==='hot'?'#FF5A3C':'#6F8FEF')+'<span>New sites linking to them, by month</span></div>':s&&s.r.chain?'<div class="hint">One website for many locations, so its link and ranking numbers cover the whole brand.</div>':'')+
-    (F.length?'<ul class="rvf">'+F.map(f=>'<li>'+f.t+'</li>').join('')+'</ul>':'<div class="hint">Behind you on everything we measured.</div>')+'</div>'};
-  body='<div class="rvg" style="--n:'+Math.min(3,idx.length)+'">'+idx.slice(0,3).map(card).join('')+'</div>'+
-   '<div class="hint rvfoot">'+(ms?'We can\'t see who a rival hired. We can see what changed: each one\'s pace is compared with the others nearby, since data catches up for everyone at once. ':'')+
-   'From this audit\'s scan'+(ms?' and DataForSEO ('+fmtDay(ms.M.pulled)+')':'')+'. We work with one business like yours per area.</div>'}
- STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div class="kick">Your rivals, right now</div><div class="ttl">'+T+'</div>'+body+'</div></div>'}
-
 /* ---------- WORTH IT? (will it pay): what AI sends elsewhere, and how many new customers cover the plan ----------
    Same math as before (searches a month x 2.3% x average spend). Every number has a fallback, so a skipped question never
    empties the screen: return visits unknown = all three rows with "tap the one that fits you"; no local search numbers = what one
@@ -2059,7 +2054,7 @@ function vWorth(){const noun=qnoun(),VL=D.vol_loc&&D.vol_loc.level,wide=VL==='co
  const where=rivalAI?'to rivals':'to someone else',nn=c=>one(fmt(c))?noun:noun+'s';
  const T=price==null?'Will it pay? <em>Set your average visit to see.</em>':
   sel?(lostC!=null&&be(sel[0])<=lostC?'Win back '+be(sel[0])+' of the '+fmt(lostC)+' '+nn(lostC)+' AI sends '+where+' each month, <em>and this pays for itself.</em>':'It pays for itself at '+be(sel[0])+' new '+nn(be(sel[0]))+' <em>a month.</em>'):
-  'It pays for itself at '+be(opts[opts.length-1][0])+' to '+be(opts[0][0])+' new '+noun+'s a month, <em>depending on how often they come back.</em>';
+  'It pays for itself at '+be(opts[opts.length-1][0])+' to '+be(opts[0][0])+' new '+noun+'s <em>a month.</em>';
  const pv=price==null?Math.round((RMIN+RMAX)/2):price;
  const slider='<div class="col wsl" style="gap:calc(.5*var(--u))"><div class="rowx" style="justify-content:space-between"><span class="lbl">Average spend per visit</span><b id="sc-p">'+(price==null?'–':'$'+fmt(price))+'</b></div><input class="rng" type="range" min="'+RMIN+'" max="'+RMAX+'" step="1" value="'+pv+'" id="sc-r" aria-label="Average spend per visit"><div class="sl"><span>$'+fmt(RMIN)+'</span><span>'+(ANS.spend?'Your answer <span class="fromu">From you</span>':PRICE0==null?'No published average: set yours':'Starting point: $'+fmt(PRICE0))+'</span><span>$'+fmt(RMAX)+'</span></div>'+(!ANS.spend&&D.priceLabel?'<div class="hint">'+X(D.priceLabel)+'</div>':'')+'</div>';
  const left=local&&price!=null?
@@ -2077,15 +2072,15 @@ function vWorth(){const noun=qnoun(),VL=D.vol_loc&&D.vol_loc.level,wide=VL==='co
  const mgc='<div class="mgc" hidden><span>Of every $100 a '+noun+' spends, you keep about:</span>'+[20,30,40,50,60].map(v=>'<button type="button" class="chip'+(mg===v?' on':'')+'" data-mg="'+v+'">$'+v+'</button>').join('')+'<button type="button" class="lnk" data-mg="0">Not sure</button></div>';
  const risk=pm?PR*Math.min(3,pm)+BASE*Math.max(0,3-pm):PR*3;
  const right='<div class="card pad col wr fade" style="animation-delay:.12s"><span class="kick">Will it pay?</span><div class="wh">New '+noun+'s a month to cover <span data-price>$'+fmt(PR)+'</span>'+(pm?' <span class="hint">'+promoTerm()+', then $'+fmt(BASE)+'</span>':'')+'</div>'+
-  '<div class="bevt'+(lostC!=null?' c4':'')+'"><div class="bevh"><span>How often they come back</span><span>One '+noun+' is worth, first year</span><span>To cover it</span>'+(lostC!=null?'<span>Of the '+fmt(lostC)+' going '+where+'</span>':'')+'</div>'+rows+'</div>'+
+  '<div class="bevt'+(lostC!=null?' c4':'')+(opts.length>3?' tight':'')+'"><div class="bevh"><span>How often they come back</span><span>One '+noun+' is worth, first year</span><span>To cover it</span>'+(lostC!=null?'<span>Of the '+fmt(lostC)+' going '+where+'</span>':'')+'</div>'+rows+'</div>'+
   (sel?'':'<div class="hint">'+(price==null?'Set your average spend to see these: the plan price ÷ your average visit.':'Tap the one that fits you.')+'</div>')+profit+mgc+
   '<div class="wrisk"><b>Worst case:</b> if AI isn\'t naming you by day 90, billing stops and we keep working. The most at risk is your first 3 months: <b>$'+fmt(risk)+'</b>.</div></div>';
  const svc=(B.svc||'')+' '+(B.full||''),cs=CARDS.find(c=>c.k.test(svc)),cv=cs&&(cs.real?[cs.v[0],cs.v[cs.v.length-1]]:[cs.a,cs.b]);
  const strip='<div class="wcase fade" style="animation-delay:.24s">'+(cs?'<span class="kick">A business like yours</span><span><b>'+X(cs.typ)+', '+X(cs.loc)+':</b> '+fmt(cv[0])+' → '+fmt(cv[1])+' visits a month from search and AI after we started. AI score '+cs.ai[0]+' → '+cs.ai[1]+'.</span><button type="button" class="lnk" data-go="why">See all results</button>':'')+'<span class="g90"><i></i>In AI answers by day 90, guaranteed</span></div>';
- STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div class="ttl">'+T+'</div><div class="g2 wg">'+left+right+'</div>'+strip+'</div></div>';
+ STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div class="ttlrow"><div class="ttl">'+T+'</div>'+PTABS()+'</div><div class="g2 wg">'+left+right+'</div>'+strip+'</div></div>';
  const r=$('#sc-r');if(r){const paint=()=>{const v=+r.value;r.style.setProperty('--p',((v-RMIN)/(RMAX-RMIN)*100)+'%')};paint();
   r.addEventListener('input',()=>{paint();$('#sc-p').textContent='$'+fmt(+r.value)});r.addEventListener('change',()=>{price=+r.value;render()})}}
-STAGE.addEventListener('click',e=>{if(cur!=='worth')return;const v=e.target.closest('[data-vis]'),g=e.target.closest('[data-mg]'),o=e.target.closest('[data-mgopen]');
+STAGE.addEventListener('click',e=>{if(!(cur==='plan'&&step===1))return;const v=e.target.closest('[data-vis]'),g=e.target.closest('[data-mg]'),o=e.target.closest('[data-mgopen]');
  if(v){ANS.visits=+v.dataset.vis;QDONE.add('visits');ansSave();render();return}
  if(g){const x=+g.dataset.mg;if(x)ANS.margin=x;else delete ANS.margin;QDONE.add('margin');ansSave();render();return}
  if(o){const c=STAGE.querySelector('.mgc');if(c){c.hidden=!c.hidden;o.hidden=!c.hidden}}});
@@ -2109,7 +2104,7 @@ function promoWire(){STAGE.querySelectorAll('.pcode').forEach(w=>{const o=w.quer
  w.querySelector('[data-pc-apply]').addEventListener('click',go);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}})})}
 let promoBooted=false;
 function promoBoot(){if(promoBooted)return;promoBooted=true;let c=QP.get('promo');if(!c)try{c=localStorage.getItem('lair-promo:'+ANSK)}catch(e){}
- if(c&&/^[A-Za-z0-9_-]{2,40}$/.test(c))applyPromo(c).then(ok=>{if(ok&&/^(plan|prop|worth)$/.test(cur))render()}).catch(()=>{})}
+ if(c&&/^[A-Za-z0-9_-]{2,40}$/.test(c))applyPromo(c).then(ok=>{if(ok&&/^(plan|prop|score)$/.test(cur))render()}).catch(()=>{})}
 
 /* ---------- ASK (what patients ask AI) ---------- */
 const ENG=[[0,'G','#4285F4','Google search (top 20)'],[1,'GPT','#111','ChatGPT'],[2,'Ge','#8E75B2','Gemini'],[3,'P','#1F8A8A','Perplexity'],[4,'AIO','#34A853','Google AI Overview'],[5,'C','#D97757','Claude']];
@@ -2255,7 +2250,7 @@ function vChecks(){const mode=step===0?'svc':'status';const flip=WMODE&&WMODE!==
  STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:calc(2*var(--u))"><div><div class="kick">'+(mode==='status'?'How we analyze your business':'What makes us different')+'</div><div class="ttl">'+(mode==='status'?'The 11 things AI checks, <em>and how you did</em>':'One Blueprint. <em>Powering all 11.</em>')+'</div></div>'+
  '<div class="col" style="align-items:flex-end;gap:calc(.6*var(--u))"><div class="tabs" role="tablist"><button type="button" role="tab" class="'+(mode==='svc'?'on':'')+'" data-step-set="0" aria-selected="'+(mode==='svc')+'">1 · What we do</button><button type="button" role="tab" class="'+(mode==='status'?'on':'')+'" data-step-set="1" aria-selected="'+(mode==='status')+'">2 · Your results</button></div>'+(mode==='status'?'<div class="chips"><span class="pill p-p">'+cnt.p+' passed</span><span class="pill p-w">'+cnt.w+' need work</span><span class="pill p-f">'+cnt.f+' failed</span>'+(cnt.u?'<span class="pill p-u">'+cnt.u+' not scored</span>':'')+'</div>':'<div class="hint">Next: see how you did on each →</div>')+'</div></div>'+
  '<div class="hub"><div class="card" style="display:grid;place-items:center;padding:calc(.4*var(--u))">'+wheel(mode,hubSel,flip)+'</div>'+hubCard(hubSel,mode)+'</div></div></div>'}
-STAGE.addEventListener('click',e=>{const pt=e.target.closest('.ptabs [data-step-set],.pnext [data-step-set]');if(pt&&cur==='plan'){step=+pt.dataset.stepSet;render();return}});
+STAGE.addEventListener('click',e=>{const pt=e.target.closest('.ptabs [data-step-set],.pnext [data-step-set],.wlink[data-step-set]');if(pt&&cur==='plan'){step=+pt.dataset.stepSet;render();return}});
 STAGE.addEventListener('click',e=>{if(cur!=='checks')return;const n=e.target.closest('.nd'),t=e.target.closest('[data-step-set]'),b=e.target.closest('.tbtn'),hf=e.target.closest('[data-hf]');
  if(hf){hubFound=+hf.dataset.hf;render();return}
  if(n){hubSel=+n.dataset.i;render();const f=STAGE.querySelector('.nd[data-i="'+hubSel+'"]');f&&f.focus({preventScroll:MOB()});if(MOB()){const d=STAGE.querySelector('.card.dt');d&&d.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}}else if(t){step=+t.dataset.stepSet;render()}else if(b){hubSel=(hubSel+ +b.dataset.d+11)%11;render()}});
@@ -2311,6 +2306,9 @@ STAGE.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)r
 
 /* ---------- PLAN ---------- */
 /* full potential from the Your score math (searches x 2.3% x spend); left out when any part is unknown or not local */
+/* under the plan price: how many new customers a month pay for it, and what share of the ones AI sends elsewhere that is */
+function beLine(){const be=beText();if(!be)return fpLine(1);const VL=D.vol_loc&&D.vol_loc.level,sh=SHARE??0,lostC=TOTAL&&VL!=='country'&&SHARE!=null?TOTAL*0.023*(1-sh):null,n1=+be.t.split(' ')[0];
+ return '<div class="fpv one bel"><span>Pays for itself at <button type="button" class="lnk wlink" data-step-set="1">See the math →</button></span><b>'+X(be.t)+'<small> '+(lostC&&n1&&!/ to /.test(be.t)&&n1<=lostC?'of the '+fmt(lostC)+' AI sends elsewhere':be.from.replace(/<[^>]+>/g,''))+'</small></b></div>'}
 function fpLine(compact){if(price==null||!TOTAL||(D.vol_loc&&D.vol_loc.level==='country')||SHARE==null)return '';const v=TOTAL*0.023*price*(1-SHARE);if(!(v>0))return '';
  const vy=ANS.visits>1?ANS.visits:0;
  if(compact)return '<div class="fpv one" title="'+fmt(TOTAL)+' searches a month × 2.3% × $'+fmt(price)+' average spend × '+Math.round((1-SHARE)*100)+'% where AI names someone else'+(vy?' × '+vy+(one(vy)?' visit a year':' visits a year'):'')+'"><span>What AI sends elsewhere now</span><b>$'+fmt(v)+'<small> /mo'+(vy?' · $'+fmt(v*vy)+' over their first year':'')+'</small></b></div>';
@@ -2320,17 +2318,17 @@ const PHS=[['Month 1','Foundation','Blueprint, AI tracking, Google profile, list
 /* the three cards under the plan overview; on tall screens each shows a preview of what's there */
 function pnextCards(){const tot=(CMP||[]).find(r=>/^Things included/.test(r[0]));
  const px=[tot?'<div class="pnx"><div class="us"><b>'+X(tot[4])+'</b>with us</div><div><b>'+X(tot[3])+'</b>advanced agency</div><div><b>'+X(tot[1])+'</b>basic agency</div></div>':'',
-  '<ol class="pnx pnl">'+PHS.map(p=>'<li><span>'+p[0]+'</span>'+p[1]+'</li>').join('')+'</ol>',
-  (()=>{const be=beText();return '<div class="pnx"><div class="us"><b data-price>$5,000</b>a month, month to month</div>'+(be?'<div><b>'+be.t.replace(/ new .*/,'')+'</b>new '+qnoun()+'s a month pay for it</div>':'')+'</div>'})()];
- return [['2','Compare with SEO agencies','What you get, item by item, next to what agencies charge','data-step-set="1"'],['3','Your first 12 months','Five phases, month by month, every item with your approval','data-step-set="2"'],['','Will it pay for itself?','How many new customers a month cover the plan','data-go="worth"']]
-  .map((x,i)=>'<button type="button" class="card pnc" '+x[3]+'><span class="kick">'+(x[0]?'Plan, page '+x[0]:'Then')+'</span><b>'+x[1]+'</b><span>'+x[2]+'</span>'+px[i]+'<i aria-hidden="true">→</i></button>').join('')}
-const PTABS=()=>'<div class="tabs ptabs" role="tablist" aria-label="Plan pages">'+['Overview','Compare with agencies','Your first 12 months'].map((t,i)=>'<button type="button" role="tab" class="'+(step===i?'on':'')+'" data-step-set="'+i+'" aria-selected="'+(step===i)+'">'+(i+1)+' · '+t+'</button>').join('')+'</div>';
+  '<ol class="pnx pnl">'+PHS.map(p=>'<li><span>'+p[0]+'</span>'+p[1]+'</li>').join('')+'</ol>'];
+ px.unshift((()=>{const be=beText();return '<div class="pnx"><div class="us"><b data-price>$5,000</b>a month, month to month</div>'+(be?'<div><b>'+be.t.replace(/ new .*/,'')+'</b>new '+qnoun()+'s a month pay for it</div>':'')+'</div>'})());
+ return [['2','Will it pay for itself?','How many new '+qnoun()+'s a month cover the plan','data-step-set="1"'],['3','Compare with SEO agencies','What you get, item by item, next to what agencies charge','data-step-set="2"'],['4','Your first 12 months','Five phases, month by month, every item with your approval','data-step-set="3"']]
+  .map((x,i)=>'<button type="button" class="card pnc" '+x[3]+'><span class="kick">Plan, page '+x[0]+'</span><b>'+x[1]+'</b><span>'+x[2]+'</span>'+px[i]+'<i aria-hidden="true">→</i></button>').join('')}
+const PTABS=()=>'<div class="tabs ptabs" role="tablist" aria-label="Plan pages">'+['Overview','Will it pay?','Compare','First 12 months'].map((t,i)=>'<button type="button" role="tab" class="'+(step===i?'on':'')+'" data-step-set="'+i+'" aria-selected="'+(step===i)+'">'+(i+1)+' · '+t+'</button>').join('')+'</div>';
 /* the price anchor, in order: what they spend on marketing now (from you) → what a top Google spot near them would cost as ads
    (momentum file; not for high-risk categories, where Google doesn't sell ads) → the 9 vendors it replaces */
 function planAnchor(){if(ANS.mspend>0)return {k:'spend'};if(ANS.role==='Marketing lead')return null; /* a marketing lead compares against the vendors it replaces */const R=D.mom&&!D.volx&&Array.isArray(D.mom.rows)?D.mom.rows.filter(r=>!r.chain&&r.ad_value>0):[];if(!R.length)return null;
  const top=R.slice().sort((a,b)=>b.ad_value-a.ad_value)[0],me=R.find(r=>r.me);return {k:'ads',top,me}}
 const COVERS=['Local SEO and listings','Google profile and reviews','Website care','PR and news articles','Videos','Weekly AI tracking'];
-function vPlan(){if(step===1)return vPlanCompare();if(step===2)return vPlan12();const V=[['AEO agency',5000],['PR firm',3000],['Video agency',2500],['Local SEO agency',1500],['Web management',1000],['Review and profile tool',400],['Listings service',300],['Search and AI data',300],['Content writer',250]];
+function vPlan(){if(step===1)return vWorth();if(step===2)return vPlanCompare();if(step===3)return vPlan12();const V=[['AEO agency',5000],['PR firm',3000],['Video agency',2500],['Local SEO agency',1500],['Web management',1000],['Review and profile tool',400],['Listings service',300],['Search and AI data',300],['Content writer',250]];
  const A=planAnchor();let T,L;
  if(A&&A.k==='spend'){T='What you spend now, <em>vs. one team for all of it.</em>';
   L='<div class="card pad col old"><span class="lbl">What you spend now <span class="fromu">From you</span></span><div class="oldp sm">'+X(ansLabel('mspend'))+'<small> /mo</small></div><div class="hint">Ads, agencies and tools together. Most of it stops working the day you stop paying.</div><div class="vl cov2">'+COVERS.map(c=>'<div><span>'+c+'</span><b>✓</b></div>').join('')+'</div></div>'}
@@ -2342,7 +2340,7 @@ function vPlan(){if(step===1)return vPlanCompare();if(step===2)return vPlan12();
   L='<div class="card pad col old"><span class="lbl">The old way: 9 vendors to hire and manage</span><div class="oldp"><s>$14,250</s><small> /mo</small></div><div class="vl">'+V.map(r=>'<div><span>'+r[0]+'</span><b>$'+fmt(r[1])+'</b></div>').join('')+'</div><div style="margin-top:auto;font:600 calc(1.15*var(--u))/1.4 var(--fb);color:var(--muted)">9 contracts, 9 teams, each working on its own piece of your business.</div></div>'}
  STAGE.innerHTML='<div class="scr">'+top()+'<div class="body" style="gap:calc(1.1*var(--u))"><div class="ttlrow"><div class="ttl">'+T+'</div>'+PTABS()+'</div><div class="vs">'+L+
  '<div class="vsx">vs</div><div class="card col new"><div class="nhead"><div><div class="newp"><s data-was hidden>$5,000</s><span data-price>$5,000</span><small> /mo</small></div><div class="aft" data-after hidden></div><div class="lbl">One team. One Blueprint. All 11 checks.</div><div class="cdn" hidden></div></div><div class="rec">'+LOGO+'</div></div>'+
- '<ul class="t4"><li><b>Guaranteed.</b> In AI answers by day 90, or we stop billing and keep working.</li><li><b>Area exclusivity.</b> We take on only one business like yours per area.</li>'+(promo&&promo.program==='ff'?'':'<li><b>Grandfathered.</b> Keep this price as long as you stay.</li>')+'<li><b>Month to month.</b> Cancel anytime.</li></ul>'+fpLine(1)+'<button type="button" class="lnk wlink" data-go="worth">Will it pay for itself? See the math →</button>'+
+ '<ul class="t4"><li><b>Guaranteed.</b> In AI answers by day 90, or we stop billing and keep working.</li><li><b>Area exclusivity.</b> We take on only one business like yours per area.</li>'+(promo&&promo.program==='ff'?'':'<li><b>Grandfathered.</b> Keep this price as long as you stay.</li>')+'<li><b>Month to month.</b> Cancel anytime.</li></ul>'+beLine()+
  '<div class="ffb" data-ff hidden>'+FFTERMS+'</div><div class="rowx" style="margin-top:auto;justify-content:space-between;align-items:center"><button type="button" class="btn2" data-ckx="open">Get started →</button>'+promoBox()+'<span style="font-size:calc(1*var(--u));color:var(--blue3)">Multiple locations? Ask about pricing.</span></div></div></div>'+
  '<div class="pnext">'+pnextCards()+'</div></div></div>'+ckHTML()}
 /* the proposal: one page to decide on, or to talk over first; payment only when they choose it */
@@ -2405,7 +2403,7 @@ STAGE.addEventListener('submit',e=>{const f=e.target.closest('[data-tkey]');if(!
 if(QP.get('redirect_status')){const okp=QP.get('redirect_status')==='succeeded';setTimeout(()=>{const t=document.createElement('div');t.className='paytoast '+(okp?'ok':'er');t.setAttribute('role','status');t.textContent=okp?'Payment received. You\'re all set, and we\'ll email your receipt.':'Your payment didn\'t go through. Nothing was charged.';document.body.appendChild(t);setTimeout(()=>t.remove(),9000)},800)}
 /* compact plan card used beside the detail tables */
 function planSide(extra){return '<div class="card col new pside"><div class="newp"><s data-was hidden>$5,000</s><span data-price>$5,000</span><small> /mo</small></div><div class="aft" data-after hidden></div><div class="lbl" style="color:#fff;font:700 calc(1.3*var(--u)) var(--fu)">One team. One Blueprint. All 11 checks.</div><div class="cdn" hidden></div>'+
- TRUST('side')+'<ul class="t4 one"><li><b>Guaranteed</b> in AI answers by day 90</li><li><b>Area exclusivity</b> in your market</li><li><b>Grandfathered</b> price</li><li><b>Month to month</b></li></ul>'+fpLine(1)+'<button type="button" class="lnk wlink" data-go="worth">Will it pay for itself? See the math →</button>'+(extra||'')+'<div class="ffb" data-ff hidden>'+FFTERMS+'</div><div class="rowx" style="margin-top:auto;justify-content:space-between;align-items:center"><button type="button" class="btn2" data-ckx="open">Get started →</button>'+promoBox()+'</div></div>'}
+ TRUST('side')+'<ul class="t4 one"><li><b>Guaranteed</b> in AI answers by day 90</li><li><b>Area exclusivity</b> in your market</li><li><b>Grandfathered</b> price</li><li><b>Month to month</b></li></ul>'+fpLine(1)+'<button type="button" class="lnk wlink" data-go="plan" data-gs="1">Will it pay for itself? See the math →</button>'+(extra||'')+'<div class="ffb" data-ff hidden>'+FFTERMS+'</div><div class="rowx" style="margin-top:auto;justify-content:space-between;align-items:center"><button type="button" class="btn2" data-ckx="open">Get started →</button>'+promoBox()+'</div></div>'}
 const cmpCls=c=>c==='✓'?'y':c==='–'?'n':/some|add-on|\/mo|weekly/i.test(c)?'s':'';
 function vPlanCompare(){const R=CMP||[];const head=R[0]||[];const body=R.slice(1);
  const sw='<div class="cmpsw" role="group" aria-label="Compare with">'+[1,2,3].map(k=>{const [a,b]=String(head[k]||'').split('\n');return '<button type="button" data-cmpa="'+(k+1)+'" class="'+(k===3?'on':'')+'">'+X(String(a||'').replace(/\s*seo agency/i,'').toLowerCase().replace(/^\w/,c=>c.toUpperCase()))+'<small>'+X(b||'')+'</small></button>'}).join('')+'</div>';
@@ -2534,7 +2532,7 @@ function priceUI(){const g=id=>document.getElementById(id),pr=planPrice();
 
 /* ---------- render ---------- */
 function chipify(root){root.querySelectorAll('.btn,.btn2,.stepper button,.ckgo,.prbook,.qgo').forEach(b=>{if(b.querySelector('.chv'))return;const t=b.lastChild;if(t&&t.nodeType===3&&/\s?→\s*$/.test(t.nodeValue)){t.nodeValue=t.nodeValue.replace(/\s?→\s*$/,'');const i=document.createElement('i');i.className='chv';i.setAttribute('aria-hidden','true');i.textContent='›';b.appendChild(i)}})}
-function render(){STAGE.onclick=null;if(cur!=='scan')clearInterval(scanTimer);const mo=cur==='find'||cur==='scan';document.body.classList.toggle('mapon',mo);mapPause(!mo);if(mo)mapEnsure();({find:vFind,scan:vScan,score:vScore,rival:vRival,ask:vAsk,worth:vWorth,checks:vChecks,why:vWhy,plan:vPlan,prop:vProp})[cur]();if(cur==='scan')mapFocus();if(cur==='plan'||cur==='prop')ckWire();else if(cur==='worth')priceUI();if(cur==='plan'||cur==='prop'||cur==='worth')promoWire();
+function render(){STAGE.onclick=null;if(cur!=='scan')clearInterval(scanTimer);const mo=cur==='find'||cur==='scan';document.body.classList.toggle('mapon',mo);mapPause(!mo);if(mo)mapEnsure();({find:vFind,scan:vScan,score:vScore,ask:vAsk,checks:vChecks,why:vWhy,plan:vPlan,prop:vProp})[cur]();if(cur==='scan')mapFocus();if(cur==='plan'||cur==='prop')ckWire();else if(cur==='worth')priceUI();if(cur==='plan'||cur==='prop'||cur==='worth')promoWire();
  STAGE.querySelectorAll('.chap button').forEach(b=>b.disabled=!D);
  chipify(STAGE);
  dock();
@@ -2638,7 +2636,7 @@ let INTRO_J=null;
 function introMaybe(key,j){INTRO_J=j||null;const force=QP.get('intro')==='1';if(!force&&(TEAM||!key))return;let seen=false;try{seen=!!localStorage.getItem('lair-intro:'+key)}catch(e){}if(seen&&!force)return;
  try{localStorage.setItem('lair-intro:'+key,'1')}catch(e){}setTimeout(()=>{if(D)introOpen(j)},350)}
 STAGE.addEventListener('click',e=>{if(e.target.closest('[data-intro]'))introOpen(INTRO_J)});
-const start=()=>{const h=location.hash.slice(1);if(D)promoBoot();go(D&&CH.some(c=>c[0]===h)?h:(D?'scan':'find'))};
+const start=()=>{const h=location.hash.slice(1);if(D)promoBoot();if(!(D&&hgo(h)))go(D?'scan':'find')};
 const B0=QP.get('b');
 if(DEMOS[B0]){loadSet(B0).then(()=>{ansLoad('b:'+B0);setBiz(B0);start();if(QP.get('intro')==='1')introMaybe('b:'+B0)}).catch(()=>start())}
 else if(/^[A-Za-z0-9_-]{4,64}$/.test(QP.get('audit')||'')){
