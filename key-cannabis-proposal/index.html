@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key Cannabis: AI visibility audit and proposal | Local AI Registry</title>
+<meta name="description" content="For Cassi Dean and the Key Cannabis team: where AI already recommends KC North, where it skips you, and a plan that fills only the gaps your vendors don't cover.">
+<meta name="robots" content="noindex,nofollow">
+<script>(function(){var ok=false;try{ok=sessionStorage.getItem('keyUnlocked')==='1';}catch(e){} if(!ok) document.documentElement.className+=' locked';})();</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Local AI Registry. No CSS variables, no grid: flexbox with -webkit- prefixes for older phones. */
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#fff;color:#3F4B5E;font-family:"Hanken Grotesk",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:18px;line-height:1.55}
+img,svg{max-width:100%}
+a{color:#1F4FE0}
+a:focus,button:focus,summary:focus,input:focus{outline:3px solid #FF5A3C;outline-offset:2px}
+h1,h2,h3{color:#0B1A2E;font-weight:500;margin:0 0 14px;line-height:1.1;letter-spacing:-.6px;text-wrap:balance}
+h1{font-size:40px}
+h2{font-size:32px}
+h3{font-size:21px;font-weight:600;letter-spacing:0;line-height:1.25}
+p{margin:0 0 14px;text-wrap:pretty}
+.serif{font-family:Cormorant,Georgia,"Times New Roman",serif;font-style:italic;font-weight:500;letter-spacing:0}
+.blue{color:#1F4FE0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.narrow{max-width:720px}
+.skip{position:absolute;left:-999px;top:0;background:#0B1A2E;color:#fff;padding:10px 14px;z-index:99}
+.skip:focus{left:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.small{font-size:15px;color:#556070}
+.muted{color:#556070}
+section{padding:60px 0}
+.paper{background:#F4F1EA}
+.row{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -8px}
+.col{padding:8px;width:100%}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 1px 2px rgba(11,26,46,.05),0 10px 30px rgba(11,26,46,.07);height:100%}
+.lede{font-size:20px;color:#3F4B5E;max-width:660px}
+
+/* Promo + header */
+.promo{background:#0B1A2E;color:#fff;text-align:center;font-size:15px;padding:10px 12px}
+.promo b{color:#9FB6FF;font-weight:600}
+header.bar{background:#fff;border-bottom:1px solid #ECEEF2;position:relative;z-index:5}
+header.bar .wrap{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;min-height:64px}
+.logo{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;color:#0B1A2E;font-weight:700;text-decoration:none;font-size:17px}
+.logo img{width:28px;height:28px;margin-right:9px}
+.btn{display:inline-block;background:#1F4FE0;color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:13px 24px;min-height:48px;font-size:17px;line-height:22px;border:0;cursor:pointer}
+.btn:hover{background:#163BAF}
+.btn.small{padding:10px 18px;min-height:44px;font-size:15px}
+.ghost{color:#0B1A2E;font-weight:600;text-decoration:none;border-bottom:2px solid #CBD2DC;padding-bottom:2px}
+
+/* Hero */
+.hero{padding:44px 0 56px;background:#F4F1EA}
+.pill{display:inline-block;background:#fff;border-radius:999px;padding:7px 15px;font-size:15px;color:#0B1A2E;margin-bottom:18px}
+.hero h1 .serif{display:block;color:#1F4FE0;font-size:1.12em;margin-top:4px}
+.tldr{list-style:none;padding:0;margin:22px 0 26px;max-width:560px}
+.tldr li{position:relative;padding:10px 0 10px 40px;border-top:1px solid #E4DCCB;font-size:18px;color:#0B1A2E}
+.tldr li:first-child{border-top:0}
+.tldr li i{position:absolute;left:0;top:11px;width:26px;height:26px;border-radius:50%;font-style:normal;text-align:center;line-height:26px;font-size:15px;font-weight:700}
+.tldr .g i{background:#E3F4EC;color:#1F7A53}
+.tldr .b i{background:#FFE7E1;color:#C2361A}
+.tldr b{font-weight:700}
+.hero-art{max-width:420px;margin:0 auto}
+
+/* Scoreboard tiles */
+.tile{position:relative}
+.tile .tag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:3px 8px;margin-bottom:10px}
+.t-good{background:#E3F4EC;color:#1F7A53}
+.t-bad{background:#FFE7E1;color:#C2361A}
+.t-meh{background:#FFF3D6;color:#8A5A00}
+.tile .big{font-size:40px;font-weight:700;color:#0B1A2E;line-height:1;margin:4px 0 8px;letter-spacing:-1px}
+.tile .big small{font-size:18px;font-weight:600;color:#556070;letter-spacing:0}
+.tile p{font-size:16px;margin:0}
+.tile svg{display:block;height:44px;width:auto;margin-bottom:8px}
+
+/* Quotes */
+.quote{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:24px;line-height:1.25;color:#0B1A2E;margin:0 0 12px}
+.arrow{font-size:16px;color:#3F4B5E;border-top:1px solid #ECEEF2;padding-top:12px;margin:0}
+.arrow b{color:#1F4FE0}
+
+/* Gap map */
+.gapwrap{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;margin:0 -12px}
+.gapwrap>div{padding:12px;width:100%}
+.legend{list-style:none;padding:0;margin:0}
+.legend li{padding:12px 0;border-top:1px solid #E4DCCB;font-size:17px}
+.legend li:first-child{border-top:0}
+.legend b{color:#0B1A2E}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.d-us{background:#1F4FE0}
+.d-you{background:#C9CFD8}
+.d-half{background:#fff;border:3px solid #1F4FE0}
+.svc{list-style:none;padding:0;margin:8px 0 0}
+.svc li{padding:7px 0;font-size:16px;color:#3F4B5E}
+.svc li b{color:#0B1A2E;font-weight:600}
+
+/* Worth (dark card) */
+.dark{background:#0B1A2E;color:#C9D3E3}
+.dark h2,.dark h3{color:#fff}
+.dark .small{color:#9AA8BE}
+.dark a{color:#9FB6FF}
+.calc{background:#13243D;border-radius:20px;padding:24px;margin:18px 0}
+.calc .lab{font-size:14px;font-weight:600;color:#9AA8BE;margin:0 0 4px}
+.calc .w-big{font-size:58px;font-weight:700;line-height:1;color:#7FE0B0;margin:4px 0 16px;letter-spacing:-1.5px}
+.calc .w-big small{font-size:19px;color:#9AA8BE;margin-left:4px;letter-spacing:0}
+.eq{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;border-top:1px solid #24395A;padding-top:14px}
+.eq div{width:33.33%;padding-right:8px}
+.eq b{display:block;font-size:28px;color:#fff;font-weight:700}
+.calc input[type=range]{width:100%;margin:10px 0 6px;accent-color:#7FE0B0;height:32px}
+.w-price{font-size:32px;font-weight:700;color:#fff;margin:0}
+.wait{background:#1F4FE0;color:#fff;border-radius:16px;padding:18px 20px;font-size:18px;margin-top:18px}
+.wait b{color:#fff}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #E6E8EC;vertical-align:top}
+th{font-weight:600;color:#0B1A2E}
+td.r,th.r{text-align:right;white-space:nowrap}
+.dark th,.dark td{border-color:#24395A}
+.dark th{color:#fff}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* Accordions */
+details{border-top:1px solid #E4DCCB;padding:4px 0}
+details:last-of-type{border-bottom:1px solid #E4DCCB}
+.dark details{border-color:#24395A}
+summary{cursor:pointer;font-weight:600;color:#0B1A2E;padding:12px 0;min-height:48px;list-style:none;position:relative;padding-right:30px}
+.dark summary{color:#fff}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:4px;top:9px;font-size:24px;color:#1F4FE0;font-weight:500}
+details[open] summary:after{content:"\2013"}
+details .in{padding:0 0 14px;font-size:16px}
+details .in ul{padding-left:20px;margin:6px 0}
+details .in li{margin:4px 0}
+
+/* AI answers board */
+.board{list-style:none;padding:0;margin:0}
+.board li{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;padding:14px 0;border-top:1px solid #ECEEF2}
+.board li:first-child{border-top:0}
+.board img{width:30px;height:30px;margin-right:14px;-webkit-flex-shrink:0;flex-shrink:0;margin-top:2px}
+.board .q{font-weight:600;color:#0B1A2E;font-size:17px;margin:0 0 4px}
+.board .a{font-size:16px;margin:0}
+.chip{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:2px 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.names span{display:inline-block;background:#F4F1EA;border-radius:999px;padding:5px 12px;font-size:15px;margin:3px 4px 3px 0;color:#0B1A2E}
+
+/* Findings */
+.find{margin-top:34px}
+.find .num{display:inline-block;width:38px;height:38px;border-radius:50%;background:#0B1A2E;color:#fff;font-weight:700;text-align:center;line-height:38px;margin-bottom:12px}
+.find .art{background:#F4F1EA;border-radius:18px;padding:16px;text-align:center}
+.paper .find .art{background:#fff}
+.find .art svg{width:100%;height:auto;max-width:440px}
+.res{list-style:none;padding:0;margin:12px 0}
+.res li{padding:7px 0;font-size:16px;border-top:1px solid #ECEEF2}
+.res li:first-child{border-top:0}
+
+/* Plan */
+.step .let{display:inline-block;width:40px;height:40px;border-radius:12px;background:#1F4FE0;color:#fff;font-weight:700;text-align:center;line-height:40px;font-size:19px;margin-bottom:10px}
+.step .fx{display:inline-block;font-size:13px;color:#556070;margin-left:6px}
+.timeline{list-style:none;padding:0;margin:24px 0 0;border-left:3px solid #1F4FE0;padding-left:22px}
+.timeline li{position:relative;padding:0 0 22px}
+.timeline li:before{content:"";position:absolute;left:-32px;top:5px;width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid #1F4FE0}
+.timeline li.goal:before{background:#FF5A3C;border-color:#FF5A3C}
+.timeline b{color:#0B1A2E;display:block;font-size:18px}
+.timeline span{font-size:16px}
+
+/* Compare table */
+.cmp td,.cmp th{font-size:16px;padding:12px 8px}
+.cmp td.k{color:#0B1A2E;font-weight:600}
+.cmp .good{color:#1F7A53;font-weight:700}
+.cmp .bad{color:#C2361A;font-weight:700}
+
+/* Proof + team */
+.browser{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 8px 26px rgba(11,26,46,.1)}
+.chrome{background:#ECEEF2;padding:8px 12px;font-size:13px;color:#556070}
+.chrome i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#C9CFD8;margin-right:5px}
+.shot img{display:block;width:100%;height:auto}
+.foryou{font-size:16px;margin-top:12px}
+.foryou b{color:#1F4FE0}
+.team{text-align:center}
+.team img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block;margin:0 auto 10px}
+.team b{display:block;color:#0B1A2E}
+.team span{font-size:15px;color:#556070}
+.seal{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;background:#fff;border-radius:18px;padding:20px;margin-top:26px}
+.seal svg{width:86px;height:86px;-webkit-flex-shrink:0;flex-shrink:0;margin-right:18px}
+
+/* Price */
+.plan{border:3px solid #1F4FE0;position:relative}
+.plan .badge{position:absolute;top:-15px;left:20px;background:#1F4FE0;color:#fff;font-size:14px;font-weight:700;border-radius:999px;padding:5px 14px}
+.plan .amt{font-size:54px;font-weight:700;color:#0B1A2E;letter-spacing:-1.5px;line-height:1;margin:12px 0 4px}
+.plan .amt small{font-size:19px;color:#556070;letter-spacing:0}
+.ticks{list-style:none;padding:0;margin:16px 0}
+.ticks li{position:relative;padding:8px 0 8px 32px;font-size:17px;border-top:1px solid #ECEEF2}
+.ticks li:first-child{border-top:0}
+.ticks li:before{content:"";position:absolute;left:2px;top:13px;width:18px;height:18px;border-radius:50%;background:#E3F4EC}
+.ticks li:after{content:"";position:absolute;left:8px;top:16px;width:5px;height:9px;border:solid #1F7A53;border-width:0 2.5px 2.5px 0;-webkit-transform:rotate(45deg);transform:rotate(45deg)}
+.notinc li:before{background:#ECEEF2}
+.notinc li:after{border-color:#8A94A6;width:0;height:10px;border-width:0 2.5px 0 0;-webkit-transform:rotate(90deg);transform:rotate(90deg);left:10px;top:15px}
+.math{font-size:20px;color:#0B1A2E;background:#F4F1EA;border-radius:14px;padding:16px 18px;margin:12px 0}
+.offer{background:#FFF3D6;color:#5A3B00;border-radius:14px;padding:14px 18px;font-size:17px;margin-top:14px}
+.offer b{color:#5A3B00}
+
+/* CTA */
+.cta{text-align:center}
+.cta .contact{font-size:18px;margin-top:16px}
+footer{padding:30px 0 90px;font-size:15px;color:#556070;background:#F4F1EA}
+
+/* Sticky mobile bar */
+.sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #E6E8EC;padding:10px 14px;z-index:20;text-align:center;box-shadow:0 -6px 20px rgba(11,26,46,.08)}
+.sticky .btn{display:block;width:100%}
+
+/* Motion (only when JS adds .js; honors reduced motion) */
+.js .rv{opacity:0;-webkit-transform:translateY(16px);transform:translateY(16px);-webkit-transition:opacity .55s cubic-bezier(.2,.7,.2,1),-webkit-transform .55s cubic-bezier(.2,.7,.2,1);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;-webkit-transform:none;transform:none}
+.js .gbar{-webkit-transform-origin:0 100%;transform-origin:0 100%;transform-box:fill-box;-webkit-transform:scaleY(0);transform:scaleY(0);-webkit-transition:-webkit-transform .9s cubic-bezier(.2,.7,.2,1);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .in .gbar{-webkit-transform:none;transform:none}
+.js .draw{stroke-dasharray:900;stroke-dashoffset:900;-webkit-transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1);transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1)}
+.js .in .draw{stroke-dashoffset:0}
+.pulse{-webkit-animation:pulse 2.6s ease-in-out infinite;animation:pulse 2.6s ease-in-out infinite;transform-box:fill-box;-webkit-transform-origin:50% 50%;transform-origin:50% 50%}
+@-webkit-keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.js .rv,.js .gbar,.js .draw{opacity:1;-webkit-transform:none;transform:none;stroke-dashoffset:0;-webkit-transition:none;transition:none}.pulse{-webkit-animation:none;animation:none;opacity:1}}
+
+/* Password gate */
+#gate{display:none}
+.locked body{overflow:hidden}
+.locked body>*{visibility:hidden}
+.locked #gate{visibility:visible;display:-webkit-box;display:-webkit-flex;display:flex;position:fixed;left:0;top:0;right:0;bottom:0;z-index:9999;background:#0B1A2E;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:20px}
+#gate .gcard{background:#F4F1EA;border-radius:22px;max-width:420px;width:100%;padding:34px 28px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#gate img{width:44px;height:44px;margin-bottom:16px}
+#gate h1{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:36px;line-height:1.1;margin:0 0 8px;color:#0B1A2E}
+#gate p{font-size:16px;color:#3F4B5E;margin:0 0 20px}
+#gate input{width:100%;font-size:18px;padding:14px 16px;border:2px solid #CECBB8;border-radius:12px;background:#fff;color:#0B1A2E;margin-bottom:12px}
+#gate input:focus{outline:none;border-color:#1F4FE0}
+#gate button{width:100%;font-size:17px;font-weight:700;padding:15px;border:0;border-radius:12px;background:#1F4FE0;color:#fff;cursor:pointer}
+#gate .gerr{color:#C2361A;font-size:15px;min-height:20px;margin:10px 0 0}
+#gate small{display:block;margin-top:16px;color:#556070;font-size:14px}
+
+@media (min-width:700px){
+  h1{font-size:58px}
+  h2{font-size:42px}
+  .c2{width:50%}
+  .c3{width:33.333%}
+  .gapwrap>div{width:50%}
+  section{padding:84px 0}
+  .sticky{display:none}
+  footer{padding-bottom:36px}
+}
+@media (min-width:960px){
+  .hero .row{-webkit-align-items:center;align-items:center}
+  .hero .c-text{width:58%}
+  .hero .c-art{width:42%}
+  .c4{width:25%}
+}
+</style>
+</head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateH">
+  <form class="gcard" id="gateF" autocomplete="off">
+    <img src="img/logo-mark.png" alt="Local AI Registry" width="44" height="44">
+    <h1 id="gateH">Your private proposal</h1>
+    <p>Prepared for Cassi Dean and the Key Cannabis team. Enter the password from our&nbsp;email.</p>
+    <label class="sr" for="gatePw">Password</label>
+    <input id="gatePw" type="password" placeholder="Password" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button type="submit">Open the proposal</button>
+    <div class="gerr" id="gateErr" aria-live="polite"></div>
+    <small>Questions? Bridgette, (561)&nbsp;436-0607</small>
+  </form>
+</div>
+<a class="skip" href="#plan">Skip to the plan</a>
+
+<div class="promo">90-day guarantee, month to month. <b>This price is held through Thursday, December&nbsp;31,&nbsp;2026.</b></div>
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="img/logo-mark.png" alt="" width="28" height="28">Local AI Registry</a>
+    <a class="btn small" href="#next">Next step</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="row">
+      <div class="col c-text">
+        <span class="pill">For Cassi Dean · Key Cannabis KC North</span>
+        <h1>Hey Cassi. Keep your vendors.<span class="serif">We&rsquo;ll fill the&nbsp;gaps.</span></h1>
+        <p class="lede">You asked for a proposal built around what your teams already cover. Here it is, short enough to share with Retail, Ops and&nbsp;Rev.</p>
+        <ul class="tldr">
+          <li class="g"><i>&#10003;</i>Ask AI for a drive-thru near Gladstone. <b>KC North is the first answer.</b></li>
+          <li class="g"><i>&#10003;</i>Your teams built a strong base: <b>4.8 stars from 2,287 Google&nbsp;reviews.</b></li>
+          <li class="b"><i>!</i>Ask for the best dispensary in KC. <b>ChatGPT names five others&nbsp;first.</b></li>
+          <li class="b"><i>!</i>The Elevate name still lives online. <b>7 of 9 listings don&rsquo;t&nbsp;match.</b></li>
+        </ul>
+        <a class="btn" href="#gaps">See the gap map</a>
+        &nbsp; <a class="ghost" href="#price">Jump to the price</a>
+      </div>
+      <div class="col c-art">
+        <div class="hero-art rv">
+        <svg viewBox="0 0 420 520" role="img" aria-labelledby="hT hD"><title id="hT">Two questions asked on a phone</title><desc id="hD">Asked for a drive-thru near Gladstone, AI names Key Cannabis KC North. Asked for the best dispensary in Kansas City, five other names appear and Key's slot is empty.</desc>
+          <rect x="60" y="10" width="300" height="500" rx="40" fill="#fff" stroke="#0B1A2E" stroke-width="4"/>
+          <rect x="170" y="26" width="80" height="10" rx="5" fill="#0B1A2E"/>
+          <rect x="84" y="62" width="222" height="58" rx="20" fill="#0B1A2E"/>
+          <text x="100" y="88" font-size="17" fill="#fff" font-family="Hanken Grotesk,Arial" font-weight="600">Drive-thru near</text>
+          <text x="100" y="108" font-size="17" fill="#fff" font-family="Hanken Grotesk,Arial" font-weight="600">Gladstone?</text>
+          <rect x="84" y="134" width="252" height="62" rx="18" fill="#E3F4EC"/>
+          <circle cx="110" cy="165" r="13" fill="#1F7A53"/><path d="M104 165 l4 4 l8 -9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="132" y="160" font-size="17" fill="#0B1A2E" font-family="Hanken Grotesk,Arial" font-weight="700">Key Cannabis</text>
+          <text x="132" y="181" font-size="16" fill="#1F7A53" font-family="Hanken Grotesk,Arial">KC North, first pick</text>
+          <rect x="84" y="226" width="236" height="58" rx="20" fill="#0B1A2E"/>
+          <text x="100" y="252" font-size="17" fill="#fff" font-family="Hanken Grotesk,Arial" font-weight="600">Best dispensary</text>
+          <text x="100" y="272" font-size="17" fill="#fff" font-family="Hanken Grotesk,Arial" font-weight="600">in Kansas City?</text>
+          <g font-family="Hanken Grotesk,Arial" font-size="16" fill="#0B1A2E">
+            <rect x="84" y="298" width="252" height="168" rx="18" fill="#F4F1EA"/>
+            <text x="104" y="322">1. From The Earth</text>
+            <text x="104" y="346">2. Fresh Karma</text>
+            <text x="104" y="370">3. Greenlight</text>
+            <text x="104" y="394">4. Good Day Farm</text>
+            <text x="104" y="418">5. The Forest</text>
+            <rect class="pulse" x="100" y="440" width="200" height="20" rx="6" fill="none" stroke="#C2361A" stroke-width="2.5" stroke-dasharray="6 5"/>
+            <text x="112" y="455" font-size="15" fill="#C2361A" font-weight="700">Key: not on the list</text>
+          </g>
+        </svg>
+        <p class="small center" style="text-align:center">ChatGPT, asked from a clean session on Dec 4, 2026.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCOREBOARD -->
+<section>
+  <div class="wrap">
+    <h2>Here&rsquo;s how you&rsquo;re doing today.</h2>
+    <p class="lede">Six numbers for KC North. Three are strong, and each of the other three has a&nbsp;fix.</p>
+    <div class="row">
+      <div class="col c3 rv"><div class="card tile">
+        <span class="tag t-good">Strong</span>
+        <svg viewBox="0 0 60 44" aria-hidden="true"><rect x="4" y="16" width="40" height="18" rx="6" fill="none" stroke="#0B1A2E" stroke-width="3"/><circle cx="14" cy="36" r="5" fill="#fff" stroke="#0B1A2E" stroke-width="3"/><circle cx="36" cy="36" r="5" fill="#fff" stroke="#0B1A2E" stroke-width="3"/><path d="M44 22h8l4 6v6h-12" fill="none" stroke="#0B1A2E" stroke-width="3" stroke-linejoin="round"/></svg>
+        <div class="big">2 <small>of 2</small></div>
+        <p>AI answers that pick KC North first for a drive-thru near Gladstone.</p>
+      </div></div>
+      <div class="col c3 rv"><div class="card tile">
+        <span class="tag t-good">Strong</span>
+        <svg viewBox="0 0 60 44" aria-hidden="true"><path d="M30 6l7 14 15 2-11 10 3 15-14-8-14 8 3-15L8 22l15-2z" fill="#1F4FE0" transform="translate(0,-4) scale(.95)"/></svg>
+        <div class="big">4.8 <small>&#9733; from 2,287</small></div>
+        <p>Google reviews. The most of any store near you.</p>
+      </div></div>
+      <div class="col c3 rv"><div class="card tile">
+        <span class="tag t-good">Strong</span>
+        <svg viewBox="0 0 60 44" aria-hidden="true"><circle cx="24" cy="20" r="13" fill="none" stroke="#0B1A2E" stroke-width="3.5"/><path d="M34 30l12 12" stroke="#0B1A2E" stroke-width="4" stroke-linecap="round"/><text x="17" y="26" font-size="16" font-weight="700" fill="#1F4FE0" font-family="Arial">1</text></svg>
+        <div class="big">138</div>
+        <p>Google searches where keycannabis.com ranks #1. Your SEO team&rsquo;s work.</p>
+      </div></div>
+      <div class="col c3 rv"><div class="card tile">
+        <span class="tag t-bad">Fix</span>
+        <svg viewBox="0 0 60 44" aria-hidden="true"><rect x="6" y="8" width="20" height="28" rx="4" fill="none" stroke="#0B1A2E" stroke-width="3"/><rect x="34" y="8" width="20" height="28" rx="4" fill="none" stroke="#C2361A" stroke-width="3"/><path d="M40 16l8 12M48 16l-8 12" stroke="#C2361A" stroke-width="3" stroke-linecap="round"/></svg>
+        <div class="big">2 <small>of 9</small></div>
+        <p>Directory listings that match your Google profile. The rest still read Elevate.</p>
+      </div></div>
+      <div class="col c3 rv"><div class="card tile">
+        <span class="tag t-bad">Fix</span>
+        <svg viewBox="0 0 60 44" aria-hidden="true"><rect x="6" y="8" width="48" height="30" rx="8" fill="none" stroke="#0B1A2E" stroke-width="3"/><path d="M26 16v14l12-7z" fill="#C2361A"/></svg>
+        <div class="big">0</div>
+        <p>YouTube videos about KC North. A rival&rsquo;s video shows up for your store&rsquo;s name.</p>
+      </div></div>
+      <div class="col c3 rv"><div class="card tile">
+        <span class="tag t-meh">Working</span>
+        <svg viewBox="0 0 60 44" aria-hidden="true"><path d="M22 28l-6 6a7 7 0 01-10-10l6-6" fill="none" stroke="#0B1A2E" stroke-width="3.5" stroke-linecap="round"/><path d="M38 16l6-6a7 7 0 0110 10l-6 6" fill="none" stroke="#8A5A00" stroke-width="3.5" stroke-linecap="round"/><path d="M26 18l3 3M34 26l-3-3" stroke="#8A5A00" stroke-width="3" stroke-linecap="round"/></svg>
+        <div class="big">1,335</div>
+        <p>Links from other sites that land on dead pages of keycannabis.com.</p>
+      </div></div>
+    </div>
+    <p class="small">Measured Dec 4, 2026 from Kansas City, except listings and video (our Nov 12 audit scan). Sources at the bottom.</p>
+  </div>
+</section>
+
+<!-- WHAT YOU TOLD US -->
+<section class="paper">
+  <div class="wrap">
+    <h2>What you told us. What we&rsquo;ll do.</h2>
+    <p class="lede">Your words from our Nov 17 call and your Nov 23 email. Every part of this plan ties back to&nbsp;one.</p>
+    <div class="row">
+      <div class="col c2 rv"><div class="card">
+        <p class="quote">&ldquo;We have a lot of coverage currently.&rdquo;</p>
+        <p class="arrow">So we stay out of <b>SEO, your Google and Apple Maps profiles, and Google reviews.</b> You won&rsquo;t pay twice for anything.</p>
+      </div></div>
+      <div class="col c2 rv"><div class="card">
+        <p class="quote">&ldquo;I think we do have a weak spot in that realm of just general, verbal, organic recommendations.&rdquo;</p>
+        <p class="arrow">That&rsquo;s exactly what AI reads. We get KC North into <b>best-of lists, local press and video.</b></p>
+      </div></div>
+      <div class="col c2 rv"><div class="card">
+        <p class="quote">&ldquo;When I talk to retail, it&rsquo;s mostly convenience.&rdquo;</p>
+        <p class="arrow">AI already believes your drive-thru story. We make sure it hears that story <b>everywhere, under one name.</b></p>
+      </div></div>
+      <div class="col c2 rv"><div class="card">
+        <p class="quote">&ldquo;Get everyone on the same page of like what would go away.&rdquo;</p>
+        <p class="arrow">Nothing has to go away. The <b>gap map below</b> shows who does what, ready for your team call.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GAP MAP -->
+<section id="gaps">
+  <div class="wrap">
+    <h2>Who does what? Here&rsquo;s the map.</h2>
+    <p class="lede">These are the 11 things AI checks before it recommends a store. Your teams cover four. We fill six, and we share the website with your team. You never pay&nbsp;twice.</p>
+    <div class="gapwrap">
+      <div class="rv">
+        <svg viewBox="-40 0 600 520" role="img" aria-labelledby="gT gD"><title id="gT">The 11 things AI checks, split between your teams and us</title><desc id="gD">Grey circles are covered by Key's current vendors: SEO, Google profile and Apple Maps, Google reviews, and photo descriptions. Blue circles are the six gaps Local AI Registry fills: directories, press, video, articles, best-of guides and AI monitoring. Website, including link repair, is shared.</desc>
+          <circle cx="260" cy="260" r="176" fill="none" stroke="#E4DCCB" stroke-width="2.5" stroke-dasharray="6 9"/>
+          <circle cx="260" cy="260" r="74" fill="#0B1A2E"/>
+          <text x="260" y="254" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="Hanken Grotesk,Arial">Your</text>
+          <text x="260" y="278" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="Hanken Grotesk,Arial">Blueprint</text>
+          <g font-family="Hanken Grotesk,Arial" font-size="16" font-weight="600" fill="#0B1A2E">
+            <!-- angles every 32.7 deg starting at top -->
+            <circle cx="260" cy="84" r="24" fill="#1F4FE0"/><text x="260" y="44" text-anchor="middle">Directories</text>
+            <circle cx="355" cy="112" r="24" fill="#1F4FE0"/><text x="388" y="88" text-anchor="start">Press</text>
+            <circle cx="420" cy="187" r="24" fill="#1F4FE0"/><text x="452" y="176" text-anchor="start">Video</text>
+            <circle cx="434" cy="285" r="24" fill="#C9CFD8"/><text x="466" y="290" text-anchor="start">SEO</text>
+            <circle cx="393" cy="375" r="24" fill="#fff" stroke="#1F4FE0" stroke-width="5"/><text x="420" y="410" text-anchor="start">Website</text>
+            <circle cx="310" cy="429" r="24" fill="#C9CFD8"/><text x="320" y="478" text-anchor="start">Reviews</text>
+            <circle cx="210" cy="429" r="24" fill="#C9CFD8"/><text x="200" y="478" text-anchor="end">Google &amp; Apple</text>
+            <circle cx="127" cy="375" r="24" fill="#C9CFD8"/><text x="100" y="410" text-anchor="end">Photos</text>
+            <circle cx="86" cy="285" r="24" fill="#1F4FE0"/><text x="54" y="290" text-anchor="end">Articles</text>
+            <circle cx="100" cy="187" r="24" fill="#1F4FE0"/><text x="68" y="176" text-anchor="end">Best-of</text>
+            <circle cx="165" cy="112" r="24" fill="#1F4FE0"/><text x="132" y="88" text-anchor="end">AI watch</text>
+          </g>
+          <g fill="#fff" font-family="Hanken Grotesk,Arial" font-size="15" font-weight="700" text-anchor="middle">
+            <text x="260" y="89">1</text><text x="355" y="117">2</text><text x="420" y="192">3</text><text x="434" y="290" fill="#0B1A2E">4</text><text x="393" y="380" fill="#1F4FE0">5</text><text x="310" y="434" fill="#0B1A2E">6</text><text x="210" y="434" fill="#0B1A2E">7</text><text x="127" y="380" fill="#0B1A2E">8</text><text x="86" y="290">9</text><text x="100" y="192">10</text><text x="165" y="117">11</text>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <ul class="legend">
+          <li><span class="dot d-you"></span><b>Your teams keep these.</b>
+            <ul class="svc">
+              <li><b>SEO</b>, on-page and technical. Your partner is doing it well.</li>
+              <li><b>Google and Apple Maps profiles.</b> We send AI-friendly post ideas if they want them.</li>
+              <li><b>Google reviews.</b> Your review service stays put.</li>
+              <li><b>Photo descriptions.</b> We hand your team the list of photos that need one.</li>
+            </ul>
+          </li>
+          <li><span class="dot d-half"></span><b>Shared: the website.</b> We hand your web team a short fix list, including redirects for the 1,335 links that hit dead pages. Or we make the fixes, your call.</li>
+          <li><span class="dot d-us"></span><b>We fill these six gaps.</b>
+            <ul class="svc">
+              <li><b>Directories:</b> clean up Elevate leftovers, then sync 40+ listings weekly.</li>
+              <li><b>Press</b> about KC North itself, not only the chain.</li>
+              <li><b>Video:</b> two KC North videos a month on YouTube.</li>
+              <li><b>Articles</b> that answer what shoppers ask AI.</li>
+              <li><b>Best-of guides</b> for Kansas City and the Northland.</li>
+              <li><b>AI watch:</b> monthly screenshots of what AI says about you.</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <details>
+      <summary>What&rsquo;s a Blueprint?</summary>
+      <div class="in"><p>One page that holds every fact about KC North: name, address, phone, hours, drive-thru hours, menu link, what makes you different. We build it on your Local AI Registry record and keep it current. Your website points to it, and every listing we sync matches it. When AI finds the same facts everywhere, it trusts them. When it finds two versions, it drops the store from its answer.</p></div>
+    </details>
+  </div>
+</section>
+
+<!-- WORTH -->
+<section class="dark" id="worth">
+  <div class="wrap narrow">
+    <h2>What getting picked is worth.</h2>
+    <p>Searches a month, times the share that become customers, times your average ticket. We used only searches Google confirms, so this is a&nbsp;floor.</p>
+    <div class="calc">
+      <p class="lab">Added revenue, first baskets only</p>
+      <p class="w-big"><span id="w-total">$3,776</span><small>/mo</small></p>
+      <div class="eq">
+        <div><p class="lab">Searches a month</p><b>2,880</b></div>
+        <div><p class="lab">&times; Become customers</p><b>2.3%</b></div>
+        <div><p class="lab">= New customers</p><b>66</b></div>
+      </div>
+      <p class="lab" style="margin-top:20px">Average ticket</p>
+      <p class="w-price" id="w-price">$57</p>
+      <label class="sr" for="w-slider">Average ticket</label>
+      <input type="range" id="w-slider" min="30" max="150" step="1" value="57">
+      <p class="small">Starts at $57, KC North&rsquo;s average ticket last month, from you on our call. Conversion rate: <a href="https://www.ruleranalytics.com/wp-content/uploads/Lead-conversion-rates-by-industry.pdf">Ruler Analytics</a>.</p>
+      <div class="wait">That&rsquo;s one basket per new customer. Your regulars come back. <b>Two visits each is about <span id="w-two">$7,551</span> a month,</b> from one&nbsp;store.</div>
+    </div>
+    <details>
+      <summary>See all 16 searches</summary>
+      <div class="in">
+        <div class="tw"><table class="w-tbl">
+          <thead><tr><th>Search</th><th class="r">Searches/mo</th><th class="r">Customers</th><th class="r">Rev/mo</th></tr></thead>
+          <tbody>
+            <tr data-v="720"><td>dispensary near me open now <span class="small">· Kansas City</span></td><td class="r">720</td><td class="r">16.6</td><td class="r">$944</td></tr>
+            <tr data-v="480"><td>dispensaries open near me <span class="small">· Kansas City</span></td><td class="r">480</td><td class="r">11.0</td><td class="r">$629</td></tr>
+            <tr data-v="390"><td>kc dispensaries</td><td class="r">390</td><td class="r">9.0</td><td class="r">$511</td></tr>
+            <tr data-v="320"><td>dispensary kansas city mo</td><td class="r">320</td><td class="r">7.4</td><td class="r">$420</td></tr>
+            <tr data-v="170"><td>best dispensary in kansas city</td><td class="r">170</td><td class="r">3.9</td><td class="r">$223</td></tr>
+            <tr data-v="170"><td>gladstone dispensary</td><td class="r">170</td><td class="r">3.9</td><td class="r">$223</td></tr>
+            <tr data-v="140"><td>dispensaries in kansas city</td><td class="r">140</td><td class="r">3.2</td><td class="r">$184</td></tr>
+            <tr data-v="110"><td>dispensary kc</td><td class="r">110</td><td class="r">2.5</td><td class="r">$144</td></tr>
+            <tr data-v="90"><td>dispensary open now <span class="small">· Kansas City</span></td><td class="r">90</td><td class="r">2.1</td><td class="r">$118</td></tr>
+            <tr data-v="90"><td>dispensary gladstone mo</td><td class="r">90</td><td class="r">2.1</td><td class="r">$118</td></tr>
+            <tr data-v="70"><td>dispensary near me open now <span class="small">· Gladstone</span></td><td class="r">70</td><td class="r">1.6</td><td class="r">$92</td></tr>
+            <tr data-v="50"><td>kansas city mo dispensary</td><td class="r">50</td><td class="r">1.1</td><td class="r">$66</td></tr>
+            <tr data-v="30"><td>pot shop near me <span class="small">· Kansas City</span></td><td class="r">30</td><td class="r">0.7</td><td class="r">$39</td></tr>
+            <tr data-v="30"><td>dispensary near me open now <span class="small">· North Kansas City</span></td><td class="r">30</td><td class="r">0.7</td><td class="r">$39</td></tr>
+            <tr data-v="10"><td>dispensary open now <span class="small">· Gladstone</span></td><td class="r">10</td><td class="r">0.2</td><td class="r">$13</td></tr>
+            <tr data-v="10"><td>dispensary open now <span class="small">· North Kansas City</span></td><td class="r">10</td><td class="r">0.2</td><td class="r">$13</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small" style="margin-top:12px">Search volumes: DataForSEO, Google Ads search volume for Missouri (searches naming Kansas City or Gladstone) and for Kansas City, Gladstone and North Kansas City (near me and open now searches), Nov 17, 2026. Customers and revenue are estimates.</p>
+        <p class="small">Left out on purpose: 24-hour searches (KC North closes at 9:45 PM) and &ldquo;dispensary close to me,&rdquo; which Google reports at 49,500 a month, far out of line with everything else. Google also hides volume for many cannabis searches, like &ldquo;dispensary near me,&rdquo; so those count as zero. On our Nov 17 call we showed a larger number from our audit tool. This is the stricter floor.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- PART 1: WHY NOW -->
+<section>
+  <div class="wrap">
+    <h2>Shoppers ask AI now.<span class="serif blue" style="display:block">The list is short.</span></h2>
+    <div class="row">
+      <div class="col c2 rv">
+        <div class="card">
+          <svg viewBox="0 0 440 300" role="img" aria-labelledby="bT bD"><title id="bT">Share of US consumers using AI for local recommendations</title><desc id="bD">6 percent in 2025, 45 percent in 2026.</desc>
+            <line x1="40" y1="250" x2="420" y2="250" stroke="#C9CFD8" stroke-width="2"/>
+            <g class="bars">
+              <rect class="gbar" x="90" y="233" width="90" height="17" rx="6" fill="#C9CFD8"/>
+              <rect class="gbar" x="260" y="122" width="90" height="128" rx="6" fill="#1F4FE0"/>
+            </g>
+            <g font-family="Hanken Grotesk,Arial" text-anchor="middle">
+              <text x="135" y="220" font-size="30" font-weight="700" fill="#0B1A2E">6%</text>
+              <text x="305" y="108" font-size="30" font-weight="700" fill="#1F4FE0">45%</text>
+              <text x="135" y="278" font-size="17" fill="#556070">2025</text>
+              <text x="305" y="278" font-size="17" fill="#556070">2026</text>
+            </g>
+          </svg>
+          <h3>Nearly half of shoppers ask AI for a local pick.</h3>
+          <p class="small">BrightLocal&rsquo;s 2026 Local Consumer Review Survey, 1,002 US adults.</p>
+        </div>
+      </div>
+      <div class="col c2 rv">
+        <div class="card">
+          <p class="big" style="font-size:64px;font-weight:700;color:#0B1A2E;line-height:1;margin:6px 0 12px;letter-spacing:-2px">1.2%</p>
+          <h3>Share of local stores ChatGPT recommends.</h3>
+          <p>Google&rsquo;s map shows about 36% of stores. AI picks a handful and stops. For the Northland, ChatGPT picked one store, NatureMed, and called you the runner-up.</p>
+          <p class="small">SOCi 2026 Local Visibility Index, 350,000+ locations. Northland answer: ChatGPT, Dec 4, 2026.</p>
+          <p style="margin-top:18px;font-weight:600;color:#0B1A2E">Who AI names instead of you today</p>
+          <p class="names"><span>NatureMed</span><span>From The Earth</span><span>Fresh Karma</span><span>Greenlight</span><span>Good Day Farm</span><span>The Forest</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="card rv" style="margin-top:16px;background:#F4F1EA;box-shadow:none">
+      <h3>AI names a short list. The spots fill once.</h3>
+      <p style="margin:0">Think of AI as the city&rsquo;s budtender. Ask it for a rec and it names the few stores it can vouch for, then stops. The stores it trusts first build a history it leans on. A rival who starts later has to outbuild that history to move you out.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE AI ANSWERS -->
+<section class="paper">
+  <div class="wrap narrow">
+    <h2>Here&rsquo;s what AI says today.</h2>
+    <p>Six shopper questions, asked Dec 4, 2026. When the question is about convenience, you win. When it&rsquo;s about &ldquo;best,&rdquo; you&nbsp;fade.</p>
+    <div class="card">
+    <ul class="board">
+      <li><img src="img/l-chatgpt.svg" alt="ChatGPT" width="30" height="30"><div><p class="q">&ldquo;Drive-thru dispensary near Gladstone or North KC?&rdquo; <span class="chip t-good">First pick</span></p><p class="a">Names Key Cannabis KC North first, with drive-thru hours. Sunrise second.</p></div></li>
+      <li><img src="img/l-perplexity.svg" alt="Perplexity" width="30" height="30"><div><p class="q">Same question <span class="chip t-good">First pick</span></p><p class="a">Names only KC North, with address, hours and phone.</p></div></li>
+      <li><img src="img/l-chatgpt.svg" alt="ChatGPT" width="30" height="30"><div><p class="q">&ldquo;Best deals and a quick pickup in KC?&rdquo; <span class="chip t-meh">Second</span></p><p class="a">From The Earth first. Key second, for having the most items on sale.</p></div></li>
+      <li><img src="img/l-chatgpt.svg" alt="ChatGPT" width="30" height="30"><div><p class="q">&ldquo;Best dispensary in the Northland or Gladstone?&rdquo; <span class="chip t-meh">Runner-up</span></p><p class="a">Picks NatureMed. Lists you as runner-up under a mixed-up name: &ldquo;Key Cannabis / BesaMe.&rdquo;</p></div></li>
+      <li><img src="img/l-chatgpt.svg" alt="ChatGPT" width="30" height="30"><div><p class="q">&ldquo;Best dispensary in Kansas City?&rdquo; <span class="chip t-bad">Extra mention</span></p><p class="a">Five top picks, then Key at the very end, based on one Reddit comment.</p></div></li>
+      <li><img src="img/l-perplexity.svg" alt="Perplexity" width="30" height="30"><div><p class="q">Same question <span class="chip t-bad">Not named</span></p><p class="a">Six stores named. No Key.</p></div></li>
+    </ul>
+    </div>
+    <details>
+      <summary>Where AI got its &ldquo;best&rdquo; answers</summary>
+      <div class="in"><p>For &ldquo;best dispensary in Kansas City,&rdquo; ChatGPT and Perplexity leaned on ranking sites and threads: AvoCoLab, MunchMakers, WeedDispos, Herb.co, Leafly and Reddit. Those lists rank stores by stars, review count and how complete their listings are. Key has the stars. It&rsquo;s missing from the lists. All answers were collected with live web search through DataForSEO (ChatGPT gpt-5.5, Perplexity Sonar), Dec 4, 2026. Answers change from day to day, which is why we report them monthly.</p></div>
+    </details>
+  </div>
+</section>
+
+<!-- GOOD DAY FARM -->
+<section>
+  <div class="wrap narrow">
+    <h2>Good Day Farm vs. KC North.<span class="serif blue" style="display:block">Same stars, different lists.</span></h2>
+    <p>Brian asked us to look at Good Day Farm. Its Kansas City store on W 39th St doesn&rsquo;t out-review you. It gets named because it sits on the &ldquo;best&rdquo; lists AI&nbsp;reads.</p>
+    <div class="tw rv"><table class="cmp">
+      <thead><tr><th></th><th>KC North</th><th>Good Day Farm KC</th></tr></thead>
+      <tbody>
+        <tr><td class="k">Google rating</td><td>4.8 from 2,287</td><td>4.8 from 2,405</td></tr>
+        <tr><td class="k">Named in our 6 AI answers</td><td class="good">5 of 6</td><td>1 of 6</td></tr>
+        <tr><td class="k">A top pick for &ldquo;best in KC&rdquo;</td><td class="bad">No</td><td class="good">Yes, #4 of 5</td></tr>
+        <tr><td class="k">Links that hit dead pages</td><td class="bad">1,335</td><td class="good">4</td></tr>
+        <tr><td class="k">Links from throwaway sites</td><td>About 2 in 3</td><td>About 1 in 2</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:18px">You show up more often. Good Day Farm shows up where it counts most. Junk links are common across cannabis, so we don&rsquo;t chase them. Dead-end links are different: they&rsquo;re yours to reclaim. One more thing: near KC North, the store AI picks over you is still NatureMed, 1.2 miles west on Vivion&nbsp;Road.</p>
+    <p class="small">Google ratings: Google Business Profiles via DataForSEO. Links: DataForSEO backlink index for keycannabis.com and gooddayfarmdispensary.com. AI answers: as above. All Dec 4, 2026.</p>
+  </div>
+</section>
+
+<!-- PART 2: FINDINGS -->
+<section class="paper" id="findings">
+  <div class="wrap">
+    <h2>Here&rsquo;s what shoppers see.</h2>
+    <p class="lede">Four gaps, each one outside what your current vendors&nbsp;cover.</p>
+
+    <div class="row find rv">
+      <div class="col c2">
+        <span class="num">1</span>
+        <h3>Your sign says Key. Half the internet still reads&nbsp;Elevate.</h3>
+        <p>Picture a regular who still calls you by the old name and gives friends the old phone number. AI does that, at scale. When it finds two versions of a store, it trusts neither.</p>
+        <ul class="res">
+          <li><span class="chip t-bad">Bad</span> 7 of 9 directory listings don&rsquo;t match your Google profile.</li>
+          <li><span class="chip t-bad">Bad</span> Leafly&rsquo;s page address is still &ldquo;elevate-kc-north,&rdquo; with phone (816)&nbsp;648-6402.</li>
+          <li><span class="chip t-bad">Bad</span> ChatGPT calls you &ldquo;Key Cannabis / BesaMe.&rdquo; Gemini said &ldquo;Elevate (also known as Key Cannabis).&rdquo;</li>
+          <li><span class="chip t-meh">Meh</span> Yelp has two pages for 4716 NE Vivion Rd.</li>
+        </ul>
+        <details><summary>The details</summary><div class="in"><ul>
+          <li>Weedmaps search still shows &ldquo;Elevate Missouri - KC North.&rdquo;</li>
+          <li>Your /kc-north/ page lists (802) 831-3871, the wrong area code, and Perplexity has picked it up.</li>
+          <li>A California brand also called &ldquo;Key&rdquo; has its own Leafly page, which makes one clear record matter more.</li>
+          <li>Your Google profile and Apple Maps are correct. We sync everything else from them, so your GBP team stays the source.</li>
+        </ul><p class="small">Our audit scan, Nov 12, 2026; ChatGPT answer and Yelp pages, Dec 4, 2026.</p></div></details>
+      </div>
+      <div class="col c2"><div class="art">
+        <svg viewBox="0 0 440 280" role="img" aria-labelledby="f1T"><title id="f1T">One storefront with two different signs online</title>
+          <rect x="60" y="90" width="150" height="130" rx="8" fill="#fff" stroke="#0B1A2E" stroke-width="4"/>
+          <rect x="44" y="56" width="182" height="44" rx="10" fill="#0B1A2E"/>
+          <text x="135" y="85" text-anchor="middle" font-size="20" font-weight="700" fill="#fff" font-family="Hanken Grotesk,Arial">KEY</text>
+          <rect x="100" y="150" width="40" height="70" fill="none" stroke="#0B1A2E" stroke-width="4"/>
+          <rect x="250" y="40" width="160" height="58" rx="12" fill="#E3F4EC"/>
+          <text x="330" y="66" text-anchor="middle" font-size="16" fill="#1F7A53" font-weight="700" font-family="Hanken Grotesk,Arial">Google: Key</text>
+          <text x="330" y="86" text-anchor="middle" font-size="16" fill="#1F7A53" font-family="Hanken Grotesk,Arial">(816) 831-3871</text>
+          <rect x="250" y="112" width="160" height="58" rx="12" fill="#FFE7E1"/>
+          <text x="330" y="138" text-anchor="middle" font-size="16" fill="#C2361A" font-weight="700" font-family="Hanken Grotesk,Arial">Leafly: Elevate</text>
+          <text x="330" y="158" text-anchor="middle" font-size="16" fill="#C2361A" font-family="Hanken Grotesk,Arial">(816) 648-6402</text>
+          <rect x="250" y="184" width="160" height="58" rx="12" fill="#FFE7E1"/>
+          <text x="330" y="210" text-anchor="middle" font-size="16" fill="#C2361A" font-weight="700" font-family="Hanken Grotesk,Arial">Your site</text>
+          <text x="330" y="230" text-anchor="middle" font-size="16" fill="#C2361A" font-family="Hanken Grotesk,Arial">(802) 831-3871</text>
+          <path class="draw" d="M210 120 C230 110 236 80 250 70 M210 150 C230 148 236 142 250 141 M210 180 C230 190 236 206 250 212" fill="none" stroke="#556070" stroke-width="2.5" stroke-dasharray="5 5"/>
+        </svg>
+      </div></div>
+    </div>
+
+    <div class="row find rv">
+      <div class="col c2">
+        <span class="num">2</span>
+        <h3>AI picks &ldquo;best&rdquo; from lists you&rsquo;re&nbsp;missing.</h3>
+        <p>This is your &ldquo;organic recommendations&rdquo; gap, in AI form. Five ranking sites and a few Reddit threads decide the &ldquo;best in KC&rdquo; answer. NatureMed&rsquo;s Best Dispensary wins in The Pitch get repeated by AI.</p>
+        <ul class="res">
+          <li><span class="chip t-bad">Bad</span> 0 of 2 AI answers put you in the top picks for &ldquo;best in KC.&rdquo;</li>
+          <li><span class="chip t-bad">Bad</span> Every Gladstone guide we found points to NatureMed only.</li>
+          <li><span class="chip t-good">Good</span> You were nominated for Best Dispensary in The Pitch&rsquo;s Best of KC. That&rsquo;s a story we can build on.</li>
+        </ul>
+        <details><summary>The details</summary><div class="in"><p>Press coverage today is about the Key chain (Missouri Independent, MoGreenway), not KC North. AI recommends stores, so it needs stories about the store. Our audit scan, Nov 12; AI answers, Dec 4, 2026.</p></div></details>
+      </div>
+      <div class="col c2"><div class="art">
+        <svg viewBox="0 0 440 260" role="img" aria-labelledby="f2T"><title id="f2T">Three best-of lists, none with Key on them</title>
+          <g font-family="Hanken Grotesk,Arial" font-size="16">
+          <rect x="20" y="30" width="125" height="190" rx="12" fill="#fff" stroke="#0B1A2E" stroke-width="3"/>
+          <rect x="158" y="30" width="125" height="190" rx="12" fill="#fff" stroke="#0B1A2E" stroke-width="3"/>
+          <rect x="296" y="30" width="125" height="190" rx="12" fill="#fff" stroke="#0B1A2E" stroke-width="3"/>
+          <text x="82" y="60" text-anchor="middle" font-weight="700" fill="#0B1A2E">Best in KC</text>
+          <text x="220" y="60" text-anchor="middle" font-weight="700" fill="#0B1A2E">Top 20</text>
+          <text x="358" y="60" text-anchor="middle" font-weight="700" fill="#0B1A2E">Gladstone</text>
+          <g stroke="#C9CFD8" stroke-width="8" stroke-linecap="round">
+            <path d="M42 90h80M42 116h70M42 142h80M42 168h60"/>
+            <path d="M180 90h80M180 116h70M180 142h80M180 168h60"/>
+            <path d="M318 90h80M318 116h70M318 142h80M318 168h60"/>
+          </g>
+          <g class="pulse" fill="none" stroke="#C2361A" stroke-width="2.5" stroke-dasharray="5 4"><rect x="36" y="184" width="92" height="22" rx="6"/><rect x="174" y="184" width="92" height="22" rx="6"/><rect x="312" y="184" width="92" height="22" rx="6"/></g>
+          <text x="220" y="250" text-anchor="middle" fill="#C2361A" font-weight="700">Key&rsquo;s spot: empty</text>
+          </g>
+        </svg>
+      </div></div>
+    </div>
+
+    <div class="row find rv">
+      <div class="col c2">
+        <span class="num">3</span>
+        <h3>No video, so AI hears your&nbsp;rivals.</h3>
+        <p>AI reads YouTube titles, descriptions and scripts all the time. It rarely cites them, but stores that post steadily keep showing up in answers.</p>
+        <ul class="res">
+          <li><span class="chip t-bad">Bad</span> 0 videos about KC North in YouTube&rsquo;s top 20.</li>
+          <li><span class="chip t-bad">Bad</span> Kansas City Cannabis Co. has 2, and one shows up for your store&rsquo;s name.</li>
+          <li><span class="chip t-meh">Meh</span> keycannabis.com links Instagram, Facebook and LinkedIn. No YouTube channel.</li>
+        </ul>
+        <details><summary>What the videos look like</summary><div class="in"><p>Short and useful, never a hard sell: &ldquo;How the KC North drive-thru works,&rdquo; &ldquo;Ordering ahead from Gladstone,&rdquo; &ldquo;First visit to a Missouri dispensary.&rdquo; Two a month, all approved by you, all inside YouTube&rsquo;s rules for cannabis businesses. Our audit scan, Nov 12, 2026.</p></div></details>
+      </div>
+      <div class="col c2"><div class="art">
+        <svg viewBox="0 0 440 240" role="img" aria-labelledby="f3T"><title id="f3T">An empty video player next to a rival's video</title>
+          <rect x="24" y="40" width="180" height="120" rx="14" fill="#fff" stroke="#C2361A" stroke-width="3" stroke-dasharray="7 6"/>
+          <text x="114" y="106" text-anchor="middle" font-size="17" fill="#C2361A" font-weight="700" font-family="Hanken Grotesk,Arial">KC North: 0</text>
+          <rect x="236" y="40" width="180" height="120" rx="14" fill="#0B1A2E"/>
+          <path d="M312 78v44l36-22z" fill="#fff"/>
+          <text x="114" y="196" text-anchor="middle" font-size="16" fill="#3F4B5E" font-family="Hanken Grotesk,Arial">Your channel</text>
+          <text x="326" y="196" text-anchor="middle" font-size="16" fill="#3F4B5E" font-family="Hanken Grotesk,Arial">A rival&rsquo;s video</text>
+        </svg>
+      </div></div>
+    </div>
+
+    <div class="row find rv">
+      <div class="col c2">
+        <span class="num">4</span>
+        <h3>Old links point to empty&nbsp;rooms.</h3>
+        <p>Think of old flyers still posted around town with a number that no longer rings. 1,335 links from other sites land on pages of keycannabis.com that are gone, mostly from the Elevate days and store changes.</p>
+        <ul class="res">
+          <li><span class="chip t-bad">Bad</span> 1,335 links hit dead pages. Good Day Farm has 4.</li>
+          <li><span class="chip t-meh">Meh</span> About 2 in 3 links come from throwaway sites. Common in cannabis, so we don&rsquo;t chase them.</li>
+        </ul>
+        <details><summary>How we fix it without whack-a-mole</summary><div class="in"><p>We point the dead pages to the right live pages, so the links you already earned count again. Your web team or ours sets up the redirects, your call. We don&rsquo;t spend weekends disavowing junk. AI leans on other signals now: listings, press, video and reviews. DataForSEO backlink index, Dec 4, 2026: 7,154 links from 923 sites, 116 broken pages.</p></div></details>
+      </div>
+      <div class="col c2"><div class="art">
+        <svg viewBox="0 0 440 240" role="img" aria-labelledby="f4T"><title id="f4T">Links pointing at a closed door</title>
+          <rect x="250" y="40" width="130" height="170" rx="8" fill="#fff" stroke="#0B1A2E" stroke-width="4"/>
+          <rect x="280" y="80" width="70" height="130" fill="#F4F1EA" stroke="#0B1A2E" stroke-width="4"/>
+          <circle cx="338" cy="148" r="4" fill="#0B1A2E"/>
+          <text x="315" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#C2361A" font-family="Hanken Grotesk,Arial">Page gone</text>
+          <g fill="none" stroke="#556070" stroke-width="3" stroke-linecap="round">
+            <path class="draw" d="M40 70 C120 70 180 110 270 130"/>
+            <path class="draw" d="M40 130 C120 130 180 140 270 145"/>
+            <path class="draw" d="M40 190 C120 190 180 170 270 160"/>
+          </g>
+          <g fill="#0B1A2E"><circle cx="40" cy="70" r="8"/><circle cx="40" cy="130" r="8"/><circle cx="40" cy="190" r="8"/></g>
+        </svg>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PART 3: THE PLAN -->
+<section id="plan">
+  <div class="wrap">
+    <h2>Here&rsquo;s how we fix it.</h2>
+    <p class="lede">Five pieces, each tied to a gap above, plus proof every month. Nothing here overlaps your current&nbsp;vendors.</p>
+    <div class="row">
+      <div class="col c3 rv"><div class="card step"><span class="let">A</span><span class="fx">Fixes gap 1</span><h3>One record, one name.</h3><p>We build KC North&rsquo;s Blueprint and correct Leafly, Weedmaps, Yelp and MapQuest. Then 40+ listings sync weekly from your Google profile.</p></div></div>
+      <div class="col c3 rv"><div class="card step"><span class="let">B</span><span class="fx">Fixes gap 2</span><h3>Get on the &ldquo;best&rdquo; lists.</h3><p>Best-of guides and Northland features each month, Gladstone first. A monthly press release about KC North itself.</p></div></div>
+      <div class="col c3 rv"><div class="card step"><span class="let">C</span><span class="fx">Fixes gap 2</span><h3>Answer what shoppers ask.</h3><p>Weekly articles for the questions people ask AI: drive-thru hours, ordering ahead, first visits, deals.</p></div></div>
+      <div class="col c3 rv"><div class="card step"><span class="let">D</span><span class="fx">Fixes gap 3</span><h3>Two videos a month.</h3><p>Short KC North videos on YouTube, scripted so AI can read them. You approve each one.</p></div></div>
+      <div class="col c3 rv"><div class="card step"><span class="let">E</span><span class="fx">Fixes gap 4</span><h3>Reclaim dead links.</h3><p>A redirect list for the 1,335 dead-end links, plus five vetted links a month. Your web team or ours.</p></div></div>
+      <div class="col c3 rv"><div class="card step" style="background:#0B1A2E;color:#C9D3E3"><span class="let" style="background:#FF5A3C">&#9673;</span><h3 style="color:#fff">Proof every month.</h3><p>Screenshots of what ChatGPT, Gemini, Perplexity, Claude and Google AI say about KC North. You&rsquo;ll see it move.</p></div></div>
+    </div>
+
+    <div class="row" style="margin-top:28px">
+      <div class="col c2">
+        <h3>The first 90 days</h3>
+        <ul class="timeline">
+          <li><b>Week 1</b><span>Claim KC North&rsquo;s record. Fix list goes to your web team: the (802) number and the Elevate popup.</span></li>
+          <li><b>Month 1</b><span>Leafly, Weedmaps, Yelp and MapQuest corrected. Weekly sync running. First redirects live.</span></li>
+          <li><b>Month 2</b><span>First two videos. First press release. Pitches to KC and Gladstone best-of guides.</span></li>
+          <li><b>Month 3</b><span>Weekly articles in a steady rhythm. Northland features land.</span></li>
+          <li class="goal"><b>Day 90</b><span>AI names KC North for &ldquo;best in the Northland,&rdquo; not just the drive-thru. If not, we keep working free.</span></li>
+        </ul>
+      </div>
+      <div class="col c2 rv">
+        <h3>Why your head start compounds</h3>
+        <svg viewBox="0 0 460 300" role="img" aria-labelledby="cT cD"><title id="cT">Footprint built month by month</title><desc id="cD">Starting now, KC North's listings, press, videos and articles stack up each month. A rival starting six months later begins at zero and has to outbuild all of it.</desc>
+          <line x1="40" y1="250" x2="440" y2="250" stroke="#C9CFD8" stroke-width="2"/>
+          <path class="draw" d="M40 250 C120 220 200 160 280 115 C340 85 390 62 440 48" fill="none" stroke="#1F4FE0" stroke-width="5" stroke-linecap="round"/>
+          <path class="draw" d="M240 250 C300 236 360 205 440 170" fill="none" stroke="#C9CFD8" stroke-width="5" stroke-linecap="round"/>
+          <g font-family="Hanken Grotesk,Arial" font-size="16">
+            <text x="440" y="36" text-anchor="end" fill="#1F4FE0" font-weight="700">KC North, starting now</text>
+            <text x="440" y="160" text-anchor="end" fill="#556070" font-weight="600">A rival, 6 months later</text>
+            <text x="40" y="276" fill="#556070">Month 1</text>
+            <text x="440" y="276" text-anchor="end" fill="#556070">Month 12</text>
+          </g>
+        </svg>
+        <p>Every month adds listings, press, videos and articles that AI leans on. Starting early makes you harder to move out. It&rsquo;s never locked in, though: AI lists change, which is why the work keeps going.</p>
+        <p class="small">Illustration, not data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PART 4: PROOF + TEAM -->
+<section class="paper">
+  <div class="wrap">
+    <h2>Proof from our own work.</h2>
+    <div class="row">
+      <div class="col c3 rv"><div class="browser"><div class="chrome"><i></i><i></i><i></i> finance.yahoo.com</div><div class="shot"><img src="img/ex-press.jpg" alt="Our launch release on Yahoo Finance" width="900" height="559" loading="lazy"></div></div>
+        <p class="foryou"><b>For you:</b> a monthly release about KC North, on real news sites.</p></div>
+      <div class="col c3 rv"><div class="browser"><div class="chrome"><i></i><i></i><i></i> youtube.com</div><div class="shot"><img src="img/ex-video.jpg" alt="Our explainer video on YouTube" width="900" height="506" loading="lazy"></div></div>
+        <p class="foryou"><b>For you:</b> two short store videos a month.</p></div>
+      <div class="col c3 rv"><div class="browser"><div class="chrome"><i></i><i></i><i></i> compeyecare.com</div><div class="shot"><img src="img/ex-blog.jpg" alt="An article we wrote for an eye practice" width="900" height="505" loading="lazy"></div></div>
+        <p class="foryou"><b>For you:</b> weekly articles that answer shoppers&rsquo; questions.</p></div>
+    </div>
+
+    <h3 style="margin-top:36px">The team on your account</h3>
+    <div class="row">
+      <div class="col c4 team" style="width:50%"><img src="img/team-steve-lee.jpg" alt="Steve Lee" width="96" height="96" loading="lazy"><b>Steve Lee</b><span>Founder. Ex-Google search.</span></div>
+      <div class="col c4 team" style="width:50%"><img src="img/team-bridgette-debrino.jpg" alt="Bridgette DeBrino" width="96" height="96" loading="lazy"><b>Bridgette DeBrino</b><span>Your main contact</span></div>
+      <div class="col c4 team" style="width:50%"><img src="img/team-caron-cooper.jpg" alt="Caron Cooper" width="96" height="96" loading="lazy"><b>Caron Cooper</b><span>Content and press</span></div>
+      <div class="col c4 team" style="width:50%"><img src="img/team-flavia-gottschalk.jpg" alt="Flávia Gottschalk" width="96" height="96" loading="lazy"><b>Fl&aacute;via Gottschalk</b><span>Partnerships</span></div>
+    </div>
+
+    <div class="seal rv">
+      <svg viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="40" fill="#1F4FE0"/><circle cx="45" cy="45" r="32" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 4"/><text x="45" y="44" text-anchor="middle" font-size="22" font-weight="700" fill="#fff" font-family="Hanken Grotesk,Arial">90</text><text x="45" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Hanken Grotesk,Arial">DAYS</text></svg>
+      <div><h3 style="margin-bottom:6px">If AI isn&rsquo;t naming KC North in 90 days, we keep working free.</h3><p style="margin:0">Same promise Steve made to Brian on Nov 12. Month to month, no contract, no setup fee.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PART 5: PRICE -->
+<section id="price">
+  <div class="wrap">
+    <h2>One plan. Built around your gaps.</h2>
+    <div class="row">
+      <div class="col c2 rv">
+        <div class="card plan">
+          <span class="badge">Price held through Dec 31</span>
+          <h3 style="margin-top:8px">Authority, for KC North</h3>
+          <p class="amt">$5,000<small>/mo</small></p>
+          <p class="small">Month to month. No setup fee. 90-day guarantee.</p>
+          <ul class="ticks">
+            <li>KC North&rsquo;s Blueprint and Local AI Registry record</li>
+            <li>Elevate cleanup, then 40+ listings synced weekly</li>
+            <li>2 YouTube videos a month</li>
+            <li>A monthly press release about KC North</li>
+            <li>Best-of guides and Northland features, monthly</li>
+            <li>Weekly articles that answer shoppers&rsquo; questions</li>
+            <li>Dead-link redirects, plus 5 vetted links a month</li>
+            <li>Fix list for your web team</li>
+            <li>Monthly AI report with screenshots</li>
+          </ul>
+          <p style="font-weight:600;color:#0B1A2E;margin:18px 0 4px">Stays with your teams</p>
+          <ul class="ticks notinc">
+            <li>On-page and technical SEO</li>
+            <li>Google and Apple Maps profile posting</li>
+            <li>Google review requests and replies</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col c2 rv">
+        <h3>The first three months</h3>
+        <p class="math">3 &times; $5,000 = <b>$15,000</b></p>
+        <p>At your $57 ticket, the searches above bring about 66 new customers a month. Two visits each is about $7,551 a month, from one store. That covers the plan with room to spare, before counting the regulars who stay.</p>
+        <h3 style="margin-top:22px">Why this plan fits you</h3>
+        <p>Your teams already cover the basics well. Every dollar here goes to the four gaps they don&rsquo;t touch: one name everywhere, the &ldquo;best&rdquo; lists, video and dead links.</p>
+        <h3 style="margin-top:22px">What you&rsquo;ll see on day 90</h3>
+        <p>A side-by-side of today&rsquo;s six AI answers against day 90. Plus listings fixed, videos live, press placed and links reclaimed.</p>
+        <div class="offer"><b>Price held through Thursday, December 31, 2026.</b> We know your team is mid-software switch. Sign by year end and this rate holds, whenever your current contracts wrap up.</div>
+        <details style="margin-top:16px">
+          <summary>What about the other 17 stores?</summary>
+          <div class="in"><p>Prove it on KC North first. The same Elevate leftovers likely sit on many of your Missouri stores, and AI already mixes up KC North, KC East, KC South and Belton. After 90 days we price the next stores per location, based on what each one needs.</p></div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="paper cta" id="next">
+  <div class="wrap narrow">
+    <h2>Ready when your team is.</h2>
+    <p class="lede" style="margin:0 auto 22px">Share this with Retail, Ops and Rev. Then let&rsquo;s book the team call for the second half of&nbsp;December.</p>
+    <a class="btn" href="mailto:bridgette@localairegistry.com?subject=Key%20Cannabis%20team%20call">Book the team call</a>
+    <p class="contact">Bridgette DeBrino · (561)&nbsp;436-0607 · bridgette@localairegistry.com</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <details>
+      <summary>Sources</summary>
+      <div class="in"><ul>
+        <li>Call notes: Fathom recordings, Nov 12 (Brian York) and Nov 17, 2026 (Cassi Dean and Brian York). Email from Cassi Dean, Nov 23, 2026.</li>
+        <li>AI answers: ChatGPT (gpt-5.5) and Perplexity (Sonar) with live web search, via DataForSEO, Dec 4, 2026. Six shopper questions, listed above.</li>
+        <li>Google ratings: Google Business Profiles for Key Cannabis KC North and Good Day Farm Kansas City, via DataForSEO, Dec 4, 2026.</li>
+        <li>Rankings: DataForSEO domain overview for keycannabis.com, United States, Dec 4, 2026 (3,541 ranking searches, 138 at #1).</li>
+        <li>Links: DataForSEO backlink index for keycannabis.com and gooddayfarmdispensary.com, Dec 4, 2026.</li>
+        <li>Listings, website checks, video and press: Local AI Registry audit scan of KC North, Nov 12, 2026 (audit.localairegistry.com/key-cannabis-kc-north/).</li>
+        <li>Search volumes: DataForSEO, Google Ads search volume, Nov 17, 2026. Conversion rate: <a href="https://www.ruleranalytics.com/wp-content/uploads/Lead-conversion-rates-by-industry.pdf">Ruler Analytics</a>. Average ticket: Key Cannabis KC North, from our Nov 17 call.</li>
+        <li>AI use: <a href="https://www.brightlocal.com/research/consumer-review-survey/">BrightLocal Local Consumer Review Survey 2026</a>. ChatGPT recommendation rate: <a href="https://searchengineland.com/ai-local-visibility-report-2026-468085">SOCi 2026 Local Visibility Index</a>.</li>
+      </ul>
+      <p>AI is evolving every day, and Local AI Registry&rsquo;s dedicated local AI research team is always figuring out the best approach.</p></div>
+    </details>
+    <p style="margin-top:18px">Prepared Dec 4, 2026 by Local AI Registry for Key Cannabis. Confidential.</p>
+  </div>
+</footer>
+
+<div class="sticky"><a class="btn" href="#next">Next step: book the team call</a></div>
+
+<script>
+(function(){
+  var d=document;
+  function $(id){ return d.getElementById(id); }
+  function money(n){ n=Math.round(n); var s=String(n), out=''; while(s.length>3){ out=','+s.slice(-3)+out; s=s.slice(0,-3);} return '$'+s+out; }
+
+  /* Tracker: logs opens and password entries to the LAIR proposal tracker sheet */
+  var TRACK_URL='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec';
+  var SLUG='key-cannabis-proposal';
+  var team=false; try{ if(/[?&]team=1/.test(location.search)) localStorage.setItem('lairTeam','1'); team=localStorage.getItem('lairTeam')==='1'; }catch(e){}
+  function track(ev){ if(!TRACK_URL||team) return; var i=new Image(); i.src=TRACK_URL+'?p='+encodeURIComponent(SLUG)+'&e='+ev+'&t='+(+new Date()); }
+  track('open');
+
+  /* Password gate (a light lock, not real security) */
+  var PW='keynorth';
+  var gf=$('gateF');
+  if(gf){ gf.onsubmit=function(ev){ if(ev&&ev.preventDefault) ev.preventDefault(); var v=($('gatePw').value||'').replace(/^\s+|\s+$/g,'').toLowerCase();
+      if(v===PW){ track('unlock'); try{sessionStorage.setItem('keyUnlocked','1');}catch(e){} d.documentElement.className=d.documentElement.className.replace(/\s*locked/g,''); window.scrollTo(0,0); }
+      else { track('wrong'); $('gateErr').innerHTML='That password didn\'t match. Check our email and try again.'; }
+      return false; };
+    if(/locked/.test(d.documentElement.className)){ try{$('gatePw').focus();}catch(e){} } }
+
+  /* Calculator */
+  var RATE=0.023, s=$('w-slider');
+  if(s){ var upd=function(){ var p=+s.value, t=0, rows=d.querySelectorAll('.w-tbl tr[data-v]');
+      for(var i=0;i<rows.length;i++){ var c=(+rows[i].getAttribute('data-v'))*RATE; t+=c*p; rows[i].cells[3].innerHTML=money(c*p); }
+      $('w-price').innerHTML=money(p); $('w-total').innerHTML=money(t); $('w-two').innerHTML=money(t*2); };
+    if(s.addEventListener){ s.addEventListener('input',upd); s.addEventListener('change',upd); } }
+
+  /* Reveal on scroll */
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=d.querySelectorAll('.rv');
+  if(!reduce && 'IntersectionObserver' in window){
+    d.documentElement.className+=' js';
+    var io=new IntersectionObserver(function(en){ for(var i=0;i<en.length;i++){ if(en[i].isIntersecting){ en[i].target.className+=' in'; io.unobserve(en[i].target); } } },{threshold:.15});
+    for(var i=0;i<els.length;i++) io.observe(els[i]);
+  }
+})();
+</script>
+</body>
+</html>
