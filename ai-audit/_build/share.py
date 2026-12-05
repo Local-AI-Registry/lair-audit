@@ -59,9 +59,9 @@ def page(aid: str, name: str, city: str) -> str:
 <meta name="twitter:image" content="{img}">
 <style>:root{{--bg:#F4F1EA;--muted:#6E7887;--blue:#1F4FE0}}html,body{{background:var(--bg)}}body{{margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--muted);display:grid;place-items:center;min-height:100vh;padding:0 16px}}a{{color:var(--blue)}}@media (prefers-color-scheme:dark){{:root{{--bg:#F4F1EA}}}}</style>
 <script>
-/* Forwards to the audit; ?promo=, ?intro= and the #chapter come along. */
+/* Forwards to the audit; ?promo= and the #chapter come along. */
 (function(){{var p=new URLSearchParams(location.search),o=new URLSearchParams();o.set('audit',{aid});
- ['promo','intro'].forEach(function(k){{if(p.get(k))o.set(k,p.get(k))}});
+ ['promo'].forEach(function(k){{if(p.get(k))o.set(k,p.get(k))}});
  location.replace('/ai-audit/?'+o+location.hash)}})();
 </script>
 </head>
