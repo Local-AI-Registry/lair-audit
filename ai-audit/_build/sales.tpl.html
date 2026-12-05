@@ -2085,6 +2085,27 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 @media (prefers-reduced-motion:reduce){.stbp .bn,.stnow2 .np,.stnow2 .dr i,.stnow2 .yr rect,.stcost2 li,.stcost2 .cmp i,.stcal .cr i,.stadb i{transform:none!important;opacity:1!important}.stown svg circle{transition:none}}
 :is(.in .stown,.stown.in) svg circle{stroke-dasharray:var(--da)}
 @media (prefers-reduced-motion:reduce){.stown svg circle{stroke-dasharray:var(--da)}}
+/* phones: the story read on a small screen, one idea per screen, nothing tiny */
+.nmob{display:none}
+@media (max-width:600px){
+ .stcvi{padding:28px 16px 18px}.stcov .stk{font-size:11px}.stcov .stfor{font-size:13px}
+ .stcov h1{font-size:31px;line-height:1.08}.stcov .stlead{font-size:15px;line-height:1.5;margin-top:12px}
+ .stcov .stchips{display:none}.stcart svg{opacity:.45}.stcart .sh{display:none}
+ .stphn{height:210px;margin:4px -8px 0}.stdev{transform:scale(.8);margin-top:-122px}.stbub{padding:6px 10px;font-size:10.5px}
+ .stch{padding:22px 20px 18px;margin-top:30px;gap:4px}.stch b{font-size:26px}.stch p{font-size:14.5px}
+ .stchn{font-size:58px;right:14px;top:10px}.stcha{width:112px;height:86px;margin:10px -4px -4px 0}
+ .sts{padding:22px 0 4px}.sth{font-size:27px;margin-bottom:16px}
+ .stso{padding-left:14px}.stso{font-size:17px}.sthelp{padding:14px 16px}.sthelp p{font-size:14.5px}
+ .stscale{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px 12px;padding:14px 16px}.stscale span{display:block;margin-top:4px}.stscale p{grid-column:1/-1}.stscale b{font-size:26px}
+ .sthc.amp{padding:18px}.sthc.amp svg{max-height:120px;min-height:0}.sthc.amp .anum{font-size:34px}
+ .stbp .bg li em{display:none}.stbp .bg li span{white-space:normal}.stbp .bt button{padding:8px 14px;font-size:13px}
+ .np.w svg .lc,.np.w svg .lv,.np.w svg .lb{display:none}.nmob{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 6px}
+ .nmob div{border-radius:14px;padding:10px 12px;background:#EEF3FF}.nmob .o{background:#FFF0EC}
+ .nmob b{display:block;font:500 30px/1 var(--fs);color:#1F4FE0}.nmob .o b{color:#D7261B}.nmob span{font-size:12.5px;color:var(--body)}
+ .steq.long>.r{grid-column:1/-1}
+ .stdocs{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px}.stdocs .dd img{width:64px;height:64px}.stdocs .dd b{font-size:12px}.stdocs .dd span{font-size:10.5px}
+ .stend{padding:22px}.stend b{font-size:26px}
+}
 </style>
 </head>
 <body>
@@ -3467,7 +3488,7 @@ function stNow(A,INS,L){const T=A.ri>0?stName2(A.rival):null,P=[],nn=A.noun;
    '<g class="dt">'+dots.join('')+'</g><rect class="ai" x="390" y="55" width="80" height="60" rx="18"/><text class="ait" x="430" y="92" text-anchor="middle">AI</text>'+
    '<text class="lc y" x="634" y="14">Go to you</text><text class="lv y" x="634" y="47">'+fmt(win)+'</text><text class="lb" x="'+(640+String(fmt(win)).length*17)+'" y="44">'+X(me)+'</text>'+
    '<text class="lc o" x="634" y="136">Go to someone else</text><text class="lv o" x="634" y="169">'+fmt(gone)+'</text><text class="lb" x="'+(640+String(fmt(gone)).length*17)+'" y="166">'+X(them)+'</text>'+
-   '<text class="lb" x="30" y="190">'+fmt(A.cust)+' '+nn+'s ask AI and book</text></svg><p>Of the '+fmt(A.cust)+' '+nn+'s a month who ask AI and book, about '+fmt(gone)+' end up with '+(T?X(T)+' and the others':'someone else')+'.</p></div>')}
+   '<text class="lb" x="30" y="190">'+fmt(A.cust)+' '+nn+'s ask AI and book</text></svg><div class="nmob"><div class="y"><b>'+fmt(win)+'</b><span>go to you</span></div><div class="o"><b>'+fmt(gone)+'</b><span>go to '+X(them)+'</span></div></div><p>Of the '+fmt(A.cust)+' '+nn+'s a month who ask AI and book, about '+fmt(gone)+' end up with '+(T?X(T)+' and the others':'someone else')+'.</p></div>')}
  /* 2. in a year: it adds up */
  if(A.local&&A.lost>0){const yr=Math.round(A.lost*12),now=new Date().getMonth(),bars=[];
   for(let m=0;m<12;m++){const h=(m+1)/12*110;bars.push('<rect x="'+(18+m*40)+'" y="'+(130-h).toFixed(1)+'" width="26" height="'+h.toFixed(1)+'" rx="5" style="--dl:'+(m*.08).toFixed(2)+'s"/><text x="'+(31+m*40)+'" y="150" text-anchor="middle">'+(['J','F','M','A','M','J','J','A','S','O','N','D'][(now+m)%12])+'</text>')}

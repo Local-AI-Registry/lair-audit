@@ -120,6 +120,9 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   `/billing/subscribe` and Stripe's Payment Element in the popup. Prices and codes live in Stripe.
 - The guarantee is worded the same everywhere (`G` in `sales.tpl.html`): "You appear in AI answers by day 90, or billing stops and we
   keep working until you do."
+- Phones (`@media (max-width:600px)`, the last block in the story CSS): cover without the chips and with a smaller phone, compact
+  chapter cards, gap pictures capped at 120px tall, Blueprint list without status words (the color says it), Why now's split as
+  two readable tiles (`.nmob`) under the drawing, doctors in 3 columns. Check every change at 390px wide (`devices['iPhone 13']`).
 - CSS class names are global and short ones clash: `.ld` is the full-page loader cover (it blanked the cost section once), `.bk` is a
   button, and `.pin`, `.new`, `.rc` are taken. Prefix new classes (`st…`, `cs…`) and grep the template before using one.
 - Status names and colors are the same everywhere: Passed (green), Needs work (amber), Failed (red), Not scored (grey, `stName()` 'u',
