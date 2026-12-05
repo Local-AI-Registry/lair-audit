@@ -187,9 +187,13 @@ counts AI answers only; its Google column (top 20 on Google search) is shown for
 - Test: `tests/serve.sh node tests/saved.js` (lair-api mocked).
 
 ## Share links with the practice's name in the preview
-Link previews (iMessage, Slack, email, LinkedIn) don't run the page's script, so `?audit=<id>` always previews as the generic title.
+Link previews (iMessage, Slack, email, LinkedIn) don't run the page's script, so `?audit=<id>` always previews with the generic card:
+`ai-audit/og.jpg` ("When customers ask AI, does it name you?"), drawn by `node _build/share/card.js ../og.png "" "" ../../home/assets/fonts x`
+from `_build` (keep the jpg, delete the png). The og/twitter tags are in the `<head>` of `sales.tpl.html`.
 Each audit gets https://audit.localairegistry.com/a/<id>/ : `a/<id>/index.html` (title, description and image naming the business)
-and `a/<id>/card.png` (1200x630, drawn by `_build/share/card.js` with the site's fonts and the Local AI Registry logo). It forwards to
+and `a/<id>/card.png` plus `card.jpg` (1200x630, drawn by `_build/share/card.js`: navy like the cover, the business name as
+the headline in Newsreader, and a phone-style AI answer with an "Is it you?" row; the tags use the jpg, about 80KB, because WhatsApp skips
+previews over 300KB; the png stays because the share-links workflow checks for it). It forwards to
 `/ai-audit/?audit=<id>` and keeps `?promo=` and the `#chapter`.
 - Automatic: `.github/workflows/share-links.yml` runs every 10 minutes, asks lair-api (`GET /audits?since=`, team key in the
   `LAIR_TEAM_KEY` repository secret) for audits finished in the last 14 days and runs `_build/share.py --new` for those without a page,

@@ -9,7 +9,7 @@ and which forwards straight to the audit (keeping ?promo= and the #chapter).
   python3 ai-audit/_build/share.py --new [--days 14]   every audit finished in the last 14 days that has no page yet
                                                        (needs a team key in LAIR_TEAM_KEY; the share-links workflow runs this)
 
-Writes a/<id>/index.html and a/<id>/card.png (1200x630, drawn by share/card.js with the site's own fonts and the Local AI Registry logo).
+Writes a/<id>/index.html and a/<id>/card.png and card.jpg (1200x630; previews use the smaller jpg, drawn by share/card.js with the site's own fonts and the Local AI Registry logo).
 Reads the saved audit from lair-api (no team key needed). Share: https://audit.localairegistry.com/a/<id>/
 """
 import html, json, os, re, subprocess, sys, urllib.request
@@ -34,7 +34,7 @@ def page(aid: str, name: str, city: str) -> str:
     d = "What ChatGPT, Gemini and other AI assistants tell people searching %s, how %s compares with nearby rivals, and what to fix first." % (
         ("in %s" % city) if city else "nearby", name)
     e = lambda s: html.escape(s, quote=True)
-    url, img = "%s/a/%s/" % (SITE, aid), "%s/a/%s/card.png" % (SITE, aid)
+    url, img = "%s/a/%s/" % (SITE, aid), "%s/a/%s/card.jpg" % (SITE, aid)
     return """<!doctype html>
 <html lang="en">
 <head>
