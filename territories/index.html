@@ -132,7 +132,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
       <div class="bar" id="invB"></div>
     </div>
     <div class="feed" id="feed" hidden><h3>Recent territory activity <span class="tag">Demo</span></h3><ul id="feedL"></ul></div>
-    <div class="mload" id="ml"><div><i></i><span id="mlt">Loading territories</span></div></div>
+    <div class="mload" id="ml"><div><i></i><span id="mlt">Loading your area</span></div></div>
   </div>
 
 <style>
@@ -254,14 +254,15 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .links button:not(.in){display:none}
   .proto{display:none}
   .top{grid-template-columns:1fr;padding:14px 14px 12px;gap:12px}
-  .top h1{font-size:26px}
+  .top h1{font-size:24px}
+  .sub{margin-top:4px;font-size:14px}
   .eng{display:none}
   .find{flex-wrap:wrap}
   .find label{flex:1 1 40%}
   .find input,.find select{width:100%}
   .find .sep{display:none}
   .find button{flex:1 1 100%;height:44px}
-  .locnote{text-align:left}
+  .locnote{text-align:left;margin-top:4px}
   .main{display:block}
   .mapw{height:62vh;min-height:380px}
   .inv{left:10px;top:10px;padding:10px 12px;min-width:0}
@@ -273,8 +274,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   .pin{overflow:visible;padding:14px 18px 20px}
   .thead h2{font-size:28px}
   .cta{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(11,26,46,.08)}
-  .guar{max-width:150px;padding:6px 10px}
-  .guar span{display:none}
+  .ctar{grid-template-columns:1fr!important;gap:8px}
+  .claim{padding:14px;font-size:17px}
+  .guar{order:-1;max-width:none!important;border:0;padding:0!important;gap:7px;justify-content:center}
+  .guar svg{width:18px;height:18px}
+  .guar b,.guar span{display:inline!important;font-size:13px}
+  .guar b{margin-right:4px}
+  .panel{padding-bottom:130px}
   .sec{display:none}
   .panel{padding-bottom:110px}
   .ov{padding:0;place-items:end stretch}
@@ -390,7 +396,7 @@ async function loadArea(c,first){
       T=T.concat(add);paint();
     }
   }catch(e){if(first)$('mlt').textContent='Could not load territory boundaries. Try again.';console.warn(e);loading--;return}
-  loading--;if(!loading)$('ml').hidden=true;
+  loading--;if(!loading&&map.loaded())$('ml').hidden=true;
 }
 function bigBB(bigs,c){return[c.lng-.09,c.lat-.07,c.lng+.09,c.lat+.07]}
 function paint(){onReady(()=>{
@@ -481,6 +487,7 @@ async function go(loc){
   const p=[loc.lng,loc.lat];
   let t=T.find(x=>x.kind==='zip'&&inside(p,x.geom))||T.find(x=>inside(p,x.geom));
   if(!t)t=T.slice().sort((a,b)=>d2(centroid(a.geom),p)-d2(centroid(b.geom),p))[0];
+  map.once('idle',()=>{$('ml').hidden=true});
   if(t){select(t.id,false);const[[w,s],[e,n]]=bbox(t.geom);onReady(()=>map.fitBounds([[w,s],[e,n]],{padding:innerWidth>900?{top:140,bottom:120,left:120,right:120}:40,maxZoom:12.2,duration:1200}))}
   feed();
 }
@@ -504,7 +511,7 @@ async function recolor(){const inv=await Data.inventory(T,cat);INV={};inv.forEac
 const ov=$('ov'),dlg=$('dlg');
 function open(html){dlg.innerHTML=html;ov.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{const f=dlg.querySelector('[data-focus]')||dlg.querySelector('button');f&&f.focus()},60)}
 function close(){ov.hidden=true;document.body.style.overflow='';clearInterval(tick)}
-ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('.x'))close()});
+ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('.x,.xc'))close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
 const head=(t,s)=>`<div class="dh"><div><b id="dT">${t}</b><small>${s||''}</small></div><button class="x" aria-label="Close">×</button></div>`;
 
@@ -514,7 +521,7 @@ $('nHow').onclick=()=>open(head('How it works')+`<div class="db"><ol class="how"
   <li><div><b>We get AI to recommend you</b><span>We optimize how ChatGPT, Gemini, Perplexity and other assistants answer local questions in your category.</span></div></li>
   <li><div><b>${GUARANTEE.short}</b><span>${GUARANTEE.full}</span></div></li></ol>
   <p class="note">ChatGPT, Gemini and Perplexity are trademarks of their owners. Local AI Registry is independent and not affiliated with them.</p></div>`);
-$('nIn').onclick=()=>open(head('Sign in','Owners and team members')+`<div class="db"><p>Account sign-in is not part of this prototype yet. Holds you place here are kept in this browser so you can try the flow.</p></div><div class="df"><button class="btn ghost x">Close</button></div>`);
+$('nIn').onclick=()=>open(head('Sign in','Owners and team members')+`<div class="db"><p>Account sign-in is not part of this prototype yet. Holds you place here are kept in this browser so you can try the flow.</p></div><div class="df"><button class="btn ghost xc">Close</button></div>`);
 $('nMine').onclick=()=>openMine();
 function saveMine(){try{localStorage.setItem('lair-holds',JSON.stringify(mine))}catch(e){}$('mineN').hidden=!mine.length;$('mineN').textContent=mine.length}
 let tick;
@@ -535,7 +542,7 @@ function frame(body,foot){
 function drawStep(){
   const s=K.step;
   if(s===1){
-    frame(`<h3>Find your business</h3><p>Search the name as it appears on Google.</p><div class="field"><input class="inp" id="bq" data-focus placeholder="Business name and city" autocomplete="off"><ul class="sug" id="bs"></ul></div>`,`<button class="btn ghost x">Cancel</button>`);
+    frame(`<h3>Find your business</h3><p>Search the name as it appears on Google.</p><div class="field"><input class="inp" id="bq" data-focus placeholder="Business name and city" autocomplete="off"><ul class="sug" id="bs"></ul></div>`,`<button class="btn ghost xc">Cancel</button>`);
     let tm,tok=crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2);K.tok=tok;
     $('bq').addEventListener('input',e=>{clearTimeout(tm);const v=e.target.value.trim();if(v.length<2){$('bs').innerHTML='';return}tm=setTimeout(async()=>{
       try{const j=await fetch('https://places.googleapis.com/v1/places:autocomplete',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':GKEY},body:JSON.stringify({input:v,sessionToken:tok,includedRegionCodes:['us'],locationBias:{circle:{center:{latitude:here.lat,longitude:here.lng},radius:50000}}})}).then(r=>r.json());
@@ -603,7 +610,7 @@ function drawStep(){
         <div class="timer"><b class="num" id="tm">${left(h.exp)}</b><span>left on your hold for ${esc(c.name)}.<br>Complete your claim before it ends.</span></div>
         <p>Next, our team confirms your business and sends your agreement.</p>
         <p class="note">Prototype: no payment is taken and nothing is sent.</p>`,
-        `<button class="btn ghost x">Done</button><button class="btn go" id="pay">Start now</button>`);
+        `<button class="btn ghost xc">Done</button><button class="btn go" id="pay">Start now</button>`);
       clearInterval(tick);tick=setInterval(()=>{const e=$('tm');if(e)e.textContent=left(h.exp)},1000);
       $('pay').onclick=()=>{$('pay').textContent='Checkout comes next';$('pay').disabled=true};
     }
