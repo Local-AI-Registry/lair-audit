@@ -1741,7 +1741,6 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .stpg{position:absolute;left:50%;top:50%;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:50%;border:1.5px solid rgba(157,180,255,.45);animation:stPing 4.5s cubic-bezier(.2,.6,.3,1) infinite;pointer-events:none}
 .stpg.p2{animation-delay:-1.5s}.stpg.p3{animation-delay:-3s}
 @keyframes stPing{0%{transform:scale(.55);opacity:0}15%{opacity:.9}100%{transform:scale(1.7);opacity:0}}
-.stcov h1 em{display:inline;background:linear-gradient(90deg,#9DB4FF,#C7B8FF 50%,#FFB4A3);-webkit-background-clip:text;background-clip:text;color:transparent;animation:stInB 1.2s ease .5s both}
 @keyframes stInB{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
 .stda.no{background:#FFF1EE;color:#B4321C;box-shadow:inset 0 0 0 1.5px #FFB4A3}
 .stcue{position:absolute;left:50%;bottom:18px;z-index:2;transform:translateX(-50%);font:700 11px var(--fb);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -1753,7 +1752,6 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .stcov.go .stcvt>*{opacity:1;transform:none}
 .stcov h1 .hw{display:inline-block;opacity:0;transform:translateY(.45em) rotate(2deg);filter:blur(4px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1),filter .7s ease;transition-delay:calc(var(--w)*45ms + .35s)}
 .stcov.go h1 .hw{opacity:1;transform:none;filter:none}
-.stcov h1 em .hw{background:inherit;-webkit-background-clip:text;background-clip:text}
 .stcov h1 em{animation:none}
 .stcov .stchips span{opacity:0;transform:scale(.85) translateY(8px);transition:opacity .5s ease,transform .6s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--hw,10)*45ms + .75s + var(--i)*90ms)}
 .stcov.go .stchips span{opacity:1;transform:none}
@@ -2011,6 +2009,14 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .stend .k{font:700 12px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:#9DB4FF}.stend b{display:block;font:500 clamp(26px,3vw,38px)/1.1 var(--fs);margin:6px 0}.stend p{margin:0;color:rgba(255,255,255,.75)}
 .stend .btn2{flex:none;background:#fff;color:#0B1A2E}
 @media (max-width:760px){.stfun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.stfun>div{min-width:0;overflow-wrap:anywhere}.stfun>i{display:none}.stfun>div{padding:16px 14px}.stfun>div b{font-size:32px}.stscale{grid-template-columns:auto auto auto}.stscale p{grid-column:1/-1}.stend{flex-direction:column;align-items:flex-start;padding:24px}}
+.stbp .bt{grid-column:1/-1;justify-self:center;display:flex;gap:4px;margin:0 0 6px;background:#EEF1F6;border-radius:99px;padding:4px}
+.stbp .bt button{font:700 13.5px var(--fb);border:0;border-radius:99px;padding:9px 18px;background:transparent;color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
+.stbp .bt button.on{background:#1F4FE0;color:#fff}.stbp .bt button[data-bm="now"].on{background:#0B1A2E}
+.stbridge{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:22px;padding:20px 24px;border-radius:18px;background:#0B1A2E;color:#fff;text-decoration:none;transition:transform .25s ease}
+.stbridge span{font:500 14px var(--fb);color:rgba(255,255,255,.7);flex-basis:100%}.stbridge b{font:500 24px/1.2 var(--fs);flex:1}
+.stbridge i{width:40px;height:40px;border-radius:50%;background:#1F4FE0;flex:none;-webkit-mask:none;position:relative}
+.stbridge i::after{content:"";position:absolute;inset:0;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6v12m-6-6 6 6 6-6' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 6v12m-6-6 6 6 6-6' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.stbridge:hover{transform:translateY(-2px)}
 .sthelp{margin-top:18px;background:#F6F8FF;border-radius:18px;padding:18px 20px;box-shadow:inset 3px 0 0 #1F4FE0}
 .sthelp .hk{display:block;font:700 11px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:#1F4FE0;margin-bottom:6px}
 .sthelp p{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
@@ -3382,7 +3388,7 @@ function stBlue(A){const n=CK.length;if(n<6)return '';const W=880,H=640,C=[440,3
    '<g class="ic" transform="translate('+(x-15).toFixed(1)+','+(y-15).toFixed(1)+') scale(.625)" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+(ICO[c.c]||ICO.SEO).replace(/fill="currentColor"/g,'class="icf"')+'</g>'+
    '<text class="bl" x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+an+'">'+nm+'</text><text class="bs" data-st x="'+lx.toFixed(1)+'" y="'+(ly+18).toFixed(1)+'" text-anchor="'+an+'">'+ST[s][0]+'</text></g>'}).join('');
  const det=CK.map((c,i)=>{const s=stName(c.st);return '<div class="bd" data-k="'+i+'"'+(i?' hidden':'')+'><div class="bdh"><span class="bdi s-'+s+'">'+stIco(c.c,'currentColor')+'</span><div><span class="pill '+ST[s][1]+'">Today: '+ST[s][0]+'</span><b>'+X(SHORTC[c.c]||c.c)+'</b></div></div><p class="t">'+X(c.i||'')+'</p>'+(FIXL[c.c]?'<p class="f"><em>What we do</em>'+X(FIXL[c.c].replace('{n}',A.noun))+'</p>':'')+'</div>'}).join('');
- return '<div class="stbp" data-mode="pre">'+
+ return '<div class="stbp" data-mode="pre"><div class="bt" role="group" aria-label="Show"><button type="button" data-bm="pre" class="on">The Blueprint</button><button type="button" data-bm="now">Your status today</button></div>'+
   '<div class="bw"><svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><circle class="orb" cx="'+C[0]+'" cy="'+C[1]+'" r="'+(R+36)+'"/><circle class="rim" cx="'+C[0]+'" cy="'+C[1]+'" r="'+R+'"/>'+nodes+
   '<circle class="core" cx="'+C[0]+'" cy="'+C[1]+'" r="96"/><text class="t1" x="'+C[0]+'" y="'+(C[1]-22)+'" text-anchor="middle">THE</text><text class="t2" x="'+C[0]+'" y="'+(C[1]+12)+'" text-anchor="middle">Blueprint</text><text class="t3" x="'+C[0]+'" y="'+(C[1]+40)+'" text-anchor="middle">'+n+' spokes · 1 team</text></svg></div>'+
   '<ol class="bg">'+CK.map((c,i)=>'<li data-k="'+i+'" class="s-'+stName(c.st)+'">'+stIco(c.c,'currentColor')+'<span>'+X(SHORTC[c.c]||c.c)+'</span><em data-st>'+ST[stName(c.st)][0]+'</em></li>').join('')+'</ol>'+det+'</div>'}
@@ -3509,8 +3515,8 @@ function vStory(){STCH=[];const A=stData(),{E,town,svc,noun,nn,rows,ri,rival,ti}
  let sum=INS.slice(0,3);const good=INS.find(x=>x.tone==='good');if(good&&!sum.includes(good))sum=sum.slice(0,2).concat(good);
  const goal=ANS.goal?'<div class="stgoal"><span>Your goal</span><b>'+X(ANS.goal)+'</b>'+(ANS.grow&&ANS.grow.length?'<small>Starting with '+ANS.grow.map(X).join(', ')+'</small>':'')+'</div>':'';
  const gone=A.local&&A.cust>=1?Math.round(A.cust*(1-A.sh)):null,leadN=ti>0&&AIM?AIM[ti]:null;
- const core=(A.local&&TOTAL?fmt(TOTAL)+' searches a month in '+X(town)+' for what you offer. ':'')+(named!=null?'AI names you in '+named+' of '+asked+' answers.':'')+
-  (gone?' <em>That\'s about '+fmt(gone)+' '+(gone===1?noun:noun+'s')+' a month going to someone else.</em>':'');
+ const core=(named!=null?'AI names you in '+named+' of '+asked+' answers.':'')+
+  (gone?' <em>About '+fmt(gone)+' '+(gone===1?noun:noun+'s')+' a month go to someone else.</em>':'');
  const fun=[A.local&&TOTAL?[fmt(TOTAL),'searches a month','for what you offer in '+X(town),'']:null,named!=null?[named+' of '+asked,'AI answers name you','asked like a '+noun+' would',named/asked<.25?'x':'']:null,
   leadN!=null&&T?[leadN+' of '+asked,'answers name '+X(T),'the name AI gives most','o']:null,gone?[fmt(gone),noun+'s a month','who ask AI and book elsewhere','x']:null].filter(Boolean);
  const chS='<section class="sts stsum rv" id="st-sum"><div class="stk">The short version</div><h2 class="sth">'+(core||sum.length+' things we found that matter most.')+'</h2>'+goal+
@@ -3588,13 +3594,13 @@ function vStory(){STCH=[];const A=stData(),{E,town,svc,noun,nn,rows,ri,rival,ti}
  const SKIP=/AI monitoring/;
  const card=c=>{const m=(AUD[c.c]||[]).find(x=>Array.isArray(x.v)&&x.t!=='bool'&&typeof x.v[0]==='number')||(AUD[c.c]||[]).find(x=>Array.isArray(x.v)),s=stName(c.st);let big='',vs='';
   if(m){const v=m.v,bool=v.every(x=>x===true||x===false||x==null);if(bool){big=v[0]?'Yes':'No'}else{big=fmtM(m,v[0]);const r=v.slice(1).map((x,i)=>({x,i:i+1})).filter(o=>typeof o.x==='number');const b=r.sort((p,q)=>stLow(m)?p.x-q.x:q.x-p.x)[0];if(b)vs='vs '+fmtM(m,b.x)+' for '+X(stName2(WHO[b.i]))}}
-  return '<div class="sthc amp s-'+s+'">'+gapViz(c,m,s)+'<span class="anum">'+(big||ST[s][0])+'</span><h3>'+X(m?m.m:(SHORTC[c.c]||c.c))+'</h3><p>'+X(c.i)+'</p>'+(s!=='p'&&FIXL[c.c]?'<span class="aone">'+(FIXM[c.c]?'<em>Month '+FIXM[c.c]+'</em>':'')+X(FIXL[c.c].replace('{n}',noun))+'</span>':'<span class="aone ok">'+X(SHORTC[c.c]||c.c)+': '+ST[s][0].toLowerCase()+'</span>')+'</div>'};
+  return '<div class="sthc amp s-'+s+'">'+gapViz(c,m,s)+'<span class="anum">'+(big||ST[s][0])+'</span><h3>'+X(m?m.m:(SHORTC[c.c]||c.c))+'</h3><p>'+X(c.i)+'</p>'+(s==='p'?'<span class="aone ok">'+X(SHORTC[c.c]||c.c)+': '+ST[s][0].toLowerCase()+'</span>':'')+'</div>'};
  const bad=CK.filter(c=>!SKIP.test(c.c)&&/^[FN]/.test(c.st||'')).sort((a,b)=>(/^F/.test(a.st)?0:1)-(/^F/.test(b.st)?0:1)),okc=CK.filter(c=>!SKIP.test(c.c)&&/^P/.test(c.st||''));
  const np=CK.filter(c=>/^P/.test(c.st||'')).length,nu=CK.filter(c=>stName(c.st)==='u').length,strs=INS.filter(x=>x.id.startsWith('str-'));
  let ch4='';
  if(bad.length)holdS=stSec('st-hold-1','What holds you back','You pass '+np+' of '+CK.length+(nu?' ('+nu+' not scored)':'')+'. <em>'+(bad.length===1?'One thing to fix.':'These '+bad.length+' are holding you back, worst first.')+'</em>','<span id="st-h2h" class="stanc"></span><span id="st-trust" class="stanc"></span><div class="sthg">'+bad.map(card).join('')+'</div>'+allT+
   stSo('AI cross-checks these '+CK.length+' places before it names anyone. With '+bad.length+' of them coming up short, it can\'t confirm you, so it names someone it can.')+
-  stHelp('One team fixes all '+bad.length+', in the order that moves AI fastest. Each card shows the month it\'s done; the plan below lays out the whole first eight months.',(()=>{const m1=bad.filter(c=>FIXM[c.c]===1).map(c=>SHORTC[c.c]||c.c);return m1.length?'Month 1 covers '+m1.slice(0,4).join(', ').toLowerCase()+(m1.length>4?' and more':'')+', the fixes AI notices first.':''})()));
+  '<a class="stbridge" href="#st-hold" data-stgo="st-hold"><span>'+(bad.length===1?'That one':'These '+bad.length)+' usually take'+(bad.length===1?'s':'')+' a separate vendor each.</span><b>We fix them as one plan: the Blueprint</b><i aria-hidden="true"></i></a>');
  if(okc.length||strs.length)ch4+=stSec('st-good','What\'s working',strs.length?strs[0].h:'You already pass '+okc.length+(okc.length===1?' check':' checks')+'. <em>'+(okc.length===1?'This counts':'These count')+' in your favor.</em>',
   (strs.length?'<div class="stwins">'+strs.slice(0,3).map(x=>'<div><b>'+x.big+'</b><span>'+X(x.lab)+'</span><small>'+x.p+'</small></div>').join('')+'</div>':'')+(okc.length?'<div class="sthg ok'+(okc.length===1?' one':'')+'">'+okc.map(card).join('')+'</div>':''));
 
@@ -3638,12 +3644,12 @@ function vStory(){STCH=[];const A=stData(),{E,town,svc,noun,nn,rows,ri,rival,ti}
   '<div class="stend"><div><span class="k">One '+X(svc)+' per area</span><b>The '+X(town)+' spot is open.</b><p>In AI answers by day 90, or billing stops and we keep working until you do.</p></div><button type="button" class="btn2" data-ckx="open">Get started →</button></div>');
  const notes=NOTES.length?'<details class="stnotes"><summary>How we measured</summary><ul>'+NOTES.map(n=>'<li>'+X(n)+'</li>').join('')+'</ul></details>':'';
 
- const act1=stChap('st-answer',1,'Where you stand','What happens today when your '+noun+'s ask AI.')+ch1+(trafBad?trafS:'');
+ const act1=stChap('st-answer',1,'Where you stand','How AI picks a business, and what happens today when your '+noun+'s ask.')+stHow(A,T)+ch1+(trafBad?trafS:'');
  const mapS=stLocalSecs(A,L,INS,'map'),calS=stLocalSecs(A,L,INS,'cal'),loc=mapS+calS;
  const act2=(loc||ch2||packS||(!trafBad&&trafS))?stChap('st-market',2,'Your local market','Who wins '+X(town)+' today, what people there search for, and when. Each part ends with what it means and what we do about it.')+mapS+(mapS?'':packS)+(trafBad?'':trafS)+ch2+calS:'';
- const act3=stChap('st-why',3,'Why AI is overlooking you','AI doesn\'t rank websites. It looks for proof.')+stHow(A,T)+ch3+holdS;
- const act4=stChap('st-hold',4,'The fix: our 11-spoke Blueprint','One plan that fixes every place AI checks. Usually that takes 9 different vendors.')+
-   stSec('st-blue','The Blueprint','Eleven spokes, one plan. <em>Here\'s where each one stands today.</em>',stBlue(A)+stSrc('Each color is that check\'s status in this audit. Tap a spoke for what we found and what we do. Every item waits for your approval.'))+ch4;
+ const act3=stChap('st-why',3,'Why AI is overlooking you','The places AI checks where you come up short.')+ch3+holdS;
+ const act4=stChap('st-hold',4,'The fix: our 11-spoke Blueprint','One plan, one team, every place AI checks.')+
+   stSec('st-blue','The Blueprint','Eleven spokes, one plan. <em>Switch to see where each one stands today.</em>',stBlue(A)+stSrc('Each color is that check\'s status in this audit. Tap a spoke for what we found and what we do. Every item waits for your approval.'))+ch4;
  const act5=stChap('st-now',5,'Why now','What keeps getting worse while you wait.')+stSec('st-why-now','The clock','Waiting isn\'t free. <em>Every month, the gap gets wider.</em>',stNow(A,INS,L));
  const act6=stSec('st-cost','One team instead of nine','Nine vendors\' work. <em>One price.</em>',stCost(A,L));
  const rev=A.local&&price!=null&&A.lost>0?Math.round(A.lost*A.val):null;
@@ -3712,7 +3718,9 @@ function stWire(){stHero();const rv=[...STAGE.querySelectorAll('.story .rv')].fi
   bp.querySelectorAll('.bn,li[data-k]').forEach(e=>{e.addEventListener('click',()=>pick(e.dataset.k));e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(e.dataset.k)}})});
   const first=CK.findIndex(c=>/^F/.test(c.st||'')),f2=first>=0?first:CK.findIndex(c=>/^N/.test(c.st||''));pick(String(Math.max(0,f2)));
   /* starts in brand blue, then each spoke turns to today's status, one after another, once it's on screen */
-  const show=()=>{if(bp.dataset.mode!=='pre')return;bp.querySelectorAll('.bn,.bg li').forEach((g,i)=>g.style.setProperty('--d2',(i%CK.length*.16).toFixed(2)+'s'));bp.dataset.mode='now'};
+  const setM=(m,slow)=>{bp.querySelectorAll('.bn,.bg li').forEach((g,i)=>g.style.setProperty('--d2',slow?(i%CK.length*.16).toFixed(2)+'s':(i%CK.length*.04).toFixed(2)+'s'));bp.dataset.mode=m;bp.querySelectorAll('[data-bm]').forEach(b=>{b.classList.toggle('on',b.dataset.bm===m);b.setAttribute('aria-pressed',b.dataset.bm===m)})};
+  bp.querySelectorAll('[data-bm]').forEach(b=>b.addEventListener('click',()=>{bp.dataset.touched=1;setM(b.dataset.bm)}));
+  const show=()=>{if(bp.dataset.mode!=='pre'||bp.dataset.touched)return;setM('now',1)};
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))show();
   else{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();setTimeout(show,700)}},{threshold:.45});io.observe(bp.querySelector('.bw')||bp)}});
  STAGE.querySelectorAll('.stfind,.steng,.stbars,.sth2,.sthg,.stwins,.stkpis,.stdem,.sttab,.stph,.stnext,.steq,.stfaces,.sttl,.stscore,.sta').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--dl',(i*.08).toFixed(2)+'s')));
