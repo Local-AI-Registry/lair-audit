@@ -43,7 +43,7 @@ for k, n in enumerate(n for n in PICK if n in VO and VO[n].get('f')):
         ext = 'jpg' if m.group(1) == 'jpeg' else m.group(1)
         open(os.path.join(os.path.dirname(os.path.abspath(out)), 'faces', '%d.%s' % (k, ext)), 'wb').write(base64.b64decode(m.group(2)))
         f = 'faces/%d.%s' % (k, ext)
-    FACES.append({'n': n, 'f': f})
+    FACES.append({'n': n, 'f': f, 'r': VO[n].get('r', '')})
 PRESS = []
 for a in json.load(open(D + 'art.json')):
     m = re.sub(r'<[^>]+>', '', a['m']).strip()
