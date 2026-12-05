@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Claim your AI territory | Local AI Registry</title>
+<meta name="description" content="Get your business recommended by AI. One business per category per territory.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 10 L92 86 L64 86 L50 58 L36 86 L8 86 Z' fill='%231F4FE0'/%3E%3Cpath d='M50 10 L61 30 L39 30 Z' fill='%23FF5A3C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<style>
+/* Territory marketplace. The map is the product, the guarantee is the trust, the territory is the conversion.
+   Warm white ground, black type, inventory colors only: green available, charcoal reserved, amber pending. */
+:root{color-scheme:light;--bg:#FAF8F3;--card:#fff;--ink:#0B1A2E;--body:#33404F;--muted:#6E7887;--rule:rgba(11,26,46,.1);--soft:#F2EFE8;
+--av:#17804F;--av-t:#E5F3EC;--rs:#3B4048;--rs-t:#E6E7E9;--pd:#C98316;--pd-t:#FBF0DC;--blue:#1F4FE0;--coral:#FF5A3C;
+--fu:"Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;--fb:"Hanken Grotesk",system-ui,sans-serif;--sh:0 1px 2px rgba(11,26,46,.05),0 12px 32px rgba(11,26,46,.10)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--fb);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-weight:400;line-height:1.08;text-wrap:balance}
+.nw{white-space:nowrap}.num{font-variant-numeric:tabular-nums}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #B3C3F5;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{position:fixed;inset:0;display:grid;grid-template-rows:auto auto 1fr}
+.nav{display:flex;align-items:center;gap:20px;height:60px;padding:0 24px;border-bottom:1px solid var(--rule);background:var(--bg)}
+.logo{display:flex;align-items:center;gap:9px;font:800 17px/1 var(--fu);color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo svg{width:24px;height:24px}
+.proto{font:700 11px/1 var(--fu);color:var(--pd);background:var(--pd-t);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.links{margin-left:auto;display:flex;align-items:center;gap:4px}
+.links button{border:0;background:none;padding:10px 12px;border-radius:10px;font-weight:600;color:var(--body);cursor:pointer;white-space:nowrap}
+.links button:hover{background:var(--soft)}
+.links .in{background:var(--ink);color:#fff;padding:10px 16px}
+.links .in:hover{background:#1c2b40}
+.mine{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:var(--av);color:#fff;font:700 11px var(--fu);margin-left:6px;padding:0 5px}
+
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:18px 24px 16px;border-bottom:1px solid var(--rule)}
+.top h1{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.01em}
+.top h1 span{color:#8C94A3}
+.sub{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:8px;color:var(--body)}
+.sub b{font-weight:700;color:var(--ink)}
+.eng{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.eng span{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600;font-size:13px;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px 10px 4px 5px}
+.eng i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 10px/1 var(--fu);font-style:normal}
+.find{display:flex;align-items:stretch;background:#fff;border:1px solid var(--rule);border-radius:16px;box-shadow:var(--sh);padding:6px;gap:6px}
+.find label{display:flex;flex-direction:column;justify-content:center;padding:4px 12px;border-radius:11px;cursor:text;min-width:0}
+.find label:hover{background:var(--soft)}
+.find small{font:700 11px/1.2 var(--fu);color:var(--muted)}
+.find input,.find select{border:0;background:none;padding:2px 0 0;font-weight:600;font-size:15px;outline:none;min-width:0}
+.find input{width:170px}
+.find select{width:200px;cursor:pointer;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236E7887' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") right 2px center no-repeat;padding-right:18px}
+.find .sep{width:1px;background:var(--rule);margin:8px 0}
+.find button{border:0;border-radius:11px;background:var(--ink);color:#fff;font:700 14px var(--fu);padding:0 18px;cursor:pointer;white-space:nowrap}
+.find button:hover{background:#1c2b40}
+.locnote{font-size:12px;color:var(--muted);margin-top:6px;text-align:right}
+.locnote button{border:0;background:none;color:var(--blue);font-weight:600;cursor:pointer;padding:0;font-size:12px}
+</style>
+<div class="app">
+<header class="nav">
+  <a class="logo" href="https://localairegistry.com"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10 L92 86 L64 86 L50 58 L36 86 L8 86 Z" fill="#1F4FE0"/><path d="M50 10 L61 30 L39 30 Z" fill="#FF5A3C"/></svg>Local AI Registry</a>
+  <span class="proto" title="Territory status, demand and activity on this page are demonstration data">Prototype · demo data</span>
+  <nav class="links">
+    <button id="nHow">How it works</button>
+    <button id="nMine">My territories<span class="mine" id="mineN" hidden>0</span></button>
+    <button class="in" id="nIn">Sign in</button>
+  </nav>
+</header>
+
+<section class="top">
+  <div>
+    <h1><span class="nw">Claim your territory</span> <span class="nw" style="color:var(--ink)">in AI answers.</span></h1>
+    <div class="sub">
+      <span>Get your business recommended by AI. <b class="nw">Guaranteed, or your money back.</b></span>
+      <span class="eng" aria-label="AI assistants we optimize for">
+        <span><i style="background:#0B1A2E">C</i>ChatGPT</span><span><i style="background:#1F4FE0">G</i>Gemini</span><span><i style="background:#17804F">P</i>Perplexity</span>
+      </span>
+    </div>
+  </div>
+  <div>
+    <form class="find" id="ff">
+      <label><small>Location</small><input id="loc" autocomplete="off" placeholder="City or ZIP" aria-label="City or ZIP"></label>
+      <span class="sep"></span>
+      <label><small>Business category</small><select id="cat" aria-label="Business category"></select></label>
+      <button>Search territories</button>
+    </form>
+    <div class="locnote" id="ln">Finding your area…</div>
+  </div>
+</section>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,65fr) minmax(360px,35fr);min-height:0}
+.mapw{position:relative;min-height:0}
+#map{position:absolute;inset:0;background:#EEF0EC}
+.inv{position:absolute;left:16px;top:16px;background:#fff;border-radius:16px;box-shadow:var(--sh);padding:14px 16px;z-index:2;display:flex;flex-direction:column;gap:10px;min-width:230px}
+.inv h3{font:700 13px var(--fu);display:flex;justify-content:space-between;gap:12px}
+.inv h3 span{color:var(--muted);font-weight:600}
+.invr{display:grid;grid-template-columns:repeat(3,auto);gap:16px}
+.invr div{display:flex;flex-direction:column}
+.invr b{font:800 24px/1 var(--fu)}
+.invr span{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:4px;white-space:nowrap}
+.invr i{width:10px;height:10px;border-radius:3px}
+.inv .bar{display:flex;height:6px;border-radius:3px;overflow:hidden;gap:2px}
+.inv .bar span{transition:flex .5s}
+.feed{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:16px;box-shadow:var(--sh);padding:12px 14px;z-index:2;width:300px;max-width:calc(100% - 32px)}
+.feed h3{font:700 12px var(--fu);color:var(--muted);margin-bottom:8px}
+.feed ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:13px}
+.feed li{display:flex;gap:8px;align-items:baseline}
+.feed li i{width:8px;height:8px;border-radius:2px;flex:none;transform:translateY(1px)}
+.feed li small{margin-left:auto;color:var(--muted);white-space:nowrap}
+.tag{display:inline-block;font:700 10px/1 var(--fu);color:var(--pd);background:var(--pd-t);border-radius:999px;padding:4px 7px;vertical-align:1px}
+.mload{position:absolute;inset:0;display:grid;place-items:center;z-index:3;pointer-events:none}
+.mload div{background:#fff;border-radius:999px;box-shadow:var(--sh);padding:11px 18px;font-weight:600;display:flex;gap:10px;align-items:center}
+.mload i{width:14px;height:14px;border-radius:50%;border:2px solid #cfd5dd;border-top-color:var(--ink);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.maplibregl-ctrl-group{border-radius:12px!important;box-shadow:var(--sh)!important}
+.maplibregl-popup-content{border-radius:10px;padding:8px 11px;font:600 13px var(--fb);box-shadow:var(--sh)}
+</style>
+<main class="main">
+  <div class="mapw">
+    <div id="map" role="application" aria-label="Territory map"></div>
+    <div class="inv" id="inv" hidden>
+      <h3><span style="color:var(--ink)" id="invT">Territories nearby</span><span class="tag">Demo</span></h3>
+      <div class="invr" id="invR"></div>
+      <div class="bar" id="invB"></div>
+    </div>
+    <div class="feed" id="feed" hidden><h3>Recent territory activity <span class="tag">Demo</span></h3><ul id="feedL"></ul></div>
+    <div class="mload" id="ml"><div><i></i><span id="mlt">Loading territories</span></div></div>
+  </div>
+
+<style>
+.panel{border-left:1px solid var(--rule);background:var(--card);display:flex;flex-direction:column;min-height:0;position:relative}
+.pin{overflow-y:auto;padding:24px 26px 20px;display:flex;flex-direction:column;gap:22px;flex:1}
+.grab{display:none}
+.thead{display:flex;flex-direction:column;gap:6px}
+.status{display:inline-flex;align-items:center;gap:7px;font:700 13px var(--fu);border-radius:999px;padding:6px 11px;align-self:flex-start}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st-av{color:var(--av);background:var(--av-t)}.st-rs{color:var(--rs);background:var(--rs-t)}.st-pd{color:var(--pd);background:var(--pd-t)}
+.thead h2{font-size:34px;letter-spacing:-.015em;margin-top:4px}
+.thead .meta{color:var(--muted);font-size:14px}
+.thead .meta b{color:var(--ink);font-weight:600}
+.blk h3{font:700 13px var(--fu);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.qs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.qs li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--soft);font-weight:500}
+.qs li svg{flex:none;width:16px;height:16px;margin-top:2px;color:var(--muted)}
+.qs li.more{background:none;color:var(--muted);padding:2px 12px;font-weight:400}
+.fine{font-size:12px;color:var(--muted);line-height:1.45;margin:8px 0 0}
+.opp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opp div{border:1px solid var(--rule);border-radius:12px;padding:11px 12px}
+.opp b{display:block;font:800 22px/1.1 var(--fu);white-space:nowrap}
+.opp span{display:block;font-size:12px;color:var(--muted);line-height:1.3;margin-top:3px}
+.excl{border-radius:16px;background:var(--soft);padding:16px}
+.excl strong{display:block;font:700 18px/1.25 var(--fu);margin-bottom:6px}
+.excl p{margin:0;color:var(--body);font-size:14px}
+.cta{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--rule);padding:14px 26px 16px;display:flex;flex-direction:column;gap:10px}
+.ctar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:stretch}
+.claim{border:0;border-radius:14px;background:var(--av);color:#fff;font:800 17px var(--fu);padding:15px 18px;cursor:pointer;transition:transform .15s,background .15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.claim:hover{background:#126A41}
+.claim:active{transform:scale(.99)}
+.claim:disabled{background:var(--rs-t);color:var(--rs);cursor:default}
+.guar{display:flex;align-items:center;gap:9px;border:1.5px solid var(--ink);border-radius:14px;padding:8px 12px;max-width:190px}
+.guar svg{flex:none;width:26px;height:26px}
+.guar b{display:block;font:800 13px/1.15 var(--fu)}
+.guar span{display:block;font-size:11px;line-height:1.25;color:var(--body)}
+.sec{border:0;background:none;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:2px 0;align-self:center;font-size:14px}
+.empty{color:var(--muted);text-align:center;padding:40px 10px}
+</style>
+  <aside class="panel" id="panel" aria-live="polite">
+    <div class="grab" id="grab"><i></i></div>
+    <div class="pin" id="pin"><div class="empty">Pick a territory on the map.</div></div>
+    <div class="cta" id="cta" hidden>
+      <div class="ctar">
+        <button class="claim" id="claimB">Claim</button>
+        <div class="guar"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3 27 7v8c0 7-4.7 12-11 14C9.7 27 5 22 5 15V7l11-4Z" fill="#0B1A2E"/><path d="m11 16 3.5 3.5L21.5 12" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>90-day guarantee</b><span>AI recommends you, or your money back.</span></div></div>
+      </div>
+      <button class="sec" id="visB">Check my business's current AI visibility</button>
+    </div>
+  </aside>
+</main>
+</div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(11,26,46,.42);z-index:20;display:grid;place-items:center;padding:20px;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.dlg{width:min(560px,100%);max-height:min(760px,calc(100dvh - 40px));background:#fff;border-radius:22px;box-shadow:0 30px 80px rgba(11,26,46,.3);display:flex;flex-direction:column;overflow:hidden;animation:rise .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{transform:translateY(12px);opacity:0}}
+.dh{display:flex;align-items:center;gap:12px;padding:18px 22px;border-bottom:1px solid var(--rule)}
+.dh b{font:800 16px var(--fu)}
+.dh small{color:var(--muted);display:block;font-size:13px}
+.x{margin-left:auto;border:0;background:var(--soft);width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:18px;line-height:1}
+.steps{display:flex;gap:4px;padding:12px 22px 0}
+.steps i{flex:1;height:4px;border-radius:2px;background:var(--soft);transition:background .3s}
+.steps i.on{background:var(--av)}
+.db{padding:20px 22px;overflow-y:auto;display:flex;flex-direction:column;gap:16px;flex:1}
+.db h3{font-size:24px}
+.db p{margin:0;color:var(--body)}
+.df{padding:14px 22px 18px;border-top:1px solid var(--rule);display:flex;gap:10px;justify-content:flex-end;align-items:center}
+.btn{border:0;border-radius:12px;padding:12px 18px;font:700 14px var(--fu);cursor:pointer;background:var(--ink);color:#fff;white-space:nowrap}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.btn.go{background:var(--av)}
+.btn:disabled{opacity:.4;cursor:default}
+.field{position:relative}
+.inp{width:100%;height:50px;border:1px solid var(--rule);border-radius:12px;background:var(--bg);padding:0 14px;font-size:16px;outline:none}
+.inp:focus{border-color:var(--ink);background:#fff}
+.sug{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.sug button{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 12px;border-radius:10px;cursor:pointer}
+.sug button:hover,.sug button:focus-visible{background:var(--soft)}
+.sug b{display:block;font-weight:600}
+.sug small{color:var(--muted)}
+.bz{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--soft)}
+.bz .pinx{flex:none;width:40px;height:40px;border-radius:10px;background:var(--ink);display:grid;place-items:center;color:#fff}
+.bz b{display:block}
+.bz small{color:var(--muted);display:block}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.row span:first-child{color:var(--muted)}
+.row b{text-align:right}
+.ok{color:var(--av)}.warn{color:var(--pd)}
+.comp{list-style:none;margin:0;padding:0}
+.comp li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.comp li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.comp li small{color:var(--muted);white-space:nowrap}
+.terms{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.terms li{display:flex;gap:10px;font-size:14px;color:var(--body)}
+.terms li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:var(--av-t) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='8'%3E%3Cpath d='m1 4 3 3 5-6' stroke='%2317804F' stroke-width='1.8' fill='none'/%3E%3C/svg%3E") center no-repeat;margin-top:1px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--av);flex:none;margin:0}
+.timer{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:var(--av-t)}
+.timer b{font:800 30px/1 var(--fu);color:var(--av)}
+.timer span{font-size:13px;color:var(--body)}
+.note{font-size:12px;color:var(--muted)}
+.mt{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mt li{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--rule);border-radius:12px}
+.mt li div{flex:1}
+.mt li b{display:block}
+.mt li small{color:var(--muted)}
+.how{counter-reset:h;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.how li{counter-increment:h;display:grid;grid-template-columns:34px 1fr;gap:12px}
+.how li::before{content:counter(h);width:34px;height:34px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font:800 15px var(--fu)}
+.how b{display:block}
+.how span{color:var(--body);font-size:14px}
+
+@media(max-width:900px){
+  .app{position:static;display:block}
+  body{overflow:auto}
+  .nav{padding:0 14px;height:54px;position:sticky;top:0;z-index:6}
+  .links button:not(.in){display:none}
+  .proto{display:none}
+  .top{grid-template-columns:1fr;padding:14px 14px 12px;gap:12px}
+  .top h1{font-size:26px}
+  .eng{display:none}
+  .find{flex-wrap:wrap}
+  .find label{flex:1 1 40%}
+  .find input,.find select{width:100%}
+  .find .sep{display:none}
+  .find button{flex:1 1 100%;height:44px}
+  .locnote{text-align:left}
+  .main{display:block}
+  .mapw{height:62vh;min-height:380px}
+  .inv{left:10px;top:10px;padding:10px 12px;min-width:0}
+  .invr b{font-size:19px}
+  .feed{display:none}
+  .panel{border-left:0;border-radius:22px 22px 0 0;margin-top:-22px;position:relative;z-index:4;box-shadow:0 -8px 24px rgba(11,26,46,.08)}
+  .grab{display:flex;justify-content:center;padding:10px 0 0}
+  .grab i{width:40px;height:5px;border-radius:3px;background:#D5D9DF}
+  .pin{overflow:visible;padding:14px 18px 20px}
+  .thead h2{font-size:28px}
+  .cta{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px 14px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(11,26,46,.08)}
+  .guar{max-width:150px;padding:6px 10px}
+  .guar span{display:none}
+  .sec{display:none}
+  .panel{padding-bottom:110px}
+  .ov{padding:0;place-items:end stretch}
+  .dlg{width:100%;max-height:92dvh;border-radius:22px 22px 0 0}
+}
+</style>
+<div id="ov" class="ov" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dT" id="dlg"></div></div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+{
+/* ================= CONFIG ================= */
+const GUARANTEE={short:'90-day guarantee',line:'AI recommends you, or your money back.',full:'If AI assistants do not recommend your business within 90 days, you get your money back.'};
+const GKEY='AIzaSyAM_oWtpPy_P8I__Os1wxe9Koyd2Ma30k4';  // same browser key the audit site already uses
+const AUDIT_URL='https://audit.localairegistry.com/home/look-up/';
+const FALLBACK={city:'Irvine',state:'CA',lat:33.6846,lng:-117.8265};
+const TIGER='https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/';
+const CATS=[
+ {id:'medspa',name:'Medspa & Aesthetics',q:['Best medspa in {c}','Best Botox provider in {c}','Best lip filler in {c}','Best skin rejuvenation clinic in {c}'],g:'med spa'},
+ {id:'plastic',name:'Plastic Surgery',q:['Best plastic surgeon in {c}','Best rhinoplasty surgeon in {c}','Best breast augmentation in {c}','Best facelift surgeon in {c}'],g:'plastic surgeon'},
+ {id:'derm',name:'Dermatology',q:['Best dermatologist in {c}','Best acne treatment in {c}','Best skin cancer screening in {c}','Best cosmetic dermatologist in {c}'],g:'dermatologist'},
+ {id:'dental',name:'Dentistry',q:['Best dentist in {c}','Best cosmetic dentist in {c}','Best Invisalign provider in {c}','Best emergency dentist in {c}'],g:'dentist'},
+ {id:'eye',name:'Eye Care & LASIK',q:['Best LASIK surgeon in {c}','Best eye doctor in {c}','Best cataract surgeon in {c}','Best optometrist in {c}'],g:'eye doctor'},
+ {id:'cannabis',name:'Cannabis Dispensary',q:['Best dispensary in {c}','Best dispensary deals in {c}','Dispensary open late in {c}','Best edibles in {c}'],g:'cannabis dispensary'},
+ {id:'home',name:'Home Services',q:['Best plumber in {c}','Best HVAC company in {c}','Best roofer in {c}','Best electrician in {c}'],g:'plumber'},
+ {id:'legal',name:'Law Firms',q:['Best personal injury lawyer in {c}','Best divorce attorney in {c}','Best estate planning lawyer in {c}','Best criminal defense lawyer in {c}'],g:'lawyer'},
+];
+
+/* ================= DATA SOURCE =================
+   Production: replace demo() with the reservation API. Expected shapes:
+   GET /territories?bbox=w,s,e,n&category=medspa ->
+     [{id:"0636770", status:"available"|"reserved"|"pending", hold_expires_at:null|ISO, reserved_at:null|ISO}]
+   GET /territories/{id}/opportunity?category=medspa ->
+     {monthly_demand:int, intent_pct:int, competitors:int, competitors_in_ai:int, sample_size:int}
+   GET /activity?bbox=...&category=... -> [{territory_id, name, event:"reserved"|"hold", at:ISO}]
+   Availability only ever comes from the reservation database, never from the visitor's location. */
+const Data={
+  async inventory(ts,cat){return ts.map(t=>{const h=hash(t.id+cat);return{id:t.id,status:h%100<14?'reserved':h%100<21?'pending':'available'}})},
+  async opportunity(t,cat){const h=hash(t.id+'|'+cat),sz=Math.max(1,Math.sqrt(t.area/1e6));return{monthly_demand:Math.round((180+h%900)*sz/3)*10,intent_pct:38+h%27,competitors:6+Math.round(sz*1.6+h%9),competitors_in_ai:1+h%3}},
+  async activity(ts,inv,cat){const r=inv.filter(x=>x.status!=='available').slice(0,4);const nm=Object.fromEntries(ts.map(t=>[t.id,t.name]));return r.map((x,i)=>({name:nm[x.id],event:x.status==='reserved'?'reserved':'hold',ago:(hash(x.id)%20)+2+i*3}))},
+};
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+
+/* ================= STATE ================= */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US');
+let here=null,cat=CATS[0].id,T=[],INV={},sel=null,mine=[];
+try{mine=JSON.parse(localStorage.getItem('lair-holds')||'[]').filter(h=>new Date(h.exp)>Date.now())}catch(e){}
+$('cat').innerHTML=CATS.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join('');
+const C=()=>CATS.find(c=>c.id===cat);
+
+/* ================= MAP ================= */
+const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/positron',center:[FALLBACK.lng,FALLBACK.lat],zoom:9.5,attributionControl:{compact:true},dragRotate:false,pitchWithRotate:false});
+map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+map.touchZoomRotate.disableRotation();
+let ready=false;const q0=[];const onReady=f=>ready?f():q0.push(f);
+map.on('load',()=>{
+  for(const l of map.getStyle().layers){try{
+    if(l.type==='background')map.setPaintProperty(l.id,'background-color','#F4F2EC');
+    else if(l.type==='fill'&&/water/.test(l.id))map.setPaintProperty(l.id,'fill-color','#DCE5F2');
+    else if(l.type==='fill'&&/park|wood|grass|landcover/.test(l.id))map.setPaintProperty(l.id,'fill-color','#E9ECE2');
+    else if(l.type==='symbol'&&/place|label/.test(l.id)&&!/road|water/.test(l.id))map.setPaintProperty(l.id,'text-opacity',.55);
+  }catch(e){}}
+  map.addSource('t',{type:'geojson',data:fc([]),promoteId:'id'});
+  const col=['match',['get','st'],'reserved','#3B4048','pending','#C98316','#17804F'];
+  map.addLayer({id:'t-fill',type:'fill',source:'t',paint:{'fill-color':col,'fill-opacity':['case',['boolean',['feature-state','sel'],false],['match',['get','st'],'reserved',.62,.42],['boolean',['feature-state','hov'],false],['match',['get','st'],'reserved',.55,.28],['match',['get','st'],'reserved',.48,'pending',.22,.13]]}});
+  map.addLayer({id:'t-line',type:'line',source:'t',paint:{'line-color':col,'line-width':['case',['boolean',['feature-state','sel'],false],3.5,1.3],'line-opacity':.9}});
+  map.addLayer({id:'t-sel',type:'line',source:'t',filter:['==',['get','id'],''],paint:{'line-color':'#0B1A2E','line-width':2,'line-dasharray':[1,1.4]}});
+  map.addSource('tl',{type:'geojson',data:fc([])});
+  map.addLayer({id:'t-lab',type:'symbol',source:'tl',layout:{'text-field':['get','name'],'text-font':['Noto Sans Bold'],'text-size':['interpolate',['linear'],['zoom'],8,10,12,14],'text-max-width':8,'text-allow-overlap':false},paint:{'text-color':['match',['get','st'],'reserved','#2a2e34','pending','#8a5a0e','#0f5c38'],'text-halo-color':'rgba(255,255,255,.9)','text-halo-width':1.6}});
+  let hov=null;const pop=new maplibregl.Popup({closeButton:false,closeOnClick:false,offset:8});
+  map.on('mousemove','t-fill',e=>{const f=e.features[0];if(hov!==f.id){hov!=null&&map.setFeatureState({source:'t',id:hov},{hov:false});hov=f.id;map.setFeatureState({source:'t',id:hov},{hov:true})}map.getCanvas().style.cursor='pointer';pop.setLngLat(e.lngLat).setHTML(`${esc(f.properties.name)} · <span style="color:${f.properties.st==='reserved'?'#3B4048':f.properties.st==='pending'?'#C98316':'#17804F'}">${label(f.properties.st)}</span>`).addTo(map)});
+  map.on('mouseleave','t-fill',()=>{hov!=null&&map.setFeatureState({source:'t',id:hov},{hov:false});hov=null;map.getCanvas().style.cursor='';pop.remove()});
+  map.on('click','t-fill',e=>select(e.features[0].properties.id,true));
+  let mt;map.on('moveend',()=>{clearTimeout(mt);mt=setTimeout(()=>{if(here&&map.getZoom()>8.3)loadArea(map.getCenter(),false)},400)});
+  ready=true;q0.splice(0).forEach(f=>f());
+});
+const fc=f=>({type:'FeatureCollection',features:f});
+const label=s=>s==='reserved'?'Reserved':s==='pending'?'Reservation pending':'Available';
+
+/* ================= TERRITORIES (US Census places and ZIP areas) ================= */
+const seen=new Set();let loading=0,BIGS=[];
+async function tiger(svc,layer,bb,fields){
+  const u=`${TIGER}${svc}/MapServer/${layer}/query?where=1%3D1&geometry=${bb.join(',')}&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=${fields}&returnGeometry=true&outSR=4326&maxAllowableOffset=0.0012&geometryPrecision=5&f=geojson`;
+  const r=await fetch(u);if(!r.ok)throw new Error('census '+r.status);const j=await r.json();if(j.error)throw new Error(j.error.message);return j.features||[];
+}
+async function loadArea(c,first){
+  const z=first?null:map.getZoom();
+  const big=BIGS.find(t=>inside([c.lng,c.lat],t.geom));
+  const zip=first?null:(z>11.2||big);
+  const w=zip?.09:.28,h=zip?.07:.2,bb=[c.lng-w,c.lat-h,c.lng+w,c.lat+h];
+  const key=(zip?'z':'p')+bb.map(v=>v.toFixed(1)).join(',');if(seen.has(key))return;seen.add(key);
+  loading++;$('ml').hidden=false;
+  try{
+    let feats=[];
+    if(!zip){
+      const [a,b]=await Promise.all([tiger('Places_CouSub_ConCity_SubMCD',4,bb,'GEOID,BASENAME,AREALAND,STATE'),tiger('Places_CouSub_ConCity_SubMCD',5,bb,'GEOID,BASENAME,AREALAND,STATE')]);
+      feats=[...a,...b].filter(f=>f.properties.AREALAND>1.5e6).map(f=>({id:'p'+f.properties.GEOID,name:f.properties.BASENAME,st2:ST[f.properties.STATE]||'',area:f.properties.AREALAND,geom:f.geometry,kind:'city',big:f.properties.AREALAND>4.2e8}));
+    }
+    const bigs=feats.filter(t=>t.big);bigs.forEach(b=>{if(!BIGS.some(x=>x.id===b.id))BIGS.push(b)});
+    if(zip||bigs.length){
+      const zb=zip?bb:bigBB(bigs,c);
+      const zs=await tiger('PUMA_TAD_TAZ_UGA_ZCTA',1,zb,'GEOID,AREALAND');
+      const host=(t)=>{const p=centroid(t.geometry);return BIGS.find(x=>inside(p,x.geom))};
+      const zf=zs.filter(f=>f.properties.AREALAND>2e5).map(f=>{const hb=host(f);return hb?{id:'z'+f.properties.GEOID,name:'ZIP '+f.properties.GEOID,city:hb.name,st2:hb.st2,area:f.properties.AREALAND,geom:f.geometry,kind:'zip'}:null}).filter(Boolean);
+      feats=feats.filter(t=>!t.big).concat(zf);
+    }
+    const have=new Set(T.map(t=>t.id));
+    const add=feats.filter(t=>!have.has(t.id));
+    if(add.length){
+      const inv=await Data.inventory(add,cat);inv.forEach(x=>INV[x.id]=x);
+      T=T.concat(add);paint();
+    }
+  }catch(e){if(first)$('mlt').textContent='Could not load territory boundaries. Try again.';console.warn(e);loading--;return}
+  loading--;if(!loading)$('ml').hidden=true;
+}
+function bigBB(bigs,c){return[c.lng-.09,c.lat-.07,c.lng+.09,c.lat+.07]}
+function paint(){onReady(()=>{
+  const feats=T.map(t=>({type:'Feature',id:t.id,geometry:t.geom,properties:{id:t.id,name:t.kind==='zip'?t.name.replace('ZIP ',''):t.name,st:(INV[t.id]||{}).status||'available'}}));
+  map.getSource('t').setData(fc(feats));
+  map.getSource('tl').setData(fc(T.map(t=>({type:'Feature',geometry:{type:'Point',coordinates:centroid(t.geom)},properties:{name:t.kind==='zip'?t.name.replace('ZIP ',''):t.name,st:(INV[t.id]||{}).status}}))));
+  if(sel)map.setFeatureState({source:'t',id:sel},{sel:true});
+  stats();
+})}
+function stats(){
+  const b=map.getBounds(),vis=T.filter(t=>{const p=centroid(t.geom);return b.contains(p)});
+  const n={available:0,pending:0,reserved:0};vis.forEach(t=>n[(INV[t.id]||{}).status||'available']++);
+  $('inv').hidden=false;$('invT').textContent=`${C().name} territories in view`;
+  $('invR').innerHTML=[['available','Available','var(--av)'],['pending','Pending','var(--pd)'],['reserved','Reserved','var(--rs)']].map(([k,l,c])=>`<div><b class="num">${n[k]}</b><span><i style="background:${c}"></i>${l}</span></div>`).join('');
+  const tot=vis.length||1;$('invB').innerHTML=[['available','var(--av)'],['pending','var(--pd)'],['reserved','var(--rs)']].map(([k,c])=>`<span style="flex:${n[k]/tot};background:${c}"></span>`).join('');
+}
+map.on('moveend',()=>{if(T.length)stats()});
+
+/* geometry helpers */
+function ringsOf(g){return g.type==='Polygon'?[g.coordinates]:g.coordinates}
+function inside(p,g){return ringsOf(g).some(poly=>{let c=false;for(const ring of poly.slice(0,1)){for(let i=0,j=ring.length-1;i<ring.length;j=i++){const[xi,yi]=ring[i],[xj,yj]=ring[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c}}return c})}
+function centroid(g){let best=null,ba=0;for(const poly of ringsOf(g)){const r=poly[0];let a=0,x=0,y=0;for(let i=0,j=r.length-1;i<r.length;j=i++){const f=r[j][0]*r[i][1]-r[i][0]*r[j][1];a+=f;x+=(r[j][0]+r[i][0])*f;y+=(r[j][1]+r[i][1])*f}if(Math.abs(a)>ba){ba=Math.abs(a);best=[x/(3*a),y/(3*a)]}}return best||[0,0]}
+function bbox(g){let w=180,s=90,e=-180,n=-90;ringsOf(g).forEach(p=>p[0].forEach(([x,y])=>{w=Math.min(w,x);e=Math.max(e,x);s=Math.min(s,y);n=Math.max(n,y)}));return[[w,s],[e,n]]}
+const ST={'01':'AL','02':'AK','04':'AZ','05':'AR','06':'CA','08':'CO','09':'CT','10':'DE','11':'DC','12':'FL','13':'GA','15':'HI','16':'ID','17':'IL','18':'IN','19':'IA','20':'KS','21':'KY','22':'LA','23':'ME','24':'MD','25':'MA','26':'MI','27':'MN','28':'MS','29':'MO','30':'MT','31':'NE','32':'NV','33':'NH','34':'NJ','35':'NM','36':'NY','37':'NC','38':'ND','39':'OH','40':'OK','41':'OR','42':'PA','44':'RI','45':'SC','46':'SD','47':'TN','48':'TX','49':'UT','50':'VT','51':'VA','53':'WA','54':'WV','55':'WI','56':'WY'};
+const SN={AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
+
+/* ================= SELECT + PANEL ================= */
+async function select(id,user){
+  const t=T.find(x=>x.id===id);if(!t)return;
+  onReady(()=>{if(sel)map.setFeatureState({source:'t',id:sel},{sel:false});sel=id;map.setFeatureState({source:'t',id},{sel:true});map.setFilter('t-sel',['==',['get','id'],id])});
+  const st=(INV[id]||{}).status||'available',c=C(),place=t.kind==='zip'?`${t.name}, ${t.city}`:t.name;
+  const op=await Data.opportunity(t,cat);
+  const others=T.filter(x=>x.id!==id&&(INV[x.id]||{}).status==='available').length;
+  const held=mine.find(h=>h.id===id&&h.cat===cat);
+  const qPlace=t.kind==='zip'?t.city:t.name;
+  $('pin').innerHTML=`
+    <div class="thead">
+      <span class="status ${st==='reserved'?'st-rs':st==='pending'?'st-pd':'st-av'}">${held?'Held by you':st==='available'?'Available to claim':st==='reserved'?'Reserved':'Reservation pending'}</span>
+      <h2>${esc(place)}</h2>
+      <div class="meta">${esc(SN[t.st2]||t.st2)} · <b>${esc(c.name)}</b></div>
+    </div>
+    <div class="blk"><h3>Your AI territory includes</h3>
+      <ul class="qs">${c.q.map(x=>`<li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5" stroke-linecap="round"/></svg>${esc(x.replace('{c}',qPlace))}</li>`).join('')}<li class="more">+ other local questions people ask AI in this category</li></ul>
+      <p class="fine">Example questions we target. No one can own a single AI answer; we work to get you recommended for questions like these.</p>
+    </div>
+    <div class="blk"><h3>Local opportunity <span class="tag">Demo</span></h3>
+      <div class="opp">
+        <div><b class="num">${fmt(op.monthly_demand)}</b><span>monthly consumer searches</span></div>
+        <div><b class="num">${op.intent_pct}%</b><span>ready to book or buy</span></div>
+        <div><b class="num">${op.competitors}</b><span>competing businesses</span></div>
+        <div><b class="num">${op.competitors_in_ai} of ${op.competitors}</b><span>competitors named by AI today</span></div>
+        <div style="grid-column:1/-1"><b class="num">${others}</b><span>other ${esc(c.name.toLowerCase())} territories open on this map</span></div>
+      </div>
+    </div>
+    <div class="excl"><strong>One business. One category. One territory.</strong><p>While your exclusivity agreement is active, we will not take on another direct competitor in ${esc(c.name.toLowerCase())} in ${esc(place)}.</p></div>`;
+  $('cta').hidden=false;
+  const b=$('claimB');
+  if(held){b.disabled=false;b.textContent='View your hold';b.onclick=()=>openMine()}
+  else if(st==='available'){b.disabled=false;b.textContent='Claim '+(t.kind==='zip'?t.name:t.name);b.onclick=()=>claim(t)}
+  else{b.disabled=true;b.textContent=st==='reserved'?'Reserved by another business':'Reservation pending'}
+  $('pin').scrollTop=0;
+  if(user){const[[w,s],[e,n]]=bbox(t.geom);if(!map.getBounds().contains([(w+e)/2,(s+n)/2]))map.flyTo({center:[(w+e)/2,(s+n)/2],duration:700})}
+}
+$('visB').onclick=()=>window.open(AUDIT_URL,'_blank','noopener');
+
+/* ================= LOCATION ================= */
+async function detect(){
+  const tries=[
+    async()=>{const j=await fetch('https://ipapi.co/json/').then(r=>r.json());if(j.country_code!=='US'||!j.latitude)throw 0;return{city:j.city,state:j.region_code,zip:j.postal,lat:+j.latitude,lng:+j.longitude}},
+    async()=>{const j=await fetch('https://get.geojs.io/v1/ip/geo.json').then(r=>r.json());if(j.country_code!=='US')throw 0;return{city:j.city,state:'',lat:+j.latitude,lng:+j.longitude}},
+  ];
+  for(const f of tries){try{const v=await Promise.race([f(),new Promise((_,r)=>setTimeout(r,3500))]);if(v&&v.lat)return{...v,how:'ip'}}catch(e){}}
+  return{...FALLBACK,how:'fallback'};
+}
+async function geocode(q){
+  const j=await fetch('https://nominatim.openstreetmap.org/search?countrycodes=us&format=json&limit=1&addressdetails=1&q='+encodeURIComponent(q)).then(r=>r.json());
+  if(!j[0])throw new Error('not found');const a=j[0].address||{};
+  return{city:a.city||a.town||a.village||a.hamlet||q,state:(a['ISO3166-2-lvl4']||'').replace('US-',''),zip:a.postcode,lat:+j[0].lat,lng:+j[0].lon,how:'typed'};
+}
+async function go(loc){
+  here=loc;$('loc').value=loc.zip&&loc.how==='typed'&&/^\d{5}$/.test($('loc').value.trim())?loc.zip:[loc.city,loc.state].filter(Boolean).join(', ');
+  $('ln').innerHTML=loc.how==='ip'?`Showing territories near ${esc(loc.city)}, based on your approximate location. <button id="fix">Not right?</button>`:loc.how==='fallback'?`Showing ${esc(loc.city)}. <button id="fix">Change location</button>`:`Showing territories near ${esc(loc.city)}.`;
+  const fx=$('fix');if(fx)fx.onclick=()=>{$('loc').select();$('loc').focus()};
+  T=[];INV={};sel=null;BIGS=[];seen.clear();paint();
+  onReady(()=>map.jumpTo({center:[loc.lng,loc.lat],zoom:10.3}));
+  await loadArea({lng:loc.lng,lat:loc.lat},true);
+  if(BIGS.some(b=>inside([loc.lng,loc.lat],b.geom)))await loadArea({lng:loc.lng,lat:loc.lat},false);
+  const p=[loc.lng,loc.lat];
+  let t=T.find(x=>x.kind==='zip'&&inside(p,x.geom))||T.find(x=>inside(p,x.geom));
+  if(!t)t=T.slice().sort((a,b)=>d2(centroid(a.geom),p)-d2(centroid(b.geom),p))[0];
+  if(t){select(t.id,false);const[[w,s],[e,n]]=bbox(t.geom);onReady(()=>map.fitBounds([[w,s],[e,n]],{padding:innerWidth>900?{top:140,bottom:120,left:120,right:120}:40,maxZoom:12.2,duration:1200}))}
+  feed();
+}
+const d2=(a,b)=>(a[0]-b[0])**2+(a[1]-b[1])**2;
+async function feed(){
+  const items=await Data.activity(T,T.map(t=>INV[t.id]).filter(Boolean),cat);
+  $('feed').hidden=!items.length;
+  $('feedL').innerHTML=items.map(x=>`<li><i style="background:${x.event==='reserved'?'var(--rs)':'var(--pd)'}"></i><span>${esc(x.name)} ${x.event==='reserved'?'reserved':'put on hold'}</span><small>${x.ago}h ago</small></li>`).join('');
+}
+$('ff').addEventListener('submit',async e=>{
+  e.preventDefault();cat=$('cat').value;const v=$('loc').value.trim();
+  const same=here&&v===[here.city,here.state].filter(Boolean).join(', ');
+  if(same||!v){await recolor();return}
+  $('ln').textContent='Looking up '+v+'…';
+  try{await go(await geocode(v))}catch(err){$('ln').textContent='We could not find "'+v+'". Try a city and state, or a 5-digit ZIP.'}
+});
+$('cat').addEventListener('change',()=>{cat=$('cat').value;recolor()});
+async function recolor(){const inv=await Data.inventory(T,cat);INV={};inv.forEach(x=>INV[x.id]=x);paint();if(sel)select(sel,false);feed()}
+
+/* ================= DIALOGS ================= */
+const ov=$('ov'),dlg=$('dlg');
+function open(html){dlg.innerHTML=html;ov.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>{const f=dlg.querySelector('[data-focus]')||dlg.querySelector('button');f&&f.focus()},60)}
+function close(){ov.hidden=true;document.body.style.overflow='';clearInterval(tick)}
+ov.addEventListener('click',e=>{if(e.target===ov||e.target.closest('.x'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ov.hidden)close()});
+const head=(t,s)=>`<div class="dh"><div><b id="dT">${t}</b><small>${s||''}</small></div><button class="x" aria-label="Close">×</button></div>`;
+
+$('nHow').onclick=()=>open(head('How it works')+`<div class="db"><ol class="how">
+  <li><div><b>Find your territory</b><span>Every city or ZIP area is one territory per business category.</span></div></li>
+  <li><div><b>Claim it</b><span>We work with one business per category in each territory. Once it is yours, competitors cannot join for that territory.</span></div></li>
+  <li><div><b>We get AI to recommend you</b><span>We optimize how ChatGPT, Gemini, Perplexity and other assistants answer local questions in your category.</span></div></li>
+  <li><div><b>${GUARANTEE.short}</b><span>${GUARANTEE.full}</span></div></li></ol>
+  <p class="note">ChatGPT, Gemini and Perplexity are trademarks of their owners. Local AI Registry is independent and not affiliated with them.</p></div>`);
+$('nIn').onclick=()=>open(head('Sign in','Owners and team members')+`<div class="db"><p>Account sign-in is not part of this prototype yet. Holds you place here are kept in this browser so you can try the flow.</p></div><div class="df"><button class="btn ghost x">Close</button></div>`);
+$('nMine').onclick=()=>openMine();
+function saveMine(){try{localStorage.setItem('lair-holds',JSON.stringify(mine))}catch(e){}$('mineN').hidden=!mine.length;$('mineN').textContent=mine.length}
+let tick;
+function openMine(){
+  mine=mine.filter(h=>new Date(h.exp)>Date.now());saveMine();
+  open(head('My territories','Demo holds kept in this browser')+`<div class="db">${mine.length?`<ul class="mt">${mine.map(h=>`<li><div><b>${esc(h.name)}</b><small>${esc(h.catName)} · ${esc(h.biz)}</small></div><b class="num warn" data-exp="${h.exp}"></b></li>`).join('')}</ul>`:'<p>No territories yet. Pick an available one on the map and claim it.</p>'}</div>`);
+  const up=()=>dlg.querySelectorAll('[data-exp]').forEach(e=>e.textContent=left(e.dataset.exp));up();clearInterval(tick);tick=setInterval(up,1000);
+}
+const left=x=>{const s=Math.max(0,(new Date(x)-Date.now())/1000|0);return`${String(s/3600|0).padStart(2,'0')}:${String(s%3600/60|0).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
+
+/* ================= CLAIM FLOW ================= */
+let K={};
+function claim(t){K={t,step:1,biz:null,cat};drawStep()}
+function frame(body,foot){
+  const place=K.t.kind==='zip'?`${K.t.name}, ${K.t.city}`:K.t.name;
+  open(head('Claim '+esc(place),esc(C().name))+`<div class="steps">${[1,2,3,4,5].map(i=>`<i class="${i<=K.step?'on':''}"></i>`).join('')}</div><div class="db">${body}</div><div class="df">${foot}</div>`);
+}
+function drawStep(){
+  const s=K.step;
+  if(s===1){
+    frame(`<h3>Find your business</h3><p>Search the name as it appears on Google.</p><div class="field"><input class="inp" id="bq" data-focus placeholder="Business name and city" autocomplete="off"><ul class="sug" id="bs"></ul></div>`,`<button class="btn ghost x">Cancel</button>`);
+    let tm,tok=crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2);K.tok=tok;
+    $('bq').addEventListener('input',e=>{clearTimeout(tm);const v=e.target.value.trim();if(v.length<2){$('bs').innerHTML='';return}tm=setTimeout(async()=>{
+      try{const j=await fetch('https://places.googleapis.com/v1/places:autocomplete',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':GKEY},body:JSON.stringify({input:v,sessionToken:tok,includedRegionCodes:['us'],locationBias:{circle:{center:{latitude:here.lat,longitude:here.lng},radius:50000}}})}).then(r=>r.json());
+        const s=(j.suggestions||[]).map(x=>x.placePrediction).filter(Boolean).slice(0,6);
+        $('bs').innerHTML=s.map(p=>`<li><button data-id="${esc(p.placeId)}"><b>${esc(p.structuredFormat?.mainText?.text||p.text?.text)}</b><small>${esc(p.structuredFormat?.secondaryText?.text||'')}</small></button></li>`).join('')||'<li class="note" style="padding:10px 12px">No matches. Add the city to the name.</li>';
+      }catch(err){$('bs').innerHTML='<li class="note" style="padding:10px 12px">Search is unavailable right now. Try again in a moment.</li>'}},220)});
+    $('bs').addEventListener('click',async e=>{const b=e.target.closest('button[data-id]');if(!b)return;b.disabled=true;
+      try{const p=await fetch('https://places.googleapis.com/v1/places/'+encodeURIComponent(b.dataset.id)+'?sessionToken='+encodeURIComponent(K.tok),{headers:{'X-Goog-Api-Key':GKEY,'X-Goog-FieldMask':'id,displayName,formattedAddress,location,rating,userRatingCount,primaryTypeDisplayName,googleMapsUri'}}).then(r=>r.json());
+        K.biz={id:p.id,name:p.displayName?.text||'',addr:p.formattedAddress||'',lat:p.location?.latitude,lng:p.location?.longitude,rating:p.rating,reviews:p.userRatingCount,type:p.primaryTypeDisplayName?.text||'',maps:p.googleMapsUri};K.step=2;drawStep();
+      }catch(err){b.disabled=false}});
+  }
+  if(s===2){
+    const b=K.biz,inT=b.lat!=null&&inside([b.lng,b.lat],K.t.geom);
+    const home=!inT&&b.lat!=null?T.find(x=>inside([b.lng,b.lat],x.geom)):null;
+    frame(`<h3>Confirm location and category</h3>
+      <div class="bz"><div class="pinx"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></div><div><b>${esc(b.name)}</b><small>${esc(b.addr)}</small>${b.rating?`<small>${b.rating}★ · ${fmt(b.reviews||0)} Google reviews</small>`:''}</div></div>
+      <div><div class="row"><span>Google category</span><b>${esc(b.type||'Not listed')}</b></div>
+      <div class="row"><span>Territory category</span><b><select id="kc" class="inp" style="height:38px;width:auto;padding:0 10px;font-size:14px">${CATS.map(c=>`<option value="${c.id}" ${c.id===K.cat?'selected':''}>${esc(c.name)}</option>`).join('')}</select></b></div>
+      <div class="row"><span>Location</span><b class="${inT?'ok':'warn'}">${inT?'Inside this territory':home?'In '+esc(home.kind==='zip'?home.name:home.name)+', not this territory':'Outside this territory'}</b></div></div>
+      ${!inT&&home?`<p class="note">Exclusivity is set by where the business is. <button class="sec" id="sw" style="font-size:12px;display:inline">Switch to ${esc(home.kind==='zip'?home.name:home.name)}</button></p>`:''}`,
+      `<button class="btn ghost" id="bk">Back</button><button class="btn" id="nx">Looks right</button>`);
+    $('bk').onclick=()=>{K.step=1;drawStep()};$('kc').onchange=e=>K.cat=e.target.value;
+    $('nx').onclick=()=>{K.step=3;drawStep()};
+    const sw=$('sw');if(sw)sw.onclick=()=>{close();select(home.id,true)};
+  }
+  if(s===3){
+    const c=CATS.find(x=>x.id===K.cat);
+    frame(`<h3>Your current AI visibility</h3>
+      <p>Our free check asks ChatGPT, Gemini and Perplexity the questions people ask about ${esc(c.name.toLowerCase())} near you, and shows who they name today.</p>
+      <a class="btn ghost" style="text-align:center;text-decoration:none" href="${AUDIT_URL}" target="_blank" rel="noopener">Run my free AI visibility check</a>
+      <div><h3 style="font-size:16px;margin:6px 0 4px">Nearby competitors on Google</h3><ul class="comp" id="cl"><li class="note">Loading…</li></ul></div>`,
+      `<button class="btn ghost" id="bk">Back</button><button class="btn" id="nx">Continue</button>`);
+    $('bk').onclick=()=>{K.step=2;drawStep()};$('nx').onclick=()=>{K.step=4;drawStep()};
+    (async()=>{try{const j=await fetch('https://places.googleapis.com/v1/places:searchText',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':GKEY,'X-Goog-FieldMask':'places.id,places.displayName,places.rating,places.userRatingCount'},body:JSON.stringify({textQuery:c.g,maxResultCount:8,locationBias:{circle:{center:{latitude:K.biz.lat,longitude:K.biz.lng},radius:8000}}})}).then(r=>r.json());
+      const l=(j.places||[]).filter(p=>p.id!==K.biz.id).slice(0,6);
+      $('cl').innerHTML=l.map(p=>`<li><span>${esc(p.displayName?.text)}</span><small>${p.rating?p.rating+'★ · '+fmt(p.userRatingCount||0):'No reviews'}</small></li>`).join('')||'<li class="note">No nearby competitors found on Google.</li>';
+    }catch(e){$('cl').innerHTML='<li class="note">Could not load competitors right now.</li>'}})();
+  }
+  if(s===4){
+    const c=CATS.find(x=>x.id===K.cat),place=K.t.kind==='zip'?`${K.t.name}, ${K.t.city}`:K.t.name;
+    frame(`<h3>Exclusivity and guarantee</h3>
+      <ul class="terms">
+        <li>${esc(K.biz.name)} is the only ${esc(c.name.toLowerCase())} business we work with in ${esc(place)} while the agreement is active.</li>
+        <li>We will not take on another direct competitor in this category and territory for the length of the agreement.</li>
+        <li>${GUARANTEE.full}</li>
+        <li>No one can own a single AI answer. We work to get you recommended for the questions people ask in your category.</li>
+      </ul>
+      <label class="chk"><input type="checkbox" id="ag"> I have read the exclusivity terms and the guarantee.</label>
+      <p class="note">Prototype. Full agreement text goes here before launch.</p>`,
+      `<button class="btn ghost" id="bk">Back</button><button class="btn" id="nx" disabled>Continue</button>`);
+    $('bk').onclick=()=>{K.step=3;drawStep()};$('ag').onchange=e=>$('nx').disabled=!e.target.checked;$('nx').onclick=()=>{K.step=5;drawStep()};
+  }
+  if(s===5){
+    const c=CATS.find(x=>x.id===K.cat),place=K.t.kind==='zip'?`${K.t.name}, ${K.t.city}`:K.t.name;
+    const h=mine.find(x=>x.id===K.t.id&&x.cat===K.cat);
+    if(!h){
+      frame(`<h3>Reserve ${esc(place)}</h3><p>Hold this territory for 48 hours while we confirm your details, or start now.</p>
+        <div class="row"><span>Business</span><b>${esc(K.biz.name)}</b></div><div class="row"><span>Category</span><b>${esc(c.name)}</b></div><div class="row"><span>Territory</span><b>${esc(place)}</b></div>
+        <p class="note">Prototype: holds are saved in this browser only and no payment is taken.</p>`,
+        `<button class="btn ghost" id="bk">Back</button><button class="btn go" id="rv">Reserve for 48 hours</button>`);
+      $('bk').onclick=()=>{K.step=4;drawStep()};
+      $('rv').onclick=()=>{mine.push({id:K.t.id,name:place,cat:K.cat,catName:c.name,biz:K.biz.name,exp:new Date(Date.now()+48*3600e3).toISOString()});saveMine();if(K.cat===cat){INV[K.t.id]={id:K.t.id,status:'pending'};paint();select(K.t.id,false)}drawStep()};
+    }else{
+      frame(`<h3>${esc(place)} is on hold for you</h3>
+        <div class="timer"><b class="num" id="tm">${left(h.exp)}</b><span>left on your hold for ${esc(c.name)}.<br>Complete your claim before it ends.</span></div>
+        <p>Next, our team confirms your business and sends your agreement.</p>
+        <p class="note">Prototype: no payment is taken and nothing is sent.</p>`,
+        `<button class="btn ghost x">Done</button><button class="btn go" id="pay">Start now</button>`);
+      clearInterval(tick);tick=setInterval(()=>{const e=$('tm');if(e)e.textContent=left(h.exp)},1000);
+      $('pay').onclick=()=>{$('pay').textContent='Checkout comes next';$('pay').disabled=true};
+    }
+  }
+}
+
+/* ================= START ================= */
+saveMine();
+detect().then(go);
+}
+</script>
+</body>
+</html>
