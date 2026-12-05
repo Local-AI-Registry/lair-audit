@@ -1747,6 +1747,38 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .stcue{position:absolute;left:50%;bottom:18px;z-index:2;transform:translateX(-50%);font:700 11px var(--fb);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;gap:6px}
 .stcue i{width:18px;height:28px;border-radius:10px;border:1.5px solid rgba(255,255,255,.45);position:relative}.stcue i::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:stCue 1.8s ease-in-out infinite}
 @keyframes stCue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(9px);opacity:0}100%{opacity:0}}
+.stcov .stcvt>*{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.stcov .stcvt>.stk{transition-delay:.1s}.stcov .stcvt>.stfor{transition-delay:.22s}.stcov .stcvt>h1{opacity:1;transform:none}
+.stcov .stcvt>.stlead{transition-delay:calc(var(--hw,10)*45ms + .5s)}.stcov .stcvt>.stchips{opacity:1;transform:none}
+.stcov.go .stcvt>*{opacity:1;transform:none}
+.stcov h1 .hw{display:inline-block;opacity:0;transform:translateY(.45em) rotate(2deg);filter:blur(4px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1),filter .7s ease;transition-delay:calc(var(--w)*45ms + .35s)}
+.stcov.go h1 .hw{opacity:1;transform:none;filter:none}
+.stcov h1 em .hw{background:inherit;-webkit-background-clip:text;background-clip:text}
+.stcov h1 em{animation:none}
+.stcov .stchips span{opacity:0;transform:scale(.85) translateY(8px);transition:opacity .5s ease,transform .6s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--hw,10)*45ms + .75s + var(--i)*90ms)}
+.stcov.go .stchips span{opacity:1;transform:none}
+.stcov .stphn{opacity:0;transform:translateY(40px) rotate(-3deg);transition:opacity 1s ease .4s,transform 1.2s cubic-bezier(.2,.8,.2,1) .4s}
+.stcov.go .stphn{opacity:1;transform:translate(calc(var(--mx,0)*-18px),calc(var(--my,0)*-14px + var(--sy,0px)))}.stcov.go.set .stphn{transition:opacity 1s ease,transform .5s ease-out}
+.stcov .stcart i{translate:calc(var(--mx,0)*40px) calc(var(--my,0)*30px);transition:translate .6s ease-out}
+.stcov .stcart svg{transform:translate(calc(var(--mx,0)*12px),calc(var(--my,0)*9px));transition:transform .6s ease-out}
+.stdh{position:absolute;left:0;right:0;top:16px;display:flex;align-items:center;justify-content:center;gap:6px;font:700 11px var(--fb);color:var(--muted)}
+.stdh i{width:7px;height:7px;border-radius:50%;background:#0E8A5F;box-shadow:0 0 0 3px rgba(14,138,95,.18)}
+.stbeam{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+.stbeam path{fill:none;stroke:#9DB4FF;stroke-width:2;stroke-dasharray:5 7;opacity:0;transition:opacity .4s ease;animation:stBeam 1s linear infinite}
+@keyframes stBeam{to{stroke-dashoffset:-24}}
+.stphn .stdev{z-index:2}.stphn .stbub{z-index:3;transition:transform .4s cubic-bezier(.3,1.5,.5,1),box-shadow .4s ease,background .3s ease,color .3s ease}
+.stphn .stbub.on{background:#1F4FE0;color:#fff;box-shadow:0 0 0 6px rgba(31,79,224,.25),0 14px 34px rgba(0,0,0,.35);scale:1.1}
+.stphn.live .stdq,.stphn.live .stdots3,.stphn.live .stda{animation:none}
+.stphn.live .stdq{opacity:0;transition:opacity .3s ease}.stphn.live[data-s="1"] .stdq,.stphn.live[data-s="2"] .stdq,.stphn.live[data-s="3"] .stdq{opacity:1}
+.stphn.live[data-s="1"] .stdq::after{content:"";display:inline-block;width:1.5px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--ink);animation:stBl .8s steps(1) infinite}
+.stphn.live .stdots3{opacity:0;transition:opacity .25s ease}.stphn.live[data-s="2"] .stdots3{opacity:1}
+.stphn.live .stda{opacity:0;transform:translateY(10px) scale(.97);transition:opacity .5s ease,transform .6s cubic-bezier(.3,1.4,.5,1)}.stphn.live[data-s="3"] .stda{opacity:1;transform:none}
+.stphn.live[data-s="1"] .stbeam path,.stphn.live[data-s="2"] .stbeam path{opacity:1}
+.stphn.live .stdl{transition:opacity .4s ease}.stphn.live[data-s="1"] .stdl,.stphn.live[data-s="2"] .stdl{opacity:.35}
+.stcart .sh{position:absolute;width:120px;height:1.5px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff);border-radius:2px;opacity:0;transform:rotate(-24deg);animation:stShoot 9s linear infinite}
+.stcart .s1{top:12%;left:58%;animation-delay:2s}.stcart .s2{top:30%;left:20%;animation-delay:5.5s;animation-duration:11s}.stcart .s3{top:8%;left:34%;animation-delay:8s;animation-duration:13s}
+@keyframes stShoot{0%{opacity:0;translate:0 0}2%{opacity:1}9%{opacity:0;translate:-260px 116px}100%{opacity:0;translate:-260px 116px}}
+@media (prefers-reduced-motion:reduce){.stcov .stcvt>*,.stcov h1 .hw,.stcov .stchips span,.stcov .stphn{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.stcart .sh{display:none}}
 /* chapter openers */
 .stch{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) 220px;align-items:center;gap:30px;margin:72px 0 8px;padding:40px 44px;border:0;border-radius:30px;background:radial-gradient(90% 140% at 100% 0%,#22408a 0%,#0B1A2E 62%);color:#fff;overflow:hidden;box-shadow:0 40px 70px -40px rgba(11,26,46,.6)}
 .stch::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px);background-size:18px 18px;-webkit-mask-image:linear-gradient(100deg,transparent 30%,#000 85%);mask-image:linear-gradient(100deg,transparent 30%,#000 85%);pointer-events:none}
@@ -3211,7 +3243,7 @@ const FIXL={'Directory listings':'One set of facts, sent to every directory AI r
  'Independent articles':'Links from real local and industry sites.','Independent guides':'Get on the best-of lists AI quotes.'};
 /* the hero: a phone asking the question, the answer AI gives, the assistants around it */
 function stPhone(q,ans,me){const E=['ChatGPT','Gemini','Claude','Perplexity'];
- return '<div class="stphn" data-deco aria-hidden="true"><span class="stpg"></span><span class="stpg p2"></span><span class="stpg p3"></span>'+E.map((e,i)=>'<span class="stbub b'+i+'">'+e+'</span>').join('')+'<div class="stdev"><div class="stdq">'+X(q)+'</div><div class="stdots3"><i></i><i></i><i></i></div><div class="stda'+(me?' me':' no')+'"><b>'+(me?'★ ':'')+X(ans)+'</b><span>'+(me?'That\'s you.':'Not in this answer yet.')+'</span></div><div class="stdl"></div><div class="stdl s"></div><div class="stdl"></div></div></div>'}
+ return '<div class="stphn" data-deco aria-hidden="true"><span class="stpg"></span><span class="stpg p2"></span><span class="stpg p3"></span>'+E.map((e,i)=>'<span class="stbub b'+i+'">'+e+'</span>').join('')+'<svg class="stbeam"><path/></svg><div class="stdev"><div class="stdh"><i></i><span>'+E[0]+'</span></div><div class="stdq" data-q="'+X(q)+'">'+X(q)+'</div><div class="stdots3"><i></i><i></i><i></i></div><div class="stda'+(me?' me':' no')+'"><b>'+(me?'★ ':'')+X(ans)+'</b><span>'+(me?'That\'s you.':'Not in this answer yet.')+'</span></div><div class="stdl"></div><div class="stdl s"></div><div class="stdl"></div></div></div>'}
 /* what AI can confirm about each business: a constellation per business, one dot per source */
 function stTrust(t){const src=[['Reputation management',/reviews/i,'Google reviews',v=>Math.min(14,Math.round(Math.log2(1+v)*1.6))],['Directory listings',/./,'Correct directory listings',v=>v],['PR',/./,'News stories',v=>Math.min(8,v*2)],
   ['Video',/./,'YouTube videos',v=>Math.min(10,v)],['Independent articles',/linking/i,'Sites linking to you',v=>Math.min(10,Math.round(Math.log2(1+v)))]];
@@ -3442,7 +3474,7 @@ function vStory(){STCH=[];const A=stData(),{E,town,svc,noun,nn,rows,ri,rival,ti}
  const chips=[asked?asked+' AI answers read':'',rows.length?rows.length+' everyday searches':'',nRiv?nRiv+' rivals':'',TR?MONTHS.length+' months of Google visits':'',D.vt?'12 months of search demand':''].filter(Boolean);
  const navf=have=>'<nav class="stnav" aria-label="Chapters"><a class="lg" href="./" data-home title="Start a new search">'+LOGO+'<span>Local AI Registry</span></a><div class="stnl">'+STC.filter(c=>have.includes('id="'+c[0]+'"')).map((c,i)=>'<a href="#'+c[0]+'" data-st="'+c[0]+'"><i>'+(i+1)+'</i>'+c[1]+'</a>').join('')+'</div><button type="button" class="stcta" data-ckx="open">Get started</button><i class="stprog"></i></nav>';
  const cover='<header class="stcov" id="st-top"><div class="stcvi"><div class="stcvt"><div class="stk">AI visibility audit'+(when?' · '+X(when):'')+'</div><div class="stfor">Prepared for <b>'+X(B.full||ME)+'</b>'+(B.city?' · '+X(B.city):'')+'</div><h1>'+H+'</h1><p class="stlead">'+lead+'</p>'+
-  '<div class="stchips">'+chips.map(c=>'<span>'+c+'</span>').join('')+'</div></div>'+(top&&firstN?stPhone(top.q,stName2(B.short||B.full||ME),topYou):'')+'</div><div class="stcart" data-deco aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i>'+stStars()+'</div><div class="stcue" aria-hidden="true">Scroll<i></i></div></header>';
+  '<div class="stchips">'+chips.map(c=>'<span>'+c+'</span>').join('')+'</div></div>'+(top&&firstN?stPhone(top.q,stName2(B.short||B.full||ME),topYou):'')+'</div><div class="stcart" data-deco aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i>'+stStars()+'<b class="sh s1"></b><b class="sh s2"></b><b class="sh s3"></b></div><div class="stcue" aria-hidden="true">Scroll<i></i></div></header>';
 
  /* the short version: the 4 strongest findings, with at least one thing that's working */
  let sum=INS.slice(0,4);const good=INS.find(x=>x.tone==='good');if(good&&!sum.includes(good))sum=sum.slice(0,3).concat(good);
@@ -3615,7 +3647,29 @@ function stMotion(){const out=[];
  return out}
 function stDrift(){if(RM)return;const H=innerHeight;STAGE.querySelectorAll('.stch').forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom<-50||r.top>H+50)return;
  const p=Math.max(-1,Math.min(1,((r.top+r.height/2)-H/2)/(H/2)));c.style.setProperty('--sp',p.toFixed(3))})}
-function stWire(){const rv=[...STAGE.querySelectorAll('.story .rv')].filter(e=>!e.classList.contains('sts')).concat(stMotion());
+/* the cover: words rise in, chips pop, the phone asks each assistant in turn (typed question, a beam from the one answering,
+   the answer), the art follows the pointer. Off for reduced motion. */
+function stHero(){const cv=STAGE.querySelector('.stcov');if(!cv||cv.dataset.hero)return;cv.dataset.hero=1;
+ const h1=cv.querySelector('h1');let w=0;
+ if(h1){const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const sp=document.createElement('span');sp.className='hw';sp.style.setProperty('--w',w++);sp.textContent=t;f.appendChild(sp)});c.replaceWith(f)}else if(c.nodeType===1)walk(c)})};walk(h1)}
+ cv.style.setProperty('--hw',w);cv.querySelectorAll('.stchips span').forEach((c,i)=>c.style.setProperty('--i',i));
+ requestAnimationFrame(()=>requestAnimationFrame(()=>cv.classList.add('go')));setTimeout(()=>cv.classList.add('set'),1800);
+ if(RM)return;
+ const ph=cv.querySelector('.stphn');
+ if(ph){const q=ph.querySelector('.stdq'),txt=q.dataset.q||q.textContent,hd=ph.querySelector('.stdh span'),bubs=[...ph.querySelectorAll('.stbub')],path=ph.querySelector('.stbeam path'),dev=ph.querySelector('.stdev');let k=0,t=[];
+  ph.classList.add('live');
+  const beam=b=>{const R=ph.getBoundingClientRect(),a=b.getBoundingClientRect(),d=dev.getBoundingClientRect();if(!R.width)return;
+   const x1=a.left+a.width/2-R.left,y1=a.top+a.height/2-R.top,x2=d.left+d.width/2-R.left,y2=d.top+d.height*.42-R.top,mx=(x1+x2)/2;
+   path.setAttribute('d','M'+x1.toFixed(0)+' '+y1.toFixed(0)+'Q'+mx.toFixed(0)+' '+(Math.min(y1,y2)-40).toFixed(0)+' '+x2.toFixed(0)+' '+y2.toFixed(0))};
+  const run=()=>{t.forEach(clearTimeout);t=[];const b=bubs[k%bubs.length];bubs.forEach(x=>x.classList.toggle('on',x===b));if(hd)hd.textContent=b.textContent;
+   ph.dataset.s='1';q.textContent='';beam(b);let i=0;
+   const ty=()=>{q.textContent=txt.slice(0,++i);if(i<txt.length)t.push(setTimeout(ty,38));else t.push(setTimeout(()=>{ph.dataset.s='2';t.push(setTimeout(()=>{ph.dataset.s='3';t.push(setTimeout(()=>{ph.dataset.s='4';k++;t.push(setTimeout(run,700))},3600))},1300))},250))};
+   t.push(setTimeout(ty,450))};
+  setTimeout(run,900);
+  addEventListener('resize',()=>{const b=bubs.find(x=>x.classList.contains('on'));if(b)beam(b)},{passive:true})}
+ if(matchMedia('(pointer:fine)').matches){let raf=0;cv.addEventListener('pointermove',e=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   cv.style.setProperty('--mx',x.toFixed(3));cv.style.setProperty('--my',y.toFixed(3))})});cv.addEventListener('pointerleave',()=>{cv.style.setProperty('--mx',0);cv.style.setProperty('--my',0)})}}
+function stWire(){stHero();const rv=[...STAGE.querySelectorAll('.story .rv')].filter(e=>!e.classList.contains('sts')).concat(stMotion());
  STAGE.querySelectorAll('.stbp').forEach(bp=>{const pick=k=>{bp.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',e.dataset.k===k));bp.querySelectorAll('.bd').forEach(d=>d.hidden=d.dataset.k!==k)};
   bp.querySelectorAll('.bn,li[data-k]').forEach(e=>{e.addEventListener('click',()=>pick(e.dataset.k));e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();pick(e.dataset.k)}})});
   const first=CK.findIndex(c=>/^F/.test(c.st||'')),f2=first>=0?first:CK.findIndex(c=>/^N/.test(c.st||''));pick(String(Math.max(0,f2)));
@@ -3634,7 +3688,7 @@ function stWire(){const rv=[...STAGE.querySelectorAll('.story .rv')].filter(e=>!
   p.addEventListener('pointermove',show);p.addEventListener('pointerdown',show);p.addEventListener('pointerleave',()=>{x.hidden=true})});
  STAGE.querySelectorAll('.stwhl').forEach(w=>{const hl=k=>w.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('hl',e.dataset.k===k));w.querySelectorAll('[data-k]').forEach(e=>{e.addEventListener('mouseenter',()=>hl(e.dataset.k));e.addEventListener('mouseleave',()=>hl(null))})});
  const prog=STAGE.querySelector('.stprog'),phn=STAGE.querySelector('.stcov .stphn');
- if(stWire.p)removeEventListener('scroll',stWire.p);stWire.p=()=>{const h=document.documentElement.scrollHeight-innerHeight;if(prog)prog.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';if(phn&&!RM&&scrollY<innerHeight)phn.style.transform='translateY('+(scrollY*.12).toFixed(1)+'px)';stDrift()};addEventListener('scroll',stWire.p,{passive:true});stWire.p();
+ if(stWire.p)removeEventListener('scroll',stWire.p);stWire.p=()=>{const h=document.documentElement.scrollHeight-innerHeight;if(prog)prog.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')';if(phn&&!RM&&scrollY<innerHeight)phn.style.setProperty('--sy',(scrollY*.12).toFixed(1)+'px');stDrift()};addEventListener('scroll',stWire.p,{passive:true});stWire.p();
  if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){if(stWire.io)stWire.io.disconnect();
   stWire.io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');stCount(e.target);stWire.io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px',threshold:.08});rv.forEach(el=>stWire.io.observe(el))}
  else rv.forEach(el=>el.classList.add('in'));
