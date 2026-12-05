@@ -20,7 +20,7 @@ for(const s of slugs){
   await p.goto(U+'?b='+s+(mode==='promo'?'&promo=LAIRFF90':'')+'&t='+sz+mode+'#story');await p.waitForTimeout(1300);
   const tag=[s,sz,mode];
   const r=await p.evaluate(()=>{const st=document.querySelector('.story'),t=st?st.innerText:'';const W=innerWidth,wide=[];
-   document.querySelectorAll('.story *').forEach(e=>{const q=e.getBoundingClientRect();if(q.width&&(q.right>W+1||q.left<-1)&&!e.closest('.stnl,[data-deco]'))wide.push(e.tagName+'.'+String(e.className).slice(0,24))});
+   document.querySelectorAll('.story *').forEach(e=>{const q=e.getBoundingClientRect();if(q.width&&(q.right>W+1||q.left<-1)&&!e.closest('.stnl,[data-deco],.stswp'))wide.push(e.tagName+'.'+String(e.className).slice(0,24))});
    return {has:!!st,t,h1:(document.querySelector('.stcov h1')||{}).textContent||'',ids:[...document.querySelectorAll('.story [id]')].map(e=>e.id),side:document.documentElement.scrollWidth>W+1,wide:wide.slice(0,4),hash:location.hash}});
   if(!r.has){fail(...tag,'no story on #story:',r.hash);await c.close();continue}
   const m=r.t.match(BADTXT);if(m)fail(...tag,'bad text:',JSON.stringify(r.t.slice(Math.max(0,m.index-70),m.index+40)));

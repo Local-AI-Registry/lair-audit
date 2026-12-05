@@ -115,24 +115,27 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   (`CARDS`, own line chart), the plan (one timeline, `.stlt`: kickoff this week, then months 1 to 8, day 90's guarantee on the track, the failing checks fixed in each month as chips, and month 1's top 3 fixes only when they gave a goal; then the price card: $5,000 or the promo price, the 4 promises, Get started, Have a code?), the team ("Where our team built its experience" logos from
   `_build/explogos.json`, written to `xl/`; "Trusted by aesthetic and medical leaders": the AMP proposal's 12 doctors in its order, as
   grayscale circles),
-  a closing band ("One <service> per area. The <town> spot is open." + the guarantee + Get started), and "How we measured".
+  a closing band ("Be the name AI gives in <town>." + the guarantee + Get started), and "How we measured".
 - Checkout (Get started, top bar or plan): step 1 takes name, email, phone and a promo code (`/billing/promo`), then
   `/billing/subscribe` and Stripe's Payment Element in the popup. Prices and codes live in Stripe.
 - The guarantee is worded the same everywhere (`G` in `sales.tpl.html`): "You appear in AI answers by day 90, or billing stops and we
   keep working until you do."
-- Phones (`@media (max-width:600px)`, the last block in the story CSS): cover without the chips and with a smaller phone, compact
-  chapter cards, gap pictures capped at 120px tall, Blueprint list without status words (the color says it), Why now's split as
-  two readable tiles (`.nmob`) under the drawing, doctors in 3 columns. Check every change at 390px wide (`devices['iPhone 13']`).
+- Phones (`@media (max-width:600px)`, the last blocks in the story CSS): a one-row top bar where the chapter links fold into a
+  "current chapter" pill (`.stcur`, number + name, updated on scroll) that opens them as a dropdown (`nav.open`); the cover phone
+  becomes a static chat card (bubbles as chips, no beam or pins); chapter cards without the big outlined number or the art;
+  headlines 26px; gap cards as a swipe row (`.sthg.stswp`, with a "Swipe to see all N" hint); Blueprint detail box sized
+  border-box; gap pictures capped at 120px tall, Blueprint list without status words (the color says it), Why now's split as two
+  readable tiles (`.nmob`) under the drawing, doctors in 3 columns. Headlines (`.sth`) only fade in, never slide, so they don't hang
+  over the card below. Check every change at 390px wide (`devices['iPhone 13']`).
 - CSS class names are global and short ones clash: `.ld` is the full-page loader cover (it blanked the cost section once), `.bk` is a
-  button, and `.pin`, `.new`, `.rc` are taken. Prefix new classes (`st…`, `cs…`) and grep the template before using one.
+  button, `.stx` is the chart hover overlay (absolute, inset 0), and `.pin`, `.new`, `.rc` are taken. Prefix new classes (`st…`, `cs…`) and grep the template before using one.
 - Status names and colors are the same everywhere: Passed (green), Needs work (amber), Failed (red), Not scored (grey, `stName()` 'u',
   never listed as a gap). Test: `tests/notscored.js`.
 - Why us case studies: only the plastic surgery (New York) chart has real monthly data; the others have real start and end visits and
   a seeded path between (`cseries()`), labeled "Illustrative path between the real start and end figures".
-- Assurances follow the business type (`trustMed()`). Area exclusivity is described without a set distance.
-- Never contradict the page: when a doctor in the trusted leaders list (`FACES`) practices in the audit's town (`stTaken(town)`,
-  matched on their location line), the story drops "The <town> spot is open" (Why now map tile and the closing band, which becomes
-  "Be the name AI gives in <town>.") and the "Area exclusivity" line on the price card.
+- Assurances follow the business type (`trustMed()`). Never promise one business per area or an open spot: the wording is soft
+  ("Limited spots": "We take on a small number of businesses like yours in each area") so more than one practice in a town can be
+  taken on later. The root `index.html` still mentions area exclusivity; it is off-limits for edits, so change it only on request.
 - The old step-by-step screens (`vScore`, `vAsk`, `vChecks`, `vWhy`, `vPlan`, `vProp`, `vSum`) are no longer reachable.
 
 ## No intro story
