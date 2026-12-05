@@ -48,7 +48,8 @@ block arrives as it scrolls in, not whole sections at once. `stMotion()` turns e
 picture, text, source) into their own reveals; lists named in `STG` stagger their items; gap cards rise in turn and their pictures
 assemble piece by piece; chapter cards drift (parallax, `stDrift()`). Numbers count up, bars grow and charts draw when their own
 block comes in (`.rv` → `.in`, `stCount()`). CSS written as `.in .stX` is rewritten to `:is(.in .stX,.stX.in)` so it fires on the
-block itself. All of it is off for reduced motion. Charts show each month's values on hover or tap. A thin bar under the nav shows progress.
+block itself. Gap pictures assemble with `opacity` and the `scale` property, never `transform`: CSS `transform` overrides an SVG
+element's own `transform=` position and stacks every icon at 0,0. All of it is off for reduced motion. Charts show each month's values on hover or tap. A thin bar under the nav shows progress.
 - Names on a search where the business isn't named: `ai` on each row (lair-api) lists the rivals AI actually named, shown as "AI names".
   Without it, the names are Google's map pack and are labeled that way ("Google shows first", "Who Google's map shows instead"), never as AI's.
 - Insight engine (`stInsights()`): reads every data source and returns ranked findings `{id, sec, tone, w, big, lab, h, p, fix}`.
@@ -60,20 +61,32 @@ block itself. All of it is off for reduced motion. Charts show each month's valu
 - The arc never changes; the data fills it. Each act opens with a chapter card (big outlined number, line-art drawing that draws itself).
   No fill-in-the-blank openers and no thick underlines under numbers.
 - Cover (navy, animated glow, stars, rings): the headline always leads with the business ("AI named <business> in N of M answers"),
-  never a rival's name; the phone shows the business's own name in the answer, or "Not in this answer yet".
-- The short version (`st-sum`): the top 4 findings (always at least one strength), each linking to its section, plus their goal.
-- 1 Where you stand (`st-answer`, never "the bad news"): one section, "How AI answers today" (`st-answer-1`; `#st-answer-2` and
+  never a rival's name; the phone shows the business's own name in the answer, or "Not in this answer yet". Motion (`stHero()`):
+  headline words rise in one by one, chips pop, the phone cycles through the assistants (typed question, a dashed beam from the
+  assistant answering, dots, the answer), shooting stars, pointer parallax. Off for reduced motion.
+- One core message, said once (`st-sum`): the headline is the whole report in a sentence ("N searches a month in <town> for what
+  you offer. AI names you in X of Y answers. That's about Z <noun>s a month going to someone else."), then a funnel (`.stfun`:
+  searches, answers naming you, answers naming the leader, people lost a month; 2×2 on phones), then "Why, and what we do about
+  it": the top 3 findings (always one strength) linking to their sections, plus a Day 90 card linking to the plan. No KPI tiles
+  elsewhere repeat these numbers.
+- Every section ends with "What it means" (`stSo()`, the implication in one sentence) and, where we act, "What we do about it"
+  (`stHelp(text, example)` shows one line: the specific example built from their data, else the general line). The fix is told
+  inside the story; the gap cards carry a "Month N" chip from `FIXM` (the plan month each check is fixed in).
+- 1 Where you stand (`st-answer`, never "the bad news"): one section (`#st-search` is an anchor span in it), "How AI answers today" (`st-answer-1`; `#st-answer-2` and
   `#st-score` are anchor spans inside it): their biggest search as a chat beside one board (who AI names near you as bars, you
   included, plus pills for answers naming you per assistant), then the searches that matter, and the Google visits chart when visits are falling.
 - 2 Your local market (`st-market`, `stLocalSecs(A,L,INS,part)`), in this order: who owns the town on Google's map (share of map pack
   spots, specialists holding #1, names containing the town; holds a `#st-pack` anchor, and the map pack matrix shows only when this
   section has no data), your Google visits, what people search for plus search demand and cost per click, then the local search
-  calendar (each search's months against its own typical month, spikes capped at 3x) as the plan's timing. Each section closes with
-  `stHelp(text, example)` ("How Local AI Registry helps" + "For example"): one real thing we'd do for this business, built from its own
-  data (its service and town, the map leader, the first searched service, the peak month and the month work starts). The Google Ads
+  calendar (each search's months against its own typical month, spikes capped at 3x) as the plan's timing. When a rival's visits are
+  more than 20× yours, the chart shows yours alone plus a side-by-side box (yours last month vs theirs). The 12-month demand chart
+  shows only when there's no calendar (it was the same seasonality twice). Each section closes with `stSo()` and `stHelp()`: one real
+  thing we'd do for this business, built from its own data (its service and town, the map leader, the first searched service, the
+  peak month and the month work starts). The Google Ads
   total is no longer its own section; it lives in the cost section's "it's not ads" line (the `adv` insight points at `st-cost`).
-- 3 Why AI is overlooking you (`st-why`; nav: "Why AI overlooks you"): `stHow()` explainer (question, the 10 places AI checks in their colors, the name it gives), side by
-  side against the goal rival, the trust constellations, and the gap cards (`st-hold-1`, `gapViz()`): AMP-style "What your practices
+- 3 Why AI is overlooking you (`st-why`; nav: "Why AI overlooks you"): `stHow()` explainer (question, the 10 places AI checks in their
+  colors, the name it gives), then the gap cards (the head-to-head and trust scale were cut: they said "they have more proof" four
+  times; `#st-h2h`/`#st-trust` are anchor spans, and every measure against the rival sits in a closed table under the cards) (`st-hold-1`, `gapViz()`): AMP-style "What your practices
   have in common" cards: a picture shaped by the data (directory tiles right/wrong/missing/not checked, % tiles, a search result
   list for yes/no, one icon per item for small counts, area circles with "N× more" for big counts, timed lanes with the good line
   for lower-is-better), a big number, the finding and the one-line fix. One passed check spans the full width.
@@ -97,10 +110,10 @@ block itself. All of it is off for reduced motion. Charts show each month's valu
   Every screen (summary, worth, proposal, Why now) uses the same `RATE()`; never a bare 2.3% again. When N is more than M it says so
   plainly (and, for a business already winning, that the plan protects the lead). No cited price: the M only, and "Set your average
   spend". "Change" next to the price lets a rep type the owner's real spend (saved as their answer). Then a matched case study
-  (`CARDS`, own line chart), the plan (one timeline, `.stlt`: kickoff this week, then months 1 to 8, day 90's guarantee on the track, and month 1's top 3 fixes for their goal; then the price card: $5,000 or the promo price, the 4 promises, Get started, Have a code?), the team ("Where our team built its experience" logos from
+  (`CARDS`, own line chart), the plan (one timeline, `.stlt`: kickoff this week, then months 1 to 8, day 90's guarantee on the track, the failing checks fixed in each month as chips, and month 1's top 3 fixes only when they gave a goal; then the price card: $5,000 or the promo price, the 4 promises, Get started, Have a code?), the team ("Where our team built its experience" logos from
   `_build/explogos.json`, written to `xl/`; "Trusted by aesthetic and medical leaders": the AMP proposal's 12 doctors in its order, as
   grayscale circles),
-  and "How we measured" (the audit's notes).
+  a closing band ("One <service> per area. The <town> spot is open." + the guarantee + Get started), and "How we measured".
 - Checkout (Get started, top bar or plan): step 1 takes name, email, phone and a promo code (`/billing/promo`), then
   `/billing/subscribe` and Stripe's Payment Element in the popup. Prices and codes live in Stripe.
 - The guarantee is worded the same everywhere (`G` in `sales.tpl.html`): "You appear in AI answers by day 90, or billing stops and we
