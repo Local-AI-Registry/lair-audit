@@ -1973,7 +1973,7 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 
 .sts.stsx{opacity:1;transform:none}
 .rvb{transition:opacity .9s ease var(--rd,0s),transform 1s cubic-bezier(.2,.8,.2,1) var(--rd,0s)}
-.rvb.sth{transform:translateY(26px)}
+.rvb.sth{transform:none}
 .stg>*{opacity:0;transform:translateY(14px);transition:opacity .55s ease calc(var(--i,0)*70ms + .15s),transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*70ms + .15s)}
 .in.stg>*,:is(.in .stg,.stg.in)>*{opacity:1;transform:none}
 .sthg>.sthc{opacity:0;transform:translateY(22px) scale(.98);transition:opacity .6s ease calc(var(--i,0)*110ms),transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*110ms)}
@@ -2105,6 +2105,42 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
  .steq.long>.r{grid-column:1/-1}
  .stdocs{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px}.stdocs .dd img{width:64px;height:64px}.stdocs .dd b{font-size:12px}.stdocs .dd span{font-size:10.5px}
  .stend{padding:22px}.stend b{font-size:26px}
+}
+/* phones, pass 2: one-row top bar with a chapter menu, a contained chat card on the cover, nothing hanging or cropped */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.stcur{display:none}
+@media (max-width:600px){
+ .stnav{flex-wrap:nowrap;gap:10px;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top,0px))}
+ .stnav .lg{flex:none}
+ .stcur{display:flex;align-items:center;gap:8px;flex:1;min-width:0;border:0;background:#F1F4FA;border-radius:99px;padding:7px 12px 7px 7px;font:700 14px var(--fb);color:var(--ink);cursor:pointer;text-align:left}
+ .stcur i{flex:none;font:700 11px var(--fb);font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff}
+ .stcur span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .stcur em{flex:none;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-3px) rotate(45deg);transition:transform .25s ease}
+ .stnav.open .stcur em{transform:translateY(2px) rotate(225deg)}
+ .stcta{flex:none;margin:0;padding:9px 14px;font-size:13.5px}
+ .stnl{display:none;position:absolute;left:10px;right:10px;top:calc(100% + 6px);order:0;width:auto;margin:0;flex-direction:column;gap:2px;padding:8px;background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(11,26,46,.22),0 0 0 1px var(--rule);overflow:visible}
+ .stnav.open .stnl{display:flex}
+ .stnl a{padding:11px 12px;font-size:15px;border-radius:12px}
+ .sth{font-size:26px;line-height:1.14;margin:8px 0 20px}.sts .stk{font-size:11px}
+ .stphn{height:auto;margin:22px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;overflow:visible}
+ .stphn .stpg,.stphn .stbeam,.stphn .stdl{display:none}
+ .stphn .stbub{position:static;animation:none;order:0;padding:7px 12px;font-size:12px;box-shadow:none;background:rgba(255,255,255,.12);color:#fff;scale:1}
+ .stphn .stbub.on{background:#fff;color:#1F4FE0;box-shadow:none;scale:1}
+ .stphn .stdev{position:relative;order:1;left:auto;top:auto;width:100%;height:auto;min-height:150px;margin:8px 0 0;transform:none!important;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.35);padding:42px 16px 18px}
+ .stcov.go .stphn{transform:none}
+ .sthow{padding:16px}.sthow .hg{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.sthow .hg span{padding:8px 2px 6px;border-radius:10px}
+ .sthow .hg .stico{width:20px;height:20px}.sthow .hg em{font-size:9.5px}.sthow .hq{font-size:15px;padding:12px 14px}.sthow .ha b{font-size:22px}
+}
+/* phones, pass 2b */
+.stswipe{display:none}
+@media (max-width:600px){
+ .stch .stchn,.stch .stcha{display:none}.stch{padding:24px 20px 22px;gap:0}.stch b{font-size:27px}
+ .stbp .bd{width:100%;box-sizing:border-box;margin:0}
+ .sthg.stswp{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:4px 16px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .sthg.stswp::-webkit-scrollbar{display:none}
+ .sthg.stswp>.sthc{flex:0 0 84%;min-width:0;scroll-snap-align:center}
+ .stswipe{display:flex;align-items:center;gap:8px;margin:2px 0 0;font:700 12.5px var(--fb);color:var(--muted)}
+ .stswipe i{width:26px;height:2px;background:currentColor;position:relative}.stswipe i::after{content:"";position:absolute;right:0;top:-3px;width:7px;height:7px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg)}
 }
 </style>
 </head>
@@ -2895,13 +2931,13 @@ function vPlan(){if(step===1)return vWorth();if(step===2)return vPlanCompare();i
   L='<div class="card pad col old"><span class="lbl">What you spend now <span class="fromu">From you</span></span><div class="oldp sm">'+X(ansLabel('mspend'))+'<small> /mo</small></div><div class="hint">Ads, agencies and tools together. Most of it stops working the day you stop paying.</div><div class="vl cov2">'+COVERS.map(c=>'<div><span>'+c+'</span><b>✓</b></div>').join('')+'</div></div>'}
  else if(A){const mine=A.top.me;T=(mine?'Your Google traffic is worth':'A top spot near you is worth')+' $'+fmt(A.top.ad_value)+' a month in ads. <em>One team, <span data-price>$5,000</span>.</em>';
   L='<div class="card pad col old"><span class="lbl">What a top spot is worth</span><div class="oldp">$'+fmt(A.top.ad_value)+'<small> /mo</small></div><div class="sub">'+(mine?'Your':X(A.top.n)+'\'s')+' Google traffic would cost this much a month to buy as ads'+(!mine&&A.me&&A.me.ad_value?'. Yours: $'+fmt(A.me.ad_value)+'.':'.')+'</div>'+
-   '<div class="vl cov"><div><span>You\'re buying a position, not clicks: it keeps working when you stop paying</span><b>✓</b></div><div><span>You can\'t buy a spot in ChatGPT\'s answer</span><b>✓</b></div><div><span>One business like yours per area</span><b>✓</b></div></div>'+
+   '<div class="vl cov"><div><span>You\'re buying a position, not clicks: it keeps working when you stop paying</span><b>✓</b></div><div><span>You can\'t buy a spot in ChatGPT\'s answer</span><b>✓</b></div><div><span>Limited spots for businesses like yours in each area</span><b>✓</b></div></div>'+
    '<div class="hint" style="margin-top:auto">DataForSEO estimate'+(D.mom.pulled?', '+fmtDay(D.mom.pulled):'')+'.</div></div>'}
  else{T='Nine agencies\' work. <em>One team, for <span data-save>$9,250</span> less a&nbsp;month.</em>';
   L='<div class="card pad col old"><span class="lbl">The old way: 9 vendors to hire and manage</span><div class="oldp"><s>$14,250</s><small> /mo</small></div><div class="vl">'+V.map(r=>'<div><span>'+r[0]+'</span><b>$'+fmt(r[1])+'</b></div>').join('')+'</div><div style="margin-top:auto;font:600 calc(1.15*var(--u))/1.4 var(--fb);color:var(--muted)">9 contracts, 9 teams, each working on its own piece of your business.</div></div>'}
  STAGE.innerHTML='<div class="scr">'+top()+'<div class="body" style="gap:calc(1.1*var(--u))"><div class="ttlrow"><div class="ttl">'+T+'</div>'+PTABS()+'</div><div class="vs">'+L+
  '<div class="vsx">vs</div><div class="card col new"><div class="nhead"><div><div class="newp"><s data-was hidden>$5,000</s><span data-price>$5,000</span><small> /mo</small></div><div class="aft" data-after hidden></div><div class="lbl">One team. One Blueprint. All 11 checks.</div><div class="cdn" hidden></div></div><div class="rec">'+LOGO+'</div></div>'+
- '<ul class="t4"><li><b>Guaranteed.</b> You appear in AI answers by day 90, or billing stops and we keep working until you do.</li><li><b>Area exclusivity.</b> We take on only one business like yours per area.</li>'+(promo&&promo.program==='ff'?'':'<li><b>Grandfathered.</b> Keep this price as long as you stay.</li>')+'<li><b>Month to month.</b> Cancel anytime.</li></ul>'+beLine()+
+ '<ul class="t4"><li><b>Guaranteed.</b> You appear in AI answers by day 90, or billing stops and we keep working until you do.</li><li><b>Limited spots.</b> We take on a small number of businesses like yours in each area.</li>'+(promo&&promo.program==='ff'?'':'<li><b>Grandfathered.</b> Keep this price as long as you stay.</li>')+'<li><b>Month to month.</b> Cancel anytime.</li></ul>'+beLine()+
  '<div class="ffb" data-ff hidden>'+FFTERMS+'</div><div class="rowx" style="margin-top:auto;justify-content:space-between;align-items:center"><button type="button" class="btn2" data-ckx="open">Get started →</button>'+promoBox()+'<span style="font-size:calc(1*var(--u));color:var(--blue3)">Multiple locations? Ask about pricing.</span></div></div></div>'+
  '<div class="pnext">'+pnextCards()+'</div></div></div>'+ckHTML()}
 /* the proposal: one page to decide on, or to talk over first; payment only when they choose it */
@@ -2933,7 +2969,7 @@ function vProp(){shareProbe();if(step===0)return vSum();const sc=D.score;const t
   '<div class="g90" style="margin-left:0;align-self:flex-start"><i></i>In AI answers by day 90, guaranteed</div><div class="hint" style="margin-top:auto">Every item waits for your approval. The full 12-month plan is in Plan, page 3.</div></div>';
  const Cc='<div class="card col new prn fade" style="animation-delay:.2s"><span class="kick" style="color:var(--blue3)">Your plan</span><div class="newp"><s data-was hidden>$5,000</s><span data-price>$5,000</span><small> /mo</small></div><div class="aft" data-after hidden></div><div class="cdn" hidden></div>'+
   (BEV?'<div class="fpv one"><span>Pays for itself at</span><b>'+BEV.t+'</b></div>':'')+'<div class="ffb" data-ff hidden>'+FFTERMS+'</div>'+
-  '<ul class="t4 one"><li><b>Month to month.</b> Cancel anytime.</li>'+(promo&&promo.program==='ff'?'':'<li><b>Grandfathered</b> price as long as you stay</li>')+'<li><b>Area exclusivity</b> in your market</li></ul>'+(promo?'':TRUST('side'))+
+  '<ul class="t4 one"><li><b>Month to month.</b> Cancel anytime.</li>'+(promo&&promo.program==='ff'?'':'<li><b>Grandfathered</b> price as long as you stay</li>')+'<li><b>Limited spots</b> in your area</li></ul>'+(promo?'':TRUST('side'))+
   '<div class="prcta"><a class="btn2 prbook" href="'+X(bookUrl(B.full||ME))+'" target="_blank" rel="noopener">Book a call to talk it over →</a><button type="button" class="prpay" data-ckx="open">Ready to start? Enter payment</button>'+promoBox()+'</div></div>';
  STAGE.innerHTML='<div class="scr">'+top()+'<div class="body" style="gap:calc(1.1*var(--u))"><div class="ttlrow"><div class="ttl">Your proposal, <em>'+X(ME)+'</em></div><div class="prmeta"><span class="hint">'+new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'</span><button type="button" class="lnk prshare">Copy link to this proposal</button>'+(TEAM?'<button type="button" class="lnk prlead">Email or text this proposal</button>':'')+'</div></div>'+
   '<div class="g3 prop">'+A+Bc+Cc+'</div><div class="hint prfoot">No pressure: this proposal stays at this link, so you can share it with your team and decide when you\'re ready.</div></div></div>'+ckHTML()}
@@ -2964,7 +3000,7 @@ STAGE.addEventListener('submit',e=>{const f=e.target.closest('[data-tkey]');if(!
 if(QP.get('redirect_status')){const okp=QP.get('redirect_status')==='succeeded';setTimeout(()=>{const t=document.createElement('div');t.className='paytoast '+(okp?'ok':'er');t.setAttribute('role','status');t.textContent=okp?'Payment received. You\'re all set, and we\'ll email your receipt.':'Your payment didn\'t go through. Nothing was charged.';document.body.appendChild(t);setTimeout(()=>t.remove(),9000)},800)}
 /* compact plan card used beside the detail tables */
 function planSide(extra){return '<div class="card col new pside"><div class="newp"><s data-was hidden>$5,000</s><span data-price>$5,000</span><small> /mo</small></div><div class="aft" data-after hidden></div><div class="lbl" style="color:#fff;font:700 calc(1.3*var(--u)) var(--fu)">One team. One Blueprint. All 11 checks.</div><div class="cdn" hidden></div>'+
- TRUST('side')+'<ul class="t4 one"><li><b>Guaranteed</b> in AI answers by day 90</li><li><b>Area exclusivity</b> in your market</li><li><b>Grandfathered</b> price</li><li><b>Month to month</b></li></ul>'+fpLine(1)+'<button type="button" class="lnk wlink" data-go="plan" data-gs="1">Will it pay for itself? See the math →</button>'+(extra||'')+'<div class="ffb" data-ff hidden>'+FFTERMS+'</div><div class="rowx" style="margin-top:auto;justify-content:space-between;align-items:center"><button type="button" class="btn2" data-ckx="open">Get started →</button>'+promoBox()+'</div></div>'}
+ TRUST('side')+'<ul class="t4 one"><li><b>Guaranteed</b> in AI answers by day 90</li><li><b>Limited spots</b> in your area</li><li><b>Grandfathered</b> price</li><li><b>Month to month</b></li></ul>'+fpLine(1)+'<button type="button" class="lnk wlink" data-go="plan" data-gs="1">Will it pay for itself? See the math →</button>'+(extra||'')+'<div class="ffb" data-ff hidden>'+FFTERMS+'</div><div class="rowx" style="margin-top:auto;justify-content:space-between;align-items:center"><button type="button" class="btn2" data-ckx="open">Get started →</button>'+promoBox()+'</div></div>'}
 const cmpCls=c=>c==='✓'?'y':c==='–'?'n':/some|add-on|\/mo|weekly/i.test(c)?'s':'';
 function vPlanCompare(){const R=CMP||[];const head=R[0]||[];const body=R.slice(1);
  const sw='<div class="cmpsw" role="group" aria-label="Compare with">'+[1,2,3].map(k=>{const [a,b]=String(head[k]||'').split('\n');return '<button type="button" data-cmpa="'+(k+1)+'" class="'+(k===3?'on':'')+'">'+X(String(a||'').replace(/\s*seo agency/i,'').toLowerCase().replace(/^\w/,c=>c.toUpperCase()))+'<small>'+X(b||'')+'</small></button>'}).join('')+'</div>';
@@ -3475,10 +3511,6 @@ function gapViz(c,m,s){const col={p:'#0E8A5F',w:'#D99A1E',f:'#FF5A3C',u:'#9AA3B2
   '<rect x="186" y="48" width="10" height="10" rx="5" fill="'+RIV+'"/>'+T(200,57,X(cut(r.n,10)),'gk')+T(186,76,X(fmtM(m,r.x)),'gv')+
   T(186,96,X(mt),lead?'gm o':'gm y'),100)}
 /* why now: what keeps getting worse while they wait */
-/* a doctor named on this page (the trusted leaders) practices in this town: "the spot is open" and area exclusivity would
-   contradict the page itself, so those claims are left out */
-function stTaken(town){const t=String(town||'').trim().toLowerCase();if(!t)return null;const re=new RegExp('(^|[^a-z])'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z]|$)');
- return FACES.find(f=>re.test(String(f.r||'').toLowerCase()))||null}
 function stNow(A,INS,L){const T=A.ri>0?stName2(A.rival):null,P=[],nn=A.noun;
  /* 1. every month: people ask AI, AI answers, most go elsewhere */
  if(A.local&&A.lost>0&&A.cust>=1){const win=Math.max(0,Math.round(A.cust*A.sh)),gone=A.cust*(1-A.sh),N=24,k=Math.max(win>0?1:0,Math.round(N*A.sh)),dots=[];
@@ -3496,14 +3528,14 @@ function stNow(A,INS,L){const T=A.ri>0?stName2(A.rival):null,P=[],nn=A.noun;
  /* 3. the gap: how often AI names them, against you */
  if(AIM&&A.ri>0&&AIM[A.ri]>AIM[0]){const a=AIM[0],b=AIM[A.ri],row=(n,c)=>{const m=Math.min(n,20);let o='';for(let d=0;d<m;d++)o+='<i class="'+c+'" style="--dl:'+(d*.05).toFixed(2)+'s"></i>';return o+(n>20?'<em>+'+(n-20)+'</em>':'')};
   P.push('<div class="np t"><span class="nk">The gap</span><b class="nb">'+b+' to '+a+'</b><span class="ns">AI answers that name '+X(T)+', against you. Every answer they get is proof the next one leans on.</span><div class="gp"><div><span>'+X(T)+'</span><div class="dr">'+row(b,'o')+'</div><b class="o">'+b+'</b></div><div><span>You</span><div class="dr">'+(a?row(a,'y'):'<em>none yet</em>')+'</div><b class="y">'+a+'</b></div></div></div>')}
- /* 4. one spot per area: a small map, other businesses in grey, one open pin */
-if(!stTaken(A.town))P.push('<div class="np w h2"><svg class="nmap" viewBox="0 0 260 160" aria-hidden="true"><rect width="260" height="160" rx="18" fill="#EEF2FB"/>'+
+ /* 4. limited spots: a small map, other businesses in grey, one pin for you */
+P.push('<div class="np w h2"><svg class="nmap" viewBox="0 0 260 160" aria-hidden="true"><rect width="260" height="160" rx="18" fill="#EEF2FB"/>'+
   '<path d="M0 54H260M0 108H260M84 0V160M176 0V160" stroke="#fff" stroke-width="7"/><path d="M0 132C70 120 120 150 260 126" stroke="#fff" stroke-width="4" fill="none"/>'+
   '<circle cx="38" cy="40" r="5" fill="#C3CBD9"/><circle cx="70" cy="112" r="5" fill="#C3CBD9"/><circle cx="118" cy="30" r="5" fill="#C3CBD9"/><circle cx="196" cy="46" r="5" fill="#C3CBD9"/><circle cx="214" cy="118" r="5" fill="#C3CBD9"/><circle cx="160" cy="132" r="5" fill="#C3CBD9"/><circle cx="30" cy="92" r="5" fill="#C3CBD9"/><circle cx="232" cy="78" r="5" fill="#C3CBD9"/>'+
   '<circle class="pr" cx="130" cy="104" r="34"/><circle class="pr p2" cx="130" cy="104" r="34"/><ellipse cx="130" cy="106" rx="14" ry="4" fill="rgba(11,26,46,.15)"/>'+
   '<path class="pp" d="M130 104s-28-25-28-47a28 28 0 0 1 56 0c0 22-28 47-28 47z"/><rect class="lk" x="120" y="52" width="20" height="15" rx="3.5"/><path class="lk2" d="M124.5 52v-5a5.5 5.5 0 0 1 11 0v5"/>'+
-  '<rect x="92" y="122" width="76" height="22" rx="11" fill="#fff"/><text x="130" y="137" text-anchor="middle" class="nmt">Open today</text></svg>'+
-  '<div><span class="nk">One spot per area</span><b class="nh">The '+X(A.town)+' spot is open.</b><p class="ns">We take one '+X(A.svc)+' per area. If a rival signs first, it\'s theirs, and you can\'t buy it back.</p></div></div>');
+  '<rect x="92" y="122" width="76" height="22" rx="11" fill="#fff"/><text x="130" y="137" text-anchor="middle" class="nmt">Your area</text></svg>'+
+  '<div><span class="nk">Limited spots</span><b class="nh">Spots in '+X(A.town)+' are limited.</b><p class="ns">We keep the number of '+X(A.svc)+'s we take on in each area small. The ones who start first build the proof AI leans on.</p></div></div>');
  if(P.filter(x=>x.startsWith('<div class="np t"')).length===1)P.forEach((x,i)=>{if(x.startsWith('<div class="np t"'))P[i]=x.replace('<div class="np t">','<div class="np t w">')});
  return '<div class="stnow2">'+P.join('')+'</div>'}
 /* the cost: nine vendors stacked up, against one plan */
@@ -3532,7 +3564,7 @@ function vStory(){STCH=[];const A=stData(),{E,town,svc,noun,nn,rows,ri,rival,ti}
  const top=rows.find(r=>r.c&&r.c.length)||rows[0]||null,topYou=top&&top.n>0,firstN=top&&top.c&&top.c.length?stName2(top.c[0]):null;
  const nRiv=WHO.length-1,lead='We asked '+stEngs(E)+' the questions people ask when they look for a '+X(svc)+' in '+X(town)+', read every answer, and pulled '+(TR?MONTHS.length+' months of Google data':'Google data')+' on you and '+(nRiv===1?'your closest rival':'your '+nRiv+' closest rivals')+'.';
  const chips=[asked?asked+' AI answers read':'',rows.length?rows.length+' everyday searches':'',nRiv?nRiv+' rivals':'',TR?MONTHS.length+' months of Google visits':'',D.vt?'12 months of search demand':''].filter(Boolean);
- const navf=have=>'<nav class="stnav" aria-label="Chapters"><a class="lg" href="./" data-home title="Start a new search">'+LOGO+'<span>Local AI Registry</span></a><div class="stnl">'+STC.filter(c=>have.includes('id="'+c[0]+'"')).map((c,i)=>'<a href="#'+c[0]+'" data-st="'+c[0]+'"><i>'+(i+1)+'</i>'+c[1]+'</a>').join('')+'</div><button type="button" class="stcta" data-ckx="open">Get started</button><i class="stprog"></i></nav>';
+ const navf=have=>'<nav class="stnav" aria-label="Chapters"><a class="lg" href="./" data-home title="Start a new search">'+LOGO+'<span>Local AI Registry</span></a><button type="button" class="stcur" aria-expanded="false" aria-label="Chapters"><i>1</i><span>Summary</span><em aria-hidden="true"></em></button><div class="stnl">'+STC.filter(c=>have.includes('id="'+c[0]+'"')).map((c,i)=>'<a href="#'+c[0]+'" data-st="'+c[0]+'"><i>'+(i+1)+'</i>'+c[1]+'</a>').join('')+'</div><button type="button" class="stcta" data-ckx="open">Get started</button><i class="stprog"></i></nav>';
  const cover='<header class="stcov" id="st-top"><div class="stcvi"><div class="stcvt"><div class="stk">AI visibility audit'+(when?' · '+X(when):'')+'</div><div class="stfor">Prepared for <b>'+X(B.full||ME)+'</b>'+(B.city?' · '+X(B.city):'')+'</div><h1>'+H+'</h1><p class="stlead">'+lead+'</p>'+
   '<div class="stchips">'+chips.map(c=>'<span>'+c+'</span>').join('')+'</div></div>'+(top&&firstN?stPhone(top.q,stName2(B.short||B.full||ME),topYou):'')+'</div><div class="stcart" data-deco aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i>'+stStars()+'<b class="sh s1"></b><b class="sh s2"></b><b class="sh s3"></b></div><div class="stcue" aria-hidden="true">Scroll<i></i></div></header>';
 
@@ -3623,7 +3655,7 @@ function vStory(){STCH=[];const A=stData(),{E,town,svc,noun,nn,rows,ri,rival,ti}
  const bad=CK.filter(c=>!SKIP.test(c.c)&&/^[FN]/.test(c.st||'')).sort((a,b)=>(/^F/.test(a.st)?0:1)-(/^F/.test(b.st)?0:1)),okc=CK.filter(c=>!SKIP.test(c.c)&&/^P/.test(c.st||''));
  const np=CK.filter(c=>/^P/.test(c.st||'')).length,nu=CK.filter(c=>stName(c.st)==='u').length,strs=INS.filter(x=>x.id.startsWith('str-'));
  let ch4='';
- if(bad.length)holdS=stSec('st-hold-1','What holds you back','You pass '+np+' of '+CK.length+(nu?' ('+nu+' not scored)':'')+'. <em>'+(bad.length===1?'One thing to fix.':'These '+bad.length+' are holding you back, worst first.')+'</em>','<span id="st-h2h" class="stanc"></span><span id="st-trust" class="stanc"></span><div class="sthg">'+bad.map(card).join('')+'</div>'+allT+
+ if(bad.length)holdS=stSec('st-hold-1','What holds you back','You pass '+np+' of '+CK.length+(nu?' ('+nu+' not scored)':'')+'. <em>'+(bad.length===1?'One thing to fix.':'These '+bad.length+' are holding you back, worst first.')+'</em>','<span id="st-h2h" class="stanc"></span><span id="st-trust" class="stanc"></span><div class="sthg stswp">'+bad.map(card).join('')+'</div>'+(bad.length>1?'<p class="stswipe">Swipe to see all '+bad.length+' <i aria-hidden="true"></i></p>':'')+allT+
   stSo('AI cross-checks these '+CK.length+' places before it names anyone. With '+bad.length+' of them coming up short, it can\'t confirm you, so it names someone it can.')+
   '<a class="stbridge" href="#st-hold" data-stgo="st-hold"><span>'+(bad.length===1?'That one':'These '+bad.length)+' usually take'+(bad.length===1?'s':'')+' a separate vendor each.</span><b>We fix them as one plan: the Blueprint</b><i aria-hidden="true"></i></a>');
  if(okc.length||strs.length)ch4+=stSec('st-good','What\'s working',strs.length?strs[0].h:'You already pass '+okc.length+(okc.length===1?' check':' checks')+'. <em>'+(okc.length===1?'This counts':'These count')+' in your favor.</em>',
@@ -3661,12 +3693,12 @@ function vStory(){STCH=[];const A=stData(),{E,town,svc,noun,nn,rows,ri,rival,ti}
  ch5+=stSec('st-plan','The plan','One team, all 11 checks. <em>Here\'s how the first eight months go.</em>',
   PHtml+
   '<div class="stoffer"><div class="sto-p"><s data-was hidden>$'+fmt(BASE)+'</s><b data-price>$'+fmt(P)+'</b><small>/mo</small><div class="aft" data-after hidden></div><div class="cdn" hidden></div></div>'+
-  '<ul><li><b>Guaranteed.</b> You appear in AI answers by day 90, or billing stops and we keep working until you do.</li>'+(stTaken(town)?'':'<li><b>Area exclusivity.</b> One business like yours per area.</li>')+(promo&&promo.program==='ff'?'':'<li><b>Grandfathered.</b> Keep this price as long as you stay.</li>')+'<li><b>Month to month.</b> Cancel anytime.</li></ul>'+
+  '<ul><li><b>Guaranteed.</b> You appear in AI answers by day 90, or billing stops and we keep working until you do.</li><li><b>Limited spots.</b> We take on a small number of businesses like yours in each area.</li>'+(promo&&promo.program==='ff'?'':'<li><b>Grandfathered.</b> Keep this price as long as you stay.</li>')+'<li><b>Month to month.</b> Cancel anytime.</li></ul>'+
   '<div class="ffb" data-ff hidden>'+FFTERMS+'</div><div class="sto-a"><button type="button" class="btn2" data-ckx="open">Get started →</button>'+promoBox()+'</div></div>'+
   (EXPL.length?'<h3 class="stsubh">Where our team built its experience</h3><div class="stlogos">'+EXPL.map(l=>'<img src="'+l.f+'" alt="'+X(l.a)+'"'+(l.c?' class="'+l.c+'"':'')+' loading="lazy" decoding="async">').join('')+'</div>':'')+
   (FACES.length?'<h3 class="stsubh">Trusted by aesthetic and medical leaders, <span class="nw">named with permission</span></h3><div class="stdocs">'+FACES.map(f=>'<div class="dd"><img src="'+f.f+'" alt="" loading="lazy" decoding="async"><b>'+X(f.n)+'</b>'+(f.r?'<span>'+X(f.r)+'</span>':'')+'</div>').join('')+'</div>':'')+
   stSrc('Every item waits for your approval. Multiple locations? Ask about pricing.')+
-  '<div class="stend"><div>'+(stTaken(town)?'<span class="k">In AI answers by day 90</span><b>Be the name AI gives in '+X(town)+'.</b><p>Or billing stops and we keep working until you do.</p>':'<span class="k">One '+X(svc)+' per area</span><b>The '+X(town)+' spot is open.</b><p>In AI answers by day 90, or billing stops and we keep working until you do.</p>')+'</div><button type="button" class="btn2" data-ckx="open">Get started →</button></div>');
+  '<div class="stend"><div><span class="k">In AI answers by day 90</span><b>Be the name AI gives in '+X(town)+'.</b><p>Or billing stops and we keep working until you do.</p>'+'</div><button type="button" class="btn2" data-ckx="open">Get started →</button></div>');
  const notes=NOTES.length?'<details class="stnotes"><summary>How we measured</summary><ul>'+NOTES.map(n=>'<li>'+X(n)+'</li>').join('')+'</ul></details>':'';
 
  const act1=stChap('st-answer',1,'Where you stand','How AI picks a business, and what happens today when your '+noun+'s ask.')+stHow(A,T)+ch1+(trafBad?trafS:'');
@@ -3767,9 +3799,13 @@ function stWire(){stHero();const rv=[...STAGE.querySelectorAll('.story .rv')].fi
  const links=[...STAGE.querySelectorAll('.stnav [data-st]')];if(!links.length)return;
  const ids=STC.map(c=>c[0]),secs=ids.map(id=>document.getElementById(id)).filter(Boolean);
  const on=()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)k=i});let hit=null;links.forEach(a=>{const o=a.dataset.st===(secs[k]&&secs[k].id);a.classList.toggle('on',o);if(o)hit=a});
+  const cur=STAGE.querySelector('.stcur');if(cur&&hit){cur.querySelector('i').textContent=hit.querySelector('i').textContent;cur.querySelector('span').textContent=hit.textContent.replace(/^\d+/,'')}
   const bar=hit&&hit.parentElement;if(bar&&bar.scrollWidth>bar.clientWidth&&on.k!==k){on.k=k;bar.scrollTo({left:hit.offsetLeft-(bar.clientWidth-hit.offsetWidth)/2,behavior:'smooth'})}};
  if(stWire.f)removeEventListener('scroll',stWire.f);stWire.f=on;addEventListener('scroll',on,{passive:true});on();
- links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();stTo(a.dataset.st)}))}
+ links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();nav.classList.remove('open');cb&&cb.setAttribute('aria-expanded','false');stTo(a.dataset.st)}));
+ const nav=STAGE.querySelector('.stnav'),cb=nav&&nav.querySelector('.stcur');
+ if(cb)cb.addEventListener('click',()=>{const o=nav.classList.toggle('open');cb.setAttribute('aria-expanded',o)});
+ if(!stWire.nc){stWire.nc=1;document.addEventListener('click',e=>{const n=document.querySelector('.stnav.open');if(n&&!n.contains(e.target)){n.classList.remove('open');const b=n.querySelector('.stcur');b&&b.setAttribute('aria-expanded','false')}})}}
 function stTo(id){const el=document.getElementById(id);if(!el)return;const y=el.getBoundingClientRect().top+scrollY-(MOB()?64:80);scrollTo({top:Math.max(0,y),behavior:'smooth'})}
 function render(){STAGE.onclick=null;if(cur!=='scan')clearInterval(scanTimer);const mo=cur==='find'||cur==='scan';document.body.classList.toggle('mapon',mo);mapPause(!mo);if(mo)mapEnsure();document.body.classList.toggle('storymode',cur==='story');({find:vFind,scan:vScan,story:vStory})[cur]();if(cur==='scan')mapFocus();if(cur==='story'){ckWire();promoWire()}
  STAGE.querySelectorAll('.chap button').forEach(b=>b.disabled=!D);
