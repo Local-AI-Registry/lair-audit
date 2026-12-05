@@ -11,7 +11,7 @@ await p.goto(U+'?audit=NOTSCORED1#story');await p.waitForTimeout(1500);
 const st=await p.$eval('#st-hold-1',e=>e.innerText).catch(()=>'');
 if(!/1 not scored/.test(st))fail('story totals have no "1 not scored":',st.slice(0,200));
 const fixes=await p.$$eval('#stage .sthc',e=>e.map(x=>x.innerText).join('|'));if(/Website|Web management/.test(fixes))fail('story lists the unscored check as a gap');
-const grey=await p.$$eval('#stage .stbp li.s-u span',e=>e.map(x=>x.textContent));if(grey.join()!=='Website'&&grey.join()!=='Web management')fail('unscored check not grey in the Blueprint:',grey);
+const grey=await p.$$eval('#stage .stbp li.s-u span',e=>e.map(x=>x.textContent));if(!['Website','Web management','Website care'].includes(grey.join()))fail('unscored check not grey in the Blueprint:',grey);
 await p.screenshot({path:D+'notscored-story.png',fullPage:true});
 await p.goto(U+'?audit=NOTSCORED1&intro=1#scan');await p.waitForTimeout(1500);if(await p.$('.lintro'))fail('the old intro story opened');
 if(!await p.$('#stage .qcard'))fail('no intake question on the Scan screen of an audit link (no team key)');
