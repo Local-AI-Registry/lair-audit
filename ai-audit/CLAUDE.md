@@ -53,9 +53,8 @@ from the audit's own data: a section without its data is left out, never shown w
   change or real seasonality (`vt`), cost per click, an open field, a rival heating up (`mom`: new links up 30%+, else new ranked
   searches), searches a month where AI names someone else, and clear strengths. Weights follow the owner's goal (`ANS.goal`) and the
   rival they named (`ANS.rival`). Never a claim the data doesn't back: a finding with missing data is skipped.
-- The arc never changes; the data fills it. Each act opens with a chapter card (big outlined number, line-art drawing that draws itself)
-  and a fill-in-the-blank sentence (`stMad()`, blanks `mlS()`): each blank is the audit's own number or name and fills in as it scrolls
-  into view. A blank whose data is missing drops its whole clause, never a dash.
+- The arc never changes; the data fills it. Each act opens with a chapter card (big outlined number, line-art drawing that draws itself).
+  No fill-in-the-blank openers and no thick underlines under numbers.
 - Cover (navy, animated glow, stars, rings): the headline always leads with the business ("AI named <business> in N of M answers"),
   never a rival's name; the phone shows the business's own name in the answer, or "Not in this answer yet".
 - The short version (`st-sum`): the top 4 findings (always at least one strength), each linking to its section, plus their goal.
@@ -74,7 +73,12 @@ from the audit's own data: a section without its data is left out, never shown w
 - 6 Sounds expensive? (`st-cost`, `stCost()`): the 9 vendors stacked (`VEND`, the plan screen's list) against the plan price.
 - 7 What it's worth (`st-prize`): "N new customers a month pays for it", lost customers × average spend, then:
 - The prize, told in patients, not big dollar totals: "N new patients a month covers the plan; AI sends about M a month
-  elsewhere" (dots), then where the M come from (searches × 2.3% × share AI gives someone else). When N is more than M it says so
+  elsewhere" (dots), then where the M come from (`stChain()`; the math lives in one place, `RATE()`, `capN()` in `sales.tpl.html`):
+  searches a month × 2.3% act (Ruler Analytics) × 36% let AI help them choose (rater8 2026 Patient Choice Report: 36% of
+  patients who looked for a doctor in the past year named AI tools as an influence) × for plastic surgery only (`SURG()`,
+  category `plas`) 38% of consults go on to surgery (Boudreault et al., Annals of Plastic Surgery 2016, UC Davis: 262 of 687)
+  × share AI gives someone else. Then capped at the owner's capacity answer (`cap`), with the uncapped number in the source.
+  Every screen (summary, worth, proposal, Why now) uses the same `RATE()`; never a bare 2.3% again. When N is more than M it says so
   plainly (and, for a business already winning, that the plan protects the lead). No cited price: the M only, and "Set your average
   spend". "Change" next to the price lets a rep type the owner's real spend (saved as their answer). Then a matched case study
   (`CARDS`, own line chart), the plan ("Where we start": the top 3 fixes for their goal; $5,000 or the promo price; the 4 promises, Get started, Have a code?), the 5 phases, next steps,
@@ -147,10 +151,10 @@ and `a/<id>/card.png` (1200x630, drawn by `_build/share/card.js` with the site's
 - By hand (a different name, an older audit): `python3 ai-audit/_build/share.py <audit id> [--name "Exact Name"]` from the repo root.
 
 ## Questions during the scan
-- With a team key, or on any saved audit link (`?audit=`), the Scan screen asks the owner up to 11 optional questions (`QDEF` in `sales.tpl.html`): who's joining
+- With a team key, or on any saved audit link (`?audit=`), the Scan screen asks the owner up to 12 optional questions (`QDEF` in `sales.tpl.html`): who's joining
   (owner, marketing lead, clinician, a mix), who they lose customers to, whether that rival works with an agency, services to grow
   (up to 3, or their own), spend (quick picks or a typed amount), how often they come back, what they keep of every $100 (margin),
-  new customers a month, where most find them, marketing spend a month, and what matters most right now.
+  new customers a month, how many more a month they could take (surgeries for plastic surgery; caps every count), where most find them, marketing spend a month, and what matters most right now.
   Who's joining only changes emphasis, never data: a clinician gets "what it tells them" on Ask AI and no profit line unless they
   give a margin; a marketing lead gets the 9-vendor price anchor.
   The next question shows as soon as one is answered or skipped. Live scans wait (up to 20s) for the business type so the
