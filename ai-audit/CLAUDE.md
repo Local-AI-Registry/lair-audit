@@ -127,6 +127,15 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   border-box; gap pictures capped at 120px tall, Blueprint list without status words (the color says it), Why now's split as two
   readable tiles (`.nmob`) under the drawing, doctors in 3 columns. Headlines (`.sth`) only fade in, never slide, so they don't hang
   over the card below. Check every change at 390px wide (`devices['iPhone 13']`).
+- Plain language first (the layman pass): the page is read by owners, not marketers. One headline, one picture, one takeaway per
+  section. "What it means" and "What we'll do" sit side by side in one takeaway card (`.sttk`, wrapped in `vStory()` when a
+  `stSo()` is followed by a `stHelp()`). Sources sit behind a small "Where this comes from" tap (`stSrc(t)`; `stSrc(t,1)` keeps a
+  label visible, as the case study's "Illustrative path" must be). Chapter cards open with a question that carries the story on
+  ("So who is winning <town> instead?") and their number matches the nav (`{{N:<id>}}`, filled in by `vStory()`). The local market
+  shows the map and the top 5 searches; the Google visits chart and the search calendar sit in "See the numbers" (`.stmore`, a
+  `<details>`; `stTo()` opens it when a link points inside). Checks use plain names (`SHORTC`: Reviews, News coverage, Search basics,
+  Photo tags, Website care, AI tracking, Articles about you, Best-of lists), "Google's top 3 map spots" never "map pack", and the plan
+  phases (`PHS`) avoid SEO terms. The worth section shows "Based on $X average spend per <noun>. Change" (`stSpendVis()`).
 - CSS class names are global and short ones clash: `.ld` is the full-page loader cover (it blanked the cost section once), `.bk` is a
   button, `.stx` is the chart hover overlay (absolute, inset 0), and `.pin`, `.new`, `.rc` are taken. Prefix new classes (`st…`, `cs…`) and grep the template before using one.
 - Status names and colors are the same everywhere: Passed (green), Needs work (amber), Failed (red), Not scored (grey, `stName()` 'u',
