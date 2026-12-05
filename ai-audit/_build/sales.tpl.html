@@ -1547,7 +1547,8 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .steq{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
 .steq div{flex:1;min-width:130px;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 1px 0 var(--rule)}
 .steq b{display:block;font:700 30px/1.05 var(--fu);letter-spacing:-.01em}.steq span{display:block;font-size:13px;line-height:1.35;color:var(--muted);margin-top:6px}
-.steq i{align-self:center;font-style:normal;font:700 22px var(--fu);color:var(--blue2)}.steq .r{background:var(--ink);color:#fff}.steq .r span{color:rgba(255,255,255,.7)}
+.steq i{align-self:center;font-style:normal;font:700 22px var(--fu);color:var(--blue2)}.steq .r{background:var(--ink);color:#fff}
+.steq.long div{min-width:96px;padding:14px 14px}.steq.long b{font-size:26px}.steq.long i{font-size:18px}.steq .r span{color:rgba(255,255,255,.7)}
 .stspend{font-size:13px;font-weight:700;color:var(--blue)}.stask{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 0;font-size:15px;color:var(--body)}.stk2{margin:26px 0 10px;color:var(--muted)}.stsplit{height:14px;border-radius:99px;background:var(--coral);overflow:hidden;margin-top:22px}.stsplit div{height:100%;background:var(--ok)}
 .stsl{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--body)}.stsl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--blue3)}
 .stsl i.y{background:var(--ok)}.stsl i.n{background:var(--coral)}.stsl i.on{background:var(--blue)}
@@ -1955,6 +1956,20 @@ function growHit(q){const g=ANS.grow||[];q=String(q).toLowerCase();return g.some
 function ansLoad(k,server){ANSK=k;let a={};try{a=JSON.parse(localStorage.getItem('lair-ans:'+k)||'{}')}catch(e){}ANS=Object.assign({},a,server&&typeof server==='object'?server:{});QDONE=new Set(Object.keys(ANS).filter(x=>x!=='skipped').concat(ANS.skipped||[]))}
 function ansSave(){if(!ANSK)return;try{localStorage.setItem('lair-ans:'+ANSK,JSON.stringify(ANS))}catch(e){}
  if(ANS_AID&&TEAM)fetch(API+'/audits/'+encodeURIComponent(ANS_AID)+'/answers',{method:'PUT',headers:{'X-Team-Key':TEAM,'Content-Type':'application/json'},body:JSON.stringify(ANS)}).catch(()=>{})}
+/* ---------- realistic new-customer math (one place for every screen) ----------
+   searches a month x 2.3% act (Ruler Analytics) x 36% let AI shape the choice (rater8 2026 Patient Choice Report, ~1,000 US patients:
+   36% of patients who looked for a doctor in the past year named AI tools as an influence) x, for plastic surgery only, 38% of consults
+   go on to surgery (Boudreault et al., Annals of Plastic Surgery 2016, UC Davis: 262 of 687 consults). Then capped at how many more a
+   month they told us they could take (the cap answer; 0 or unset = no cap). */
+const CONV=0.023,AIUSE=0.36,CONSULT=262/687;
+const SURG=()=>qcat()==='plas';
+const RATE=()=>CONV*AIUSE*(SURG()?CONSULT:1);
+const CAP=()=>ANS.cap>0?ANS.cap:null;
+const capN=n=>n==null?n:CAP()!=null?Math.min(n,CAP()):n;
+const capped=n=>n!=null&&CAP()!=null&&n>CAP();
+/* the chain as text, for footnotes: " × 2.3% book a consult (Ruler Analytics) × 36% use AI to choose (rater8 2026) × 38% ..." */
+const rateTxt=noun=>' × 2.3% '+(SURG()?'book a consult':'become '+noun+'s')+' (Ruler Analytics) × 36% let AI help them choose (rater8, 2026)'+(SURG()?' × 38% of consults go on to surgery (UC Davis study)':'');
+const capTxt=n=>capped(n)?' Capped at '+fmt(CAP())+' a month, what you told us you could take on.':'';
 function applyAns(){if(!D)return;if(ANS.spend>0){price=Math.round(ANS.spend);RMIN=Math.min(RMIN,Math.max(5,Math.round(price/4)));RMAX=Math.max(RMAX,Math.round(price*3))}}
 /* the owner's business type, from Google's category and the name: sets the wording and the choices in the questions */
 const CATS=[[/dispens|cannabis|marijuana|weed/i,'disp'],[/smoke|vape|cbd|hemp|kratom|head shop/i,'shop'],[/med ?spa|aesthetic|botox|inject|laser clinic/i,'spa'],[/dent|orthodont/i,'dent'],[/derm|skin/i,'derm'],[/plastic|cosmetic surg/i,'plas'],[/chiro/i,'chiro'],[/physical therap|physiotherap|sports med/i,'pt'],[/optom|eye|lasik|ophthal|vision/i,'eye'],[/weight|\biv\b|hormone|wellness|longevity|ketamine/i,'well'],[/hair (restor|transplant|loss)/i,'hair'],[/veterin|animal|\bpet\b/i,'vet'],[/therap|counsel|psych|mental/i,'mind'],[/urgent|primary care|family (medicine|practice)|clinic|medical|doctor|physician|health|podiat|allerg|surgeon|surgery|cardio|orthop|pediatr|gyn|urolog|audiolog|acupunct|hospital|nurs/i,'clinic']];
@@ -1991,6 +2006,7 @@ const QDEF=[
   opts:()=>qretail()?[['Every week or two',36],['About monthly',12],['A few times a year',4],['Just once',1]]:[['Just once',1],['2 to 3 times',2.5],['4 to 6 times',5],['About monthly',12]]},
  {id:'margin',ctx:'While we write your audit',q:()=>'Of every $100 a '+qnoun()+' spends, about how much do you keep?',why:'Optional. Shows what covers the plan in profit, not just revenue.',kind:'chips',opts:()=>[['About $20',20],['About $30',30],['About $40',40],['About $50',50],['$60 or more',60]]},
  {id:'newpm',ctx:'While we look you up across the web',q:()=>'About how many new '+qnoun()+'s do you get a month?',why:'So we can compare what AI could add with what you get now.',kind:'chips',opts:()=>[['Under 10',5],['10 to 30',20],['30 to 75',50],['75 to 150',110],['150+',200]]},
+ {id:'cap',ctx:'While we write your audit',q:()=>SURG()?'How many more surgeries could you book a month?':'How many more new '+qnoun()+'s could you take on a month?',why:'Optional. We never count more than you could see.',kind:'chips',opts:()=>SURG()?[['1 or 2',2],['3 to 5',5],['6 to 10',10],['11 to 20',20],['No real limit',0]]:[['Up to 5',5],['Up to 10',10],['Up to 25',25],['Up to 50',50],['No real limit',0]]},
  {id:'source',ctx:'While we look you up across the web',q:()=>'Where do most new '+qnoun()+'s find you today?',why:'We\'ll build on what already works.',kind:'say',opts:()=>['Google','Word of mouth','Instagram or Facebook','Walk-ins','Ads','AI assistants']},
  {id:'mspend',ctx:'While we write your audit',q:()=>'What do you spend on marketing a month now?',why:'Ads, agencies and tools together. Only shown on your proposal.',kind:'chips',opts:()=>[['Nothing',0],['Under $1,000',500],['$1,000 to $3,000',2000],['$3,000 to $7,500',5000],['$7,500+',10000]]},
  {id:'goal',ctx:'While we write your audit',q:()=>'What matters most to you right now?',why:'We\'ll lead your plan with it.',kind:'say',opts:()=>['More new '+qnoun()+'s',qretail()?'Sell more of one thing':'More of one service','Beat a competitor','Fill slow days','Be the one AI recommends']}];
@@ -2296,7 +2312,7 @@ function sumGauge(){const sc=D.score,cx=110,cy=115,R=90,pt=(v,r)=>{const a=Math.
   mk(sc.avg,'#5A647A','avg '+sc.avg,same?-12:0)+(sc.top!=null&&sc.top!==sc.you?mk(sc.top,'#FF5A3C','top '+sc.top,same?12:sc.top>85?-6:6):'')+
   '<text x="110" y="104" text-anchor="middle" class="sgn">'+sc.you+'</text><text x="110" y="122" text-anchor="middle" class="sgc">AI score</text></svg>'}
 function vSum(){const sc=D.score,noun=qnoun(),nn=c=>one(fmt(c))?noun:noun+'s',F=sumFixes(),nf=F.length,AH=sumAhead();
- const VL=D.vol_loc&&D.vol_loc.level,local=TOTAL&&VL!=='country',sh=SHARE??0,lostC=local?TOTAL*0.023*(1-sh):null,PR=planPrice(),pm=promoMonths();
+ const VL=D.vol_loc&&D.vol_loc.level,local=TOTAL&&VL!=='country',sh=SHARE??0,lostC=local?capN(TOTAL*RATE()*(1-sh)):null,PR=planPrice(),pm=promoMonths();
  const vis=ANS.visits>0?ANS.visits:null;
  const ms=momStats(),hot=ms?WHO.map((_,k)=>k).slice(1).find(k=>ms.st[k]&&ms.st[k].lab==='hot'):null;
  /* 01 */
@@ -2316,7 +2332,7 @@ function vSum(){const sc=D.score,noun=qnoun(),nn=c=>one(fmt(c))?noun:noun+'s',F=
   const SHORT={1:'Once',2.5:'2 to 3× a year',5:'4 to 6× a year',4:'Few times a year',12:'Monthly',36:'Every week or two'},segs=VO.map(o=>[o[0],SHORT[o[0]]||o[1]]);if(vis&&!segs.some(o=>o[0]===vis))segs.push([vis,ansLabel('visits')||fmt1(vis)+'× a year']);segs.sort((a,b)=>a[0]-b[0]);
   const seg='<div class="smvc"><span class="lbl">If they come back'+(vis?' <span class="fromu">From you</span>':'')+'</span><div class="smseg" role="group" aria-label="How often they come back">'+segs.map(o=>'<button type="button" data-sumv="'+o[0]+'" aria-pressed="'+(o[0]===sv)+'" class="'+(o[0]===sv?'on':'')+'">'+X(o[1])+'</button>').join('')+'</div></div>';
   B2='<div class="smh2">'+H+'</div>'+figs+eq+seg+
-   '<div class="smfoot">'+(lr!=null&&lr>=1?lr+' new '+nb(lr)+' a month go to others when AI names them instead of you: '+fmt(TOTAL)+(D.volx?' est.':'')+' searches a month × 2.3% × '+Math.round((1-sh)*100)+'% where AI names someone else. ':
+   '<div class="smfoot">'+(lr!=null&&lr>=1?lr+' new '+nb(lr)+' a month go to others when AI names them instead of you: '+fmt(TOTAL)+(D.volx?' est.':'')+' searches a month'+rateTxt(noun)+' × '+Math.round((1-sh)*100)+'% where AI names someone else.'+capTxt(TOTAL*RATE()*(1-sh))+' ':
     lostC==null?(TOTAL?'Google only has nationwide search numbers for these searches, so there is no monthly count of '+noun+'s going elsewhere. ':'Google has no monthly search numbers for these searches in your area, so there is no monthly count of '+noun+'s going elsewhere. '):'')+
    '$'+fmt(price)+' a visit'+(ANS.spend?' (from you)':D.priceLabel?' ('+X(String(D.priceLabel).replace(/^.*\(([^)]*)\)\s*$/,'$1'))+')':'')+' × '+fmt1(sv)+(sv===1?' visit':' visits')+' a year.'+(pm?' *'+promoTerm()+', then $'+fmt(BASE)+'/mo.':'')+'</div>'}
  const K2='<div class="card smc2 fade" style="animation-delay:.1s"><div class="smh"><b>02</b><span>What it would take</span></div>'+B2+'</div>';
@@ -2347,7 +2363,7 @@ function vScore(){const sc=D.score,ab=sc.you-sc.avg;const sv=S[0]&&S[0].v||[],la
    Searches a month for what they offer x 2.3% become customers (Ruler Analytics) x average spend = what they could make,
    then where it goes now: the share AI sends to someone else, and the share AI gives them. The slider sets the average spend.
    No local search numbers (none for the area, or only nationwide): what one new customer is worth instead, never a guess. */
-function valueBody(sc,last){const tot=price==null?null:TOTAL*0.023*price,cust=TOTAL*0.023,sh=SHARE??0,noun=qnoun(),VL=D.vol_loc&&D.vol_loc.level,wide=VL==='country',noVol=!TOTAL,
+function valueBody(sc,last){const sh=SHARE??0,cust=TOTAL*RATE()*sh+capN(TOTAL*RATE()*(1-sh)),tot=price==null?null:cust*price,noun=qnoun(),VL=D.vol_loc&&D.vol_loc.level,wide=VL==='country',noVol=!TOTAL,
   rivalAI=AIM&&AIM.slice(1).some(v=>v>0),$$=v=>v==null||wide||noVol?'–':'$'+fmt(v),nn=c=>one(fmt(c))?noun:noun+'s',vy=ANS.visits>1?ANS.visits:0;
  const towns=D.vol_loc&&D.vol_loc.towns&&D.vol_loc.towns.length>1?D.vol_loc.towns:null;
  const slider='<div class="col" style="gap:calc(.5*var(--u));margin-top:calc(1.2*var(--u))"><input class="rng" type="range" min="'+RMIN+'" max="'+RMAX+'" step="1" value="'+(price==null?Math.round((RMIN+RMAX)/2):price)+'" id="sc-r" aria-label="Average spend per '+noun+'"><div class="sl"><span>$'+fmt(RMIN)+'</span><span>'+(ANS.spend?'Your answer: $'+fmt(ANS.spend):PRICE0==null?'No published average for your category: set yours':'Starting point: $'+fmt(PRICE0))+'</span><span>$'+fmt(RMAX)+'</span></div></div>';
@@ -2356,16 +2372,16 @@ function valueBody(sc,last){const tot=price==null?null:TOTAL*0.023*price,cust=TO
   '<div class="sub">'+(wide?'Google only has nationwide search numbers for these searches, not ones for your area,':'Google has no monthly search numbers for these searches in your area right now,')+' so we don\'t put a monthly dollar figure on it. What we do know: AI names you in '+Math.round(sh*100)+'% of answers, and every '+noun+' it sends to someone else is worth about this much.</div>'+
   '<div class="bar2" aria-hidden="true"><i style="width:'+(sh*100)+'%;background:var(--ok)"></i><i style="width:'+((1-sh)*100)+'%;background:var(--coral)"></i></div><div class="sl"><span>AI names you: '+Math.round(sh*100)+'%</span><span>Someone else: '+Math.round((1-sh)*100)+'%</span></div>'+slider+'</div>';
  return '<div class="mini3 fade"><span style="display:inline-flex;align-items:center;gap:calc(.6*var(--u))">AI score <b>'+sc.you+'</b>'+IB+'</span>'+(SHARE!=null?'<span><b>'+Math.round(sh*100)+'%</b> of AI answers name you</span>':'')+(last?'<span><b>'+fmtV(last)+'</b> Google visits /mo</span>':'')+'</div>'+
-  '<div class="chain fade"><div class="card"><span>'+(D.volx?'Est. searches':'Searches')+' a month for what you offer</span><b>'+(noVol?'–':fmt(TOTAL))+'</b>'+where+'</div><div class="op">×</div><div class="card"><span>Become '+noun+'s</span><b>2.3%</b><span>average conversion rate (Ruler Analytics)</span></div><div class="op">×</div><div class="card" style="box-shadow:inset 0 0 0 calc(.2*var(--u)) var(--ok),var(--shadow)"><span>Your average spend per '+noun+'</span><b id="sc-p">'+(price==null?'–':'$'+fmt(price))+'</b><span>'+(price==null?'Set your average spend with the slider below':ANS.spend?'What you told us <span class="fromu">From you</span>':X(D.priceLabel||'Drag the slider below to match your business'))+'</span></div></div>'+
+  '<div class="chain fade"><div class="card"><span>'+(D.volx?'Est. searches':'Searches')+' a month for what you offer</span><b>'+(noVol?'–':fmt(TOTAL))+'</b>'+where+'</div><div class="op">×</div><div class="card"><span>'+(SURG()?'Book a consult, then surgery':'Become '+noun+'s')+'</span><b>'+(Math.round(RATE()*1000)/10)+'%</b><span>2.3% act (Ruler Analytics) × 36% let AI help them choose (rater8, 2026)'+(SURG()?' × 38% of consults go on to surgery (UC Davis study)':'')+'</span></div><div class="op">×</div><div class="card" style="box-shadow:inset 0 0 0 calc(.2*var(--u)) var(--ok),var(--shadow)"><span>Your average spend per '+noun+'</span><b id="sc-p">'+(price==null?'–':'$'+fmt(price))+'</b><span>'+(price==null?'Set your average spend with the slider below':ANS.spend?'What you told us <span class="fromu">From you</span>':X(D.priceLabel||'Drag the slider below to match your business'))+'</span></div></div>'+
   ((noVol||wide)?ALT:'<div class="card pad col fade" style="flex:1;gap:calc(1*var(--u));justify-content:center">'+
   '<div class="wins"><div class="t"><span class="lbl">What you could make</span><b><span id="sc-t">'+$$(tot)+'</span><small> /mo</small></b><span class="c">'+fmt(cust)+' new '+nn(cust)+' a month from these searches</span></div>'+
-  '<div class="g"><span class="lbl">Where it goes now</span><b><span id="sc-g">'+$$(tot==null?null:tot*(1-sh))+'</span><small> /mo</small></b><span class="c">'+fmt(cust*(1-sh))+' '+(one(fmt(cust*(1-sh)))?'goes':'go')+(rivalAI?' to a competitor AI names instead':' to someone else')+'</span></div>'+
-  '<div class="w"><span class="lbl">Yours now</span><b>'+(sh>0?'<span id="sc-w">'+$$(tot==null?null:tot*sh)+'</span><small> /mo</small>':'Nothing yet')+'</b><span class="c">AI names you in '+Math.round(sh*100)+'% of answers</span></div></div>'+
+  '<div class="g"><span class="lbl">Where it goes now</span><b><span id="sc-g">'+$$(tot==null?null:price*capN(TOTAL*RATE()*(1-sh)))+'</span><small> /mo</small></b><span class="c">'+fmt(capN(TOTAL*RATE()*(1-sh)))+' '+(one(fmt(capN(TOTAL*RATE()*(1-sh))))?'goes':'go')+(rivalAI?' to a competitor AI names instead':' to someone else')+'</span></div>'+
+  '<div class="w"><span class="lbl">Yours now</span><b>'+(sh>0?'<span id="sc-w">'+$$(tot==null?null:price*TOTAL*RATE()*sh)+'</span><small> /mo</small>':'Nothing yet')+'</b><span class="c">AI names you in '+Math.round(sh*100)+'% of answers</span></div></div>'+
   '<div class="bar2" aria-hidden="true"><i style="width:'+(sh*100)+'%;background:var(--ok)"></i><i style="width:'+((1-sh)*100)+'%;background:var(--coral)"></i></div>'+
   (ANS.newpm>0?'<div class="hint nowl">You get <b>'+ansText('newpm')+'</b> new '+noun+'s a month now <span class="fromu">From you</span>. AI could send about <b>'+fmt(cust)+'</b> a month.</div>':'')+
   (towns?'<div class="hint">Searches like “near me” added up across '+towns.map(X).join(', ')+'.</div>':'')+slider+'</div>')}
 function valueWire(){const r=$('#sc-r');if(!r)return;const hide=!TOTAL||(D.vol_loc&&D.vol_loc.level==='country'),upd=set=>{if(set)price=+r.value;const pv=price==null?+r.value:price;r.style.setProperty('--p',((pv-RMIN)/(RMAX-RMIN)*100)+'%');if(price==null)return;
- const tot=TOTAL*0.023*price,sh=SHARE??0,d=v=>hide?'–':'$'+fmt(v);$('#sc-p').textContent='$'+fmt(price);const w=$('#sc-w'),g=$('#sc-g'),t=$('#sc-t');if(w)w.textContent=d(tot*sh);if(g)g.textContent=d(tot*(1-sh));if(t)t.textContent=d(tot);const v=$('#sc-v');if(v)v.textContent='$'+fmt(price*(ANS.visits>1?ANS.visits:1))};
+ const sh=SHARE??0,wv=TOTAL*RATE()*sh*price,gv=capN(TOTAL*RATE()*(1-sh))*price,d=v=>hide?'–':'$'+fmt(v);$('#sc-p').textContent='$'+fmt(price);const w=$('#sc-w'),g=$('#sc-g'),t=$('#sc-t');if(w)w.textContent=d(wv);if(g)g.textContent=d(gv);if(t)t.textContent=d(wv+gv);const v=$('#sc-v');if(v)v.textContent='$'+fmt(price*(ANS.visits>1?ANS.visits:1))};
  r.addEventListener('input',()=>upd(1));upd(0)}
 STAGE.addEventListener('click',e=>{const b=e.target.closest('[data-info]');if(!b)return;const p=STAGE.querySelector('.pop');if(!p)return;p.hidden=!p.hidden;if(!p.hidden)p.querySelector('.x').focus()});
 
@@ -2398,7 +2414,7 @@ const vopt=()=>qcat()==='disp'?VOPTD:VOPT;
 const promoMonths=()=>promo&&promo.duration==='repeating'&&promo.months?promo.months:promo&&promo.duration==='once'?1:null;
 const promoTerm=()=>{const m=promoMonths();return !promo?'':promo.duration==='forever'?'for as long as you stay':m===3?'for your first 90 days':m===1?'for your first month':m?'for your first '+m+' months':''};
 function vWorth(){const noun=qnoun(),VL=D.vol_loc&&D.vol_loc.level,wide=VL==='country',noVol=!TOTAL,sh=SHARE??0,rivalAI=AIM&&AIM.slice(1).some(v=>v>0);
- const local=!noVol&&!wide,cust=local?TOTAL*0.023:null,lostC=local?cust*(1-sh):null,PR=planPrice(),pm=promoMonths(),AFT=pm?BASE:null;
+ const local=!noVol&&!wide,cust=local?TOTAL*RATE():null,lostC=local?capN(cust*(1-sh)):null,PR=planPrice(),pm=promoMonths(),AFT=pm?BASE:null;
  const vis=ANS.visits>0?ANS.visits:null,opts=vopt().slice();if(vis&&!opts.some(o=>o[0]===vis))opts.push([vis,ansLabel('visits')||vis+' times a year']);opts.sort((a,b)=>a[0]-b[0]);
  const be=(v,p)=>price==null?null:Math.ceil((p||PR)/(price*v)),sel=vis?opts.find(o=>o[0]===vis):null;
  const where=rivalAI?'to rivals':'to someone else',nn=c=>one(fmt(c))?noun:noun+'s';
@@ -2410,7 +2426,7 @@ function vWorth(){const noun=qnoun(),VL=D.vol_loc&&D.vol_loc.level,wide=VL==='co
  const left=local&&price!=null?
   '<div class="card pad col wl fade"><span class="kick">What AI sends elsewhere</span><div class="wbig"><b>$'+fmt(lostC*price)+'</b><small> /mo</small></div><div class="sub"><b>'+fmt(lostC)+'</b> new '+nn(lostC)+' a month go '+where+' when AI names them instead of you.</div>'+
    '<div class="bar2" aria-hidden="true"><i style="width:'+(sh*100)+'%;background:var(--ok)"></i><i style="width:'+((1-sh)*100)+'%;background:var(--coral)"></i></div><div class="sl"><span>AI names you: '+Math.round(sh*100)+'%</span><span>Someone else: '+Math.round((1-sh)*100)+'%</span></div>'+
-   '<div class="hint wmath">'+fmt(TOTAL)+(D.volx?' est.':'')+' searches a month across '+(D.vp||[]).length+' search terms'+(VL==='state'?' (statewide numbers)':'')+(D.volx?' (4× the measured volume: Google hides most searches in this category)':'')+' × 2.3% become '+noun+'s (Ruler Analytics) × '+Math.round((1-sh)*100)+'% where AI names someone else.'+
+   '<div class="hint wmath">'+fmt(TOTAL)+(D.volx?' est.':'')+' searches a month across '+(D.vp||[]).length+' search terms'+(VL==='state'?' (statewide numbers)':'')+(D.volx?' (4× the measured volume: Google hides most searches in this category)':'')+rateTxt(noun)+' × '+Math.round((1-sh)*100)+'% where AI names someone else.'+capTxt(cust*(1-sh))+
    (D.vp_left_out&&D.vp_left_out.length?' Left out: '+D.vp_left_out.length+' off-target searches, like "'+X(D.vp_left_out[0])+'".':'')+'</div>'+slider+'</div>':
   '<div class="card pad col wl fade"><span class="kick">What one new '+noun+' is worth</span><div class="wbig"><b id="sc-v">'+(price==null?'–':'$'+fmt(price*(vis||1)))+'</b></div><div class="sub">'+(price==null?'Set your average spend below.':vis?'In their first year: average spend × '+fmt1(vis)+' visits <span class="fromu">From you</span>':'On their first visit.')+'</div>'+
    '<div class="hint wmath">'+(noVol?'Google has no monthly search numbers for these searches in your area right now,':'Google only has nationwide search numbers for these searches, not ones for your area,')+' so we don\'t put a monthly dollar figure on it. What we do know: AI names someone else in '+Math.round((1-sh)*100)+'% of answers.</div>'+slider+'</div>';
@@ -2657,12 +2673,12 @@ STAGE.addEventListener('click',e=>{const b=e.target.closest('[data-sc]');if(!b)r
 /* ---------- PLAN ---------- */
 /* full potential from the Your score math (searches x 2.3% x spend); left out when any part is unknown or not local */
 /* under the plan price: how many new customers a month pay for it, and what share of the ones AI sends elsewhere that is */
-function beLine(){const be=beText();if(!be)return fpLine(1);const VL=D.vol_loc&&D.vol_loc.level,sh=SHARE??0,lostC=TOTAL&&VL!=='country'&&SHARE!=null?TOTAL*0.023*(1-sh):null,n1=+be.t.split(' ')[0];
+function beLine(){const be=beText();if(!be)return fpLine(1);const VL=D.vol_loc&&D.vol_loc.level,sh=SHARE??0,lostC=TOTAL&&VL!=='country'&&SHARE!=null?capN(TOTAL*RATE()*(1-sh)):null,n1=+be.t.split(' ')[0];
  return '<div class="fpv one bel"><span>Pays for itself at <button type="button" class="lnk wlink" data-step-set="1">See the math →</button></span><b>'+X(be.t)+'<small> '+(lostC&&n1&&!/ to /.test(be.t)&&n1<=lostC?'of the '+fmt(lostC)+' AI sends elsewhere':be.from.replace(/<[^>]+>/g,''))+'</small></b></div>'}
-function fpLine(compact){if(price==null||!TOTAL||(D.vol_loc&&D.vol_loc.level==='country')||SHARE==null)return '';const v=TOTAL*0.023*price*(1-SHARE);if(!(v>0))return '';
+function fpLine(compact){if(price==null||!TOTAL||(D.vol_loc&&D.vol_loc.level==='country')||SHARE==null)return '';const v=capN(TOTAL*RATE()*(1-SHARE))*price;if(!(v>0))return '';
  const vy=ANS.visits>1?ANS.visits:0;
- if(compact)return '<div class="fpv one" title="'+fmt(TOTAL)+' searches a month × 2.3% × $'+fmt(price)+' average spend × '+Math.round((1-SHARE)*100)+'% where AI names someone else'+(vy?' × '+vy+(one(vy)?' visit a year':' visits a year'):'')+'"><span>What AI sends elsewhere now</span><b>$'+fmt(v)+'<small> /mo'+(vy?' · $'+fmt(v*vy)+' over their first year':'')+'</small></b></div>';
- return '<div class="fpv"><span>What AI sends elsewhere now</span><b>$'+fmt(v)+'<small> /mo in new customers</small></b><small>'+fmt(TOTAL)+(D.volx?' est.':'')+(one(fmt(TOTAL))?' search a month × 2.3% × $':' searches a month × 2.3% × $')+fmt(price)+' average spend × '+Math.round((1-SHARE)*100)+'% where AI names someone else'+(ANS.spend?' (from you)':'')+(vy?'. Over their first year, at '+vy+' visits: $'+fmt(v*vy)+(ANS.visits?' (from you)':''):'')+'</small></div>'}
+ if(compact)return '<div class="fpv one" title="'+fmt(TOTAL)+' searches a month'+rateTxt(qnoun())+' × $'+fmt(price)+' average spend × '+Math.round((1-SHARE)*100)+'% where AI names someone else'+(vy?' × '+vy+(one(vy)?' visit a year':' visits a year'):'')+'"><span>What AI sends elsewhere now</span><b>$'+fmt(v)+'<small> /mo'+(vy?' · $'+fmt(v*vy)+' over their first year':'')+'</small></b></div>';
+ return '<div class="fpv"><span>What AI sends elsewhere now</span><b>$'+fmt(v)+'<small> /mo in new customers</small></b><small>'+fmt(TOTAL)+(D.volx?' est.':'')+(one(fmt(TOTAL))?' search a month':' searches a month')+rateTxt(qnoun())+' × $'+fmt(price)+' average spend × '+Math.round((1-SHARE)*100)+'% where AI names someone else'+capTxt(TOTAL*RATE()*(1-SHARE)).replace(/\.$/,'')+(ANS.spend?' (from you)':'')+(vy?'. Over their first year, at '+vy+' visits: $'+fmt(v*vy)+(ANS.visits?' (from you)':''):'')+'</small></div>'}
 const PHS=[['Month 1','Foundation','Blueprint, AI tracking, Google profile, listings, website care'],['Month 3','Clean-up','Keyword fixes, topical map, photos geotagged'],['Month 4','Content','News articles, internal links, best-of guides'],['Month 6','Authority','Answer pages, press releases, vetted backlinks'],['Month 8','Reach','Explainer videos, competitor content gaps']];
 /* the plan's three pages, always visible so it's clear there's more */
 /* the three cards under the plan overview; on tall screens each shows a preview of what's there */
@@ -2700,7 +2716,7 @@ const SHOK={};function shareProbe(){const a=new URLSearchParams(location.search)
  fetch('/a/'+encodeURIComponent(a)+'/card.png',{method:'HEAD',cache:'no-store'}).then(r=>{SHOK[a]=r.ok}).catch(()=>{})}
 function vProp(){shareProbe();if(step===0)return vSum();const sc=D.score;const tally={};CRN.concat(NB).forEach(r=>(r.c||[]).forEach(n=>{if(!nameIsMe(n))tally[n]=(tally[n]||0)+1}));
  const tp=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0],rival=ANS.rival||(tp&&tp[0]);const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
- const VL=D.vol_loc&&D.vol_loc.level,ok$=price!=null&&TOTAL&&VL!=='country',full=ok$?TOTAL*0.023*price:null,stake=ok$&&SHARE!=null?full*(1-SHARE):null;
+ const VL=D.vol_loc&&D.vol_loc.level,ok$=price!=null&&TOTAL&&VL!=='country',full=ok$?TOTAL*RATE()*price:null,stake=ok$&&SHARE!=null?capN(TOTAL*RATE()*(1-SHARE))*price:null;
  const row=(k,v,sm)=>'<div class="prr"><span>'+k+'</span><b>'+v+'</b>'+(sm?'<small>'+sm+'</small>':'')+'</div>';
  const BEV=beText();
  /* the focus line: their goal if they gave one, otherwise one picked from the scan */
@@ -2906,7 +2922,7 @@ function stData(){const E=engs().filter(e=>e[0]!==0),town=String(B.city||(D.vol_
  /* the rival the story compares against: the one they named as their goal, else the one AI names most */
  let ti=ri;if(ANS.rival){const k=WHO.findIndex((n,i)=>i>0&&(nameMatch(ANS.rival,n)||nameMatch(n,ANS.rival)));if(k>0)ti=k}
  const VL=D.vol_loc&&D.vol_loc.level,local=TOTAL>0&&VL!=='country',sh=SHARE??0,vis=ANS.visits>1?ANS.visits:1;
- const cust=local?TOTAL*0.023:null,lost=cust==null?null:cust*(1-sh),val=price==null?null:price*vis,PR=planPrice(),be=val?Math.max(1,Math.ceil(PR/val)):null;
+ const cust=local?TOTAL*RATE():null,lost=cust==null?null:capN(cust*(1-sh)),val=price==null?null:price*vis,PR=planPrice(),be=val?Math.max(1,Math.ceil(PR/val)):null;
  return {E,town,svc,noun,nn,rows,ri,rival:ri>0?WHO[ri]:null,ti,VL,local,sh,vis,cust,lost,val,PR,be}}
 function stSec(id,kick,h,body,cls){return '<section class="sts rv'+(cls?' '+cls:'')+'" id="'+id+'"><div class="stk">'+kick+'</div><h2 class="sth">'+h+'</h2>'+body+'</section>'}
 const stP=(d,c,t)=>'<path'+(c?' class="'+c+'"':'')+' pathLength="1" d="'+d+'" style="--d:'+t+'s"/>',stO=(x,y,r,t)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="--d:'+t+'s"/>';
@@ -3193,14 +3209,14 @@ function stBlue(A){const n=CK.length;if(n<6)return '';const W=880,H=640,C=[440,3
 /* why now: what keeps getting worse while they wait */
 function stNow(A,INS,L){const T=A.ri>0?stName2(A.rival):null,P=[],nn=A.noun;
  /* 1. every month: people ask AI, AI answers, most go elsewhere */
- if(A.local&&A.lost>0&&A.cust>0){const win=Math.max(0,Math.round(A.cust-A.lost)),N=24,k=Math.max(win>0?1:0,Math.round(N*(1-A.lost/A.cust))),dots=[];
+ if(A.local&&A.lost>0&&A.cust>=1){const win=Math.max(0,Math.round(A.cust*A.sh)),gone=A.cust*(1-A.sh),N=24,k=Math.max(win>0?1:0,Math.round(N*A.sh)),dots=[];
   for(let d=0;d<N;d++){const y=40+(d%6)*16,mine=d<k,ty=mine?52:118;dots.push('<circle class="'+(mine?'y':'o')+'" r="5" cx="30" cy="'+y+'" style="--my:'+(85-y)+'px;--ty:'+(ty-y)+'px;--dl:'+(d*.22).toFixed(2)+'s"/>')}
   const cut=t=>t.length>26?t.slice(0,25)+'…':t,me=cut(stName2(B.short||B.full||ME)),them=T?cut(T)+' and others':'Someone else';
   P.push('<div class="np w"><span class="nk">Every month</span><svg viewBox="0 0 900 190" aria-hidden="true"><path class="fl" d="M60 85H390"/><path class="fl y" d="M470 85C540 85 540 50 620 50"/><path class="fl o" d="M470 85C540 85 540 120 620 120"/>'+
    '<g class="dt">'+dots.join('')+'</g><rect class="ai" x="390" y="55" width="80" height="60" rx="18"/><text class="ait" x="430" y="92" text-anchor="middle">AI</text>'+
    '<text class="lv y" x="634" y="61">'+fmt(win)+'</text><text class="lb" x="'+(640+String(fmt(win)).length*17)+'" y="58">'+X(me)+'</text>'+
-   '<text class="lv o" x="634" y="131">'+fmt(A.lost)+'</text><text class="lb" x="'+(640+String(fmt(A.lost)).length*17)+'" y="128">'+X(them)+'</text>'+
-   '<text class="lb" x="30" y="168">'+fmt(A.cust)+' '+nn+'s ask AI and book</text></svg><p>Of the '+fmt(A.cust)+' '+nn+'s a month who ask AI and book, about '+fmt(A.lost)+' end up with '+(T?X(T)+' and the others':'someone else')+'.</p></div>')}
+   '<text class="lv o" x="634" y="131">'+fmt(gone)+'</text><text class="lb" x="'+(640+String(fmt(gone)).length*17)+'" y="128">'+X(them)+'</text>'+
+   '<text class="lb" x="30" y="168">'+fmt(A.cust)+' '+nn+'s ask AI and book</text></svg><p>Of the '+fmt(A.cust)+' '+nn+'s a month who ask AI and book, about '+fmt(gone)+' end up with '+(T?X(T)+' and the others':'someone else')+'.</p></div>')}
  /* 2. in a year: it adds up */
  if(A.local&&A.lost>0){const yr=Math.round(A.lost*12),now=new Date().getMonth(),bars=[];
   for(let m=0;m<12;m++){const h=(m+1)/12*110;bars.push('<rect x="'+(18+m*40)+'" y="'+(130-h).toFixed(1)+'" width="26" height="'+h.toFixed(1)+'" rx="5" style="--dl:'+(m*.08).toFixed(2)+'s"/><text x="'+(31+m*40)+'" y="150" text-anchor="middle">'+(['J','F','M','A','M','J','J','A','S','O','N','D'][(now+m)%12])+'</text>')}
@@ -3332,16 +3348,16 @@ function vStory(){STCH=[];const A=stData(),{E,town,svc,noun,nn,rows,ri,rival,ti}
  let ch5='';
  if(A.local&&price!=null&&A.be){const lost=Math.round(A.lost),per=Math.max(A.be,lost)>120?Math.ceil(Math.max(A.be,lost)/100):1,dots=Math.ceil(Math.max(A.be,lost)/per),don=Math.ceil(A.be/per),cover=A.be*A.val;
   const short=A.be>A.lost;
-  if(short)ch5+=stSec('st-worth','Will it pay for itself?','At $'+fmt(A.val)+(A.vis>1?' a '+noun+' a year':' a '+noun)+', it takes '+fmt(A.be)+' new '+noun+'s a month to cover the plan. <em>'+(A.sh>=.5?'AI already names you in '+Math.round(A.sh*100)+'% of answers: this is about keeping that lead as rivals catch up.':'That is more than the '+fmt(A.lost)+' AI sends elsewhere today, so the case rests on growing the searches, not just winning them back.')+'</em>',
-   '<div class="steq"><div><b>'+fmt(TOTAL)+'</b><span>searches a month for what you offer</span></div><div><b>'+fmt(A.cust)+'</b><span>new '+noun+'s a month they bring (2.3%)</span></div><div><b>'+Math.round(A.sh*100)+'%</b><span>of AI answers name you now</span></div><div class="r"><b>'+fmt(A.be)+'</b><span>new '+noun+'s a month to cover $'+fmt(A.PR)+'</span></div></div>'+
-   stSrc('Searches: Google Ads via DataForSEO. Conversion: Ruler Analytics, 2.3% average. '+stSpend()+' <button type="button" class="lnk stspend" data-spend>Change</button>'+'. Tell us your real average spend and how often customers come back, and this updates.'));
-  else ch5+=stSec('st-worth','Will it pay for itself?',(A.be===1?'One new '+noun+' a month':A.be+' new '+noun+'s a month')+' covers the plan. <em>AI sends about '+fmt(A.lost)+' a month to someone else.</em>',
+  if(short)ch5+=stSec('st-worth','Will it pay for itself?','At $'+fmt(A.val)+(A.vis>1?' a '+noun+' a year':' a '+noun)+', it takes '+fmt(A.be)+' new '+noun+'s a month to cover the plan. <em>'+(A.sh>=.5?'AI already names you in '+Math.round(A.sh*100)+'% of answers: this is about keeping that lead as rivals catch up.':(Math.round(A.lost)<1?'AI sends fewer than one a month elsewhere today':'That is more than the '+fmt(A.lost)+' AI sends elsewhere today')+', so the case rests on growing the searches, not just winning them back.')+'</em>',
+   '<div class="steq"><div><b>'+fmt(TOTAL)+'</b><span>searches a month for what you offer</span></div><div><b>'+fmt(A.cust)+'</b><span>new '+noun+'s a month AI search could bring</span></div><div><b>'+Math.round(A.sh*100)+'%</b><span>of AI answers name you now</span></div><div class="r"><b>'+fmt(A.be)+'</b><span>new '+noun+'s a month to cover $'+fmt(A.PR)+'</span></div></div>'+
+   stSrc('Searches: Google Ads via DataForSEO. '+stRateSrc()+' '+stSpend()+' <button type="button" class="lnk stspend" data-spend>Change</button>'+'. Tell us your real average spend and how often customers come back, and this updates.'));
+  else ch5+=stSec('st-worth','Will it pay for itself?',(A.be===1?'One new '+noun+' a month':A.be+' new '+noun+'s a month')+' covers the plan. <em>AI sends about '+fmt(A.cust*(1-A.sh))+' a month to someone else'+(capped(A.cust*(1-A.sh))?'; we count only the '+fmt(A.lost)+' you can take on.':'.')+'</em>',
    '<div class="stdots" aria-hidden="true">'+Array.from({length:dots},(_,i)=>'<i class="'+(i<don?'on':'')+'"></i>').join('')+'</div><div class="stsl"><span><i class="on"></i>'+A.be+' to cover $'+fmt(A.PR)+'/mo ($'+fmt(cover)+' in '+(A.vis>1?'first-year ':'')+'spend)</span><span><i></i>'+fmt(A.lost)+' sent elsewhere each month</span>'+(per>1?'<span>Each dot is '+per+' '+noun+'s</span>':'')+'</div>'+
-   '<div class="stk stk2">Where the '+fmt(A.lost)+' come from</div><div class="steq"><div><b>'+fmt(TOTAL)+'</b><span>searches a month for what you offer</span></div><i>×</i><div><b>2.3%</b><span>become '+noun+'s</span></div><i>×</i><div><b>'+Math.round((1-A.sh)*100)+'%</b><span>of AI answers name someone else</span></div><i>=</i><div class="r"><b>'+fmt(A.lost)+'</b><span>'+noun+'s a month</span></div></div>'+
-   stSrc('Searches: Google Ads via DataForSEO'+(A.VL==='state'?', statewide':'')+'. Conversion: Ruler Analytics, 2.3% average. '+stSpend()+' <button type="button" class="lnk stspend" data-spend>Change</button>'+(A.vis>1?', × '+fmt1(A.vis)+' visits a year'+(ANS.visits?' (what you told us)':''):'')+'. $'+fmt(A.PR)+' a month ÷ $'+fmt(A.val)+', rounded up. If AI isn\'t naming you by day 90, billing stops and we keep working.'))}
+   '<div class="stk stk2">Where the '+fmt(A.lost)+' come from</div>'+stChain(A,noun)+
+   stSrc('Searches: Google Ads via DataForSEO'+(A.VL==='state'?', statewide':'')+'. '+stRateSrc()+' '+stSpend()+' <button type="button" class="lnk stspend" data-spend>Change</button>'+(A.vis>1?', × '+fmt1(A.vis)+' visits a year'+(ANS.visits?' (what you told us)':''):'')+'. $'+fmt(A.PR)+' a month ÷ $'+fmt(A.val)+', rounded up. If AI isn\'t naming you by day 90, billing stops and we keep working.'))}
  if(price==null&&A.local)ch5+=stSec('st-worth','Will it pay for itself?','About '+fmt(A.lost)+' '+noun+'s a month go to someone else when AI answers. <em>How many cover the plan depends on what one is worth to you.</em>',
-  '<div class="steq"><div><b>'+fmt(TOTAL)+'</b><span>searches a month for what you offer</span></div><div><b>2.3%</b><span>become '+noun+'s</span></div><div><b>'+Math.round((1-A.sh)*100)+'%</b><span>of AI answers name someone else</span></div><div class="r"><b>'+fmt(A.lost)+'</b><span>'+noun+'s a month</span></div></div>'+
-  '<p class="stask">There is no published average spend for a '+X(svc)+', so we don\'t guess one. <button type="button" class="btn2" data-spend>Set your average spend →</button></p>'+stSrc('Searches: Google Ads via DataForSEO. Conversion: Ruler Analytics, 2.3% average.'));
+  stChain(A,noun)+
+  '<p class="stask">There is no published average spend for a '+X(svc)+', so we don\'t guess one. <button type="button" class="btn2" data-spend>Set your average spend →</button></p>'+stSrc('Searches: Google Ads via DataForSEO. '+stRateSrc()));
  const svcs=(B.svc||'')+' '+(B.full||''),cs=CARDS.find(c=>c.k.test(svcs));
  if(cs){const ci=CARDS.indexOf(cs),v=cs.real?[cs.v[0],cs.v[cs.v.length-1]]:[cs.a,cs.b];
   ch5+=stSec('st-proof','A business like yours','A '+X(cs.typ.toLowerCase())+' practice in '+X(cs.loc)+' went from '+fmt(v[0])+' to '+fmt(v[1])+' visits a month. <em>AI score '+cs.ai[0]+' → '+cs.ai[1]+'.</em>',
@@ -3384,6 +3400,12 @@ function stLine(v,ends){const n=v.length-1,mx=Math.max(...v)*1.12,mn=0,W=600,Hh=
 STAGE.addEventListener('click',e=>{const b=e.target.closest('[data-spend]');if(!b||cur!=='story')return;
  const v=prompt('Average spend per '+qnoun()+' visit, in dollars:',price!=null?String(Math.round(price)):'');if(v==null)return;const n=Math.round(+String(v).replace(/[^0-9.]/g,''));
  if(!(n>0))return;ANS.spend=n;ansSave();applyAns();render();requestAnimationFrame(()=>stTo('st-worth'))});
+/* the realistic chain as cards: searches x 2.3% x 36% use AI [x 38% to surgery] x share AI gives someone else = lost (capped) */
+function stChain(A,noun){const raw=TOTAL*RATE()*(1-A.sh),c=(b,t)=>'<div><b>'+b+'</b><span>'+t+'</span></div>',x='<i>×</i>';
+ return '<div class="steq long">'+c(fmt(TOTAL),'searches a month for what you offer')+x+c('2.3%',SURG()?'book a consult':'become '+noun+'s')+x+c('36%','let AI help them choose')+
+  (SURG()?x+c('38%','of consults go on to surgery'):'')+x+c(Math.round((1-A.sh)*100)+'%','of AI answers name someone else')+'<i>=</i><div class="r"><b>'+fmt(A.lost)+'</b><span>'+(SURG()?'surgery '+noun+'s':noun+'s')+' a month'+(capped(raw)?', capped at what you can take on':'')+'</span></div></div>'}
+function stRateSrc(){const raw=TOTAL*RATE()*(1-(SHARE??0));return 'Conversion: Ruler Analytics, 2.3% average. AI use: rater8 2026 Patient Choice Report, 36% of patients who looked for a doctor in the past year named AI tools as an influence.'+
+ (SURG()?' Consult to surgery: Boudreault et al., Annals of Plastic Surgery 2016 (UC Davis), 262 of 687 consults went on to surgery.':'')+(capped(raw)?' Capped at '+fmt(CAP())+' a month, what you told us you could take on ('+fmt(raw)+' before the cap).':'')}
 function stSpend(){if(ANS.spend)return 'Average spend: $'+fmt(ANS.spend)+', what you told us';const q=D.price;
  if(q&&q.value)return 'Average spend: '+(q.currency&&q.currency!=='USD'?X(q.currency)+' ':'')+'$'+fmt(Math.round(q.value))+', the '+X(q.label||'average spend')+(q.source?', '+X(q.source):'');
  return 'Average spend: '+X(D.priceLabel||'')}
