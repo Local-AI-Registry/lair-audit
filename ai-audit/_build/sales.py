@@ -31,8 +31,13 @@ for s in SRCS:
         p['priceLabel'] = '%s$%s, the %s (%s)' % (cur, f"{round(pr['value']):,}", pr.get('label', 'average spend'), pr.get('source', ''))
     SETS[J['slug']] = p
 VO = {v['n']: v for v in json.load(open(D + 'vouch.json'))}
-PICK = ['Dr. Sachin Shridharani', 'Dr. Doris Day', 'Dr. Deepak Dugar', 'Dr. Tess Mauricio', 'Naomi Barrett, NP-C', 'Linda Rank, PA-C',
-        'Dr. Mariano Busso', 'Dr. Ashish Bhatia', 'Dr. Marie Hayag', 'Dr. Roberta Del Campo']
+# the same 12, in the same order and with the same short captions, as the AMP proposal's "Trusted by" grid
+PICK = ['Dr. Sachin Shridharani', 'Dr. Deepak Dugar', 'Dr. Doris Day', 'Dr. Jeff Lisiecki', 'Dr. Walter Joseph', 'Dr. Benji Dhillon',
+        'Dr. Marie Hayag', 'Dr. Mariano Busso', 'Dr. Roberta Del Campo', 'Dr. Tess Mauricio', 'Dr. Ashish Bhatia', 'Dr. Anton Georgiev, DO']
+SHORTR = {'Dr. Deepak Dugar': 'Beverly Hills Rhinoplasty Center', 'Dr. Jeff Lisiecki': 'Plastic surgeon, New York',
+          'Dr. Walter Joseph': 'Plastic surgeon, Beverly Hills', 'Dr. Marie Hayag': 'Fifth Avenue Aesthetics, New York',
+          'Dr. Roberta Del Campo': 'Del Campo Dermatology, Miami', 'Dr. Tess Mauricio': 'M Beauty Clinic, Beverly Hills',
+          'Dr. Anton Georgiev, DO': 'Zoyya Aesthetics, Garden City, NY'}
 FACES = []
 import base64, os
 os.makedirs(os.path.join(os.path.dirname(os.path.abspath(out)), 'faces'), exist_ok=True)
@@ -43,7 +48,15 @@ for k, n in enumerate(n for n in PICK if n in VO and VO[n].get('f')):
         ext = 'jpg' if m.group(1) == 'jpeg' else m.group(1)
         open(os.path.join(os.path.dirname(os.path.abspath(out)), 'faces', '%d.%s' % (k, ext)), 'wb').write(base64.b64decode(m.group(2)))
         f = 'faces/%d.%s' % (k, ext)
-    FACES.append({'n': n, 'f': f, 'r': VO[n].get('r', '')})
+    FACES.append({'n': n, 'f': f, 'r': SHORTR.get(n, VO[n].get('r', ''))})
+# "Where our team built its experience" logos (explogos.json, from the AMP proposal), written next to the page as xl/<k>.<ext>
+EXPL = []
+os.makedirs(os.path.join(os.path.dirname(os.path.abspath(out)), 'xl'), exist_ok=True)
+for k, l in enumerate(json.load(open(D + 'explogos.json'))):
+    m = re.match(r'data:image/([\w+]+);base64,(.*)', l['src'], re.S)
+    ext = {'svg+xml': 'svg', 'jpeg': 'jpg'}.get(m.group(1), m.group(1))
+    open(os.path.join(os.path.dirname(os.path.abspath(out)), 'xl', '%d.%s' % (k, ext)), 'wb').write(base64.b64decode(m.group(2)))
+    EXPL.append({'a': l['a'], 'f': 'xl/%d.%s' % (k, ext), 'c': l.get('c', '')})
 PRESS = []
 for a in json.load(open(D + 'art.json')):
     m = re.sub(r'<[^>]+>', '', a['m']).strip()
@@ -71,7 +84,7 @@ for f in os.listdir(SETDIR):
 for k, v in SETS.items():
     json.dump(v, open(os.path.join(SETDIR, k + '.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 DEMOS = {k: v['hit'] for k, v in SETS.items()}
-data = 'const SETS={};const DEMOS=' + json.dumps(DEMOS, ensure_ascii=False) + ';const FACES=' + json.dumps(FACES) + ';const PRESS=' + json.dumps(PRESS) + ';const CMP=' + json.dumps(CMP, ensure_ascii=False) + ';const PLAN12=' + json.dumps(PLAN12) + ';'
+data = 'const SETS={};const DEMOS=' + json.dumps(DEMOS, ensure_ascii=False) + ';const FACES=' + json.dumps(FACES) + ';const EXPL=' + json.dumps(EXPL) + ';const PRESS=' + json.dumps(PRESS) + ';const CMP=' + json.dumps(CMP, ensure_ascii=False) + ';const PLAN12=' + json.dumps(PLAN12) + ';'
 t = t.replace('/*__DATA__*/', data.replace('</', '<\\/'))
 # the first screen as plain HTML (captured from vFind; tests/shell.js fails if it drifts from what the script draws)
 t = t.replace('/*__SHELL__*/', open(D + 'find-shell.html').read().strip())
