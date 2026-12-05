@@ -3,7 +3,7 @@
 Live at https://audit.localairegistry.com/ai-audit/ (search box loads any business in it).
 This is the audit people get: Find → Scan → the story, one scrolling page (`vStory()`) told like the USDP and AMP proposals.
 Reps screen-share the same page on calls; phones, tablets and laptops all get the same story, with a sticky chapter bar to jump around.
-Four chapters: what AI says about you, the scoreboard, what holds you back, the prize and the path (then the plan and Get started).
+A cover, "The short version", then five chapters: what AI says, your market, why they win, what holds you back, the prize and the path (then the plan and Get started).
 Old chapter links still work (`LEG`): `#score`, `#ask`, `#checks`, `#why`, `#plan`, `#worth`, `#value`, `#prop` open the story at that section.
 The older dark version stays at https://audit.localairegistry.com/ai-audit/classic.html. `v2/index.html` only forwards to the main page.
 
@@ -41,20 +41,28 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 
 ## The story (`vStory()`)
 Every section's headline is the finding itself, one sentence with a real number; one picture each; the source under it. Built only
-from the audit's own data: a section without its data is left out, never shown with dashes.
-- Cover: who it's for, the date, the headline (who AI names for their category in their town, and how often it named them), then
-  three numbers (AI score, AI answers that name you, searches a month).
-- 1 What AI says: their biggest search as a chat: the places AI recommended, and them marked "Not named" when left out. When every top
-  search already names them: that search, assistant by assistant.
-- 2 Scoreboard: AI answers per business as bars ("Heating up" tag from the momentum file), the AI score against the area average and
-  top rival; then the searches that matter (search, searches a month, who AI names), with where the volumes were counted.
-- 3 What holds you back: "You pass N of 11" ("N not scored" when any), the 3 checks furthest behind (Failed first), each with one
-  "you vs. rivals" measure and its finding, then all 11 as colored chips. Lower-is-better measures (load time, spam score) are skipped.
-- 4 The prize and the path, told in patients, not big dollar totals: "N new patients a month covers the plan; AI sends about M a month
+from the audit's own data: a section without its data is left out, never shown with dashes. Serif headings use Newsreader
+(`assets/newsreader*.woff2`, OFL). Sections fade in and charts draw left to right as they scroll into view (`.rv`, off for reduced motion).
+- Insight engine (`stInsights()`): reads every data source and returns ranked findings `{id, sec, tone, w, big, lab, h, p, fix}`.
+  Findings: Google visits falling or rising against the fastest-growing rival (`S`), AI knows you by name but doesn't pick you, the
+  paradox (Google top 10 vs AI picks), review volume, map packs, searched services the homepage never mentions (`demand`), market
+  change or real seasonality (`vt`), cost per click, an open field, a rival heating up (`mom`: new links up 30%+, else new ranked
+  searches), searches a month where AI names someone else, and clear strengths. Weights follow the owner's goal (`ANS.goal`) and the
+  rival they named (`ANS.rival`). Never a claim the data doesn't back: a finding with missing data is skipped.
+- Cover (navy): the top finding as the headline, chips, and a phone playing four assistants' answers.
+- The short version (`st-sum`): the top 4 findings (always at least one strength), each linking to its section, plus their goal.
+- 1 What AI says: KPI tiles, their biggest search as a chat, AI answers per assistant, the AI score, the searches that matter.
+- 2 Your market (`st-market`): Google visits over 12 months for them and rivals (`S`), the services people search for (typical month
+  = median, sparkline, cost per click, on their homepage or not, who AI names), the market's 12-month trend (spikes capped at 3x), and
+  what a click costs on Google Ads. `vt` = `{months, kw: {query: [12]}, cpc: {query: $}}` and `demand` = `{query: {term, on_site}}`
+  come from lair-api (DataForSEO Google Ads data and the homepage text).
+- 3 Why they win (`st-why`): side by side against the goal rival, the trust signals AI reads (you vs rival), the map pack matrix.
+- 4 What holds you back: the biggest gaps as cards (icon, finding, fix), what's working, and the 11 checks as a wheel.
+- 5 The prize and the path, told in patients, not big dollar totals: "N new patients a month covers the plan; AI sends about M a month
   elsewhere" (dots), then where the M come from (searches × 2.3% × share AI gives someone else). When N is more than M it says so
   plainly (and, for a business already winning, that the plan protects the lead). No cited price: the M only, and "Set your average
   spend". "Change" next to the price lets a rep type the owner's real spend (saved as their answer). Then a matched case study
-  (`CARDS`, own line chart), the plan ($5,000 or the promo price, the 4 promises, Get started, Have a code?), the 5 phases, next steps,
+  (`CARDS`, own line chart), the plan ("Where we start": the top 3 fixes for their goal; $5,000 or the promo price; the 4 promises, Get started, Have a code?), the 5 phases, next steps,
   and "How we measured" (the audit's notes).
 - Checkout (Get started, top bar or plan): step 1 takes name, email, phone and a promo code (`/billing/promo`), then
   `/billing/subscribe` and Stripe's Payment Element in the popup. Prices and codes live in Stripe.
@@ -81,6 +89,8 @@ any audit or demo, for checking. "Watch the intro" on the story's cover replays 
 
 ## One count of "AI answers that name you"
 `aiTally()`: AI assistants only (not the Google search column) on everyday searches (not searches for the business's own name).
+It reads the AI monitoring check first ("named you in N of the M"), then the scan's AI rows. Never the scan's
+`answers_naming_you` totals: those include searches for the business's own name and AI Overviews.
 The story's cover, scoreboard and prize all use it, and the money math uses it as the share AI gives you. Ask AI's result column
 counts AI answers only; its Google column (top 20 on Google search) is shown for reference, with a line saying so.
 
