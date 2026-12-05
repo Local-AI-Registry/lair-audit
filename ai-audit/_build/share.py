@@ -118,9 +118,11 @@ def main(argv):
         os.makedirs(out, exist_ok=True)
         with open(os.path.join(out, "index.html"), "w") as f:
             f.write(page(aid, name, city))
+        svc, rating, reviews = biz.get("svc") or "", biz.get("rating"), biz.get("reviews")
         subprocess.run(["node", os.path.join(HERE, "share", "card.js"), os.path.join(out, "card.png"), name, city,
                         os.path.join(ROOT, "home", "assets", "fonts"),
-                        os.path.join(ROOT, "home", "research", "local-answer-gap", "images", "local-ai-registry-logo.svg")], check=True)
+                        os.path.join(ROOT, "home", "research", "local-answer-gap", "images", "local-ai-registry-logo.svg"),
+                        svc, "" if rating is None else str(rating), "" if reviews is None else str(reviews)], check=True)
         print("%s/a/%s/  (%s, %s)" % (SITE, aid, name, city))
 
 

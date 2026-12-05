@@ -205,12 +205,18 @@ Link previews (iMessage, Slack, email, LinkedIn) don't run the page's script, so
 from `_build` (keep the jpg, delete the png). The og/twitter tags are in the `<head>` of `sales.tpl.html`.
 Each audit gets https://audit.localairegistry.com/a/<id>/ : `a/<id>/index.html` (title, description and image naming the business)
 and `a/<id>/card.png` plus `card.jpg` (1200x630, drawn by `_build/share/card.js`: navy like the cover, the business name as
-the headline in Newsreader, and a phone-style AI answer with an "Is it you?" row; the tags use the jpg, about 80KB, because WhatsApp skips
+the headline in Newsreader, their Google rating and reviews (one star and the exact number), and a phone-style AI answer asking
+their own question ("Who's the best <service> in <town>?", from the audit's `biz.svc`) with an "Is it you?" row; the tags use the jpg, about 80KB, because WhatsApp skips
 previews over 300KB; the png stays because the share-links workflow checks for it). It forwards to
 `/ai-audit/?audit=<id>` and keeps `?promo=` and the `#chapter`.
 - Automatic: `.github/workflows/share-links.yml` runs every 10 minutes, asks lair-api (`GET /audits?since=`, team key in the
   `LAIR_TEAM_KEY` repository secret) for audits finished in the last 14 days and runs `_build/share.py --new` for those without a page,
   then commits and publishes. Actions tab > "Share links for new audits" > Run workflow runs it right away.
+- The story's cover has "Share this audit" on saved audits (`?audit=`, `[data-stshare]`): the phone share sheet on touch screens,
+  else it copies the link. It sends `/a/<id>/` when that page exists (`shareProbe()` checks `card.png`), so the preview names the
+  practice; otherwise the plain audit link (generic card). The address bar's `?audit=` link always previews generic: share with the button.
+- The workflow needs the `LAIR_TEAM_KEY` repository secret (Settings > Secrets and variables > Actions). Without it every run fails
+  at "Find new audits" and no new share pages are made.
 - By hand (a different name, an older audit): `python3 ai-audit/_build/share.py <audit id> [--name "Exact Name"]` from the repo root.
 
 ## Questions during the scan
