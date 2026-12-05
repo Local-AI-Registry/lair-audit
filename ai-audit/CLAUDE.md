@@ -86,7 +86,7 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   thing we'd do for this business, built from its own data (its service and town, the map leader, the first searched service, the
   peak month and the month work starts). The Google Ads
   total is no longer its own section; it lives in the cost section's "it's not ads" line (the `adv` insight points at `st-cost`).
-- 3 Why AI is overlooking you (`st-why`; nav: "Why AI overlooks you"): the gap cards (the head-to-head and trust scale were cut: they said "they have more proof" four
+- 3 Why AI is overlooking you (`st-why`; nav: "What's missing"): the gap cards (the head-to-head and trust scale were cut: they said "they have more proof" four
   times; `#st-h2h`/`#st-trust` are anchor spans, and every measure against the rival sits in a closed table under the cards) (`st-hold-1`, `gapViz()`): AMP-style "What your practices
   have in common" cards: a picture shaped by the data (directory tiles right/wrong/missing/not checked, % tiles, a search result
   list for yes/no, one icon per item for small counts, area circles with "N× more" for big counts, timed lanes with the good line
@@ -136,6 +136,10 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   `<details>`; `stTo()` opens it when a link points inside). Checks use plain names (`SHORTC`: Reviews, News coverage, Search basics,
   Photo tags, Website care, AI tracking, Articles about you, Best-of lists), "Google's top 3 map spots" never "map pack", and the plan
   phases (`PHS`) avoid SEO terms. The worth section shows "Based on $X average spend per <noun>. Change" (`stSpendVis()`).
+- Design pass 3 (calm, clean): nav labels are short (Summary, Where you stand, Your market, What's missing, The fix, Why now, Cost,
+  Worth it, Plan) so the bar fits from 1024px (between 601 and 1180px the number dots and the wordmark hide). Chapter cards have no
+  big outlined number (it disagreed with the nav's numbering). Navy is kept for chapter cards, the Blueprint price card, the price
+  card and the closing band; callouts (`.stcall`), the worth total (`.stworth2`) and a lone "What it means" are white cards.
 - CSS class names are global and short ones clash: `.ld` is the full-page loader cover (it blanked the cost section once), `.bk` is a
   button, `.stx` is the chart hover overlay (absolute, inset 0), and `.pin`, `.new`, `.rc` are taken. Prefix new classes (`st…`, `cs…`) and grep the template before using one.
 - Status names and colors are the same everywhere: Passed (green), Needs work (amber), Failed (red), Not scored (grey, `stName()` 'u',

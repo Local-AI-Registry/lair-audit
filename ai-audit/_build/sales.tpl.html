@@ -2187,6 +2187,24 @@ details.stsrc p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--muted
  .stmore>summary::after{margin-left:auto}
  .stmore>.sts{padding:4px 16px 18px}
 }
+
+/* design pass 3: calmer, cleaner */
+.stchn{display:none!important}
+.stnl{gap:2px}.stnl a{padding:6px 9px;gap:5px;font-size:13.5px}.stnl a i{width:18px;height:18px;font-size:10.5px}
+@media (min-width:601px) and (max-width:1180px){.stnl a i{display:none}.stnav .lg span{display:none}}
+.stdem:not(.t) .sdr{grid-template-columns:minmax(0,1fr) 110px minmax(0,1.1fr);gap:18px}
+.sdr .w{display:flex;flex-direction:column;gap:2px}.sdr .w b{font-size:15px}
+.sdr .v b{font-size:20px}
+.stcall{background:#fff;color:var(--ink);box-shadow:0 1px 0 rgba(11,26,46,.05),0 10px 28px rgba(11,26,46,.07)}
+.stcall>b{color:#D7261B}.stcall p em{color:var(--muted)}.stcall small{color:var(--muted)}
+.stworth2{background:#fff;color:var(--ink);box-shadow:0 1px 0 rgba(11,26,46,.05),0 10px 28px rgba(11,26,46,.07);border-left:4px solid #0E8A5F}
+.stworth2 b{color:#0E8A5F}.stworth2 span{color:var(--body)}
+.sts>.stso{margin-top:24px;padding:22px 24px;border:0;border-radius:20px;background:#fff;box-shadow:0 1px 0 rgba(11,26,46,.05),0 10px 28px rgba(11,26,46,.07);max-width:980px}
+.sts>.stso b{display:flex;align-items:center;gap:8px;font:700 11.5px var(--fb);letter-spacing:.14em;color:#D7261B;margin-bottom:8px}
+@media (max-width:600px){
+ .stdem:not(.t) .sdr{grid-template-columns:1fr auto;gap:6px 12px}
+ .sts>.stso{padding:18px;border-radius:18px;font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -3180,7 +3198,7 @@ function chipify(root){root.querySelectorAll('.btn,.btn2,.stepper button,.ckgo,.
    Four chapters: what AI says about you, the scoreboard, what holds you back, the prize and the path. Every section's
    headline is the finding itself, one sentence with a real number; one picture each; the source under it. Built only from
    this audit's own data: a section without its data is left out (never a dash where a number should be). */
-const STC=[['st-sum','Summary'],['st-answer','Where you stand'],['st-market','Local market'],['st-why','Why AI overlooks you'],['st-hold','The Blueprint'],['st-now','Why now'],['st-cost','The cost'],['st-prize','Worth it'],['st-plan','The plan']];
+const STC=[['st-sum','Summary'],['st-answer','Where you stand'],['st-market','Your market'],['st-why','What\'s missing'],['st-hold','The fix'],['st-now','Why now'],['st-cost','Cost'],['st-prize','Worth it'],['st-plan','Plan']];
 const LEG={score:'st-score',rival:'st-why',value:'st-worth',ask:'st-search',checks:'st-hold',why:'st-proof',plan:'st-plan',worth:'st-worth',prop:'st-plan',sum:'st-sum',story:'st-top'};
 const stName2=n=>String(n||'').replace(/,\s*(MD|DO|DDS|DMD|OD|FACS|MPH|FICS|PhD)\b.*$/i,'').replace(/\s+(MD|DO|DDS|DMD|OD)$/i,'').replace(/\s*:\s.*$/,'').replace(/\s+[-–—|]\s+.*$/,'').trim();
 const MNF={Jan:'January',Feb:'February',Mar:'March',Apr:'April',May:'May',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'};
@@ -3742,7 +3760,7 @@ function vStory(){STCH=[];const A=stData(),{E,town,svc,noun,nn,rows,ri,rival,ti}
   '<div class="ffb" data-ff hidden>'+FFTERMS+'</div><div class="sto-a"><button type="button" class="btn2" data-ckx="open">Get started →</button>'+promoBox()+'</div></div>'+
   (EXPL.length?'<h3 class="stsubh">Where our team built its experience</h3><div class="stlogos">'+EXPL.map(l=>'<img src="'+l.f+'" alt="'+X(l.a)+'"'+(l.c?' class="'+l.c+'"':'')+' loading="lazy" decoding="async">').join('')+'</div>':'')+
   (FACES.length?'<h3 class="stsubh">Trusted by aesthetic and medical leaders, <span class="nw">named with permission</span></h3><div class="stdocs">'+FACES.map(f=>'<div class="dd"><img src="'+f.f+'" alt="" loading="lazy" decoding="async"><b>'+X(f.n)+'</b>'+(f.r?'<span>'+X(f.r)+'</span>':'')+'</div>').join('')+'</div>':'')+
-  stSrc('Every item waits for your approval. Multiple locations? Ask about pricing.')+
+  stSrc('Every item waits for your approval. Multiple locations? Ask about pricing.',1)+
   '<div class="stend"><div><span class="k">In AI answers by day 90</span><b>Be the name AI gives in '+X(town)+'.</b><p>Or billing stops and we keep working until you do.</p>'+'</div><button type="button" class="btn2" data-ckx="open">Get started →</button></div>');
  const notes=NOTES.length?'<details class="stnotes"><summary>How we measured</summary><ul>'+NOTES.map(n=>'<li>'+X(n)+'</li>').join('')+'</ul></details>':'';
 
