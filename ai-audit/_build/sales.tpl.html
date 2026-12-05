@@ -689,6 +689,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--fb);over
 #mapbg iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #stage{z-index:1}
 body.maplive.mapon #mapbg{opacity:1}
+/* mapwait: the live map is loading, so the drawn map stays hidden (plain background) until it fades in; mapEnsure drops it if the live map fails or takes over 8s */
+body.mapwait:not(.maplive) .scr>.map>*,body.mapwait:not(.maplive) .scan4 .streets,body.mapwait:not(.maplive) .scan4 .dotp,body.mapwait:not(.maplive) .scan4 .pin,body.mapwait:not(.maplive) .scan4 .ring,body.mapwait:not(.maplive) .scan4 .sweep{visibility:hidden}
 body.maplive.mapon #stage{background:transparent}
 body.maplive .scr>.map{display:none}
 body.maplive .home2 ~ .veil,body.maplive .veil{background:radial-gradient(60% 60% at 50% 48%,rgba(244,241,234,.55),rgba(244,241,234,.15))}
@@ -1882,7 +1884,7 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 <div id="mapbg" aria-hidden="true"></div>
 <main id="stage" aria-live="off"><div class="scr"><div class="body ldbox"><div class="lg"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 10 L92 86 L64 86 L50 58 L36 86 L8 86 Z" fill="#1F4FE0"/><path d="M50 10 L61 30 L39 30 Z" fill="#FF5A3C"/></svg>Local AI Registry</div><div class="spin" aria-hidden="true"></div></div></div></main>
 <template id="fshell">/*__SHELL__*/</template>
-<script>if(!/[?&](b|audit|id|q)=/.test(location.search)){document.getElementById("stage").innerHTML=document.getElementById("fshell").innerHTML;document.body.classList.add("mapon")}</script>
+<script>document.body.classList.add("mapwait");if(!/[?&](b|audit|id|q)=/.test(location.search)){document.getElementById("stage").innerHTML=document.getElementById("fshell").innerHTML;document.body.classList.add("mapon")}</script>
 <noscript><p style="padding:24px;font:16px system-ui">This audit needs JavaScript. Please turn it on, or text us at (213) 931-5633 and we'll send it to you.</p></noscript>
 <script>/*__DATA__*/</script>
 <script>
@@ -2751,13 +2753,15 @@ let GTOK=(()=>{try{return crypto.randomUUID()}catch(e){return String(Date.now())
 const GKEY='AIzaSyAM_oWtpPy_P8I__Os1wxe9Koyd2Ma30k4';
 async function nearby(loc,qtext,self){try{const j=await fetch('https://places.googleapis.com/v1/places:searchText',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':GKEY,'X-Goog-FieldMask':'places.id,places.displayName,places.location,places.rating,places.userRatingCount'},body:JSON.stringify({textQuery:qtext,maxResultCount:10,locationBias:{circle:{center:{latitude:loc[1],longitude:loc[0]},radius:8000}}})}).then(x=>x.json());
  const sn=String(self||'').toLowerCase().replace(/[^a-z]/g,'').slice(0,10);return (j.places||[]).filter(p=>p.location&&!(sn&&(p.displayName.text||'').toLowerCase().replace(/[^a-z]/g,'').startsWith(sn))).map(p=>({name:p.displayName.text,loc:[p.location.longitude,p.location.latitude],rt:p.rating||null,n:p.userRatingCount||0}))}catch(e){return []}}
-const NET=navigator.connection||{},MAPOK=!NET.saveData&&!/(^|-)(2g|3g)$/.test(NET.effectiveType||'');let mapWait=false;
+const NET=navigator.connection||{},MAPOK=!NET.saveData&&!/(^|-)(2g|3g)$/.test(NET.effectiveType||'');
 function mapPause(on){try{if(mapWin)mapWin.__lairPaused=on;if(!on&&mapWin&&mapWin.__lairResume)mapWin.__lairResume()}catch(e){}}
-function mapEnsure(){if(MAPBG.firstChild||!MAPOK||mapWait)return;if(document.readyState!=='complete'){mapWait=true;addEventListener('load',()=>setTimeout(()=>{mapWait=false;if(cur==='find'||cur==='scan')mapEnsure()},300),{once:true});return}const f=document.createElement('iframe');f.src='map-light.html?v=1';f.title='Map';f.tabIndex=-1;f.setAttribute('aria-hidden','true');MAPBG.appendChild(f);
+const mapGiveUp=()=>{if(!mapLive)document.body.classList.remove('mapwait')};if(!MAPOK)mapGiveUp();
+function mapEnsure(){if(MAPBG.firstChild||!MAPOK)return;setTimeout(mapGiveUp,8000);const f=document.createElement('iframe');f.addEventListener('error',mapGiveUp);f.src='map-light.html?v=1';f.title='Map';f.tabIndex=-1;f.setAttribute('aria-hidden','true');MAPBG.appendChild(f);
  f.addEventListener('load',()=>{try{const d=f.contentDocument,st=d.createElement('style');st.textContent=QUIET;d.head.appendChild(st);mapWin=f.contentWindow;
   /* hold the map's animation frames while it is hidden behind other chapters */
-  const w=mapWin,raf=w.requestAnimationFrame.bind(w);let held=[];w.__lairPaused=false;w.requestAnimationFrame=cb=>{if(w.__lairPaused){held.push(cb);return 0}return raf(cb)};w.__lairResume=()=>{const h=held;held=[];h.forEach(cb=>raf(cb))}}catch(e){return}
-  let n=0;(function chk(){try{const L=mapWin.LAIR,m=L&&L.map;if(m&&L.focus&&m.loaded()&&m.isStyleLoaded()){mapLive=true;document.body.classList.add('maplive');if(cur==='scan')mapFocus();return}}catch(e){}if(n++<50)setTimeout(chk,300)})()})}
+  const w=mapWin,raf=w.requestAnimationFrame.bind(w);let held=[];w.__lairPaused=false;w.requestAnimationFrame=cb=>{if(w.__lairPaused){held.push(cb);return 0}return raf(cb)};w.__lairResume=()=>{const h=held;held=[];h.forEach(cb=>raf(cb))}}catch(e){mapGiveUp();return}
+  let n=0;(function chk(){try{const L=mapWin.LAIR,m=L&&L.map;if(m&&L.focus&&m.loaded()&&m.isStyleLoaded()){mapLive=true;document.body.classList.add('maplive');if(cur==='scan')mapFocus();return}}catch(e){}if(n++<50)setTimeout(chk,300);else mapGiveUp()})()})}
+if(/^#?(find|scan)?$/.test(location.hash))mapEnsure(); /* opens on home or Scan: load the live map now, not after the audit arrives */
 function mapPad(){const mob=MOB();if(mob){const sp=STAGE.querySelector('.sp');return {top:150,bottom:(sp?sp.offsetHeight:260)+40,left:0,right:0}}const sp=STAGE.querySelector('.sp');return {top:90,bottom:60,left:(sp?sp.getBoundingClientRect().right:0)+30,right:30}}
 function mapTrack(){const L=mapWin&&mapWin.LAIR;if(!L||!L.map||!L.mk||L.__tracked)return;L.__tracked=1;
  const place=()=>{try{const p=L.map.project(L.mk.getLngLat());STAGE.style.setProperty('--rx',p.x+'px');STAGE.style.setProperty('--ry',p.y+'px');document.body.classList.add('maptracked')}catch(e){}};L.map.on('render',place);place()}
