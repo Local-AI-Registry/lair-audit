@@ -23,7 +23,8 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   Their output paths are relative to the repo root.
 - `mapbg.html` + `darkmap.py` + `darkmap.css`: the classic page's 3D map, converted to dark by build.sh.
 - `lightmap.py`: makes `../map-light.html`, the same map recolored to the white brand. The main page shows it behind
-  the home screen and the scan (real streets and roaming people), and falls back to a drawn map if it can't load.
+  the home screen and the scan (real streets and roaming people). It starts loading at once and the drawn map stays hidden
+  (`mapwait`, a plain background) until it fades in, so the page never swaps maps; the drawn map shows only if the live one fails or takes over 8s.
 - `quiktox-audit.html`, `qx6.py`, `extract.json`, `art.json`, `vouch.json`, `hud_ev.json`, `hud_fix.json`, `logos.json`: shared content (Quiktox demo data, news, references, illustrations, logos).
 - `tests/`: Playwright checks, run from `_build`. Main page: `tests/serve.sh node tests/story.js [<slug> ...]` (every demo
   business with no answers, all answers and a friends-and-family code, on a laptop, a tablet and a phone: no script errors, no NaN,
@@ -37,7 +38,7 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   script runs; links to an audit or demo (`?b=`, `?audit=`, `?id=`, `?q=`) keep the small loader instead.
   `tests/serve.sh node tests/shell.js` fails if that HTML drifts from what the script draws: re-capture it as the test says.
 - sales.py strips comments and indentation from the styles and the main script. Fonts are self-hosted (no Google Fonts, also
-  in `map-light.html`, which reuses the page's cached font files). The map loads only after the page has finished loading.
+  in `map-light.html`, which reuses the page's cached font files). The live map starts loading right away.
 
 ## The story (`vStory()`)
 Every section's headline is the finding itself, one sentence with a real number; one picture each; the source under it. Built only
