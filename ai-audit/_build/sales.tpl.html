@@ -2205,6 +2205,9 @@ details.stsrc p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--muted
  .stdem:not(.t) .sdr{grid-template-columns:1fr auto;gap:6px 12px}
  .sts>.stso{padding:18px;border-radius:18px;font-size:17px}
 }
+
+.stshare{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:8px 14px 8px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font:600 13.5px var(--fb);cursor:pointer;transition:background .2s}
+.stshare:hover{background:rgba(255,255,255,.16)}.stshare svg{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -3616,7 +3619,7 @@ function stCost(A,L){const P=planPrice(),old=VEND.reduce((a,x)=>a+x[1],0),n=CK.l
   stSrc('Typical monthly prices for each kind of vendor. Your plan price: Stripe'+(promo?' (your code applied)':'')+'.')}
 const trBad=x=>!!(x&&x.tone==='bad'&&/since/.test(x.lab));
 function _unused_stTrustN(t){if(!(t>0))return null;const h=stTrust(t);if(!h)return null;const m=h.match(/<span>(\d+) things AI can confirm<\/span>/g);if(!m||m.length<2)return null;const n=m.map(x=>+x.match(/\d+/)[0]);return {a:n[0],b:n[1]}}
-function vStory(){STCH=[];const A=stData(),{E,town,svc,noun,nn,rows,ri,rival,ti}=A,L=stLocal(A),sc=D.score||{},me=X(ME),when=audDate(AUD_J||null),T=ti>0?stName2(WHO[ti]):null;
+function vStory(){STCH=[];shareProbe();const A=stData(),{E,town,svc,noun,nn,rows,ri,rival,ti}=A,L=stLocal(A),sc=D.score||{},me=X(ME),when=audDate(AUD_J||null),T=ti>0?stName2(WHO[ti]):null;
  const named=AIT?AIT.n:null,asked=AIT?AIT.m:null,INS=stInsights(A),TR=stTraffic(),PK=stPacks(),DM=stDemand(A),MK=stMarket(),PE=stPerEngine();
  /* cover: the one-sentence finding, with the question on a phone */
  let H;
@@ -3628,7 +3631,7 @@ function vStory(){STCH=[];const A=stData(),{E,town,svc,noun,nn,rows,ri,rival,ti}
  const nRiv=WHO.length-1,lead='We asked '+stEngs(E)+' the questions people ask when they look for a '+X(svc)+' in '+X(town)+', read every answer, and pulled '+(TR?MONTHS.length+' months of Google data':'Google data')+' on you and '+(nRiv===1?'your closest rival':'your '+nRiv+' closest rivals')+'.';
  const chips=[asked?asked+' AI answers read':'',rows.length?rows.length+' everyday searches':'',nRiv?nRiv+' rivals':'',TR?MONTHS.length+' months of Google visits':'',D.vt?'12 months of search demand':''].filter(Boolean);
  const navf=have=>'<nav class="stnav" aria-label="Chapters"><a class="lg" href="./" data-home title="Start a new search">'+LOGO+'<span>Local AI Registry</span></a><button type="button" class="stcur" aria-expanded="false" aria-label="Chapters"><i>1</i><span>Summary</span><em aria-hidden="true"></em></button><div class="stnl">'+STC.filter(c=>have.includes('id="'+c[0]+'"')).map((c,i)=>'<a href="#'+c[0]+'" data-st="'+c[0]+'"><i>'+(i+1)+'</i>'+c[1]+'</a>').join('')+'</div><button type="button" class="stcta" data-ckx="open">Get started</button><i class="stprog"></i></nav>';
- const cover='<header class="stcov" id="st-top"><div class="stcvi"><div class="stcvt"><div class="stk">AI visibility audit'+(when?' · '+X(when):'')+'</div><div class="stfor">Prepared for <b>'+X(B.full||ME)+'</b>'+(B.city?' · '+X(B.city):'')+'</div><h1>'+H+'</h1><p class="stlead">'+lead+'</p>'+
+ const cover='<header class="stcov" id="st-top"><div class="stcvi"><div class="stcvt"><div class="stk">AI visibility audit'+(when?' · '+X(when):'')+'</div><div class="stfor">Prepared for <b>'+X(B.full||ME)+'</b>'+(B.city?' · '+X(B.city):'')+'</div>'+(new URLSearchParams(location.search).get('audit')?'<button type="button" class="stshare" data-stshare><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10M6 6l4-3.5L14 6M4 10.5V16a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 16 16v-5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Share this audit</span></button>':'')+'<h1>'+H+'</h1><p class="stlead">'+lead+'</p>'+
   '<div class="stchips">'+chips.map(c=>'<span>'+c+'</span>').join('')+'</div></div>'+(top&&firstN?stPhone(top.q,stName2(B.short||B.full||ME),topYou):'')+'</div><div class="stcart" data-deco aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i>'+stStars()+'<b class="sh s1"></b><b class="sh s2"></b><b class="sh s3"></b></div><div class="stcue" aria-hidden="true">Scroll<i></i></div></header>';
 
  /* the short version: the 4 strongest findings, with at least one thing that's working */
@@ -3874,6 +3877,12 @@ function stWire(){stHero();const rv=[...STAGE.querySelectorAll('.story .rv')].fi
  const nav=STAGE.querySelector('.stnav'),cb=nav&&nav.querySelector('.stcur');
  if(cb)cb.addEventListener('click',()=>{const o=nav.classList.toggle('open');cb.setAttribute('aria-expanded',o)});
  if(!stWire.nc){stWire.nc=1;document.addEventListener('click',e=>{const n=document.querySelector('.stnav.open');if(n&&!n.contains(e.target)){n.classList.remove('open');const b=n.querySelector('.stcur');b&&b.setAttribute('aria-expanded','false')}})}}
+/* Share: the practice's own link (/a/<id>/, whose preview names them) when share.py has made it, else this page's link */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-stshare]');if(!b)return;const a=new URLSearchParams(location.search).get('audit');if(!a)return;
+ let U;if(SHOK[a]){U=new URL('/a/'+encodeURIComponent(a)+'/',location.origin)}else{U=new URL(location.href);U.hash='';['team','t','intro','present','fresh'].forEach(k=>U.searchParams.delete(k))}
+ if(promo)U.searchParams.set('promo',promo.code);const u=U.toString(),t=(B.full||ME)+': AI Visibility Audit',sp=b.querySelector('span'),done=x=>{sp.textContent=x;setTimeout(()=>{sp.textContent='Share this audit'},1800)};
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:t,url:u}).catch(()=>{});return}
+ (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>done('Link copied ✓')).catch(()=>{prompt('Copy this link:',u)})});
 function stTo(id){const el=document.getElementById(id);if(!el)return;const dd=el.closest('details');if(dd&&!dd.open)dd.open=true;const y=el.getBoundingClientRect().top+scrollY-(MOB()?64:80);scrollTo({top:Math.max(0,y),behavior:'smooth'})}
 function render(){STAGE.onclick=null;if(cur!=='scan')clearInterval(scanTimer);const mo=cur==='find'||cur==='scan';document.body.classList.toggle('mapon',mo);mapPause(!mo);if(mo)mapEnsure();document.body.classList.toggle('storymode',cur==='story');({find:vFind,scan:vScan,story:vStory})[cur]();if(cur==='scan')mapFocus();if(cur==='story'){ckWire();promoWire()}
  STAGE.querySelectorAll('.chap button').forEach(b=>b.disabled=!D);

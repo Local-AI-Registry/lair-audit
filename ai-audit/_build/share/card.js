@@ -1,9 +1,12 @@
-// The 1200x630 preview image for a share link: node card.js <out.png> <name> <city> <fonts dir> <logo svg>
+// The 1200x630 preview image for a share link: node card.js <out.png> <name> <city> <fonts dir> <logo svg> [<service> <rating> <reviews>]
+// Service puts the practice's own question in the bubble ("Who's the best dermatologist in Scottsdale?"); rating and reviews add
+// their Google stars under the name. All three come from the saved audit and are left out when missing.
 // Also writes <out>.jpg beside it (about 100KB; WhatsApp skips previews over 300KB), which the og:image tags use.
 // Navy, like the story's cover: the business name as the headline, and a phone-style AI answer with a "Is it you?" row.
 // An empty <name> draws the generic card used by /ai-audit/ itself (../og.png).
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
-const [out,name,city,fonts]=process.argv.slice(2);
+const [out,name,city,fonts,,svc0,rat0,rev0]=process.argv.slice(2);
+const svc=String(svc0||'').trim().toLowerCase(),rat=parseFloat(rat0),rev=parseInt(rev0,10),stars=name&&rat>0&&rev>0;
 const f=(d,n)=>'data:font/woff2;base64,'+fs.readFileSync(path.join(d,n)).toString('base64');
 const NS=path.join(__dirname,'..','..','assets');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -11,6 +14,8 @@ const town=city?esc(city.split(',')[0]):'';
 const size=!name?68:name.length>40?52:name.length>28?60:name.length>18?70:80;
 const head=name?esc(name):'When customers ask AI, <i>does it name you?</i>';
 const sub=name?'<i>What AI tells people searching'+(town?' in '+town:' nearby')+'</i>':'';
+const ask='Who\'s the best'+(svc?' '+esc(svc):'')+(town?' in '+town:' near me')+'?';
+const rate=stars?'<div class="r"><span>★</span>'+rat.toFixed(1)+' on Google · '+rev.toLocaleString('en-US')+' reviews</div>':'';
 const MARK='<svg viewBox="0 0 100 100"><path d="M50 10 L92 86 L64 86 L50 58 L36 86 L8 86 Z" fill="#6b8fff"/><path d="M50 10 L61 30 L39 30 Z" fill="#FF5A3C"/></svg>';
 const html=`<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:H;font-weight:100 900;src:url(${f(fonts,'hanken.woff2')})}
@@ -33,6 +38,7 @@ body{width:1200px;height:630px;overflow:hidden;font-family:H,Arial,sans-serif;co
 h1{margin-top:16px;font-family:N,Georgia,serif;font-weight:500;font-size:${size}px;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
 h1 i,.s i{color:#b9cbff;font-weight:400}
 .s{margin-top:14px;font-family:N,Georgia,serif;font-size:34px;line-height:1.15}
+.r{margin-top:18px;display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;color:#dfe6ff}.r span{color:#FFC94D;letter-spacing:2px;font-size:22px}.r em{font-style:normal;color:rgba(255,255,255,.25)}
 .ai{display:flex;gap:10px}
 .ai span{font-size:17px;font-weight:600;padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
 .card{position:absolute;right:72px;top:96px;width:400px;background:#fff;color:#0B1A2E;border-radius:28px;padding:26px 24px 24px;
@@ -46,9 +52,9 @@ h1 i,.s i{color:#b9cbff;font-weight:400}
 .row.you b{background:#FF5A3C}
 </style></head><body><div class="glow"></div><div class="ring"></div><div class="ring r2"></div><div class="dots"></div>
 <div class="l"><div class="brand">${MARK}Local AI Registry</div>
-<div class="mid"><div class="k">AI Visibility Audit</div><h1>${head}</h1>${sub?'<div class="s">'+sub+'</div>':''}</div>
+<div class="mid"><div class="k">AI Visibility Audit</div><h1>${head}</h1>${sub?'<div class="s">'+sub+'</div>':''}${rate}</div>
 <div class="ai"><span>ChatGPT</span><span>Gemini</span><span>Perplexity</span><span>Claude</span></div></div>
-<div class="card"><div class="q">Who's the best${town?' in '+town:' near me'}?</div><div class="lab">AI NAMED</div>
+<div class="card"><div class="q">${ask}</div><div class="lab">AI NAMED</div>
 <div class="row"><b>1</b><div class="bar" style="width:72%"></div></div>
 <div class="row"><b>2</b><div class="bar" style="width:56%"></div></div>
 <div class="row"><b>3</b><div class="bar" style="width:64%"></div></div>
