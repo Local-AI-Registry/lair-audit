@@ -3,7 +3,7 @@
 Live at https://audit.localairegistry.com/ai-audit/ (search box loads any business in it).
 This is the audit people get: Find → Scan → the story, one scrolling page (`vStory()`) told like the USDP and AMP proposals.
 Reps screen-share the same page on calls; phones, tablets and laptops all get the same story, with a sticky chapter bar to jump around.
-A cover, "The short version", then the same six chapters (plus the cost section) for every audit, filled with its own data: where you stand, your local market, why AI skips you, the fix (the 11-spoke Blueprint), why now, the cost, what it's worth (then the plan and Get started).
+A cover, "The short version", then the same six chapters (plus the cost section) for every audit, filled with its own data: where you stand, your local market, why AI is overlooking you, the fix (the 11-spoke Blueprint), why now, the cost, what it's worth (then the plan and Get started).
 Old chapter links still work (`LEG`): `#score`, `#ask`, `#checks`, `#why`, `#plan`, `#worth`, `#value`, `#prop` open the story at that section.
 The older dark version stays at https://audit.localairegistry.com/ai-audit/classic.html. `v2/index.html` only forwards to the main page.
 
@@ -68,7 +68,7 @@ from the audit's own data: a section without its data is left out, never shown w
   `stHelp(text, example)` ("How Local AI Registry helps" + "For example"): one real thing we'd do for this business, built from its own
   data (its service and town, the map leader, the first searched service, the peak month and the month work starts). The Google Ads
   total is no longer its own section; it lives in the cost section's "it's not ads" line (the `adv` insight points at `st-cost`).
-- 3 Why AI skips you (`st-why`): `stHow()` explainer (question, the 10 places AI checks in their colors, the name it gives), side by
+- 3 Why AI is overlooking you (`st-why`; nav: "Why AI overlooks you"): `stHow()` explainer (question, the 10 places AI checks in their colors, the name it gives), side by
   side against the goal rival, the trust constellations, and the gap cards (`st-hold-1`, `gapViz()`): AMP-style "What your practices
   have in common" cards, each with a small You-vs-best-rival bar picture (or an icon chip), a big number, the finding and the one-line fix.
 - 4 The fix, the 11-spoke Blueprint (`st-hold`, `stBlue()`): starts all brand blue (`data-mode="pre"`), then when it scrolls into view
