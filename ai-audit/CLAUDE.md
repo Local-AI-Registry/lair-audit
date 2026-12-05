@@ -3,7 +3,7 @@
 Live at https://audit.localairegistry.com/ai-audit/ (search box loads any business in it).
 This is the audit people get: Find → Scan → the story, one scrolling page (`vStory()`) told like the USDP and AMP proposals.
 Reps screen-share the same page on calls; phones, tablets and laptops all get the same story, with a sticky chapter bar to jump around.
-A cover, "The short version", then five chapters: what AI says, your market, why they win, what holds you back, the prize and the path (then the plan and Get started).
+A cover, "The short version", then the same seven acts for every audit, filled with its own data: the bad news, your local market, why AI skips you, the fix (the 11-spoke Blueprint), why now, the cost, what it's worth (then the plan and Get started).
 Old chapter links still work (`LEG`): `#score`, `#ask`, `#checks`, `#why`, `#plan`, `#worth`, `#value`, `#prop` open the story at that section.
 The older dark version stays at https://audit.localairegistry.com/ai-audit/classic.html. `v2/index.html` only forwards to the main page.
 
@@ -42,23 +42,37 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 ## The story (`vStory()`)
 Every section's headline is the finding itself, one sentence with a real number; one picture each; the source under it. Built only
 from the audit's own data: a section without its data is left out, never shown with dashes. Serif headings use Newsreader
-(`assets/newsreader*.woff2`, OFL). Sections fade in and charts draw left to right as they scroll into view (`.rv`, off for reduced motion).
+(`assets/newsreader*.woff2`, OFL). Sections fade in, numbers count up, bars grow and charts draw as they scroll into view (`.rv`,
+`stCount()`; all off for reduced motion). Charts show each month's values on hover or tap. A thin bar under the nav shows progress.
+- Names on a search where the business isn't named: `ai` on each row (lair-api) lists the rivals AI actually named, shown as "AI names".
+  Without it, the names are Google's map pack and are labeled that way ("Google shows first", "Who Google's map shows instead"), never as AI's.
 - Insight engine (`stInsights()`): reads every data source and returns ranked findings `{id, sec, tone, w, big, lab, h, p, fix}`.
   Findings: Google visits falling or rising against the fastest-growing rival (`S`), AI knows you by name but doesn't pick you, the
   paradox (Google top 10 vs AI picks), review volume, map packs, searched services the homepage never mentions (`demand`), market
   change or real seasonality (`vt`), cost per click, an open field, a rival heating up (`mom`: new links up 30%+, else new ranked
   searches), searches a month where AI names someone else, and clear strengths. Weights follow the owner's goal (`ANS.goal`) and the
   rival they named (`ANS.rival`). Never a claim the data doesn't back: a finding with missing data is skipped.
-- Cover (navy): the top finding as the headline, chips, and a phone playing four assistants' answers.
+- The arc never changes; the data fills it. Each act opens with a chapter card (big outlined number, line-art drawing that draws itself)
+  and a fill-in-the-blank sentence (`stMad()`, blanks `mlS()`): each blank is the audit's own number or name and fills in as it scrolls
+  into view. A blank whose data is missing drops its whole clause, never a dash.
+- Cover (navy, animated glow, stars, rings): the headline always leads with the business ("AI named <business> in N of M answers"),
+  never a rival's name; the phone shows the business's own name in the answer, or "Not in this answer yet".
 - The short version (`st-sum`): the top 4 findings (always at least one strength), each linking to its section, plus their goal.
-- 1 What AI says: KPI tiles, their biggest search as a chat, AI answers per assistant, the AI score, the searches that matter.
-- 2 Your market (`st-market`): Google visits over 12 months for them and rivals (`S`), the services people search for (typical month
-  = median, sparkline, cost per click, on their homepage or not, who AI names), the market's 12-month trend (spikes capped at 3x), and
-  what a click costs on Google Ads. `vt` = `{months, kw: {query: [12]}, cpc: {query: $}}` and `demand` = `{query: {term, on_site}}`
-  come from lair-api (DataForSEO Google Ads data and the homepage text).
-- 3 Why they win (`st-why`): side by side against the goal rival, the trust signals AI reads (you vs rival), the map pack matrix.
-- 4 What holds you back: the biggest gaps as cards (icon, finding, fix), what's working, and the 11 checks as a wheel.
-- 5 The prize and the path, told in patients, not big dollar totals: "N new patients a month covers the plan; AI sends about M a month
+- 1 The bad news (`st-answer`): KPI tiles, their biggest search as a chat, AI answers per assistant, who AI names, the searches that
+  matter, and the Google visits chart when visits are falling.
+- 2 Your local market (`st-market`, `stLocal()`): what the searches would cost as Google Ads (typical month × cost per click), the
+  local search calendar (each search's months against its own typical month, spikes capped at 3x, rising and falling searches), who
+  owns the town on Google's map (share of map pack spots, specialists holding #1, names containing the town), then the services
+  people search for, the market trend, cost per click and the map pack matrix.
+- 3 Why AI skips you (`st-why`): `stHow()` explainer (question, the 10 places AI checks in their colors, the name it gives), side by
+  side against the goal rival, the trust constellations, and the gap cards (`st-hold-1`).
+- 4 The fix, the 11-spoke Blueprint (`st-hold`, `stBlue()`): tap a spoke (or its chip) for today's finding and what we do; "After the
+  Blueprint" turns every spoke green, labeled as the goal. Then what's working.
+- 5 Why now (`st-now`, `stNow()`): the most-named rival's lead, a rival heating up, falling visits, customers lost a month, one
+  business per area.
+- 6 Sounds expensive? (`st-cost`, `stCost()`): the 9 vendors stacked (`VEND`, the plan screen's list) against the plan price.
+- 7 What it's worth (`st-prize`): "N new customers a month pays for it", lost customers × average spend, then:
+- The prize, told in patients, not big dollar totals: "N new patients a month covers the plan; AI sends about M a month
   elsewhere" (dots), then where the M come from (searches × 2.3% × share AI gives someone else). When N is more than M it says so
   plainly (and, for a business already winning, that the plan protects the lead). No cited price: the M only, and "Set your average
   spend". "Change" next to the price lets a rep type the owner's real spend (saved as their answer). Then a matched case study
