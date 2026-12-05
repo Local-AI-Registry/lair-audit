@@ -28,7 +28,7 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - `tests/`: Playwright checks, run from `_build`. Main page: `tests/serve.sh node tests/story.js [<slug> ...]` (every demo
   business with no answers, all answers and a friends-and-family code, on a laptop, a tablet and a phone: no script errors, no NaN,
   null, $0 or lone dash, no sideways scroll, every chapter there, old chapter links open the story, Get started opens checkout),
-  plus `intro.js`, `saved.js`, `notscored.js`, `v2map.js` (map and checkout) and `shell.js`. Classic page: `tests/audt.js` and the others.
+  plus `saved.js`, `notscored.js`, `v2map.js` (map and checkout) and `shell.js`. Classic page: `tests/audt.js` and the others.
 
 ## Speed (first load)
 - Each demo business's data is its own file, `sets/<slug>.json`, fetched when that demo opens (`loadSet()`); the page keeps only
@@ -87,19 +87,9 @@ from the audit's own data: a section without its data is left out, never shown w
 - Assurances follow the business type (`trustMed()`). Area exclusivity is described without a set distance.
 - The old step-by-step screens (`vScore`, `vAsk`, `vChecks`, `vWhy`, `vPlan`, `vProp`, `vSum`) are no longer reachable.
 
-## Intro story (`introOpen()`)
-A short story that plays the first time a saved audit link (`?audit=<id>`) is opened in a browser (`lair-intro:<audit>` in
-localStorage), before the audit itself. Never for reps signed in with a team key, never on demo links (`?b=`); `?intro=1` forces it on
-any audit or demo, for checking. "Watch the intro" on the story's cover replays it.
-- Scenes, each built only from the audit's own data (a scene without its data is left out): ready (the name, its highest-volume real
-  search, the AI assistants this audit actually read, the date it was finished), score and rivals (gauge, AI answers per business, a
-  rival heating up), what AI tells customers (searches × assistants grid, searches where nobody named them), the 11 checks (the wheel,
-  passed / need work / failed), the plan (the win-back math, or the first fixes when it doesn't cover the plan),
-  then See your audit (opens the story).
-- Each scene waits for the viewer: Next (a gentle pulse after 3 seconds), Back, a tap on the right / left, a swipe or the arrow keys
-  move between scenes; the bar at the top and "n of 6" show where they are. Skip intro or Esc closes.
-  Laptops get a 16:10 card over the dimmed audit; phones (`MOB()`) get it full screen, text on top and the picture filling the rest.
-- Test: `tests/serve.sh node tests/intro.js [<slug> ...]` (lair-api mocked): opens once, not for reps or demos, nothing spills, buttons land right.
+## No intro story
+The six-scene intro that used to play over a saved audit link on first open was removed (it didn't fit the scrolling
+story). A saved link opens straight to the audit; `?intro=1` does nothing. `notscored.js` checks it never comes back.
 
 ## One count of "AI answers that name you"
 `aiTally()`: AI assistants only (not the Google search column) on everyday searches (not searches for the business's own name).
@@ -149,14 +139,14 @@ counts AI answers only; its Google column (top 20 on Google search) is shown for
 Link previews (iMessage, Slack, email, LinkedIn) don't run the page's script, so `?audit=<id>` always previews as the generic title.
 Each audit gets https://audit.localairegistry.com/a/<id>/ : `a/<id>/index.html` (title, description and image naming the business)
 and `a/<id>/card.png` (1200x630, drawn by `_build/share/card.js` with the site's fonts and the Local AI Registry logo). It forwards to
-`/ai-audit/?audit=<id>` and keeps `?promo=`, `?intro=` and the `#chapter`. The intro still plays on first open.
+`/ai-audit/?audit=<id>` and keeps `?promo=` and the `#chapter`.
 - Automatic: `.github/workflows/share-links.yml` runs every 10 minutes, asks lair-api (`GET /audits?since=`, team key in the
   `LAIR_TEAM_KEY` repository secret) for audits finished in the last 14 days and runs `_build/share.py --new` for those without a page,
   then commits and publishes. Actions tab > "Share links for new audits" > Run workflow runs it right away.
 - By hand (a different name, an older audit): `python3 ai-audit/_build/share.py <audit id> [--name "Exact Name"]` from the repo root.
 
-## Questions during the scan (rep only)
-- With a team key, the Scan screen asks the owner up to 11 optional questions (`QDEF` in `sales.tpl.html`): who's joining
+## Questions during the scan
+- With a team key, or on any saved audit link (`?audit=`), the Scan screen asks the owner up to 11 optional questions (`QDEF` in `sales.tpl.html`): who's joining
   (owner, marketing lead, clinician, a mix), who they lose customers to, whether that rival works with an agency, services to grow
   (up to 3, or their own), spend (quick picks or a typed amount), how often they come back, what they keep of every $100 (margin),
   new customers a month, where most find them, marketing spend a month, and what matters most right now.
@@ -165,6 +155,8 @@ and `a/<id>/card.png` (1200x630, drawn by `_build/share/card.js` with the site's
   The next question shows as soon as one is answered or skipped. Live scans wait (up to 20s) for the business type so the
   wording fits; "who they lose to" waits for the competitors and "services" waits for the services list.
   "← Back" reopens the previous one with its answer filled in; each has "Not sure" (or similar) and "Skip".
+  Answers apply at once, so the story ("See your score" opens it at the top) uses them: spend sets the price, goal leads the
+  summary. Saved to the audit (lair-api) only with a team key; without one they stay in that browser.
   On desktop the card sits on the map; on phones, or once the scan is done, it moves into the side panel.
 - Services choices (`svcList()`): one list from the business's website and the searches the scan ran. Live audits get it from
   the API (`{services}` event after the website step, saved with the audit as `services`, each `{n, src:["site","scan"]}`;

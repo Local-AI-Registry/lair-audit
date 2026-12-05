@@ -1481,90 +1481,6 @@ html,body,#stage{background:#fff}
 .smfx b+span b{display:inline;font:inherit;font-weight:700}
 @media (max-width:760px),(max-aspect-ratio:4/5),(max-height:500px){.smx{grid-template-columns:1fr;flex:none}.smx>.card{padding:20px;gap:12px;overflow:visible}.smh b{font-size:12px}.smh span{font-size:17px}.sgauge{max-height:none;margin:0}
  .smchips span,.smhot,.smleg,.smfx b+span{font-size:14px}.smh2{font-size:22px}.smfig{gap:8px}.smfig i{width:26px;height:34px}.smeq b{font-size:19px}.smeq span{font-size:11.5px}.smseg button{font-size:12.5px;padding:9px 4px}.smfoot{font-size:12px}.smfx b{font-size:15px}.smfx i{width:26px;height:26px;font-size:12px}.smfx button{grid-template-columns:28px 1fr;gap:10px;padding:12px 4px}}
-/* intro story (introOpen): a dark card over the dimmed audit; full screen on phones */
-.lintro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(11,26,46,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:lfade .35s ease both;font-family:var(--fb)}
-.lintro.out{opacity:0;transition:opacity .25s}html.lion{overflow:hidden}
-.lwrap{width:min(1000px,88vw,calc((100vh - 80px)*1.6));container-type:inline-size}
-.lic{position:relative;width:100%;aspect-ratio:16/10;border-radius:2.2cqw;overflow:hidden;background:radial-gradient(120% 90% at 85% 0%,#1D3C7A 0%,#13284A 40%,#0B1A2E 100%);color:#fff;box-shadow:0 3cqw 8cqw rgba(0,0,0,.35);display:flex;flex-direction:column;--u:1.55cqw;user-select:none;-webkit-user-select:none;touch-action:pan-y}
-.lintro.mob{display:block;background:#0B1A2E}.lintro.mob .lwrap{width:100%;height:100%;min-height:0}
-.lintro.mob .lic{aspect-ratio:auto;height:100%;border-radius:0;box-shadow:none;--u:2.75cqw;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-.lprog{display:flex;gap:calc(.5*var(--u));padding:calc(2*var(--u)) calc(2.4*var(--u)) 0}
-.lprog i{flex:1;height:calc(.45*var(--u));min-height:3px;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}.lprog i b{display:block;height:100%;width:0;background:#fff;border-radius:99px}
-.lprog i.done b{width:100%}.lprog i b{transition:width .35s ease}
-.ltop{display:flex;align-items:center;justify-content:space-between;padding:calc(1.3*var(--u)) calc(2.4*var(--u)) 0;font:600 calc(1.05*var(--u)) var(--fb);color:rgba(255,255,255,.75)}
-.llogo{display:flex;align-items:center;gap:calc(.6*var(--u))}.llogo svg{width:calc(1.3*var(--u));height:calc(1.3*var(--u))}
-.lskip{font:600 calc(1.05*var(--u)) var(--fb);color:rgba(255,255,255,.9);background:rgba(255,255,255,.1);border:0;border-radius:99px;padding:calc(.5*var(--u)) calc(1.1*var(--u));cursor:pointer;position:relative;z-index:5}
-.lskip:focus-visible,.lgo button:focus-visible{outline:2px solid #B3C3F5;outline-offset:2px}
-.lscene{flex:1;display:flex;flex-direction:column;justify-content:center;gap:calc(1.6*var(--u));padding:calc(1*var(--u)) calc(5*var(--u)) calc(3*var(--u));min-height:0}
-.lk{font:700 calc(1*var(--u)) var(--fb);letter-spacing:.14em;text-transform:uppercase;color:#B3C3F5}
-.lh{margin:0;font:500 calc(3.4*var(--u))/1.08 "Bricolage Grotesque","Hanken Grotesk",system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance;color:#fff}.lh em{font-style:normal;color:#B3C3F5}
-.ls{margin:0;font:400 calc(1.4*var(--u))/1.45 var(--fb);color:rgba(255,255,255,.75);max-width:52ch}.ls b{color:#fff}
-.lfoot{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:calc(1*var(--u));padding:0 calc(2.4*var(--u)) calc(2*var(--u))}
-.lfoot button{font:600 calc(1.2*var(--u)) var(--fb);border:0;border-radius:99px;cursor:pointer;padding:calc(.8*var(--u)) calc(1.6*var(--u))}
-.lback{background:none;color:rgba(255,255,255,.75)}.lnext{background:#fff;color:#0B1A2E;min-width:calc(9*var(--u));box-shadow:0 0 0 0 rgba(255,255,255,.5);animation:lnudge 2.4s ease-in-out 3s infinite}
-@keyframes lnudge{0%,70%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}85%{box-shadow:0 0 0 calc(.8*var(--u)) rgba(255,255,255,0)}}
-.lcount{font:600 calc(.95*var(--u)) var(--fb);color:rgba(255,255,255,.55)}.lfoot button:focus-visible{outline:2px solid #B3C3F5;outline-offset:2px}
-.ltap{position:absolute;inset:18% 0 calc(7*var(--u)) 0;display:flex;z-index:2}.ltap span{flex:1}.ltap span:first-child{flex:.45}
-.lintro .rise{animation:lrise .6s cubic-bezier(.2,.8,.2,1) both}
-@keyframes lrise{from{opacity:0;transform:translateY(calc(1.6*var(--u)))}to{opacity:1;transform:none}}
-@keyframes lfade{from{opacity:0}to{opacity:1}}@keyframes lfill{from{width:0}to{width:100%}}@keyframes lpop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-.lq{display:inline-flex;align-items:center;gap:calc(.8*var(--u));align-self:flex-start;background:#fff;color:#0B1A2E;border-radius:99px;padding:calc(.9*var(--u)) calc(1.6*var(--u));font:500 calc(1.5*var(--u)) var(--fb);box-shadow:0 calc(.6*var(--u)) calc(2*var(--u)) rgba(0,0,0,.25);max-width:100%}
-.lq svg{width:calc(1.5*var(--u));height:calc(1.5*var(--u));flex:none}.lq span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lais{display:flex;flex-wrap:wrap;gap:calc(.7*var(--u))}
-.lai{display:inline-flex;align-items:center;gap:calc(.6*var(--u));padding:calc(.55*var(--u)) calc(1.1*var(--u));border-radius:99px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font:600 calc(1.15*var(--u)) var(--fb);opacity:0;animation:lpop .45s cubic-bezier(.2,1.4,.4,1) both}
-.lai i{width:calc(.75*var(--u));height:calc(.75*var(--u));border-radius:50%}.lai b{color:#2FBF85}
-.lsv{display:flex;align-items:center;gap:calc(.6*var(--u));font-size:calc(1.05*var(--u));color:rgba(255,255,255,.6)}.lsv i{width:calc(.6*var(--u));height:calc(.6*var(--u));border-radius:50%;background:#2FBF85;flex:none}
-.ltwo{display:grid;grid-template-columns:1fr 1.05fr;gap:calc(2.4*var(--u));align-items:center}.lcol{display:flex;flex-direction:column;gap:calc(1.2*var(--u));min-width:0}.ltwo .lh{font-size:calc(2.9*var(--u))}
-.lviz{display:flex;flex-direction:column;gap:calc(.8*var(--u));min-width:0}
-.llb{font:600 calc(.95*var(--u)) var(--fb);color:rgba(255,255,255,.6)}
-.lgz{width:100%;max-height:calc(15*var(--u))}.lgz .arc{stroke-dasharray:100;stroke-dashoffset:100;animation:ldash 1.2s cubic-bezier(.3,.8,.3,1) .5s forwards}@keyframes ldash{to{stroke-dashoffset:0}}
-.lrb{display:flex;flex-direction:column;gap:calc(.55*var(--u))}.lrb div{display:grid;grid-template-columns:42% 1fr calc(2.4*var(--u));gap:calc(.6*var(--u));align-items:center;font-size:calc(.98*var(--u));color:rgba(255,255,255,.7)}
-.lrb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lrb u{height:calc(.8*var(--u));border-radius:99px;background:rgba(255,255,255,.1);display:block;overflow:hidden}
-.lrb u i{display:block;height:100%;width:0;border-radius:99px;background:rgba(255,255,255,.4);animation:lgrow .8s cubic-bezier(.3,.8,.3,1) forwards}@keyframes lgrow{to{width:var(--w)}}
-.lrb .me{color:#fff;font-weight:700}.lrb .me u i{background:#6F8FEF}.lrb .hot u i{background:#FF8A70}.lrb b{text-align:right;color:#fff}
-.lgrid{display:grid;grid-template-columns:auto repeat(var(--n),1fr);gap:calc(.5*var(--u)) calc(.6*var(--u));align-items:center;font-size:calc(.98*var(--u));color:rgba(255,255,255,.75)}
-.lgrid>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(14*var(--u))}.lgrid em{font:600 calc(.82*var(--u)) var(--fb);font-style:normal;text-align:center;color:rgba(255,255,255,.55)}
-.lgrid i{justify-self:center;width:calc(1.5*var(--u));height:calc(1.5*var(--u));border-radius:50%;opacity:0;animation:lpop .35s cubic-bezier(.2,1.4,.4,1) forwards}
-.lgrid i.y,.llg i.y{background:#2FBF85}.lgrid i.n,.llg i.n{background:rgba(255,255,255,.18)}
-.llg{display:flex;gap:calc(1.2*var(--u));flex-wrap:wrap;font-size:calc(.95*var(--u));color:rgba(255,255,255,.7)}.llg span{display:flex;align-items:center;gap:calc(.45*var(--u))}.llg i{width:calc(.8*var(--u));height:calc(.8*var(--u));border-radius:50%}
-.llg i.b{background:#6F8FEF}.llg i.c{background:#FFB3A3}
-.lchips{display:flex;gap:calc(.5*var(--u));flex-wrap:wrap}.lchips span{font:700 calc(1*var(--u)) var(--fb);padding:calc(.45*var(--u)) calc(.9*var(--u));border-radius:99px}
-.lchips .p{background:rgba(47,191,133,.18);color:#7FE0B6}.lchips .w{background:rgba(227,169,59,.18);color:#F2C979}.lchips .f{background:rgba(255,90,60,.18);color:#FF9C88}.lchips .u{background:rgba(140,148,163,.2);color:#C3C9D3}
-.lwh{width:100%;max-height:calc(21*var(--u))}.lwh .nd{fill:#6F8FEF;animation:lturn .5s ease forwards}@keyframes lturn{to{fill:var(--c)}}
-.lfig{display:flex;flex-wrap:wrap;gap:calc(.8*var(--u));align-items:flex-end}.lfig i{width:calc(3*var(--u));height:calc(3.9*var(--u));position:relative;display:block;opacity:0;animation:lpop .4s cubic-bezier(.2,1.4,.4,1) forwards}
-.lfig i:before{content:"";position:absolute;left:24%;top:0;width:52%;height:38%;border-radius:50%}.lfig i:after{content:"";position:absolute;left:3%;bottom:0;width:94%;height:55%;border-radius:calc(1.4*var(--u)) calc(1.4*var(--u)) calc(.5*var(--u)) calc(.5*var(--u))}
-.lfig i.b:before,.lfig i.b:after{background:#6F8FEF}.lfig i.c:before,.lfig i.c:after{background:#FFB3A3}.lfig em{font:700 calc(1.05*var(--u)) var(--fb);color:#FF9C88;font-style:normal;align-self:center}
-.lfine{font-size:calc(.88*var(--u));color:rgba(255,255,255,.5)}
-.lfx{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(.8*var(--u))}.lfx li{display:flex;align-items:center;gap:calc(.9*var(--u));font:600 calc(1.4*var(--u)) var(--fb);opacity:0;animation:lrise .5s ease forwards}
-.lfx b{width:calc(2.4*var(--u));height:calc(2.4*var(--u));border-radius:50%;background:rgba(111,143,239,.3);display:grid;place-items:center;font-size:calc(1*var(--u))}
-.lnav{display:flex;gap:calc(2*var(--u));align-items:center;flex-wrap:wrap}.lkeys{display:flex;gap:calc(.8*var(--u));align-items:center;font-size:calc(1.05*var(--u));color:rgba(255,255,255,.6)}
-.lkeys .key{width:calc(4*var(--u));height:calc(4*var(--u));border-radius:calc(.9*var(--u));display:grid;place-items:center;font:700 calc(1.7*var(--u)) var(--fb);color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 0 calc(-.35*var(--u)) 0 rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.18)}
-.lkeys .key.r{animation:lpress 1.6s ease-in-out .6s infinite}@keyframes lpress{0%,60%,100%{transform:none;background:rgba(255,255,255,.1)}70%,80%{transform:translateY(calc(.25*var(--u)));background:#1F4FE0}}
-.lnb,.ldock b{background:#1F4FE0;border-radius:99px;padding:calc(.8*var(--u)) calc(1.5*var(--u));font:600 calc(1.2*var(--u)) var(--fb);color:#fff;animation:lpulse 1.6s ease-in-out .6s infinite}
-@keyframes lpulse{0%,100%{box-shadow:0 0 0 0 rgba(111,143,239,.6)}50%{box-shadow:0 0 0 calc(.9*var(--u)) rgba(111,143,239,0)}}
-.lchap{display:flex;gap:calc(.35*var(--u));flex-wrap:wrap}.lchap span{font:600 calc(.92*var(--u)) var(--fb);padding:calc(.35*var(--u)) calc(.7*var(--u));border-radius:99px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);animation:llit 4.5s steps(1) infinite}
-@keyframes llit{0%{background:rgba(255,255,255,.07);color:rgba(255,255,255,.6)}10%,100%{background:#fff;color:#0B1A2E}}
-.lswp{position:relative;flex:1;min-height:calc(18*var(--u));border-radius:calc(2*var(--u));background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);overflow:hidden}
-.lswp .pg{position:absolute;inset:calc(1.6*var(--u));border-radius:calc(1.2*var(--u));background:rgba(255,255,255,.1);animation:lsl 2.4s ease-in-out .6s infinite}.lswp .pg+.pg{background:rgba(111,143,239,.35);transform:translateX(110%);animation-name:lsl2}
-@keyframes lsl{0%,30%{transform:none}60%,100%{transform:translateX(-110%)}}@keyframes lsl2{0%,30%{transform:translateX(110%)}60%,100%{transform:none}}
-.lswp .fin{position:absolute;bottom:calc(2*var(--u));left:65%;width:calc(3.4*var(--u));height:calc(3.4*var(--u));border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 calc(.8*var(--u)) rgba(255,255,255,.2);animation:lfin 2.4s ease-in-out .6s infinite}
-@keyframes lfin{0%,15%{left:65%;opacity:0}25%{opacity:1}55%{left:20%;opacity:1}65%,100%{left:20%;opacity:0}}
-.ldock{display:flex;align-items:center;justify-content:space-between;background:#fff;color:#0B1A2E;border-radius:99px;padding:calc(.6*var(--u)) calc(.6*var(--u)) calc(.6*var(--u)) calc(1.4*var(--u));font:600 calc(1.1*var(--u)) var(--fb)}
-.lgo{display:flex;gap:calc(1*var(--u));flex-wrap:wrap;position:relative;z-index:5}.lgo button{font:600 calc(1.35*var(--u)) var(--fb);border:0;border-radius:99px;padding:calc(1.1*var(--u)) calc(2*var(--u));cursor:pointer}
-.lgo .p{background:#fff;color:#0B1A2E}.lgo .g{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-.lwatch{margin-left:.8em;text-transform:none;letter-spacing:0;font-weight:600}
-.lintro.mob .lprog,.lintro.mob .ltop{padding-left:max(calc(2.2*var(--u)),env(safe-area-inset-left,0px));padding-right:max(calc(2.2*var(--u)),env(safe-area-inset-right,0px))}
-.lintro.mob .lscene{padding:calc(2.4*var(--u)) calc(2.2*var(--u)) calc(3*var(--u));justify-content:flex-start;gap:calc(1.8*var(--u))}.lintro.mob .lscene.s0{justify-content:center}
-.lintro.mob .lh{font-size:calc(3.4*var(--u))}.lintro.mob .ls{font-size:calc(1.5*var(--u))}.lintro.mob .lk{font-size:calc(1.05*var(--u))}
-.lintro.mob .ltwo{flex:1;display:flex;flex-direction:column;gap:calc(2*var(--u));min-height:0}.lintro.mob .ltwo .lh{font-size:calc(3.1*var(--u))}
-.lintro.mob .lviz{flex:1;justify-content:center;gap:calc(1.2*var(--u));min-height:0}.lintro.mob .lgz,.lintro.mob .lwh{flex:1 1 0;min-height:0;max-height:calc(38*var(--u));width:100%}.lintro.mob .lcol{flex:none}.lintro.mob .lic{min-height:0}
-.lintro.mob .lrb{gap:calc(.9*var(--u))}.lintro.mob .lrb div{font-size:calc(1.2*var(--u));grid-template-columns:44% 1fr calc(2.6*var(--u))}.lintro.mob .lrb u{height:calc(1*var(--u))}
-.lintro.mob .lgrid{font-size:calc(1.2*var(--u));gap:calc(1*var(--u)) calc(.8*var(--u))}.lintro.mob .lgrid em{font-size:calc(.95*var(--u))}.lintro.mob .lgrid i{width:calc(2*var(--u));height:calc(2*var(--u))}
-.lintro.mob .llg,.lintro.mob .llb{font-size:calc(1.1*var(--u))}.lintro.mob .lfine{font-size:calc(1*var(--u))}
-.lintro.mob .lfig{gap:calc(.7*var(--u));justify-content:center}.lintro.mob .lfig i{width:calc(3.9*var(--u));height:calc(5*var(--u))}
-.lintro.mob .lai{font-size:calc(1.3*var(--u));padding:calc(.7*var(--u)) calc(1.3*var(--u))}.lintro.mob .lq{font-size:calc(1.6*var(--u))}
-.lintro.mob .lfoot{padding:0 max(calc(2.2*var(--u)),env(safe-area-inset-right,0px)) calc(1.6*var(--u)) max(calc(2.2*var(--u)),env(safe-area-inset-left,0px))}.lintro.mob .lfoot .lnext{padding:calc(1.1*var(--u)) calc(2.4*var(--u));font-size:calc(1.4*var(--u))}.lintro.mob .lgo{flex-direction:column;margin-top:auto}.lintro.mob .lgo button{width:100%}
-@media (prefers-reduced-motion:reduce){.lintro,.lintro *{animation-duration:.01ms!important;animation-iteration-count:1!important}.lnext{animation:none}.lgz .arc{stroke-dashoffset:0}.lrb u i{width:var(--w)}.lgrid i,.lfig i,.lai,.lfx li{opacity:1}.lwh .nd{fill:var(--c)}}
 /* ---------- the story (one scrolling page) ---------- */
 body.storymode{overflow:auto}
 body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:100vh;--u:10px}
@@ -1656,7 +1572,7 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .stcvi{max-width:1120px;margin:0 auto;padding:76px 28px 70px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:40px;align-items:center}
 .stcov .stk{color:#9DB4FF}.stcov .stfor{color:rgba(255,255,255,.7)}.stcov .stfor b{color:#fff}
 .stcov h1{font:500 clamp(36px,5vw,62px)/1.04 var(--fs);letter-spacing:-.015em;color:#fff}.stcov h1 em{font-style:italic;color:#C9D6FF}
-.stcov .stlead{color:rgba(255,255,255,.82)}.stcov .lwatch{color:#9DB4FF}
+.stcov .stlead{color:rgba(255,255,255,.82)}
 .stchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.stchips span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
 .stphn{position:relative;height:400px}
 .stdev{position:absolute;left:50%;top:50%;width:200px;height:300px;margin:-150px 0 0 -100px;border-radius:34px;background:#fff;box-shadow:0 0 0 8px #13213a,0 30px 80px rgba(0,0,0,.45);padding:44px 16px 16px;display:flex;flex-direction:column;gap:12px}
@@ -2204,7 +2120,7 @@ function vScan(){let LV=LIVE&&!D?LIVE:null;
   '<div class="feed" id="feed" aria-live="polite"></div><div class="qmap" id="qmap"></div>'+
   '<div class="sp" id="sp"><a class="lg" href="./" data-home>'+LOGO+'Local AI Registry</a><div class="sph"><div class="kick">Building your AI visibility audit</div><div class="spn">'+X(ME)+'</div></div>'+
    '<div class="ph4" id="ph4">'+PH.map((x,i)=>'<div class="p" id="phs'+i+'"><i></i><div><b>'+x[0]+'</b><span>'+x[1]+'</span><div class="quip" id="qp'+i+'"></div></div></div>').join('')+'</div>'+
-   '<div class="ready"><div class="rt">Your audit is ready.</div><div class="sub">We checked 11 things AI looks at before it recommends you.</div><button type="button" class="btn" data-go="score">See your score →</button>'+(REUSE&&TEAM&&SCANNED.has(SLUG)&&!presented?'<div class="sub reuse">Saved audit'+(REUSE.at?' from '+fmtDay(String(REUSE.at).slice(0,10)):'')+', so this didn\'t use a scan. <button type="button" class="lnk" data-fresh>Run a fresh scan</button></div>':'')+'</div>'+
+   '<div class="ready"><div class="rt">Your audit is ready.</div><div class="sub">We checked 11 things AI looks at before it recommends you.</div><button type="button" class="btn" data-go="story">See your score →</button>'+(REUSE&&TEAM&&SCANNED.has(SLUG)&&!presented?'<div class="sub reuse">Saved audit'+(REUSE.at?' from '+fmtDay(String(REUSE.at).slice(0,10)):'')+', so this didn\'t use a scan. <button type="button" class="lnk" data-fresh>Run a fresh scan</button></div>':'')+'</div>'+
    '<div class="qpanel" id="qpanel"></div><div class="pct"><div class="rowx" style="justify-content:space-between"><b id="pct">0%</b><span class="hint" id="eta"></span></div><div class="pbar"><i id="pbar" style="width:0"></i></div>'+(LV&&TEAM&&!LV.done?'<button type="button" class="lnk scstop" data-scstop>Stop this scan</button>':'')+'</div></div>'+
   (LV||SCANNED.has(SLUG)?'':'<div class="ctl"><button type="button" data-c="p" aria-label="Previous step">‹</button><button type="button" data-c="t" id="ctl-t" aria-label="Pause">⏸</button><button type="button" data-c="n" aria-label="Next step">›</button></div>'+
   '<button type="button" class="skip" data-go="score">Skip to results →</button>')+'</div></div>';
@@ -2230,7 +2146,7 @@ function vScan(){let LV=LIVE&&!D?LIVE:null;
   const x=mob?50:P[0],y=mob?57+((seq%3)-1)*2:P[1];el.style.left=x+'%';el.style.top=y+'%';el.innerHTML='<i>✓</i><span>'+X(txt)+'</span>';
   el.addEventListener('animationend',()=>{if(el.parentNode)el.parentNode.removeChild(el)});const f=$$('feed');[...f.children].forEach(c=>c.classList.add('out'));f.appendChild(el)}
  /* questions for the owner while the scan runs: one at a time, each with its step, all skippable */
- const askOn=!!TEAM; /* any unanswered questions stay available to a signed-in rep, also once the audit is done (side panel) */let qShown=null,qForce=null;const QH=[];
+ const askOn=!!(TEAM||ANS_AID); /* a signed-in rep, or anyone on a saved audit link: unanswered questions stay available, also once the audit is done (side panel). Answers update the story right away; saved to the audit only with a team key, else in this browser */let qShown=null,qForce=null;const QH=[];
  /* the next question: one the rep went back to, else the first not yet answered (who they lose to waits for the competitors) */
  function qNext(done){if(!askOn)return null;if(LV&&!LV.svc&&!LV.done&&!done&&Date.now()-LV.t0<20000)return null; /* live: wait (up to 20s) for the business type, so the wording fits */if(qForce){const f=QDEF.find(d=>d.id===qForce);if(f)return f}if(qCur&&!QDONE.has(qCur)){const c=QDEF.find(d=>d.id===qCur);if(c)return c}return QDEF.find(d=>!QDONE.has(d.id)&&(d.id!=='rival'||rivalOpts().length)&&(d.id!=='agency'||ANS.rival)&&(d.id!=='grow'||!LV||LV.services||LV.done||done))||null}
  function rivalOpts(){const L=LV||LIVE;const c=L&&L.comps?L.comps.map(x=>x.n):WHO.slice(1);return c.filter(Boolean).slice(0,4)}
@@ -2376,7 +2292,7 @@ function vSum(){const sc=D.score,noun=qnoun(),nn=c=>one(fmt(c))?noun:noun+'s',F=
  const K3='<div class="card smc3 fade" style="animation-delay:.2s"><div class="smh"><b>03</b><span>What we fix first</span></div>'+
   (nf?'<ol class="smfx">'+F.slice(0,4).map((x,k)=>{const st=ST[x.s];return '<li><button type="button" data-sumck="'+x.i+'"><i>'+(k+1)+'</i><span><b>'+X(SHORTC[x.c.c]||x.c.c)+' <span class="pill '+st[1]+'">'+st[0]+'</span></b><span>'+fact(x)+'</span></span></button></li>'}).join('')+'</ol>'+(nf>4?'<div class="hint">'+(nf-4)+' more in the 11 checks.</div>':''):'<div class="sub">All 11 checks passed. The work now is staying ahead as rivals catch up.</div>')+
   '<span class="g90" style="margin:auto 0 0;align-self:flex-start"><i></i>In AI answers by day 90, guaranteed</span></div>';
- STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div><div class="kick">Executive summary · '+X(B.full||ME)+(ANS_AID||QP.get('intro')==='1'?' <button type="button" class="lnk lwatch" data-intro>Watch the intro</button>':'')+'</div><div class="ttl">Where you are, what it would take, <em>and what we fix first.</em></div></div><div class="smx">'+K1+K2+K3+'</div></div></div>'}
+ STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div><div class="kick">Executive summary · '+X(B.full||ME)+'</div><div class="ttl">Where you are, what it would take, <em>and what we fix first.</em></div></div><div class="smx">'+K1+K2+K3+'</div></div></div>'}
 STAGE.addEventListener('click',e=>{if(cur!=='prop'||step!==0)return;const v=e.target.closest('[data-sumv]');if(v){ANS.visits=+v.dataset.sumv;QDONE.add('visits');ansSave();render();return}const b=e.target.closest('[data-sumck]');if(!b)return;hubSel=+b.dataset.sumck;hubFound=0;go('checks',1)});
 function vScore(){const sc=D.score,ab=sc.you-sc.avg;const sv=S[0]&&S[0].v||[],last=sv[sv.length-1],first=sv[0],gr=first?Math.round((last/first-1)*100):null;
  const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
@@ -3249,7 +3165,7 @@ function stCost(A,L){const P=planPrice(),old=VEND.reduce((a,x)=>a+x[1],0),cols=[
 
 const trBad=x=>!!(x&&x.tone==='bad'&&/since/.test(x.lab));
 function stTrustN(t){if(!(t>0))return null;const h=stTrust(t);if(!h)return null;const m=h.match(/<span>(\d+) things AI can confirm<\/span>/g);if(!m||m.length<2)return null;const n=m.map(x=>+x.match(/\d+/)[0]);return {a:n[0],b:n[1]}}
-function vStory(){STCH=[];const A=stData(),{E,town,svc,noun,nn,rows,ri,rival,ti}=A,sc=D.score||{},me=X(ME),when=introDate(INTRO_J||null),T=ti>0?stName2(WHO[ti]):null;
+function vStory(){STCH=[];const A=stData(),{E,town,svc,noun,nn,rows,ri,rival,ti}=A,sc=D.score||{},me=X(ME),when=audDate(AUD_J||null),T=ti>0?stName2(WHO[ti]):null;
  const named=AIT?AIT.n:null,asked=AIT?AIT.m:null,INS=stInsights(A),TR=stTraffic(),PK=stPacks(),DM=stDemand(A),MK=stMarket(),PE=stPerEngine();
  /* cover: the one-sentence finding, with the question on a phone */
  let H;
@@ -3261,7 +3177,7 @@ function vStory(){STCH=[];const A=stData(),{E,town,svc,noun,nn,rows,ri,rival,ti}
  const nRiv=WHO.length-1,lead='We asked '+stEngs(E)+' the questions people ask when they look for a '+X(svc)+' in '+X(town)+', read every answer, and pulled '+(TR?MONTHS.length+' months of Google data':'Google data')+' on you and '+(nRiv===1?'your closest rival':'your '+nRiv+' closest rivals')+'.';
  const chips=[asked?asked+' AI answers read':'',rows.length?rows.length+' everyday searches':'',nRiv?nRiv+' rivals':'',TR?MONTHS.length+' months of Google visits':'',D.vt?'12 months of search demand':''].filter(Boolean);
  const navf=have=>'<nav class="stnav" aria-label="Chapters"><a class="lg" href="./" data-home title="Start a new search">'+LOGO+'<span>Local AI Registry</span></a><div class="stnl">'+STC.filter(c=>have.includes('id="'+c[0]+'"')).map((c,i)=>'<a href="#'+c[0]+'" data-st="'+c[0]+'"><i>'+(i+1)+'</i>'+c[1]+'</a>').join('')+'</div><button type="button" class="stcta" data-ckx="open">Get started</button><i class="stprog"></i></nav>';
- const cover='<header class="stcov" id="st-top"><div class="stcvi"><div class="stcvt"><div class="stk">AI visibility audit'+(when?' · '+X(when):'')+(ANS_AID||QP.get('intro')==='1'?' <button type="button" class="lnk lwatch" data-intro>Watch the intro</button>':'')+'</div><div class="stfor">Prepared for <b>'+X(B.full||ME)+'</b>'+(B.city?' · '+X(B.city):'')+'</div><h1>'+H+'</h1><p class="stlead">'+lead+'</p>'+
+ const cover='<header class="stcov" id="st-top"><div class="stcvi"><div class="stcvt"><div class="stk">AI visibility audit'+(when?' · '+X(when):'')+'</div><div class="stfor">Prepared for <b>'+X(B.full||ME)+'</b>'+(B.city?' · '+X(B.city):'')+'</div><h1>'+H+'</h1><p class="stlead">'+lead+'</p>'+
   '<div class="stchips">'+chips.map(c=>'<span>'+c+'</span>').join('')+'</div></div>'+(top&&firstN?stPhone(top.q,stName2(B.short||B.full||ME),topYou):'')+'</div><div class="stcart" data-deco aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i>'+stStars()+'</div><div class="stcue" aria-hidden="true">Scroll<i></i></div></header>';
 
  /* the short version: the 4 strongest findings, with at least one thing that's working */
@@ -3481,95 +3397,20 @@ document.addEventListener('click',e=>{const b=e.target.closest('#dock [data-nav]
  addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Date.now()-t0>700||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;dx<0?next():prev()},{passive:true})})();
 (()=>{let lock=null;const ask=()=>{if(!MOB()||lock||!('wakeLock' in navigator)||document.visibilityState!=='visible')return;navigator.wakeLock.request('screen').then(l=>{lock=l;l.addEventListener('release',()=>{lock=null})}).catch(()=>{})};
  addEventListener('pointerdown',ask,{passive:true});document.addEventListener('visibilitychange',ask)})();
-/* ---------- INTRO: a short story that opens a saved audit link (?audit=) the first time it's opened in a browser ----------
-   Scenes: ready (name, its top real search, the assistants checked, the date), score and rivals, what AI tells customers,
-   the 11 checks, the plan (the same win-back math as the story), then See your audit.
-   Built only from this audit's own data; a scene without its data is left out. Reps signed in with a team key never get it.
-   Once per audit per browser (lair-intro:<audit>); ?intro=1 forces it on any audit or demo, for checking. */
-function introDate(j){const raw=j&&(j.finished||j.finished_at||j.completed_at||j.updated_at||j.created_at);let d=raw?new Date(raw):null;
+/* the audit date shown on the story cover (from the saved audit record, else the AI monitoring source date) */
+function audDate(j){const raw=j&&(j.finished||j.finished_at||j.completed_at||j.updated_at||j.created_at);let d=raw?new Date(raw):null;
  if(!d||isNaN(d)){const m=String(((AUD['AI monitoring']||[])[0]||{}).src||'').match(/([A-Z][a-z]{2}) (\d{1,2}),? (\d{4})/);if(m)d=new Date(m[1]+' '+m[2]+', '+m[3])}
  return d&&!isNaN(d)?d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):null}
-function introData(j){const sc=D.score,E=engs().filter(e=>e[0]!==0),SN={'Google AI Overview':'Google AI'};
- const nb=NB.slice().sort((a,b)=>(b.v||0)-(a.v||0)),q=(nb[0]||CRN[0]||{}).q||'';
- const rows=NB.map(r=>[r.q,E.map(e=>r.r&&r.r[e[0]]?1:0),r.c||[]]).concat(CRN.map(r=>[r.q,E.map(()=>0),r.c||[]])).slice(0,7);
- const miss=rows.filter(r=>!r[1].some(Boolean)),mi=miss.find(r=>r[2].length);
- const ms=momStats(),hk=ms?WHO.map((_,k)=>k).slice(1).find(k=>ms.st[k]&&ms.st[k].lab==='hot'&&ms.st[k].L&&ms.st[k].last>ms.st[k].prev):null;
- const riv=AIM?WHO.map((n,k)=>({n:k?n:'You',v:AIM[k],me:!k,hot:k===hk})).filter(r=>r.v!=null).sort((a,b)=>b.v-a.v).slice(0,4):[];
- const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
- const VL=D.vol_loc&&D.vol_loc.level,lostC=TOTAL&&VL!=='country'&&SHARE!=null?TOTAL*0.023*(1-SHARE):null,VO=vopt(),sv=ANS.visits>0?ANS.visits:VO[1][0];
- const be=price!=null?Math.ceil(planPrice()/(price*sv)):null,lost=lostC!=null?Math.round(lostC):null;
- return {name:B.full||ME,town:String(B.city||'').split(',')[0],q,eng:E.map(e=>SN[e[3]]||e[3]),eclr:E.map(e=>e[2]),date:introDate(j),sc,riv,hot:hk!=null?{n:WHO[hk],now:ms.st[hk].last,before:ms.st[hk].prev,from:ms.from}:null,
-  ait:AIT,rows,miss:miss.map(r=>r[0]),mi:mi?{q:mi[0],c:mi[2]}:null,cnt,failed:CK.filter(c=>stName(c.st)==='f').map(c=>SHORTC[c.c]||c.c),checks:CK.map(c=>stName(c.st)),
-  lost,be,fy:price!=null?price*sv:null,price,sv,svl:(VO.find(o=>o[0]===sv)||[0,ansLabel('visits')||fmt1(sv)+' times a year'])[1],first:sumFixes().slice(0,3).map(x=>SHORTC[x.c.c]||x.c.c),noun:qnoun()}}
-function introGauge(A){const cx=110,cy=112,R=88,pt=(v,r)=>{const a=Math.PI*(1-Math.max(0,Math.min(100,v))/100);return [cx+r*Math.cos(a),cy-r*Math.sin(a)]},e=pt(A.sc.you,R);
- const mk=(v,c,l,dx)=>{if(v==null)return '';const a=pt(v,74),b=pt(v,100),q=pt(v,112);return '<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="'+c+'" stroke-width="2.4"/><text x="'+(q[0]+dx).toFixed(1)+'" y="'+q[1].toFixed(1)+'" fill="'+c+'" text-anchor="middle" font-size="10" font-weight="600">'+l+'</text>'};
- const near=A.sc.avg!=null&&A.sc.top!=null&&Math.abs(A.sc.top-A.sc.avg)<9;
- return '<svg class="lgz" viewBox="0 -10 220 132" aria-hidden="true"><path d="M22 112 A88 88 0 0 1 198 112" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="15" stroke-linecap="round"/>'+(A.sc.you>0?'<path class="arc" d="M22 112 A88 88 0 0 1 '+e[0].toFixed(1)+' '+e[1].toFixed(1)+'" fill="none" stroke="'+(A.sc.you>=70?'#2FBF85':A.sc.you>=40?'#E3A93B':'#FF5A3C')+'" stroke-width="15" stroke-linecap="round" pathLength="100"/>':'')+
-  mk(A.sc.avg,'rgba(255,255,255,.7)','avg '+A.sc.avg,near?-10:0)+(A.sc.top!=null&&A.sc.top!==A.sc.you?mk(A.sc.top,'#FF8A70','top '+A.sc.top,near?10:8):'')+'<text x="110" y="102" text-anchor="middle" fill="#fff" font-size="38" font-weight="600">'+A.sc.you+'</text></svg>'}
-function introWheel(A){const C={p:'#2FBF85',w:'#E3A93B',f:'#FF5A3C',u:'#8C94A3'},n=A.checks.length;return '<svg class="lwh" viewBox="0 0 240 240" aria-hidden="true"><circle cx="120" cy="120" r="84" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="120" cy="120" r="34" fill="rgba(111,143,239,.25)"/><text x="120" y="117" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">YOUR</text><text x="120" y="131" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">BLUEPRINT</text>'+
- A.checks.map((s,k)=>{const a=-Math.PI/2+k*2*Math.PI/n,x=120+84*Math.cos(a),y=120+84*Math.sin(a);return '<circle class="nd" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="12" style="--c:'+C[s]+';animation-delay:'+(.6+k*.12)+'s"/><text x="'+x.toFixed(1)+'" y="'+(y+3.5).toFixed(1)+'" text-anchor="middle" fill="#0B1A2E" font-size="9.5" font-weight="700">'+(k+1)+'</text>'}).join('')+'</svg>'}
-function introScenes(A,ph){const S=[],nn=c=>one(String(c))?A.noun:A.noun+'s',list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
- S.push(()=>'<div class="lk rise">Your AI visibility audit is ready</div><h2 class="lh rise" style="animation-delay:.08s">'+X(A.name)+'</h2>'+
-  (A.q?'<div class="lq rise" style="animation-delay:.2s"><svg viewBox="0 0 24 24" fill="none" stroke="#1F4FE0" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>'+X(A.q)+'</span></div>':'')+
-  (A.eng.length?'<div class="lais">'+A.eng.map((n,k)=>'<span class="lai" style="animation-delay:'+(.5+k*.15)+'s"><i style="background:'+A.eclr[k]+'"></i>'+X(n)+' <b>✓</b></span>').join('')+'</div>':'')+
-  '<p class="ls rise" style="animation-delay:1.5s">We asked the AI assistants your '+A.noun+'s use what they recommend'+(A.town?' in '+X(A.town):' near you')+', and checked what they read about you. Here is what we found.</p>'+
-  (A.date?'<div class="lsv rise" style="animation-delay:1.7s"><i></i>Completed '+A.date+'</div>':''));
- const parts=[];
- if(A.sc&&A.sc.you!=null)parts.push(k=>'<div class="ltwo"><div class="lcol"><div class="lk rise">'+k+' · Your score and rivals</div><h2 class="lh rise" style="animation-delay:.08s">Your AI score is '+A.sc.you+'.'+(A.sc.top!=null&&A.sc.top>A.sc.you?' <em>The top rival nearby is at '+A.sc.top+'.</em>':A.sc.top!=null?' <em>Ahead of every rival nearby.</em>':'')+'</h2>'+
-  '<p class="ls rise" style="animation-delay:.2s">'+(A.sc.avg!=null?'The area average is '+A.sc.avg+'. ':'')+(A.hot?'<b>'+X(A.hot.n)+'</b> is heating up: '+fmt(A.hot.now)+' new sites linking to them since '+A.hot.from+', up from '+fmt(A.hot.before)+'.':'')+'</p></div>'+
-  '<div class="lviz rise" style="animation-delay:.3s">'+introGauge(A)+(A.riv.length>1?'<div class="llb">AI answers that name each business</div><div class="lrb">'+A.riv.map((r,i)=>'<div class="'+(r.me?'me':r.hot?'hot':'')+'"><span>'+X(r.n)+'</span><u><i style="--w:'+(r.v/Math.max(1,A.riv[0].v)*100)+'%;animation-delay:'+(.9+i*.15)+'s"></i></u><b>'+r.v+'</b></div>').join('')+'</div>':'')+'</div></div>');
- if(A.ait&&A.rows.length&&A.eng.length)parts.push(k=>'<div class="ltwo"><div class="lcol"><div class="lk rise">'+k+' · What AI tells '+A.noun+'s</div><h2 class="lh rise" style="animation-delay:.08s">AI names you in '+A.ait.n+' of '+A.ait.m+' answers.</h2>'+
-  (A.miss.length?'<p class="ls rise" style="animation-delay:.2s">No AI assistant named you for '+X(list(A.miss.slice(0,3)))+'.'+(A.mi?' For '+X(A.mi.q)+' it named '+X(list(A.mi.c.slice(0,3)))+'.':'')+'</p>':'')+'</div>'+
-  '<div class="lviz rise" style="animation-delay:.3s"><div class="lgrid" style="--n:'+A.eng.length+'"><span></span>'+A.eng.map(n=>'<em>'+X(n)+'</em>').join('')+
-  A.rows.map((r,i)=>'<span>'+X(r[0])+'</span>'+r[1].map((v,j)=>'<i class="'+(v?'y':'n')+'" style="animation-delay:'+(.6+i*.12+j*.05)+'s"></i>').join('')).join('')+'</div><div class="llg"><span><i class="y"></i>Named you</span><span><i class="n"></i>Named someone else</span></div></div></div>');
- if(A.checks.length)parts.push(k=>'<div class="ltwo"><div class="lcol"><div class="lk rise">'+k+' · The 11 checks</div><h2 class="lh rise" style="animation-delay:.08s">'+(A.cnt.f?A.cnt.f+(A.cnt.f===1?' check':' checks')+' failed.'+(A.cnt.w?' <em>'+A.cnt.w+' need work.</em>':''):A.cnt.w?A.cnt.w+(A.cnt.w===1?' check needs':' checks need')+' work.':A.cnt.u?'Every check we could score passed.':'All 11 checks passed.')+'</h2>'+
-  '<p class="ls rise" style="animation-delay:.2s">We checked the 11 things AI reads before it recommends a business.'+(A.failed.length?' Failed: '+X(list(A.failed))+'.':'')+'</p>'+
-  '<div class="lchips rise" style="animation-delay:.35s"><span class="p">'+A.cnt.p+' passed</span><span class="w">'+A.cnt.w+' need work</span><span class="f">'+A.cnt.f+' failed</span>'+(A.cnt.u?'<span class="u">'+A.cnt.u+' not scored</span>':'')+'</div></div><div class="lviz rise" style="animation-delay:.3s">'+introWheel(A)+'</div></div>');
- if(A.first.length)parts.push(k=>{const win=A.be!=null&&A.lost!=null&&A.lost>=1&&A.be<=A.lost,sh=win?Math.min(A.lost,12):0;
-  return '<div class="ltwo"><div class="lcol"><div class="lk rise">'+k+' · Your plan</div><h2 class="lh rise" style="animation-delay:.08s">'+(win?'Win back '+A.be+' of the '+A.lost+' <em>and it pays for itself.</em>':'We start with '+X(A.first[0])+'.')+'</h2>'+
-  '<p class="ls rise" style="animation-delay:.2s">'+(win?'AI sends '+A.lost+' new '+nn(A.lost)+' a month to others. At $'+fmt(A.fy)+' each in their first year, '+A.be+' cover the $'+fmt(planPrice())+' plan. ':'')+'We start with '+X(list(A.first))+'.</p></div>'+
-  '<div class="lviz rise" style="animation-delay:.3s">'+(win?'<div class="lfig">'+Array.from({length:sh},(_,i)=>'<i class="'+(i<A.be?'b':'c')+'" style="animation-delay:'+(.5+i*.12)+'s"></i>').join('')+(A.lost>sh?'<em>+'+(A.lost-sh)+'</em>':'')+'</div><div class="llg"><span><i class="b"></i>'+A.be+' cover your plan</span>'+(A.lost>A.be?'<span><i class="c"></i>'+(A.lost-A.be)+' more on top</span>':'')+'</div><div class="lfine">If they come back '+X(String(A.svl).toLowerCase())+', at $'+fmt(A.price)+' a visit.</div>':
-   '<ol class="lfx">'+A.first.map((f,i)=>'<li style="animation-delay:'+(.4+i*.2)+'s"><b>'+(i+1)+'</b>'+X(f)+'</li>').join('')+'</ol>')+'</div></div>'});
- parts.forEach((f,i)=>S.push(()=>f((i+1)+' of '+parts.length)));
- S.push(()=>'<div class="lk rise">Your results</div><h2 class="lh rise" style="animation-delay:.08s">Go through them step by step, <em>or see the one-page summary first.</em></h2>'+
-  '<div class="lgo rise" style="animation-delay:.3s"><button type="button" class="p" data-lgo="story">See your audit →</button></div>'+
-  '<div class="lsv rise" style="animation-delay:.45s"><i></i>Your audit stays at this link, so you can come back to it or share it.</div>');
- return S}
-function introOpen(j){if(document.querySelector('.lintro'))return;const ph=MOB(),A=introData(j),SC=introScenes(A,ph),n=SC.length;
- /* each scene waits for the viewer: Next (or a tap on the right, a swipe, the arrow keys) moves on, Back returns */
- const w=document.createElement('div');w.className='lintro'+(ph?' mob':'');w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');w.setAttribute('aria-label','About your audit');
- w.innerHTML='<div class="lwrap"><div class="lic"><div class="lprog">'+SC.map(()=>'<i><b></b></i>').join('')+'</div><div class="ltop"><span class="llogo">'+LOGO+'Local AI Registry</span><button type="button" class="lskip">Skip intro</button></div><div class="lscene"></div><div class="ltap" aria-hidden="true"><span data-d="-1"></span><span data-d="1"></span></div>'+
-  '<div class="lfoot"><button type="button" class="lback" data-d="-1">‹ Back</button><span class="lcount"></span><button type="button" class="lnext" data-d="1">Next ›</button></div></div></div>';
- document.body.appendChild(w);document.documentElement.classList.add('lion');const prevF=document.activeElement;
- const ic=w.querySelector('.lic'),sc=w.querySelector('.lscene'),bars=[...w.querySelectorAll('.lprog i')],nx=w.querySelector('.lnext'),bk=w.querySelector('.lback'),ct=w.querySelector('.lcount');let i=0;
- const show=k=>{i=Math.max(0,Math.min(n-1,k));sc.innerHTML=SC[i]();sc.className='lscene s'+i;bars.forEach((b,x)=>{b.className=x<=i?'done':''});
-  const last=i===n-1;w.querySelector('.ltap').hidden=last;nx.hidden=last;bk.style.visibility=i?'visible':'hidden';ct.textContent=(i+1)+' of '+n;
-  if(last){const b=sc.querySelector('[data-lgo]');b&&b.focus({preventScroll:true})}else nx.focus({preventScroll:true})};
- const close=to=>{document.removeEventListener('keydown',key,true);w.classList.add('out');setTimeout(()=>w.remove(),250);document.documentElement.classList.remove('lion');
-  if(to)go(to);else if(prevF&&document.contains(prevF))prevF.focus()};
- const key=e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();e.stopPropagation();show(i+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();e.stopPropagation();show(i-1)}else if(e.key==='Escape'){e.stopPropagation();close()}else if(/^[0-9]$/.test(e.key))e.stopPropagation()};
- document.addEventListener('keydown',key,true);
- let x0=null,moved=false;
- ic.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;moved=false});
- ic.addEventListener('pointermove',e=>{if(x0!=null&&Math.abs(e.clientX-x0)>24)moved=true});
- ic.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(moved&&Math.abs(dx)>40){show(i+(dx<0?1:-1));return}const tp=e.target.closest('.ltap [data-d]');if(tp)show(i+ +tp.dataset.d)});
- ic.addEventListener('pointercancel',()=>{x0=null});
- w.querySelector('.lfoot').addEventListener('click',e=>{const d=e.target.closest('[data-d]');if(d)show(i+ +d.dataset.d)});
- w.querySelector('.lskip').addEventListener('click',()=>close());w.addEventListener('click',e=>{const g=e.target.closest('[data-lgo]');if(g)close(g.dataset.lgo)});
- show(0)}
-let INTRO_J=null;
-function introMaybe(key,j){INTRO_J=j||null;const force=QP.get('intro')==='1';if(!force&&(TEAM||!key))return;let seen=false;try{seen=!!localStorage.getItem('lair-intro:'+key)}catch(e){}if(seen&&!force)return;
- try{localStorage.setItem('lair-intro:'+key,'1')}catch(e){}setTimeout(()=>{if(D)introOpen(j)},350)}
-STAGE.addEventListener('click',e=>{if(e.target.closest('[data-intro]'))introOpen(INTRO_J)});
+let AUD_J=null;  /* the saved audit record (?audit=), for its date */
 const start=()=>{const h=location.hash.slice(1);if(D)promoBoot();if(!(D&&hgo(h)))go(D?'scan':'find')};
 const B0=QP.get('b');
-if(DEMOS[B0]){loadSet(B0).then(()=>{ansLoad('b:'+B0);setBiz(B0);start();if(QP.get('intro')==='1')introMaybe('b:'+B0)}).catch(()=>start())}
+if(DEMOS[B0]){loadSet(B0).then(()=>{ansLoad('b:'+B0);setBiz(B0);start()}).catch(()=>start())}
 else if(/^[A-Za-z0-9_-]{4,64}$/.test(QP.get('audit')||'')){
  const AID=QP.get('audit'),msg=(t,b)=>{STAGE.innerHTML='<div class="scr"><div class="body ldbox"><div class="lg">'+LOGO+'Local AI Registry</div>'+(b?'':'<div class="spin" aria-hidden="true"></div>')+'<div class="sub" role="status">'+t+'</div>'+(b||'')+'</div></div>'};
  const fail=t=>msg(t,'<a class="btn" href="sms:+12139315633?&body='+encodeURIComponent('Please send my AI visibility audit ('+AID+')')+'">Text us for your audit →</a><button type="button" class="lnk" data-home>Search for a business instead</button>');
  msg('Opening your audit…');let tries=0;const t0=Date.now();
  const load=()=>fetch(API+'/audits/'+encodeURIComponent(AID)).then(r=>r.status===404?{status:'missing'}:r.ok?r.json():Promise.reject(r.status)).then(j=>{
-  if(j&&j.status==='done'&&j.d&&j.d.biz&&j.d.hit){const k=j.slug||('live-'+j.id);SETS[k]=j.d;SCANNED.add(k);ANS_AID=AID;ansLoad('a:'+AID,j.answers);setBiz(k);start();introMaybe('a:'+AID,j);return}
+  if(j&&j.status==='done'&&j.d&&j.d.biz&&j.d.hit){const k=j.slug||('live-'+j.id);SETS[k]=j.d;SCANNED.add(k);ANS_AID=AID;ansLoad('a:'+AID,j.answers);setBiz(k);start();AUD_J=j;return}
   if(j&&j.status==='running'&&Date.now()-t0<6*60e3){msg('Your audit is still being built. This page will open it as soon as it\'s ready.');setTimeout(load,8000);return}
   fail(j&&j.status==='failed'?'This audit didn\'t finish. We can run it again for you.':'We couldn\'t find that audit. The link may be incomplete.')
  }).catch(()=>{if(++tries<3){msg(tries>1?'Still connecting…':'Opening your audit…');setTimeout(load,1500*tries);return}fail('We couldn\'t reach our server just now. Check your connection, or text us and we\'ll send your audit.')});
