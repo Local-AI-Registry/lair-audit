@@ -451,7 +451,7 @@ async function select(id,user){
         <div style="grid-column:1/-1"><b class="num">${others}</b><span>other ${esc(c.name.toLowerCase())} territories open on this map</span></div>
       </div>
     </div>
-    <div class="excl"><strong>One business. One category. One territory.</strong><p>While your exclusivity agreement is active, we will not take on another direct competitor in ${esc(c.name.toLowerCase())} in ${esc(place)}.</p></div>`;
+    <div class="excl"><strong><span class="nw">One business.</span> <span class="nw">One category.</span> <span class="nw">One territory.</span></strong><p>While your exclusivity agreement is active, we will not take on another direct competitor in ${esc(c.name.toLowerCase())} in ${esc(place)}.</p></div>`;
   $('cta').hidden=false;
   const b=$('claimB');
   if(held){b.disabled=false;b.textContent='View your hold';b.onclick=()=>openMine()}
