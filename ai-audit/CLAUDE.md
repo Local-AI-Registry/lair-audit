@@ -3,7 +3,7 @@
 Live at https://audit.localairegistry.com/ai-audit/ (search box loads any business in it).
 This is the audit people get: Find → Scan → the story, one scrolling page (`vStory()`) told like the USDP and AMP proposals.
 Reps screen-share the same page on calls; phones, tablets and laptops all get the same story, with a sticky chapter bar to jump around.
-A cover, "The short version", then the same seven acts for every audit, filled with its own data: the bad news, your local market, why AI skips you, the fix (the 11-spoke Blueprint), why now, the cost, what it's worth (then the plan and Get started).
+A cover, "The short version", then the same six chapters (plus the cost section) for every audit, filled with its own data: where you stand, your local market, why AI skips you, the fix (the 11-spoke Blueprint), why now, the cost, what it's worth (then the plan and Get started).
 Old chapter links still work (`LEG`): `#score`, `#ask`, `#checks`, `#why`, `#plan`, `#worth`, `#value`, `#prop` open the story at that section.
 The older dark version stays at https://audit.localairegistry.com/ai-audit/classic.html. `v2/index.html` only forwards to the main page.
 
@@ -58,20 +58,30 @@ from the audit's own data: a section without its data is left out, never shown w
 - Cover (navy, animated glow, stars, rings): the headline always leads with the business ("AI named <business> in N of M answers"),
   never a rival's name; the phone shows the business's own name in the answer, or "Not in this answer yet".
 - The short version (`st-sum`): the top 4 findings (always at least one strength), each linking to its section, plus their goal.
-- 1 The bad news (`st-answer`): KPI tiles, their biggest search as a chat, AI answers per assistant, who AI names, the searches that
-  matter, and the Google visits chart when visits are falling.
-- 2 Your local market (`st-market`, `stLocal()`): what the searches would cost as Google Ads (typical month × cost per click), the
-  local search calendar (each search's months against its own typical month, spikes capped at 3x, rising and falling searches), who
-  owns the town on Google's map (share of map pack spots, specialists holding #1, names containing the town), then the services
-  people search for, the market trend, cost per click and the map pack matrix.
+- 1 Where you stand (`st-answer`, never "the bad news"): one section, "How AI answers today" (`st-answer-1`; `#st-answer-2` and
+  `#st-score` are anchor spans inside it): their biggest search as a chat beside one board (who AI names near you as bars, you
+  included, plus pills for answers naming you per assistant), then the searches that matter, and the Google visits chart when visits are falling.
+- 2 Your local market (`st-market`, `stLocalSecs(A,L,INS,part)`), in this order: who owns the town on Google's map (share of map pack
+  spots, specialists holding #1, names containing the town; holds a `#st-pack` anchor, and the map pack matrix shows only when this
+  section has no data), your Google visits, what people search for plus search demand and cost per click, then the local search
+  calendar (each search's months against its own typical month, spikes capped at 3x) as the plan's timing. Each section closes with
+  `stHelp(text, example)` ("How Local AI Registry helps" + "For example"): one real thing we'd do for this business, built from its own
+  data (its service and town, the map leader, the first searched service, the peak month and the month work starts). The Google Ads
+  total is no longer its own section; it lives in the cost section's "it's not ads" line (the `adv` insight points at `st-cost`).
 - 3 Why AI skips you (`st-why`): `stHow()` explainer (question, the 10 places AI checks in their colors, the name it gives), side by
-  side against the goal rival, the trust constellations, and the gap cards (`st-hold-1`).
-- 4 The fix, the 11-spoke Blueprint (`st-hold`, `stBlue()`): tap a spoke (or its chip) for today's finding and what we do; "After the
-  Blueprint" turns every spoke green, labeled as the goal. Then what's working.
-- 5 Why now (`st-now`, `stNow()`): the most-named rival's lead, a rival heating up, falling visits, customers lost a month, one
+  side against the goal rival, the trust constellations, and the gap cards (`st-hold-1`, `gapViz()`): AMP-style "What your practices
+  have in common" cards, each with a small You-vs-best-rival bar picture (or an icon chip), a big number, the finding and the one-line fix.
+- 4 The fix, the 11-spoke Blueprint (`st-hold`, `stBlue()`): starts all brand blue (`data-mode="pre"`), then when it scrolls into view
+  each spoke animates to today's status color (`now`); reduced motion shows today's colors at once. No "after" toggle (everything
+  green after the fix says nothing). Tap a spoke (or its chip) for today's finding and what we do. Then what's working.
+- 5 Why now (`st-now`, `stNow()`): the monthly flow (people who ask AI and book, split into "Go to you" in brand blue and "Go to
+  someone else" in red, the two ends far apart), the most-named rival's lead, a rival heating up, falling visits, customers lost a month, one
   business per area.
-- 6 Sounds expensive? (`st-cost`, `stCost()`): the 9 vendors stacked (`VEND`, the plan screen's list) against the plan price.
-- 7 What it's worth (`st-prize`): "N new customers a month pays for it", lost customers × average spend, then:
+- The cost (`st-cost`, `stCost()`, a section with no chapter card, "One team instead of nine"): the old way (big total, "9 contracts ·
+  9 teams" pill, a segmented bar and the vendor list from `VEND`), a large "vs" badge, then the Blueprint card (ring of 11 dots with
+  the Local AI Registry logo in the middle, the plan price, pills: All 11 spokes, One team, Month to month, and the monthly savings).
+- 6 What it's worth (`st-prize`): see below.
+- What it's worth: "N new customers a month pays for it", lost customers × average spend, then:
 - The prize, told in patients, not big dollar totals: "N new patients a month covers the plan; AI sends about M a month
   elsewhere" (dots), then where the M come from (`stChain()`; the math lives in one place, `RATE()`, `capN()` in `sales.tpl.html`):
   searches a month × 2.3% act (Ruler Analytics) × 36% let AI help them choose (rater8 2026 Patient Choice Report: 36% of
@@ -81,10 +91,16 @@ from the audit's own data: a section without its data is left out, never shown w
   Every screen (summary, worth, proposal, Why now) uses the same `RATE()`; never a bare 2.3% again. When N is more than M it says so
   plainly (and, for a business already winning, that the plan protects the lead). No cited price: the M only, and "Set your average
   spend". "Change" next to the price lets a rep type the owner's real spend (saved as their answer). Then a matched case study
-  (`CARDS`, own line chart), the plan ("Where we start": the top 3 fixes for their goal; $5,000 or the promo price; the 4 promises, Get started, Have a code?), the 5 phases, next steps,
+  (`CARDS`, own line chart), the plan ("Where we start": the top 3 fixes for their goal; $5,000 or the promo price; the 4 promises, Get started, Have a code?), the 5 phases, next steps, the team ("Where our team built its experience" logos from
+  `_build/explogos.json`, written to `xl/`; "Trusted by aesthetic and medical leaders": the AMP proposal's 12 doctors in its order, as
+  grayscale circles),
   and "How we measured" (the audit's notes).
 - Checkout (Get started, top bar or plan): step 1 takes name, email, phone and a promo code (`/billing/promo`), then
   `/billing/subscribe` and Stripe's Payment Element in the popup. Prices and codes live in Stripe.
+- The guarantee is worded the same everywhere (`G` in `sales.tpl.html`): "You appear in AI answers by day 90, or billing stops and we
+  keep working until you do."
+- CSS class names are global and short ones clash: `.ld` is the full-page loader cover (it blanked the cost section once), `.bk` is a
+  button, and `.pin`, `.new`, `.rc` are taken. Prefix new classes (`st…`, `cs…`) and grep the template before using one.
 - Status names and colors are the same everywhere: Passed (green), Needs work (amber), Failed (red), Not scored (grey, `stName()` 'u',
   never listed as a gap). Test: `tests/notscored.js`.
 - Why us case studies: only the plastic surgery (New York) chart has real monthly data; the others have real start and end visits and
