@@ -1193,6 +1193,8 @@ return svg('<circle cx="44" cy="'+(cy-ra).toFixed(1)+'" r="'+ra.toFixed(1)+'" fi
 '<rect x="186" y="10" width="10" height="10" rx="5" fill="'+col+'"/>'+T(200,19,'You','gk')+T(186,38,X(fmtM(m,a)),'gv')+
 '<rect x="186" y="48" width="10" height="10" rx="5" fill="'+RIV+'"/>'+T(200,57,X(cut(r.n,10)),'gk')+T(186,76,X(fmtM(m,r.x)),'gv')+
 T(186,96,X(mt),lead?'gm o':'gm y'),100)}
+function stTaken(town){const t=String(town||'').trim().toLowerCase();if(!t)return null;const re=new RegExp('(^|[^a-z])'+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z]|$)');
+return FACES.find(f=>re.test(String(f.r||'').toLowerCase()))||null}
 function stNow(A,INS,L){const T=A.ri>0?stName2(A.rival):null,P=[],nn=A.noun;
 if(A.local&&A.lost>0&&A.cust>=1){const win=Math.max(0,Math.round(A.cust*A.sh)),gone=A.cust*(1-A.sh),N=24,k=Math.max(win>0?1:0,Math.round(N*A.sh)),dots=[];
 for(let d=0;d<N;d++){const y=40+(d%6)*16,mine=d<k,ty=mine?34:156;dots.push('<circle class="'+(mine?'y':'o')+'" r="5" cx="30" cy="'+y+'" style="--my:'+(85-y)+'px;--ty:'+(ty-y)+'px;--dl:'+(d*.22).toFixed(2)+'s"/>')}
@@ -1207,7 +1209,7 @@ for(let m=0;m<12;m++){const h=(m+1)/12*110;bars.push('<rect x="'+(18+m*40)+'" y=
 P.push('<div class="np t"><span class="nk">Wait a year</span><b class="nb">'+fmt(yr)+'</b><span class="ns">'+nn+'s gone to someone else, adding up month by month</span><svg class="yr" viewBox="0 0 500 158" aria-hidden="true">'+bars.join('')+'</svg></div>')}
 if(AIM&&A.ri>0&&AIM[A.ri]>AIM[0]){const a=AIM[0],b=AIM[A.ri],row=(n,c)=>{const m=Math.min(n,20);let o='';for(let d=0;d<m;d++)o+='<i class="'+c+'" style="--dl:'+(d*.05).toFixed(2)+'s"></i>';return o+(n>20?'<em>+'+(n-20)+'</em>':'')};
 P.push('<div class="np t"><span class="nk">The gap</span><b class="nb">'+b+' to '+a+'</b><span class="ns">AI answers that name '+X(T)+', against you. Every answer they get is proof the next one leans on.</span><div class="gp"><div><span>'+X(T)+'</span><div class="dr">'+row(b,'o')+'</div><b class="o">'+b+'</b></div><div><span>You</span><div class="dr">'+(a?row(a,'y'):'<em>none yet</em>')+'</div><b class="y">'+a+'</b></div></div></div>')}
-P.push('<div class="np w h2"><svg class="nmap" viewBox="0 0 260 160" aria-hidden="true"><rect width="260" height="160" rx="18" fill="#EEF2FB"/>'+
+if(!stTaken(A.town))P.push('<div class="np w h2"><svg class="nmap" viewBox="0 0 260 160" aria-hidden="true"><rect width="260" height="160" rx="18" fill="#EEF2FB"/>'+
 '<path d="M0 54H260M0 108H260M84 0V160M176 0V160" stroke="#fff" stroke-width="7"/><path d="M0 132C70 120 120 150 260 126" stroke="#fff" stroke-width="4" fill="none"/>'+
 '<circle cx="38" cy="40" r="5" fill="#C3CBD9"/><circle cx="70" cy="112" r="5" fill="#C3CBD9"/><circle cx="118" cy="30" r="5" fill="#C3CBD9"/><circle cx="196" cy="46" r="5" fill="#C3CBD9"/><circle cx="214" cy="118" r="5" fill="#C3CBD9"/><circle cx="160" cy="132" r="5" fill="#C3CBD9"/><circle cx="30" cy="92" r="5" fill="#C3CBD9"/><circle cx="232" cy="78" r="5" fill="#C3CBD9"/>'+
 '<circle class="pr" cx="130" cy="104" r="34"/><circle class="pr p2" cx="130" cy="104" r="34"/><ellipse cx="130" cy="106" rx="14" ry="4" fill="rgba(11,26,46,.15)"/>'+
@@ -1356,12 +1358,12 @@ PHtml='<div class="stlt"><ol class="stlt-t">'+STEPS.map((p,i)=>{const mm=+(Strin
 ch5+=stSec('st-plan','The plan','One team, all 11 checks. <em>Here\'s how the first eight months go.</em>',
 PHtml+
 '<div class="stoffer"><div class="sto-p"><s data-was hidden>$'+fmt(BASE)+'</s><b data-price>$'+fmt(P)+'</b><small>/mo</small><div class="aft" data-after hidden></div><div class="cdn" hidden></div></div>'+
-'<ul><li><b>Guaranteed.</b> You appear in AI answers by day 90, or billing stops and we keep working until you do.</li><li><b>Area exclusivity.</b> One business like yours per area.</li>'+(promo&&promo.program==='ff'?'':'<li><b>Grandfathered.</b> Keep this price as long as you stay.</li>')+'<li><b>Month to month.</b> Cancel anytime.</li></ul>'+
+'<ul><li><b>Guaranteed.</b> You appear in AI answers by day 90, or billing stops and we keep working until you do.</li>'+(stTaken(town)?'':'<li><b>Area exclusivity.</b> One business like yours per area.</li>')+(promo&&promo.program==='ff'?'':'<li><b>Grandfathered.</b> Keep this price as long as you stay.</li>')+'<li><b>Month to month.</b> Cancel anytime.</li></ul>'+
 '<div class="ffb" data-ff hidden>'+FFTERMS+'</div><div class="sto-a"><button type="button" class="btn2" data-ckx="open">Get started →</button>'+promoBox()+'</div></div>'+
 (EXPL.length?'<h3 class="stsubh">Where our team built its experience</h3><div class="stlogos">'+EXPL.map(l=>'<img src="'+l.f+'" alt="'+X(l.a)+'"'+(l.c?' class="'+l.c+'"':'')+' loading="lazy" decoding="async">').join('')+'</div>':'')+
 (FACES.length?'<h3 class="stsubh">Trusted by aesthetic and medical leaders, <span class="nw">named with permission</span></h3><div class="stdocs">'+FACES.map(f=>'<div class="dd"><img src="'+f.f+'" alt="" loading="lazy" decoding="async"><b>'+X(f.n)+'</b>'+(f.r?'<span>'+X(f.r)+'</span>':'')+'</div>').join('')+'</div>':'')+
 stSrc('Every item waits for your approval. Multiple locations? Ask about pricing.')+
-'<div class="stend"><div><span class="k">One '+X(svc)+' per area</span><b>The '+X(town)+' spot is open.</b><p>In AI answers by day 90, or billing stops and we keep working until you do.</p></div><button type="button" class="btn2" data-ckx="open">Get started →</button></div>');
+'<div class="stend"><div>'+(stTaken(town)?'<span class="k">In AI answers by day 90</span><b>Be the name AI gives in '+X(town)+'.</b><p>Or billing stops and we keep working until you do.</p>':'<span class="k">One '+X(svc)+' per area</span><b>The '+X(town)+' spot is open.</b><p>In AI answers by day 90, or billing stops and we keep working until you do.</p>')+'</div><button type="button" class="btn2" data-ckx="open">Get started →</button></div>');
 const notes=NOTES.length?'<details class="stnotes"><summary>How we measured</summary><ul>'+NOTES.map(n=>'<li>'+X(n)+'</li>').join('')+'</ul></details>':'';
 const act1=stChap('st-answer',1,'Where you stand','How AI picks a business, and what happens today when your '+noun+'s ask.')+stHow(A,T)+ch1+(trafBad?trafS:'');
 const mapS=stLocalSecs(A,L,INS,'map'),calS=stLocalSecs(A,L,INS,'cal'),loc=mapS+calS;

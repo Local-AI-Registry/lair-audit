@@ -127,6 +127,9 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 - Why us case studies: only the plastic surgery (New York) chart has real monthly data; the others have real start and end visits and
   a seeded path between (`cseries()`), labeled "Illustrative path between the real start and end figures".
 - Assurances follow the business type (`trustMed()`). Area exclusivity is described without a set distance.
+- Never contradict the page: when a doctor in the trusted leaders list (`FACES`) practices in the audit's town (`stTaken(town)`,
+  matched on their location line), the story drops "The <town> spot is open" (Why now map tile and the closing band, which becomes
+  "Be the name AI gives in <town>.") and the "Area exclusivity" line on the price card.
 - The old step-by-step screens (`vScore`, `vAsk`, `vChecks`, `vWhy`, `vPlan`, `vProp`, `vSum`) are no longer reachable.
 
 ## No intro story
