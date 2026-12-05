@@ -209,6 +209,9 @@ the headline in Newsreader, their Google rating and reviews (one star and the ex
 their own question ("Who's the best <service> in <town>?", from the audit's `biz.svc`) with an "Is it you?" row; the tags use the jpg, about 80KB, because WhatsApp skips
 previews over 300KB; the png stays because the share-links workflow checks for it). It forwards to
 `/ai-audit/?audit=<id>` and keeps `?promo=` and the `#chapter`.
+  Link previews open the page in a browser and would follow that forward, so iMessage showed a screenshot of the audit instead of
+  the card. The forward skips preview robots (user agent with bot, facebookexternalhit, Slack, WhatsApp and the like; iMessage sends
+  facebookexternalhit) and, while the page is hidden (previews load offscreen), waits until it is shown. Keep both guards.
 - Automatic: `.github/workflows/share-links.yml` runs every 10 minutes, asks lair-api (`GET /audits?since=`, team key in the
   `LAIR_TEAM_KEY` repository secret) for audits finished in the last 14 days and runs `_build/share.py --new` for those without a page,
   then commits and publishes. Actions tab > "Share links for new audits" > Run workflow runs it right away.
