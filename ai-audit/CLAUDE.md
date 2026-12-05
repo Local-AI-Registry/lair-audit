@@ -43,8 +43,12 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 ## The story (`vStory()`)
 Every section's headline is the finding itself, one sentence with a real number; one picture each; the source under it. Built only
 from the audit's own data: a section without its data is left out, never shown with dashes. Serif headings use Newsreader
-(`assets/newsreader*.woff2`, OFL). Sections fade in, numbers count up, bars grow and charts draw as they scroll into view (`.rv`,
-`stCount()`; all off for reduced motion). Charts show each month's values on hover or tap. A thin bar under the nav shows progress.
+(`assets/newsreader*.woff2`, OFL). Motion follows the USDP proposal (the north star): the page is read like a story, so every
+block arrives as it scrolls in, not whole sections at once. `stMotion()` turns each section's direct children (kicker, headline,
+picture, text, source) into their own reveals; lists named in `STG` stagger their items; gap cards rise in turn and their pictures
+assemble piece by piece; chapter cards drift (parallax, `stDrift()`). Numbers count up, bars grow and charts draw when their own
+block comes in (`.rv` → `.in`, `stCount()`). CSS written as `.in .stX` is rewritten to `:is(.in .stX,.stX.in)` so it fires on the
+block itself. All of it is off for reduced motion. Charts show each month's values on hover or tap. A thin bar under the nav shows progress.
 - Names on a search where the business isn't named: `ai` on each row (lair-api) lists the rivals AI actually named, shown as "AI names".
   Without it, the names are Google's map pack and are labeled that way ("Google shows first", "Who Google's map shows instead"), never as AI's.
 - Insight engine (`stInsights()`): reads every data source and returns ranked findings `{id, sec, tone, w, big, lab, h, p, fix}`.
@@ -70,7 +74,9 @@ from the audit's own data: a section without its data is left out, never shown w
   total is no longer its own section; it lives in the cost section's "it's not ads" line (the `adv` insight points at `st-cost`).
 - 3 Why AI is overlooking you (`st-why`; nav: "Why AI overlooks you"): `stHow()` explainer (question, the 10 places AI checks in their colors, the name it gives), side by
   side against the goal rival, the trust constellations, and the gap cards (`st-hold-1`, `gapViz()`): AMP-style "What your practices
-  have in common" cards, each with a small You-vs-best-rival bar picture (or an icon chip), a big number, the finding and the one-line fix.
+  have in common" cards: a picture shaped by the data (directory tiles right/wrong/missing/not checked, % tiles, a search result
+  list for yes/no, one icon per item for small counts, area circles with "N× more" for big counts, timed lanes with the good line
+  for lower-is-better), a big number, the finding and the one-line fix. One passed check spans the full width.
 - 4 The fix, the 11-spoke Blueprint (`st-hold`, `stBlue()`): starts all brand blue (`data-mode="pre"`), then when it scrolls into view
   each spoke animates to today's status color (`now`); reduced motion shows today's colors at once. No "after" toggle (everything
   green after the fix says nothing). Tap a spoke (or its chip) for today's finding and what we do. Then what's working.
@@ -91,7 +97,7 @@ from the audit's own data: a section without its data is left out, never shown w
   Every screen (summary, worth, proposal, Why now) uses the same `RATE()`; never a bare 2.3% again. When N is more than M it says so
   plainly (and, for a business already winning, that the plan protects the lead). No cited price: the M only, and "Set your average
   spend". "Change" next to the price lets a rep type the owner's real spend (saved as their answer). Then a matched case study
-  (`CARDS`, own line chart), the plan ("Where we start": the top 3 fixes for their goal; $5,000 or the promo price; the 4 promises, Get started, Have a code?), the 5 phases, next steps, the team ("Where our team built its experience" logos from
+  (`CARDS`, own line chart), the plan (one timeline, `.stlt`: kickoff this week, then months 1 to 8, day 90's guarantee on the track, and month 1's top 3 fixes for their goal; then the price card: $5,000 or the promo price, the 4 promises, Get started, Have a code?), the team ("Where our team built its experience" logos from
   `_build/explogos.json`, written to `xl/`; "Trusted by aesthetic and medical leaders": the AMP proposal's 12 doctors in its order, as
   grayscale circles),
   and "How we measured" (the audit's notes).
