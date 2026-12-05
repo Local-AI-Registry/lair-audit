@@ -8,7 +8,7 @@ const slugs=process.argv.slice(2);
 for(const s of slugs){
  await p.goto(U+'?b='+s+'#scan');await p.waitForTimeout(2600);let o=await over();if(o.length){bad++;console.log(s,'scan',o)}
  if(s===slugs[0])await p.screenshot({path:D+'v2-scan.png'});
- for(const [ch,n] of [['score',2],['rival',1],['ask',2],['checks',2],['why',1],['plan',3],['worth',1],['prop',2]]){
+ for(const [ch,n] of [['score',3],['ask',2],['checks',2],['why',1],['plan',4],['prop',2]]){
   await p.goto(U+'?b='+s+'&t='+ch+'#'+ch);await p.waitForTimeout(500);
   for(let k=0;k<n;k++){await p.waitForTimeout(450);o=await over();if(o.length){bad++;console.log(s,ch,k,o)}if(s===slugs[0]||s==='esthetixmd-bend')await p.screenshot({path:D+'v2-'+s.split('-')[0]+'-'+ch+k+'.png'});if(k<n-1)await p.keyboard.press('ArrowRight')}
  }

@@ -14,7 +14,7 @@ for(const s of slugs){
   await p.route('**/billing/config',r=>r.fulfill({status:200,contentType:'application/json',body:'{"off":1}'}));
   await p.goto(U+'?b='+s+'#score');await p.waitForTimeout(700);
   await p.evaluate(([k,m,A])=>{localStorage.removeItem('lair-ans:b:'+k);localStorage.removeItem('lair-promo:b:'+k);if(m==='all'){const a=Object.assign({},A);a.rival=(typeof WHO!=='undefined'&&WHO[1])||'Someone';localStorage.setItem('lair-ans:b:'+k,JSON.stringify(a))}},[s,mode,ALL]);
-  for(const ch of ['sum','rival','worth','plan','prop']){
+  for(const ch of ['sum','value','worth','plan','prop']){
    await p.goto(U+'?b='+s+(mode==='promo'?'&promo=LAIRFF90':'')+'&t='+mode+ch+'#'+(ch==='sum'?'prop':ch));await p.waitForTimeout(900);if(ch==='prop'){await p.keyboard.press('ArrowRight');await p.waitForTimeout(500)} // the summary is the Proposal's step 1
    const t=await p.$eval('#stage',e=>e.innerText);
    if(BADTXT.test(t))fail(s,mode,ch,'bad text:',(t.match(BADTXT)||[])[0],JSON.stringify(t.slice(Math.max(0,t.search(BADTXT)-60),t.search(BADTXT)+40)));

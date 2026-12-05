@@ -2,10 +2,12 @@
 
 Live at https://audit.localairegistry.com/ai-audit/ (search box loads any business in it).
 This is the sales-call version: a light, 16:9 screen-share flow for walking a prospect through the audit on a call:
-Find → Scan → Score (2 steps) → Rivals → Ask AI (2 steps) → 11 checks (What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (3 steps) → Worth it? → Proposal (2 steps: the executive summary, then the proposal).
-The order follows the owner's questions: am I winning, is my rival moving, what do customers see, what's wrong, has it worked, what does it cost, will it pay.
-Worth it? comes right after the price: every plan page links to it ("Will it pay for itself? See the math"), and the plan overview's third card goes there.
-← → keys step through everything; 1 to 9 jump to a chapter; `?b=<slug>#<chapter>` links straight in (chapter ids: score, rival, ask, checks, why, plan, worth, prop).
+Find → Scan → Score (3 steps: score, leaderboard, What it's worth) → Ask AI (2 steps) → 11 checks (What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (4 steps: overview, Will it pay?, Compare, First 12 months) → Proposal (2 steps: the executive summary, then the proposal).
+Value comes before cost, as in the first version: what you could make, where it goes now, then the price and how many new customers cover it.
+The old Rivals and Worth it? chapters are folded in: "Heating up" is a tag on the Score leaderboard (`momStats()`), and Will it pay? is Plan step 2,
+with "Pays for itself at N new customers a month" under the price on the overview (`beLine()`, with a "See the math" link).
+← → keys step through everything; 1 to 9 jump to a chapter; `?b=<slug>#<chapter>` links straight in (chapter ids: score, ask, checks, why, plan, prop).
+Old links still work (`HALIAS`): `#value` opens What it's worth, `#worth` opens Will it pay?, `#rival` opens the leaderboard.
 The older dark version stays at https://audit.localairegistry.com/ai-audit/classic.html. `v2/index.html` only forwards to the main page.
 
 `index.html`, `classic.html`, `map-bg.html`, `map-light.html`, `three.min.js`, `fix-ill.json` and `sets/` here are BUILT files. Never hand-edit them.
@@ -28,7 +30,7 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - `quiktox-audit.html`, `qx6.py`, `extract.json`, `art.json`, `vouch.json`, `hud_ev.json`, `hud_fix.json`, `logos.json`: shared content (Quiktox demo data, news, references, illustrations, logos).
 - `tests/`: Playwright checks, run from `_build`. Main page: `tests/serve.sh node tests/v2.js <slug> [<slug> ...]`
   (every chapter, errors and overflow), `tests/v2r.js` (window sizes and phones) and `tests/fallback.js` (every business with no
-  answers, all answers and a friends-and-family code: no NaN, $0 or empty headline on Rivals, Worth it?, Plan and Proposal, nothing
+  answers, all answers and a friends-and-family code: no NaN, $0 or empty headline on What it's worth, Will it pay?, Plan and Proposal, nothing
   spilling out of a card; lair-api is mocked). Classic page: `tests/serve.sh node tests/audt.js` and the others.
 
 ## Speed (first load)
@@ -41,7 +43,7 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   in `map-light.html`, which reuses the page's cached font files). The map loads only after the page has finished loading.
 
 ## Main page notes
-- Plan has 3 steps: the overview, the full agency comparison (`extract.json` "cmp") and the month-by-month plan
+- Plan has 4 steps: the overview, Will it pay? (`vWorth()`), the full agency comparison (`extract.json` "cmp") and the month-by-month plan
   (`extract.json` "plan"). In the 11 checks, "What we found" shows each check's chart and findings table (`found` in biz JSON).
 - Checkout (Get started, or the proposal's payment link): step 1 takes name, email, phone and a promo code (checked by
   `/billing/promo`), then `/billing/subscribe` creates the subscription and step 2 shows Stripe's Payment Element inside
@@ -86,9 +88,9 @@ Step 1 of the Proposal (`#prop` opens it; Next goes to the proposal itself). Thr
   × 2.3% × the share AI gives someone else), drawn as figures; N = new customers a month that cover the plan, in blue. Under it one line
   of math: N × first-year value of one customer (average spend × visits a year) = what covers the plan. A switch picks how often they
   come back (`vopt()`: once, 2 to 3, 4 to 6 times a year; dispensaries a few times a year, monthly, every week or two; the middle one
-  until the owner answers); tapping saves it as their answer, as on Worth it?.
+  until the owner answers); tapping saves it as their answer, as on Will it pay?.
   When N is more than M the headline says so plainly. No lifetime value (no sourced retention figure). No local search numbers: the
-  headline is just "It pays for itself at N a month". No average spend: a link to Worth it?.
+  headline is just "It pays for itself at N a month". No average spend: a link to What it's worth.
 - 03 What we fix first (`sumFixes()`): the top 4 checks not passed, Failed before Needs work, then the biggest gap to the best rival
   (`ckGap()`), then `SPRIO` as a tie-break; each shows its "you vs. best nearby" measure. Tapping one opens it in the 11 checks' Your results.
 
@@ -108,17 +110,21 @@ any audit or demo, for checking. "Watch the intro" in the Summary's heading repl
 
 ## One count of "AI answers that name you"
 `aiTally()`: AI assistants only (not the Google search column) on everyday searches (not searches for the business's own name).
-Score, Ask AI, Worth it? and the Proposal all use it, and the money math uses it as the share AI gives you. Ask AI's result column
+Score, Ask AI, Will it pay? and the Proposal all use it, and the money math uses it as the share AI gives you. Ask AI's result column
 counts AI answers only; its Google column (top 20 on Google search) is shown for reference, with a line saying so.
 
-## Rivals (`vRival()`)
-One card per rival (up to 3): the rival the owner named first, then any that are heating up, then by AI answers. Each card has its
-momentum label (Heating up / Steady / Quiet, from `mom_<slug>.json`, see `biz/MOM_SPEC.md`), a sparkline of new linking sites by
-month, and up to 4 facts where they beat you: momentum, AI answers, Google's map top 3 (`packs`), and any 11-check measure where they
-are 50% or more ahead. Chain websites get no label. The headline follows the facts: a rival picked up speed / nobody is pulling ahead
-yet (the first to move gets the area) / a rival is ahead where AI looks. Without a momentum file, the chapter uses the scan alone.
+## Heating up (Score leaderboard)
+A rival gets a "Heating up" tag on the leaderboard when `mom_<slug>.json` (see `biz/MOM_SPEC.md`) labels it hot: more new sites
+linking to it in the last 6 months than is usual nearby. Without a momentum file there is no tag.
 
-## Worth it? (`vWorth()`)
+## What it's worth (Score step 3, `valueBody()`)
+The original calculator, before any price: searches a month for what they offer × 2.3% become customers (Ruler Analytics) × average
+spend = what you could make, then where it goes now (the share AI gives someone else) and yours now (the share AI gives them; "Nothing
+yet" at 0%), with a slider for the average spend. Searches are counted across the trade area (lair-api `vol_loc`: the business's town
+plus the nearby towns its competitors are in), and the towns are listed. No local numbers (none, or only nationwide): what one new
+customer is worth instead, never a guess.
+
+## Will it pay? (Plan step 2, `vWorth()`)
 Gain first: what AI sends elsewhere (searches a month × 2.3% × average spend × the share AI gives someone else), with the math and any
 left-out searches written out. Then "Will it pay?": new customers a month to cover the plan, one row each for coming back once,
 2 to 3 and 4 to 6 times a year (dispensaries: a few times a year, about monthly, every week or two: `vopt()`, matching the
@@ -134,7 +140,7 @@ The Plan and Proposal show "What AI sends elsewhere" / "Pays for itself at", not
 - Promo codes: "Have a code?" on Plan and Proposal, the checkout's own field, or `?promo=CODE` in the link (the proposal's copied link
   carries the applied code). lair-api checks it against Stripe (`/billing/promo` returns `duration`, `duration_in_months`, `program`).
   A code that lasts a few months shows "for your first 90 days, then $5,000/mo"; a friends-and-family code (`program` "ff") also shows
-  the referral terms (refer 3 paying clients in the first 90 days and keep the price for life). Worth it? uses the promo price.
+  the referral terms (refer 3 paying clients in the first 90 days and keep the price for life). Will it pay? uses the promo price.
   The code is remembered per audit in the browser (`lair-promo:<audit>`).
 
 ## Live scans (lair-api)
@@ -199,11 +205,11 @@ and `a/<id>/card.png` (1200x630, drawn by `_build/share/card.js` with the site's
   Dispensaries and shops get "a typical order" and "how often a regular comes back". Unknown types get generic choices.
 - Answers are saved in the browser and, for live audits, with the audit (`PUT /audits/<id>/answers`; `GET /audits/<id>`
   returns `answers`). They change later pages and are always tagged "From you": spend replaces the cited price, visits pick
-  the break-even row on Worth it?, margin adds the profit line, services move those searches to the top of Ask AI, the rival
-  leads the Rivals chapter (with the agency answer) and is tagged on the leaderboard and on "Who shows up when it isn't you",
+  the break-even row on Will it pay?, margin adds the profit line, services move those searches to the top of Ask AI, the rival
+  is tagged on the leaderboard and on "Who shows up when it isn't you",
   marketing spend becomes the plan's price anchor; new customers, where they find you and marketing spend show as "What you
   told us" on the proposal, and the goal leads its "What we'll do" card (skipped: a focus picked from the scan, labeled so).
-- Worth it?, with no usable search numbers (none for the area, or only nationwide): instead of dashes, the card shows
+- Will it pay?, with no usable search numbers (none for the area, or only nationwide): instead of dashes, the card shows
   what one new customer is worth (spend, times visits a year when answered) and says why there's no monthly figure.
 
 ## Customers ask AI
