@@ -1794,9 +1794,9 @@ function top(){const i=CH.findIndex(c=>c[0]===cur),n=STEPS[cur]||1;
 let B,WHO,ME,AUD,CK,REV,RAT,AIM,AIN,NB,CRN,TOTAL,PRICE0,SHARE,AIT,S,MONTHS,price,RMIN,RMAX,NOTES=[];
 /* one count of "AI answers that name you", used on every screen: AI assistants only (not the Google search column),
    everyday searches only (not searches for the business's own name). Falls back to the competitor measure, then the scan total. */
-function aiTally(){const E=engs().filter(e=>e[0]!==0);let n=0,m=0;
+function aiTally(){if(D.scan&&D.scan.answers_total)return {n:D.scan.answers_naming_you||0,m:D.scan.answers_total};const E=engs().filter(e=>e[0]!==0);let n=0,m=0;
  NB.forEach(r=>E.forEach(e=>{const x=r.r&&r.r[e[0]];if(x!=null){m++;if(x)n++}}));CRN.forEach(r=>E.forEach(e=>{if(!(r.r&&r.r[e[0]]===null))m++}));
- if(m)return {n,m};if(AIM&&AIM[0]!=null&&AIN)return {n:AIM[0],m:AIN};if(D.scan&&D.scan.answers_total)return {n:D.scan.answers_naming_you,m:D.scan.answers_total};return null}
+ if(m)return {n,m};if(AIM&&AIM[0]!=null&&AIN)return {n:AIM[0],m:AIN};return null}
 const SHORTC={'Reputation management':'Reputation','Independent articles':'3rd-party articles','Independent guides':'Best-of guides'};
 const WHEEL={'Directory listings':'Directories','Web management':'Website','Reputation management':'Reputation','Photo codifying':'Photos','Independent articles':'Articles','Independent guides':'Best-of guides'};
 function setBiz(slug){SLUG=slug;D=SETS[slug];hubSel=0;B=D.biz;ME=D.hit.short;S=D.S;MONTHS=D.months||[];
@@ -2715,16 +2715,16 @@ function vStory(){const A=stData(),{E,town,svc,noun,nn,rows,ri,rival}=A,sc=D.sco
 
  /* chapter 4: the prize and the path */
  let ch4='';
- if(A.local&&price!=null&&A.be){const dots=Math.min(60,Math.max(A.be,Math.round(A.lost))),cover=A.be*A.val;
+ if(A.local&&price!=null&&A.be){const lost=Math.round(A.lost),per=Math.max(A.be,lost)>120?Math.ceil(Math.max(A.be,lost)/100):1,dots=Math.ceil(Math.max(A.be,lost)/per),don=Math.ceil(A.be/per),cover=A.be*A.val;
   /* the prize, told in patients: what covers the plan, against what AI sends elsewhere now; the math underneath */
   const short=A.be>A.lost;
   if(short)ch4+=stSec('st-worth','Will it pay for itself?','At $'+fmt(A.val)+(A.vis>1?' a '+noun+' a year':' a '+noun)+', it takes '+fmt(A.be)+' new '+noun+'s a month to cover the plan. <em>'+(A.sh>=.5?'AI already names you in '+Math.round(A.sh*100)+'% of answers: this is about keeping that lead as rivals catch up.':'That is more than the '+fmt(A.lost)+' AI sends elsewhere today, so the case rests on growing the searches, not just winning them back.')+'</em>',
    '<div class="steq"><div><b>'+fmt(TOTAL)+'</b><span>searches a month for what you offer</span></div><div><b>'+fmt(A.cust)+'</b><span>new '+noun+'s a month they bring (2.3%)</span></div><div><b>'+Math.round(A.sh*100)+'%</b><span>of AI answers name you now</span></div><div class="r"><b>'+fmt(A.be)+'</b><span>new '+noun+'s a month to cover $'+fmt(A.PR)+'</span></div></div>'+
-   stSrc('Searches: Google Ads via DataForSEO. Conversion: Ruler Analytics, 2.3% average. '+(ANS.spend?'Average spend: $'+fmt(ANS.spend)+', what you told us':'Average spend: '+X(D.priceLabel||(D.price&&(D.price.label+' ('+D.price.source+')'))||''))+' <button type="button" class="lnk stspend" data-spend>Change</button>'+'. Tell us your real average spend and how often customers come back, and this updates.'));
+   stSrc('Searches: Google Ads via DataForSEO. Conversion: Ruler Analytics, 2.3% average. '+stSpend()+' <button type="button" class="lnk stspend" data-spend>Change</button>'+'. Tell us your real average spend and how often customers come back, and this updates.'));
   else ch4+=stSec('st-worth','Will it pay for itself?',(A.be===1?'One new '+noun+' a month':A.be+' new '+noun+'s a month')+' covers the plan. <em>AI sends about '+fmt(A.lost)+' a month to someone else.</em>',
-   '<div class="stdots" aria-hidden="true">'+Array.from({length:dots},(_,i)=>'<i class="'+(i<A.be?'on':'')+'"></i>').join('')+'</div><div class="stsl"><span><i class="on"></i>'+A.be+' to cover $'+fmt(A.PR)+'/mo ($'+fmt(cover)+' in '+(A.vis>1?'first-year ':'')+'spend)</span><span><i></i>'+(dots<Math.round(A.lost)?'The first '+dots+' of '+fmt(A.lost):fmt(A.lost))+' sent elsewhere each month</span></div>'+
+   '<div class="stdots" aria-hidden="true">'+Array.from({length:dots},(_,i)=>'<i class="'+(i<don?'on':'')+'"></i>').join('')+'</div><div class="stsl"><span><i class="on"></i>'+A.be+' to cover $'+fmt(A.PR)+'/mo ($'+fmt(cover)+' in '+(A.vis>1?'first-year ':'')+'spend)</span><span><i></i>'+fmt(A.lost)+' sent elsewhere each month</span>'+(per>1?'<span>Each dot is '+per+' '+noun+'s</span>':'')+'</div>'+
    '<div class="stk stk2">Where the '+fmt(A.lost)+' come from</div><div class="steq"><div><b>'+fmt(TOTAL)+'</b><span>searches a month for what you offer</span></div><i>×</i><div><b>2.3%</b><span>become '+noun+'s</span></div><i>×</i><div><b>'+Math.round((1-A.sh)*100)+'%</b><span>of AI answers name someone else</span></div><i>=</i><div class="r"><b>'+fmt(A.lost)+'</b><span>'+noun+'s a month</span></div></div>'+
-   stSrc('Searches: Google Ads via DataForSEO'+(A.VL==='state'?', statewide':'')+'. Conversion: Ruler Analytics, 2.3% average. '+(ANS.spend?'Average spend: $'+fmt(ANS.spend)+', what you told us':'Average spend: '+X(D.priceLabel||(D.price&&(D.price.label+' ('+D.price.source+')'))||''))+' <button type="button" class="lnk stspend" data-spend>Change</button>'+(A.vis>1?', × '+fmt1(A.vis)+' visits a year'+(ANS.visits?' (what you told us)':''):'')+'. $'+fmt(A.PR)+' a month ÷ $'+fmt(A.val)+', rounded up. If AI isn\'t naming you by day 90, billing stops and we keep working.'))}
+   stSrc('Searches: Google Ads via DataForSEO'+(A.VL==='state'?', statewide':'')+'. Conversion: Ruler Analytics, 2.3% average. '+stSpend()+' <button type="button" class="lnk stspend" data-spend>Change</button>'+(A.vis>1?', × '+fmt1(A.vis)+' visits a year'+(ANS.visits?' (what you told us)':''):'')+'. $'+fmt(A.PR)+' a month ÷ $'+fmt(A.val)+', rounded up. If AI isn\'t naming you by day 90, billing stops and we keep working.'))}
  if(price==null&&A.local)ch4+=stSec('st-worth','Will it pay for itself?','About '+fmt(A.lost)+' '+noun+'s a month go to someone else when AI answers. <em>How many cover the plan depends on what one is worth to you.</em>',
   '<div class="steq"><div><b>'+fmt(TOTAL)+'</b><span>searches a month for what you offer</span></div><div><b>2.3%</b><span>become '+noun+'s</span></div><div><b>'+Math.round((1-A.sh)*100)+'%</b><span>of AI answers name someone else</span></div><div class="r"><b>'+fmt(A.lost)+'</b><span>'+noun+'s a month</span></div></div>'+
   '<p class="stask">There is no published average spend for a '+X(svc)+', so we don\'t guess one. <button type="button" class="btn2" data-spend>Set your average spend →</button></p>'+
@@ -2751,6 +2751,9 @@ function stLine(v,ends){const n=v.length-1,mx=Math.max(...v)*1.12,mn=0,W=600,Hh=
 STAGE.addEventListener('click',e=>{const b=e.target.closest('[data-spend]');if(!b||cur!=='story')return;
  const v=prompt('Average spend per '+qnoun()+' visit, in dollars:',price!=null?String(Math.round(price)):'');if(v==null)return;const n=Math.round(+String(v).replace(/[^0-9.]/g,''));
  if(!(n>0))return;ANS.spend=n;ansSave();applyAns();render();requestAnimationFrame(()=>stTo('st-worth'))});
+function stSpend(){if(ANS.spend)return 'Average spend: $'+fmt(ANS.spend)+', what you told us';const q=D.price;
+ if(q&&q.value)return 'Average spend: '+(q.currency&&q.currency!=='USD'?X(q.currency)+' ':'')+'$'+fmt(Math.round(q.value))+', the '+X(q.label||'average spend')+(q.source?', '+X(q.source):'');
+ return 'Average spend: '+X(D.priceLabel||'')}
 function stWire(){const links=[...STAGE.querySelectorAll('.stnav [data-st]')];if(!links.length)return;
  const ids=STC.map(c=>c[0]),secs=ids.map(id=>document.getElementById(id)).filter(Boolean);
  const on=()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)k=i});let hit=null;links.forEach(a=>{const o=a.dataset.st===(secs[k]&&secs[k].id);a.classList.toggle('on',o);if(o)hit=a});

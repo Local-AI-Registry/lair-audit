@@ -28,7 +28,7 @@ for s in SRCS:
     pr = J.get('price') or {}
     if pr.get('value'):
         cur = '' if pr.get('currency') in (None, 'USD') else pr['currency'] + ' '
-        p['priceLabel'] = 'Starts at the %s: %s$%s (%s)' % (pr.get('label', 'average spend'), cur, round(pr['value']), pr.get('source', ''))
+        p['priceLabel'] = '%s$%s, the %s (%s)' % (cur, f"{round(pr['value']):,}", pr.get('label', 'average spend'), pr.get('source', ''))
     SETS[J['slug']] = p
 VO = {v['n']: v for v in json.load(open(D + 'vouch.json'))}
 PICK = ['Dr. Sachin Shridharani', 'Dr. Doris Day', 'Dr. Deepak Dugar', 'Dr. Tess Mauricio', 'Naomi Barrett, NP-C', 'Linda Rank, PA-C',
