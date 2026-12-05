@@ -64,15 +64,17 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   never a rival's name; the phone shows the business's own name in the answer, or "Not in this answer yet". Motion (`stHero()`):
   headline words rise in one by one, chips pop, the phone cycles through the assistants (typed question, a dashed beam from the
   assistant answering, dots, the answer), shooting stars, pointer parallax. Off for reduced motion.
-- One core message, said once (`st-sum`): the headline is the whole report in a sentence ("N searches a month in <town> for what
-  you offer. AI names you in X of Y answers. That's about Z <noun>s a month going to someone else."), then a funnel (`.stfun`:
+- One core message, said once (`st-sum`): a short, pointed headline ("AI names you in X of Y answers. About Z <noun>s a month go
+  to someone else."; the searches a month live in the funnel under it), then a funnel (`.stfun`:
   searches, answers naming you, answers naming the leader, people lost a month; 2×2 on phones), then "Why, and what we do about
   it": the top 3 findings (always one strength) linking to their sections, plus a Day 90 card linking to the plan. No KPI tiles
   elsewhere repeat these numbers.
 - Every section ends with "What it means" (`stSo()`, the implication in one sentence) and, where we act, "What we do about it"
   (`stHelp(text, example)` shows one line: the specific example built from their data, else the general line). The fix is told
-  inside the story; the gap cards carry a "Month N" chip from `FIXM` (the plan month each check is fixed in).
-- 1 Where you stand (`st-answer`, never "the bad news"): one section (`#st-search` is an anchor span in it), "How AI answers today" (`st-answer-1`; `#st-answer-2` and
+  inside the story: chapter 3 ends with a navy link card into the Blueprint ("These N usually take a separate vendor each. We fix
+  them as one plan: the Blueprint"), and the plan timeline lists each month's checks (`FIXM`). Gap cards carry no fix line.
+- 1 Where you stand (`st-answer`, never "the bad news"): opens with `stHow()` ("How AI picks a business", the primer for anyone new
+  to AI search), then one section (`#st-search` is an anchor span in it), "How AI answers today" (`st-answer-1`; `#st-answer-2` and
   `#st-score` are anchor spans inside it): their biggest search as a chat beside one board (who AI names near you as bars, you
   included, plus pills for answers naming you per assistant), then the searches that matter, and the Google visits chart when visits are falling.
 - 2 Your local market (`st-market`, `stLocalSecs(A,L,INS,part)`), in this order: who owns the town on Google's map (share of map pack
@@ -84,15 +86,15 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   thing we'd do for this business, built from its own data (its service and town, the map leader, the first searched service, the
   peak month and the month work starts). The Google Ads
   total is no longer its own section; it lives in the cost section's "it's not ads" line (the `adv` insight points at `st-cost`).
-- 3 Why AI is overlooking you (`st-why`; nav: "Why AI overlooks you"): `stHow()` explainer (question, the 10 places AI checks in their
-  colors, the name it gives), then the gap cards (the head-to-head and trust scale were cut: they said "they have more proof" four
+- 3 Why AI is overlooking you (`st-why`; nav: "Why AI overlooks you"): the gap cards (the head-to-head and trust scale were cut: they said "they have more proof" four
   times; `#st-h2h`/`#st-trust` are anchor spans, and every measure against the rival sits in a closed table under the cards) (`st-hold-1`, `gapViz()`): AMP-style "What your practices
   have in common" cards: a picture shaped by the data (directory tiles right/wrong/missing/not checked, % tiles, a search result
   list for yes/no, one icon per item for small counts, area circles with "N× more" for big counts, timed lanes with the good line
   for lower-is-better), a big number, the finding and the one-line fix. One passed check spans the full width.
 - 4 The fix, the 11-spoke Blueprint (`st-hold`, `stBlue()`): starts all brand blue (`data-mode="pre"`), then when it scrolls into view
-  each spoke animates to today's status color (`now`); reduced motion shows today's colors at once. No "after" toggle (everything
-  green after the fix says nothing). Tap a spoke (or its chip) for today's finding and what we do. Then what's working.
+  each spoke animates to today's status color (`now`); reduced motion shows today's colors at once. A toggle ("The Blueprint" /
+  "Your status today", `data-bm`) switches between the two any time; once tapped, the scroll animation leaves it alone. No all-green
+  "after" view (everything green after the fix says nothing). Tap a spoke (or its chip) for today's finding and what we do. Then what's working.
 - 5 Why now (`st-now`, `stNow()`): the monthly flow (people who ask AI and book, split into "Go to you" in brand blue and "Go to
   someone else" in red, the two ends far apart), the most-named rival's lead, a rival heating up, falling visits, customers lost a month, one
   business per area.
