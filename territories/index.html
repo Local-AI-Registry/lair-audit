@@ -136,7 +136,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   </div>
 
 <style>
-.panel{border-left:1px solid var(--rule);background:var(--card);display:flex;flex-direction:column;min-height:0;position:relative}
+.panel{border-left:1px solid var(--rule);background:var(--card);display:flex;flex-direction:column;min-height:0;position:relative;container-type:inline-size}
+@container (max-width:440px){.ctar{grid-template-columns:1fr}.guar{max-width:none;order:-1;padding:8px 12px}.guar span{display:inline}.guar b{display:inline;margin-right:6px}}
 .pin{overflow-y:auto;padding:24px 26px 20px;display:flex;flex-direction:column;gap:22px;flex:1}
 .grab{display:none}
 .thead{display:flex;flex-direction:column;gap:6px}
@@ -336,7 +337,7 @@ map.on('load',()=>{
     if(l.type==='background')map.setPaintProperty(l.id,'background-color','#F4F2EC');
     else if(l.type==='fill'&&/water/.test(l.id))map.setPaintProperty(l.id,'fill-color','#DCE5F2');
     else if(l.type==='fill'&&/park|wood|grass|landcover/.test(l.id))map.setPaintProperty(l.id,'fill-color','#E9ECE2');
-    else if(l.type==='symbol'&&/place|label/.test(l.id)&&!/road|water/.test(l.id))map.setPaintProperty(l.id,'text-opacity',.55);
+    else if(l.type==='symbol'&&/^place|label_(city|town|village|other)/.test(l.id)&&!/country|state/.test(l.id))map.setLayoutProperty(l.id,'visibility','none');
   }catch(e){}}
   map.addSource('t',{type:'geojson',data:fc([]),promoteId:'id'});
   const col=['match',['get','st'],'reserved','#3B4048','pending','#C98316','#17804F'];
