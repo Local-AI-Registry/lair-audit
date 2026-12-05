@@ -1,6 +1,6 @@
 // The intro story on saved audit links (lair-api mocked): it opens once per audit for visitors, waits for Next on each scene, never for reps with a team key,
 // every scene fits its card on a laptop and full screen on a phone, its buttons land on Score and the Summary, and
-// "Watch the intro" on the Summary replays it. Run from _build: tests/serve.sh node tests/intro.js [<slug> ...]
+// "Watch the intro" on the story's cover replays it. Run from _build: tests/serve.sh node tests/intro.js [<slug> ...]
 const {chromium,devices}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();let bad=0;const fail=(...a)=>{bad++;console.log('FAIL',...a)};
 const U='http://localhost:9314/ai-audit/',D=__dirname+'/shots/';
 const slugs=process.argv.slice(2).length?process.argv.slice(2):fs.readdirSync(__dirname+'/../../sets').map(f=>f.replace(/\.json$/,''));
@@ -26,9 +26,9 @@ for(const s of slugs){
    const o=await fits(p);if(o.length)fail(s,mode,'scene',k,'spills:',o);if(s===slugs[0])await p.screenshot({path:D+'intro-'+mode+'-'+k+'.png'});
    if(k<n-1)await p.keyboard.press('ArrowRight')}
   if(await p.evaluate(()=>location.hash)!=='#scan')fail(s,mode,'arrow keys moved the audit behind the intro');
-  await p.click('.lintro [data-lgo="sum"]');await p.waitForTimeout(600);
+  await p.click('.lintro [data-lgo="story"]');await p.waitForTimeout(600);
   if(await p.$('.lintro'))fail(s,mode,'intro did not close');
-  const at=await p.evaluate(()=>location.hash+' '+(document.querySelector('#stage .kick')||{}).textContent);if(!/#prop/.test(at)||!/Executive summary/.test(at))fail(s,mode,'summary button did not open the summary:',at);
+  const at=await p.evaluate(()=>location.hash+' '+((document.querySelector('#stage .stcov h1')||{}).textContent||''));if(!/#story/.test(at)||at.length<20)fail(s,mode,'See your audit did not open the story:',at);
   await p.reload();await p.waitForTimeout(1500);if(await p.$('.lintro'))fail(s,mode,'intro showed a second time');
   await p.goto(U+'?audit=AUD'+s.length+'x#prop');await p.waitForTimeout(1200);const wb=await p.$('[data-intro]');if(!wb)fail(s,mode,'no Watch the intro link');else{await wb.click();await p.waitForTimeout(500);if(!await p.$('.lintro'))fail(s,mode,'Watch the intro did not open it');
    await p.click('.lintro .lskip');await p.waitForTimeout(400);if(await p.$('.lintro'))fail(s,mode,'Skip did not close it')}

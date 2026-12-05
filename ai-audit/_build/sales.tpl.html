@@ -1563,6 +1563,104 @@ html,body,#stage{background:#fff}
 .lintro.mob .lai{font-size:calc(1.3*var(--u));padding:calc(.7*var(--u)) calc(1.3*var(--u))}.lintro.mob .lq{font-size:calc(1.6*var(--u))}
 .lintro.mob .lfoot{padding:0 max(calc(2.2*var(--u)),env(safe-area-inset-right,0px)) calc(1.6*var(--u)) max(calc(2.2*var(--u)),env(safe-area-inset-left,0px))}.lintro.mob .lfoot .lnext{padding:calc(1.1*var(--u)) calc(2.4*var(--u));font-size:calc(1.4*var(--u))}.lintro.mob .lgo{flex-direction:column;margin-top:auto}.lintro.mob .lgo button{width:100%}
 @media (prefers-reduced-motion:reduce){.lintro,.lintro *{animation-duration:.01ms!important;animation-iteration-count:1!important}.lnext{animation:none}.lgz .arc{stroke-dashoffset:0}.lrb u i{width:var(--w)}.lgrid i,.lfig i,.lai,.lfx li{opacity:1}.lwh .nd{fill:var(--c)}}
+/* ---------- the story (one scrolling page) ---------- */
+body.storymode{overflow:auto}
+body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:100vh;--u:10px}
+.story{background:var(--bg);color:var(--ink);font:17px/1.6 var(--fb)}
+.stnav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:12px 28px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 -1px 0 var(--rule)}
+.stnav .lg{display:flex;align-items:center;gap:8px;font:800 16px var(--fu);color:var(--ink);text-decoration:none;white-space:nowrap}.stnav .lg svg{width:22px;height:22px}
+.stnl{display:flex;gap:4px;margin:0 auto;overflow-x:auto;scrollbar-width:none}.stnl::-webkit-scrollbar{display:none}
+.stnl a{display:flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;font:600 14px var(--fb);color:var(--muted);text-decoration:none;white-space:nowrap}
+.stnl a i{font:700 11px var(--fb);font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--muted)}
+.stnl a.on{background:var(--blue-t);color:var(--ink)}.stnl a.on i{background:var(--blue);color:#fff}
+.stcta{border:0;border-radius:99px;background:var(--blue);color:#fff;font:700 14px var(--fb);padding:10px 18px;cursor:pointer;white-space:nowrap}
+.stm{max-width:880px;margin:0 auto;padding:0 28px 80px}
+.stcov{padding:72px 0 40px}
+.stk{font:700 12px/1.3 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.stfor{margin-top:10px;color:var(--muted);font-size:15px}.stfor b{color:var(--ink)}
+.stcov h1{font:700 clamp(36px,5.4vw,60px)/1.06 var(--fu);letter-spacing:-.025em;margin:22px 0 0}
+.stcov h1 em,.sth em{font-style:normal;color:var(--muted)}
+.stlead{font-size:19px;color:var(--body);max-width:640px;margin:20px 0 0}
+.stkpi{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.stkpi div{flex:1;min-width:150px;background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 1px 0 var(--rule),0 8px 24px rgba(11,26,46,.05)}
+.stkpi b{display:block;font:700 40px/1 var(--fu);letter-spacing:-.02em}.stkpi b small{font-size:20px;color:var(--muted)}.stkpi span{display:block;margin-top:8px;font-size:14px;line-height:1.35;color:var(--muted)}
+.stch{display:flex;flex-direction:column;gap:4px;padding:56px 0 8px;border-top:1px solid var(--rule);margin-top:40px}
+.stch span{font:700 12px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}.stch b{font:700 28px/1.2 var(--fu);letter-spacing:-.01em}
+.sts{padding:34px 0 10px}
+.sth{font:700 clamp(26px,3.6vw,38px)/1.15 var(--fu);letter-spacing:-.02em;margin:10px 0 22px}
+.stsrc{font-size:13px;line-height:1.5;color:var(--muted);margin:14px 0 0}
+/* chat */
+.stchat{background:#fff;border-radius:24px;padding:22px;box-shadow:0 1px 0 var(--rule),0 12px 32px rgba(11,26,46,.06);max-width:560px}
+.stq{display:flex;justify-content:flex-end}.stq span{background:var(--blue);color:#fff;border-radius:20px 20px 6px 20px;padding:10px 16px;font-weight:600}
+.sta{margin-top:16px;border:1px solid var(--rule);border-radius:18px;padding:16px}
+.stal{font:700 11px var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.stpl{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:var(--bg);margin-top:8px;font-weight:600}
+.stpl i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px;color:var(--muted);flex:none}
+.stpl.me{background:var(--ok-t)}.stpl.miss{background:var(--red-t);color:var(--red)}.stpl.miss i{color:var(--red)}.stpl small{margin-left:auto;font-size:12px;font-weight:700}
+/* bars */
+.stbars{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:22px;padding:22px;box-shadow:0 1px 0 var(--rule)}
+.stbar{display:grid;grid-template-columns:minmax(120px,240px) 1fr 40px;gap:14px;align-items:center}
+.stbar .n{font-weight:600;font-size:15px;line-height:1.3}.stbar .n small{font:700 10px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-left:4px}
+.stbar .t{height:14px;background:var(--bg);border-radius:99px;overflow:hidden}.stbar .t i{display:block;height:100%;border-radius:99px;background:var(--grey)}
+.stbar.me .t i{background:var(--blue)}.stbar b{font:700 20px var(--fu);text-align:right}
+.sthot{display:inline-block;font:700 10px var(--fb);letter-spacing:.06em;text-transform:uppercase;color:var(--coral);background:#FFEDE8;border-radius:99px;padding:2px 8px;vertical-align:2px}
+.stscore{display:flex;gap:12px;margin-top:14px}.stscore div{flex:1;background:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 1px 0 var(--rule)}
+.stscore b{display:block;font:700 30px/1 var(--fu)}.stscore div:first-child b{color:var(--blue)}.stscore span{font-size:13px;color:var(--muted)}
+/* table */
+.sttab{background:#fff;border-radius:22px;padding:8px 22px;box-shadow:0 1px 0 var(--rule)}
+.str{display:grid;grid-template-columns:1fr 80px minmax(130px,34%);gap:12px;padding:13px 0;border-top:1px solid var(--rule);align-items:center;font-size:15px}
+.str.h{border-top:0;font:700 11px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:10px 0}
+.str .q{font-weight:600}.str .v{font-variant-numeric:tabular-nums;color:var(--body)}.str .w b{display:block;font-weight:700;line-height:1.3}.str .w b.y{color:var(--ok)}.str .w b.x{color:var(--ink)}.str .w small{color:var(--muted);font-size:12px}
+/* checks */
+.sthg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.sthc{background:#fff;border-radius:22px;padding:20px;box-shadow:0 1px 0 var(--rule);display:flex;flex-direction:column;gap:10px}
+.sthk{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.sthn b{font:700 44px/1 var(--fu);letter-spacing:-.02em}.sthn .vs{display:block;margin-top:4px;font-size:14px;color:var(--muted)}.sthm{font-size:13px;color:var(--muted)}
+.stmini{display:flex;flex-direction:column;gap:6px}.stmini div{display:grid;grid-template-columns:90px 1fr;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.stmini span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.stmini i{height:8px;background:var(--bg);border-radius:99px;overflow:hidden}.stmini em{display:block;height:100%;background:var(--grey);border-radius:99px}
+.stmini .me{color:var(--ink);font-weight:700}.stmini .me em{background:var(--blue)}
+.stbool{display:flex;flex-wrap:wrap;gap:6px}.stbool span{font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--bg)}.stbool .y{color:var(--ok)}.stbool .n{color:var(--muted)}.stbool .me{box-shadow:inset 0 0 0 1.5px var(--blue)}
+.sthc p{margin:0;font-size:14px;line-height:1.5;color:var(--body)}
+.st11{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.st11 span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;background:#fff;border-radius:99px;padding:6px 12px;box-shadow:0 1px 0 var(--rule)}
+.st11 i{width:8px;height:8px;border-radius:50%}.st11 .s-p i{background:var(--ok)}.st11 .s-w i{background:#E3A93B}.st11 .s-f i{background:var(--red)}.st11 .s-u i{background:var(--grey)}
+/* money */
+.steq{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.steq div{flex:1;min-width:130px;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 1px 0 var(--rule)}
+.steq b{display:block;font:700 30px/1.05 var(--fu);letter-spacing:-.01em}.steq span{display:block;font-size:13px;line-height:1.35;color:var(--muted);margin-top:6px}
+.steq i{align-self:center;font-style:normal;font:700 22px var(--fu);color:var(--blue2)}.steq .r{background:var(--ink);color:#fff}.steq .r span{color:rgba(255,255,255,.7)}
+.stspend{font-size:13px;font-weight:700;color:var(--blue)}.stask{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 0;font-size:15px;color:var(--body)}.stk2{margin:26px 0 10px;color:var(--muted)}.stsplit{height:14px;border-radius:99px;background:var(--coral);overflow:hidden;margin-top:22px}.stsplit div{height:100%;background:var(--ok)}
+.stsl{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:var(--body)}.stsl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--blue3)}
+.stsl i.y{background:var(--ok)}.stsl i.n{background:var(--coral)}.stsl i.on{background:var(--blue)}
+.stdots{display:grid;grid-template-columns:repeat(auto-fill,minmax(18px,1fr));gap:6px;background:#fff;border-radius:22px;padding:20px;box-shadow:0 1px 0 var(--rule)}
+.stdots i{aspect-ratio:1;border-radius:50%;background:var(--blue3)}.stdots i.on{background:var(--blue)}
+.stcase{background:#fff;border-radius:22px;padding:18px 18px 12px;box-shadow:0 1px 0 var(--rule)}.stcase svg{display:block;width:100%;height:200px}.stcl{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;font-weight:600;color:var(--muted)}
+/* plan */
+.stoffer{background:var(--ink);color:#fff;border-radius:26px;padding:28px;display:grid;grid-template-columns:auto 1fr;gap:20px 34px;align-items:start}
+.sto-p b{font:700 56px/1 var(--fu);letter-spacing:-.02em}.sto-p small{font-size:18px;color:rgba(255,255,255,.7)}.sto-p s{display:block;color:rgba(255,255,255,.55);font-size:18px}.sto-p [hidden]{display:none}
+.stoffer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px;color:rgba(255,255,255,.85)}.stoffer li b{color:#fff}
+.sto-a{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}.stoffer .btn2{background:#fff;color:var(--ink)}.stoffer .ffb{grid-column:1/-1}
+.stoffer .pcode,.stoffer .pcode .lnk,.stoffer .plink{color:#fff}
+.stph{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.stph div{background:#fff;border-radius:16px;padding:14px;box-shadow:0 1px 0 var(--rule)}.stph span{font:700 11px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.stph b{display:block;font:700 16px var(--fu);margin:4px 0}.stph p{margin:0;font-size:13px;line-height:1.4;color:var(--muted)}
+.stnext{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stnext div{display:flex;flex-direction:column;gap:2px;padding:14px 0}.stnext i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:6px}
+.stnext b{font:700 17px var(--fu)}.stnext span{font-size:14px;color:var(--muted);line-height:1.4}
+.stnotes{margin-top:40px;font-size:14px;color:var(--muted)}.stnotes summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.stft{display:flex;align-items:center;gap:8px;margin-top:48px;font-size:13px;color:var(--muted)}.stft svg{width:18px;height:18px}
+@media (max-width:760px){
+ .stnav{padding:10px 16px;gap:10px;flex-wrap:wrap;padding-top:calc(10px + env(safe-area-inset-top,0px))}.stnav .lg span{display:none}
+ .stnl{order:3;width:100%;margin:0}.stnl a{padding:6px 10px;font-size:13px}.stcta{margin-left:auto;padding:8px 14px}
+ .stm{padding:0 16px 56px}.stcov{padding:36px 0 24px}.stlead{font-size:17px}
+ .stkpi div{min-width:0;flex:1 1 40%;padding:14px}.stkpi b{font-size:32px}
+ .stch{padding-top:40px;margin-top:28px}.stch b{font-size:24px}.sts{padding:26px 0 6px}
+ .stbars{padding:16px}.stbar{grid-template-columns:1fr 32px;row-gap:6px}.stbar .t{grid-column:1/-1;grid-row:2}.stbar b{grid-row:1;grid-column:2}
+ .sttab{padding:4px 14px}.str{grid-template-columns:1fr auto;row-gap:2px}.str.h{display:none}.str .q{grid-column:1/-1}.str .v{font-size:13px;color:var(--muted)}.str .v::after{content:" searches a month"}.str .w{text-align:right}.str .w b,.str .w small{display:inline;margin-left:6px}
+ .steq{display:grid;grid-template-columns:1fr 1fr;gap:10px}.steq i{display:none}.steq div{min-width:0;padding:14px}.steq b{font-size:26px}
+ .stoffer{grid-template-columns:1fr;padding:22px}.sto-p b{font-size:46px}
+ .stph{grid-template-columns:1fr 1fr}.stnext{grid-template-columns:1fr}.stnext div{padding:6px 0}
+ .stcase svg{height:150px}
+}
 </style>
 </head>
 <body>
@@ -1668,18 +1766,18 @@ const STAGE=$('#stage');
 
 /* ---------- chapters and routing ---------- */
 /* chapters follow the owner's questions: am I winning? is my rival moving? what do customers see? what's wrong? has it worked? what does it cost, and will it pay? */
-const CH=[['find','Find'],['scan','Scan'],['score','Score'],['ask','Ask AI'],['checks','11 checks'],['why','Why us'],['plan','Plan'],['prop','Proposal']];
+const CH=[['find','Find'],['scan','Scan'],['story','Your audit']];
 /* links to chapters that were folded in: Rivals is on the Score leaderboard, Worth it? is the Plan's "Will it pay?" step */
-const HALIAS={rival:['score',1],worth:['plan',1],value:['score',2]};
-const hgo=h=>{const a=HALIAS[h];if(a){go(a[0],a[1]);return true}if(CH.some(c=>c[0]===h)){go(h);return true}return false};
-const STEPS={score:3,ask:2,checks:2,plan:4,prop:2};
+
+const hgo=h=>{if(LEG[h]||CH.some(c=>c[0]===h)){go(h);return true}if(/^st-/.test(h)&&D){go('story');stTo(h);return true}return false};
+const STEPS={};
 let cur='find',step=0;
-function go(id,s){if(!D&&id!=='find'&&!(id==='scan'&&LIVE))id='find';const moved=id!==cur;cur=id;step=s||0;if(moved&&matchMedia(MQ).matches)scrollTo(0,0);if(location.hash.slice(1)!==id){if(moved&&D&&cur!=='find'&&location.hash.length>1&&!go.pop)history.pushState(null,'',location.search+'#'+id);else history.replaceState(null,'',location.search+'#'+id)}render()}
+function go(id,s){const anc=LEG[id]&&id!=='story'?LEG[id]:null;if(anc)id='story';if(!D&&id!=='find'&&!(id==='scan'&&LIVE))id='find';const moved=id!==cur;cur=id;step=s||0;if(moved&&(matchMedia(MQ).matches||id==='story'))scrollTo(0,0);if(location.hash.slice(1)!==id){if(moved&&D&&cur!=='find'&&location.hash.length>1&&!go.pop)history.pushState(null,'',location.search+'#'+id);else history.replaceState(null,'',location.search+'#'+id)}render();if(anc&&cur==='story')requestAnimationFrame(()=>stTo(anc))}
 addEventListener('popstate',()=>{const h=location.hash.slice(1);if(D&&h!==cur){go.pop=1;hgo(h);go.pop=0}});
 function next(){const n=STEPS[cur]||1;if(step<n-1){step++;render();return}const i=CH.findIndex(c=>c[0]===cur);if(i<CH.length-1)go(CH[i+1][0])}
 function prev(){if(step>0){step--;render();return}const i=CH.findIndex(c=>c[0]===cur);if(i>1)go(CH[i-1][0],(STEPS[CH[i-1][0]]||1)-1)}
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='Escape'){const ck=$('#ckx:not([hidden])');if(ck){const c=ck.querySelector('[data-ckx="close"]');c&&c.click();return}const p=$('.pop:not([hidden])');if(p){p.hidden=true;return}}
- if(!D)return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}else if(/^[1-9]$/.test(e.key)&&CH[+e.key])go(CH[+e.key][0])});
+ if(!D||cur==='story')return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next()}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}else if(/^[1-9]$/.test(e.key)&&CH[+e.key])go(CH[+e.key][0])});
 STAGE.addEventListener('click',e=>{const hm=e.target.closest('[data-home]');if(hm){e.preventDefault();go('find');return}const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go,+(g.dataset.gs||0));return}
  const nv=e.target.closest('[data-nav]');if(nv){nv.dataset.nav==='next'?next():prev();return}
  const st=e.target.closest('[data-step]');if(st){const n=STEPS[cur]||1;step=+st.dataset.step<0?Math.max(0,step-1):(step+1)%n;render()}});
@@ -2104,7 +2202,7 @@ function promoWire(){STAGE.querySelectorAll('.pcode').forEach(w=>{const o=w.quer
  w.querySelector('[data-pc-apply]').addEventListener('click',go);inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}})})}
 let promoBooted=false;
 function promoBoot(){if(promoBooted)return;promoBooted=true;let c=QP.get('promo');if(!c)try{c=localStorage.getItem('lair-promo:'+ANSK)}catch(e){}
- if(c&&/^[A-Za-z0-9_-]{2,40}$/.test(c))applyPromo(c).then(ok=>{if(ok&&/^(plan|prop|score)$/.test(cur))render()}).catch(()=>{})}
+ if(c&&/^[A-Za-z0-9_-]{2,40}$/.test(c))applyPromo(c).then(ok=>{if(ok&&cur==='story')render()}).catch(()=>{})}
 
 /* ---------- ASK (what patients ask AI) ---------- */
 const ENG=[[0,'G','#4285F4','Google search (top 20)'],[1,'GPT','#111','ChatGPT'],[2,'Ge','#8E75B2','Gemini'],[3,'P','#1F8A8A','Perplexity'],[4,'AIO','#34A853','Google AI Overview'],[5,'C','#D97757','Claude']];
@@ -2532,14 +2630,142 @@ function priceUI(){const g=id=>document.getElementById(id),pr=planPrice();
 
 /* ---------- render ---------- */
 function chipify(root){root.querySelectorAll('.btn,.btn2,.stepper button,.ckgo,.prbook,.qgo').forEach(b=>{if(b.querySelector('.chv'))return;const t=b.lastChild;if(t&&t.nodeType===3&&/\s?→\s*$/.test(t.nodeValue)){t.nodeValue=t.nodeValue.replace(/\s?→\s*$/,'');const i=document.createElement('i');i.className='chv';i.setAttribute('aria-hidden','true');i.textContent='›';b.appendChild(i)}})}
-function render(){STAGE.onclick=null;if(cur!=='scan')clearInterval(scanTimer);const mo=cur==='find'||cur==='scan';document.body.classList.toggle('mapon',mo);mapPause(!mo);if(mo)mapEnsure();({find:vFind,scan:vScan,score:vScore,ask:vAsk,checks:vChecks,why:vWhy,plan:vPlan,prop:vProp})[cur]();if(cur==='scan')mapFocus();if(cur==='plan'||cur==='prop')ckWire();else if(cur==='worth')priceUI();if(cur==='plan'||cur==='prop'||cur==='worth')promoWire();
+/* ---------- THE STORY: the whole audit as one scrolling page, told like the USDP and AMP proposals ----------
+   Four chapters: what AI says about you, the scoreboard, what holds you back, the prize and the path. Every section's
+   headline is the finding itself, one sentence with a real number; one picture each; the source under it. Built only from
+   this audit's own data: a section without its data is left out (never a dash where a number should be). */
+const STC=[['st-answer','What AI says'],['st-score','Scoreboard'],['st-hold','What holds you back'],['st-prize','The prize'],['st-plan','The plan']];
+const LEG={score:'st-score',rival:'st-score',value:'st-worth',ask:'st-search',checks:'st-hold',why:'st-proof',plan:'st-plan',worth:'st-worth',prop:'st-plan',sum:'st-top',story:'st-top'};
+const stName2=n=>String(n||'').replace(/,\s*(MD|DO|DDS|DMD|OD|FACS|MPH|FICS|PhD)\b.*$/i,'').replace(/\s+(MD|DO|DDS|DMD|OD)$/i,'').trim();
+function stData(){const E=engs().filter(e=>e[0]!==0),town=String(B.city||(D.vol_loc&&D.vol_loc.name)||'').split(',')[0].trim()||'your area',
+ svc=((D.hit&&D.hit.cq)||B.svc||'business').toLowerCase(),noun=qnoun(),nn=c=>one(fmt(c))?noun:noun+'s';
+ const rows=NB.map(r=>{const n=E.filter(e=>r.r&&r.r[e[0]]).length,m=E.filter(e=>r.r&&r.r[e[0]]!=null).length;return {q:r.q,v:r.v,n,m,c:r.c||[]}})
+  .concat(CRN.map(r=>({q:r.q,v:r.v,n:0,m:E.filter(e=>!(r.r&&r.r[e[0]]===null)).length,c:r.c||[]})));
+ rows.sort((a,b)=>(b.v||0)-(a.v||0));
+ let ri=-1;if(AIM)AIM.forEach((v,i)=>{if(i>0&&v!=null&&(ri<0||v>AIM[ri]))ri=i});
+ const VL=D.vol_loc&&D.vol_loc.level,local=TOTAL>0&&VL!=='country',sh=SHARE??0,vis=ANS.visits>1?ANS.visits:1;
+ const cust=local?TOTAL*0.023:null,lost=cust==null?null:cust*(1-sh),val=price==null?null:price*vis,PR=planPrice(),be=val?Math.max(1,Math.ceil(PR/val)):null;
+ return {E,town,svc,noun,nn,rows,ri,rival:ri>0?WHO[ri]:null,VL,local,sh,vis,cust,lost,val,PR,be}}
+function stSec(id,kick,h,body,cls){return '<section class="sts'+(cls?' '+cls:'')+'" id="'+id+'"><div class="stk">'+kick+'</div><h2 class="sth">'+h+'</h2>'+body+'</section>'}
+function stChap(id,n,t){return '<div class="stch" id="'+id+'"><span>Chapter '+n+'</span><b>'+t+'</b></div>'}
+function stSrc(t){return '<p class="stsrc">'+t+'</p>'}
+const stEngs=E=>{const L=E.map(e=>e[3]);return L.length>1?L.slice(0,-1).join(', ')+' and '+L[L.length-1]:L[0]||'AI assistants'};
+
+function vStory(){const A=stData(),{E,town,svc,noun,nn,rows,ri,rival}=A,sc=D.score||{},me=X(ME),when=introDate(INTRO_J||null);
+ const named=AIT?AIT.n:null,asked=AIT?AIT.m:null;
+ /* cover: the one-sentence finding */
+ let H,sub;
+ if(AIM&&ri>0&&AIM[ri]>AIM[0]){H='Ask AI for a '+X(svc)+' in '+X(town)+' and it names '+X(stName2(rival))+'. <em>It named you'+(named!=null?' in '+named+' of '+asked+' answers.':' less often.')+'</em>'}
+ else if(AIM&&ri>0){H=me+' is already one of AI\'s first picks in '+X(town)+'. <em>Next: the searches it still sends elsewhere.</em>'}
+ else H='AI named '+me+' in '+(named!=null?named+' of '+asked:'some')+' answers. <em>Here\'s where the rest went.</em>';
+ sub='We asked '+stEngs(E)+' the questions people ask when they look for a '+X(svc)+' in '+X(town)+', and wrote down every name they gave.';
+ const nav='<nav class="stnav" aria-label="Chapters"><a class="lg" href="./" data-home title="Start a new search">'+LOGO+'<span>Local AI Registry</span></a><div class="stnl">'+STC.map((c,i)=>'<a href="#'+c[0]+'" data-st="'+c[0]+'"><i>'+(i+1)+'</i>'+c[1]+'</a>').join('')+'</div><button type="button" class="stcta" data-ckx="open">Get started</button></nav>';
+ const cover='<header class="stcov" id="st-top"><div class="stk">AI visibility audit'+(when?' · '+X(when):'')+(ANS_AID||QP.get('intro')==='1'?' <button type="button" class="lnk lwatch" data-intro>Watch the intro</button>':'')+'</div><div class="stfor">Prepared for <b>'+X(B.full||ME)+'</b>'+(B.city?' · '+X(B.city):'')+'</div><h1>'+H+'</h1><p class="stlead">'+sub+'</p>'+
+  '<div class="stkpi">'+(sc.you!=null?'<div><b>'+sc.you+'</b><span>Your AI score<br>out of 100</span></div>':'')+(named!=null?'<div><b>'+named+'<small>/'+asked+'</small></b><span>AI answers<br>that name you</span></div>':'')+(A.local?'<div><b>'+fmt(TOTAL)+'</b><span>Searches a month<br>for what you offer</span></div>':'')+'</div></header>';
+
+ /* chapter 1: the answer itself */
+ const top=rows.find(r=>r.c&&r.c.length)||null,topYou=top&&top.n>0;
+ let ch1='';
+ if(top){const nm=top.c.slice(0,3).map(stName2);
+  ch1=stSec('st-answer-1','Same question your '+noun+'s ask',
+   (topYou?'Ask AI “'+X(top.q)+'” and it names you, next to '+X(nm.filter(n=>!nameMatch(n,ME))[0]||'others')+'.':'Ask AI “'+X(top.q)+'” and it names '+X(nm[0])+'. <em>Not you.</em>'),
+   '<div class="stchat"><div class="stq"><span>'+X(top.q)+'</span></div><div class="sta"><div class="stal">Places it recommended</div>'+nm.map((n,i)=>'<div class="stpl'+(nameMatch(n,ME)?' me':'')+'"><i>'+(i+1)+'</i>'+X(n)+'</div>').join('')+
+   (topYou?'':'<div class="stpl miss"><i>?</i>'+me+'<small>Not named</small></div>')+'</div></div>'+
+   stSrc((top.v?fmt(top.v)+' searches a month'+(A.VL==='state'?' statewide':'')+'. ':'')+'Answers recorded '+(when?X(when):'during this audit')+' from '+stEngs(E)+'.'))}
+ else{const t=rows.find(r=>r.m)||null;if(t){const NBr=NB.find(r=>r.q===t.q)||{};
+  ch1=stSec('st-answer-1','Same question your '+noun+'s ask',
+   t.n===t.m?'Ask AI “'+X(t.q)+'” and every assistant names you.':'Ask AI “'+X(t.q)+'” and '+t.n+' of '+t.m+' assistants name you.'+(t.n?'':' <em>Not one.</em>'),
+   '<div class="stchat"><div class="stq"><span>'+X(t.q)+'</span></div><div class="sta"><div class="stal">Did it name you?</div>'+E.map(e=>{const x=NBr.r?NBr.r[e[0]]:null;return x==null?'':'<div class="stpl'+(x?' me':' miss')+'"><i>'+(x?'✓':'✗')+'</i>'+X(e[3])+'<small>'+(x?'Named you':'Left you out')+'</small></div>'}).join('')+'</div></div>'+
+   stSrc((t.v?fmt(t.v)+' searches a month. ':'')+'Answers recorded '+(when?X(when):'during this audit')+'.'))}}
+
+ /* chapter 2: the scoreboard */
+ let ch2='';
+ if(AIM&&AIM.some(v=>v!=null)){const mx=Math.max(1,...AIM.filter(v=>v!=null)),ms=momStats();
+  const bars=WHO.map((n,i)=>({n,i,v:AIM[i]})).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v);
+  const hot=i=>i>0&&ms&&ms.st[i]&&ms.st[i].lab==='hot';
+  const H2=ri>0&&AIM[ri]>AIM[0]?X(stName2(rival))+' was named in '+AIM[ri]+' AI answers. <em>You were named in '+AIM[0]+'.</em>':'You were named in '+AIM[0]+' AI answers, <em>more than any rival nearby.</em>';
+  ch2+=stSec('st-score-1','Who AI recommends near you',H2,
+   '<div class="stbars">'+bars.map(b=>'<div class="stbar'+(b.i===0?' me':'')+'"><span class="n">'+(b.i===0?me+' <small>You</small>':X(stName2(b.n)))+(hot(b.i)?' <span class="sthot">Heating up</span>':'')+'</span><span class="t"><i style="width:'+Math.max(2,b.v/mx*100)+'%"></i></span><b>'+b.v+'</b></div>').join('')+'</div>'+
+   (sc.you!=null?'<div class="stscore"><div><b>'+sc.you+'</b><span>Your AI score</span></div><div><b>'+(sc.avg??'–')+'</b><span>Area average</span></div><div><b>'+(sc.top??'–')+'</b><span>Top rival</span></div></div>':'')+
+   stSrc('Answers to '+rows.length+' everyday searches (not searches for your own name), from '+stEngs(E)+'. The AI score weighs how often and how high each assistant names you.'))}
+ const sr=rows.filter(r=>r.v).slice(0,8),missV=rows.filter(r=>r.n===0).reduce((a,r)=>a+(r.v||0),0);
+ if(sr.length){const H3=missV?fmt(missV)+' searches a month where no AI assistant names you.':'AI names you on every search we checked.';
+  ch2+=stSec('st-search','The searches that matter',H3+(rival&&missV?' <em>Most of them go to '+X(stName2(rival))+' and two or three others.</em>':''),
+   '<div class="sttab" role="table"><div class="str h" role="row"><span>Search</span><span>A month</span><span>AI names</span></div>'+sr.map(r=>{const first=(r.c||[]).find(n=>!nameMatch(n,ME));
+    return '<div class="str" role="row"><span class="q">'+X(r.q)+'</span><span class="v">'+fmt(r.v)+'</span><span class="w">'+(r.n>0?'<b class="y">You</b><small>'+r.n+' of '+r.m+'</small>':'<b class="x">'+X(stName2(first||'Someone else'))+'</b>')+'</span></div>'}).join('')+'</div>'+
+   stSrc('Monthly searches: Google Ads via DataForSEO'+(A.VL==='area'&&D.vol_loc.towns?', added up across '+D.vol_loc.towns.map(X).join(', '):A.VL==='state'?', statewide (Google has no numbers for '+X(town)+' alone)':'')+'.'))}
+
+ /* chapter 3: what holds you back, the 3 checks furthest behind, each with a comparison */
+ const SKIP=/AI monitoring/,LOWBAD=/load time|spam/i;
+ const cards=CK.filter(c=>!SKIP.test(c.c)&&/^[FN]/.test(c.st||'')).map(c=>{const m=(AUD[c.c]||[]).find(x=>Array.isArray(x.v)&&!LOWBAD.test(x.m));return {c,m}}).filter(x=>x.m)
+  .sort((a,b)=>(/^F/.test(a.c.st)?0:1)-(/^F/.test(b.c.st)?0:1)).slice(0,3);
+ let ch3='';
+ if(cards.length){const card=({c,m})=>{const v=m.v,bool=typeof v[0]==='boolean'||v.every(x=>x===true||x===false||x==null),mx=Math.max(1,...v.filter(x=>typeof x==='number'));
+   const best=v.slice(1).reduce((a,x,i)=>typeof x==='number'&&(a==null||x>v[a+1])?i:a,null);
+   const big=bool?(v[0]?'Yes':'No'):fmt(v[0]),vs=bool?'':best!=null?'<span class="vs">vs '+fmt(v[best+1])+' for '+X(stName2(WHO[best+1]))+'</span>':'';
+   return '<div class="sthc"><div class="sthk"><span class="pill '+ST[stName(c.st)][1]+'">'+ST[stName(c.st)][0]+'</span>'+X(SHORTC[c.c]||c.c)+'</div><div class="sthn"><b>'+big+'</b>'+vs+'</div><div class="sthm">'+X(m.m)+'</div>'+
+    (bool?'<div class="stbool">'+WHO.map((n,i)=>v[i]==null?'':'<span class="'+(v[i]?'y':'n')+(i===0?' me':'')+'">'+(v[i]?'✓':'✗')+' '+(i===0?'You':X(stName2(n)))+'</span>').join('')+'</div>':
+     '<div class="stmini">'+WHO.map((n,i)=>typeof v[i]!=='number'?'':'<div class="'+(i===0?'me':'')+'"><span>'+(i===0?'You':X(stName2(n)))+'</span><i><em style="width:'+Math.max(2,v[i]/mx*100)+'%"></em></i></div>').join('')+'</div>')+
+    '<p>'+X(c.i)+'</p></div>'};
+  const all='<div class="st11">'+CK.map(c=>'<span class="s-'+stName(c.st)+'"><i></i>'+X(SHORTC[c.c]||c.c)+'</span>').join('')+'</div>';
+  const np=CK.filter(c=>/^P/.test(c.st||'')).length,nu=CK.filter(c=>stName(c.st)==='u').length;
+  ch3=stChap('st-hold',3,'What holds you back')+stSec('st-hold-1','The 11 things AI checks before it names you',
+   'You pass '+np+' of '+CK.length+(nu?' ('+nu+' not scored)':'')+'. <em>'+(cards.length===1?'One gap matters most.':'These '+cards.length+' gaps matter most.')+'</em>',
+   '<div class="sthg">'+cards.map(card).join('')+'</div>'+all+stSrc('Each check compares you with the same rivals AI names. Sources: Google, DataForSEO, YouTube, Google News and the directories themselves.'))}
+
+ /* chapter 4: the prize and the path */
+ let ch4='';
+ if(A.local&&price!=null&&A.be){const dots=Math.min(60,Math.max(A.be,Math.round(A.lost))),cover=A.be*A.val;
+  /* the prize, told in patients: what covers the plan, against what AI sends elsewhere now; the math underneath */
+  const short=A.be>A.lost;
+  if(short)ch4+=stSec('st-worth','Will it pay for itself?','At $'+fmt(A.val)+(A.vis>1?' a '+noun+' a year':' a '+noun)+', it takes '+fmt(A.be)+' new '+noun+'s a month to cover the plan. <em>'+(A.sh>=.5?'AI already names you in '+Math.round(A.sh*100)+'% of answers: this is about keeping that lead as rivals catch up.':'That is more than the '+fmt(A.lost)+' AI sends elsewhere today, so the case rests on growing the searches, not just winning them back.')+'</em>',
+   '<div class="steq"><div><b>'+fmt(TOTAL)+'</b><span>searches a month for what you offer</span></div><div><b>'+fmt(A.cust)+'</b><span>new '+noun+'s a month they bring (2.3%)</span></div><div><b>'+Math.round(A.sh*100)+'%</b><span>of AI answers name you now</span></div><div class="r"><b>'+fmt(A.be)+'</b><span>new '+noun+'s a month to cover $'+fmt(A.PR)+'</span></div></div>'+
+   stSrc('Searches: Google Ads via DataForSEO. Conversion: Ruler Analytics, 2.3% average. '+(ANS.spend?'Average spend: $'+fmt(ANS.spend)+', what you told us':'Average spend: '+X(D.priceLabel||(D.price&&(D.price.label+' ('+D.price.source+')'))||''))+' <button type="button" class="lnk stspend" data-spend>Change</button>'+'. Tell us your real average spend and how often customers come back, and this updates.'));
+  else ch4+=stSec('st-worth','Will it pay for itself?',(A.be===1?'One new '+noun+' a month':A.be+' new '+noun+'s a month')+' covers the plan. <em>AI sends about '+fmt(A.lost)+' a month to someone else.</em>',
+   '<div class="stdots" aria-hidden="true">'+Array.from({length:dots},(_,i)=>'<i class="'+(i<A.be?'on':'')+'"></i>').join('')+'</div><div class="stsl"><span><i class="on"></i>'+A.be+' to cover $'+fmt(A.PR)+'/mo ($'+fmt(cover)+' in '+(A.vis>1?'first-year ':'')+'spend)</span><span><i></i>'+(dots<Math.round(A.lost)?'The first '+dots+' of '+fmt(A.lost):fmt(A.lost))+' sent elsewhere each month</span></div>'+
+   '<div class="stk stk2">Where the '+fmt(A.lost)+' come from</div><div class="steq"><div><b>'+fmt(TOTAL)+'</b><span>searches a month for what you offer</span></div><i>×</i><div><b>2.3%</b><span>become '+noun+'s</span></div><i>×</i><div><b>'+Math.round((1-A.sh)*100)+'%</b><span>of AI answers name someone else</span></div><i>=</i><div class="r"><b>'+fmt(A.lost)+'</b><span>'+noun+'s a month</span></div></div>'+
+   stSrc('Searches: Google Ads via DataForSEO'+(A.VL==='state'?', statewide':'')+'. Conversion: Ruler Analytics, 2.3% average. '+(ANS.spend?'Average spend: $'+fmt(ANS.spend)+', what you told us':'Average spend: '+X(D.priceLabel||(D.price&&(D.price.label+' ('+D.price.source+')'))||''))+' <button type="button" class="lnk stspend" data-spend>Change</button>'+(A.vis>1?', × '+fmt1(A.vis)+' visits a year'+(ANS.visits?' (what you told us)':''):'')+'. $'+fmt(A.PR)+' a month ÷ $'+fmt(A.val)+', rounded up. If AI isn\'t naming you by day 90, billing stops and we keep working.'))}
+ if(price==null&&A.local)ch4+=stSec('st-worth','Will it pay for itself?','About '+fmt(A.lost)+' '+noun+'s a month go to someone else when AI answers. <em>How many cover the plan depends on what one is worth to you.</em>',
+  '<div class="steq"><div><b>'+fmt(TOTAL)+'</b><span>searches a month for what you offer</span></div><div><b>2.3%</b><span>become '+noun+'s</span></div><div><b>'+Math.round((1-A.sh)*100)+'%</b><span>of AI answers name someone else</span></div><div class="r"><b>'+fmt(A.lost)+'</b><span>'+noun+'s a month</span></div></div>'+
+  '<p class="stask">There is no published average spend for a '+X(svc)+', so we don\'t guess one. <button type="button" class="btn2" data-spend>Set your average spend →</button></p>'+
+  stSrc('Searches: Google Ads via DataForSEO. Conversion: Ruler Analytics, 2.3% average.'));
+ const svcs=(B.svc||'')+' '+(B.full||''),cs=CARDS.find(c=>c.k.test(svcs));
+ if(cs){const ci=CARDS.indexOf(cs),v=cs.real?[cs.v[0],cs.v[cs.v.length-1]]:[cs.a,cs.b];
+  ch4+=stSec('st-proof','A business like yours','A '+X(cs.typ.toLowerCase())+' practice in '+X(cs.loc)+' went from '+fmt(v[0])+' to '+fmt(v[1])+' visits a month. <em>AI score '+cs.ai[0]+' → '+cs.ai[1]+'.</em>',
+   stLine(cseries(cs,ci),v)+stSrc(cs.real?'Monthly visits from search and AI, from the client\'s own analytics.':'Illustrative path between the real start and end figures.'))}
+ const P=planPrice(),PHtml='<div class="stph">'+PHS.map(p=>'<div><span>'+p[0]+'</span><b>'+p[1]+'</b><p>'+p[2]+'</p></div>').join('')+'</div>';
+ ch4+=stSec('st-plan','The plan','One team does all 11 checks for $'+fmt(P)+' a month. <em>In AI answers by day 90, or billing stops.</em>',
+  '<div class="stoffer"><div class="sto-p"><s data-was hidden>$'+fmt(BASE)+'</s><b data-price>$'+fmt(P)+'</b><small>/mo</small><div class="aft" data-after hidden></div><div class="cdn" hidden></div></div>'+
+  '<ul><li><b>Guaranteed.</b> In AI answers by day 90, or we stop billing and keep working.</li><li><b>Area exclusivity.</b> One business like yours per area.</li>'+(promo&&promo.program==='ff'?'':'<li><b>Grandfathered.</b> Keep this price as long as you stay.</li>')+'<li><b>Month to month.</b> Cancel anytime.</li></ul>'+
+  '<div class="ffb" data-ff hidden>'+FFTERMS+'</div><div class="sto-a"><button type="button" class="btn2" data-ckx="open">Get started →</button>'+promoBox()+'</div></div>'+PHtml+
+  '<div class="stnext"><div><i>1</i><b>Start</b><span>Pick Get started. Month to month.</span></div><div><i>2</i><b>Kickoff call</b><span>Within 2 business days.</span></div><div><i>3</i><b>Your Blueprint</b><span>The record AI reads, built and approved by you in month 1.</span></div></div>'+
+  stSrc('Every item waits for your approval. Multiple locations? Ask about pricing.'));
+ const notes=NOTES.length?'<details class="stnotes"><summary>How we measured</summary><ul>'+NOTES.map(n=>'<li>'+X(n)+'</li>').join('')+'</ul></details>':'';
+
+ STAGE.innerHTML='<div class="story">'+nav+'<main class="stm">'+cover+stChap('st-answer',1,'What AI says about you')+ch1+(ch2?stChap('st-score',2,'The scoreboard')+ch2:'')+ch3+stChap('st-prize',4,'The prize and the path')+ch4+notes+
+  '<footer class="stft">'+LOGO+'<span>Local AI Registry · audit.localairegistry.com</span></footer></main></div>'+ckHTML();
+ stWire()}
+function stLine(v,ends){const n=v.length-1,mx=Math.max(...v)*1.12,mn=0,W=600,Hh=200,px=i=>i/n*W,py=x=>Hh-(x-mn)/(mx-mn)*Hh;
+ const pts=v.map((x,i)=>px(i).toFixed(1)+','+py(x).toFixed(1)).join(' ');
+ return '<div class="stcase"><svg viewBox="0 0 '+W+' '+(Hh+4)+'" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,'+Hh+' '+pts+' '+W+','+Hh+'" fill="rgba(31,79,224,.10)"/><polyline points="'+pts+'" fill="none" stroke="#1F4FE0" stroke-width="3" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><div class="stcl"><span>Before: '+fmt(ends[0])+' a month</span><span>After: '+fmt(ends[1])+' a month</span></div></div>'}
+STAGE.addEventListener('click',e=>{const b=e.target.closest('[data-spend]');if(!b||cur!=='story')return;
+ const v=prompt('Average spend per '+qnoun()+' visit, in dollars:',price!=null?String(Math.round(price)):'');if(v==null)return;const n=Math.round(+String(v).replace(/[^0-9.]/g,''));
+ if(!(n>0))return;ANS.spend=n;ansSave();applyAns();render();requestAnimationFrame(()=>stTo('st-worth'))});
+function stWire(){const links=[...STAGE.querySelectorAll('.stnav [data-st]')];if(!links.length)return;
+ const ids=STC.map(c=>c[0]),secs=ids.map(id=>document.getElementById(id)).filter(Boolean);
+ const on=()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)k=i});let hit=null;links.forEach(a=>{const o=a.dataset.st===(secs[k]&&secs[k].id);a.classList.toggle('on',o);if(o)hit=a});
+  const bar=hit&&hit.parentElement;if(bar&&bar.scrollWidth>bar.clientWidth&&on.k!==k){on.k=k;bar.scrollTo({left:hit.offsetLeft-(bar.clientWidth-hit.offsetWidth)/2,behavior:'smooth'})}};
+ if(stWire.f)removeEventListener('scroll',stWire.f);stWire.f=on;addEventListener('scroll',on,{passive:true});on();
+ links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();stTo(a.dataset.st)}))}
+function stTo(id){const el=document.getElementById(id);if(!el)return;const y=el.getBoundingClientRect().top+scrollY-(MOB()?64:80);scrollTo({top:Math.max(0,y),behavior:'smooth'})}
+function render(){STAGE.onclick=null;if(cur!=='scan')clearInterval(scanTimer);const mo=cur==='find'||cur==='scan';document.body.classList.toggle('mapon',mo);mapPause(!mo);if(mo)mapEnsure();document.body.classList.toggle('storymode',cur==='story');({find:vFind,scan:vScan,story:vStory})[cur]();if(cur==='scan')mapFocus();if(cur==='story'){ckWire();promoWire()}
  STAGE.querySelectorAll('.chap button').forEach(b=>b.disabled=!D);
  chipify(STAGE);
  dock();
  if(!MOB())STAGE.querySelectorAll('.tblw,.fwrap').forEach(t=>{const f=()=>t.classList.toggle('more',t.scrollHeight>t.clientHeight+4&&t.scrollTop+t.clientHeight<t.scrollHeight-4);f();t.addEventListener('scroll',f,{passive:true})});
  const ch=STAGE.querySelector('.chap'),on=ch&&ch.querySelector('.on');if(on&&ch.scrollWidth>ch.clientWidth)ch.scrollLeft=on.offsetLeft-(ch.clientWidth-on.offsetWidth)/2}
 /* phones (in person): the bottom bar, swiping between screens, and keeping the screen awake while presenting */
-function dock(){let d=document.getElementById('dock');const on=MOB()&&D&&cur!=='find'&&cur!=='scan';document.body.classList.toggle('docked',on);
+function dock(){let d=document.getElementById('dock');const on=MOB()&&D&&cur!=='find'&&cur!=='scan'&&cur!=='story';document.body.classList.toggle('docked',on);
  if(!on){if(d)d.remove();return}if(!d){d=document.createElement('nav');d.id='dock';d.setAttribute('aria-label','Step through the audit');document.body.appendChild(d)}
  const i=CH.findIndex(c=>c[0]===cur),n=STEPS[cur]||1,last=i===CH.length-1&&step===n-1;
  d.innerHTML='<button type="button" class="dk-b" data-nav="prev" aria-label="Back"'+(i<=1&&step===0?' disabled':'')+'>←</button><div class="dk-m"><b>'+CH[i][1]+'</b><span>'+(n>1?'<span class="dk-d">'+Array.from({length:n},(_,k)=>'<i class="'+(k===step?'on':'')+'"></i>').join('')+'</span>Step '+(step+1)+' of '+n:'Chapter '+i+' of '+(CH.length-1))+'</span></div>'+(last?'<span class="dk-sp" aria-hidden="true"></span>':'<button type="button" class="dk-n" data-nav="next">'+(step<n-1?'Next step':'Next')+' <span class="chv" aria-hidden="true">›</span></button>')}
@@ -2548,13 +2774,13 @@ STAGE.addEventListener('click',e=>{const b=e.target.closest('[data-cmpa]');if(!b
 document.addEventListener('click',e=>{const b=e.target.closest('#dock [data-nav]');if(!b||b.disabled)return;b.dataset.nav==='next'?next():prev()});
 (()=>{let x0=null,y0=0,t0=0;const NO='.chap,.tblw,.tiles,input,textarea,select,.rng,.gpx,.ckx,.qmap,.qcard,.pop,.hub,svg.hubsvg,[data-noswipe]';
  const sideScroll=el=>{for(;el&&el!==document.body;el=el.parentElement){if(el.scrollWidth>el.clientWidth+4&&/(auto|scroll)/.test(getComputedStyle(el).overflowX))return true}return false};
- addEventListener('touchstart',e=>{x0=null;if(!MOB()||!D||cur==='find'||cur==='scan'||e.touches.length>1)return;const t=e.target;if(t.closest&&(t.closest(NO)||sideScroll(t)))return;if(document.querySelector('.ckx:not([hidden]),.gpx'))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+ addEventListener('touchstart',e=>{x0=null;if(!MOB()||!D||cur==='find'||cur==='scan'||cur==='story'||e.touches.length>1)return;const t=e.target;if(t.closest&&(t.closest(NO)||sideScroll(t)))return;if(document.querySelector('.ckx:not([hidden]),.gpx'))return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
  addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Date.now()-t0>700||Math.abs(dx)<70||Math.abs(dy)>Math.abs(dx)*.6)return;dx<0?next():prev()},{passive:true})})();
 (()=>{let lock=null;const ask=()=>{if(!MOB()||lock||!('wakeLock' in navigator)||document.visibilityState!=='visible')return;navigator.wakeLock.request('screen').then(l=>{lock=l;l.addEventListener('release',()=>{lock=null})}).catch(()=>{})};
  addEventListener('pointerdown',ask,{passive:true});document.addEventListener('visibilitychange',ask)})();
 /* ---------- INTRO: a short story that opens a saved audit link (?audit=) the first time it's opened in a browser ----------
    Scenes: ready (name, its top real search, the assistants checked, the date), score and rivals, what AI tells customers,
-   the 11 checks, the plan (same win-back math as the Summary), getting around, then See your results / See the summary first.
+   the 11 checks, the plan (the same win-back math as the story), then See your audit.
    Built only from this audit's own data; a scene without its data is left out. Reps signed in with a team key never get it.
    Once per audit per browser (lair-intro:<audit>); ?intro=1 forces it on any audit or demo, for checking. */
 function introDate(j){const raw=j&&(j.finished||j.finished_at||j.completed_at||j.updated_at||j.created_at);let d=raw?new Date(raw):null;
@@ -2602,12 +2828,8 @@ function introScenes(A,ph){const S=[],nn=c=>one(String(c))?A.noun:A.noun+'s',lis
   '<div class="lviz rise" style="animation-delay:.3s">'+(win?'<div class="lfig">'+Array.from({length:sh},(_,i)=>'<i class="'+(i<A.be?'b':'c')+'" style="animation-delay:'+(.5+i*.12)+'s"></i>').join('')+(A.lost>sh?'<em>+'+(A.lost-sh)+'</em>':'')+'</div><div class="llg"><span><i class="b"></i>'+A.be+' cover your plan</span>'+(A.lost>A.be?'<span><i class="c"></i>'+(A.lost-A.be)+' more on top</span>':'')+'</div><div class="lfine">If they come back '+X(String(A.svl).toLowerCase())+', at $'+fmt(A.price)+' a visit.</div>':
    '<ol class="lfx">'+A.first.map((f,i)=>'<li style="animation-delay:'+(.4+i*.2)+'s"><b>'+(i+1)+'</b>'+X(f)+'</li>').join('')+'</ol>')+'</div></div>'});
  parts.forEach((f,i)=>S.push(()=>f((i+1)+' of '+parts.length)));
- S.push(()=>'<div class="lk rise">Getting around</div>'+(ph?
-  '<h2 class="lh rise" style="animation-delay:.08s">Swipe to move <em>through each page.</em></h2><div class="lswp rise" style="animation-delay:.25s"><div class="pg"></div><div class="pg"></div><span class="fin"></span></div><div class="ldock rise" style="animation-delay:.4s"><span>‹ Back</span><span>Score · 1 of 2</span><b>Next ›</b></div><p class="ls rise" style="animation-delay:.55s">Or tap Next at the bottom. The bar shows where you are.</p>':
-  '<h2 class="lh rise" style="animation-delay:.08s">Use the arrow keys, <em>or click Next.</em></h2><div class="lnav rise" style="animation-delay:.25s"><div class="lkeys"><span class="key">←</span><span class="key r">→</span><span>to step through</span></div><span class="lnb">Next ›</span></div>'+
-  '<div class="lchap rise" style="animation-delay:.4s">'+CH.slice(2).map((c,i)=>'<span style="animation-delay:'+(.6+i*.45)+'s">'+c[1]+'</span>').join('')+'</div><p class="ls rise" style="animation-delay:.55s">Jump to any part from the bar at the top. Number keys 1 to 9 work too.</p>'));
  S.push(()=>'<div class="lk rise">Your results</div><h2 class="lh rise" style="animation-delay:.08s">Go through them step by step, <em>or see the one-page summary first.</em></h2>'+
-  '<div class="lgo rise" style="animation-delay:.3s"><button type="button" class="p" data-lgo="score">See your results →</button><button type="button" class="g" data-lgo="sum">See the summary first</button></div>'+
+  '<div class="lgo rise" style="animation-delay:.3s"><button type="button" class="p" data-lgo="story">See your audit →</button></div>'+
   '<div class="lsv rise" style="animation-delay:.45s"><i></i>Your audit stays at this link, so you can come back to it or share it.</div>');
  return S}
 function introOpen(j){if(document.querySelector('.lintro'))return;const ph=MOB(),A=introData(j),SC=introScenes(A,ph),n=SC.length;
@@ -2621,7 +2843,7 @@ function introOpen(j){if(document.querySelector('.lintro'))return;const ph=MOB()
   const last=i===n-1;w.querySelector('.ltap').hidden=last;nx.hidden=last;bk.style.visibility=i?'visible':'hidden';ct.textContent=(i+1)+' of '+n;
   if(last){const b=sc.querySelector('[data-lgo]');b&&b.focus({preventScroll:true})}else nx.focus({preventScroll:true})};
  const close=to=>{document.removeEventListener('keydown',key,true);w.classList.add('out');setTimeout(()=>w.remove(),250);document.documentElement.classList.remove('lion');
-  if(to==='score')go('score');else if(to==='sum')go('prop',0);else if(prevF&&document.contains(prevF))prevF.focus()};
+  if(to)go(to);else if(prevF&&document.contains(prevF))prevF.focus()};
  const key=e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();e.stopPropagation();show(i+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();e.stopPropagation();show(i-1)}else if(e.key==='Escape'){e.stopPropagation();close()}else if(/^[0-9]$/.test(e.key))e.stopPropagation()};
  document.addEventListener('keydown',key,true);
  let x0=null,moved=false;

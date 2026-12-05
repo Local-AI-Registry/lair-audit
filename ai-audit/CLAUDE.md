@@ -1,13 +1,10 @@
 # ai-audit: the one-link AI visibility audit
 
 Live at https://audit.localairegistry.com/ai-audit/ (search box loads any business in it).
-This is the sales-call version: a light, 16:9 screen-share flow for walking a prospect through the audit on a call:
-Find → Scan → Score (3 steps: score, leaderboard, What it's worth) → Ask AI (2 steps) → 11 checks (What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (4 steps: overview, Will it pay?, Compare, First 12 months) → Proposal (2 steps: the executive summary, then the proposal).
-Value comes before cost, as in the first version: what you could make, where it goes now, then the price and how many new customers cover it.
-The old Rivals and Worth it? chapters are folded in: "Heating up" is a tag on the Score leaderboard (`momStats()`), and Will it pay? is Plan step 2,
-with "Pays for itself at N new customers a month" under the price on the overview (`beLine()`, with a "See the math" link).
-← → keys step through everything; 1 to 9 jump to a chapter; `?b=<slug>#<chapter>` links straight in (chapter ids: score, ask, checks, why, plan, prop).
-Old links still work (`HALIAS`): `#value` opens What it's worth, `#worth` opens Will it pay?, `#rival` opens the leaderboard.
+This is the audit people get: Find → Scan → the story, one scrolling page (`vStory()`) told like the USDP and AMP proposals.
+Reps screen-share the same page on calls; phones, tablets and laptops all get the same story, with a sticky chapter bar to jump around.
+Four chapters: what AI says about you, the scoreboard, what holds you back, the prize and the path (then the plan and Get started).
+Old chapter links still work (`LEG`): `#score`, `#ask`, `#checks`, `#why`, `#plan`, `#worth`, `#value`, `#prop` open the story at that section.
 The older dark version stays at https://audit.localairegistry.com/ai-audit/classic.html. `v2/index.html` only forwards to the main page.
 
 `index.html`, `classic.html`, `map-bg.html`, `map-light.html`, `three.min.js`, `fix-ill.json` and `sets/` here are BUILT files. Never hand-edit them.
@@ -28,10 +25,10 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - `lightmap.py`: makes `../map-light.html`, the same map recolored to the white brand. The main page shows it behind
   the home screen and the scan (real streets and roaming people), and falls back to a drawn map if it can't load.
 - `quiktox-audit.html`, `qx6.py`, `extract.json`, `art.json`, `vouch.json`, `hud_ev.json`, `hud_fix.json`, `logos.json`: shared content (Quiktox demo data, news, references, illustrations, logos).
-- `tests/`: Playwright checks, run from `_build`. Main page: `tests/serve.sh node tests/v2.js <slug> [<slug> ...]`
-  (every chapter, errors and overflow), `tests/v2r.js` (window sizes and phones) and `tests/fallback.js` (every business with no
-  answers, all answers and a friends-and-family code: no NaN, $0 or empty headline on What it's worth, Will it pay?, Plan and Proposal, nothing
-  spilling out of a card; lair-api is mocked). Classic page: `tests/serve.sh node tests/audt.js` and the others.
+- `tests/`: Playwright checks, run from `_build`. Main page: `tests/serve.sh node tests/story.js [<slug> ...]` (every demo
+  business with no answers, all answers and a friends-and-family code, on a laptop, a tablet and a phone: no script errors, no NaN,
+  null, $0 or lone dash, no sideways scroll, every chapter there, old chapter links open the story, Get started opens checkout),
+  plus `intro.js`, `saved.js`, `notscored.js`, `v2map.js` (map and checkout) and `shell.js`. Classic page: `tests/audt.js` and the others.
 
 ## Speed (first load)
 - Each demo business's data is its own file, `sets/<slug>.json`, fetched when that demo opens (`loadSet()`); the page keeps only
@@ -42,105 +39,55 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - sales.py strips comments and indentation from the styles and the main script. Fonts are self-hosted (no Google Fonts, also
   in `map-light.html`, which reuses the page's cached font files). The map loads only after the page has finished loading.
 
-## Main page notes
-- Plan has 4 steps: the overview, Will it pay? (`vWorth()`), the full agency comparison (`extract.json` "cmp") and the month-by-month plan
-  (`extract.json` "plan"). In the 11 checks, "What we found" shows each check's chart and findings table (`found` in biz JSON).
-- Checkout (Get started, or the proposal's payment link): step 1 takes name, email, phone and a promo code (checked by
-  `/billing/promo`), then `/billing/subscribe` creates the subscription and step 2 shows Stripe's Payment Element inside
-  the popup (Stripe.js from js.stripe.com; card numbers never touch our servers). Prices and codes live in Stripe.
-  Next never opens checkout. Reps (team key) also get "Send follow-ups" on the proposal, which calls `/leads`.
-- Tests: `tests/v2map.js` checks the live map and the checkout. Set `MAPLIBRE_DIST` to a local maplibre-gl/dist/ folder
-  to test the live map where map tiles are blocked.
-- Look: matches the new website (/home/drafts/home-2/): self-hosted fonts from home/assets/fonts, regular-weight Hanken headlines in grey then ink, Bricolage eyebrows, blue pill buttons (a trailing arrow becomes a chevron chip via chipify()), hairline cards on white. It lives in the "2026 site look" block at the end of the stylesheet.
-- Phones and tablets (in person): a bottom bar (`dock()`: Back, chapter and step, Next) replaces the top buttons; swipe left or
-  right anywhere outside tables, sliders and side-scrolling rows moves a step; the screen stays awake (Wake Lock) once
-  touched; Add to Home Screen opens it full screen. Why us shows the case studies as a swipeable row with a counter. On small
-  phones the agency comparison has a Basic / Intermediate / Advanced picker, and each 12-month row puts its months on a
-  full-width line. The test scripts click `#dock [data-nav="next"]` on phones.
-- Status names and colors are the same on every screen: Passed (green), Needs work (amber), Failed (red), in that order.
-  A check lair-api couldn't score has no status (`st` null or empty, e.g. Web management when the speed test times out twice): it reads
-  "Not scored" (grey, `stName()` returns 'u'), is counted on its own ("N not scored" beside the totals, only when N > 0), and is never
-  listed as something to fix. Test: `tests/serve.sh node tests/notscored.js` (lair-api mocked).
-- Why us: only the plastic surgery (New York) chart has real monthly data. The other cards have real start and end visits;
-  the months between are a seeded path with its own shape per card (`shape` in `CARDS`, `cseries()`; flat year with a
-  seasonal ripple, a lag, a climb with small pullbacks), drawn as a smooth line (`spath()`), labeled
-  "Illustrative path; real start and end" until their monthly visits are added to `CARDS` in `sales.tpl.html`.
-- 11 checks: the flywheel in blue first (What we do: the Blueprint slide), then Your results, where each check turns red, amber or
-  green (status, finding, one "you vs. competitors" measure). Switching tabs animates each node from one color to the other (`WMODE`, `.fw.flip`).
-  Phones get the same wheel sized for the screen (`.fwm`: numbered nodes around the Blueprint, no outer labels) with the check names in a
-  2-column list under it; both animate on the switch.
-  When no competitor does better on the measure, its label adds "nobody nearby does better yet".
-- Blueprint slide (11 checks, What we do): each check shows its "how we fix it" drawing from the classic page
-  (`hud_fix.json`), written by sales.py to `../fix-ill.json` with "record" renamed Blueprint ("Your Blueprint™", same as the
-  team's LAIR-11-checks-animations files), loaded only when the slide opens, and replayed every 7 seconds while on screen.
-- Assurances follow the business type (`trustMed()`): medical practices
-  show $750K insured / HIPAA BAA / US-based team; everyone else (dispensaries, shops, vets, unknown types, and the first screen before a business is picked) shows Guaranteed
-  by day 90 / Month to month / US-based team, the Why us panel reads "Easy to say yes to", the plan and proposal cards drop
-  the badge row (their list already says it), and Why us is titled "Our clients' results" (all case studies are medical).
-- Proposal: the rep's send button reads "Email or text this proposal" (it calls `/leads`), so nothing says "rep only" on screen.
-- Area exclusivity is described without a set distance ("one business like yours per area").
-
-## Summary (`vSum()`, executive summary)
-Step 1 of the Proposal (`#prop` opens it; Next goes to the proposal itself). Three beats, read left to right, from the audit's own data:
-- 01 Where you are: the AI score on a half gauge with the area average and top rival marked (`sumGauge()`), up to 3 "Already ahead on"
-  chips (measures where they beat every rival, then passed checks: `sumAhead()`), and a rival that is heating up.
-- 02 What it would take: "Win back N of the M and it pays for itself." M = new customers a month AI sends elsewhere (searches a month
-  × 2.3% × the share AI gives someone else), drawn as figures; N = new customers a month that cover the plan, in blue. Under it one line
-  of math: N × first-year value of one customer (average spend × visits a year) = what covers the plan. A switch picks how often they
-  come back (`vopt()`: once, 2 to 3, 4 to 6 times a year; dispensaries a few times a year, monthly, every week or two; the middle one
-  until the owner answers); tapping saves it as their answer, as on Will it pay?.
-  When N is more than M the headline says so plainly. No lifetime value (no sourced retention figure). No local search numbers: the
-  headline is just "It pays for itself at N a month". No average spend: a link to What it's worth.
-- 03 What we fix first (`sumFixes()`): the top 4 checks not passed, Failed before Needs work, then the biggest gap to the best rival
-  (`ckGap()`), then `SPRIO` as a tie-break; each shows its "you vs. best nearby" measure. Tapping one opens it in the 11 checks' Your results.
+## The story (`vStory()`)
+Every section's headline is the finding itself, one sentence with a real number; one picture each; the source under it. Built only
+from the audit's own data: a section without its data is left out, never shown with dashes.
+- Cover: who it's for, the date, the headline (who AI names for their category in their town, and how often it named them), then
+  three numbers (AI score, AI answers that name you, searches a month).
+- 1 What AI says: their biggest search as a chat: the places AI recommended, and them marked "Not named" when left out. When every top
+  search already names them: that search, assistant by assistant.
+- 2 Scoreboard: AI answers per business as bars ("Heating up" tag from the momentum file), the AI score against the area average and
+  top rival; then the searches that matter (search, searches a month, who AI names), with where the volumes were counted.
+- 3 What holds you back: "You pass N of 11" ("N not scored" when any), the 3 checks furthest behind (Failed first), each with one
+  "you vs. rivals" measure and its finding, then all 11 as colored chips. Lower-is-better measures (load time, spam score) are skipped.
+- 4 The prize and the path, told in patients, not big dollar totals: "N new patients a month covers the plan; AI sends about M a month
+  elsewhere" (dots), then where the M come from (searches × 2.3% × share AI gives someone else). When N is more than M it says so
+  plainly (and, for a business already winning, that the plan protects the lead). No cited price: the M only, and "Set your average
+  spend". "Change" next to the price lets a rep type the owner's real spend (saved as their answer). Then a matched case study
+  (`CARDS`, own line chart), the plan ($5,000 or the promo price, the 4 promises, Get started, Have a code?), the 5 phases, next steps,
+  and "How we measured" (the audit's notes).
+- Checkout (Get started, top bar or plan): step 1 takes name, email, phone and a promo code (`/billing/promo`), then
+  `/billing/subscribe` and Stripe's Payment Element in the popup. Prices and codes live in Stripe.
+- Status names and colors are the same everywhere: Passed (green), Needs work (amber), Failed (red), Not scored (grey, `stName()` 'u',
+  never listed as a gap). Test: `tests/notscored.js`.
+- Why us case studies: only the plastic surgery (New York) chart has real monthly data; the others have real start and end visits and
+  a seeded path between (`cseries()`), labeled "Illustrative path between the real start and end figures".
+- Assurances follow the business type (`trustMed()`). Area exclusivity is described without a set distance.
+- The old step-by-step screens (`vScore`, `vAsk`, `vChecks`, `vWhy`, `vPlan`, `vProp`, `vSum`) are no longer reachable.
 
 ## Intro story (`introOpen()`)
 A short story that plays the first time a saved audit link (`?audit=<id>`) is opened in a browser (`lair-intro:<audit>` in
 localStorage), before the audit itself. Never for reps signed in with a team key, never on demo links (`?b=`); `?intro=1` forces it on
-any audit or demo, for checking. "Watch the intro" in the Summary's heading replays it.
+any audit or demo, for checking. "Watch the intro" on the story's cover replays it.
 - Scenes, each built only from the audit's own data (a scene without its data is left out): ready (the name, its highest-volume real
   search, the AI assistants this audit actually read, the date it was finished), score and rivals (gauge, AI answers per business, a
   rival heating up), what AI tells customers (searches × assistants grid, searches where nobody named them), the 11 checks (the wheel,
-  passed / need work / failed), the plan (the Summary's win-back math, or the first fixes when it doesn't cover the plan), getting
-  around (arrow keys on laptops, swipe and the bottom bar on phones), then See your results (Score) / See the summary first.
+  passed / need work / failed), the plan (the win-back math, or the first fixes when it doesn't cover the plan),
+  then See your audit (opens the story).
 - Each scene waits for the viewer: Next (a gentle pulse after 3 seconds), Back, a tap on the right / left, a swipe or the arrow keys
-  move between scenes; the bar at the top and "n of 7" show where they are. Skip intro or Esc closes.
+  move between scenes; the bar at the top and "n of 6" show where they are. Skip intro or Esc closes.
   Laptops get a 16:10 card over the dimmed audit; phones (`MOB()`) get it full screen, text on top and the picture filling the rest.
 - Test: `tests/serve.sh node tests/intro.js [<slug> ...]` (lair-api mocked): opens once, not for reps or demos, nothing spills, buttons land right.
 
 ## One count of "AI answers that name you"
 `aiTally()`: AI assistants only (not the Google search column) on everyday searches (not searches for the business's own name).
-Score, Ask AI, Will it pay? and the Proposal all use it, and the money math uses it as the share AI gives you. Ask AI's result column
+The story's cover, scoreboard and prize all use it, and the money math uses it as the share AI gives you. Ask AI's result column
 counts AI answers only; its Google column (top 20 on Google search) is shown for reference, with a line saying so.
 
-## Heating up (Score leaderboard)
-A rival gets a "Heating up" tag on the leaderboard when `mom_<slug>.json` (see `biz/MOM_SPEC.md`) labels it hot: more new sites
-linking to it in the last 6 months than is usual nearby. Without a momentum file there is no tag.
-
-## What it's worth (Score step 3, `valueBody()`)
-The original calculator, before any price: searches a month for what they offer × 2.3% become customers (Ruler Analytics) × average
-spend = what you could make, then where it goes now (the share AI gives someone else) and yours now (the share AI gives them; "Nothing
-yet" at 0%), with a slider for the average spend. Searches are counted across the trade area (lair-api `vol_loc`: the business's town
-plus the nearby towns its competitors are in), and the towns are listed. No local numbers (none, or only nationwide): what one new
-customer is worth instead, never a guess.
-
-## Will it pay? (Plan step 2, `vWorth()`)
-Gain first: what AI sends elsewhere (searches a month × 2.3% × average spend × the share AI gives someone else), with the math and any
-left-out searches written out. Then "Will it pay?": new customers a month to cover the plan, one row each for coming back once,
-2 to 3 and 4 to 6 times a year (dispensaries: a few times a year, about monthly, every week or two: `vopt()`, matching the
-scan question; tapping a row saves it as their answer), what share of the customers going elsewhere that is, a
-profit line when they give their margin (tap to add it), and the worst case (billing stops at day 90, so the most at risk is the first 3
-months). A matched case study and the guarantee sit underneath. Every number has a fallback: no return visits = all rows plus "Tap the
-one that fits you" and a range in the headline; no local search numbers = what one customer is worth; no average spend = the slider.
-The Plan and Proposal show "What AI sends elsewhere" / "Pays for itself at", not "full potential" (mostly revenue they already have).
-
 ## Price anchor and promo codes
-- Plan overview anchor (`planAnchor()`): what they spend on marketing now (their answer) → what a top Google spot near them would cost as
-  ads (`ad_value` in the momentum file; not for high-risk categories) → the 9 vendors it replaces. A marketing lead gets the 9 vendors.
-- Promo codes: "Have a code?" on Plan and Proposal, the checkout's own field, or `?promo=CODE` in the link (the proposal's copied link
-  carries the applied code). lair-api checks it against Stripe (`/billing/promo` returns `duration`, `duration_in_months`, `program`).
+- Promo codes: "Have a code?" on the plan, the checkout's own field, or `?promo=CODE` in the link . lair-api checks it against Stripe (`/billing/promo` returns `duration`, `duration_in_months`, `program`).
   A code that lasts a few months shows "for your first 90 days, then $5,000/mo"; a friends-and-family code (`program` "ff") also shows
-  the referral terms (refer 3 paying clients in the first 90 days and keep the price for life). Will it pay? uses the promo price.
+  the referral terms (refer 3 paying clients in the first 90 days and keep the price for life). The prize uses the promo price.
   The code is remembered per audit in the browser (`lair-promo:<audit>`).
 
 ## Live scans (lair-api)
@@ -183,7 +130,6 @@ and `a/<id>/card.png` (1200x630, drawn by `_build/share/card.js` with the site's
   `LAIR_TEAM_KEY` repository secret) for audits finished in the last 14 days and runs `_build/share.py --new` for those without a page,
   then commits and publishes. Actions tab > "Share links for new audits" > Run workflow runs it right away.
 - By hand (a different name, an older audit): `python3 ai-audit/_build/share.py <audit id> [--name "Exact Name"]` from the repo root.
-- The proposal's "Copy link to this proposal" copies the `/a/<id>/` link once its card exists, otherwise the `?audit=` link.
 
 ## Questions during the scan (rep only)
 - With a team key, the Scan screen asks the owner up to 11 optional questions (`QDEF` in `sales.tpl.html`): who's joining
@@ -205,21 +151,10 @@ and `a/<id>/card.png` (1200x630, drawn by `_build/share/card.js` with the site's
   Dispensaries and shops get "a typical order" and "how often a regular comes back". Unknown types get generic choices.
 - Answers are saved in the browser and, for live audits, with the audit (`PUT /audits/<id>/answers`; `GET /audits/<id>`
   returns `answers`). They change later pages and are always tagged "From you": spend replaces the cited price, visits pick
-  the break-even row on Will it pay?, margin adds the profit line, services move those searches to the top of Ask AI, the rival
+  how many new customers cover the plan, margin adds the profit line, services move those searches to the top of Ask AI, the rival
   is tagged on the leaderboard and on "Who shows up when it isn't you",
   marketing spend becomes the plan's price anchor; new customers, where they find you and marketing spend show as "What you
   told us" on the proposal, and the goal leads its "What we'll do" card (skipped: a focus picked from the scan, labeled so).
-- Will it pay?, with no usable search numbers (none for the area, or only nationwide): instead of dashes, the card shows
-  what one new customer is worth (spend, times visits a year when answered) and says why there's no monthly figure.
-
-## Customers ask AI
-- Step 1: three summary numbers, then one grid: a row per search, a column per AI assistant, the result on the right.
-- Step 2: "Who takes your spot" (ranked) beside a table of the searches where they're missing: Google's map top 3 and what AI says.
-- Tapping a search (either step) opens "How AI decided" (`flowOpen()`), a five-stage path for that one search, from this
-  audit's own data only: the question and its volume; each assistant (named you / left you out / couldn't be read); what AI
-  reads about you (Google profile, website, directories, news, with each check's status); how you compare with the business
-  AI named instead (or the closest competitor), from the "you vs. competitors" measures, gaps first; who AI recommended and
-  Google's map top 3. "See your 11 checks" goes to the results. Modeled on /ai-flow/ (an illustrative explainer).
 
 ## QA before a call (`tests/qa.py`)
 Catches results that rest on a test that never ran (false negatives) or that contradict their own numbers. Run from `_build`:
