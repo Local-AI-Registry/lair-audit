@@ -37,7 +37,7 @@ body{width:1200px;height:630px;overflow:hidden;font-family:H,Arial,sans-serif;co
 .k{font-size:17px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#8fb0ff}
 h1{margin-top:16px;font-family:N,Georgia,serif;font-weight:500;font-size:${size}px;line-height:1.04;letter-spacing:-.015em;text-wrap:balance}
 h1 i,.s i{color:#b9cbff;font-weight:400}
-.s{margin-top:14px;font-family:N,Georgia,serif;font-size:34px;line-height:1.15}
+.s{margin-top:14px;font-family:N,Georgia,serif;font-size:34px;line-height:1.15;text-wrap:balance}
 .r{margin-top:18px;display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;color:#dfe6ff}.r span{color:#FFC94D;letter-spacing:2px;font-size:22px}.r em{font-style:normal;color:rgba(255,255,255,.25)}
 .ai{display:flex;gap:10px}
 .ai span{font-size:17px;font-weight:600;padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)}
