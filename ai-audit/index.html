@@ -1486,6 +1486,16 @@ let U;if(SHOK[a]){U=new URL('/a/'+encodeURIComponent(a)+'/',location.origin)}els
 if(promo)U.searchParams.set('promo',promo.code);const u=U.toString(),t=(B.full||ME)+': AI Visibility Audit',sp=b.querySelector('span'),done=x=>{sp.textContent=x;setTimeout(()=>{sp.textContent='Share this audit'},1800)};
 if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:t,url:u}).catch(()=>{});return}
 (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>done('Link copied ✓')).catch(()=>{prompt('Copy this link:',u)})});
+if(/[?&]_teaser=1/.test(location.search))window.__teaserData=()=>{const A=stData(),top=A.rows.find(r=>r.c&&r.c.length)||A.rows[0]||null,topAI=!!(top&&top.ai&&top.ai.length);
+const nm=top?(topAI?top.ai:top.c).slice(0,3).map(stName2):[];
+const bars=AIM?WHO.map((n,i)=>({n:i===0?stName2(B.short||B.full||ME):stName2(n),v:AIM[i],me:i===0})).filter(x=>x.v!=null).sort((a,b)=>b.v-a.v):[];
+const SK=/AI monitoring/,ck=CK.map(c=>({s:stName(c.st)})),bad=CK.filter(c=>!SK.test(c.c)&&/^F/.test(c.st||''));let sample=null;
+for(const c of bad){const m=(AUD[c.c]||[]).find(x=>Array.isArray(x.v)&&x.t!=='bool'&&typeof x.v[0]==='number');if(m&&c.i){sample={big:fmtM(m,m.v[0]),lab:String(m.m),p:c.i};break}}
+let ms=0;if(A.ti>0)Object.keys(AUD).forEach(c=>(AUD[c]||[]).forEach(m=>{if(Array.isArray(m.v)&&m.t!=='bool'&&typeof m.v[0]==='number'&&typeof m.v[A.ti]==='number')ms++}));
+return {name:B.full||ME,short:stName2(B.short||B.full||ME),city:B.city||'',town:A.town,svc:A.svc,noun:A.noun,engines:stEngs(A.E),nEng:A.E.length,
+named:AIT?AIT.n:null,asked:AIT?AIT.m:null,nSearch:A.rows.length,top:top?{q:top.q,v:top.v||null,you:top.n>0,names:nm,src:topAI?'ai':'map'}:null,bars:bars.slice(0,6),
+total:A.local&&TOTAL?TOTAL:null,lost:A.lost!=null?Math.round(A.lost):null,val:A.val,rev:A.local&&A.val&&A.lost>0?Math.round(A.lost*A.val):null,
+checks:ck,pass:CK.filter(c=>/^P/.test(c.st||'')).length,nChecks:CK.length,sample,rival:A.ti>0?stName2(WHO[A.ti]):null,measures:ms,date:audDate(AUD_J||null)||null}};
 function stTo(id){const el=document.getElementById(id);if(!el)return;const dd=el.closest('details');if(dd&&!dd.open)dd.open=true;const y=el.getBoundingClientRect().top+scrollY-(MOB()?64:80);scrollTo({top:Math.max(0,y),behavior:'smooth'})}
 function render(){STAGE.onclick=null;if(cur!=='scan')clearInterval(scanTimer);const mo=cur==='find'||cur==='scan';document.body.classList.toggle('mapon',mo);mapPause(!mo);if(mo)mapEnsure();document.body.classList.toggle('storymode',cur==='story');({find:vFind,scan:vScan,story:vStory})[cur]();if(cur==='scan')mapFocus();if(cur==='story'){ckWire();promoWire()}
 STAGE.querySelectorAll('.chap button').forEach(b=>b.disabled=!D);

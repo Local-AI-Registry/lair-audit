@@ -222,6 +222,20 @@ previews over 300KB; the png stays because the share-links workflow checks for i
   at "Find new audits" and no new share pages are made.
 - By hand (a different name, an older audit): `python3 ai-audit/_build/share.py <audit id> [--name "Exact Name"]` from the repo root.
 
+## Teaser: the short preview sent before the intake call (`_build/teaser.py`)
+`python3 ai-audit/_build/teaser.py <audit id> [...]` (from the repo root) writes `t/<id>/index.html` and `t/<id>/card.jpg`:
+https://audit.localairegistry.com/t/<id>/. Use `--json <file> <id>` to build from a saved copy. Commit and push `t/<id>/`.
+- Why a separate page: the full audit page fetches the whole audit and its code holds the method (check names, what fixes each,
+  the plan, the vendor math). The teaser is static HTML with only the facts it shows baked in: no API call, no method in its source.
+- Its facts come from the real page through the opt-in `window.__teaserData` hook in `sales.tpl.html` (only with `?_teaser=1`),
+  read by `_build/teaser/extract.js`, so its numbers always match the full audit. The look is `_build/teaser/tpl.html`.
+- Shows: their AI result and a real answer, who AI names (top 3 rivals with at least 1 mention), the patients and spend going
+  elsewhere, the 11-check score as locked dots plus ONE sample finding, how we differ from a rankings report, and locked cards
+  for what the full audit holds. CTA: book the walkthrough (Calendly, business name prefilled) or text us.
+- Never shows: the names of the checks, what we'd do, the plan, the price, sources or vendors, the search list.
+- Sections drop out when their data is missing. noindex, own link preview card.
+- The full audit page (and `?b=` demos) is still public and shows everything. The teaser only protects what isn't linked.
+
 ## Questions during the scan
 - With a team key, or on any saved audit link (`?audit=`), the Scan screen asks the owner up to 12 optional questions (`QDEF` in `sales.tpl.html`): who's joining
   (owner, marketing lead, clinician, a mix), who they lose customers to, whether that rival works with an agency, services to grow
