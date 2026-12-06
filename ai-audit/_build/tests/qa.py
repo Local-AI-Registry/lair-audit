@@ -3,7 +3,7 @@
 usage (from ai-audit/_build):
   python3 tests/qa.py                      every demo business (../sets/*.json)
   python3 tests/qa.py <slug> ...           some demo businesses
-  python3 tests/qa.py --audit <id> ...     saved audits, fetched from lair-api (/audits/<id> needs no key)
+  python3 tests/qa.py --audit <id> ...     saved audits, fetched from lair-api (needs a team key in LAIR_TEAM_KEY)
   python3 tests/qa.py --file <path> ...    a saved audit's JSON on disk
 
 ERROR = the prospect would see a wrong result (a check scored on a test that didn't run, a status the numbers contradict).
@@ -106,7 +106,7 @@ def qa(d):
 
 def load(arg, kind):
     if kind == 'audit':
-        req = urllib.request.Request(API + '/audits/' + arg, headers={'User-Agent': 'lair-audit-qa'})
+        req = urllib.request.Request(API + '/audits/' + arg, headers={'User-Agent': 'lair-audit-qa', **({'X-Team-Key': os.environ['LAIR_TEAM_KEY']} if os.environ.get('LAIR_TEAM_KEY') else {})})
         j = json.load(urllib.request.urlopen(req, timeout=30))
         if j.get('status') != 'done':
             raise SystemExit('audit %s is %s' % (arg, j.get('status')))
