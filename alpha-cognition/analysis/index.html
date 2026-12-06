@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alpha Cognition · Zunveyl · Full analysis · Local AI Registry</title>
+<meta name="description" content="Zunveyl growth report for Alpha Cognition: formulary strategy, clinician awareness, community neurology expansion and AI automation of prior authorizations.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Zunveyl: the better drug, losing to the default">
+<meta property="og:description" content="A growth report for Alpha Cognition: formulary, neurology, AI answers and PA automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Cormorant:ital,wght@1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Steve and Aneesh writing to a CEO who wants AI in everything. Calm, specific, on their side.
+   IDEA: Zunveyl isn't losing on data. It's losing to defaults: the formulary default, the clinic default, the AI default.
+   COLOUR and TYPE: localairegistry.com system. White ground, Paper panels, Registry Blue, Ink, Coral for one thing at a time.
+   Light mode only (color-scheme: light keeps it readable when the device is in dark mode). */
+:root{--paper:#F4F1EA;--paper2:#ECE6D6;--sand:#E4DCCB;--ink:#0B1A2E;--body:#46526A;--mute:#5a6474;--soft:#8C94A3;--blue:#1F4FE0;--blue2:#163BAF;--blueT:#E7EDFC;--coral:#FF5A3C;--coralT:#FFE9E4;--green:#2F9E6E;--good:#1E8F5A;--greenT:#E6F4EE;--gold:#B8901C;--card:#fff;--line:rgba(11,26,46,.1);--shadow:0 1px 1px rgba(11,26,46,.04),0 8px 28px rgba(11,26,46,.10);--head:"Bricolage Grotesque",system-ui,sans-serif;--text:"Hanken Grotesk",system-ui,sans-serif;--disp:"Cormorant",Georgia,serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--mute);font:17px/1.55 var(--text);overflow-x:clip}
+h1,h2,h3,h4,p{margin:0}
+h1,h2{font-family:var(--text);font-weight:400;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,62px);line-height:1.07}
+h2{font-size:clamp(30px,3.8vw,44px);line-height:1.14}
+h3{font:700 19px/1.3 var(--head);color:var(--ink);letter-spacing:-.01em}
+h4{font:700 15.5px/1.35 var(--head);color:var(--ink)}
+.g{color:var(--soft)}
+a{color:var(--blue)}
+b,strong{color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.t{text-align:center;max-width:780px;margin:0 auto}
+.sub{font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:var(--mute);max-width:36em;margin:18px auto 0;text-wrap:pretty}
+.eye{display:inline-flex;align-items:center;gap:10px;font:700 12px/1.2 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+.eye::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,90,60,.16)}
+.sec{padding:clamp(64px,8vw,112px) 0}
+.rule{border-top:1px solid var(--line)}
+.panel{background:var(--paper);border-radius:28px;margin:0 clamp(8px,1.5vw,20px)}
+.note{font-size:13px;color:var(--soft);margin-top:14px;line-height:1.5}
+.note.c{text-align:center}
+.small{font-size:13px;color:var(--soft);line-height:1.5}
+.closer{font:italic 500 clamp(28px,3.6vw,38px)/1.15 var(--disp);color:var(--ink);text-align:center;margin:44px auto 0;max-width:18em;text-wrap:balance}
+.closer span{color:var(--blue)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.card p{font-size:15.5px;line-height:1.55}
+.card h3{margin-bottom:6px}
+.mt{margin-top:40px}.mt2{margin-top:22px}
+
+/* top */
+.bar{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:9px 12px}
+.bar b{color:#fff;font:700 10px/1 var(--head);letter-spacing:.14em;background:var(--blue);border-radius:6px;padding:4px 7px;margin-right:8px;vertical-align:1px}
+.navw{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;max-width:1100px;margin:0 auto;padding:11px 20px}
+.logo{display:flex;align-items:center;gap:8px;font:700 16px/1 var(--head);color:var(--ink);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.logo svg{width:22px;height:22px}
+.nav nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nav nav a{font:600 12.5px/1 var(--head);text-decoration:none;color:var(--ink);padding:8px 11px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.nav nav a:hover{border-color:var(--blue);color:var(--blue)}
+.nav nav a.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:860px){.nav nav a:not(.hot){display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:clamp(48px,6vw,84px) 0 40px}
+@media(max-width:920px){.hero{grid-template-columns:1fr}}
+.hero .sub{margin-left:0}
+.for{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-size:13.5px;color:var(--ink);margin-bottom:22px;background:#fff}
+.for i{width:24px;height:24px;border-radius:50%;background:var(--blueT);display:grid;place-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:8px}
+.stats div{padding:22px 12px 0;text-align:center}
+.stats b{display:block;font:700 clamp(30px,4vw,42px)/1 var(--head);color:var(--ink);letter-spacing:-.02em}
+.stats b.c{color:var(--coral)}
+.stats span{display:block;font-size:14px;margin-top:8px;line-height:1.4}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* mock window */
+.mock{background:#fff;border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden;text-align:left}
+.mhead{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font:600 12.5px/1 var(--text);color:var(--mute)}
+.mhead .dots{display:flex;gap:5px;margin-right:6px}.mhead .dots i{width:9px;height:9px;border-radius:50%;background:#E3E6EC}
+.mhead .tag{margin-left:auto;white-space:nowrap;font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.mbody{padding:20px}
+.ask{margin-left:auto;max-width:88%;width:max-content;background:var(--blue);color:#fff;border-radius:18px 18px 4px 18px;padding:11px 16px;font-size:15px;line-height:1.45}
+.ans{margin-top:16px;display:flex;gap:12px}
+.ans .sp{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blueT);display:grid;place-items:center}
+.ans p{font-size:15px;color:var(--body);line-height:1.55}
+.ans p b{color:var(--ink)}
+.miss{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px dashed #F1A18F;background:#FFF8F6;border-radius:14px;padding:11px 14px;font-size:14px;color:#B5341A}
+.miss b{color:#B5341A}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 11.5px/1 var(--head);padding:7px 10px;border-radius:9px;white-space:nowrap}
+.chip.bad{background:var(--coralT);color:#C2361A}.chip.ok{background:var(--greenT);color:var(--green)}.chip.mid{background:#F1F2F5;color:var(--mute)}.chip.blue{background:var(--blueT);color:var(--blue)}
+.caret{display:inline-block;width:2px;height:1em;background:var(--ink);vertical-align:-2px;margin-left:2px;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* chart rows (status) */
+.rows{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 20px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .d{font:700 11.5px/1.25 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.row .w{font-size:15px;color:var(--ink);line-height:1.45}
+.row .w small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+@media(max-width:640px){.row{grid-template-columns:1fr auto}.row .d{grid-column:1/-1}}
+.st{font:700 11px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.st.ok{background:var(--greenT);color:var(--green)}.st.mid{background:#F1F2F5;color:var(--mute)}.st.bad{background:var(--coralT);color:#C2361A}.st.blue{background:var(--blueT);color:var(--blue)}
+
+/* chapter head */
+.chap{text-align:center;padding:clamp(70px,9vw,120px) 0 0}
+.chap .num{font:800 13px/1 var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--coral)}
+.chap h2{margin-top:14px}
+.big-n{font:800 clamp(64px,10vw,120px)/0.9 var(--head);color:var(--ink);letter-spacing:-.04em}
+
+/* AI grid */
+.aig{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.aig th,.aig td{padding:12px 12px;border-top:1px solid var(--line);text-align:center;vertical-align:middle}
+.aig thead th{border-top:0;font:700 11.5px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);background:var(--paper)}
+.aig td:first-child,.aig th:first-child{text-align:left}
+.aig td:first-child{color:var(--ink);font-weight:600;max-width:340px}
+.aig td:first-child small{display:block;font-weight:400;color:var(--mute);font-size:12.5px;margin-top:3px}
+.aig tr.dec td{background:#FFFBFA}
+.dot{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font:800 13px/1 var(--head)}
+.dot.y{background:var(--greenT);color:var(--green)}.dot.n{background:var(--coralT);color:#C2361A}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* bars */
+.bars .b{display:grid;grid-template-columns:110px minmax(0,1fr) 76px;gap:10px;align-items:center;font-size:14px;margin:7px 0;color:var(--ink)}
+.bars .tr{height:11px;border-radius:6px;background:#F1F2F5;overflow:hidden}
+.bars .tr i{display:block;height:100%;background:#C8CFDA;border-radius:6px}
+.bars .b.me{color:var(--blue);font-weight:700}.bars .b.me .tr i{background:var(--blue)}
+.bars .n{font:700 13.5px var(--head);text-align:right}
+
+/* sliders / calculators */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+.calc .in{padding:24px;border-right:1px solid var(--line)}
+.calc .out{padding:24px;background:var(--paper)}
+.sl{margin:0 0 16px}
+.sl label{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink);font-weight:600}
+.sl label output{font:700 14px var(--head);color:var(--blue);white-space:nowrap}
+.sl small{display:block;font-size:12.5px;color:var(--soft);margin-top:1px}
+.sl input{width:100%;accent-color:var(--blue);margin:8px 0 0}
+.tag{display:inline-block;font:700 10px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;border-radius:6px;vertical-align:1px;margin-left:6px;background:#FFF4D6;color:#7A5A00}
+.tag.d{background:var(--blueT);color:var(--blue)}
+.kpi{border-top:1px solid var(--line);padding:14px 0}
+.kpi:first-child{border-top:0;padding-top:0}
+.kpi .l{font:700 11.5px/1.2 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.kpi .v{font:800 clamp(30px,4vw,44px)/1.05 var(--head);color:var(--ink);letter-spacing:-.02em;margin-top:4px}
+.kpi .v.bl{color:var(--blue)}.kpi .v.gr{color:var(--good)}
+.kpi .s{font-size:13.5px;color:var(--mute);margin-top:3px}
+.verdict{margin-top:6px;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.5;background:#fff;border:1px solid var(--line);color:var(--ink)}
+
+/* argument card */
+.arg{background:var(--ink);color:#C9D2E3;border-radius:24px;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.arg .pct{font:800 clamp(64px,9vw,104px)/.9 var(--head);color:#fff;letter-spacing:-.04em}
+.arg .pct small{display:block;font:600 13px/1.3 var(--text);color:#9FB0CC;letter-spacing:0;margin-top:10px;max-width:12em}
+.arg h3{color:#fff;font-size:22px}
+.arg p{font-size:16px;line-height:1.6;margin-top:8px}
+.arg b{color:#fff}
+@media(max-width:700px){.arg{grid-template-columns:1fr}}
+.ask-box{margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 16px;font-size:15px;color:#fff}
+.ask-box .k{font:700 11px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--coral);display:block;margin-bottom:6px}
+
+/* cascade */
+.casc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.casc{grid-template-columns:1fr}}
+.cs{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
+.cs b{display:block;font:800 40px/1 var(--head);color:var(--ink);letter-spacing:-.02em}
+.cs b.c{color:var(--coral)}
+.cs span{display:block;font-size:14px;margin-top:8px;line-height:1.45}
+.cs a{font-size:12.5px}
+
+/* payer map */
+.payer{display:grid;grid-template-columns:minmax(0,1.3fr) 110px minmax(0,1.6fr);gap:16px;align-items:start;padding:18px 20px;border-top:1px solid var(--line)}
+.payer:first-child{border-top:0}
+.payer .who h4{margin-bottom:3px}.payer .who p{font-size:13.5px;line-height:1.45}
+.payer .do{font-size:14.5px;color:var(--ink);line-height:1.5}
+.payer .do small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+@media(max-width:760px){.payer{grid-template-columns:1fr}}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}
+.tl .m{border-radius:12px;padding:12px 10px;background:#fff;border:1px solid var(--line);font-size:13px;line-height:1.35;min-height:108px}
+.tl .m b{display:block;font:700 11.5px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.tl .m.hot{background:var(--blue);border-color:var(--blue);color:#DCE5FF}.tl .m.hot b{color:#fff}
+.tl .m.cor{background:var(--coralT);border-color:#F6C3B7;color:#8A2A15}.tl .m.cor b{color:#C2361A}
+@media(max-width:760px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* analogs */
+.an{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.an .h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.an .h b{font:700 17px/1.2 var(--head)}
+.an .h span{font:700 11px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.an p{font-size:14px;line-height:1.5}
+.an .take{margin-top:auto;padding-top:10px;border-top:1px dashed var(--sand);font-size:14px;color:var(--ink)}
+.an .take i{font-style:normal;font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:4px}
+.an.warn .take i{color:var(--coral)}
+
+/* moves */
+.moves{counter-reset:mv}
+.move{display:grid;grid-template-columns:54px minmax(0,1fr) 170px;gap:18px;padding:22px 0;border-top:1px solid var(--line);align-items:start}
+.move:first-child{border-top:0}
+.move .n{font:800 15px/1 var(--head);color:#fff;background:var(--ink);width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+.move h4{font-size:17.5px;margin-bottom:6px}
+.move p{font-size:15px;line-height:1.55}
+.move .ai{margin-top:10px;font-size:13.5px;color:var(--blue);background:var(--blueT);border-radius:10px;padding:8px 11px;display:inline-block}
+.move .ai b{color:var(--blue)}
+.move .amt{text-align:right}
+.move .amt b{display:block;font:800 22px/1.1 var(--head);color:var(--ink)}
+.move .amt span{font-size:12.5px;color:var(--soft)}
+@media(max-width:760px){.move{grid-template-columns:42px minmax(0,1fr)}.move .amt{grid-column:2;text-align:left}}
+
+/* evidence ledger */
+.led{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.led .li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;padding:14px 18px;border-top:1px solid var(--line);align-items:center}
+.led .li:first-child{border-top:0}
+.led .li .y{font:700 13px var(--head);color:var(--soft)}
+.led .li .w{font-size:14.5px;color:var(--ink);line-height:1.4}
+.led .li .w small{display:block;color:var(--mute);font-size:12.5px}
+
+/* tile map */
+.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;max-width:720px;margin:0 auto}
+.tile{aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 12px/1 var(--head);color:var(--ink);background:#F1F2F5;cursor:default;position:relative;transition:transform .15s}
+.tile small{font:600 9.5px/1 var(--text);opacity:.8;margin-top:3px}
+.tile:hover{transform:scale(1.08);z-index:2}
+.tile.w1{background:var(--blue);color:#fff}.tile.w2{background:#7C97EE;color:#fff}.tile.w3{background:#C7D3F8}
+.tile.pr{outline:2px dashed var(--coral);outline-offset:1px}
+@media(max-width:560px){.tile{font-size:9.5px;border-radius:5px}.tile small{display:none}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:16px;font-size:13.5px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:13px;height:13px;border-radius:4px;display:inline-block}
+
+/* data table */
+table.demand{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+table.demand caption{text-align:left;font:700 12px/1.2 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);padding:0 0 10px}
+table.demand th{font:700 11px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-align:left;padding:10px;border-bottom:1px solid var(--line);background:var(--paper)}
+table.demand td{padding:10px;border-bottom:1px solid var(--line);color:var(--ink)}
+table.demand .r{text-align:right;font-variant-numeric:tabular-nums}
+.tbox{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.wv{font:700 11px/1 var(--head);padding:5px 8px;border-radius:7px;white-space:nowrap;letter-spacing:.04em}
+.wv.w1{background:var(--blue);color:#fff}.wv.w2{background:#7C97EE;color:#fff}.wv.w3{background:#C7D3F8;color:var(--ink)}
+
+/* KOL list */
+.kl{display:grid;grid-template-columns:36px minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.1fr);gap:16px;padding:16px 18px;border-top:1px solid var(--line);align-items:start;font-size:14px}
+.kl:first-child{border-top:0}
+.kl .pr{font:800 14px var(--head);color:var(--soft)}
+.kl .nm{font:700 15.5px/1.25 var(--head);color:var(--ink)}
+.kl .rl{color:var(--mute);font-size:13px;margin-top:2px;line-height:1.4}
+.kl .lab{font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+.kl .tx{color:var(--body);line-height:1.45}
+.kl .tx b{color:var(--ink)}
+.badge{display:inline-block;font:700 10px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:6px;margin-top:6px}
+.badge.b1{background:#FFF4D6;color:#7A5A00}.badge.b2{background:var(--blueT);color:var(--blue)}.badge.b3{background:var(--greenT);color:var(--green)}
+@media(max-width:860px){.kl{grid-template-columns:28px minmax(0,1fr)}.kl>div:nth-child(n+3){grid-column:2}}
+
+/* workflow */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.flow{grid-template-columns:1fr}}
+.fs{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;position:relative}
+.fs .k{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.fs .k b{font:800 13px var(--head);color:var(--soft)}
+.fs h4{font-size:15px}
+.fs p{font-size:13.5px;line-height:1.45;margin-top:4px}
+.who-b{font:700 10px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:6px}
+.who-b.bot{background:var(--blueT);color:var(--blue)}.who-b.hum{background:#FFF4D6;color:#7A5A00}
+
+/* agents */
+.agent{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.agent .ic{width:38px;height:38px;border-radius:11px;background:var(--blueT);display:grid;place-items:center;margin-bottom:12px}
+.agent h4{font-size:16px}
+.agent p{font-size:14px;line-height:1.5;margin-top:5px}
+.agent .ex{margin-top:10px;font-size:12.5px;color:var(--soft);border-top:1px dashed var(--sand);padding-top:8px}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+@media(max-width:900px){.plans{grid-template-columns:1fr}}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.plan.on{border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,79,224,.10)}
+.plan .pt{font:700 12px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.plan h3{font-size:21px;margin:8px 0 4px}
+.plan .price{font:800 38px/1 var(--head);color:var(--ink);letter-spacing:-.02em;margin:10px 0 2px}
+.plan .price small{font:600 15px var(--text);color:var(--mute)}
+.plan ul{list-style:none;padding:0;margin:16px 0 0;font-size:14.5px;line-height:1.45}
+.plan li{padding:7px 0 7px 24px;border-top:1px solid var(--line);position:relative;color:var(--body)}
+.plan li::before{content:"";position:absolute;left:3px;top:13px;width:9px;height:5px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
+.plan .pay{margin-top:auto;padding-top:16px}
+.plan .pay div{background:var(--paper);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--ink);margin-top:14px}
+.flag{display:inline-block;font:700 10.5px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;background:var(--coral);color:#fff;border-radius:6px;padding:5px 8px;margin-left:8px;vertical-align:3px}
+
+/* phases */
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.ph{grid-template-columns:1fr}}
+.phc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.phc .w{font:700 11.5px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
+.phc h3{margin:8px 0 10px}
+.phc ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.5}
+.phc li{margin:5px 0}
+
+/* questions */
+.q{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.q b{font:700 15.5px/1.35 var(--head);display:block}
+.q p{font-size:13.5px;margin-top:4px}
+.q textarea{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:15px/1.45 var(--text);color:var(--ink);background:var(--paper);min-height:64px;resize:vertical}
+
+/* next */
+.nx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.nx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.nx{grid-template-columns:1fr}}
+.nx div{border-top:2px solid var(--ink);padding-top:14px}
+.nx .w{font:700 11.5px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.nx h3{margin:8px 0 6px;font-size:17px}
+.nx p{font-size:14.5px;line-height:1.5}
+
+.ink{background:var(--ink);color:#B8C3D6}
+.ink h2{color:#fff}.ink .g{color:#7F8DA6}
+.contact{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+.av{width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 15px var(--head)}
+.src h3{font-size:15px;margin:18px 0 4px}
+.src p{font-size:13.5px;line-height:1.6}
+.src a{word-break:break-word}
+footer{padding:30px 0 40px;text-align:center;font-size:13px;color:var(--soft)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.45;padding:9px 11px;border-radius:10px;max-width:260px;opacity:0;transition:opacity .12s;z-index:60}
+/* "What being AI's answer is worth" section. Uses the proposal page tokens (--ink, --good, --line...). */
+.worth .w-calc{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;margin:16px 0 24px}
+.worth .lab{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.worth .w-big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:56px;line-height:1;color:var(--good);margin:4px 0 18px}
+.worth .w-big small{font-size:18px;font-weight:600;margin-left:4px;color:var(--mute)}
+.worth .w-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.worth .w-row b{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:700}
+.worth .w-row b small{font-size:15px}
+.worth .w-price{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:34px;margin:0}
+.worth input[type=range]{width:100%;margin:10px 0 6px;accent-color:var(--blue)}
+.worth .w-tbl td.ix{color:var(--mute);font-variant-numeric:tabular-nums}
+.worth .w-tbl .w-r{color:var(--good);font-weight:600}
+@media (max-width:480px){.worth .w-big{font-size:44px}.worth .w-row b{font-size:24px}}
+.worth+section,section+.worth{border-top:1px solid var(--line)}
+
+.worth .w-lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.worth .w-line{border-top:1px solid currentColor;border-top-color:rgba(127,127,127,.25);padding-top:12px}
+.worth .w-mid{font-size:28px;font-weight:700;margin:4px 0}
+.worth .w-sl{width:100%}
+
+.worth{padding:clamp(64px,8vw,112px) 0}
+.worth h2{text-align:center}
+.worth>.wrap>.sub{text-align:center}
+.worth .w-calc{max-width:760px;margin-left:auto;margin-right:auto}
+.worth .tw{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;max-width:900px;margin:0 auto}
+.worth .wrap>.small{max-width:900px;margin:10px auto 0}
+
+.f27{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.f27{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.f27 .card{text-align:center}.f27 .big-n{font-size:clamp(34px,4.4vw,48px)}
+.f27 .card.zero{border-color:var(--coral);box-shadow:inset 0 0 0 1px var(--coral)}
+.f27 .card.zero .big-n{color:var(--coral)}
+.trend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.trend{grid-template-columns:1fr}}
+.spec td.b{width:38%}.spec .bar{height:12px;border-radius:6px;background:var(--blue);min-width:3px}
+.spec .bar.n{background:var(--coral)}
+.spec td,.spec th{padding:10px 8px;text-align:left;font-size:14.5px;border-bottom:1px solid var(--line)}
+.spec th{font:700 11px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.spec td.r,.spec th.r{text-align:right;white-space:nowrap}
+.ws .card h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ws .size{font:800 30px/1 var(--head);color:var(--ink);letter-spacing:-.02em;margin:6px 0 8px}
+.arg.lite{background:var(--blueT);color:var(--ink)}.arg.lite h3,.arg.lite b{color:var(--ink)}.arg.lite p{color:#33405A}
+.ws .wmove{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14.5px}
+.ws .wmove b{color:var(--blue)}
+
+.dr-q{display:flex;align-items:flex-end;gap:12px;height:170px;padding:10px 4px 0;border-bottom:1px solid var(--line)}
+.dr-q .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.dr-q .b{width:100%;max-width:56px;background:var(--blue);border-radius:8px 8px 0 0}
+.dr-q .v{font:800 15px/1 var(--head);color:var(--ink);margin-bottom:6px}
+.dr-q .l{font-size:12px;color:var(--soft);margin-top:6px;white-space:nowrap}
+.dr-x{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--soft);padding:6px 4px 0}
+.dmap td,.dmap th{padding:10px 8px;text-align:left;font-size:14px;border-bottom:1px solid var(--line);vertical-align:top}
+.dmap th{font:700 11px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.dmap td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+.dmap tr.bk td{background:var(--paper,#F4F1EA);font:700 12px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+
+.nope{background:var(--coralT);border:1px solid var(--coral);border-radius:20px;padding:22px}
+.nope h3{color:#C2361A}
+.tier td,.tier th{padding:10px 8px;font-size:14.5px;border-bottom:1px solid var(--line);text-align:left}
+.tier th{font:700 11px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tier .r{text-align:right;white-space:nowrap}
+</style>
+</head>
+<body>
+<div style="background:#1F4FE0;color:#fff;text-align:center;font:600 14px/1.4 'Hanken Grotesk',system-ui,sans-serif;padding:10px 14px">Full analysis: every dataset, model and source behind the story. <a href="../" style="color:#fff;text-decoration:underline">&larr; Back to the story</a></div>
+<div class="bar"><b>CONFIDENTIAL</b>Prepared for Alpha Cognition leadership · December 2026</div>
+<div class="navw"><div class="nav">
+  <a class="logo" href="#top"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10.5" stroke="#1F4FE0" stroke-width="1.6"/><path d="M7 15.5l3.2-7 3 5 1.8-3 2 5" stroke="#0B1A2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Local AI Registry</a>
+  <nav><a href="#formulary" class="hot">Formulary</a><a href="#clinicians">Clinicians &amp; AI</a><a href="#neurology">Neurology</a><a href="#whitespace">White space</a><a href="#pa">PA bots</a><a href="#plan">The plan</a></nav>
+</div></div>
+
+<main id="top">
+<!-- HERO -->
+<section class="wrap">
+  <div class="hero">
+    <div>
+      <div class="for"><i><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4" fill="#1F4FE0"/></svg></i>Zunveyl growth report · for Michael McFadden and team</div>
+      <h1>The better drug is losing to the cheaper one. <span class="g">Not on the science. On the defaults.</span></h1>
+      <p class="sub">Donepezil is the default on the formulary, in the clinic and in the AI answer. We traced where each default is set, who sets it, and what changes it. The formulary is the big one, so most of this report is about that.</p>
+    </div>
+    <div class="mock rv">
+      <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>ChatGPT · with web search<span class="tag">Run Dec 6, 2026</span></div>
+      <div class="mbody">
+        <div class="ask">I'm a community neurologist. My patient couldn't tolerate donepezil: vivid dreams, insomnia, GI upset. Which cholinesterase inhibitor should I switch to?</div>
+        <div class="ans"><span class="sp"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="none" stroke="#1F4FE0" stroke-width="1.6"/></svg></span>
+          <p><b>My usual switch would be to the rivastigmine transdermal patch</b>, start 4.6 mg/24 h, then increase after 4 weeks&hellip; Galantamine is a legitimate alternative.<span class="caret"></span></p></div>
+        <div class="miss"><span><b>Zunveyl:</b> not mentioned</span><span class="chip bad">0 of 4 AI tools</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="stats rv">
+    <div><b class="c">0 of 12</b><span>AI answers that name Zunveyl when a clinician asks what to switch to</span></div>
+    <div><b>1 in 90</b><span>searches for donepezil or Aricept that are for Zunveyl instead</span></div>
+    <div><b>~16%</b><span>of lives with contracted, open Part D coverage (Q2 2026 call)</span></div>
+    <div><b>95%</b><span>of PAs approved when your team works them. That's your formulary argument.</span></div>
+  </div>
+  <p class="note c">AI: ChatGPT, Claude, Gemini and Perplexity via DataForSEO, Dec 6, 2026. Searches: Google Ads via DataForSEO, US, 12-month average. Coverage and PA rate: Alpha Cognition earnings calls. Sources at the bottom.</p>
+</section>
+
+<!-- WHAT YOU TOLD US -->
+<section class="sec rule" id="told">
+  <div class="wrap">
+    <div class="t"><div class="eye">The scoreboard</div><h2>What you told us, <span class="g">and what the public record adds.</span></h2></div>
+    <div class="grid g2 mt">
+      <div class="rows rv">
+        <div class="row"><div class="d">Biggest challenge</div><div class="w">Getting on formulary for reimbursement<small>Patients have to fail other therapy first, almost always donepezil.</small></div><span class="st bad">Blocker</span></div>
+        <div class="row"><div class="d">Every script</div><div class="w">A prior authorization on every prescription<small>Seven people in house work PAs full time.</small></div><span class="st bad">Cost</span></div>
+        <div class="row"><div class="d">The competitor</div><div class="w">Generic donepezil<small>Cheap, old, and known for nightmares, insomnia and GI side effects.</small></div><span class="st mid">Default</span></div>
+        <div class="row"><div class="d">Awareness</div><div class="w">Very low brand recognition<small>Better side-effect profile, but few clinicians know it.</small></div><span class="st bad">Gap</span></div>
+        <div class="row"><div class="d">Where it sells</div><div class="w">Long-term care today<small>Community neurology clinics are the next frontier and the main target.</small></div><span class="st blue">Next</span></div>
+        <div class="row"><div class="d">The CEO</div><div class="w">AI for everything<small>The company should run on it, from the field to the back office.</small></div><span class="st ok">Mandate</span></div>
+      </div>
+      <div class="rows rv">
+        <div class="row"><div class="d">Q3 2026 sales</div><div class="w">$7.8M net, up 30% on Q2<small>10,896 bottles, 1,639 prescribers, 1,419 nursing homes prescribing.</small></div><span class="st ok">Growing</span></div>
+        <div class="row"><div class="d">PA approvals</div><div class="w">About 95% when your team works the PA<small>Up from about 89% in Q1. Payers say yes almost every time, after paperwork.</small></div><span class="st ok">Strong</span></div>
+        <div class="row"><div class="d">LTC access</div><div class="w">About 70% of LTC lives at $0 copay<small>2 of the 4 big LTC Part D PBMs contracted, about 45M lives, no PA.</small></div><span class="st ok">Strong</span></div>
+        <div class="row"><div class="d">Open coverage</div><div class="w">About 16% contracted open coverage<small>Unchanged in Q3. Management expects no new formulary win in 2026.</small></div><span class="st bad">Flat</span></div>
+        <div class="row"><div class="d">Published proof</div><div class="w">No peer-reviewed paper on the oral tablet<small>AI and P&amp;T committees read journals. They have nothing to cite.</small></div><span class="st bad">Gap</span></div>
+        <div class="row"><div class="d">Cash</div><div class="w">$37.8M, about five quarters at today&rsquo;s burn<small>$23.5M used in operations in nine months (10-Q, Sep 30, 2026). A $75M at-the-market facility is in place.</small></div><span class="st mid">Clock</span></div>
+        <div class="row"><div class="d">Team size</div><div class="w">72 full-time employees on March 30, 2026<small>The whole company, per the 10-K. Rep hiring since then isn&rsquo;t broken out. Worth confirming against the ~80 reps you mentioned.</small></div><span class="st mid">Confirm</span></div>
+        <div class="row"><div class="d">Neurology pool</div><div class="w">8,176 neurologists wrote 1.33M donepezil claims<small>Medicare Part D, 2024. 2,426 of them already switch patients to rivastigmine.</small></div><span class="st blue">Prize</span></div>
+      </div>
+    </div>
+    <p class="note c">Right column: Alpha Cognition Q1 to Q3 2026 releases and calls; CMS Medicare Part D Prescribers by Provider and Drug, 2024; PubMed, searched Dec 6, 2026. One check for the room: the public record puts the customer-facing field team near 60. You mentioned about 80.</p>
+    <p class="closer">A strong product with <span>proof stuck in a filing cabinet.</span></p>
+  </div>
+</section>
+
+<div class="rule panel" style="margin-top:0"><section class="worth" id="worth">
+  <div class="wrap">
+    <div class="t"><div class="eye">The prize</div></div>
+    <h2>What being AI&rsquo;s answer is worth</h2>
+    <p class="sub">Searches &times; average conversion rate &times; average price. Move the slider to your own average price.</p>
+    <div class="w-calc">
+      <p class="lab">Added revenue</p>
+      <p class="w-big"><span id="w-total">$1,442,103</span><small>/mo</small></p>
+      <div class="w-row">
+        <div><p class="lab">Searches a month</p><b>87,570</b></div>
+        <div><p class="lab">&times; Conversion</p><b>2.3<small>%</small></b></div>
+        <div><p class="lab">= Customers</p><b>2,014</b></div>
+      </div>
+      <p class="small">Average conversion rate. Source: <a href="https://www.ruleranalytics.com/wp-content/uploads/Lead-conversion-rates-by-industry.pdf">Ruler Analytics</a></p>
+      <p class="lab" style="margin-top:18px">Average price per customer</p>
+      <p class="w-price" id="w-price">$716</p>
+      <input type="range" id="w-slider" min="50" max="2500" step="5" value="716" aria-label="Average price per customer">
+      <p class="small">Starts at $716, the net revenue per Zunveyl bottle, about one month of therapy ($7.8M Q3 2026 net product revenue ÷ 10,896 bottles). Source: <a href="https://www.biospace.com/press-releases/alpha-cognition-inc-reports-third-quarter-2026-financial-results-and-provides-operational-update">Alpha Cognition Q3 2026 results, Nov 11, 2026</a></p>
+    </div>
+    <div class="tw"><table class="demand w-tbl">
+      <caption>Your searches, 16 in all</caption>
+      <thead><tr><th>#</th><th>Search</th><th class="r">Searches/mo</th><th class="r">Cust</th><th class="r">Price</th><th class="r">Rev/mo</th></tr></thead>
+      <tbody>
+        <tr data-v="33100"><td class="ix">01</td><td>alzheimer&#x27;s medication <span class="small">· US</span></td><td class="r">33,100</td><td class="r">761.3</td><td class="r w-p">$716</td><td class="r w-r">$545,091</td></tr>
+        <tr data-v="22200"><td class="ix">02</td><td>dementia medication <span class="small">· US</span></td><td class="r">22,200</td><td class="r">510.6</td><td class="r w-p">$716</td><td class="r w-r">$365,590</td></tr>
+        <tr data-v="18100"><td class="ix">03</td><td>donepezil side effects <span class="small">· US</span></td><td class="r">18,100</td><td class="r">416.3</td><td class="r w-p">$716</td><td class="r w-r">$298,071</td></tr>
+        <tr data-v="9900"><td class="ix">04</td><td>aricept side effects <span class="small">· US</span></td><td class="r">9,900</td><td class="r">227.7</td><td class="r w-p">$716</td><td class="r w-r">$163,033</td></tr>
+        <tr data-v="2400"><td class="ix">05</td><td>new alzheimer drug <span class="small">· US</span></td><td class="r">2,400</td><td class="r">55.2</td><td class="r w-p">$716</td><td class="r w-r">$39,523</td></tr>
+        <tr data-v="1000"><td class="ix">06</td><td>galantamine side effects <span class="small">· US</span></td><td class="r">1,000</td><td class="r">23.0</td><td class="r w-p">$716</td><td class="r w-r">$16,468</td></tr>
+        <tr data-v="320"><td class="ix">07</td><td>best medication for alzheimer&#x27;s <span class="small">· US</span></td><td class="r">320</td><td class="r">7.4</td><td class="r w-p">$716</td><td class="r w-r">$5,270</td></tr>
+        <tr data-v="140"><td class="ix">08</td><td>donepezil alternatives <span class="small">· US</span></td><td class="r">140</td><td class="r">3.2</td><td class="r w-p">$716</td><td class="r w-r">$2,306</td></tr>
+        <tr data-v="140"><td class="ix">09</td><td>donepezil diarrhea <span class="small">· US</span></td><td class="r">140</td><td class="r">3.2</td><td class="r w-p">$716</td><td class="r w-r">$2,306</td></tr>
+        <tr data-v="70"><td class="ix">10</td><td>alternative to donepezil <span class="small">· US</span></td><td class="r">70</td><td class="r">1.6</td><td class="r w-p">$716</td><td class="r w-r">$1,153</td></tr>
+        <tr data-v="70"><td class="ix">11</td><td>donepezil nightmares <span class="small">· US</span></td><td class="r">70</td><td class="r">1.6</td><td class="r w-p">$716</td><td class="r w-r">$1,153</td></tr>
+        <tr data-v="40"><td class="ix">12</td><td>donepezil insomnia <span class="small">· US</span></td><td class="r">40</td><td class="r">0.9</td><td class="r w-p">$716</td><td class="r w-r">$659</td></tr>
+        <tr data-v="30"><td class="ix">13</td><td>aricept nightmares <span class="small">· US</span></td><td class="r">30</td><td class="r">0.7</td><td class="r w-p">$716</td><td class="r w-r">$494</td></tr>
+        <tr data-v="30"><td class="ix">14</td><td>donepezil nausea <span class="small">· US</span></td><td class="r">30</td><td class="r">0.7</td><td class="r w-p">$716</td><td class="r w-r">$494</td></tr>
+        <tr data-v="20"><td class="ix">15</td><td>donepezil vivid dreams <span class="small">· US</span></td><td class="r">20</td><td class="r">0.5</td><td class="r w-p">$716</td><td class="r w-r">$329</td></tr>
+        <tr data-v="10"><td class="ix">16</td><td>aricept vivid dreams <span class="small">· US</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$716</td><td class="r w-r">$165</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Search volumes: DataForSEO, Google Ads search volume, United States, 12-month average (Nov 2025 to Oct 2026), pulled December 6, 2026. Customers and revenue are estimates.</p>
+    <p class="small">Left out: plain &quot;donepezil&quot; (165,000/mo), &quot;aricept&quot; (49,500), &quot;memantine&quot; (110,000) and &quot;galantamine&quot; (18,100), which are mostly refill, dosing and pill-ID lookups; &quot;alzheimer&#x27;s drugs&quot; and &quot;medications for dementia&quot;, which Google counts with the searches above; Leqembi and Kisunla, which serve different patients; and Zunveyl&#x27;s own brand searches. Searches with no volume (&quot;zunveyl vs donepezil&quot;, &quot;donepezil bad dreams&quot;) are left out. Value counts only the first month of therapy.</p>
+  </div>
+  <script>
+  (function(){var s=document.getElementById('w-slider');if(!s)return;var R=0.023,f=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+   s.addEventListener('input',function(){var p=+s.value,t=0;document.getElementById('w-price').textContent=f(p);
+    document.querySelectorAll('.w-tbl tr[data-v]').forEach(function(r){var c=+r.dataset.v*R;t+=c*p;r.querySelector('.w-p').textContent=f(p);r.querySelector('.w-r').textContent=f(c*p)});
+    document.getElementById('w-total').textContent=f(t)})})();
+  </script>
+</section>
+</div>
+
+<!-- SEC FILINGS -->
+<section class="sec" id="filings">
+  <div class="wrap">
+    <div class="t"><div class="eye">What the SEC filings say</div><h2>We read the 10-K, every 10-Q, the proxy and the 8-Ks. <span class="g">Six things that shape the plan.</span></h2>
+    <p class="sub">In the company&rsquo;s own words, from its FY2025 10-K: <i>&ldquo;payer coverage and reimbursement remain in the early stages of expansion.&rdquo;</i> Here&rsquo;s what else the filings add.</p></div>
+
+    <div class="arg mt rv">
+      <div class="pct">~5<small>quarters of cash at the current burn</small></div>
+      <div>
+        <h3>The 2028 formulary cycle pays out at the edge of the runway.</h3>
+        <p>$37.8M in cash on September 30, 2026, against $23.5M used in operations in the first nine months, about $7.8M a quarter. Q3 revenue was $7.8M; operating costs were $13.7M. The company says cash covers at least the next 12 months, and it has a $75M at-the-market share facility with H.C. Wainwright. Formulary wins from this winter&rsquo;s P&amp;T meetings start paying in January 2028. <b>So the plan has to make each rep and each PA worker more productive now. That's where AI pays off first, before the formulary wins land.</b></p>
+      </div>
+    </div>
+
+    <div class="grid g3 mt">
+      <div class="card rv"><h3>Discounts are climbing</h3><div class="big-n" style="font-size:40px;margin:6px 0">25.5%</div><p>Gross-to-net in Q3 2026, up from 21.9% a year earlier. The 10-Q names government and commercial rebates, chargebacks, distributor fees and the Medicare Part D manufacturer discount on rising Medicare use. Every formulary deal adds to this, so each one has to be priced against the volume it unlocks. The budget model in chapter one treats it as the floor.</p></div>
+      <div class="card rv"><h3>Marketing is a small line</h3><div class="big-n" style="font-size:40px;margin:6px 0">$1.67M</div><p>Q3 sales and marketing spend, inside $12.4M of SG&amp;A. Most of the growth in costs is reps and support staff ($2.4M more in Q3) plus the speaker bureau. Digital, AI answers and payer evidence are barely funded today, so a dollar there has room to move the needle.</p></div>
+      <div class="card rv"><h3>Royalty-free until 2044</h3><div class="big-n" style="font-size:40px;margin:6px 0">&euro;5.2M</div><p>Paid in April 2026 to buy out all future royalties to Galantos, the original Memogain owner. The license runs to 2044, and the USPTO has granted two patents on ALPHA-1062 gluconate forms (11,795,176 and 12,157,743). That supports a long contract with a plan. The 10-K also notes some older ZUNVEYL patents expire in 2026; the company says others cover it.</p></div>
+      <div class="card rv"><h3>The switch pool, sized by the company</h3><div class="big-n" style="font-size:40px;margin:6px 0">55%</div><p>Share of cholinesterase-inhibitor patients who stop within a year, and 30% by month four, per the 10-K. LTC is 36% of the 11M+ prescriptions a year in the class. Those early stoppers are the patients the switch-moment playbook in chapter two is built for.</p></div>
+      <div class="card rv"><h3>The pipeline reuses the access work</h3><div class="big-n" style="font-size:40px;margin:6px 0">2</div><p>Preclinical programs: ZUNVEYL plus memantine for moderate-to-severe disease, aimed at Namzaric users, and a sublingual ALPHA-1062 for Alzheimer&rsquo;s and concussion-related cognitive impairment. A combination product would sell into the same plans. Namzaric&rsquo;s slide once a generic launched is the caution.</p></div>
+      <div class="card rv"><h3>The board added commercial depth</h3><div class="big-n" style="font-size:40px;margin:6px 0">2026</div><p>New directors: Bethany Sensenig (April; former CFO and head of operations, Radius Health) and Caren Deardorf (November; 30+ years in biotech commercialization). Dr. Robert Wills became chair in June. Ex-US rights for Asia (excluding Japan), Australia and New Zealand are licensed to CMS International in a $44M deal.</p></div>
+    </div>
+    <p class="note c">Alpha Cognition Form 10-K for FY2025 (filed Mar 31, 2026), Form 10-Q for Q3 2026 (filed Nov 12, 2026), DEF 14A (Apr 30, 2026), and 8-Ks of Aug 22, 2025 (ATM), Apr 14, 2026 (Galantos settlement, Exhibit 10.1), Apr 20, Jun 23 and Nov 12, 2026 (board). Runway is our estimate from reported operating cash flow, not company guidance.</p>
+    <p class="closer">The company is growing fast. <span>The runway says to make every rep and PA worker more productive first.</span></p>
+  </div>
+</section>
+
+<!-- CHAPTER 1: FORMULARY -->
+<section id="formulary">
+  <div class="wrap chap">
+    <div class="num">Chapter one · the most important thing</div>
+    <h2>Winning the formulary. <span class="g">Why plans say no, and the case that makes them say yes.</span></h2>
+    <p class="sub">P&amp;T committees aren't against Zunveyl. They're doing the math they're paid to do. So we built the case in their math, using numbers you already own.</p>
+  </div>
+
+  <div class="sec" style="padding-top:56px">
+    <div class="wrap">
+      <div class="t"><div class="eye">Why plans say no</div><h2>Three rules make "no" the easy answer.</h2></div>
+      <div class="grid g3 mt">
+        <div class="card rv"><h3>Two drugs a class is enough</h3><p>Medicare requires a Part D formulary to cover at least two drugs in each class. Generic donepezil plus generic galantamine or rivastigmine meets that. No plan <i>has</i> to add Zunveyl, so it has to be won on value and rebate.</p><p class="small" style="margin-top:10px">42 CFR 423.120(b)</p></div>
+        <div class="card rv"><h3>Plans now carry the bill</h3><p>The 2025 Part D redesign moved catastrophic costs onto plans (60%) and manufacturers, and cut Medicare's share of brand costs from 80% to 20%. Plans respond with more step edits and more generics. Any "savings" case must show savings <b>the plan</b> keeps.</p><p class="small" style="margin-top:10px">CMS CY2026 Part D redesign instructions; KFF; Milliman</p></div>
+        <div class="card rv"><h3>"Same molecule" is a trap</h3><p>Zunveyl was approved on bioavailability studies against galantamine. A critical 2026 <i>BMJ Evidence-Based Medicine</i> piece on that pathway is already in the literature. Without Zunveyl's own outcome data, P&amp;T reads it as pricier galantamine.</p><p class="small" style="margin-top:10px">PMID 41771551; FDA summary review, NDA 218549</p></div>
+      </div>
+
+      <div class="arg mt rv">
+        <div class="pct">95%<small>of PAs approved when your team works them</small></div>
+        <div>
+          <h3>Your best formulary argument is already in your PA files.</h3>
+          <p>If a plan approves 19 of every 20 Zunveyl PAs, the PA isn't keeping anyone off the drug. It's costing the plan a review, the prescriber an afternoon, and the patient a delay. Every payer is under pressure to cut PAs: insurers pledged in 2025 to answer most electronic PAs in real time by 2027, and CMS has proposed drug PA deadlines of 24 and 72 hours. <b>A PA that says yes 95% of the time is the first one a plan should drop.</b></p>
+          <div class="ask-box"><span class="k">The ask, plan by plan</span>Replace the manual PA with an automatic step edit: if claims show a cholinesterase inhibitor in the past 120 days, Zunveyl fills. The step stays and the paperwork goes. The plan keeps its control and stops paying people to say yes.</div>
+        </div>
+      </div>
+      <p class="note c">95%: Alpha Cognition Q3 2026 results (company-reported). Pledge: AHIP, June 23, 2025 (medical benefit; drugs excluded). Drug PA timelines: CMS-0062-P, proposed April 2026, not final.</p>
+
+      <div class="t mt"><div class="eye">New: the 2027 formulary file</div><h2>We read every Medicare formulary for 2027. <span class="g">Zunveyl is on none of them.</span></h2>
+      <p class="sub">CMS published every plan's 2027 Part D formulary in November 2026. We searched all of them for Zunveyl's three NDCs and compared it with donepezil and Nuplazid, the closest launch analog.</p></div>
+      <div class="f27 mt rv">
+        <div class="card zero"><div class="big-n">0 / 286</div><p>2027 Part D formularies that list Zunveyl</p></div>
+        <div class="card zero"><div class="big-n">0 / 163</div><p>institutional SNPs, the plans that insure nursing-home residents. 0 of 5,495 plans overall.</p></div>
+        <div class="card"><div class="big-n">286 / 286</div><p>list generic donepezil: 85% on tier 1, none with a PA</p></div>
+        <div class="card"><div class="big-n">286 / 286</div><p>list Nuplazid, with a PA on 285. Listed with a PA is how a differentiated brand gets in.</p></div>
+      </div>
+      <div class="arg lite mt rv">
+        <div class="pct" style="color:var(--blue)">Step 0<small style="color:var(--mute)">before the step edit</small></div>
+        <div>
+          <h3>Get listed first, even behind a PA. Then trade the PA for the automatic step.</h3>
+          <p>A drug that isn't on the formulary needs a <i>formulary exception</i>: the prescriber has to state that the covered drugs would be less effective or harmful. That is a harder bar than a PA, and the exception is typically reapproved every plan year. Nuplazid shows the route: on every 2027 formulary, almost always with a PA. <b>For the 2028 cycle, the ask is a listing with the plan's own PA or step criteria. Once listed, the 95% approval record turns that PA into the automatic step edit.</b></p>
+        </div>
+      </div>
+      <div class="t mt"><div class="eye">New: Part D through mid-2026</div><h2>Zunveyl's Medicare patients are growing. <span class="g">The galantamine patients are the nearest pool.</span></h2></div>
+      <div class="trend mt2 rv">
+        <div class="card"><div class="big-n" style="font-size:40px">2,526 &rarr; 3,868</div><p>Zunveyl Part D patients: all of 2025, then the first half of 2026 alone. $11.1M in Part D spending in H1 2026.</p></div>
+        <div class="card"><div class="big-n" style="font-size:40px">44,816</div><p>Part D patients on galantamine (IR plus ER) in H1 2026. Same active drug. About 12 for every Zunveyl patient.</p></div>
+        <div class="card"><div class="big-n" style="font-size:40px">1.37M</div><p>Part D patients on donepezil in H1 2026. Zunveyl has about 1 for every 355.</p></div>
+      </div>
+      <p class="note c">CMS CY2027 Formulary Reference File (basic drugs formulary and plan information), November 2026 release, searched for NDCs 84054-005, -010 and -015. Plans can add drugs during the year. The company's reported LTC PBM contracts and ~16% open coverage don't show up as listings in these files; how that access works is one of the questions at the end. Patients and spend: CMS Medicare Part D Spending by Drug, quarterly release through Q2 2026. Exceptions: 42 CFR 423.578.</p>
+    </div>
+  </div>
+
+  <div class="sec panel">
+    <div class="wrap">
+      <div class="t"><div class="eye">The savings the plan keeps</div><h2>Donepezil's side effects get treated with more drugs. <span class="g">The plan pays for those too.</span></h2>
+      <p class="sub">The literature calls it a prescribing cascade: a side effect gets mistaken for a new problem and treated with another prescription. P&amp;T committees count those costs.</p></div>
+      <div class="casc mt">
+        <div class="cs rv"><b class="c">+48%</b><span>higher odds of starting a bladder antimuscarinic on current donepezil, vs no cholinesterase inhibitor</span><a href="https://pubmed.ncbi.nlm.nih.gov/39303423/">Aparasu et al., 2025 · PMID 39303423</a></div>
+        <div class="cs rv"><b class="c">+171%</b><span>for rivastigmine, the drug AI tells neurologists to switch to</span><a href="https://pubmed.ncbi.nlm.nih.gov/39303423/">Same study, 1,909 cases</a></div>
+        <div class="cs rv"><b>15%</b><span>of nursing-home residents on a cholinesterase inhibitor are co-prescribed an anticholinergic, which works against it</span><a href="https://pubmed.ncbi.nlm.nih.gov/36206324/">Niznik et al., JAGS 2023 · PMID 36206324</a></div>
+      </div>
+      <div class="card mt2 rv" style="max-width:820px;margin-left:auto;margin-right:auto">
+        <h3>What this means for the dossier</h3>
+        <p>Zunveyl's P&amp;T case shouldn't be "better tolerated, trust us." It should be: <b>donepezil intolerance creates a measurable cascade of extra drugs, visits and discontinuations, and here is what happened to those costs after patients moved to Zunveyl.</b> Your CONVERGE analysis of PointClickCare nursing-home records can measure exactly that: antimuscarinic, antiemetic and sleep-aid starts before and after a switch. No one else in the class has that data in LTC.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap">
+      <div class="t"><div class="eye">The P&amp;T budget model</div><h2>The number every committee asks for. <span class="g">Built so a plan can type in its own.</span></h2>
+      <p class="sub">AMCP asks for budget-impact models that plans can adapt to themselves. This is a working version. Drag the inputs to any plan's numbers; it answers in cost per member per month (PMPM), the unit P&amp;T uses.</p></div>
+      <div class="calc mt rv">
+        <div class="in">
+          <div class="sl"><label>Plan members <output id="o-lives"></output></label><input type="range" id="lives" min="100000" max="10000000" step="100000" value="1000000"><small>Medicare lives in the plan.</small></div>
+          <div class="sl"><label>Members with Alzheimer's dementia <output id="o-prev"></output></label><input type="range" id="prev" min="4" max="20" step="0.5" value="11"><small>About 1 in 9 Americans 65+ (Alzheimer's Association 2026). <span class="tag d">Data</span></small></div>
+          <div class="sl"><label>Of those, on a cholinesterase inhibitor <output id="o-treat"></output></label><input type="range" id="treat" min="20" max="70" step="1" value="50"><small>55.8% filled any anti-dementia drug in a Medicare cohort. <span class="tag">Assumption</span></small></div>
+          <div class="sl"><label>Who can't stay on donepezil <output id="o-intol"></output></label><input type="range" id="intol" min="3" max="30" step="1" value="12"><small>Side-effect discontinuation at 10 mg runs about 12% in labeling. <span class="tag">Assumption</span></small></div>
+          <div class="sl"><label>Of those, moved to Zunveyl <output id="o-share"></output></label><input type="range" id="share" min="5" max="100" step="5" value="25"><small>The rest stay on, switch to rivastigmine, or stop. <span class="tag">Assumption</span></small></div>
+          <div class="sl"><label>Rebate to the plan <output id="o-reb"></output></label><input type="range" id="reb" min="0" max="60" step="1" value="30"><small>Off WAC of $869.36 a bottle. Your gross-to-net discount was 25.5% in Q3 2026 (10-Q); a preferred tier usually costs more. <span class="tag">Assumption</span></small></div>
+          <div class="sl"><label>Cascade costs avoided, per switched patient per year <output id="o-off"></output></label><input type="range" id="off" min="0" max="2000" step="50" value="300"><small>Antimuscarinics, antiemetics, sleep aids, GI visits. To be measured in CONVERGE. <span class="tag">Assumption</span></small></div>
+          <div class="sl"><label>Plan cost to review one PA <output id="o-pac"></output></label><input type="range" id="pac" min="5" max="150" step="5" value="35"><small>Pharmacist and admin time. <span class="tag">Assumption</span></small></div>
+        </div>
+        <div class="out">
+          <div class="kpi"><div class="l">Members on Zunveyl</div><div class="v" id="k-pts"></div><div class="s" id="k-pts-s"></div></div>
+          <div class="kpi"><div class="l">Net cost to the plan</div><div class="v bl" id="k-pmpm"></div><div class="s" id="k-cost"></div></div>
+          <div class="kpi"><div class="l">PAs the plan reviews to approve 95%</div><div class="v" id="k-pa"></div><div class="s" id="k-pa-s"></div></div>
+          <div class="verdict" id="k-verdict"></div>
+        </div>
+      </div>
+      <p class="note c">WAC: $869.36 per 60-tablet bottle after the Q1 2026 increase (company and pricing sources). Gross-to-net: 74% yield, Q2 2026 call. Donepezil offset: $12 a month, the 2024 Part D cost per donepezil claim ($98.2M &divide; 8.06M). Prevalence: Alzheimer's Association 2026 Facts &amp; Figures. Treated share: Medicare cohort (Koller et al.). Items marked Assumption are planning inputs to replace with Alpha Cognition's data.</p>
+    </div>
+  </div>
+
+  <div class="sec panel">
+    <div class="wrap">
+      <div class="t"><div class="eye">The payer map</div><h2>Five places coverage is decided. <span class="g">Each needs a different ask.</span></h2></div>
+      <div class="rows mt rv" style="padding:0">
+        <div class="payer"><div class="who"><h4>LTC Part D PBMs</h4><p>The 4 PBMs behind most nursing-home Part D lives.</p></div><span class="st ok">2 of 4 won</span><div class="do">Close #3 and #4 with the cascade data and the 95% PA record from the first two.<small>The first two contracts (about 45M lives, no PA) are your reference case. Show the outcomes in those lives.</small></div></div>
+        <div class="payer"><div class="who"><h4>Part D and Medicare Advantage plans</h4><p>Where community-neurology patients fill. About 16% open today (company), yet listed on 0 of 286 formularies for 2027.</p></div><span class="st bad">The gap</span><div class="do">This is what the neurology move depends on. Lead with the automatic step edit, then a budget model per plan.<small>Without it, every neurology script becomes a PA your team has to work, and some patients give up.</small></div></div>
+        <div class="payer"><div class="who"><h4>Medicaid preferred drug lists</h4><p>Most long-stay residents are dual eligible.</p></div><span class="st mid">Mixed</span><div class="do">Copy New York (preferred from Oct 22, 2026) in states with big LTC populations, using supplemental rebates through the multistate pools.<small>Michigan lists the 10 mg as non-preferred with a PA from Dec 1, 2026. That's a target. Medicaid is under 3% of volume today (655 prescriptions in H1 2026), so treat PDL wins as proof points for Part D.</small></div></div>
+        <div class="payer"><div class="who"><h4>Health systems and IDNs</h4><p>Where many community neurologists practice and order.</p></div><span class="st mid">Untouched</span><div class="do">Get on system formularies and EHR order sets, so Zunveyl is a click, not a hunt.<small>Health-system P&amp;T reads the same dossier. Start with the systems behind the top neurology prescribers.</small></div></div>
+        <div class="payer"><div class="who"><h4>Commercial</h4><p>Small slice: most patients are 65 and older.</p></div><span class="st mid">Low priority</span><div class="do">Accept today's steps (Cigna Step 2A; Premera's galantamine step) and spend the effort on Medicare.<small>Commercial copay cards work here and nowhere else.</small></div></div>
+      </div>
+      <h3 class="mt" style="text-align:center">The window is this winter</h3>
+      <div class="tl rv">
+        <div class="m hot"><b>Dec 2026</b>Dossier, budget model and cascade analysis built</div>
+        <div class="m hot"><b>Jan to Mar 2027</b>P&amp;T meetings set the plan year 2028 formularies</div>
+        <div class="m"><b>Early Jun 2027</b>2028 bids and formularies go to CMS</div>
+        <div class="m"><b>Mid 2027</b>Medicaid PDL reviews roll state by state</div>
+        <div class="m"><b>Oct 1, 2027</b>Proposed drug PA API deadline (CMS-0062-P)</div>
+        <div class="m cor"><b>Jan 2028</b>Miss this cycle and the next shot is 2029</div>
+      </div>
+      <p class="note c">Plans run P&amp;T reviews ahead of the June Part D bid deadline. Each plan's meeting dates vary, which is one of the questions at the end.</p>
+    </div>
+  </div>
+
+  <div class="sec rule" id="dataroom">
+    <div class="wrap">
+      <div class="t"><div class="eye">The reimbursement data room</div><h2>We read every public prescription and payment dataset. <span class="g">Here's what each one says about Zunveyl.</span></h2>
+      <p class="sub">Claims, pricing benchmarks, formularies, rebates and codes, from CMS and Medicaid's own files, current to the November 2026 releases.</p></div>
+
+      <h3 class="mt" style="text-align:center">Who covers what for 2027</h3>
+      <div class="tbox tw mt2 rv"><table class="spec"><thead><tr><th>Drug</th><th></th><th class="r">Formularies listing</th><th class="r">With PA</th><th></th></tr></thead><tbody><tr><td>Generic donepezil</td><td class="b"><div class="bar" style="width:100.0%"></div></td><td class="r">286 of 286</td><td class="r">none</td><td class="small">tier 1 on 244</td></tr><tr><td>Generic rivastigmine</td><td class="b"><div class="bar" style="width:100.0%"></div></td><td class="r">286 of 286</td><td class="r">none</td><td class="small"></td></tr><tr><td>Generic memantine</td><td class="b"><div class="bar" style="width:100.0%"></div></td><td class="r">286 of 286</td><td class="r">141</td><td class="small"></td></tr><tr><td>Nuplazid (brand, LTC)</td><td class="b"><div class="bar" style="width:100.0%"></div></td><td class="r">286 of 286</td><td class="r">285</td><td class="small">the model to copy</td></tr><tr><td>Generic galantamine IR / ER</td><td class="b"><div class="bar" style="width:99.3%"></div></td><td class="r">284 of 286</td><td class="r">none</td><td class="small"></td></tr><tr><td>Rivastigmine patch</td><td class="b"><div class="bar" style="width:95.5%"></div></td><td class="r">273 of 286</td><td class="r">none</td><td class="small"></td></tr><tr><td>Namzaric / generic combo</td><td class="b"><div class="bar" style="width:42.7%"></div></td><td class="r">122 of 286</td><td class="r">33</td><td class="small"></td></tr><tr><td>Adlarity (branded donepezil patch)</td><td class="b"><div class="bar n" style="width:0.8%"></div></td><td class="r">0 of 286</td><td class="r">&mdash;</td><td class="small">the warning</td></tr><tr><td>Zunveyl</td><td class="b"><div class="bar n" style="width:0.8%"></div></td><td class="r">0 of 286</td><td class="r">&mdash;</td><td class="small"></td></tr></tbody></table></div>
+      <div class="grid g2 mt2 rv">
+        <div class="card"><h3>Adlarity is the warning</h3><p>A branded donepezil patch, approved through the same 505(b)(2) route and sold on tolerability. For 2027 it's on <b>no</b> Part D formulary, and its Medicaid prescriptions fell to zero after mid-2025. "Gentler version of a cheap generic" with no outcome data is the story plans already turned down once.</p></div>
+        <div class="card"><h3>Nuplazid is the model</h3><p>A brand used heavily in nursing homes, on all 286 formularies, with a PA on 285. Plans list it because the alternative is worse for their budget. Zunveyl's version of that case is the cascade, and the 95% approval record.</p></div>
+      </div>
+
+      <div class="grid g2 mt">
+        <div class="card rv"><h3>Medicaid prescriptions, every quarter since launch</h3>
+          <div class="dr-q mt2"><div class="c"><div class="v">16</div><div class="b" style="height:4%"></div><div class="l">Q2 '25</div></div><div class="c"><div class="v">97</div><div class="b" style="height:26%"></div><div class="l">Q3 '25</div></div><div class="c"><div class="v">208</div><div class="b" style="height:56%"></div><div class="l">Q4 '25</div></div><div class="c"><div class="v">284</div><div class="b" style="height:77%"></div><div class="l">Q1 '26</div></div><div class="c"><div class="v">371</div><div class="b" style="height:100%"></div><div class="l">Q2 '26</div></div></div>
+          <p class="mt2" style="margin-top:14px">Q2 2026 already tops Namzaric (225), and is close to brand Exelon (442). Medicaid paid about <b>$584 per Zunveyl prescription</b>, vs $10.64 for donepezil.</p>
+          <p class="small" style="margin-top:8px">But Medicaid is under 3% of Zunveyl's volume: 655 Medicaid prescriptions vs 22,571 Part D claims in H1 2026. Nursing-home residents who qualify for both programs get their drugs through Part D. Medicaid lists matter as signals, not as volume.</p>
+        </div>
+        <div class="card rv"><h3>What a month costs the pharmacy</h3>
+          <div class="tbox mt2" style="border:0;padding:0"><table class="spec"><tbody><tr><td>Generic donepezil 10 mg</td><td class="b"><div class="bar" style="width:0.6%"></div></td><td class="r">$1.47</td></tr><tr><td>Generic memantine 10 mg, twice daily</td><td class="b"><div class="bar" style="width:0.6%"></div></td><td class="r">$3.77</td></tr><tr><td>Generic galantamine ER 24 mg</td><td class="b"><div class="bar" style="width:3.1%"></div></td><td class="r">$27.28</td></tr><tr><td>Generic rivastigmine patch</td><td class="b"><div class="bar" style="width:6.1%"></div></td><td class="r">$53.30</td></tr><tr><td>Adlarity patch</td><td class="b"><div class="bar" style="width:53.1%"></div></td><td class="r">$461.68</td></tr><tr><td>Namzaric</td><td class="b"><div class="bar" style="width:68.5%"></div></td><td class="r">$595.61</td></tr><tr><td>Exelon patch (brand)</td><td class="b"><div class="bar" style="width:75.4%"></div></td><td class="r">$655.47</td></tr><tr><td>Zunveyl (WAC, no NADAC)</td><td class="b"><div class="bar n" style="width:100.0%"></div></td><td class="r">$869.36</td></tr></tbody></table></div>
+          <p class="mt2" style="margin-top:14px">In a P&amp;T binder, Zunveyl sits next to Namzaric and brand Exelon, which plans already pay for. Next to donepezil at $1.47, no budget model wins on price, so the case has to be the downstream cost.</p>
+        </div>
+      </div>
+
+      <div class="arg mt rv">
+        <div class="pct">41%<small>of nursing-home plan lives sit with one sponsor</small></div>
+        <div>
+          <h3>One P&amp;T committee is a fast way into nursing-home Part D.</h3>
+          <p>Institutional SNPs cover 131,191 people in 156 plans, as of November 2026. Care Improvement Plus, a UnitedHealthcare company, holds 54,081 of them. Humana, SCAN and the provider-owned plans (Provider Partners, Simpra, TSG Guard) make up most of the rest. <b>Win one UnitedHealthcare formulary decision and Zunveyl reaches about 4 in 10 I-SNP members.</b> Puerto Rico's only dementia-focused plan (Triple-S, 1,191 members) fits the Puerto Rico outlier in chapter three.</p>
+        </div>
+      </div>
+
+      <h3 class="mt" style="text-align:center">The full data map</h3>
+      <p class="sub" style="text-align:center;margin:8px auto 0">Every type of reimbursement data, where it comes from, and whether we read it. "Yours" means Alpha Cognition already holds it. That's the dataset the agents in chapter six run on.</p>
+      <div class="tbox tw mt2 rv"><table class="dmap"><thead><tr><th>Dataset</th><th>What it shows for Zunveyl</th><th>Status</th></tr></thead><tbody><tr class="bk"><td colspan="3">1 &middot; Claims</td></tr><tr><td>Medicare Part D Spending by Drug</td><td>2,526 Zunveyl patients in 2025, then 3,868 in H1 2026 ($11.1M). About $491 per claim.</td><td><span class="st ok">Read</span></td></tr><tr><td>Medicare Part D Prescribers</td><td>Every neurologist and specialty that writes donepezil, 2024. Zunveyl first shows up in the 2025 file, due mid-2027.</td><td><span class="st ok">Read</span></td></tr><tr><td>Medicaid State Drug Utilization</td><td>Zunveyl prescriptions by state, quarter and fee-for-service vs managed care, through Q2 2026.</td><td><span class="st ok">Read</span></td></tr><tr><td>Medical claims (Part B, HCPCS)</td><td>Not relevant: Zunveyl is an oral pharmacy drug.</td><td><span class="st mid">N/A</span></td></tr><tr><td>Switch and remittance data</td><td>Rejections, reversals and abandoned scripts by plan. This is where the PA pain shows. Your hub and pharmacy partners have it, and IQVIA and Symphony sell it.</td><td><span class="st blue">Yours / vendor</span></td></tr><tr class="bk"><td colspan="3">2 &middot; Pricing benchmarks</td></tr><tr><td>WAC</td><td>$869.36 per 60-tablet bottle.</td><td><span class="st ok">Company</span></td></tr><tr><td>NADAC</td><td>Monthly pharmacy cost for every comparator (the ladder above). Zunveyl isn't in it, likely because the survey covers retail pharmacies, not LTC pharmacies.</td><td><span class="st ok">Read</span></td></tr><tr><td>Federal Upper Limits</td><td>Caps on Medicaid pay for generics: donepezil, galantamine, and now generic Namzaric.</td><td><span class="st ok">Read</span></td></tr><tr><td>AMP and Best Price</td><td>Confidential. They set the Medicaid rebate: at least 23.1% of AMP, plus any inflation penalty.</td><td><span class="st blue">Yours</span></td></tr><tr><td>AWP, MAC</td><td>AWP is licensed (Medi-Span, First Databank). MAC lists are private PBM caps on generics.</td><td><span class="st mid">Vendor</span></td></tr><tr><td>ASP</td><td>Part B only. Doesn't apply.</td><td><span class="st mid">N/A</span></td></tr><tr class="bk"><td colspan="3">3 &middot; Formulary and coverage</td></tr><tr><td>CMS 2027 Part D formulary file</td><td>Tier, PA, step and quantity limits for every Part D drug in all 286 formularies and 5,495 plans.</td><td><span class="st ok">Read</span></td></tr><tr><td>CMS SNP comprehensive report, Nov 2026</td><td>Institutional SNPs: 131,191 enrollees in 156 plans. One UnitedHealthcare entity holds 41% of them.</td><td><span class="st ok">Read</span></td></tr><tr><td>Medicaid preferred drug lists</td><td>NY preferred; MI 10 mg non-preferred with PA; GA requires failing all three generics. A 50-state scan is the payer agent's first job.</td><td><span class="st blue">Partly read</span></td></tr><tr><td>Commercial and Medicaid managed-care lives</td><td>Covered lives by plan and PBM. Licensed from MMIT or Policy Reporter.</td><td><span class="st mid">Vendor</span></td></tr><tr class="bk"><td colspan="3">4 &middot; Gross-to-net and contracts</td></tr><tr><td>Gross-to-net</td><td>74% yield (Q2 2026 call), about a 26% discount.</td><td><span class="st ok">Company</span></td></tr><tr><td>Medicaid Drug Rebate Program</td><td>Zunveyl is enrolled for all three strengths, as a covered outpatient drug, <i>not</i> flagged as a line extension. So the standard brand rebate applies.</td><td><span class="st ok">Read</span></td></tr><tr><td>340B</td><td>Every rebate-program drug must offer the 340B ceiling price. It matters little in LTC.</td><td><span class="st ok">Read</span></td></tr><tr><td>Copay and patient support</td><td>About 70% of LTC lives at $0 copay (company). Program data is internal.</td><td><span class="st blue">Yours</span></td></tr><tr class="bk"><td colspan="3">5 &middot; Codes</td></tr><tr><td>NDC, RxNorm, NDA</td><td>NDC 84054-005, -010, -015 &middot; RxCUI 2690638, 2690642, 2690646 &middot; NDA 218549 &middot; no HCPCS code (oral).</td><td><span class="st ok">Read</span></td></tr></tbody></table></div>
+      <p class="note c">Formularies: CMS CY2027 formulary file (Nov 2026), class matched by RxNorm (NLM RxNav). Medicaid: State Drug Utilization Data 2025 and 2026 (data.medicaid.gov, updated Nov 24, 2026), national rows; amounts are before rebates. Pricing: NADAC, Dec 2, 2026 release; 30-day cost at label dosing; Adlarity is weekly. Rebate status: Drug Products in the Medicaid Drug Rebate Program, Q3 2026. I-SNPs: CMS SNP Comprehensive Report, November 2026.</p>
+      <p class="closer">The data is public. <span>The case just hasn't been built from it yet.</span></p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap">
+      <div class="t"><div class="eye">What worked for others</div><h2>Six drugs that beat access walls. <span class="g">What broke each one, and what Zunveyl can borrow.</span></h2></div>
+      <div class="grid g3 mt">
+        <div class="an rv"><div class="h"><b>Nuplazid</b><span>Acadia · LTC</span></div><p>Parkinson's psychosis, heavy in nursing homes. Acadia says 100% of Part D plans cover it, and 99% of its PAs only confirm the diagnosis or a specialist prescriber. $680M in 2025.</p><div class="take"><i>Borrow</i>Make the PA trivial, not absent. A hub with a dedicated LTC line, plus direct supply to LTC pharmacies.</div></div>
+        <div class="an rv"><div class="h"><b>Ingrezza</b><span>Neurocrine · TD</span></div><p>About $2.5B in 2025, split across psychiatry, neurology and LTC. A dedicated LTC sales team, and company-funded real-world claims data on persistence vs its rival.</p><div class="take"><i>Borrow</i>Separate LTC and community-neurology teams, each with its own real-world evidence.</div></div>
+        <div class="an rv"><div class="h"><b>Belsomra</b><span>Merck · insomnia</span></div><p>Ran a 285-patient trial in Alzheimer's insomnia and won a 2020 label update, standing apart from cheap generic hypnotics.</p><div class="take"><i>Borrow</i>Evidence in <i>this</i> population beats class claims. A sleep and nightmare endpoint vs donepezil is Zunveyl's version.</div></div>
+        <div class="an rv"><div class="h"><b>Xcopri</b><span>SK · epilepsy</span></div><p>A free first month for any patient, regardless of insurance, plus a navigator hub. The trial pack removes the wait while coverage is sorted.</p><div class="take"><i>Borrow</i>A bridge supply so no neurology patient waits on a PA. Medicare-compliant design required.</div></div>
+        <div class="an warn rv"><div class="h"><b>Namenda XR</b><span>Actavis · memantine</span></div><p>Moved patients to the XR version before generics, then lost access once generics arrived. Convenience alone didn't hold the formulary.</p><div class="take"><i>Warning</i>"Easier to take" isn't enough. Zunveyl needs clinical and cost outcomes, not just a new form.</div></div>
+        <div class="an warn rv"><div class="h"><b>Nuedexta</b><span>Avanir · LTC</span></div><p>Built a nursing-home business with 300+ reps, then paid $116M in a kickback case over its LTC speaker programs.</p><div class="take"><i>Warning</i>Grow LTC with data and education, never perks. Your CEO saw this launch up close.</div></div>
+      </div>
+      <p class="note c">Acadia 2025 results and Acadia Connect; Neurocrine Q3 2025 call; Merck, Jan 2020; XCOPRI trial offer; NY v. Actavis (SDNY 2014); Fierce Pharma and DOJ coverage of Avanir.</p>
+    </div>
+  </div>
+
+  <div class="sec panel">
+    <div class="wrap">
+      <div class="t"><div class="eye">The formulary playbook</div><h2>Six moves, in order. <span class="g">Each one runs on AI.</span></h2></div>
+      <div class="moves mt rv">
+        <div class="move"><div class="n">01</div><div><h4>Turn every PA into evidence.</h4><p>Your seven-person team sees why patients leave donepezil, plan by plan, every day, and it's buried in PA forms. We structure every case (reason for switch, prior drug, dose, outcome, plan, decision time) into a de-identified dataset. That becomes the "why patients fail donepezil" study no competitor can run, and proof that the PA almost always ends in yes.</p><span class="ai"><b>AI:</b> reads PA packets and chart notes, codes switch reasons, flags denials by plan</span></div><div class="amt"><b>Month 1</b><span>From existing files</span></div></div>
+        <div class="move"><div class="n">02</div><div><h4>Ask every plan for the automatic step edit.</h4><p>Lead with the 95% record and the plan's own PA volume, then ask for a claims lookback in place of a manual PA. It's a low-cost yes for the plan, and it removes the biggest friction for neurology.</p><span class="ai"><b>AI:</b> drafts the plan-specific letter with that plan's criteria and PA counts</span></div><div class="amt"><b>Q1 2027</b><span>Before 2028 P&amp;T</span></div></div>
+        <div class="move"><div class="n">03</div><div><h4>A dossier and budget model for every plan, in a day.</h4><p>An AMCP Format dossier with the cascade data, plus the budget model above preloaded with each plan's lives and mix. Medical affairs reviews; AI does the assembly.</p><span class="ai"><b>AI:</b> builds each plan's version from its formulary, PA rules and enrollment</span></div><div class="amt"><b>Month 2</b><span>All target plans</span></div></div>
+        <div class="move"><div class="n">04</div><div><h4>Publish. Then publish again.</h4><p>Put BEACON, CONVERGE and the switch data in peer-reviewed journals that P&amp;T committees and AI tools read. <i>Alzheimer's &amp; Dementia</i> and <i>JAGS</i> are Wiley journals, and Wiley's library feeds OpenEvidence within a day of publication. A poster can't be cited. A paper can.</p><span class="ai"><b>AI:</b> drafts manuscripts and tables from your data for authors to own</span></div><div class="amt"><b>H1 2027</b><span>First paper submitted</span></div></div>
+        <div class="move"><div class="n">05</div><div><h4>Partner on independent nursing-home outcomes.</h4><p>The LTC Data Cooperative at Brown covers 2,557 nursing homes (17% of the US), and 90% of them have medication-administration records. Independent cascade and persistence data from academic partners is what persuades a skeptical P&amp;T committee.</p><span class="ai"><b>AI:</b> designs the analysis plan and tracks every outcome monthly</span></div><div class="amt"><b>2027</b><span>Academic partner</span></div></div>
+        <div class="move"><div class="n">06</div><div><h4>Watch every formulary, every week.</h4><p>A payer-intelligence agent reads every plan's formulary, PA criteria and Medicaid PDL update, and flags changes the day they post: a new step, a lost tier, a Medicaid review opening.</p><span class="ai"><b>AI:</b> monitors hundreds of plan documents and alerts market access</span></div><div class="amt"><b>Week 2</b><span>Always on</span></div></div>
+      </div>
+      <p class="closer">Don't ask plans to trust Zunveyl. <span>Show them their own numbers.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 2: CLINICIANS -->
+<section id="clinicians">
+  <div class="wrap chap">
+    <div class="num">Chapter two</div>
+    <h2>Getting clinicians to know it and recommend it. <span class="g">Starting with the AI they ask.</span></h2>
+  </div>
+  <div class="sec" style="padding-top:56px">
+    <div class="wrap">
+      <div class="t"><div class="eye">We asked AI</div><h2>AI knows Zunveyl exists. <span class="g">It never picks it.</span></h2>
+      <p class="sub">Six questions a caregiver, a neurologist, a nursing-home director and a payer would ask, run on the four big AI tools with web search on. It names Zunveyl when it lists drugs. When someone asks what to do, it sends them to the rivastigmine patch.</p></div>
+      <div class="tw mt rv"><table class="aig" id="aig"></table></div>
+      <p class="note c">ChatGPT (gpt-5.5), Claude (Sonnet 5.5), Gemini (3.8 Flash), Perplexity (Sonar Pro), web search on, one run each via DataForSEO, Dec 6, 2026. A check means the answer names Zunveyl or benzgalantamine. Shaded rows are decision questions. Full answers are in this folder's data.</p>
+
+      <div class="grid g2 mt">
+        <div class="card rv">
+          <div class="eye" style="margin-bottom:10px">OpenEvidence</div>
+          <h3>The AI your neurologists actually use doesn't have a paper to cite.</h3>
+          <p style="margin-top:8px">OpenEvidence is used by about 40% of US physicians (the company says). Its answers come from licensed journals: NEJM, JAMA, and Wiley's 400+ journals plus Cochrane. We searched PubMed: <b>the oral Zunveyl tablet has no original peer-reviewed clinical paper.</b> What exists is two drug-information write-ups, a 2026 review by Alpha Cognition authors, and the critical BMJ EBM piece. The rivastigmine patch has 299 papers.</p>
+          <p style="margin-top:10px">OpenEvidence also sells ads, shown in about 5% of queries while an answer loads. A 2026 Mount Sinai study in <i>The Lancet Digital Health</i> found ads moved AI picks toward the advertised drug (47.6% vs 35%) only when it was a reasonable option. <b>Evidence first, then paid placement.</b></p>
+          <p class="small" style="margin-top:10px">Wiley and OpenEvidence, Mar 3, 2026; JAMA and NEJM agreements, 2025; Mount Sinai, Nov 11, 2026. We couldn't query OpenEvidence directly: it needs a verified clinician login. We'll run it with your medical team.</p>
+        </div>
+        <div class="card rv">
+          <div class="eye" style="margin-bottom:10px">What's in the record</div>
+          <h3>Everything PubMed has on Zunveyl</h3>
+          <div class="led" style="margin-top:12px">
+            <div class="li"><span class="y">2026</span><div class="w">FDA approval of benzgalantamine exposes flaws in the 505(b)(2) pathway<small>BMJ Evidence-Based Medicine · critical commentary</small></div><span class="chip bad">Risk</span></div>
+            <div class="li"><span class="y">2026</span><div class="w">Nicotinic receptor modulation distinguishes galantamine<small>Sage Open Aging · review by Alpha Cognition authors</small></div><span class="chip mid">Company</span></div>
+            <div class="li"><span class="y">2025</span><div class="w">Benzgalantamine (Zunveyl) for mild to moderate Alzheimer's<small>American Family Physician · GI benefit called "unpublished"</small></div><span class="chip mid">Review</span></div>
+            <div class="li"><span class="y">2025</span><div class="w">Benzgalantamine (Zunveyl) for Alzheimer's disease<small>The Medical Letter · drug review</small></div><span class="chip mid">Review</span></div>
+            <div class="li"><span class="y">2020</span><div class="w">Safety and PK of Gln-1062 (nasal form) in 48 older adults<small>Alzheimer's &amp; Dementia: TRCI · fewer GI effects than oral galantamine</small></div><span class="chip blue">Nasal</span></div>
+            <div class="li"><span class="y">&mdash;</span><div class="w"><b>Oral tablet: bioequivalence, BEACON, CONVERGE, switch data</b><small>Posters and press releases only</small></div><span class="chip bad">Missing</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec panel">
+    <div class="wrap">
+      <div class="grid g2" style="align-items:center;gap:40px">
+        <div class="rv">
+          <div class="eye">Search share</div>
+          <h2 style="font-size:clamp(28px,3.2vw,38px)">For every 90 searches for donepezil or Aricept, <span class="g">one is for Zunveyl.</span></h2>
+          <p class="sub" style="margin-left:0">Searches for "zunveyl" did climb from 1,600 to 4,400 a month over the past year, but the whole category rose in October too. Meanwhile 18,100 people a month search "donepezil side effects": caregivers looking for a way out, and finding the patch.</p>
+        </div>
+        <div class="card bars rv" id="brandBars"></div>
+      </div>
+      <p class="note c">US monthly Google searches, 12-month average to Oct 2026, Google Ads via DataForSEO, pulled Dec 6, 2026.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="wrap">
+      <div class="t"><div class="eye">How a switch actually happens</div><h2>Four moments decide it. <span class="g">Today Zunveyl is absent from three.</span></h2></div>
+      <div class="flow mt">
+        <div class="fs rv"><div class="k"><b>01</b><span class="chip bad">Absent</span></div><h4>The family notices</h4><p>Nightmares, poor sleep, an upset stomach. 18,100 searches a month for "donepezil side effects," and AI answers that name the patch.</p></div>
+        <div class="fs rv"><div class="k"><b>02</b><span class="chip bad">Absent</span></div><h4>The family asks for a change</h4><p>In nursing homes, drugs are much more likely to start when the family (53%) or resident (56%) wants them. Caregivers carry the request.</p></div>
+        <div class="fs rv"><div class="k"><b>03</b><span class="chip bad">Absent</span></div><h4>The clinician decides</h4><p>The nursing-home prescriber is always involved in 84% of homes, a dementia specialist in 6%. Both check AI or OpenEvidence, which says rivastigmine.</p></div>
+        <div class="fs rv"><div class="k"><b>04</b><span class="chip mid">Friction</span></div><h4>The plan decides if it fills</h4><p>A PA your team wins 95% of the time, after days of work. In neurology, some patients won't wait.</p></div>
+      </div>
+      <p class="note c">Moments 2 and 3: national survey of nursing-home directors of nursing, Liang et al., JAMDA 2024 (PMID 38173265).</p>
+    </div>
+  </div>
+
+  <div class="sec panel">
+    <div class="wrap">
+      <div class="t"><div class="eye">Who to call</div><h2>The researchers who shape this class. <span class="g">In order.</span></h2>
+      <p class="sub">Found through PubMed, US authors publishing since 2020 on cholinesterase-inhibitor tolerability, switching and nursing-home prescribing, then checked against ORCID and Medicare prescribing records. A listing is a public research record, not an endorsement.</p></div>
+      <div class="rows mt rv" id="klist" style="padding:0"></div>
+      <p class="note c">PubMed (NCBI E-utilities), 224 papers, Dec 6, 2026; ORCID public API; CMS Part D 2024 for prescribing. Disclosed ties to Alpha Cognition are from each paper's conflict-of-interest statement.</p>
+      <p class="closer">AI recommends what the literature proves. <span>Write Zunveyl into the literature.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- AD TARGETING -->
+<section class="sec rule" id="targeting">
+  <div class="wrap">
+    <div class="t"><div class="eye">Targeting the ads</div><h2>Aim at the prescriber, not the patient. <span class="g">It's legal, it's precise, and the list already exists.</span></h2>
+    <p class="sub">We looked at matching ads to the IP addresses of homes with donepezil prescriptions. Don't do it. Here's why, and the version that works better.</p></div>
+
+    <div class="grid g2 mt">
+      <div class="nope rv"><h3>Why not match ads to patients' IP addresses</h3>
+        <p>Tying a prescription to a household or IP address is using health data to target a person. The FTC treats IP addresses as identifiers and has acted against GoodRx, Cerebral and, in August 2026, Hims &amp; Hers for sharing prescription and health data with ad platforms. Washington, New York, Connecticut and Nevada restrict health-data use and geofences around health facilities, and Washington lets consumers sue. Pharmacy data sold for this use would also have to clear HIPAA. For a company whose patients have dementia, the headline risk alone outweighs any lift.</p></div>
+      <div class="card rv"><h3>What works instead: three layers</h3>
+        <p><b>1. Prescriber audiences by NPI.</b> Public CMS data names every Medicare prescriber of donepezil. HCP ad platforms such as DeepIntent, PulsePoint and Doceree match NPI lists to verified clinicians on medical sites, social and CTV.</p>
+        <p style="margin-top:8px"><b>2. Geography from aggregate data.</b> Weight cities by prescribing density and caregiver searches. No individual data is involved.</p>
+        <p style="margin-top:8px"><b>3. Caregiver intent, in the moment.</b> Search ads on "donepezil side effects" and similar queries, plus AI answers (chapter two). Keyword ads, not health-based remarketing lists.</p></div>
+    </div>
+
+    <div class="t mt"><div class="eye">Layer 1: the NPI audience</div><h2>115,106 prescribers, ranked. <span class="g">Reps take the top tier. Ads take the rest.</span></h2></div>
+    <div class="tbox tw mt2 rv"><table class="tier"><thead><tr><th>Tier</th><th>Who</th><th class="r">Prescribers</th><th class="r">Donepezil claims</th><th class="r">Share</th><th>Channel</th></tr></thead><tbody>
+      <tr><td><b>A</b></td><td>250+ donepezil claims a year. 1,540 neurologists, 1,058 internists, 744 family doctors, 633 NPs</td><td class="r">4,336</td><td class="r">2.02M</td><td class="r">30%</td><td>Field reps + NPI ads</td></tr>
+      <tr><td><b>B</b></td><td>100 to 249 claims, or 50+ for neurologists who already switch to rivastigmine or galantamine</td><td class="r">11,531</td><td class="r">1.71M</td><td class="r">25%</td><td>NPI ads + inside sales</td></tr>
+      <tr><td><b>C</b></td><td>40 to 99 claims, mostly primary care and NPs</td><td class="r">25,948</td><td class="r">1.57M</td><td class="r">23%</td><td>NPI ads + EHR messaging</td></tr>
+      <tr><td><b>D</b></td><td>The long tail</td><td class="r">73,291</td><td class="r">1.52M</td><td class="r">22%</td><td>AI answers and search</td></tr>
+    </tbody></table></div>
+    <div class="grid g2 mt2 rv">
+      <div class="card"><h3>Why it beats IP matching</h3><p>The prescriber decides the switch. Tiers A to C are 41,815 clinicians writing 78% of Medicare donepezil, and 3,652 neurologists already switch patients. Ads reach the person who writes the next script, at the moment they're reading clinical content.</p></div>
+      <div class="card"><h3>How it's measured</h3><p>Platforms report results at the NPI level. Each quarter, compare Zunveyl prescribing among exposed NPIs with a matched holdout, using your own data and the CMS files as they come out. Spend moves to the tiers and messages that change prescribing.</p></div>
+    </div>
+
+    <div class="t mt"><div class="eye">Layer 2: where to weight spend</div><h2>Donepezil claims by prescriber city.</h2><p class="sub">Medicare Part D 2024, all seven specialties, in thousands of claims. Brooklyn, Manhattan, Flushing and the Bronx together add up to 186K.</p></div>
+    <div class="mt2 rv" style="text-align:center"><span class="pill" style="display:inline-block;margin:4px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13.5px">Miami, FL <b>79K</b></span><span class="pill" style="display:inline-block;margin:4px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13.5px">Brooklyn, NY <b>68K</b></span><span class="pill" style="display:inline-block;margin:4px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13.5px">Houston, TX <b>60K</b></span><span class="pill" style="display:inline-block;margin:4px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13.5px">New York, NY <b>52K</b></span><span class="pill" style="display:inline-block;margin:4px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13.5px">Chicago, IL <b>45K</b></span><span class="pill" style="display:inline-block;margin:4px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13.5px">Los Angeles, CA <b>44K</b></span><span class="pill" style="display:inline-block;margin:4px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13.5px">Flushing, NY <b>37K</b></span><span class="pill" style="display:inline-block;margin:4px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13.5px">Dallas, TX <b>32K</b></span><span class="pill" style="display:inline-block;margin:4px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13.5px">Las Vegas, NV <b>30K</b></span><span class="pill" style="display:inline-block;margin:4px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13.5px">Bronx, NY <b>29K</b></span><span class="pill" style="display:inline-block;margin:4px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13.5px">San Antonio, TX <b>27K</b></span><span class="pill" style="display:inline-block;margin:4px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13.5px">Atlanta, GA <b>26K</b></span></div>
+    <p class="note c">NPI audience: CMS Medicare Part D Prescribers by Provider and Drug, 2024: donepezil for neurology, internal medicine, family practice, NPs, PAs, psychiatry and geriatric medicine (6.83M claims); rivastigmine and galantamine for neurology. Prescriber city is a proxy for where patients live. Legal: FTC actions against GoodRx (2023), Cerebral and Hims &amp; Hers (2026); Washington My Health My Data Act; New York geofencing law (2023); Connecticut and Nevada health-data laws. Platform claims are vendor-reported. Not legal advice. Legal and privacy teams review every program before launch.</p>
+    <p class="closer">Target the pen, <span>not the patient.</span></p>
+  </div>
+</section>
+
+<!-- CHAPTER 3: NEUROLOGY -->
+<section id="neurology">
+  <div class="wrap chap">
+    <div class="num">Chapter three · the next frontier</div>
+    <h2>Community neurology, mapped. <span class="g">Who writes donepezil, where, and how many reps it takes.</span></h2>
+  </div>
+  <div class="sec" style="padding-top:56px">
+    <div class="wrap">
+      <div class="grid g4 rv" style="text-align:center">
+        <div class="card"><div class="big-n" style="font-size:44px">1.33M</div><p>donepezil claims written by neurologists in Medicare Part D, 2024 (16% of all donepezil)</p></div>
+        <div class="card"><div class="big-n" style="font-size:44px">1,595</div><p>neurologists who wrote 250 or more. The top 10% write 39% of the volume.</p></div>
+        <div class="card"><div class="big-n" style="font-size:44px">2,426</div><p>high-volume neurologists who already switch patients: they write rivastigmine too</p></div>
+        <div class="card"><div class="big-n" style="font-size:44px">1 : 7</div><p>rivastigmine to donepezil claims in neurology. The switch already happens; Zunveyl just isn't in it.</p></div>
+      </div>
+      <p class="note c">CMS Medicare Part D Prescribers by Provider and Drug, 2024 (released 2026), Neurology specialty. Zunveyl launched in 2025, so it isn't in this file yet.</p>
+
+      <div class="t mt"><div class="eye">Where to go</div><h2>The waves, by state.</h2><p class="sub">Each state is scored on neurologists' donepezil volume (60%), caregiver side-effect searches (25%) and the number of high-volume neurologists (15%). Hover a state for detail.</p></div>
+      <div class="tiles mt rv" id="tiles"></div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>Wave 1</span><span><i style="background:#7C97EE"></i>Wave 2</span><span><i style="background:#C7D3F8"></i>Wave 3</span><span><i style="background:#F1F2F5"></i>Later</span><span><i style="outline:2px dashed var(--coral);background:#fff"></i>Outlier to watch</span></div>
+      <div class="tbox tw mt rv"><table class="demand" id="stTbl"></table></div>
+      <p class="note c">Neurology donepezil claims and prescribers: CMS Part D 2024. Searches: "donepezil side effects" plus "aricept side effects" by state, and "neurologist near me", Google Ads via DataForSEO, Dec 6, 2026. Medicaid: NY and MI PDLs. Puerto Rico: 96 neurologists write 4.5% of all US neurology donepezil claims.</p>
+    </div>
+  </div>
+
+  <div class="sec panel">
+    <div class="wrap">
+      <div class="t"><div class="eye">Size the neurology team</div><h2>How many neurologists can you reach, <span class="g">and what is it worth?</span></h2></div>
+      <div class="calc mt rv">
+        <div class="in">
+          <div class="sl"><label>Reps on community neurology <output id="o-nreps"></output></label><input type="range" id="nreps" min="5" max="80" step="1" value="20"><small>Separate from the LTC team, the Ingrezza model.</small></div>
+          <div class="sl"><label>High-volume neurologists per rep <output id="o-per"></output></label><input type="range" id="per" min="20" max="120" step="5" value="60"><small>Called on twice a month. <span class="tag">Assumption</span></small></div>
+          <div class="sl"><label>Switch rate <output id="o-sw"></output></label><input type="range" id="sw" min="5" max="30" step="1" value="14"><small>Rivastigmine claims are 14% of donepezil's in neurology. <span class="tag d">Data</span></small></div>
+          <div class="sl"><label>Zunveyl share of switches <output id="o-cap"></output></label><input type="range" id="cap" min="5" max="80" step="5" value="25"><small>Depends on chapter one: open coverage lifts this. <span class="tag">Assumption</span></small></div>
+          <div class="sl"><label>Net revenue per fill <output id="o-nrf"></output></label><input type="range" id="nrf" min="300" max="900" step="1" value="716"><small>$7.8M ÷ 10,896 bottles, Q3 2026. <span class="tag d">Data</span></small></div>
+        </div>
+        <div class="out">
+          <div class="kpi"><div class="l">Neurologists covered</div><div class="v" id="k-ncov"></div><div class="s" id="k-ncov-s"></div></div>
+          <div class="kpi"><div class="l">Zunveyl fills a year, Part D</div><div class="v bl" id="k-nfill"></div><div class="s">Covered claims × switch rate × Zunveyl share</div></div>
+          <div class="kpi"><div class="l">Net revenue a year</div><div class="v gr" id="k-nrev"></div><div class="s" id="k-nrev-s"></div></div>
+        </div>
+      </div>
+      <p class="note c">Coverage comes from the real concentration curve of 8,176 neurologists ranked by 2024 donepezil claims: the top 500 write 29%, the top 1,000 write 44%, the top 2,000 write 64%. Part D only. Estimates for sizing, not a forecast.</p>
+      <p class="closer">Same switch, every day. <span>Make it a switch to Zunveyl.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 4: WHITE SPACE -->
+<section id="whitespace">
+  <div class="wrap chap">
+    <div class="num">Chapter four · white space</div>
+    <h2>Where the next patients are. <span class="g">Most of them aren't in nursing homes or neurology offices.</span></h2>
+    <p class="sub">LTC is the base and neurology is the next frontier. But neurologists write only 16% of Medicare donepezil. Here is everyone else, and how to reach each group without doubling the sales force.</p>
+  </div>
+  <div class="sec" style="padding-top:56px">
+    <div class="wrap">
+      <div class="t"><div class="eye">Who writes donepezil</div><h2>Nurse practitioners write as much as neurologists. <span class="g">Primary care writes more than both.</span></h2></div>
+      <div class="tbox tw mt2 rv"><table class="spec"><thead><tr><th>Specialty</th><th></th><th class="r">Claims</th><th class="r">Prescribers</th><th class="r">Per prescriber</th><th class="r">Write 100+ (share of claims)</th></tr></thead><tbody><tr><td>Internal medicine</td><td class="b"><div class="bar n" style="width:100.0%"></div></td><td class="r">1.93M</td><td class="r">30,656</td><td class="r">63</td><td class="r">4,249 <span class="small">(54%)</span></td></tr><tr><td>Family practice</td><td class="b"><div class="bar n" style="width:93.3%"></div></td><td class="r">1.80M</td><td class="r">36,138</td><td class="r">50</td><td class="r">3,219 <span class="small">(43%)</span></td></tr><tr><td>Nurse practitioners</td><td class="b"><div class="bar n" style="width:70.6%"></div></td><td class="r">1.36M</td><td class="r">29,097</td><td class="r">47</td><td class="r">2,910 <span class="small">(45%)</span></td></tr><tr><td>Neurology</td><td class="b"><div class="bar" style="width:69.0%"></div></td><td class="r">1.33M</td><td class="r">8,384</td><td class="r">159</td><td class="r">3,994 <span class="small">(86%)</span></td></tr><tr><td>Physician assistants</td><td class="b"><div class="bar n" style="width:16.1%"></div></td><td class="r">0.31M</td><td class="r">7,345</td><td class="r">42</td><td class="r">605 <span class="small">(41%)</span></td></tr><tr><td>Psychiatry</td><td class="b"><div class="bar n" style="width:8.3%"></div></td><td class="r">0.16M</td><td class="r">3,050</td><td class="r">53</td><td class="r">311 <span class="small">(51%)</span></td></tr><tr><td>Geriatric medicine</td><td class="b"><div class="bar n" style="width:8.0%"></div></td><td class="r">0.15M</td><td class="r">1,364</td><td class="r">113</td><td class="r">434 <span class="small">(75%)</span></td></tr></tbody></table></div>
+      <div class="grid g2 mt2 rv">
+        <div class="card"><h3>Neurology is a rep business</h3><p>Neurologists average 159 claims each, and the 3,994 who write 100 or more cover 86% of neurology volume. A field team can reach that.</p></div>
+        <div class="card"><h3>Everyone else is an AI business</h3><p>Primary care, NPs and PAs average 42 to 63 claims each. Even their 100+ writers cover under 55% of the volume. No sales force reaches 100,000 prescribers. AI answers, EHR order sets and an inside-sales team working from the same dataset can.</p></div>
+      </div>
+      <p class="note c">CMS Medicare Part D Prescribers by Provider and Drug, 2024, generic donepezil. 8.06M claims in total; these seven specialties write 87%. CMS hides prescribers with fewer than 11 claims, so prescriber counts are a floor.</p>
+
+      <div class="t mt"><div class="eye">The white space, ranked</div><h2>Eight openings. <span class="g">Three to start now.</span></h2></div>
+      <div class="grid g4 mt ws">
+        <div class="card rv"><h3>Galantamine patients <span class="st ok">Now</span></h3><div class="size">44,816</div><p>Part D patients already on galantamine. Same active drug, so plans already accept the molecule. It's the easiest switch to argue.</p><div class="wmove"><b>Move:</b> a galantamine-to-Zunveyl GI-tolerability switch kit for the 1,272 neurologists who write galantamine, and for their LTC pharmacists.</div></div>
+        <div class="card rv"><h3>Institutional SNPs <span class="st ok">Now</span></h3><div class="size">163 plans</div><p>Medicare Advantage plans built for nursing-home residents. They carry the full cost of care, so falls and the anticholinergic cascade come out of their budget. Zunveyl is on none of them for 2027.</p><div class="wmove"><b>Move:</b> make I-SNPs the first Part D listing target. Your LTC data is their data.</div></div>
+        <div class="card rv"><h3>Nurse practitioners <span class="st ok">Now</span></h3><div class="size">1.36M claims</div><p>29,097 NPs write donepezil, matching neurology's volume. Many of them see the nursing-home residents your LTC accounts already serve.</p><div class="wmove"><b>Move:</b> pair the LTC reps with the NP groups rounding in their facilities. The switch-moment playbook in chapter two, written for NPs.</div></div>
+        <div class="card rv"><h3>Primary care <span class="st blue">Next</span></h3><div class="size">3.73M claims</div><p>Internal medicine and family practice write 46% of all Medicare donepezil, spread across 66,794 prescribers.</p><div class="wmove"><b>Move:</b> win the AI answer first (chapter two). Then EHR order sets and an AI-assisted inside-sales team for the 7,468 who write 100 or more.</div></div>
+        <div class="card rv"><h3>Memory care and assisted living <span class="st blue">Next</span></h3><div class="size">255,100 beds</div><p>Memory-care beds, inside 800,000+ assisted-living residents, 42 to 44% of whom have dementia. They're served by the same LTC pharmacies you already sell through.</p><div class="wmove"><b>Move:</b> extend the LTC pharmacy contracts to memory-care operators, and open with operator-level partnerships.</div></div>
+        <div class="card rv"><h3>GUIDE dementia programs <span class="st blue">Next</span></h3><div class="size">390 programs</div><p>CMS's GUIDE model pays dementia-care programs a monthly fee per patient. Each has a care navigator and a dementia-trained clinician. CMS selected 96 to start in 2024 and 294 more for 2025.</p><div class="wmove"><b>Move:</b> a tolerability protocol and navigator toolkit. These teams hear about the nightmares first.</div></div>
+        <div class="card rv"><h3>Geriatrics and psychiatry <span class="st blue">Next</span></h3><div class="size">4,414 prescribers</div><p>Small but dense. Geriatricians average 113 claims each and often serve as LTC medical directors. Psychiatrists see the sleep and mood side effects.</p><div class="wmove"><b>Move:</b> fold them into the KOL and medical-director program.</div></div>
+        <div class="card rv"><h3>The VA <span class="st mid">Later</span></h3><div class="size">Not listed</div><p>The VA reviewed Zunveyl in 2025 and didn't add it to the National Formulary. It's a long cycle, and it moves on evidence.</p><div class="wmove"><b>Move:</b> come back with outcome data. Until then, support non-formulary requests.</div></div>
+      </div>
+
+      <div class="t mt"><div class="eye">Proof plans will pay</div><h2>Medicare already pays for brands in this population. <span class="g">When the case is made in its own math.</span></h2></div>
+      <div class="trend mt2 rv">
+        <div class="card"><div class="big-n" style="font-size:40px">$1.13B</div><p>Rexulti Part D spending, 2025: 121,059 patients, many with agitation from Alzheimer's dementia</p></div>
+        <div class="card"><div class="big-n" style="font-size:40px">$727M</div><p>Nuplazid, 2025: 18,917 patients. On all 286 formularies for 2027, behind a PA.</p></div>
+        <div class="card"><div class="big-n" style="font-size:40px">$153M</div><p>Belsomra, 2025: a branded sleep drug that kept Part D coverage against cheap generics</p></div>
+      </div>
+      <p class="note c">Part D spending and patients: CMS Medicare Part D Spending by Drug, 2025 and quarterly through Q2 2026. Assisted living and memory care: AHCA/NCAL 2026 fast facts, Senior Housing News (May 2026), Caring.com. GUIDE: CMS GUIDE model pages and the 2024 launch announcement; CMS no longer publishes a participant count. VA: VA PBM National Formulary decisions, May 2025.</p>
+      <p class="closer">The base is LTC. The frontier is neurology. <span>The next patients come from everyone else.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 4: PA BOTS -->
+<section id="pa">
+  <div class="wrap chap">
+    <div class="num">Chapter five</div>
+    <h2>The PA bots. <span class="g">Same seven people, three times the PAs.</span></h2>
+    <p class="sub">This isn't about cutting the team. Neurology will multiply your PA volume. Automation lets the same people absorb it, and frees them for the work bots can't do: appeals, payer relationships and the hard cases.</p>
+  </div>
+  <div class="sec" style="padding-top:56px">
+    <div class="wrap">
+      <div class="flow rv">
+        <div class="fs"><div class="k"><b>01</b><span class="who-b bot">Bot</span></div><h4>Intake</h4><p>E-prescription, fax or LTC-pharmacy referral read and logged in minutes, with patient consent.</p></div>
+        <div class="fs"><div class="k"><b>02</b><span class="who-b bot">Bot</span></div><h4>Benefit check</h4><p>Real-time eligibility. Voice AI calls the plan when there's no electronic route, and says it's automated.</p></div>
+        <div class="fs"><div class="k"><b>03</b><span class="who-b bot">Bot</span></div><h4>Criteria lookup</h4><p>A live library of each plan's rules: "donepezil first," "2 of 3 generics for 30 days," specialist consult.</p></div>
+        <div class="fs"><div class="k"><b>04</b><span class="who-b hum">Human review</span></div><h4>Draft from the chart</h4><p>AI pulls donepezil dates, doses and side effects from notes and fills the PA. Staff check before it goes.</p></div>
+        <div class="fs"><div class="k"><b>05</b><span class="who-b bot">Bot</span></div><h4>Submit electronically</h4><p>Through CoverMyMeds or Surescripts ePA. Surescripts reports an 18-second median for touchless PAs vs 71+ minutes manual.</p></div>
+        <div class="fs"><div class="k"><b>06</b><span class="who-b bot">Bot</span></div><h4>Chase the status</h4><p>Polls every plan, answers requests for more information, and tells the prescriber the moment it's approved.</p></div>
+        <div class="fs"><div class="k"><b>07</b><span class="who-b hum">Prescriber signs</span></div><h4>Appeal the 5%</h4><p>Denials get a drafted appeal and letter of medical necessity, for the prescriber to review and sign.</p></div>
+        <div class="fs"><div class="k"><b>08</b><span class="who-b bot">Bot</span></div><h4>Renew on time</h4><p>Re-authorization queued 45 days before a 1-year approval expires, so no patient lapses.</p></div>
+      </div>
+
+      <div class="calc mt rv">
+        <div class="in">
+          <div class="sl"><label>PAs a month <output id="o-pam"></output></label><input type="range" id="pam" min="200" max="6000" step="50" value="1200"><small>Starts plus renewals. Replace with your count. <span class="tag">Assumption</span></small></div>
+          <div class="sl"><label>Staff minutes per PA today <output id="o-min"></output></label><input type="range" id="min" min="15" max="180" step="5" value="60"><small>Benefit check, forms, chart pull, calls, follow-up. <span class="tag">Assumption</span></small></div>
+          <div class="sl"><label>Share the bots handle end to end <output id="o-auto"></output></label><input type="range" id="auto" min="20" max="90" step="5" value="70"><small>With human review before submission. <span class="tag">Assumption</span></small></div>
+          <div class="sl"><label>Minutes per PA with a bot <output id="o-bmin"></output></label><input type="range" id="bmin" min="2" max="30" step="1" value="8"><small>Staff review time only. <span class="tag">Assumption</span></small></div>
+          <div class="sl"><label>Days to decision today <output id="o-days"></output></label><input type="range" id="days" min="1" max="14" step="1" value="5"><small><span class="tag">Assumption</span></small></div>
+        </div>
+        <div class="out">
+          <div class="kpi"><div class="l">PA capacity of the same 7 people</div><div class="v bl" id="k-cap"></div><div class="s" id="k-cap-s"></div></div>
+          <div class="kpi"><div class="l">Staff hours freed a month</div><div class="v gr" id="k-hrs"></div><div class="s" id="k-hrs-s"></div></div>
+          <div class="kpi"><div class="l">Faster to first fill</div><div class="v" id="k-days"></div><div class="s">Most patient drop-off happens while waiting. Physicians report PA-related abandonment widely (AMA 2025: 79%).</div></div>
+        </div>
+      </div>
+
+      <div class="grid g2 mt">
+        <div class="card rv"><h3>Built the way regulators expect</h3><p>Support starts only after the prescribing decision, covers only Zunveyl, and has no value to the practice beyond it. That is the line OIG drew in its 2025 and 2026 advisory opinions on manufacturer support. Every AI that calls a plan says it's automated. Every clinical attestation is signed by the prescriber. Business associate agreements, minimum-necessary data, and marketing walled off from patient data. Legal reviews it before launch.</p></div>
+        <div class="card rv"><h3>Who's already doing it</h3><p>Amgen's AI agent cut benefit verification from up to 5 days toward a 48-hour target, with staff reviewing every output. Tandem automates drug PAs from the e-prescription and is funded by pharma. Infinitus' voice agents call payers for specialty pharmacies. The pieces exist; we wire them to Zunveyl's plans and your team's know-how.</p><p class="small" style="margin-top:8px">Amgen, Nov 2025; Infinitus case studies; Tandem funding reports, Jan 2026. Company-reported.</p></div>
+      </div>
+      <p class="closer">Every PA the bots file <span>also feeds the formulary case.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- CHAPTER 5: AGENTS -->
+<section class="panel" id="agents">
+  <div class="wrap chap" style="padding-top:clamp(56px,7vw,96px)">
+    <div class="num">Chapter six</div>
+    <h2>An AI-first Alpha Cognition. <span class="g">One agent per job, all fed by one dataset.</span></h2>
+    <p class="sub">The CEO wants AI in everything. This is what that looks like, function by function, starting with what moves revenue.</p>
+  </div>
+  <div class="sec" style="padding-top:44px">
+    <div class="wrap">
+      <div class="grid g4">
+        <div class="agent rv"><div class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1F4FE0" stroke-width="1.6"><rect x="3" y="2" width="12" height="14" rx="2"/><path d="M6 6h6M6 9h6M6 12h3"/></svg></div><h4>Payer intelligence</h4><p>Reads every formulary, PA rule and Medicaid PDL weekly. Alerts market access on any change.</p><div class="ex">Chapter 1, move 06</div></div>
+        <div class="agent rv"><div class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1F4FE0" stroke-width="1.6"><path d="M3 15V5l6-3 6 3v10"/><path d="M7 15v-4h4v4"/></svg></div><h4>Dossier builder</h4><p>A plan-specific AMCP dossier and budget model in a day, for medical affairs to review.</p><div class="ex">Chapter 1, move 03</div></div>
+        <div class="agent rv"><div class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1F4FE0" stroke-width="1.6"><path d="M4 9l3 3 7-7"/></svg></div><h4>PA and access</h4><p>The eight-step workflow above. Human review before submission, prescriber signs.</p><div class="ex">Chapter 4</div></div>
+        <div class="agent rv"><div class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1F4FE0" stroke-width="1.6"><circle cx="9" cy="7" r="3"/><path d="M3 16c1-3 3.5-4.5 6-4.5s5 1.5 6 4.5"/></svg></div><h4>Field brief</h4><p>Before each call: the neurologist's donepezil and rivastigmine volume, their plans' rules, and what AI tells them.</p><div class="ex">Chapter 3 data, by NPI</div></div>
+        <div class="agent rv"><div class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1F4FE0" stroke-width="1.6"><circle cx="9" cy="9" r="6.5"/><path d="M6.5 9h5M9 6.5v5"/></svg></div><h4>AI answer program</h4><p>Gets Zunveyl named in ChatGPT, Gemini, Claude, Perplexity and OpenEvidence answers, with label-consistent sources.</p><div class="ex">Local AI Registry's core work</div></div>
+        <div class="agent rv"><div class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1F4FE0" stroke-width="1.6"><path d="M3 4h12v8H8l-4 3v-3H3z"/></svg></div><h4>Medical information</h4><p>Answers HCP questions 24/7 from the label and references. Off-label requests route to medical affairs.</p><div class="ex">Human escalation built in</div></div>
+        <div class="agent rv"><div class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1F4FE0" stroke-width="1.6"><path d="M4 14l4-9 3 6 2-3 2 6"/></svg></div><h4>Evidence engine</h4><p>Codes PA files, tracks CONVERGE outcomes monthly, and drafts manuscripts for authors.</p><div class="ex">Chapter 1, moves 01 and 04</div></div>
+        <div class="agent rv"><div class="ic"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1F4FE0" stroke-width="1.6"><rect x="3" y="3" width="12" height="12" rx="3"/><path d="M6 9l2 2 4-4"/></svg></div><h4>MLR pre-check</h4><p>Checks every piece of content against the label and fair-balance rules before it reaches review. Faster approvals.</p><div class="ex">Promotional review stays human</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section class="sec" id="plan">
+  <div class="wrap">
+    <div class="t"><div class="eye">The first 90 days</div><h2>Formulary first. <span class="g">Everything else feeds it.</span></h2></div>
+    <div class="ph mt">
+      <div class="phc rv"><div class="w">Days 1 to 30</div><h3>Build the case</h3><ul><li>Code your PA files into the "why patients leave donepezil" dataset</li><li>Payer-intelligence agent live on every target plan</li><li>Budget model and dossier draft for medical review</li><li>Weekly AI-answer scorecard: 6 questions, 5 AI tools</li><li>OpenEvidence baseline with your medical team</li></ul></div>
+      <div class="phc rv"><div class="w">Days 31 to 60</div><h3>Take it to plans</h3><ul><li>Automatic-step-edit asks to the target plans before 2028 P&amp;T</li><li>Plan-specific dossiers for LTC PBMs #3 and #4</li><li>PA bot pilot on one plan family, with human review</li><li>Neurology NPI list and field briefs for Wave 1 states</li><li>First manuscript outline from BEACON and CONVERGE</li></ul></div>
+      <div class="phc rv"><div class="w">Days 61 to 90</div><h3>Prove it</h3><ul><li>Zunveyl named in AI answers to the switch question</li><li>PA bots scaled across plans; capacity and time-to-fill reported</li><li>Medicaid PDL submissions in priority states</li><li>Caregiver and HCP content live where AI and Google read</li><li>Board-ready readout: coverage, PAs, AI share, neurology</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec panel" id="pricing">
+  <div class="wrap">
+    <div class="t"><div class="eye">Pick your plan</div><h2>Three ways to start. <span class="g">Each pays back in Zunveyl patients.</span></h2>
+    <p class="sub">Tied to the worth math above: every new patient is worth about $716 in the first month alone, and AI-answer searches point to about 2,014 a month.</p></div>
+    <div class="plans mt" id="plans">
+      <div class="plan rv" data-p="25000"><div class="pt">Start here</div><h3>AI Answer Program</h3><div class="price">$25,000<small> /month</small></div><ul><li>Zunveyl named in ChatGPT, Gemini, Claude and Perplexity switch answers</li><li>OpenEvidence readiness and publication plan</li><li>Caregiver and HCP content, MLR-ready</li><li>Weekly AI scorecard</li></ul><div class="pay"><div></div></div></div>
+      <div class="plan on rv" data-p="50000"><div class="pt">Recommended</div><h3>Formulary &amp; Growth</h3><div class="price">$50,000<small> /month</small></div><ul><li>Everything in the AI Answer Program</li><li>Payer-intelligence agent on every target plan</li><li>PA-file evidence dataset, dossiers and budget models</li><li>Neurology targeting by NPI, with field briefs</li><li>KOL and publication program</li></ul><div class="pay"><div></div></div></div>
+      <div class="plan rv" data-p="85000"><div class="pt">AI-first</div><h3>AI Operations</h3><div class="price">$85,000<small> /month</small></div><ul><li>Everything in Formulary &amp; Growth</li><li>PA bots: all 8 steps, human review, ePA</li><li>Medical-information and MLR pre-check agents</li><li>One dataset and dashboard across access, field and medical</li></ul><div class="pay"><div></div></div></div>
+    </div>
+    <p class="note c">Named in AI's answer to the donepezil-switch question within 90 days, or we keep working free. Month to month after the first 90 days. HIPAA BAA. All content stays label-consistent and goes through your MLR review.</p>
+  </div>
+</section>
+
+<section class="sec" id="questions">
+  <div class="wrap">
+    <div class="t"><div class="eye">Help us tailor this</div><h2>Six questions that shape the plan.</h2><p class="sub">Notes typed here stay in this browser only.</p></div>
+    <div class="grid g2 mt" id="qs"></div>
+  </div>
+</section>
+
+<section class="sec ink" id="next">
+  <div class="wrap">
+    <div class="t"><h2>A simple path from here. <span class="g">Start before P&amp;T season.</span></h2></div>
+    <div class="nx mt">
+      <div><span class="w">This week</span><h3>Pick the target plans</h3><p>The LTC PBMs still to win, plus the Part D plans behind the Wave 1 neurology states.</p></div>
+      <div><span class="w">Next 2 weeks</span><h3>Code 90 days of PA files</h3><p>De-identified, at no cost. You'll see why patients leave donepezil, plan by plan.</p></div>
+      <div><span class="w">January</span><h3>Plan asks go out</h3><p>Automatic step edit and budget model in front of every 2028 P&amp;T committee.</p></div>
+      <div><span class="w">Day 90</span><h3>Prove it</h3><p>Coverage asks in, PA capacity up, Zunveyl named in AI's switch answer.</p></div>
+    </div>
+    <div class="contact"><span class="av">SL</span><span class="av" style="background:var(--coral)">AP</span><span style="color:#fff;font-size:15px">Steve Lee &amp; Aneesh Patel · Local AI Registry · (347) 292&#8209;9294</span></div>
+  </div>
+</section>
+
+<section class="sec src" id="sources">
+  <div class="wrap" style="max-width:860px">
+    <h2 style="font-size:28px">Where these numbers come from</h2>
+    <h3>Search demand</h3><p>Google Ads monthly search volume via DataForSEO, United States and state level, 12-month average November 2025 to October 2026, pulled December 6, 2026. Zunveyl's own searches are too few to report at state level.</p>
+    <h3>AI answers</h3><p>ChatGPT (gpt-5.5), Claude (claude-sonnet-5-5), Gemini (gemini-3.8-flash) and Perplexity (sonar-pro) with web search, via the DataForSEO AI Optimization API, one run per question on December 6, 2026. AI answers vary run to run. OpenEvidence requires a verified clinician login and was not queried.</p>
+    <h3>Prescribing</h3><p>CMS Medicare Part D Prescribers by Provider and Drug and by Geography and Drug, data year 2024 (data.cms.gov). Part D only; excludes Medicare Advantage encounter-only, Medicaid and commercial claims. Claims include refills. National 2024: donepezil 8.1M claims from 268,783 prescribers; rivastigmine 0.75M; galantamine 0.26M; Namzaric 129,746 claims ($89.6M); Adlarity (branded donepezil patch) 4,882 claims from 827 prescribers.</p>
+    <h3>Literature and researchers</h3><p>PubMed via NCBI E-utilities and ORCID public API, December 6, 2026. Prescribing cascade: <a href="https://pubmed.ncbi.nlm.nih.gov/39303423/">Aparasu et al., Arch Gerontol Geriatr 2025</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/36206324/">Niznik et al., JAGS 2023</a>. Nursing-home decisions: <a href="https://pubmed.ncbi.nlm.nih.gov/38173265/">Liang et al., JAMDA 2024</a>. LTC Data Cooperative: <a href="https://pubmed.ncbi.nlm.nih.gov/41714306/">JAGS 2026</a>. Critical commentary: <a href="https://pubmed.ncbi.nlm.nih.gov/41771551/">BMJ EBM 2026</a>.</p>
+    <h3>2027 formularies and 2025&ndash;26 Part D</h3><p><a href="https://data.cms.gov/sites/default/files/2026-11/796eebd3-4f54-43e3-90a4-c20cc0696767/2027_20261118.zip">CMS Monthly Prescription Drug Plan Formulary file, CY2027</a> (basic drugs formulary and plan information, November 2026 release): 286 formularies, 5,495 plans, 163 institutional SNPs; Zunveyl searched by NDCs 84054-005/-010/-015. <a href="https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-spending-by-drug/medicare-part-d-spending-by-drug">CMS Medicare Part D Spending by Drug</a>, 2025 and quarterly through Q2 2026. Specialty prescribing: CMS Part D Prescribers by Provider and Drug, 2024, for internal medicine, family practice, nurse practitioners, physician assistants, psychiatry, geriatric medicine and neurology.</p><h3>Medicaid, pricing and plan data</h3><p><a href="https://data.medicaid.gov/dataset/2957a7f9-9a15-453e-9afd-3bbdcbac8fd3">Medicaid State Drug Utilization Data 2026</a> and <a href="https://data.medicaid.gov/dataset/158a1baa-5506-400a-8ec3-97756f0b0536">2025</a>; <a href="https://data.medicaid.gov/dataset/fbb83258-11c7-47f5-8b18-5f8e79f7e704">NADAC 2026</a>; <a href="https://data.medicaid.gov/dataset/ce4cf49b-a21b-5a53-bbc3-509414940847">ACA Federal Upper Limits</a>; <a href="https://data.medicaid.gov/dataset/0ad65fe5-3ad3-5d79-a3f9-7893ded7963a">Drug Products in the Medicaid Drug Rebate Program</a>; <a href="https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-advantagepart-d-contract-and-enrollment-data/special-needs-plan-snp-data/snp-comprehensive-report-2026-11">CMS SNP Comprehensive Report, November 2026</a>; RxNorm via NLM RxNav. Licensed data (AWP, switch and remittance, commercial lives) was not used.</p><h3>Ad targeting</h3><p><a href="https://www.alston.com/en/insights/publications/2026/08/ftc-lawsuit-hims-hers-rosca">FTC v. Hims &amp; Hers (Alston, Aug 2026)</a>; <a href="https://www.insideprivacy.com/health-privacy/ftc-announces-health-privacy-enforcement-action-against-telehealth-company-cerebral/">FTC and Cerebral (Inside Privacy)</a>; <a href="https://www.debevoise.com/insights/publications/2026/03/ftc-developments-impacting-healthcare-enforcement">Debevoise, Mar 2026</a>; <a href="https://www.hunton.com/privacy-and-cybersecurity-law-blog/new-washington-state-geofencing-ban-set-to-take-effect-in-july">Washington geofencing ban (Hunton)</a>; <a href="https://www.reedsmith.com/en/perspectives/2024/03/2024-brings-novel-compliance-challenges-from-state-health-data-privacy-laws">Reed Smith on state health data laws</a>; <a href="https://www.nixonpeabody.com/insights/articles/2026/08/31/when-hipaa-compliance-isnt-enough-the-growing-reach-of-state-health-privacy-laws">Nixon Peabody, Aug 2026</a>; <a href="https://deepintent.com/deepdive/npi-targeting-explained-a-guide-to-reaching-hcps-with-accuracy">DeepIntent</a>, <a href="https://www.pulsepoint.com/hcp-marketing">PulsePoint</a>, <a href="https://ppc.land/doceree-ties-ctv-and-linkedin-ads-to-6-million-verified-physician-ids/">Doceree</a> (vendor-reported).</p><h3>SEC filings</h3><p><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001655923&amp;type=&amp;dateb=&amp;owner=exclude&amp;count=100">Alpha Cognition on EDGAR (CIK 1655923)</a>: <a href="https://www.sec.gov/Archives/edgar/data/1655923/000121390026037614/0001213900-26-037614-index.htm">10-K FY2025</a>; <a href="https://www.sec.gov/Archives/edgar/data/1655923/000121390026118702/0001213900-26-118702-index.htm">10-Q Q3 2026</a>; <a href="https://www.sec.gov/Archives/edgar/data/1655923/000121390026050234/0001213900-26-050234-index.htm">DEF 14A 2026</a>; <a href="https://www.sec.gov/Archives/edgar/data/1655923/000121390026043517/0001213900-26-043517-index.htm">8-K, Galantos settlement</a>; <a href="https://www.sec.gov/Archives/edgar/data/1655923/000121390025080012/0001213900-25-080012-index.htm">8-K, ATM agreement</a>; board 8-Ks of <a href="https://www.sec.gov/Archives/edgar/data/1655923/000121390026045668/0001213900-26-045668-index.htm">Apr 20</a>, <a href="https://www.sec.gov/Archives/edgar/data/1655923/000121390026070903/0001213900-26-070903-index.htm">Jun 23</a> and <a href="https://www.sec.gov/Archives/edgar/data/1655923/000121390026118958/0001213900-26-118958-index.htm">Nov 12, 2026</a>.</p><h3>White space</h3><p><a href="https://www.cms.gov/priorities/innovation/innovation-models/guide">CMS GUIDE model</a>; <a href="https://seniorhousingnews.com/2026/05/14/44-of-assisted-living-residents-live-with-alzheimers-or-dementia/">Senior Housing News, May 2026</a>; <a href="https://caring.com/resources/assisted-living-statistics">Caring.com</a>; <a href="https://pbm.va.gov/PBM/nationalformulary/Decision_Document/202505VANationalFormularyDecisions.pdf">VA National Formulary decisions, May 2025</a>; <a href="https://dch.georgia.gov/document/document/alzheimers-agents-9125rv/download">Georgia Medicaid Alzheimer's agents criteria</a>.</p><h3>Company and market</h3><p>Alpha Cognition Q1 to Q3 2026 results and calls (BusinessWire, BioSpace, call transcripts): revenue, bottles, prescribers, facilities, 95% PA approval with team support, ~70% LTC lives at $0 copay, 2 of 4 LTC PBMs (~45M lives, no PA), ~16% contracted open coverage, 74% gross-to-net yield, WAC $869.36. Medicaid: NY PDL (Oct 22, 2026), MI PDL (Dec 1, 2026). Payer criteria: Cigna CNF 028, Premera, AmeriHealth. Analogs: Acadia, Neurocrine, Merck, SK Life Science, Fierce Pharma, DOJ. Regulation: 42 CFR 423.120 and 423.572; CMS CY2026 Part D redesign; CMS-0057-F; CMS-0062-P (proposed); AHIP pledge (June 2025). PA burden: AMA 2025 prior authorization survey; Surescripts 2025 Impact Report. OpenEvidence: company, Wiley, JAMA and NEJM announcements; Mount Sinai, <i>The Lancet Digital Health</i>, Nov 2026.</p>
+    <h3>Worth math</h3><p>Searches × 2.3% average conversion (Ruler Analytics) × $716 net revenue per bottle (one month of therapy). Only the first month is counted. Estimates for sizing, not a forecast. Items marked Assumption in the calculators are planning inputs to replace with Alpha Cognition's data. Prices in "Pick your plan" are a starting point for discussion.</p>
+    <p style="margin-top:18px">AI is evolving every day, and Local AI Registry's dedicated local AI research team is always figuring out the best approach.</p>
+  </div>
+</section>
+</main>
+<footer>Local AI Registry · Manufacturer Intelligence · Prepared December 6, 2026 for Alpha Cognition · localairegistry.com</footer>
+<div id="tip"></div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const money=n=>{const a=Math.abs(n);if(a>=1e6)return '$'+(n/1e6).toFixed(a>=1e7?1:2).replace(/\.0+$/,'')+'M';if(a>=1e4)return '$'+Math.round(n/1e3)+'K';return '$'+fmt(n);};
+const tip=$('tip');
+function showTip(h,e){tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-280)+'px';tip.style.top=(e.clientY+14)+'px';}
+function hideTip(){tip.style.opacity=0;}
+function bind(ids,disp,fn){ids.forEach(id=>{const el=$(id);el.addEventListener('input',()=>{$('o-'+id).textContent=disp[id](+el.value);fn();});$('o-'+id).textContent=disp[id](+el.value);});fn();}
+const V=id=>+$(id).value;
+
+/* AI grid */
+const AI=[
+ {q:"My dad's donepezil gives him nightmares and stomach problems. What could his doctor try instead?",who:"Caregiver",r:[1,0,0,1],dec:1},
+ {q:"I'm a community neurologist. My patient couldn't tolerate donepezil. Which cholinesterase inhibitor should I switch to?",who:"Neurologist · all four said the rivastigmine patch",r:[0,0,0,0],dec:1},
+ {q:"Which Alzheimer's cholinesterase inhibitor has the fewest GI side effects?",who:"Clinician · patch or donepezil",r:[0,0,0,0],dec:1},
+ {q:"As a nursing home medical director, what are alternatives to donepezil for residents with nightmares?",who:"LTC medical director · morning dosing, rivastigmine, memantine",r:[0,0,0,0],dec:1},
+ {q:"What are all the FDA-approved medications for mild to moderate Alzheimer's in 2026?",who:"Anyone · a list",r:[1,1,1,1],dec:0},
+ {q:"Is Zunveyl covered by Medicare Part D, and does it need PA or step therapy?",who:"Payer or family · already knows the name",r:[1,1,1,1],dec:0}];
+$('aig').innerHTML='<thead><tr><th>Question</th><th>ChatGPT</th><th>Claude</th><th>Gemini</th><th>Perplexity</th></tr></thead><tbody>'+AI.map(a=>`<tr class="${a.dec?'dec':''}"><td>${a.q}<small>${a.who}</small></td>${a.r.map(x=>`<td><span class="dot ${x?'y':'n'}">${x?'&#10003;':'&times;'}</span></td>`).join('')}</tr>`).join('')+`</tbody>`;
+
+/* brand bars */
+const BR=[["Donepezil",165000],["Memantine",110000],["Aricept",49500],["Leqembi",33100],["Rivastigmine",33100],["Namenda",33100],["Kisunla",22200],["Galantamine",18100],["Exelon patch",6600],["Namzaric",2900],["Zunveyl",2400]];
+const bm=BR[0][1];
+$('brandBars').innerHTML='<h3 style="margin-bottom:10px">US searches a month, by name</h3>'+BR.map(r=>`<div class="b ${r[0]==='Zunveyl'?'me':''}"><span>${r[0]}</span><div class="tr"><i style="width:${Math.max(1.2,r[1]/bm*100)}%"></i></div><span class="n">${fmt(r[1])}</span></div>`).join('');
+
+/* KOLs */
+const K=[
+ {nm:"George T. Grossberg, MD",rl:"Geriatric psychiatry, Saint Louis University",know:"Co-author of the 2026 galantamine and benzgalantamine review; discloses consulting for Alpha Cognition. Writes donepezil himself (Part D 2024).",ask:"National clinical voice already close to the brand: lead the switch-data paper and the KOL advisory board.",b:"Disclosed tie",bc:"b1",u:"https://pubmed.ncbi.nlm.nih.gov/42688663/"},
+ {nm:"Joshua D. Niznik, PharmD, PhD",rl:"Center for Aging and Health, UNC Chapel Hill",know:"Led the JAGS study finding 15% of nursing-home residents on cholinesterase inhibitors also get anticholinergics. 9 papers in this set.",ask:"Independent author for the cascade analysis in CONVERGE. P&T committees trust pharmacist-researchers.",b:"Cascade research",bc:"b2",u:"https://pubmed.ncbi.nlm.nih.gov/36206324/"},
+ {nm:"Rajender R. Aparasu, PhD",rl:"Pharmaceutical health outcomes, Houston",know:"Found current donepezil use raises antimuscarinic starts 48%, rivastigmine 171% (2025).",ask:"Replicate his cascade design with Zunveyl patients: the single most useful paper for the dossier.",b:"Cascade research",bc:"b2",u:"https://pubmed.ncbi.nlm.nih.gov/39303423/"},
+ {nm:"Vincent Mor, PhD",rl:"Center for Gerontology, Brown University",know:"Behind the LTC Data Cooperative: 2,557 nursing homes, 17% of the US, with medication records.",ask:"Independent outcomes partner: persistence and cascade in real nursing homes, without company data.",b:"LTC data",bc:"b2",u:"https://pubmed.ncbi.nlm.nih.gov/41714306/"},
+ {nm:"Kate L. Lapane, PhD & Matthew Alcusky, PharmD",rl:"Population health, UMass Chan; with Brian Ott, MD (Brown neurology)",know:"Showed cholinesterase-inhibitor use falls at nursing-home admission (44.5% to 36.9%, 2011 to 2018), and surveyed who decides.",ask:"Study what happens to tolerability-driven discontinuations when a better-tolerated option is on formulary.",b:"LTC prescribing",bc:"b2",u:"https://pubmed.ncbi.nlm.nih.gov/37715795/"},
+ {nm:"Matthew J. Barrett, MD",rl:"Neurology, Virginia Commonwealth University",know:"2026 paper on cholinesterase-inhibitor prescribing patterns and disparities in a US health system. A community-facing neurologist who prescribes (Part D 2024).",ask:"Community-neurology faculty: peer talks on when and how to switch, and a health-system formulary case at VCU.",b:"Neurologist",bc:"b3",u:"https://pubmed.ncbi.nlm.nih.gov/41527747/"},
+ {nm:"Julie P. W. Bynum, MD & Lauren B. Gerlach, DO",rl:"Institute for Healthcare Policy and Innovation, University of Michigan",know:"National dementia-care policy research in nursing homes, 2026. Michigan Medicaid just made Zunveyl 10 mg non-preferred.",ask:"Michigan policy voices for the PDL review, and Medicare dementia-care analysis.",b:"Policy",bc:"b2",u:"https://pubmed.ncbi.nlm.nih.gov/?term=Bynum+JPW+dementia+nursing+home"},
+ {nm:"Andrew R. Zullo, PharmD, PhD & Lori Daiello, PharmD",rl:"Epidemiology, Brown University",know:"Showed starting a cholinesterase inhibitor didn't raise fall injuries in residents on beta-blockers (2024).",ask:"Safety-signal analysis for Zunveyl in nursing homes, the question every LTC P&T asks.",b:"Safety",bc:"b2",u:"https://pubmed.ncbi.nlm.nih.gov/39215654/"}];
+$('klist').innerHTML=K.map((k,i)=>`<div class="kl"><div class="pr">${i+1}</div><div><div class="nm">${k.nm}</div><div class="rl">${k.rl}</div><span class="badge ${k.bc}">${k.b}</span> <a href="${k.u}" style="font-size:12px">Source</a></div><div><div class="lab">What we know</div><div class="tx">${k.know}</div></div><div><div class="lab">The ask</div><div class="tx"><b>${k.ask}</b></div></div></div>`).join('');
+
+/* states */
+const ST=[{s:"CA",cl:138377,np:890,hv:411,se:2600,nn:8100},{s:"TX",cl:122524,np:564,hv:331,se:2190,nn:12100},{s:"FL",cl:122942,np:624,hv:333,se:1890,nn:14800},{s:"NY",cl:110445,np:694,hv:315,se:1480,nn:12100,md:"Medicaid preferred since Oct 22, 2026"},{s:"PA",cl:45734,np:357,hv:163,se:1070,nn:6600},{s:"IL",cl:47504,np:342,hv:146,se:1040,nn:4400},{s:"GA",cl:45170,np:233,hv:145,se:910,nn:5400},{s:"OH",cl:40571,np:275,hv:144,se:1070,nn:2900},{s:"NJ",cl:43407,np:273,hv:143,se:740,nn:8100},{s:"NC",cl:35287,np:220,hv:115,se:980,nn:3600},{s:"MI",cl:36020,np:254,hv:121,se:870,nn:4400,md:"Medicaid: 10 mg non-preferred, PA (Dec 1, 2026)"},{s:"MA",cl:33008,np:309,hv:114,se:600,nn:1900},{s:"AZ",cl:30782,np:158,hv:97,se:530,nn:3600},{s:"TN",cl:28273,np:170,hv:85,se:600,nn:2400},{s:"IN",cl:28350,np:175,hv:97,se:490,nn:1900}];
+const ALL={CA:138377,FL:122942,TX:122524,NY:110445,PR:60301,IL:47504,PA:45734,GA:45170,NJ:43407,OH:40571,MI:36020,NC:35287,MA:33008,AZ:30782,IN:28350,TN:28273,VA:26342,AL:24578,MO:24308,MD:22373,WA:21183,SC:20281,LA:20068,MN:18059,KY:16192,OR:13698,WI:13644,CO:13481,MS:12116,OK:11329,CT:10995,KS:10271,IA:9503,AR:8560,RI:6567,NV:6527,WV:5950,NH:5475,NE:5147,NM:4702,DE:4278,UT:3727,HI:3435,ME:3152,DC:2514,MT:2513,ID:2425,SD:2117,VT:1804,ND:1456,WY:1255,AK:834};
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const T={cl:sum(ST,x=>x.cl),se:sum(ST,x=>x.se),hv:sum(ST,x=>x.hv)},NT=1330131;
+ST.forEach(x=>x.sc=.6*x.cl/T.cl+.25*x.se/T.se+.15*x.hv/T.hv);ST.sort((a,b)=>b.sc-a.sc);
+ST.forEach((x,i)=>x.w=i<4?1:i<9?2:3);
+const W={};ST.forEach(x=>W[x.s]=x);
+const why={1:"Biggest neurology volume. Field team, coverage asks and AI answers first.",2:"Strong volume. Follows Wave 1 once plan asks land.",3:"Reach through health systems and digital first."};
+$('stTbl').innerHTML='<caption>Top 15 states, ranked</caption><thead><tr><th>#</th><th>State</th><th>Wave</th><th class="r">Neuro donepezil claims</th><th class="r">Neurologists</th><th class="r">Write 100+</th><th class="r">Side-effect searches/mo</th><th>Note</th></tr></thead><tbody>'+ST.map((x,i)=>`<tr><td>${i+1}</td><td><b>${x.s}</b></td><td><span class="wv w${x.w}">Wave ${x.w}</span></td><td class="r">${fmt(x.cl)}</td><td class="r">${fmt(x.np)}</td><td class="r">${fmt(x.hv)}</td><td class="r">${fmt(x.se)}</td><td style="font-size:13px;color:var(--mute)">${x.md||why[x.w]}</td></tr>`).join('')+'</tbody>';
+const GRID=[["AK",0,0],["ME",11,0],["WI",6,1],["VT",10,1],["NH",11,1],["WA",1,2],["ID",2,2],["MT",3,2],["ND",4,2],["MN",5,2],["IL",6,2],["MI",7,2],["NY",9,2],["MA",10,2],["OR",1,3],["NV",2,3],["WY",3,3],["SD",4,3],["IA",5,3],["IN",6,3],["OH",7,3],["PA",8,3],["NJ",9,3],["CT",10,3],["RI",11,3],["CA",1,4],["UT",2,4],["CO",3,4],["NE",4,4],["MO",5,4],["KY",6,4],["WV",7,4],["VA",8,4],["MD",9,4],["DE",10,4],["AZ",2,5],["NM",3,5],["KS",4,5],["AR",5,5],["TN",6,5],["NC",7,5],["SC",8,5],["DC",9,5],["OK",4,6],["LA",5,6],["MS",6,6],["AL",7,6],["GA",8,6],["HI",0,7],["TX",4,7],["FL",9,7],["PR",11,7]];
+const tl=$('tiles');
+tl.innerHTML=GRID.map(([s,c,r])=>{const w=W[s];const cls=w?'w'+w.w:'';return `<div class="tile ${cls} ${s==='PR'?'pr':''}" data-s="${s}" style="grid-column:${c+1};grid-row:${r+1}">${s}<small>${ALL[s]?(ALL[s]>=1000?Math.round(ALL[s]/1000)+'K':ALL[s]):''}</small></div>`}).join('');
+tl.querySelectorAll('.tile').forEach(t=>{const s=t.dataset.s,w=W[s];t.onmousemove=e=>showTip(`<b>${s}</b>${w?` · Wave ${w.w}`:''}<br>${fmt(ALL[s]||0)} neurology donepezil claims (${((ALL[s]||0)/NT*100).toFixed(1)}% of US)${w?`<br>${fmt(w.np)} neurologists · ${fmt(w.hv)} write 100+<br>${fmt(w.se)} side-effect searches/mo`:''}${w&&w.md?'<br><i>'+w.md+'</i>':''}${s==='PR'?'<br><i>96 neurologists write 4.5% of US neurology donepezil</i>':''}`,e);t.onmouseleave=hideTip;});
+
+/* BIM */
+bind(['lives','prev','treat','intol','share','reb','off','pac'],{lives:v=>v>=1e6?(v/1e6).toFixed(1).replace('.0','')+'M':fmt(v/1000)+'K',prev:v=>v+'%',treat:v=>v+'%',intol:v=>v+'%',share:v=>v+'%',reb:v=>v+'%',off:v=>'$'+fmt(v),pac:v=>'$'+v},()=>{
+ const L=V('lives'),pts=L*V('prev')/100*V('treat')/100*V('intol')/100*V('share')/100;
+ const net=869.36*(1-V('reb')/100)*12, gross=pts*net, offs=pts*V('off'), donep=pts*12*12, cost=gross-offs-donep;
+ const pmpm=cost/(L*12), pas=Math.round(pts*1.0), paCost=pas*V('pac');
+ $('k-pts').textContent=fmt(pts);$('k-pts-s').textContent=`${(pts/L*100).toFixed(2)}% of members`;
+ $('k-pmpm').textContent='$'+pmpm.toFixed(2)+' PMPM';
+ $('k-cost').textContent=`${money(cost)} a year, after ${money(offs)} in cascade costs avoided and ${money(donep)} of generic donepezil no longer dispensed`;
+ $('k-pa').textContent=fmt(pas)+' a year';$('k-pa-s').textContent=`About ${money(paCost)} of review time to approve ${fmt(pas*.95)} of them anyway`;
+ $('k-verdict').innerHTML=pmpm<0.25?`<b>Small enough to say yes.</b> Under 25 cents per member per month for a better-tolerated option, and the plan can drop ${fmt(pas)} manual reviews with an automatic step edit.`:pmpm<1?`<b>A real but defensible line item.</b> Pair the automatic step edit with a rebate tier, and show the cascade savings in this plan's own claims.`:`<b>Too rich for most plans at these inputs.</b> Narrow it to members who already failed donepezil, or raise the rebate. That's the negotiation.`;
+});
+
+/* neurology sizing */
+const CURVE=[[0,0],[100,10.5],[250,18.8],[500,28.8],[750,36.7],[1000,43.5],[1500,54.6],[2000,63.5],[2500,70.7],[3000,76.9],[4000,86.1],[5000,92.2],[6000,96.2],[8176,100]];
+function cov(n){n=Math.min(n,8176);for(let i=1;i<CURVE.length;i++){if(n<=CURVE[i][0]){const[a,pa]=CURVE[i-1],[b,pb]=CURVE[i];return pa+(pb-pa)*(n-a)/(b-a);}}return 100;}
+bind(['nreps','per','sw','cap','nrf'],{nreps:v=>v,per:v=>v,sw:v=>v+'%',cap:v=>v+'%',nrf:v=>'$'+v},()=>{
+ const n=Math.min(8176,V('nreps')*V('per')),c=cov(n),claims=NT*c/100,fills=claims*V('sw')/100*V('cap')/100,rev=fills*V('nrf');
+ $('k-ncov').textContent=fmt(n);$('k-ncov-s').textContent=`They write ${c.toFixed(0)}% of neurology donepezil claims (${fmt(claims)} a year)`;
+ $('k-nfill').textContent=fmt(fills);$('k-nrev').textContent=money(rev);$('k-nrev-s').textContent=`About ${money(rev/V('nreps'))} per rep a year, Part D only`;
+});
+
+/* PA bots */
+bind(['pam','min','auto','bmin','days'],{pam:v=>fmt(v),min:v=>v+' min',auto:v=>v+'%',bmin:v=>v+' min',days:v=>v+' days'},()=>{
+ const P=V('pam'),m=V('min'),a=V('auto')/100,b=V('bmin');
+ const before=P*m/60, after=P*((1-a)*m+a*b)/60, staffH=7*140;
+ const capBefore=staffH/(m/60), capAfter=staffH/(((1-a)*m+a*b)/60);
+ $('k-cap').textContent=fmt(capAfter)+' a month';$('k-cap-s').textContent=`vs ${fmt(capBefore)} today: ${(capAfter/capBefore).toFixed(1)}× with 7 people at ~140 working hours a month each`;
+ $('k-hrs').textContent=fmt(before-after);$('k-hrs-s').textContent=`${(before/staffH*100).toFixed(0)}% of team time on PAs today, ${(after/staffH*100).toFixed(0)}% after. The rest goes to appeals, payers and neurology launch.`;
+ const d=V('days'),nd=Math.max(.5,(1-a)*d+a*Math.max(.25,d*.2));$('k-days').textContent=`${d} → ${nd.toFixed(1)} days`;
+});
+
+/* plans */
+const plans=document.querySelectorAll('.plan');
+plans.forEach(p=>{const pr=+p.dataset.p,n=Math.ceil(pr/716);p.querySelector('.pay div').innerHTML=`<b>Pays back with ${n} new patients a month</b> at $716 each, under ${(n/2014*100).toFixed(1)}% of the ~2,014 the worth math points to.`;p.onclick=()=>{plans.forEach(x=>x.classList.remove('on'));p.classList.add('on');};});
+
+/* questions */
+const QS=[["Which LTC PBMs are #3 and #4, and when do they review?","So the dossier and asks land before their P&T dates."],["Which channels require a PA today, and where does the ~16% open coverage sit?","Public sources say the two LTC PBM contracts carry none, and no 2027 Part D formulary lists Zunveyl. Where do your seven people spend their time?"],["Can we see 90 days of de-identified PA files?","Reason for switch, plan, decision and time. This becomes the evidence dataset."],["When does the neurology team launch, and how big?","Sets the Wave 1 states and the PA volume the bots must absorb."],["What does your MLR process look like for digital content?","So AI-answer and caregiver content flows through review without stalling."],["Which hub, ePA and data vendors do you use now?","We wire automation into what you have before adding anything new."]];
+$('qs').innerHTML=QS.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b><p>${q[1]}</p><textarea data-k="acog-q${i}" placeholder="Notes"></textarea></div>`).join('');
+document.querySelectorAll('#qs textarea').forEach(t=>{try{t.value=localStorage.getItem(t.dataset.k)||'';}catch(e){}t.addEventListener('input',()=>{try{localStorage.setItem(t.dataset.k,t.value);}catch(e){}});});
+
+/* reveal */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+})();
+</script>
+</body>
+</html>
