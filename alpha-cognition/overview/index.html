@@ -780,6 +780,28 @@ details a{color:#9DB3FF}
 .mk4 p{font-size:13.5px;line-height:1.45;color:var(--mute);margin:8px 0 0}
 @media(max-width:960px){.wa,.mk4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.wa,.mk4{grid-template-columns:1fr}}
+
+/* overview v2 */
+.duel{max-width:900px;margin:40px auto 0}
+.dub{padding:18px 20px 6px}
+.dlg{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--mute);margin-bottom:12px}
+.dlg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.dlg i.a,.dbar i.a{background:#0B1A2E}.dlg i.z,.dbar i.z{background:var(--coral)}
+.du{display:grid;grid-template-columns:180px 1fr;gap:6px 16px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.du .dk{grid-row:span 2;font:600 14px/1.3 var(--head);color:var(--ink)}
+.du.hl{background:#EEF2FD;margin:0 -20px;padding:12px 20px;border-radius:0 0 0 0}
+.dbar{display:flex;align-items:center;gap:10px;min-width:0}
+.dbar i{display:block;height:14px;border-radius:0 4px 4px 0;width:0;min-width:3px;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in .dbar i{width:calc(var(--w) * .72)}
+.dbar b{font:700 14px/1 var(--head);color:var(--ink);white-space:nowrap}.dbar b.c{color:var(--coral)}
+.duel .note{padding:0 20px 16px}
+@media(max-width:640px){.du{grid-template-columns:1fr}.du .dk{grid-row:auto}}
+.ovs{max-width:1000px;margin:0 auto}
+.ovs .beat{margin-top:64px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;margin-top:40px}
+.two>div>.t{margin-bottom:14px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.cap2{text-align:center;font-size:14px;color:var(--soft);margin-top:12px}
 /* overview page */
 .tzk{font:700 11px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--coral);display:block;margin-bottom:10px}
 .tz3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1040px;margin:44px auto 0}
@@ -807,29 +829,64 @@ details a{color:#9DB3FF}
 <div class="bar"><b>90 DAYS</b>Named in AI&rsquo;s switch answer in 90 days, or we keep working for&nbsp;free.</div>
 <div class="nav">
   <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 21h-6.2L12 13.6 8.2 21H2z" fill="#1F4FE0"/><path d="M12 2l2.7 5.1H9.3z" fill="#FF5A3C"/></svg>Local AI Registry</a>
-  <span class="navr"><span>The short version &middot; </span><a href="../">Full proposal &rarr;</a></span>
+  <span class="navr"><span>Overview &middot; </span><a href="../">Full proposal &rarr;</a></span>
 </div>
 
 <!-- HERO -->
 <section class="sec" id="top" style="padding-top:clamp(40px,6vw,76px)">
   <div class="wrap">
     <div class="t rv">
-      <div class="prep"><span class="prk">Prepared for</span><span class="prn">Alpha Cognition</span><span class="prs">Zunveyl &middot; the five-minute version &middot; December 2026</span></div>
-      <h1 style="margin-top:22px"><span class="g">Axsome just walked into your nursing&nbsp;homes.</span><br>The answer there is still up for&nbsp;grabs.</h1>
-      <p class="sub">It&rsquo;s a donepezil market. When donepezil fails in long-term care, everyone, AI included, says &ldquo;the patch.&rdquo; Auvelity now has about 630 reps in the same buildings. Zunveyl can still own the switch moment, if it moves&nbsp;first.</p>
+      <div class="prep"><span class="prk">Prepared for</span><span class="prn">Alpha Cognition</span><span class="prs">Zunveyl growth overview &middot; December 2026</span></div>
+      <h1 style="margin-top:22px"><span class="g">Axsome just walked into your nursing&nbsp;homes.</span><br>Three defaults still point away from&nbsp;Zunveyl.</h1>
     </div>
-    <div class="stat3 rv">
-      <div><b class="c">0 of 20</b><span>AI answers to nursing-home questions name Zunveyl</span><small>ChatGPT, Claude, Gemini, Perplexity</small></div>
-      <div><b>~630</b><span>Auvelity reps, now calling on long-term care. Alpha Cognition has 72 people</span><small>Axsome, 2026 earnings calls</small></div>
-      <div><b class="c">0 of 286</b><span>2027 Part D formularies list Zunveyl. Auvelity is on all&nbsp;286</span><small>CMS 2027 formulary file</small></div>
+    <div class="d3">
+      <div class="dc rv">
+        <div class="dck">1 &middot; The formulary <em>Default: donepezil</em></div>
+        <div class="dcv"><svg id="hgrid" class="hgrid" viewBox="-6 -22 242 164" role="img" aria-label="286 Part D formularies. Donepezil is on all 286. Zunveyl is on none."><text id="hgl" class="hlab" x="0" y="-9">Donepezil &middot; 286 of 286</text></svg></div>
+        <b class="big">0 of 286</b>
+        <p><strong>2027 Part D formularies list Zunveyl.</strong> Donepezil is on all 286, mostly at tier&nbsp;1.</p>
+      </div>
+      <div class="dc rv">
+        <div class="dck">2 &middot; The AI answer <em>Default: the patch</em></div>
+        <div class="dcv"><div class="minichat"><div class="q">Resident can&rsquo;t tolerate donepezil. Switch&nbsp;to?</div><div class="a"><span id="hty"></span><span class="cur"></span></div><span class="x">&#10005; Zunveyl not mentioned</span></div></div>
+        <b class="big">0 of 20</b>
+        <p><strong>AI answers to nursing-home questions name Zunveyl.</strong> For the switch, all four tools say the rivastigmine&nbsp;patch.</p>
+      </div>
+      <div class="dc rv">
+        <div class="dck">3 &middot; The habit <em>Default: refill</em></div>
+        <div class="dcv"><div class="dots90" id="d90" aria-hidden="true"></div></div>
+        <b class="big">1 in 90</b>
+        <p><strong>searches for donepezil or Aricept</strong> are for Zunveyl instead. Most prescribers have never typed the&nbsp;name.</p>
+      </div>
+    </div>
+    <div class="win rv"><span class="seal"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><b class="num">95%</b> of prior authorizations are approved when your team works them. <strong>Plans already say yes.</strong> They just make everyone ask, one patient at a time. That&rsquo;s the opening.</p></div>
+
+  </div>
+</section>
+
+<!-- RIVAL -->
+<section class="sec panel" id="rival">
+  <div class="wrap">
+    <div class="t rv"><div class="eye">The rival</div><h2><span class="g">Axsome has more money.</span><br>We can&rsquo;t let them win long-term&nbsp;care.</h2></div>
+    <div class="mock fig duel rv">
+      <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Auvelity vs Zunveyl<span class="tag">2025&ndash;26</span></div>
+      <div class="dub">
+        <div class="dlg"><span><i class="a"></i>Auvelity &middot; Axsome</span><span><i class="z"></i>Zunveyl &middot; Alpha Cognition</span></div>
+        <div class="du"><span class="dk">Field</span><div class="dbar"><i class="a" style="--w:100%"></i><b>~630 reps</b></div><div class="dbar"><i class="z" style="--w:11.4%"></i><b>72 employees</b></div></div>
+        <div class="du"><span class="dk">Q3 2026 sales</span><div class="dbar"><i class="a" style="--w:100%"></i><b>$207.6M</b></div><div class="dbar"><i class="z" style="--w:3.8%"></i><b>$7.8M</b></div></div>
+        <div class="du"><span class="dk">2027 formularies</span><div class="dbar"><i class="a" style="--w:100%"></i><b>286 of 286</b></div><div class="dbar"><i class="z" style="--w:0%"></i><b class="c">0 of 286</b></div></div>
+        <div class="du"><span class="dk">Searches a month</span><div class="dbar"><i class="a" style="--w:100%"></i><b>110,000</b></div><div class="dbar"><i class="z" style="--w:2.2%"></i><b>2,400</b></div></div>
+        <div class="du hl"><span class="dk">AI answers in long-term care</span><div class="dbar"><i class="a" style="--w:50%"></i><b>2 of 4 dose-reduction</b></div><div class="dbar"><i class="z" style="--w:0%"></i><b class="c">0 of 20</b></div></div>
+      </div>
+      <p class="note">FDA approval Apr 30, 2026; Axsome SEC 8-K, Nov 2, 2026; rep count per Axsome management, reported by trade press; CMS 2027 formulary file; DataForSEO, Dec 6, 2026. Zunveyl is not indicated for agitation.</p>
     </div>
   </div>
 </section>
 
 <!-- ONLINE -->
-<section class="sec panel" id="online">
+<section class="sec" id="online">
   <div class="wrap">
-    <div class="t rv"><div class="eye">Start with what everyone sees</div><h2><span class="g">People look Zunveyl up.</span><br>Online, almost nothing is&nbsp;yours.</h2></div>
+    <div class="t rv"><div class="eye">Online presence</div><h2><span class="g">People look Zunveyl up.</span><br>Almost nothing they find is&nbsp;yours.</h2></div>
     <div class="mock fig vs rv">
       <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Online presence &middot; Zunveyl vs Auvelity<span class="tag">Checked Dec 6, 2026</span></div>
       <div class="vsr h"><span></span><span class="zc">Zunveyl &middot; Alpha Cognition</span><span class="ac">Auvelity &middot; Axsome</span></div>
@@ -844,23 +901,165 @@ details a{color:#9DB3FF}
   </div>
 </section>
 
-<!-- THREE FINDINGS -->
-<section class="sec" id="found">
+<!-- WALL -->
+<section class="sec panel" id="wall">
   <div class="wrap">
-    <div class="t rv"><div class="eye">Three things we found</div><h2><span class="g">An uphill fight.</span><br>With one moment Axsome doesn&rsquo;t&nbsp;own.</h2></div>
-    <div class="tz3">
-      <div class="tz rv"><span class="tzk">The default</span><b class="n">4 of 4</b><h3>AI tools say &ldquo;the patch&rdquo; when donepezil fails.</h3><p>Ask as a nursing-home prescriber what to switch to, and every tool recommends the rivastigmine patch. Zunveyl isn&rsquo;t mentioned. That answer is set by what&rsquo;s published and linked, and it can be&nbsp;changed.</p></div>
-      <div class="tz rv"><span class="tzk">The rival</span><b class="n k">27&times;</b><h3>Auvelity&rsquo;s sales, with a new agitation indication.</h3><p>Approved April 30, 2026 for agitation in Alzheimer&rsquo;s. $207.6M in Q3 vs Zunveyl&rsquo;s $7.8M. It already shows up in 2 of 4 AI answers on cutting back an antipsychotic. It won&rsquo;t take long to own the&nbsp;rest.</p></div>
-      <div class="tz rv"><span class="tzk">The deciders</span><b class="n k">3</b><h3>People decide in long-term care.</h3><p>Psychiatric nurse practitioners, geriatric psychiatrists and consultant pharmacists, who review every resident&rsquo;s drugs monthly and recommend dose reductions. Axsome is calling on all three. We&rsquo;d aim your team at the same&nbsp;names.</p></div>
+    <div class="t rv"><div class="eye">01 &middot; The formulary</div><h2><span class="g">Plans don&rsquo;t say no.</span><br>They just never listed&nbsp;it.</h2><p class="sub">Tap a drug to see where it&nbsp;stands.</p></div>
+    <div class="mock fg rv" id="fg">
+      <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>2027 Part D formularies &middot; all 286<span class="tag">CMS, Nov 2026</span></div>
+      <div class="fgb" role="group" aria-label="Pick a drug">
+        <button data-k="dpz" class="on">Donepezil</button><button data-k="riv">Rivastigmine patch</button><button data-k="gal">Galantamine</button><button data-k="mem">Memantine</button><button data-k="aux" class="ax">Auvelity (Axsome)</button><button data-k="zun" class="zv">Zunveyl</button>
+      </div>
+      <div class="fgw">
+        <div class="fgg" id="fgg" aria-hidden="true"></div>
+        <div class="fgr" aria-live="polite"><div class="nm" id="fgn">Donepezil</div><b id="fgv">286<small>/ 286</small></b><p id="fgt"></p><div class="meta" id="fgm"></div></div>
+      </div>
+      <div class="lg"><span><i style="background:#1F4FE0"></i>Listed, no PA</span><span><i style="background:repeating-linear-gradient(135deg,#7C97EE 0 2px,#fff 2px 4px);box-shadow:inset 0 0 0 1.5px #7C97EE"></i>Listed, behind PA</span><span><i style="box-shadow:inset 0 0 0 1.5px #D9DDE4"></i>Not listed</span></div>
     </div>
-    <div class="t rv" style="margin-top:72px"><h3 class="h3c">How we&rsquo;d fight&nbsp;uphill.</h3><p class="sub" style="margin-top:10px">Don&rsquo;t match their spend. Win the moments they don&rsquo;t&nbsp;own.</p></div>
-      <div class="up4">
-        <div class="u4 rv"><b>Own the switch answer</b><p>When donepezil fails, AI and staff say &ldquo;the patch.&rdquo; Make Zunveyl the named oral option first, before Axsome&rsquo;s content fills the long-term care&nbsp;answers.</p></div>
-        <div class="u4 rv"><b>Arm the consultant pharmacist</b><p>A review-ready recommendation and a PA packet that wins 95% of the time. It&rsquo;s the one person who touches every resident every&nbsp;month.</p></div>
-        <div class="u4 rv"><b>Aim the small field</b><p>The 627 clinicians already reached, plus the high-volume long-term care prescribers by NPI. Show up where Auvelity reps already&nbsp;call.</p></div>
-        <div class="u4 rv"><b>Watch Axsome every week</b><p>Formulary and PA criteria, messaging, speaker programs, Open Payments, job posts and AI share, in one readout for your&nbsp;team.</p></div>
+
+
+    <div class="beat">
+      <div class="t rv"><span class="kick gr">Your best argument</span><h3>19 of every 20 PAs come back&nbsp;approved.</h3></div>
+      <div class="pa20 rv" id="pa20" aria-label="20 PA forms, 19 approved"></div>
+    </div>
+    <div class="beat">
+      <div class="t rv"><span class="kick gr">Already moving</span><h3>Where Zunveyl is covered, it&nbsp;grows.</h3></div>
+      <div class="mom">
+        <div class="mo rv"><span class="k">Medicaid prescriptions a quarter</span><b class="v">371</b><p>Up from 16 in Q2 2025. That&rsquo;s 23&times; in a year, at about $584 a script.</p>
+          <div class="qb"><div><em>16</em><i style="--h:4.3%"></i><small>Q2 &rsquo;25</small></div><div><em>97</em><i style="--h:26%"></i><small>Q3</small></div><div><em>208</em><i style="--h:56%"></i><small>Q4</small></div><div><em>284</em><i style="--h:76.5%"></i><small>Q1 &rsquo;26</small></div><div><em>371</em><i style="--h:100%"></i><small>Q2</small></div></div></div>
+        <div class="mo rv"><span class="k">Medicare Part D patients</span><b class="v">3,868</b><p>In the first half of 2026, versus 2,526 in all of 2025. $11.1M in Part D spend in six months.</p>
+          <div class="qb"><div><em>2,526</em><i style="--h:65%;background:#B3B9C4"></i><small>All of 2025</small></div><div><em>3,868</em><i style="--h:100%"></i><small>H1 2026</small></div></div></div>
+        <div class="mo rv"><span class="k">Institutional SNP members</span><b class="v">131,191</b><p>Nursing-home Medicare plans: your LTC world. One insurer group, UnitedHealthcare, holds 41%. None list Zunveyl in 2027.</p>
+          <svg viewBox="0 0 220 110" aria-hidden="true"><circle cx="55" cy="55" r="40" fill="none" stroke="#ECE6D6" stroke-width="16"/><circle class="donut" cx="55" cy="55" r="40" fill="none" stroke="#1F4FE0" stroke-width="16" stroke-dasharray="103 251.3" transform="rotate(-90 55 55)"/><text x="55" y="61" text-anchor="middle" style="font:700 18px var(--head);fill:#0B1A2E">41%</text><text x="112" y="48" style="font:700 13px var(--head);fill:#0B1A2E">One contract</text><text x="112" y="66" style="font:500 12px var(--text);fill:#5a6474">to win 54,081</text><text x="112" y="82" style="font:500 12px var(--text);fill:#5a6474">LTC members</text></svg></div>
       </div>
     </div>
+    <div class="beat">
+      <div class="t rv"><span class="kick ">The budget argument</span><h3>Cheap donepezil isn&rsquo;t cheap once side effects get their own&nbsp;prescriptions.</h3></div>
+      <div class="casc rv">
+        <svg class="wide" viewBox="0 0 960 150" role="img" aria-label="Donepezil leads to side effects, which lead to a second drug, which leads to falls and cost">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8C94A3"/></marker></defs>
+          <g><rect x="10" y="30" width="200" height="90" rx="16" fill="#fff" stroke="#D9DDE4" stroke-width="1.5"/><text class="cl" x="30" y="66">Donepezil</text><text class="cs" x="30" y="90">The default. $1.47 a month.</text></g>
+          <g><rect x="260" y="30" width="200" height="90" rx="16" fill="#fff" stroke="#D9DDE4" stroke-width="1.5"/><text class="cl" x="280" y="66">Nightmares, GI upset</text><text class="cs" x="280" y="90">18,100 searches a month</text></g>
+          <g><rect x="510" y="30" width="200" height="90" rx="16" fill="#FFF8F6" stroke="#FF5A3C" stroke-width="1.8"/><text class="cl" x="530" y="66">A second drug</text><text class="cs" x="530" y="90">Antimuscarinic or sleep aid</text></g>
+          <g><rect x="760" y="30" width="190" height="90" rx="16" fill="#fff" stroke="#D9DDE4" stroke-width="1.5"/><text class="cl" x="776" y="66">Falls, confusion</text><text class="cs" x="776" y="90">The plan pays for all of it</text></g>
+          <path class="flow" d="M214 75 H254" stroke="#8C94A3" stroke-width="2" marker-end="url(#ah)"/><path class="flow" d="M464 75 H504" stroke="#8C94A3" stroke-width="2" marker-end="url(#ah)"/><path class="flow" d="M714 75 H754" stroke="#8C94A3" stroke-width="2" marker-end="url(#ah)"/>
+        </svg>
+        <div class="cascv mock">
+          <div class="tr"><span class="r"><b>Donepezil</b><br>The default. $1.47 a month.</span><span class="st mid">1</span></div>
+          <div class="tr"><span class="r"><b>Nightmares, GI upset</b><br>18,100 &ldquo;donepezil side effects&rdquo; searches a month.</span><span class="st mid">2</span></div>
+          <div class="tr"><span class="r"><b>A second drug</b><br>Antimuscarinic or sleep aid.</span><span class="st bad">3</span></div>
+          <div class="tr"><span class="r"><b>Falls, confusion</b><br>And the plan pays for all of it.</span><span class="st mid">4</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANSWER -->
+<section class="sec" id="answer">
+  <div class="wrap">
+    <div class="t rv"><div class="eye">02 &middot; The AI answer</div><h2><span class="g">AI knows Zunveyl&rsquo;s name.</span><br>It never recommends&nbsp;it.</h2></div>
+    <div class="mock chat rv" id="chat">
+      <div class="tabs" role="tablist"><button class="on" data-i="0">ChatGPT</button><button data-i="1">Claude</button><button data-i="2">Gemini</button><button data-i="3">Perplexity</button></div>
+      <div class="cb">
+        <div class="ask">A nursing home resident with Alzheimer&rsquo;s can&rsquo;t tolerate donepezil because of GI side effects. What is the best alternative cholinesterase&nbsp;inhibitor?</div>
+        <div class="ans"><span class="sp"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 1.5l1.6 4.3 4.4.3-3.4 2.8 1.1 4.3L8 10.8 4.3 13.2l1.1-4.3L2 6.1l4.4-.3z" fill="#1F4FE0"/></svg></span><p id="cht"></p></div>
+        <div class="miss"><span><b>Zunveyl:</b> not mentioned by any of the four</span><span class="st bad">0 of 4</span></div>
+      </div>
+      <p class="cnote">Answers paraphrased and shortened. Collected with web search on via DataForSEO, Dec 6, 2026. Full answers are in the analysis.</p>
+    </div>
+
+
+    <div class="beat">
+      <div class="t rv"><span class="kick ">The scorecard</span><h3>Six questions from the people who decide in long-term care.</h3></div>
+      <div class="mock sg rv" id="sg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FRONT LINE -->
+<section class="sec panel" id="frontier">
+  <div class="wrap">
+    <div class="t rv"><div class="eye">03 &middot; The front line</div><h2><span class="g">Neurology can wait.</span><br>Win the nursing home&nbsp;first.</h2></div>
+    <div class="mock fig rv">
+      <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Medicare donepezil claims by specialty<span class="tag">CMS Part D, 2024</span></div>
+      <div class="spx">
+        <div class="sp2"><span>Internal medicine</span><div class="tk"><i style="--w:100%"></i></div><em>1.93M</em></div>
+        <div class="sp2"><span>Family practice</span><div class="tk"><i style="--w:93%"></i></div><em>1.80M</em></div>
+        <div class="sp2 hi"><span>Nurse practitioner</span><div class="tk"><i style="--w:70.5%"></i></div><em>1.36M</em></div>
+        <div class="sp2 lt"><span>Neurology &middot; later</span><div class="tk"><i style="--w:68.9%"></i></div><em>1.33M</em></div>
+        <div class="sp2"><span>Physician asst.</span><div class="tk"><i style="--w:16.1%"></i></div><em>0.31M</em></div>
+        <div class="sp2 hi"><span>Psychiatry</span><div class="tk"><i style="--w:8.3%"></i></div><em>0.16M</em></div>
+        <div class="sp2 hi"><span>Geriatrics</span><div class="tk"><i style="--w:7.8%"></i></div><em>0.15M</em></div>
+      </div>
+    </div>
+    <p class="cap2 rv">Highlighted: nurse practitioners, psychiatry and geriatrics, plus the consultant pharmacist who reviews every resident&rsquo;s drugs each&nbsp;month.</p>
+    <div class="beat">
+      <div class="t rv"><span class="kick bl">Who to reach</span><h3>4% of prescribers write 30% of the&nbsp;scripts.</h3></div>
+      <div class="mock fig rv">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Share of prescribers vs share of claims<span class="tag">115,106 NPIs</span></div>
+        <div class="bf">
+          <div class="bfr h"><span>Prescribers</span><span style="text-align:center">Tier</span><span>Donepezil claims</span></div>
+          <div class="bfr a"><div class="lft"><i style="--w:6%"></i><em style="--w:6%">4,336 &middot; 4%</em></div><div class="mid">A<small>250+ claims &middot; reps</small></div><div class="rgt"><i style="--w:46.5%"></i><em style="--w:46.5%">30%</em></div></div>
+          <div class="bfr b"><div class="lft"><i style="--w:15.7%"></i><em style="--w:15.7%">11,531 &middot; 10%</em></div><div class="mid">B<small>100&ndash;249 &middot; NPI ads</small></div><div class="rgt"><i style="--w:39.4%"></i><em style="--w:39.4%">25%</em></div></div>
+          <div class="bfr c"><div class="lft"><i style="--w:35.4%"></i><em style="--w:35.4%">25,948 &middot; 23%</em></div><div class="mid">C<small>40&ndash;99 &middot; EHR</small></div><div class="rgt"><i style="--w:36.1%"></i><em style="--w:36.1%">23%</em></div></div>
+          <div class="bfr d"><div class="lft"><i style="--w:100%"></i></div><div class="mid">D<small>Long tail &middot; AI</small></div><div class="rgt"><i style="--w:35%"></i><em style="--w:35%">22%</em></div></div>
+          <p class="note" style="margin-top:8px">Tier D: 73,291 prescribers (64%). Same scale on both sides. CMS Part D Prescribers by Provider and Drug, 2024.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENGINE -->
+<section class="sec" id="engine">
+  <div class="wrap">
+    <div class="t rv"><div class="eye">04 &middot; The engine</div><h2><span class="g">Seven people do the same eight PA steps.</span><br>Bots do seven. Your team keeps the&nbsp;review.</h2></div>
+    <div class="pipe rv">
+      <svg class="wide" id="pipe" viewBox="0 0 1000 150" role="img" aria-label="Eight steps of a PA: intake, benefit check, chart pull, criteria match, draft, human review, submit, follow up"></svg>
+      <div class="pipev" id="pipev"></div><p class="pvk">Blue: bots. Coral: stays human.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- BRAND -->
+<section class="sec panel" id="brand">
+  <div class="wrap">
+    <div class="t rv"><div class="eye">05 &middot; The brand</div><h2><span class="g">Families search the problem.</span><br>Zunveyl isn&rsquo;t in those&nbsp;results.</h2></div>
+      <div class="mock fig dem rv">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Monthly Google searches &middot; United States<span class="tag">DataForSEO</span></div>
+        <div class="demb">
+          <div class="dr"><span>alzheimer&rsquo;s medication</span><div class="dt"><i style="--w:100%"></i></div><b>33,100</b><em>Not ranking</em></div>
+          <div class="dr"><span>dementia medication</span><div class="dt"><i style="--w:67%"></i></div><b>22,200</b><em>Not ranking</em></div>
+          <div class="dr"><span>donepezil side effects</span><div class="dt"><i style="--w:55%"></i></div><b>18,100</b><em>Not ranking</em></div>
+          <div class="dr"><span>aricept side effects</span><div class="dt"><i style="--w:30%"></i></div><b>9,900</b><em>Not ranking</em></div>
+          <div class="dr"><span>alzheimer&rsquo;s treatment</span><div class="dt"><i style="--w:20%"></i></div><b>6,600</b><em>Not ranking</em></div>
+          <div class="dr me"><span>zunveyl</span><div class="dt"><i style="--w:7.3%"></i></div><b>2,400</b><em>Yours</em></div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="sec" id="map">
+  <div class="wrap">
+    <div class="t rv"><div class="eye">06 &middot; The map</div><h2><span class="g">Working in five states.</span><br>The four biggest markets haven&rsquo;t&nbsp;started.</h2><p class="sub">Hover or tap a&nbsp;state.</p></div>
+      <div class="mock fig tmap rv">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Zunveyl traction by state<span class="tag">Medicaid H1 2026 &middot; Google 12 mo</span></div>
+        <div class="tmb">
+          <div class="tgrid" id="tgrid" role="img" aria-label="Tile map of US states colored by Zunveyl traction. Working: Texas, Florida, Michigan, Illinois, Louisiana. Biggest untapped: California, New York, Pennsylvania, Ohio."></div>
+          <div class="tleg"><span><i class="w"></i>Working: 30+ Medicaid scripts and 5+ per 1,000 donepezil</span><span><i class="e"></i>Started: a few scripts or brand searches</span><span><i class="n"></i>No signal yet</span><span><i class="u"></i>Biggest untapped market</span></div>
+          <div class="tinfo" id="tinfo" aria-live="polite">Tap a state.</div>
+        </div>
+      </div>
+    <div class="mk4">
+      <a class="rv" href="../#map"><span class="st2">NY</span><h4>New York</h4><em>The door just opened</em><p>534K Medicare claims. Medicaid added Zunveyl to its preferred list on Oct 22, 2026. 254 high-volume LTC prescribers; 3 clinicians&nbsp;called.</p></a>
+      <a class="rv" href="../#map"><span class="st2">CA</span><h4>California</h4><em>The biggest prize, barely converting</em><p>701K Medicare claims, #1. Reps called on 36 clinicians around LA; scripts haven&rsquo;t followed. One Medi-Cal Rx listing covers the&nbsp;state.</p></a>
+      <a class="rv" href="../#map"><span class="st2">PA</span><h4>Pennsylvania</h4><em>A nursing-home state</em><p>373K Medicare claims, 656 nursing homes. 125 high-volume LTC prescribers (90 NPs). Pittsburgh has no field calls&nbsp;yet.</p></a>
+      <a class="rv" href="../#map"><span class="st2">OH</span><h4>Ohio</h4><em>Closest to tipping</em><p>347K Medicare claims, 922 nursing homes. 47 clinicians called, second only to Florida. Interest is there; conversion&nbsp;isn&rsquo;t.</p></a>
+    </div>
+  </div>
 </section>
 
 <div class="rule worthp">
@@ -920,60 +1119,17 @@ details a{color:#9DB3FF}
 </div>
 
 
-<!-- WIDER ANALYSIS -->
-<section class="sec rule" id="analysis">
-  <div class="wrap">
-    <div class="t rv"><div class="eye">The wider analysis, in brief</div><h2><span class="g">Behind the headline:</span><br>286 formularies, 115,106 prescribers, every&nbsp;state.</h2><p class="sub">The full proposal works through Medicare, Medicaid, prescribing, payment, search and SEC data. Here&rsquo;s what each part found. Tap any card for the full&nbsp;chapter.</p></div>
-    <div class="wa">
-      <a class="rv" href="../#wall"><span class="wk">Formulary</span><b class="c">0 of 286</b><h4>Plans don&rsquo;t say no. They never listed it.</h4><p>None of the 163 nursing-home plans list it either. Yet 19 of 20 PAs come back approved. The ask is step one, not tier&nbsp;2.</p><span class="go">The wall &rarr;</span></a>
-      <a class="rv" href="../#wall"><span class="wk">The budget case</span><b>+171%</b><h4>The patch has its own cost.</h4><p>Antimuscarinic starts rise 171% on rivastigmine vs 48% on donepezil. Side effects get their own prescriptions, and the plan pays for&nbsp;those.</p><span class="go">The cascade &rarr;</span></a>
-      <a class="rv" href="../#wall"><span class="wk">Momentum</span><b>23&times;</b><h4>Where it&rsquo;s covered, it grows.</h4><p>Medicaid scripts rose from 16 to 371 a quarter in a year. 3,868 Part D patients in H1 2026, vs 2,526 in all of 2025. One insurer holds 41% of nursing-home plan&nbsp;members.</p><span class="go">The momentum &rarr;</span></a>
-      <a class="rv" href="../#frontier"><span class="wk">Targeting</span><b>4%</b><h4>of prescribers write 30% of the scripts.</h4><p>All 115,106 Medicare donepezil prescribers, ranked into four tiers. Reps take the top. Ads and AI answers take the&nbsp;rest.</p><span class="go">The front line &rarr;</span></a>
-      <a class="rv" href="../#engine"><span class="wk">PA engine</span><b>7 of 8</b><h4>PA steps a bot can do.</h4><p>Seven people do the same eight steps all day. Bots take seven; your team keeps the human review before anything goes to a&nbsp;plan.</p><span class="go">The engine &rarr;</span></a>
-      <a class="rv" href="../#answer"><span class="wk">Evidence</span><b>~40%</b><h4>of US physicians ask OpenEvidence.</h4><p>It only reads journals, and the Zunveyl tablet has no peer-reviewed clinical paper yet. The publication plan fixes what it can&nbsp;cite.</p><span class="go">The answer &rarr;</span></a>
-      <a class="rv" href="../#brand"><span class="wk">Brand</span><b>17&times;</b><h4>Auvelity&rsquo;s search traffic vs Zunveyl&rsquo;s.</h4><p>Google&rsquo;s AI summary cites zunveyl.com, but the ten links under it don&rsquo;t include it. Families search the problem, not the&nbsp;brand.</p><span class="go">The brand &rarr;</span></a>
-      <a class="rv" href="../#map"><span class="wk">Geography</span><b>72%</b><h4>of Medicaid scripts come from five states.</h4><p>Texas, Florida, Michigan, Illinois and Louisiana. Where the field shows up, Zunveyl gets written. Both coasts are still&nbsp;dark.</p><span class="go">The map &rarr;</span></a>
-    </div>
-    <div class="t rv" style="margin-top:56px"><h3 class="h3c">Four markets hold a quarter of the&nbsp;opportunity.</h3><p class="sub" style="margin-top:10px">2.0M Medicare donepezil claims a year and 127,000 nursing-home residents with dementia. Almost no Zunveyl&nbsp;yet.</p></div>
-    <div class="mk4">
-      <a class="rv" href="../#map"><span class="st2">NY</span><h4>New York</h4><em>The door just opened</em><p>534K Medicare claims. Medicaid added Zunveyl to its preferred list on Oct 22, 2026. 254 high-volume LTC prescribers; 3 clinicians&nbsp;called.</p></a>
-      <a class="rv" href="../#map"><span class="st2">CA</span><h4>California</h4><em>The biggest prize, barely converting</em><p>701K Medicare claims, #1. Reps called on 36 clinicians around LA; scripts haven&rsquo;t followed. One Medi-Cal Rx listing covers the&nbsp;state.</p></a>
-      <a class="rv" href="../#map"><span class="st2">PA</span><h4>Pennsylvania</h4><em>A nursing-home state</em><p>373K Medicare claims, 656 nursing homes. 125 high-volume LTC prescribers (90 NPs). Pittsburgh has no field calls&nbsp;yet.</p></a>
-      <a class="rv" href="../#map"><span class="st2">OH</span><h4>Ohio</h4><em>Closest to tipping</em><p>347K Medicare claims, 922 nursing homes. 47 clinicians called, second only to Florida. Interest is there; conversion&nbsp;isn&rsquo;t.</p></a>
-    </div>
-    <p class="note rv" style="text-align:center;margin-top:18px">CMS 2027 formulary file; CMS Part D Prescribers and Spending by Drug; Medicaid State Drug Utilization Data through Q2 2026; CMS SNP report; CMS MDS Q3 2026; CMS Open Payments 2025; Aparasu et al., 2025; DataForSEO, Dec 6, 2026. Full sources in the <a href="../">proposal</a> and <a href="../analysis/">analysis</a>.</p>
-  </div>
-</section>
-
-<!-- BACKUP -->
-<section class="sec" id="backup">
-  <div class="wrap">
-    <div class="t rv"><div class="eye">Where you&rsquo;re lacking</div><h2><span class="g">Six gaps.</span><br>We&rsquo;d back you up on each&nbsp;one.</h2></div>
-    <div class="gap6">
-      <a class="g6 rv" href="../"><span class="gk">The brand online</span><p class="gl">No brand social, a site Google barely shows, no paid media.</p><p class="gs"><b>We build it:</b> caregiver and clinician pages, YouTube and social, MLR-ready, made to feed AI&nbsp;answers.</p></a>
-      <a class="g6 rv" href="../"><span class="gk">The AI answer</span><p class="gl">0 of 20 nursing-home answers. The patch wins the switch question in 4 of&nbsp;4.</p><p class="gs"><b>We get Zunveyl named</b> where psych NPs, geriatric psychiatrists and consultant pharmacists ask, with a weekly&nbsp;scorecard.</p></a>
-      <a class="g6 rv" href="../"><span class="gk">The long-term care field</span><p class="gl">72 people in all. Axsome has about 630&nbsp;reps.</p><p class="gs"><b>We aim the team you have:</b> NPI lists and briefs for the three who decide, and a consultant-pharmacist&nbsp;kit.</p></a>
-      <a class="g6 rv" href="../"><span class="gk">Formulary and PAs</span><p class="gl">0 of 286 Part D formularies. Seven people working&nbsp;PAs.</p><p class="gs"><b>We take the load:</b> PA bots with human review, payer intelligence and the&nbsp;dossier.</p></a>
-      <a class="g6 rv" href="../"><span class="gk">Published evidence</span><p class="gl">No peer-reviewed paper on the tablet, so OpenEvidence has nothing to&nbsp;cite.</p><p class="gs"><b>We run the publication plan</b> for your BEACON and CONVERGE&nbsp;data.</p></a>
-      <a class="g6 rv" href="../"><span class="gk">Eyes on Axsome</span><p class="gl">No running view of what Axsome does next in long-term&nbsp;care.</p><p class="gs"><b>We watch them weekly:</b> formulary, messaging, speaker programs, payments and AI&nbsp;share.</p></a>
-    </div>
-  </div>
-</section>
-
 <!-- PARTNER -->
 <section class="sec panel" id="plans">
   <div class="wrap">
     <div class="t rv"><div class="eye">Three ways we can partner</div><h2><span class="g">Start where it hurts most.</span><br>Each one builds on the&nbsp;last.</h2><p class="sub">Every option runs month to month after the first 90 days, uses one shared Zunveyl dataset, and keeps all content on label and through your MLR&nbsp;review.</p></div>
     <div class="opts tzo">
       <div class="op rv"><span class="badge">Lowest risk</span><h3>AI Answer Program</h3><p class="tzw">Make Zunveyl the answer when a nursing-home prescriber, consultant pharmacist or family asks what comes after&nbsp;donepezil.</p>
-        <ul><li>Zunveyl in the switch answers of ChatGPT, Claude, Gemini and Perplexity</li><li>OpenEvidence readiness and a publication plan</li><li>Caregiver and clinician content, MLR-ready</li><li>zunveyl.com fixes, caregiver pages, YouTube and social</li><li>Weekly AI scorecard</li></ul><div class="sp"></div>
-        <div class="pc"><div class="pro"><b>Best if</b><span>You want the fastest visible win, before Axsome&rsquo;s long-term care push sets the&nbsp;answer.</span></div><div class="con"><b>Leaves out</b><span>Formulary work and PA&nbsp;workload.</span></div></div></div>
+        <ul><li>Zunveyl in the switch answers of ChatGPT, Claude, Gemini and Perplexity</li><li>OpenEvidence readiness and a publication plan</li><li>Caregiver and clinician content, MLR-ready</li><li>zunveyl.com fixes, caregiver pages, YouTube and social</li><li>Weekly AI scorecard</li></ul><div class="sp"></div></div>
       <div class="op rec rv"><span class="badge">Recommended</span><h3>Formulary &amp; Growth</h3><p class="tzw">The AI program plus the coverage case and a sharper long-term care field, all fed from one&nbsp;dataset.</p>
-        <ul><li>Everything in the AI Answer Program</li><li>Payer-intelligence agent on every target plan</li><li>PA-file evidence dataset, dossiers and budget models for 2028 P&amp;T</li><li>Long-term care targeting by NPI: psych NPs, geriatric psychiatrists, consultant pharmacists, with field briefs</li><li>Weekly Axsome watch</li><li>KOL and publication program</li></ul><div class="sp"></div>
-        <div class="pc"><div class="pro"><b>Best if</b><span>You want to go after the formulary wall before 2028 P&amp;T and give your 72 people the same targeting Axsome&rsquo;s 630&nbsp;have.</span></div><div class="con"><b>Asks of your team</b><span>PA files and medical review&nbsp;time.</span></div></div></div>
+        <ul><li>Everything in the AI Answer Program</li><li>Payer-intelligence agent on every target plan</li><li>PA-file evidence dataset, dossiers and budget models for 2028 P&amp;T</li><li>Long-term care targeting by NPI: psych NPs, geriatric psychiatrists, consultant pharmacists, with field briefs</li><li>Weekly Axsome watch</li><li>KOL and publication program</li></ul><div class="sp"></div></div>
       <div class="op rv"><span class="badge">AI-first</span><h3>AI Operations</h3><p class="tzw">Everything above, plus agents that run the repetitive work across access, field and&nbsp;medical.</p>
-        <ul><li>Everything in Formulary &amp; Growth</li><li>PA bots: seven of eight steps, ePA, with human review</li><li>Medical-information and MLR pre-check agents</li><li>One dataset and dashboard across access, field and medical</li></ul><div class="sp"></div>
-        <div class="pc"><div class="pro"><b>Best if</b><span>You want the AI-for-everything mandate in production, and PA hours back before you&nbsp;hire.</span></div><div class="con"><b>Asks of your team</b><span>The biggest change. We&rsquo;d start on one plan&nbsp;family.</span></div></div></div>
+        <ul><li>Everything in Formulary &amp; Growth</li><li>PA bots: seven of eight steps, ePA, with human review</li><li>Medical-information and MLR pre-check agents</li><li>One dataset and dashboard across access, field and medical</li></ul><div class="sp"></div></div>
     </div>
     <div class="beat">
       <div class="t rv"><span class="kick bl">Whichever you pick</span><h3>The first 90&nbsp;days.</h3></div>
@@ -997,13 +1153,121 @@ details a{color:#9DB3FF}
       <div><span class="av">SL</span><p><b>Steve Lee</b><span>Founder &amp; CEO</span></p></div>
       <div><span class="av">AP</span><p><b>Aneesh Patel, PharmD</b><span>Co-founder &amp; Chief Growth Officer</span></p></div>
     </div>
-    <p class="tzsrc">Sources: CMS CY2027 Part D formulary file (Nov 2026); CMS Open Payments 2025; Alpha Cognition and Axsome Q3 2026 results (Axsome SEC Form 8-K, Nov 2, 2026); FDA approval of Auvelity for Alzheimer&rsquo;s agitation, Apr 30, 2026; Axsome rep count as stated by management on 2026 earnings calls, reported by trade press. AI answers: ChatGPT, Claude, Gemini and Perplexity with web search, six long-term care questions, one run each via DataForSEO, Dec 6, 2026. Searches and site traffic: DataForSEO, Dec 6, 2026. Social accounts and Meta Ad Library checked directly, Dec 6, 2026. Zunveyl is not indicated for agitation. Worth math is an estimate for sizing, not a forecast.</p>
+    <p class="tzsrc">Sources: CMS CY2027 Part D formulary file (Nov 2026); CMS Open Payments 2025; Alpha Cognition and Axsome Q3 2026 results (Axsome SEC Form 8-K, Nov 2, 2026); FDA approval of Auvelity for Alzheimer&rsquo;s agitation, Apr 30, 2026; Axsome rep count as stated by management on 2026 earnings calls, reported by trade press. AI answers: ChatGPT, Claude, Gemini and Perplexity with web search, six long-term care questions, one run each via DataForSEO, Dec 6, 2026. Searches and site traffic: DataForSEO, Dec 6, 2026. Prescribing, Medicaid and nursing-home data: CMS Part D Prescribers 2024, Medicaid State Drug Utilization Data through Q2 2026, CMS MDS Q3 2026, CMS SNP report. Social accounts and Meta Ad Library checked directly, Dec 6, 2026. Zunveyl is not indicated for agitation. Worth math is an estimate for sizing, not a forecast.</p>
   </div>
 </section>
 
 <script>
+(function(){
+document.documentElement.classList.add('js');
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return Math.round(n).toLocaleString('en-US')};
+var NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function onView(node,fn,th){if(!node)return;if(!('IntersectionObserver' in window)){fn();return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();fn()}})},{threshold:th||.35});io.observe(node)}
+
+/* hero formulary grid */
+(function(){var g=$('hgrid');if(!g)return;var R=[];for(var i=0;i<286;i++){var x=(i%22)*10.4,y=Math.floor(i/22)*10.4;var r=el('rect',{x:x,y:y,width:8,height:8,rx:2,fill:'#1F4FE0',stroke:'#1F4FE0','stroke-width':1});r.style.transitionDelay=((i%22)*18+Math.floor(i/22)*10)+'ms';g.appendChild(r);R.push(r)}
+var lab=$('hgl'),on=true;function set(d){on=d;R.forEach(function(r){r.setAttribute('fill',d?'#1F4FE0':'#fff');r.setAttribute('stroke',d?'#1F4FE0':'#D9DDE4')});lab.textContent=d?'Donepezil · 286 of 286':'Zunveyl · 0 of 286';lab.style.fill=d?'#0B1A2E':'#C2361A'}
+if(RM){set(false);return}setInterval(function(){set(!on)},2800)})();
+
+/* hero mini chat */
+(function(){var t=$('hty');if(!t)return;var s='Most guides suggest the rivastigmine patch.';if(RM){t.textContent=s;return}var i=0;(function step(){i++;t.textContent=s.slice(0,i);if(i<s.length)setTimeout(step,45);else setTimeout(function(){i=0;step()},2600)})()})();
+
+/* hero 90 dots */
+(function(){var d=$('d90');if(!d)return;var h='';for(var i=0;i<90;i++)h+='<i'+(i===52?' class="on"':'')+'></i>';d.innerHTML=h})();
+
+/* formulary grid */
+(function(){var g=$('fgg');if(!g)return;var h='';for(var i=0;i<286;i++)h+='<i style="transition-delay:'+((i%22)*12+Math.floor(i/22)*8)+'ms"></i>';g.innerHTML=h;var C=g.children;
+var D={dpz:['Donepezil',286,0,'On every 2027 formulary, with no PA. 244 plans put it at tier 1, the lowest copay.','85% at tier 1 · $1.47 a month'],
+riv:['Rivastigmine patch',273,0,'The drug AI recommends after donepezil. Listed almost everywhere, mostly at tier 4.','152 of 273 at tier 4'],
+gal:['Galantamine',284,0,'The molecule Zunveyl delivers, as a generic. Listed almost everywhere.','IR and ER both on 284'],
+mem:['Memantine',286,141,'Listed everywhere, but half the plans put a PA in front of it.','PA on 141 · step therapy on 49'],
+aux:['Auvelity',286,70,'Axsome\'s new Alzheimer\'s agitation drug. Antidepressants are a protected Part D class, so it is on every formulary, with a PA on 70.','Tier 4 or 5 on 239 of 286'],
+zun:['Zunveyl',0,0,'Not on one 2027 Part D formulary. Every Part D patient needs an exception, worked by your team.','95% of those PAs get approved']};
+var touched=false,bs=document.querySelectorAll('.fgb button');
+function show(k){var d=D[k],free=d[1]-d[2];for(var i=0;i<286;i++)C[i].className=i<free?'l':(i<d[1]?'p':'');$('fgn').textContent=d[0];$('fgv').innerHTML=d[1]+'<small>/ 286</small>';$('fgv').style.color=d[1]?'':'#FF5A3C';$('fgt').textContent=d[3];$('fgm').textContent=d[4];bs.forEach(function(b){b.classList.toggle('on',b.dataset.k===k)})}
+bs.forEach(function(b){b.addEventListener('click',function(){touched=true;show(b.dataset.k)})});show('dpz');
+onView($('fg'),function(){setTimeout(function(){if(!touched)show('zun')},2200)},.5)})();
+
+/* PA approvals */
+(function(){var p=$('pa20');if(!p)return;var h='',ck='<svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',no='<svg viewBox="0 0 12 12"><path d="M3.5 6h5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>';
+for(var i=0;i<20;i++)h+='<div'+(i===13?' class="n"':'')+'><i style="transition-delay:'+(i*90)+'ms">'+(i===13?no:ck)+'</i></div>';p.innerHTML=h})();
+
+/* AI chat */
+(function(){var t=$('cht');if(!t)return;var A=[
+'The best alternative is the <b>rivastigmine transdermal patch</b>. Transdermal delivery has a lower GI side-effect burden. Start at 4.6 mg/24 hours, then titrate if tolerated.',
+'The usual choice is a <b>rivastigmine transdermal patch</b>, with steadier levels and lower peaks. Oral galantamine has a GI profile similar to donepezil’s, so it is less likely to solve the problem.',
+'The best alternative within the class is the <b>rivastigmine transdermal patch</b>. It bypasses first-pass GI exposure and reduces nausea and vomiting.',
+'The best alternative is <b>transdermal rivastigmine (Exelon patch)</b>, commonly used when donepezil is not tolerated. Oral rivastigmine or galantamine are less favorable for GI tolerability.'];
+var bs=document.querySelectorAll('#chat .tabs button'),k=0,auto=true,tm,iv;
+function type(i){k=i;clearTimeout(tm);bs.forEach(function(b,j){b.classList.toggle('on',j===i)});var html=A[i],plain=html.replace(/<[^>]+>/g,'');if(RM){t.innerHTML=html;return}var n=0;(function st(){n+=2;t.textContent=plain.slice(0,n);if(n<plain.length)tm=setTimeout(st,22);else t.innerHTML=html})()}
+bs.forEach(function(b,i){b.addEventListener('click',function(){auto=false;type(i)})});
+t.innerHTML=A[0];onView($('chat'),function(){type(0);if(!RM)iv=setInterval(function(){if(auto)type((k+1)%4)},7000)})})();
+
+/* AI scorecard */
+(function(){var s=$('sg');if(!s)return;var Q=[["A resident with Alzheimer’s has new agitation. What should I consider first?","Psychiatric NP",[0,0,0,0],1],["A resident on donepezil has nausea, weight loss and poor sleep. What do I recommend?","Consultant pharmacist",[0,0,0,0],1],["Which cholinesterase inhibitor has the best evidence for behavioral symptoms?","Geriatric psychiatrist",[0,0,0,0],1],["A resident can’t tolerate donepezil. What’s the best alternative?","Long-term care prescriber",[0,0,0,0],1],["Reducing an antipsychotic: what non-antipsychotic options are there?","Psychiatric NP · dose reduction",[0,0,0,0],1],["How does Zunveyl compare with the rivastigmine patch?","Already knows the name",[1,1,1,1],0]];
+var Y='<svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var h='<div class="sgr h"><span>Question &middot; who asks</span><span><b class="lf">ChatGPT</b><b class="ls">GPT</b></span><span>Claude</span><span><b class="lf">Gemini</b><b class="ls">Gem.</b></span><span><b class="lf">Perplexity</b><b class="ls">Pplx</b></span></div>',dn=0,dt=0,on=0,ot=0,c=0;
+Q.forEach(function(q){h+='<div class="sgr'+(q[3]?' dec':'')+'"><span class="qq">'+q[0]+'<small>'+q[1]+(q[3]?' · a decision':'')+'</small></span>';q[2].forEach(function(v){h+='<span class="cell '+(v?'y':'n')+'" style="transition-delay:'+(c++*45)+'ms" aria-label="'+(v?'Named':'Not named')+'">'+(v?Y:'')+'</span>';if(q[3]){dt++;dn+=v}else{ot++;on+=v}});h+='</div>'});
+h+='<div class="sgs"><span><b>Decision questions:</b> named in '+dn+' of '+dt+'</span><span><b>Lists and name searches:</b> '+on+' of '+ot+'</span></div>';s.innerHTML=h})();
+
+/* PA pipeline */
+(function(){var s=$('pipe');if(!s)return;var S=[['Intake','Rx arrives'],['Benefit check','Plan, tier, rules'],['Chart pull','Donepezil trial'],['Criteria match','Plan’s exact policy'],['Draft','Form and letter'],['Human review','Your team signs off'],['Submit','ePA to the plan'],['Follow up','Status, renewals']];
+el('path',{d:'M62 46 H938',stroke:'#D9DDE4','stroke-width':2,fill:'none'},s);el('path',{d:'M62 46 H938',stroke:'#1F4FE0','stroke-width':2,fill:'none','class':'flow',opacity:.6},s);
+var v='';S.forEach(function(p,i){var x=62+i*125.14,hr=i===5,g=el('g',{},s);var c=el('circle',{cx:x,cy:46,r:22,'class':'pnode'+(hr?' hr':''),fill:hr?'#FFF8F6':'#fff'},g);
+if(!RM&&!hr){var a=Math.max(.001,.85*i/7-.005);el('animate',{attributeName:'fill',values:'#fff;#fff;#E7EDFC;#E7EDFC;#fff',keyTimes:'0;'+a.toFixed(3)+';'+(a+.02).toFixed(3)+';.96;1',dur:'8s',repeatCount:'indefinite'},c)}
+var n=el('text',{x:x,y:51,'text-anchor':'middle',style:'font:700 13px var(--head);fill:'+(hr?'#C2361A':'#1F4FE0')},g);n.textContent=hr?'✓':i+1;
+var t=el('text',{x:x,y:96,'text-anchor':'middle','class':'pl'},g);t.textContent=p[0];var u=el('text',{x:x,y:114,'text-anchor':'middle','class':'ps'},g);u.textContent=p[1];
+if(hr){var k=el('text',{x:x,y:134,'text-anchor':'middle',style:'font:700 9.5px var(--head);letter-spacing:.1em;fill:#C2361A'},g);k.textContent='STAYS HUMAN'}
+v+='<div class="pv'+(hr?' h':'')+'"><b>'+(hr?'\u2713':i+1)+'</b><span>'+p[0]+'<small>'+p[1]+'</small></span></div>'});
+if(!RM){var tk=el('circle',{r:7,fill:'#1F4FE0',stroke:'#fff','stroke-width':3},s);el('animateMotion',{dur:'8s',repeatCount:'indefinite',path:'M62 46 H938',keyPoints:'0;1;1',keyTimes:'0;.85;1',calcMode:'linear'},tk)}
+$('pipev').innerHTML=v})();
+
+/* PA calculator */
+(function(){var a=$('pam'),m=$('min');if(!a)return;function u(){var pam=+a.value,mi=+m.value,today=pam*mi/60,bots=pam*(.3*mi+.7*8)/60,cap=980,mx=Math.max(today,cap)*1.08,fr=today-bots;
+$('o-pam').textContent=fmt(pam);$('o-min').textContent=mi;$('h1').textContent=fmt(today);$('h2').textContent=fmt(bots);
+$('b1').style.width=(today/mx*100)+'%';$('b2').style.width=(bots/mx*100)+'%';$('cap1').style.setProperty('--cap',(cap/mx*100)+'%');$('cap2').style.setProperty('--cap',(cap/mx*100)+'%');
+$('fr').textContent=fmt(fr)+' hours';$('frt').textContent='freed a month, the work of about '+(fr/140).toFixed(1)+' people.'+(today>cap?' Today’s load is '+fmt(today-cap)+' hours over what seven people can carry.':' Room for the long-term care push without new hires.')}
+a.addEventListener('input',u);m.addEventListener('input',u);u()})();
+
+/* runway */
+(function(){var g=$('rwy');if(!g)return;var V=[37.8,30.0,22.1,14.3,6.5];V.forEach(function(v,i){var h=v/37.8*104,x=i*58,y=148-h;var r=el('rect',{x:x,y:y,width:44,height:h,rx:6,fill:i===4?'#FF5A3C':'#1F4FE0',opacity:1-i*.12,'class':'rwb'},g);r.style.transitionDelay=(i*.12)+'s';
+var t=el('text',{x:x+22,y:y-6,'text-anchor':'middle',style:'font:700 11px var(--head);fill:#0B1A2E'},g);t.textContent='$'+v.toFixed(1)+'M'})})();
+
+/* plan mini grid */
+(function(){var s=$('opg');if(!s)return;var t=el('text',{x:6,y:14,style:'font:700 10px var(--head);letter-spacing:.1em;fill:#8C94A3'},s);t.textContent='PLANS LISTING ZUNVEYL';for(var i=0;i<60;i++){var r=el('rect',{x:6+(i%12)*19,y:26+Math.floor(i/12)*19,width:15,height:15,rx:3,'class':'og'},s);r.style.animationDelay=((i%12)*90+Math.floor(i/12)*60)+'ms'}})();
+
+/* questions */
+(function(){var q=$('qs');if(!q)return;var QS=[["Where is Zunveyl covered, and where is it turned down?", "The two nursing-home benefit managers you haven't signed and their review dates, where the ~16% open coverage sits, and Part D, Medicaid and VA rejections with the reasons."], ["Can we see 90 days of de-identified PA files?", "Plan, switch reason, outcome, staff time, days to decision and abandonment. It fills the calculator, tests the 95% approval rate plan by plan, and becomes the evidence."], ["What is a patient worth over time?", "Persistence, net revenue per bottle by channel, and the share switching from donepezil. It sets lifetime value, the worth math and what a contract can cost."], ["How is the field team split, and where do you meet Axsome?", "How your 72 people divide across LTC accounts, consultant pharmacists and medical, and the facilities where Auvelity reps are already calling."], ["What prescriber data do you license?", "All-payer, prescriber-level data, and which LTC prescribers and pharmacies already write or dispense Zunveyl."], ["What new evidence is coming, and when?", "BEACON, CONVERGE or unpublished data, with manuscript and journal plans. It drives OpenEvidence, the dossiers and the VA."], ["Which vendors do you use today?", "Hub, ePA, pharmacy and agency. It shows what we plug into and where the work overlaps."], ["How do you buy?", "MLR process and timing, who signs, the budget cycle, and the HIPAA and security terms needed before any data is shared."]];
+q.innerHTML=QS.map(function(x,i){return '<div class="qa rv in"><span class="qn">Question '+(i+1)+'</span><p class="qq2">'+x[0].replace(/&/g,'&amp;')+'</p><p>'+x[1].replace(/&/g,'&amp;')+'</p><textarea data-k="acog-v2-q'+i+'" placeholder="Notes" aria-label="Notes for question '+(i+1)+'"></textarea></div>'}).join('');
+q.querySelectorAll('textarea').forEach(function(t){try{t.value=localStorage.getItem(t.dataset.k)||''}catch(e){}t.addEventListener('input',function(){try{localStorage.setItem(t.dataset.k,t.value)}catch(e){}})})})();
+
+/* reveal */
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});els.forEach(function(e){io.observe(e)})})();
+
+/* count-up */
+(function(){if(RM||!('IntersectionObserver' in window))return;var els=[].slice.call(document.querySelectorAll('.stat3 b,.mo b.v,.nugn b,.win b')).filter(function(e){return !e.children.length&&/\d/.test(e.textContent)});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;io.unobserve(en.target);var e=en.target,txt=e.textContent,m=txt.match(/[\d,]+(\.\d+)?/);if(!m)return;var raw=m[0],end=parseFloat(raw.replace(/,/g,'')),dec=(raw.split('.')[1]||'').length,comma=raw.indexOf(',')>-1,t0=performance.now();
+function f(n){var s=n.toFixed(dec);if(comma){var p=s.split('.');p[0]=Number(p[0]).toLocaleString('en-US');s=p.join('.')}return txt.replace(raw,s)}
+(function step(t){var k=Math.min(1,(t-t0)/1200),z=1-Math.pow(1-k,3);e.textContent=f(end*z);if(k<1)requestAnimationFrame(step);else e.textContent=txt})(t0)})},{threshold:.6});els.forEach(function(e){io.observe(e)})})();
+/* 06 map */
+(function(){var D={"AL":["Alabama","early",172202,11295,0,0.0,100,1073],"AK":["Alaska","none",6847,137,0,0.0,-1,46],"AZ":["Arizona","none",136141,2737,0,0.0,-1,1645],"AR":["Arkansas","none",84710,7706,0,0.0,-1,744],"CA":["California","early",701229,28751,22,1.1,0,19548],"CO":["Colorado","early",69000,6425,0,0.0,-1,552],"CT":["Connecticut","early",84099,8935,0,0.0,-1,1547],"DE":["Delaware","none",16082,1724,0,0.0,-1,128],"DC":["District of Columbia","none",9727,788,0,0.0,-1,260],"FL":["Florida","working",674212,29111,103,10.0,33,10325],"GA":["Georgia","early",315596,12681,0,0.0,-1,4599],"HI":["Hawaii","none",17198,1425,0,0.0,-1,75],"ID":["Idaho","none",27362,1270,0,0.0,-1,336],"IL":["Illinois","working",314259,22940,60,8.4,33,7157],"IN":["Indiana","early",218160,16219,0,0.0,-1,3793],"IA":["Iowa","none",91872,7438,0,0.0,-1,495],"KS":["Kansas","none",85254,4486,0,0.0,-1,590],"KY":["Kentucky","early",144323,9472,0,0.0,-1,2514],"LA":["Louisiana","working",126148,8775,33,13.3,-1,2474],"ME":["Maine","none",21763,2306,0,0.0,-1,15],"MD":["Maryland","early",102775,8836,0,0.0,-1,1220],"MA":["Massachusetts","none",155782,15595,0,0.0,-1,1774],"MI":["Michigan","working",230572,15485,101,27.2,-1,3712],"MN":["Minnesota","none",121318,6246,0,0.0,-1,559],"MS":["Mississippi","none",105680,4865,0,0.0,-1,541],"MO":["Missouri","early",189392,12665,0,0.0,33,3508],"MT":["Montana","none",22197,1006,0,0.0,-1,153],"NE":["Nebraska","none",53584,3509,0,0.0,-1,544],"NV":["Nevada","none",50532,1202,0,0.0,-1,1743],"NH":["New Hampshire","none",29666,3231,0,0.0,-1,148],"NJ":["New Jersey","early",200498,14667,0,0.0,33,4195],"NM":["New Mexico","none",28992,2216,0,0.0,-1,467],"NY":["New York","early",534299,43902,0,0.0,33,20100],"NC":["North Carolina","early",256269,15735,0,0.0,-1,2132],"ND":["North Dakota","none",25337,2383,0,0.0,-1,29],"OH":["Ohio","early",346630,26257,0,0.0,33,7402],"OK":["Oklahoma","none",97355,4616,0,0.0,-1,1122],"OR":["Oregon","none",81271,1581,0,0.0,-1,1045],"PA":["Pennsylvania","early",373066,28548,0,0.0,-1,4943],"RI":["Rhode Island","none",24908,3299,0,0.0,-1,309],"SC":["South Carolina","none",139689,7301,0,0.0,-1,902],"SD":["South Dakota","none",21013,1786,0,0.0,-1,46],"TN":["Tennessee","early",223057,10182,0,0.0,66,1680],"TX":["Texas","working",635135,47479,173,35.0,33,4939],"UT":["Utah","none",36495,1418,0,0.0,-1,276],"VT":["Vermont","none",12645,1096,0,0.0,-1,11],"VA":["Virginia","early",160053,12063,0,0.0,33,2836],"WA":["Washington","none",113659,4014,0,0.0,-1,1003],"WV":["West Virginia","none",60634,5005,0,0.0,-1,765],"WI":["Wisconsin","none",128341,5818,0,0.0,-1,2630],"WY":["Wyoming","none",7330,807,0,0,-1,0]};var L={AK:[0,0],ME:[11,0],VT:[10,1],NH:[11,1],WA:[1,2],ID:[2,2],MT:[3,2],ND:[4,2],MN:[5,2],IL:[6,2],WI:[7,2],MI:[8,2],NY:[9,2],RI:[10,2],MA:[11,2],OR:[1,3],NV:[2,3],WY:[3,3],SD:[4,3],IA:[5,3],IN:[6,3],OH:[7,3],PA:[8,3],NJ:[9,3],CT:[10,3],CA:[1,4],UT:[2,4],CO:[3,4],NE:[4,4],MO:[5,4],KY:[6,4],WV:[7,4],VA:[8,4],MD:[9,4],DE:[10,4],AZ:[2,5],NM:[3,5],KS:[4,5],AR:[5,5],TN:[6,5],NC:[7,5],SC:[8,5],DC:[9,5],OK:[4,6],LA:[5,6],MS:[6,6],AL:[7,6],GA:[8,6],HI:[0,7],TX:[4,7],FL:[9,7]};
+var BIG={CA:1,NY:1,PA:1,OH:1};var f=function(n){return Math.round(n).toLocaleString('en-US')};
+var TN={working:'Working',early:'Started',none:'No signal yet'};
+function info(a){var d=D[a];if(!d)return'';var z=d[4]>0?f(d[4])+' Medicaid scripts ('+d[5]+' per 1,000 donepezil)':(d[1]==='none'?'No reportable Medicaid scripts':'Under 11 Medicaid scripts a quarter');return '<b>'+d[0]+'</b> &middot; '+TN[d[1]]+(BIG[a]?' &middot; biggest untapped':'')+'<br>'+f(d[2])+' Medicare donepezil claims (2024) &middot; '+f(d[3])+' nursing-home residents with dementia &middot; '+z+' &middot; brand search '+(d[6]>=0?d[6]:'not measurable')}
+var g=document.getElementById('tgrid'),ti=document.getElementById('tinfo');
+if(g){var h='';Object.keys(L).forEach(function(a){var p=L[a],d=D[a]||['', 'none'];h+='<button type="button" class="tg '+d[1]+(BIG[a]?' big':'')+'" style="grid-column:'+(p[0]+1)+';grid-row:'+(p[1]+1)+'" data-s="'+a+'" aria-label="'+(d[0]||a)+': '+TN[d[1]]+'">'+a+'</button>'});g.innerHTML=h;
+var cur=null;function sel(b){if(cur)cur.classList.remove('sel');cur=b;b.classList.add('sel');ti.innerHTML=info(b.getAttribute('data-s'))}
+g.addEventListener('mouseover',function(e){var b=e.target.closest('.tg');if(b)sel(b)});g.addEventListener('click',function(e){var b=e.target.closest('.tg');if(b)sel(b)});g.addEventListener('focusin',function(e){var b=e.target.closest('.tg');if(b)sel(b)});
+var tx=g.querySelector('[data-s="TX"]');if(tx)sel(tx)}
+var tb=document.getElementById('otb');if(tb){var top=Object.keys(D).sort(function(a,b){return D[b][2]-D[a][2]}).slice(0,12);
+tb.innerHTML=top.map(function(a){var d=D[a];var st=BIG[a]?['untap','Untapped']:[d[1],TN[d[1]]];return '<tr><td><b>'+d[0]+'</b></td><td class="r">'+f(d[2])+'</td><td class="r h1">'+f(d[3])+'</td><td class="r"><b>'+(d[4]>0?d[5]:(d[1]==='none'?'0':'&lt;11 Rx'))+'</b></td><td class="r h2">'+(d[6]>=0?d[6]:'&ndash;')+'</td><td><span class="pill2 '+st[0]+'">'+st[1]+'</span></td></tr>'}).join('')}
+})();
+
+})();
 </script>
 </body>
 </html>
