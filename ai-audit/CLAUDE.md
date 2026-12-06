@@ -176,7 +176,7 @@ counts AI answers only; its Google column (top 20 on Google search) is shown for
 - Flow, one screen: picking a live search result (or `?id=<place id>` / `?q=<name>`) runs the scan on the Scan chapter's map
   as it happens (about 3 to 4 minutes): the progress follows the API's real steps and the pop-ups are its `find` facts
   (`liveScan()`, `LSTEP` in `sales.tpl.html`). When it finishes the URL becomes `?audit=<id>#scan` and "Your audit is ready"
-  shows. Saved `?audit=` links open the scan already finished (no replay) and need no key. `/a/` only forwards here.
+  shows. Saved `?audit=` links open the scan already finished (no replay); they need a team key (see below).
   `?b=<slug>` demo businesses still play the timed scan. The API only allows https://audit.localairegistry.com (CORS).
 - No self-service for the public: scans are run by our team. A visitor without a key who picks a business gets a lead card on
   the Scan screen (no API calls): "Book my audit call" → Bridgette's Calendly (`BOOK` in `sales.tpl.html`), or text us.
@@ -199,42 +199,36 @@ counts AI answers only; its Google column (top 20 on Google search) is shown for
   A plain `?audit=<id>` link still opens finished. It plays once per page load, so going back to Scan shows it finished.
 - Test: `tests/serve.sh node tests/saved.js` (lair-api mocked).
 
-## Share links with the practice's name in the preview
-Link previews (iMessage, Slack, email, LinkedIn) don't run the page's script, so `?audit=<id>` always previews with the generic card:
-`ai-audit/og.jpg` ("When customers ask AI, does it name you?"), drawn by `node _build/share/card.js ../og.png "" "" ../../home/assets/fonts x`
-from `_build` (keep the jpg, delete the png). The og/twitter tags are in the `<head>` of `sales.tpl.html`.
-Each audit gets https://audit.localairegistry.com/a/<id>/ : `a/<id>/index.html` (title, description and image naming the business)
-and `a/<id>/card.png` plus `card.jpg` (1200x630, drawn by `_build/share/card.js`: navy like the cover, the business name as
-the headline in Newsreader, their Google rating and reviews (one star and the exact number), and a phone-style AI answer asking
-their own question ("Who's the best <service> in <town>?", from the audit's `biz.svc`) with an "Is it you?" row; the tags use the jpg, about 80KB, because WhatsApp skips
-previews over 300KB; the png stays because the share-links workflow checks for it). It forwards to
-`/ai-audit/?audit=<id>` and keeps `?promo=` and the `#chapter`.
-  Link previews open the page in a browser and would follow that forward, so iMessage showed a screenshot of the audit instead of
-  the card. The forward skips preview robots (user agent with bot, facebookexternalhit, Slack, WhatsApp and the like; iMessage sends
-  facebookexternalhit) and, while the page is hidden (previews load offscreen), waits until it is shown. Keep both guards.
-- Automatic: `.github/workflows/share-links.yml` runs every 10 minutes, asks lair-api (`GET /audits?since=`, team key in the
-  `LAIR_TEAM_KEY` repository secret) for audits finished in the last 14 days and runs `_build/share.py --new` for those without a page,
-  then commits and publishes. Actions tab > "Share links for new audits" > Run workflow runs it right away.
-- The story's cover has "Share this audit" on saved audits (`?audit=`, `[data-stshare]`): the phone share sheet on touch screens,
-  else it copies the link. It sends `/a/<id>/` when that page exists (`shareProbe()` checks `card.png`), so the preview names the
-  practice; otherwise the plain audit link (generic card). The address bar's `?audit=` link always previews generic: share with the button.
-- The workflow needs the `LAIR_TEAM_KEY` repository secret (Settings > Secrets and variables > Actions). Without it every run fails
-  at "Find new audits" and no new share pages are made.
-- By hand (a different name, an older audit): `python3 ai-audit/_build/share.py <audit id> [--name "Exact Name"]` from the repo root.
+## Full audits are team-only; prospects get the preview (`/a/<id>/`)
+- lair-api's `GET /audits/<id>` needs a team key. The page sends the stored key (`lair-team`); without one, or when lair-api refuses it
+  (the key is then forgotten), `?audit=<id>` goes straight to the audit's preview, `/a/<id>/`, and never asks lair-api.
+  Reps: sign in once per browser (Team sign-in on the home screen, or a `?team=<key>` link) before opening `?audit=` links.
+- `?b=` demo businesses are unchanged: their data ships with the site (`sets/`).
+- The page's code (and this repo, which is public on GitHub) still holds the method; only each client's audit data is private.
+- Test: `tests/notscored.js` (no key and a refused key both open `/a/<id>/` without asking lair-api).
 
-## Teaser: the short preview sent before the intake call (`_build/teaser.py`)
-`python3 ai-audit/_build/teaser.py <audit id> [...]` (from the repo root) writes `t/<id>/index.html` and `t/<id>/card.jpg`:
-https://audit.localairegistry.com/t/<id>/. Use `--json <file> <id>` to build from a saved copy. Commit and push `t/<id>/`.
-- Why a separate page: the full audit page fetches the whole audit and its code holds the method (check names, what fixes each,
-  the plan, the vendor math). The teaser is static HTML with only the facts it shows baked in: no API call, no method in its source.
+## The preview (teaser) at `/a/<id>/`
+Every audit's share link, https://audit.localairegistry.com/a/<id>/, is the teaser: a short static preview made to send before the
+intake call. `a/<id>/index.html` plus `card.png` and `card.jpg` (the link preview, 1200x630, drawn by `_build/share/card.js`: navy,
+the business name, their Google rating and reviews, and a phone-style AI answer to their own question with an "Is it you?" row;
+og tags use the ~80KB jpg because WhatsApp skips previews over 300KB; the png stays because the share-links workflow checks for it).
+- Built by `_build/share.py` (CLI) with `_build/teaser.py` (the page). Needs a team key in `LAIR_TEAM_KEY`, node and Playwright:
+  `python3 ai-audit/_build/share.py <id> [--name "Exact Name"]`, `--new` (last 14 days, no page yet) or `--all` (rebuild every page,
+  keeping each one's business name). Testing from a saved copy: `python3 ai-audit/_build/teaser.py --json <file> <id>`.
+- Why a separate static page: the full audit page holds the method (check names, what fixes each, the plan, the vendor math). The
+  teaser has only the facts it shows baked in: no API call, no method in its source.
 - Its facts come from the real page through the opt-in `window.__teaserData` hook in `sales.tpl.html` (only with `?_teaser=1`),
   read by `_build/teaser/extract.js`, so its numbers always match the full audit. The look is `_build/teaser/tpl.html`.
-- Shows: their AI result and a real answer, who AI names (top 3 rivals with at least 1 mention), the patients and spend going
-  elsewhere, the 11-check score as locked dots plus ONE sample finding, how we differ from a rankings report, and locked cards
-  for what the full audit holds. CTA: book the walkthrough (Calendly, business name prefilled) or text us.
-- Never shows: the names of the checks, what we'd do, the plan, the price, sources or vendors, the search list.
-- Sections drop out when their data is missing. noindex, own link preview card.
-- The full audit page (and `?b=` demos) is still public and shows everything. The teaser only protects what isn't linked.
+- Shows: their AI result and a real answer (labeled Google's map when it is), who AI names (top 3 rivals with at least 1 mention), the
+  patients and spend going elsewhere, the 11-check score as locked dots plus ONE sample finding, how we differ from a rankings report,
+  and locked cards for what the full audit holds. CTA: book the walkthrough (Calendly, business name prefilled) or text us.
+- Never shows: the names of the checks, what we'd do, the plan, the price, sources or vendors, the search list. noindex.
+- Automatic: `.github/workflows/share-links.yml` runs every 10 minutes, asks lair-api (`GET /audits?since=`, team key in the
+  `LAIR_TEAM_KEY` repository secret) for audits finished in the last 14 days and runs `share.py --new` for those without a page,
+  then commits and publishes. Actions tab > "Share links for new audits" > Run workflow runs it right away.
+- The story's cover has "Share the preview" (`[data-stshare]`): the phone share sheet on touch screens, else it copies `/a/<id>/`.
+  Until that page exists (`shareProbe()` checks `card.png`) it says the preview is ready in a few minutes.
+- `t/<id>/` (the first two mockups) only forward to `/a/<id>/`.
 
 ## Questions during the scan
 - With a team key, or on any saved audit link (`?audit=`), the Scan screen asks the owner up to 12 optional questions (`QDEF` in `sales.tpl.html`): who's joining
@@ -265,7 +259,7 @@ https://audit.localairegistry.com/t/<id>/. Use `--json <file> <id>` to build fro
 
 ## QA before a call (`tests/qa.py`)
 Catches results that rest on a test that never ran (false negatives) or that contradict their own numbers. Run from `_build`:
-`python3 tests/qa.py` (every demo), `python3 tests/qa.py --audit <id>` (a saved audit, fetched from lair-api, no key needed).
+`python3 tests/qa.py` (every demo), `python3 tests/qa.py --audit <id>` (a saved audit, fetched from lair-api with the team key in `LAIR_TEAM_KEY`).
 ERROR means the prospect would see a wrong result; fix it before the call. Exit code 1 on any ERROR.
 - A check marked down when none of its measures has a value for the business (e.g. the page speed test timed out).
 - A finding that says the test didn't run ("could not", "timed out"), and parts of a check that couldn't be checked.
