@@ -398,13 +398,13 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px;margin:6px 0 0
 .dd ul{list-style:none;padding:0;margin:12px 0 0;font-size:14.5px;line-height:1.45;display:grid;gap:7px;color:var(--ink)}
 
 /* questions */
-.qas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1040px;margin:44px auto 0}
+.qas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1180px;margin:44px auto 0}
 .qa{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;text-align:left}
 .qa .qn{font:700 12px/1 var(--head);color:var(--blue)}
 .qq2{font:italic 500 22px/1.2 var(--disp);color:var(--ink);margin-top:10px;text-wrap:balance}
 .qa p{font-size:14.5px;line-height:1.5;margin-top:8px}
 .qa textarea{margin-top:auto;width:100%;min-height:70px;border:1px solid var(--line);border-radius:12px;padding:10px;font:15px/1.4 var(--text);color:var(--ink);background:#FAFAF8;resize:vertical}
-.qa p+textarea{margin-top:12px}
+.qa p+textarea{margin-top:auto}.qa p:last-of-type{margin-bottom:14px}
 
 /* close */
 .close{background:var(--ink);color:#C9D2E3;text-align:center;padding:clamp(88px,11vw,140px) 0;border-radius:28px 28px 0 0}
@@ -593,6 +593,61 @@ details a{color:#9DB3FF}
 .ck,.hf,.no{flex:none;vertical-align:middle;line-height:0}
 .no{position:relative}.no::after{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 @media (max-width:640px){.dcv svg{height:136px}.ck,.hf,.no{width:20px;height:20px}}
+@media (max-width:1100px){.qas{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}}
+/* 05 brand */
+.srp{max-width:760px;margin:40px auto 0}
+.srpb{padding:18px 20px 20px}
+.aio{background:var(--blueT);border-radius:14px;padding:14px 16px;position:relative}
+.aio b{font:700 13px/1 var(--head);color:var(--blue)}
+.aio p{font-size:14.5px;line-height:1.45;margin-top:6px;color:var(--ink);padding-right:150px}
+.pill{position:absolute;top:14px;right:14px;font:700 11px/1 var(--head);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.pill.ok{background:#fff;color:var(--green)}
+.srl{font:700 11px/1.4 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:18px 0 8px}
+.srr{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.srr li{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mute);line-height:1.3}
+.srr li i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--gray)}
+.srr li b{display:block;font:700 14px/1.25 var(--head);color:var(--ink)}
+.srr li.miss{border:1.5px dashed var(--coral);background:#FFF8F6;justify-content:flex-start;margin:0;padding:10px 12px;font-size:13px;color:var(--mute)}
+.srr li.miss i{background:var(--coral)}.srr li.miss b{color:var(--coralD)}
+.demb{padding:18px 20px 20px}
+.dr{display:grid;grid-template-columns:190px minmax(0,1fr) 64px 96px;gap:12px;align-items:center;margin:9px 0;font-size:14px;color:var(--ink)}
+.dt{height:14px;border-radius:0 4px 4px 0;background:#F1F2F5;overflow:hidden}
+.dt i{display:block;height:100%;width:var(--w);background:#C8CFDA;border-radius:0 4px 4px 0;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.in .dt i{transform:scaleX(1)}
+.dr b{font:700 14px/1 var(--head);text-align:right}
+.dr em{font:700 10.5px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--coralD)}
+.dr.me{font-weight:700;color:var(--blue)}.dr.me .dt i{background:var(--blue)}.dr.me em{color:var(--blue)}
+.peer .dr em{color:var(--mute)}
+.chk4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px;margin:40px auto 0}
+.ck4{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);text-align:left}
+.ck4 h4{font:700 17px/1.25 var(--head);color:var(--ink);margin:12px 0 0}
+.ck4 p{font-size:14.5px;line-height:1.5;margin-top:6px}
+.ck4 .st{display:inline-block;width:auto;height:auto;border-radius:7px;padding:6px 8px;font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase}
+.ck4 .st.mid{background:#F1F2F5;color:var(--mute)}
+.ytb{padding:10px 20px 16px}
+.yr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.35;color:var(--mute)}
+.yr:first-child{border-top:0}
+.yr b{display:block;font:700 14.5px/1.3 var(--head);color:var(--ink)}
+.yr .yn{font:700 12px/1 var(--head);color:var(--blue);background:var(--blueT);border-radius:8px;padding:8px 0;text-align:center}
+.yr em{font:700 13px/1 var(--head);font-style:normal;color:var(--ink);white-space:nowrap}
+.yr.off .yn{background:#F1F2F5;color:var(--mute)}.yr.off em{color:var(--coralD)}
+.fx4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fxn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blueT);color:var(--blue);font:700 16px/1 var(--head)}
+@media (max-width:860px){
+  .fx4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px}
+  .chk4{grid-template-columns:minmax(0,1fr);max-width:520px}
+  .dr{grid-template-columns:minmax(0,1fr) 58px;gap:4px 10px}
+  .dr span{grid-column:1/-1}.dr .dt{grid-column:1}.dr b{grid-column:2;grid-row:2}.dr em{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .srr{grid-template-columns:minmax(0,1fr)}
+  .aio p{padding-right:0}.pill{position:static;display:inline-block;margin-top:10px}
+  .fx4{grid-template-columns:minmax(0,1fr)}
+  .srpb,.demb{padding:14px}.ytb{padding:6px 14px 12px}
+  .yr{grid-template-columns:38px minmax(0,1fr);}.yr em{grid-column:2;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.dt i{transform:none!important}}
+
 /* worth section (from _template/worth.css) */
 /* "What being AI's answer is worth" section. Uses the proposal page tokens (--ink, --good, --line...). */
 .worth .w-calc{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;margin:16px 0 24px}
@@ -659,6 +714,7 @@ details a{color:#9DB3FF}
       <a href="#answer"><span>02</span>The answer</a>
       <a href="#frontier"><span>03</span>The frontier</a>
       <a href="#engine"><span>04</span>The engine</a>
+      <a href="#brand"><span>05</span>The brand</a>
       <a href="#why"><span>&#9733;</span>Why us</a>
       <a href="#plans"><span>&rarr;</span>Pick a plan</a>
     </nav>
@@ -1044,10 +1100,107 @@ details a{color:#9DB3FF}
   </div>
 </section>
 
-<!-- WHY LAIR -->
-<section class="sec" id="why">
+<!-- 05 THE BRAND -->
+<section class="sec" id="brand">
   <div class="wrap">
-    <div class="t rv"><div class="eye">Why Local AI Registry</div><h2><span class="g">Most teams buy this from four vendors.</span><br>We do it as one&nbsp;system.</h2><p class="sub">A market-access firm writes the dossier. An agency runs the ads. A hub works the PAs. Nobody owns the AI answer. Each one sees a slice, and none of them sees the&nbsp;patient.</p></div>
+    <div class="ch rv"><span class="chn">05</span><span class="chk">The brand &middot; website, search and video</span><h2><span class="g">People already look up Zunveyl by name.</span><br>Most of what they find isn&rsquo;t&nbsp;yours.</h2><p class="sub">The same pages that win Google and YouTube are the pages AI reads. Fix the brand&rsquo;s home on the web and every other chapter gets&nbsp;easier.</p></div>
+
+    <div class="stat3 rv">
+      <div><b>2,400</b><span>Google searches a month for &ldquo;zunveyl&rdquo;</span><small>Up from 1,600 a year ago; 4,400 in October</small></div>
+      <div><b>17</b><span>Searches zunveyl.com shows up for</span><small>All of them the brand name or close to it</small></div>
+      <div><b class="c">0</b><span>Of 89,900 monthly category searches</span><small>&ldquo;Alzheimer&rsquo;s medication&rdquo;, &ldquo;donepezil side effects&rdquo; and more</small></div>
+    </div>
+
+    <div class="beat">
+      <div class="t rv"><span class="kick">Search your own name</span><h3>Google&rsquo;s AI summary cites zunveyl.com. The ten links under it don&rsquo;t include&nbsp;it.</h3><p>A live search for &ldquo;zunveyl&rdquo; today: page one goes to press-release reposts, drug directories and a Facebook post. A family that clicks lands somewhere you don&rsquo;t control, next to related searches for other&nbsp;brands.</p></div>
+      <div class="mock srp rv">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>google.com &middot; &ldquo;zunveyl&rdquo;<span class="tag">Live &middot; Dec 6, 2026</span></div>
+        <div class="srpb">
+          <div class="aio"><b>AI Overview</b><p>Cites zunveyl.com, the FDA label, Medscape, Drugs.com, AAFP, WebMD and GoodRx.</p><span class="pill ok">zunveyl.com cited</span></div>
+          <p class="srl">Page one, organic results</p>
+          <ul class="srr">
+            <li><i></i><span><b>Newport Daily Express</b>Press-release repost</span></li>
+            <li><i></i><span><b>National Law Review</b>Press-release repost</span></li>
+            <li><i></i><span><b>Facebook</b>DrugPatents post</span></li>
+            <li><i></i><span><b>PillSync</b>Drug directory</span></li>
+            <li><i></i><span><b>PrescriberPoint</b>Drug directory</span></li>
+            <li><i></i><span><b>Davis&rsquo;s Drug Guide</b>Nursing reference</span></li>
+            <li><i></i><span><b>Psychiatry Online</b>Journal page</span></li>
+            <li class="miss"><i></i><span><b>zunveyl.com</b>Not in the top 10</span></li>
+          </ul>
+          <p class="srl">People also ask &middot; &ldquo;How much does Zunveyl cost?&rdquo; &nbsp;&middot;&nbsp; Related searches &middot; Rexulti, Auvelity</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="t rv"><span class="kick">Where the searching happens</span><h3>Families search the problem, not the brand. Zunveyl isn&rsquo;t in any of those&nbsp;results.</h3><p>US searches a month. The only one zunveyl.com ranks for is its own&nbsp;name.</p></div>
+      <div class="mock fig dem rv">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Monthly Google searches &middot; United States<span class="tag">DataForSEO</span></div>
+        <div class="demb">
+          <div class="dr"><span>alzheimer&rsquo;s medication</span><div class="dt"><i style="--w:100%"></i></div><b>33,100</b><em>Not ranking</em></div>
+          <div class="dr"><span>dementia medication</span><div class="dt"><i style="--w:67%"></i></div><b>22,200</b><em>Not ranking</em></div>
+          <div class="dr"><span>donepezil side effects</span><div class="dt"><i style="--w:55%"></i></div><b>18,100</b><em>Not ranking</em></div>
+          <div class="dr"><span>aricept side effects</span><div class="dt"><i style="--w:30%"></i></div><b>9,900</b><em>Not ranking</em></div>
+          <div class="dr"><span>alzheimer&rsquo;s treatment</span><div class="dt"><i style="--w:20%"></i></div><b>6,600</b><em>Not ranking</em></div>
+          <div class="dr me"><span>zunveyl</span><div class="dt"><i style="--w:7.3%"></i></div><b>2,400</b><em>Yours</em></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="t rv"><span class="kick">The website check-up</span><h3>A solid clinician site with four fixable&nbsp;gaps.</h3><p>Accessibility scores 96 and the pages are well built. The gaps are about who the site speaks to and how much the web trusts&nbsp;it.</p></div>
+      <div class="chk4">
+        <div class="ck4 rv"><span class="st bad">Fix first</span><h4>The www address fails its security check</h4><p>www.zunveyl.com serves a certificate that doesn&rsquo;t match, so browsers warn anyone who types &ldquo;www&rdquo;. The bare zunveyl.com loads&nbsp;fine.</p></div>
+        <div class="ck4 rv"><span class="st bad">Audience</span><h4>It speaks to clinicians only</h4><p>The home page talks about &ldquo;your residents&rdquo;. There&rsquo;s no path for the family member searching &ldquo;donepezil side effects&rdquo; at&nbsp;night.</p></div>
+        <div class="ck4 rv"><span class="st mid">Trust</span><h4>Few links, many of them low quality</h4><p>200 links from 120 sites, with a spam score of 45. 37 come from .shop and .online domains. Seven links point to broken&nbsp;pages.</p></div>
+        <div class="ck4 rv"><span class="st mid">Speed</span><h4>A heavy home page</h4><p>3.3 MB and six ad and analytics tags. Lighthouse: performance 86, best practices 77, SEO&nbsp;92.</p></div>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="t rv"><span class="kick bl">Next to its peers</span><h3>Other Alzheimer&rsquo;s and dementia brands get 2 to 10 times the search&nbsp;traffic.</h3><p>Estimated monthly visits from Google, and how many searches each brand site shows up&nbsp;for.</p></div>
+      <div class="mock fig peer rv">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Brand sites &middot; Google organic<span class="tag">DataForSEO</span></div>
+        <div class="demb">
+          <div class="dr"><span>leqembi.com</span><div class="dt"><i style="--w:100%"></i></div><b>2,542</b><em>184 searches</em></div>
+          <div class="dr"><span>nuplazid.com</span><div class="dt"><i style="--w:19.7%"></i></div><b>501</b><em>75 searches</em></div>
+          <div class="dr me"><span>zunveyl.com</span><div class="dt"><i style="--w:9.5%"></i></div><b>241</b><em>17 searches</em></div>
+        </div>
+        <p class="note">Link authority, 0 to 100: Leqembi 40, Nuplazid 30, Zunveyl 28, Namzaric 20. Alpha Cognition&rsquo;s company site scores&nbsp;41.</p>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="t rv"><span class="kick">YouTube</span><h3>The best Zunveyl video is your own scientist on someone else&rsquo;s&nbsp;channel.</h3><p>Top 20 YouTube results for &ldquo;zunveyl&rdquo;. There&rsquo;s no official channel. Only 5 of the 20 are about Zunveyl at&nbsp;all.</p></div>
+      <div class="mock fig yt rv">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>youtube.com &middot; &ldquo;zunveyl&rdquo;<span class="tag">Live &middot; Dec 6, 2026</span></div>
+        <div class="ytb">
+          <div class="yr"><span class="yn">1</span><span><b>Benzgalantamine: new FDA-approved Alzheimer&rsquo;s pill</b>The Dementia Doctor podcast, with Alpha Cognition&rsquo;s CSO</span><em>714 views</em></div>
+          <div class="yr"><span class="yn">2</span><span><b>New Alzheimer&rsquo;s med I actually recommend</b>MyRxPro, a pharmacist explainer on coverage</span><em>100 views</em></div>
+          <div class="yr"><span class="yn">3</span><span><b>Q4 2025 earnings call</b>Investor repost channel</span><em>22 views</em></div>
+          <div class="yr"><span class="yn">4</span><span><b>Q3 2026 earnings call</b>Investor repost channel</span><em>15 views</em></div>
+          <div class="yr off"><span class="yn">5&ndash;20</span><span><b>Mostly other drugs and news</b>Donanemab, Kisunla, Leqembi, lithium research, blood tests</span><em>15 of 20</em></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="beat">
+      <div class="t rv"><span class="kick gr">What we&rsquo;d do</span><h3>Build the brand once. Google, YouTube and AI all read the same&nbsp;pages.</h3><p>All content PharmD-written, on label and routed through your MLR&nbsp;review.</p></div>
+      <div class="edge fx4">
+        <div class="ed rv"><span class="fxn">1</span><h3>Fix the foundation</h3><p>The www certificate, page weight, tags, broken links and structured data, so Google and AI trust the site. Weeks, not&nbsp;months.</p></div>
+        <div class="ed rv"><span class="fxn">2</span><h3>Add the family front door</h3><p>Caregiver pages that answer side-effect, switching and cost questions, with a clear path back to the&nbsp;clinician.</p></div>
+        <div class="ed rv"><span class="fxn">3</span><h3>Earn links that count</h3><p>Disavow the spam. Place Zunveyl with associations, caregiver groups, pharmacy and LTC trade press, and&nbsp;journals.</p></div>
+        <div class="ed rv"><span class="fxn">4</span><h3>Own the video</h3><p>An official channel. Turn the CSO podcast into a series, plus short clips for nursing-home teams and&nbsp;families.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY LAIR -->
+<section class="sec panel" id="why">
+  <div class="wrap">
+    <div class="t rv"><div class="eye">Why Local AI Registry</div><h2><span class="g">Most teams buy this from four vendors.</span><br>We do it as one&nbsp;system.</h2><p class="sub">A market-access firm writes the dossier. An agency runs the ads and the website. A hub works the PAs. Nobody owns the AI answer. Each one sees a slice, and none of them sees the&nbsp;patient.</p></div>
 
     <div class="mock cmp rv">
       <div class="cmpr h"><span></span><span>Market-access firm</span><span>Pharma agency</span><span>PA hub</span><span class="us">Local AI Registry</span></div>
@@ -1057,6 +1210,7 @@ details a{color:#9DB3FF}
       <div class="cmpr"><span>Neurology targeting by NPI, with field briefs</span><span><i class="hf"></i></span><span><i class="ck"></i></span><span><i class="no"></i></span><span class="us"><i class="ck"></i></span></div>
       <div class="cmpr"><span>Claims, formulary, Medicaid and SEC data built on day one</span><span><i class="hf"></i></span><span><i class="hf"></i></span><span><i class="no"></i></span><span class="us"><i class="ck"></i></span></div>
       <div class="cmpr"><span>PharmD-led, label-consistent, ready for MLR</span><span><i class="ck"></i></span><span><i class="ck"></i></span><span><i class="hf"></i></span><span class="us"><i class="ck"></i></span></div>
+      <div class="cmpr"><span>Brand website, search and YouTube, built to feed AI</span><span><i class="no"></i></span><span><i class="ck"></i></span><span><i class="no"></i></span><span class="us"><i class="ck"></i></span></div>
       <div class="cmpr"><span>One dataset across access, field and medical</span><span><i class="no"></i></span><span><i class="no"></i></span><span><i class="no"></i></span><span class="us"><i class="ck"></i></span></div>
       <div class="cmpr"><span>Guaranteed: named in AI in 90 days, or we work free</span><span><i class="no"></i></span><span><i class="no"></i></span><span><i class="no"></i></span><span class="us"><i class="ck"></i></span></div>
       <div class="cmpk"><span><i class="ck"></i>Typically included</span><span><i class="hf"></i>Sometimes, or in part</span><span><i class="no"></i>Not typically</span><span style="margin-left:auto">Typical scope by vendor type, not any one company.</span></div>
@@ -1080,7 +1234,7 @@ details a{color:#9DB3FF}
 </section>
 
 <!-- PLANS -->
-<section class="sec panel" id="plans">
+<section class="sec" id="plans">
   <div class="wrap">
     <div class="t rv"><div class="eye">Pick how we work together</div><h2><span class="g">Three ways to start.</span><br>Each one pays for itself in&nbsp;patients.</h2><p class="sub">Every new patient is worth about $716 in the first month alone, and the worth math above points to about 2,014 a&nbsp;month.</p></div>
     <div class="opts">
@@ -1092,7 +1246,7 @@ details a{color:#9DB3FF}
           <g><rect x="20" y="86" width="74" height="20" rx="7" fill="#1F4FE0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.3;.4;.9;1" dur="3.2s" repeatCount="indefinite"/></rect><text x="57" y="100" text-anchor="middle" style="font:700 10px var(--head);fill:#fff"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.3;.4;.9;1" dur="3.2s" repeatCount="indefinite"/>Zunveyl</text></g>
         </svg></div>
         <h3>AI Answer Program</h3><div class="pr">$25,000<small>/month</small></div>
-        <ul><li>Zunveyl in the switch answers of four AI tools</li><li>OpenEvidence readiness and a publication plan</li><li>Caregiver and clinician content, MLR-ready</li><li>Weekly AI scorecard</li></ul>
+        <ul><li>Zunveyl in the switch answers of four AI tools</li><li>OpenEvidence readiness and a publication plan</li><li>Caregiver and clinician content, MLR-ready</li><li>zunveyl.com fixes, caregiver pages and YouTube</li><li>Weekly AI scorecard</li></ul>
         <div class="sp"></div>
         <div class="pc"><div class="pro"><b>Why pick it</b><span>The fastest visible win. Fixes the 0 of 12 before neurology launches.</span></div><div class="con"><b>The trade-off</b><span>Doesn&rsquo;t touch formulary or PA cost.</span></div></div>
         <div class="pay">Pays back at <b>35 patients</b> a month<div class="pb"><i style="--w:1.7%"></i></div><small>1.7% of the ~2,014 a month in the worth math</small></div>
@@ -1127,7 +1281,7 @@ details a{color:#9DB3FF}
       <div class="t rv"><span class="kick bl">The first 90 days</span><h3>Formulary first. Everything else feeds&nbsp;it.</h3></div>
       <div class="d90 rv">
         <div class="dd"><span class="o">30</span><h3>Build the case</h3><small>Days 1&ndash;30</small><ul><li>PA files coded into a &ldquo;why patients leave donepezil&rdquo; dataset</li><li>Payer agent live on every target plan</li><li>AI and OpenEvidence baseline</li></ul></div>
-        <div class="dd"><span class="o">60</span><h3>Take it to plans</h3><small>Days 31&ndash;60</small><ul><li>Step-edit asks before 2028 P&amp;T</li><li>Dossiers for LTC PBMs #3 and #4</li><li>PA bot pilot on one plan family</li></ul></div>
+        <div class="dd"><span class="o">60</span><h3>Take it to plans</h3><small>Days 31&ndash;60</small><ul><li>Step-edit asks before 2028 P&amp;T</li><li>Dossiers for the two unsigned LTC PBMs</li><li>PA bot pilot on one plan family</li></ul></div>
         <div class="dd"><span class="o">90</span><h3>Prove it</h3><small>Days 61&ndash;90</small><ul><li>Zunveyl named in AI&rsquo;s switch answer</li><li>PA hours freed, reported weekly</li><li>Board-ready readout</li></ul></div>
       </div>
     </div>
@@ -1135,9 +1289,9 @@ details a{color:#9DB3FF}
 </section>
 
 <!-- QUESTIONS -->
-<section class="sec" id="questions">
+<section class="sec panel" id="questions">
   <div class="wrap">
-    <div class="t rv"><div class="eye">Help us tailor this</div><h2><span class="g">Six questions</span><br>that shape the&nbsp;plan.</h2><p class="sub">Notes you type here stay in this browser&nbsp;only.</p></div>
+    <div class="t rv"><div class="eye">Help us tailor this</div><h2><span class="g">Eight questions</span><br>that shape the&nbsp;plan.</h2><p class="sub">Notes you type here stay in this browser&nbsp;only.</p></div>
     <div class="qas" id="qs"></div>
   </div>
 </section>
@@ -1148,7 +1302,7 @@ details a{color:#9DB3FF}
     <h2><span class="g">Defaults can be changed.</span><br>Let&rsquo;s change three of them.</h2>
     <p class="sub">Start before P&amp;T season. The asks for 2028 formularies go out in&nbsp;January.</p>
     <div class="nx">
-      <div><small>This week</small><b>Pick the target plans</b><p>LTC PBMs #3 and #4, plus the Part D plans behind the Wave 1 cities.</p></div>
+      <div><small>This week</small><b>Pick the target plans</b><p>The two LTC PBMs still to sign, plus the Part D plans behind the Wave 1 cities.</p></div>
       <div><small>Next 2 weeks</small><b>Code 90 days of PA files</b><p>De-identified, at no cost. See why patients leave donepezil, plan by plan.</p></div>
       <div><small>January</small><b>Plan asks go out</b><p>Step edit and budget model in front of every 2028 P&amp;T committee.</p></div>
       <div><small>Day 90</small><b>Prove it</b><p>Coverage asks in, PA hours freed, Zunveyl named in AI&rsquo;s switch answer.</p></div>
@@ -1169,6 +1323,7 @@ details a{color:#9DB3FF}
       <p><b>AI answers and search:</b> ChatGPT, Claude, Gemini and Perplexity with web search, via DataForSEO, December 6, 2026; Google Ads search volume via DataForSEO, 12-month average to October 2026. AI answers vary run to run. OpenEvidence needs a clinician login and is being run separately.</p>
       <p><b>Literature:</b> Aparasu et al., Arch Gerontol Geriatr 2025 (PMID 39303423); Niznik et al., JAGS 2023 (PMID 36206324). OpenEvidence usage and journal partnerships from company, Wiley, JAMA and NEJM announcements.</p>
       <p><b>White space:</b> CMS GUIDE model; Senior Housing News and Caring.com for memory-care beds; VA National Formulary decisions, May 2025.</p>
+      <p><b>Brand and website:</b> DataForSEO, December 6, 2026, United States: ranked keywords and estimated traffic for zunveyl.com, leqembi.com and nuplazid.com; backlinks summary and link authority; live Google results for &ldquo;zunveyl&rdquo; and YouTube results for &ldquo;zunveyl&rdquo;; Lighthouse (desktop) and content of https://zunveyl.com/. The www certificate was checked directly the same day. Traffic figures are estimates.</p>
       <p><b>Worth math:</b> searches &times; 2.3% conversion (Ruler Analytics) &times; $716 net revenue per bottle. Estimates for sizing, not a forecast. PA calculator inputs are assumptions to replace with your data. Plan prices are a starting point for discussion.</p>
       <p>Every table, model and link is in the <a href="analysis/">full analysis</a>.</p>
     </details>
@@ -1259,8 +1414,8 @@ var t=el('text',{x:x+22,y:y-6,'text-anchor':'middle',style:'font:700 11px var(--
 (function(){var s=$('opg');if(!s)return;var t=el('text',{x:6,y:14,style:'font:700 10px var(--head);letter-spacing:.1em;fill:#8C94A3'},s);t.textContent='PLANS LISTING ZUNVEYL';for(var i=0;i<60;i++){var r=el('rect',{x:6+(i%12)*19,y:26+Math.floor(i/12)*19,width:15,height:15,rx:3,'class':'og'},s);r.style.animationDelay=((i%12)*90+Math.floor(i/12)*60)+'ms'}})();
 
 /* questions */
-(function(){var q=$('qs');if(!q)return;var QS=[["Which LTC PBMs are #3 and #4, and when do they review?","So the dossier and asks land before their P&T dates."],["Where do your seven PA people spend their time?","Public sources say the two LTC PBM contracts carry no PA, and no 2027 Part D formulary lists Zunveyl. Where is the ~16% open coverage?"],["Can we see 90 days of de-identified PA files?","Reason for switch, plan, decision and time. This becomes the evidence dataset."],["When does the neurology team launch, and how big?","Sets the Wave 1 cities and the PA volume the bots must absorb."],["What does your MLR process look like for digital content?","So AI-answer and caregiver content moves through review without stalling."],["Which hub, ePA and data vendors do you use now?","We wire automation into what you have before adding anything new."]];
-q.innerHTML=QS.map(function(x,i){return '<div class="qa rv in"><span class="qn">Question '+(i+1)+'</span><p class="qq2">'+x[0].replace(/&/g,'&amp;')+'</p><p>'+x[1].replace(/&/g,'&amp;')+'</p><textarea data-k="acog-q'+i+'" placeholder="Notes" aria-label="Notes for question '+(i+1)+'"></textarea></div>'}).join('');
+(function(){var q=$('qs');if(!q)return;var QS=[["Where is Zunveyl covered, and where is it turned down?", "The two nursing-home benefit managers you haven't signed and their review dates, where the ~16% open coverage sits, and Part D, Medicaid and VA rejections with the reasons."], ["Can we see 90 days of de-identified PA files?", "Plan, switch reason, outcome, staff time, days to decision and abandonment. It fills the calculator, tests the 95% approval rate plan by plan, and becomes the evidence."], ["What is a patient worth over time?", "Persistence, net revenue per bottle by channel, and the share switching from donepezil. It sets lifetime value, the worth math and what a contract can cost."], ["How is the field team split, and what is the neurology plan?", "How your 72 people divide across LTC, neurology and medical, and the neurology launch: size, timing and territories."], ["What prescriber data do you license?", "All-payer, prescriber-level data, and which neurologists already write Zunveyl."], ["What new evidence is coming, and when?", "BEACON, CONVERGE or unpublished data, with manuscript and journal plans. It drives OpenEvidence, the dossiers and the VA."], ["Which vendors do you use today?", "Hub, ePA, pharmacy and agency. It shows what we plug into and where the work overlaps."], ["How do you buy?", "MLR process and timing, who signs, the budget cycle, and the HIPAA and security terms needed before any data is shared."]];
+q.innerHTML=QS.map(function(x,i){return '<div class="qa rv in"><span class="qn">Question '+(i+1)+'</span><p class="qq2">'+x[0].replace(/&/g,'&amp;')+'</p><p>'+x[1].replace(/&/g,'&amp;')+'</p><textarea data-k="acog-v2-q'+i+'" placeholder="Notes" aria-label="Notes for question '+(i+1)+'"></textarea></div>'}).join('');
 q.querySelectorAll('textarea').forEach(function(t){try{t.value=localStorage.getItem(t.dataset.k)||''}catch(e){}t.addEventListener('input',function(){try{localStorage.setItem(t.dataset.k,t.value)}catch(e){}})})})();
 
 /* reveal */

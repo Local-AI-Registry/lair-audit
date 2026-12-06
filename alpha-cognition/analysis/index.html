@@ -388,6 +388,8 @@ footer{padding:30px 0 40px;text-align:center;font-size:13px;color:var(--soft)}
 .tier td,.tier th{padding:10px 8px;font-size:14.5px;border-bottom:1px solid var(--line);text-align:left}
 .tier th{font:700 11px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .tier .r{text-align:right;white-space:nowrap}
+#brand .bars .b{grid-template-columns:170px minmax(0,1fr) 64px}
+@media(max-width:640px){#brand .bars .b{grid-template-columns:120px minmax(0,1fr) 56px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -395,7 +397,7 @@ footer{padding:30px 0 40px;text-align:center;font-size:13px;color:var(--soft)}
 <div class="bar"><b>CONFIDENTIAL</b>Prepared for Alpha Cognition leadership · December 2026</div>
 <div class="navw"><div class="nav">
   <a class="logo" href="#top"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10.5" stroke="#1F4FE0" stroke-width="1.6"/><path d="M7 15.5l3.2-7 3 5 1.8-3 2 5" stroke="#0B1A2E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Local AI Registry</a>
-  <nav><a href="#formulary" class="hot">Formulary</a><a href="#clinicians">Clinicians &amp; AI</a><a href="#neurology">Neurology</a><a href="#whitespace">White space</a><a href="#pa">PA bots</a><a href="#plan">The plan</a></nav>
+  <nav><a href="#formulary" class="hot">Formulary</a><a href="#clinicians">Clinicians &amp; AI</a><a href="#neurology">Neurology</a><a href="#whitespace">White space</a><a href="#pa">PA bots</a><a href="#brand">Brand</a><a href="#plan">The plan</a></nav>
 </div></div>
 
 <main id="top">
@@ -985,13 +987,66 @@ footer{padding:30px 0 40px;text-align:center;font-size:13px;color:var(--soft)}
   </div>
 </section>
 
+<!-- BRAND -->
+<section id="brand">
+  <div class="wrap chap" style="padding-top:clamp(56px,7vw,96px)">
+    <div class="num">Chapter seven</div>
+    <h2>The brand on the web. <span class="g">People search Zunveyl by name, and mostly find someone else's page.</span></h2>
+    <p class="sub">Website, search, links and video, checked December 6, 2026 with DataForSEO. The same pages that rank on Google and YouTube are the pages AI tools read, so this work feeds chapter two.</p>
+  </div>
+  <div class="sec" style="padding-top:44px">
+    <div class="wrap">
+      <div class="grid g4">
+        <div class="card rv"><span class="chip blue">Demand</span><h4 class="mt2">2,400 a month</h4><p>US Google searches for "zunveyl", up from 1,600 a year ago and 4,400 in October 2026. "Benzgalantamine" adds 320 and "zunveyl side effects" 90.</p></div>
+        <div class="card rv"><span class="chip bad">Visibility</span><h4 class="mt2">17 searches, all brand</h4><p>zunveyl.com shows up for 17 Google searches, about 241 visits a month, all on the brand name. It ranks for none of 89,900 monthly category searches.</p></div>
+        <div class="card rv"><span class="chip bad">Own name</span><h4 class="mt2">Not in its own top 10</h4><p>In a live US search for "zunveyl", Google's AI Overview cites zunveyl.com, but the ten organic links go to press-release reposts, drug directories, a Facebook post and journal pages.</p></div>
+        <div class="card rv"><span class="chip bad">Fix first</span><h4 class="mt2">www fails security</h4><p>www.zunveyl.com serves a certificate that doesn't match the address, so browsers show a warning; http://www returns a 404. The bare https://zunveyl.com loads.</p></div>
+      </div>
+
+      <div class="grid g2 mt">
+        <div class="card rv"><h4>Category searches zunveyl.com doesn't rank for</h4><p class="small">US monthly Google searches</p>
+          <div class="bars mt2">
+            <div class="b"><span>alzheimer's medication</span><div class="tr"><i style="width:100%"></i></div><span class="n">33,100</span></div>
+            <div class="b"><span>dementia medication</span><div class="tr"><i style="width:67%"></i></div><span class="n">22,200</span></div>
+            <div class="b"><span>donepezil side effects</span><div class="tr"><i style="width:55%"></i></div><span class="n">18,100</span></div>
+            <div class="b"><span>aricept side effects</span><div class="tr"><i style="width:30%"></i></div><span class="n">9,900</span></div>
+            <div class="b"><span>alzheimer's treatment</span><div class="tr"><i style="width:20%"></i></div><span class="n">6,600</span></div>
+            <div class="b me"><span>zunveyl (ranks)</span><div class="tr"><i style="width:7.3%"></i></div><span class="n">2,400</span></div>
+          </div>
+          <p class="small mt2">Google's page one for "donepezil side effects" goes to GoodRx, Mayo Clinic, MedlinePlus and pharmacy pages. No branded alternative appears.</p></div>
+        <div class="card rv"><h4>Next to peer brand sites</h4><p class="small">Estimated monthly Google visits · searches ranked for · link authority (0 to 100)</p>
+          <div class="bars mt2">
+            <div class="b"><span>leqembi.com</span><div class="tr"><i style="width:100%"></i></div><span class="n">2,542</span></div>
+            <div class="b"><span>nuplazid.com</span><div class="tr"><i style="width:19.7%"></i></div><span class="n">501</span></div>
+            <div class="b me"><span>zunveyl.com</span><div class="tr"><i style="width:9.5%"></i></div><span class="n">241</span></div>
+          </div>
+          <p class="small mt2">Searches ranked for: Leqembi 184, Nuplazid 75, Zunveyl 17. Link authority: Leqembi 40, Nuplazid 30, Zunveyl 28, Namzaric 20, Adlarity 5; alphacognition.com 41 (89 searches, about 110 visits a month).</p></div>
+      </div>
+
+      <div class="grid g3 mt">
+        <div class="card rv"><h4>The website</h4><p>Well built for clinicians: Lighthouse accessibility 96, SEO 92, performance 86, best practices 77. The home page is 3.3 MB and loads six ad and analytics tags (Adobe and Google tag managers, Google Analytics, DoubleClick, Simpli.fi, KickFire). It speaks to clinicians about "your residents". No path for the family member searching side effects.</p></div>
+        <div class="card rv"><h4>Links</h4><p>200 backlinks from 120 referring domains, spam score 45. 37 come from .shop and .online domains. Seven backlinks are broken and two linked pages fail. Few links from associations, caregiver groups, LTC trade press or journals, the sources Google and AI trust most.</p></div>
+        <div class="card rv"><h4>YouTube</h4><p>No official channel. For "zunveyl", the top video is The Dementia Doctor podcast with Alpha Cognition's CSO (714 views), then a pharmacist explainer (100), then earnings-call reposts (22 and 15). 15 of the top 20 results are about other drugs or general Alzheimer's news.</p></div>
+      </div>
+
+      <div class="grid g4 mt">
+        <div class="card rv"><span class="chip ok">1</span><h4 class="mt2">Fix the foundation</h4><p>www certificate, page weight, tag clean-up, broken links and structured data.</p></div>
+        <div class="card rv"><span class="chip ok">2</span><h4 class="mt2">A family front door</h4><p>Caregiver pages for side-effect, switching and cost questions, with a path back to the clinician.</p></div>
+        <div class="card rv"><span class="chip ok">3</span><h4 class="mt2">Links that count</h4><p>Disavow spam; earn placements with associations, caregiver groups, LTC and pharmacy press, journals.</p></div>
+        <div class="card rv"><span class="chip ok">4</span><h4 class="mt2">Own the video</h4><p>An official channel, the CSO podcast as a series, short clips for nursing-home teams and families.</p></div>
+      </div>
+      <p class="small mt2" style="text-align:center">All content PharmD-written, label-consistent and routed through Alpha Cognition's MLR review.</p>
+    </div>
+  </div>
+</section>
+
 <!-- PLAN -->
 <section class="sec" id="plan">
   <div class="wrap">
     <div class="t"><div class="eye">The first 90 days</div><h2>Formulary first. <span class="g">Everything else feeds it.</span></h2></div>
     <div class="ph mt">
       <div class="phc rv"><div class="w">Days 1 to 30</div><h3>Build the case</h3><ul><li>Code your PA files into the "why patients leave donepezil" dataset</li><li>Payer-intelligence agent live on every target plan</li><li>Budget model and dossier draft for medical review</li><li>Weekly AI-answer scorecard: 6 questions, 5 AI tools</li><li>OpenEvidence baseline with your medical team</li></ul></div>
-      <div class="phc rv"><div class="w">Days 31 to 60</div><h3>Take it to plans</h3><ul><li>Automatic-step-edit asks to the target plans before 2028 P&amp;T</li><li>Plan-specific dossiers for LTC PBMs #3 and #4</li><li>PA bot pilot on one plan family, with human review</li><li>Neurology NPI list and field briefs for Wave 1 states</li><li>First manuscript outline from BEACON and CONVERGE</li></ul></div>
+      <div class="phc rv"><div class="w">Days 31 to 60</div><h3>Take it to plans</h3><ul><li>Automatic-step-edit asks to the target plans before 2028 P&amp;T</li><li>Plan-specific dossiers for the two LTC PBMs still to sign</li><li>PA bot pilot on one plan family, with human review</li><li>Neurology NPI list and field briefs for Wave 1 states</li><li>First manuscript outline from BEACON and CONVERGE</li></ul></div>
       <div class="phc rv"><div class="w">Days 61 to 90</div><h3>Prove it</h3><ul><li>Zunveyl named in AI answers to the switch question</li><li>PA bots scaled across plans; capacity and time-to-fill reported</li><li>Medicaid PDL submissions in priority states</li><li>Caregiver and HCP content live where AI and Google read</li><li>Board-ready readout: coverage, PAs, AI share, neurology</li></ul></div>
     </div>
   </div>
@@ -1012,7 +1067,7 @@ footer{padding:30px 0 40px;text-align:center;font-size:13px;color:var(--soft)}
 
 <section class="sec" id="questions">
   <div class="wrap">
-    <div class="t"><div class="eye">Help us tailor this</div><h2>Six questions that shape the plan.</h2><p class="sub">Notes typed here stay in this browser only.</p></div>
+    <div class="t"><div class="eye">Help us tailor this</div><h2>Eight questions that shape the plan.</h2><p class="sub">Notes typed here stay in this browser only.</p></div>
     <div class="grid g2 mt" id="qs"></div>
   </div>
 </section>
@@ -1038,6 +1093,7 @@ footer{padding:30px 0 40px;text-align:center;font-size:13px;color:var(--soft)}
     <h3>Prescribing</h3><p>CMS Medicare Part D Prescribers by Provider and Drug and by Geography and Drug, data year 2024 (data.cms.gov). Part D only; excludes Medicare Advantage encounter-only, Medicaid and commercial claims. Claims include refills. National 2024: donepezil 8.1M claims from 268,783 prescribers; rivastigmine 0.75M; galantamine 0.26M; Namzaric 129,746 claims ($89.6M); Adlarity (branded donepezil patch) 4,882 claims from 827 prescribers.</p>
     <h3>Literature and researchers</h3><p>PubMed via NCBI E-utilities and ORCID public API, December 6, 2026. Prescribing cascade: <a href="https://pubmed.ncbi.nlm.nih.gov/39303423/">Aparasu et al., Arch Gerontol Geriatr 2025</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/36206324/">Niznik et al., JAGS 2023</a>. Nursing-home decisions: <a href="https://pubmed.ncbi.nlm.nih.gov/38173265/">Liang et al., JAMDA 2024</a>. LTC Data Cooperative: <a href="https://pubmed.ncbi.nlm.nih.gov/41714306/">JAGS 2026</a>. Critical commentary: <a href="https://pubmed.ncbi.nlm.nih.gov/41771551/">BMJ EBM 2026</a>.</p>
     <h3>2027 formularies and 2025&ndash;26 Part D</h3><p><a href="https://data.cms.gov/sites/default/files/2026-11/796eebd3-4f54-43e3-90a4-c20cc0696767/2027_20261118.zip">CMS Monthly Prescription Drug Plan Formulary file, CY2027</a> (basic drugs formulary and plan information, November 2026 release): 286 formularies, 5,495 plans, 163 institutional SNPs; Zunveyl searched by NDCs 84054-005/-010/-015. <a href="https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-spending-by-drug/medicare-part-d-spending-by-drug">CMS Medicare Part D Spending by Drug</a>, 2025 and quarterly through Q2 2026. Specialty prescribing: CMS Part D Prescribers by Provider and Drug, 2024, for internal medicine, family practice, nurse practitioners, physician assistants, psychiatry, geriatric medicine and neurology.</p><h3>Medicaid, pricing and plan data</h3><p><a href="https://data.medicaid.gov/dataset/2957a7f9-9a15-453e-9afd-3bbdcbac8fd3">Medicaid State Drug Utilization Data 2026</a> and <a href="https://data.medicaid.gov/dataset/158a1baa-5506-400a-8ec3-97756f0b0536">2025</a>; <a href="https://data.medicaid.gov/dataset/fbb83258-11c7-47f5-8b18-5f8e79f7e704">NADAC 2026</a>; <a href="https://data.medicaid.gov/dataset/ce4cf49b-a21b-5a53-bbc3-509414940847">ACA Federal Upper Limits</a>; <a href="https://data.medicaid.gov/dataset/0ad65fe5-3ad3-5d79-a3f9-7893ded7963a">Drug Products in the Medicaid Drug Rebate Program</a>; <a href="https://www.cms.gov/data-research/statistics-trends-and-reports/medicare-advantagepart-d-contract-and-enrollment-data/special-needs-plan-snp-data/snp-comprehensive-report-2026-11">CMS SNP Comprehensive Report, November 2026</a>; RxNorm via NLM RxNav. Licensed data (AWP, switch and remittance, commercial lives) was not used.</p><h3>HCP ad platforms</h3><p><a href="https://deepintent.com/deepdive/npi-targeting-explained-a-guide-to-reaching-hcps-with-accuracy">DeepIntent</a>, <a href="https://www.pulsepoint.com/hcp-marketing">PulsePoint</a>, <a href="https://ppc.land/doceree-ties-ctv-and-linkedin-ads-to-6-million-verified-physician-ids/">Doceree</a> (vendor-reported).</p><h3>SEC filings</h3><p><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001655923&amp;type=&amp;dateb=&amp;owner=exclude&amp;count=100">Alpha Cognition on EDGAR (CIK 1655923)</a>: <a href="https://www.sec.gov/Archives/edgar/data/1655923/000121390026037614/0001213900-26-037614-index.htm">10-K FY2025</a>; <a href="https://www.sec.gov/Archives/edgar/data/1655923/000121390026118702/0001213900-26-118702-index.htm">10-Q Q3 2026</a>; <a href="https://www.sec.gov/Archives/edgar/data/1655923/000121390026050234/0001213900-26-050234-index.htm">DEF 14A 2026</a>; <a href="https://www.sec.gov/Archives/edgar/data/1655923/000121390026043517/0001213900-26-043517-index.htm">8-K, Galantos settlement</a>; <a href="https://www.sec.gov/Archives/edgar/data/1655923/000121390025080012/0001213900-25-080012-index.htm">8-K, ATM agreement</a>; board 8-Ks of <a href="https://www.sec.gov/Archives/edgar/data/1655923/000121390026045668/0001213900-26-045668-index.htm">Apr 20</a>, <a href="https://www.sec.gov/Archives/edgar/data/1655923/000121390026070903/0001213900-26-070903-index.htm">Jun 23</a> and <a href="https://www.sec.gov/Archives/edgar/data/1655923/000121390026118958/0001213900-26-118958-index.htm">Nov 12, 2026</a>.</p><h3>White space</h3><p><a href="https://www.cms.gov/priorities/innovation/innovation-models/guide">CMS GUIDE model</a>; <a href="https://seniorhousingnews.com/2026/05/14/44-of-assisted-living-residents-live-with-alzheimers-or-dementia/">Senior Housing News, May 2026</a>; <a href="https://caring.com/resources/assisted-living-statistics">Caring.com</a>; <a href="https://pbm.va.gov/PBM/nationalformulary/Decision_Document/202505VANationalFormularyDecisions.pdf">VA National Formulary decisions, May 2025</a>; <a href="https://dch.georgia.gov/document/document/alzheimers-agents-9125rv/download">Georgia Medicaid Alzheimer's agents criteria</a>.</p><h3>Company and market</h3><p>Alpha Cognition Q1 to Q3 2026 results and calls (BusinessWire, BioSpace, call transcripts): revenue, bottles, prescribers, facilities, 95% PA approval with team support, ~70% LTC lives at $0 copay, 2 of 4 LTC PBMs (~45M lives, no PA), ~16% contracted open coverage, 74% gross-to-net yield, WAC $869.36. Medicaid: NY PDL (Oct 22, 2026), MI PDL (Dec 1, 2026). Payer criteria: Cigna CNF 028, Premera, AmeriHealth. Analogs: Acadia, Neurocrine, Merck, SK Life Science, Fierce Pharma, DOJ. Regulation: 42 CFR 423.120 and 423.572; CMS CY2026 Part D redesign; CMS-0057-F; CMS-0062-P (proposed); AHIP pledge (June 2025). PA burden: AMA 2025 prior authorization survey; Surescripts 2025 Impact Report. OpenEvidence: company, Wiley, JAMA and NEJM announcements; Mount Sinai, <i>The Lancet Digital Health</i>, Nov 2026.</p>
+    <h3>Brand, website and video</h3><p>DataForSEO, December 6, 2026, United States: Google Ads search volume (12-month average to October 2026); Labs ranked keywords and domain rank overview for zunveyl.com, alphacognition.com, leqembi.com and nuplazid.com; backlinks summary and bulk ranks; live Google organic results for "zunveyl" and "donepezil side effects"; live YouTube results for "zunveyl"; Lighthouse (desktop) and content parsing of https://zunveyl.com/. The www certificate check was run directly on December 6, 2026. Traffic figures are estimates.</p>
     <h3>Worth math</h3><p>Searches × 2.3% average conversion (Ruler Analytics) × $716 net revenue per bottle (one month of therapy). Only the first month is counted. Estimates for sizing, not a forecast. Items marked Assumption in the calculators are planning inputs to replace with Alpha Cognition's data. Prices in "Pick your plan" are a starting point for discussion.</p>
     <p style="margin-top:18px">AI is evolving every day, and Local AI Registry's dedicated local AI research team is always figuring out the best approach.</p>
   </div>
@@ -1135,8 +1191,8 @@ const plans=document.querySelectorAll('.plan');
 plans.forEach(p=>{const pr=+p.dataset.p,n=Math.ceil(pr/716);p.querySelector('.pay div').innerHTML=`<b>Pays back with ${n} new patients a month</b> at $716 each, under ${(n/2014*100).toFixed(1)}% of the ~2,014 the worth math points to.`;p.onclick=()=>{plans.forEach(x=>x.classList.remove('on'));p.classList.add('on');};});
 
 /* questions */
-const QS=[["Which LTC PBMs are #3 and #4, and when do they review?","So the dossier and asks land before their P&T dates."],["Which channels require a PA today, and where does the ~16% open coverage sit?","Public sources say the two LTC PBM contracts carry none, and no 2027 Part D formulary lists Zunveyl. Where do your seven people spend their time?"],["Can we see 90 days of de-identified PA files?","Reason for switch, plan, decision and time. This becomes the evidence dataset."],["When does the neurology team launch, and how big?","Sets the Wave 1 states and the PA volume the bots must absorb."],["What does your MLR process look like for digital content?","So AI-answer and caregiver content flows through review without stalling."],["Which hub, ePA and data vendors do you use now?","We wire automation into what you have before adding anything new."]];
-$('qs').innerHTML=QS.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b><p>${q[1]}</p><textarea data-k="acog-q${i}" placeholder="Notes"></textarea></div>`).join('');
+const QS=[["Where is Zunveyl covered, and where is it turned down?", "The two nursing-home benefit managers you haven't signed and their review dates, where the ~16% open coverage sits, and Part D, Medicaid and VA rejections with the reasons."], ["Can we see 90 days of de-identified PA files?", "Plan, switch reason, outcome, staff time, days to decision and abandonment. It fills the calculator, tests the 95% approval rate plan by plan, and becomes the evidence."], ["What is a patient worth over time?", "Persistence, net revenue per bottle by channel, and the share switching from donepezil. It sets lifetime value, the worth math and what a contract can cost."], ["How is the field team split, and what is the neurology plan?", "How your 72 people divide across LTC, neurology and medical, and the neurology launch: size, timing and territories."], ["What prescriber data do you license?", "All-payer, prescriber-level data, and which neurologists already write Zunveyl."], ["What new evidence is coming, and when?", "BEACON, CONVERGE or unpublished data, with manuscript and journal plans. It drives OpenEvidence, the dossiers and the VA."], ["Which vendors do you use today?", "Hub, ePA, pharmacy and agency. It shows what we plug into and where the work overlaps."], ["How do you buy?", "MLR process and timing, who signs, the budget cycle, and the HIPAA and security terms needed before any data is shared."]];
+$('qs').innerHTML=QS.map((q,i)=>`<div class="q"><b>${i+1}. ${q[0]}</b><p>${q[1]}</p><textarea data-k="acog-v2-q${i}" placeholder="Notes"></textarea></div>`).join('');
 document.querySelectorAll('#qs textarea').forEach(t=>{try{t.value=localStorage.getItem(t.dataset.k)||'';}catch(e){}t.addEventListener('input',()=>{try{localStorage.setItem(t.dataset.k,t.value);}catch(e){}});});
 
 /* reveal */
