@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Teaser: a short preview of an audit, sent to a prospect before the intake call.
+"""Teaser: the short preview of an audit a prospect sees at https://audit.localairegistry.com/a/<id>/ (the share link).
 
-    python3 ai-audit/_build/teaser.py <audit id> [<audit id> ...]          (from the repo root; fetches the saved audit)
-    python3 ai-audit/_build/teaser.py --json <audit.json> <audit id>       (a local copy, for testing)
-
-Writes t/<id>/index.html (plus card.png and card.jpg for its link preview): https://audit.localairegistry.com/t/<id>/
+Built by share.py (python3 ai-audit/_build/share.py <audit id>); this file also takes a local copy for testing:
+    python3 ai-audit/_build/teaser.py --json <audit.json> <audit id>
+Writes a/<id>/index.html plus card.png and card.jpg for its link preview. The full audit is team-only (lair-api needs a team key).
 
 Why a separate static page and not the full audit with parts hidden: the full page fetches the whole audit and its code holds our
 method (the 11 checks, what fixes each, the plan and the vendor math). The teaser bakes in only the facts it shows: no API call,
@@ -14,7 +13,7 @@ What it shows: the AI answer and who AI names instead, the patients and spend th
 status dots plus ONE finding, how we differ from a rankings agency, and what the full audit holds (locked). What it never shows:
 the names of the checks, what we'd do, the plan, the price, sources or vendors.
 """
-import html, json, os, re, subprocess, sys, tempfile, threading, urllib.parse, urllib.request
+import html, json, os, re, subprocess, sys, tempfile, threading, urllib.error, urllib.parse, urllib.request
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -33,6 +32,22 @@ ICO = {
     "team": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="3.5" r="1.5"/><circle cx="20" cy="9" r="1.5"/><circle cx="17" cy="19" r="1.5"/><circle cx="7" cy="19" r="1.5"/><circle cx="4" cy="9" r="1.5"/><path d="M12 5v4M18.6 9.6l-3.8 1.4M16 17.6l-2.2-3.1M8 17.6l2.2-3.1M5.4 9.6l3.8 1.4"/></svg>',
     "shield": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>',
 }
+
+
+SMALL = {"and", "of", "the", "at", "in", "for", "on", "&"}
+
+
+def nice(name: str) -> str:
+    """Google sometimes stores a name all lowercase or all caps; title-case only those, keep anything else as written."""
+    if name != name.lower() and name != name.upper():
+        return name
+    w = name.lower().split()
+    return " ".join(x if (i and x in SMALL) else x[:1].upper() + x[1:] for i, x in enumerate(w))
+
+
+def an(w):
+    """'a dentist', 'an attorney'."""
+    return ("an " if re.match(r"[aeiou]", w or "", re.I) and not re.match(r"(?i)uni|use|one", w) else "a ") + w
 
 
 def serve():
@@ -57,6 +72,7 @@ def facts(aid, jpath, base):
 def body(aid, d):
     town, noun, short = d["town"], d["noun"], d["short"]
     nouns = noun + "s"
+    asvc = an(d["svc"])
     book = BOOK + "?" + urllib.parse.urlencode({"a1": d["name"]})
     sms = "sms:%s?&body=%s" % (SMS, urllib.parse.quote("Hi, about the AI audit for %s" % d["name"]))
     named, asked = d.get("named"), d.get("asked")
@@ -68,11 +84,13 @@ def body(aid, d):
              '<a class="cta" href="%s" target="_blank" rel="noopener">Book your walkthrough</a></div></header>' % (LOGO, e(book)))
 
     # cover: their number, and the real answer
+    bars0 = d.get("bars") or []
+    leader = any(b["me"] for b in bars0) and max(b["v"] for b in bars0 if b["me"]) >= max(b["v"] for b in bars0)
     if named is not None and asked:
-        h = ("AI named you in %d of %d answers. <em>Here's who they find instead.</em>" % (named, asked) if named * 2 < asked
-             else "AI named you in %d of %d answers. <em>Here's who it still names over you.</em>" % (named, asked))
+        h = "AI named you in %d of %d answers. <em>%s</em>" % (named, asked, "Here's who's close behind." if leader
+             else "Here's who they find instead." if named * 2 < asked else "Here's who it still names over you.")
     else:
-        h = "What AI tells people looking for a %s in %s. <em>A preview.</em>" % (e(d["svc"]), e(town))
+        h = "What AI tells people looking for %s in %s. <em>A preview.</em>" % (e(asvc), e(town))
     chat = ""
     if top and top.get("names"):
         lab = "Who AI named" if top["src"] == "ai" else "Who Google's map showed"
@@ -83,9 +101,9 @@ def body(aid, d):
         chat = ('<div class="chat rv"><div class="who"><i></i>%s</div><div class="q">%s</div><div class="al">%s</div>%s</div>'
                 % (who, e(top["q"]), lab.upper(), rows))
     P.append('<section class="cov"><div class="w"><div><div class="k">AI visibility preview</div><div class="for">Prepared for <b>%s</b>%s</div>'
-             '<h1>%s</h1><p class="lede">We asked %s the questions people ask when they look for a %s in %s, and read every answer. '
+             '<h1>%s</h1><p class="lede">We asked %s the questions people ask when they look for %s in %s, and read every answer. '
              'This is a short preview. Your full audit goes through all of it with you.</p><span class="pill">%s</span></div>%s</div></section>'
-             % (e(d["name"]), (" · " + e(d["city"])) if d["city"] else "", h, e(d["engines"]), e(d["svc"]), e(town),
+             % (e(d["name"]), (" · " + e(d["city"])) if d["city"] else "", h, e(d["engines"]), e(asvc), e(town),
                 "%d everyday searches · %d answers read" % (d["nSearch"], asked) if asked else "Everyday searches, real answers", chat))
 
     P.append('<main class="w">')
@@ -95,10 +113,12 @@ def body(aid, d):
         mx = max(1, max(b["v"] for b in bars))
         riv = [b for b in bars if not b["me"] and b["v"] > 0][:3]
         me = [b for b in bars if b["me"]]
+        for b in me:
+            b["n"] = short
         show = sorted(riv + me, key=lambda b: -b["v"])
         lead = riv[0] if riv else None
-        hh = ("When people ask AI for a %s in %s, <em>%s comes up most.</em>" % (e(d["svc"]), e(town), e(lead["n"])) if lead and (not me or lead["v"] > me[0]["v"])
-              else "When people ask AI for a %s in %s, <em>you're already in the mix.</em>" % (e(d["svc"]), e(town)))
+        hh = ("When people ask AI for %s in %s, <em>%s comes up most.</em>" % (e(asvc), e(town), e(lead["n"])) if lead and (not me or lead["v"] > me[0]["v"])
+              else ("When people ask AI for %s in %s, <em>you come up most.</em>" if me and me[0]["v"] >= max(b["v"] for b in bars) else "When people ask AI for %s in %s, <em>you're already in the mix.</em>") % (e(asvc), e(town)))
         P.append('<section class="sec"><div class="k">Who AI recommends near you</div><h2 class="rv">%s</h2><div class="card lb rv">%s</div>'
                  '<p class="note">Times each business was named across %s answers to everyday searches (never a search for your own name).</p></section>'
                  % (hh, "".join('<div class="lbr%s"><span>%s%s</span><div class="t"><i style="--w:%.0f%%"></i></div><b>%d</b></div>'
@@ -110,12 +130,12 @@ def body(aid, d):
         cells = []
         if d.get("total"):
             cells.append('<div class="card"><b>%s</b><span>searches a month in %s for what you offer</span></div>' % (fmt(d["total"]), e(town)))
-        cells.append('<div class="card x"><b>%s</b><span>%s a month who ask AI and book with someone else</span></div>' % (fmt(d["lost"]), nouns))
+        cells.append('<div class="card x"><b>%s</b><span>%s a month who %s AI and %s to someone else</span></div>' % (fmt(d["lost"]), *((noun, "asks", "goes") if d["lost"] == 1 else (nouns, "ask", "go"))))
         if d.get("rev"):
             cells.append('<div class="card d"><b>$%s</b><span>a month in %s spend going elsewhere, at about $%s per %s</span></div>' % (fmt(d["rev"]), noun, fmt(d["val"]), noun))
-        P.append('<section class="sec"><div class="k">What it costs you</div><h2 class="rv">About %s %s a month <em>go to someone else.</em></h2>'
+        P.append('<section class="sec"><div class="k">What it costs you</div><h2 class="rv">About %s %s a month <em>%s to someone else.</em></h2>'
                  '<div class="cost rv">%s</div><p class="note">Estimated from real search volume and published conversion rates. Your full audit shows the math, with your own numbers.</p></section>'
-                 % (fmt(d["lost"]), nouns, "".join(cells)))
+                 % (fmt(d["lost"]), noun if d["lost"] == 1 else nouns, "goes" if d["lost"] == 1 else "go", "".join(cells)))
 
     # the score: locked dots, one finding shown
     ck = d.get("checks") or []
@@ -167,8 +187,8 @@ def body(aid, d):
 
 def head(aid, d):
     t = "%s: your AI visibility preview" % d["name"]
-    ds = ("What AI tells people looking for a %s in %s, and who it names instead." % (d["svc"], d["town"]))
-    url, img = "%s/t/%s/" % (SITE, aid), "%s/t/%s/card.jpg" % (SITE, aid)
+    ds = ("What AI tells people looking for %s in %s, and who it names instead." % (an(d["svc"]), d["town"]))
+    url, img = "%s/a/%s/" % (SITE, aid), "%s/a/%s/card.jpg" % (SITE, aid)
     return ('<title>%s</title>\n<meta name="description" content="%s">\n<meta property="og:type" content="website">\n<meta property="og:site_name" content="Local AI Registry">\n'
             '<meta property="og:title" content="%s">\n<meta property="og:description" content="%s">\n<meta property="og:url" content="%s">\n'
             '<meta property="og:image" content="%s">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
@@ -176,43 +196,65 @@ def head(aid, d):
             % (e(t), e(ds), e(t), e(ds), e(url), e(img), e(t), e(img)))
 
 
-def make(aid, jpath, base):
+def fetch(aid):
+    """The saved audit from lair-api. Reading a full audit needs a team key (LAIR_TEAM_KEY)."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]{6,40}", aid):
+        sys.exit("not an audit id: %r" % aid)
+    key = os.environ.get("LAIR_TEAM_KEY")
+    req = urllib.request.Request("%s/audits/%s" % (API, aid), headers={"X-Team-Key": key} if key else {})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            j = json.load(r)
+    except urllib.error.HTTPError as er:
+        sys.exit("%s: lair-api said %s%s" % (aid, er.code, " (set LAIR_TEAM_KEY to a team key)" if er.code == 401 else ""))
+    if j.get("status") != "done" or not j.get("d"):
+        sys.exit("%s: no finished audit (status %s)" % (aid, j.get("status")))
+    return j
+
+
+def make(aid, jpath, base, name=None):
+    """Writes a/<id>/index.html, card.png and card.jpg. name: the business name to show, if not the audit's own."""
     d = facts(aid, jpath, base)
+    d["short"] = nice(d["short"])
+    name = name or nice(d["name"])
+    if name != d["name"]:
+        if d["short"] == d["name"]:
+            d["short"] = name
+        d["name"] = name
     tpl = open(os.path.join(HERE, "teaser", "tpl.html")).read()
-    out = os.path.join(ROOT, "t", aid)
+    out = os.path.join(ROOT, "a", aid)
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "index.html"), "w") as f:
         f.write(tpl.replace("{{HEAD}}", head(aid, d)).replace("{{BODY}}", body(aid, d)))
     biz = (json.load(open(jpath)).get("d") or {}).get("biz") or {}
+    # card.png stays: the share-links workflow looks for it to tell which audits already have a page
     subprocess.run(["node", os.path.join(HERE, "share", "card.js"), os.path.join(out, "card.png"), d["name"], d["city"],
                     os.path.join(ROOT, "home", "assets", "fonts"), "x", biz.get("svc") or "",
                     "" if biz.get("rating") is None else str(biz["rating"]), "" if biz.get("reviews") is None else str(biz["reviews"])], check=True)
-    os.remove(os.path.join(out, "card.png"))  # the jpg is what previews use
-    print("%s/t/%s/  (%s)" % (SITE, aid, d["name"]))
+    print("%s/a/%s/  (%s)" % (SITE, aid, d["name"]))
 
 
-def main(argv):
-    if not argv:
-        sys.exit(__doc__)
+def build(ids, names=None):
+    """Teaser pages for these audit ids, fetched from lair-api. One local server for all of them."""
     srv = serve()
     base = "http://127.0.0.1:%d" % srv.server_address[1]
-    if argv[0] == "--json":
-        make(argv[2], argv[1], base)
-        return
-    for aid in argv:
-        if not re.fullmatch(r"[A-Za-z0-9_-]{6,40}", aid):
-            sys.exit("not an audit id: %r" % aid)
-        with urllib.request.urlopen("%s/audits/%s" % (API, aid), timeout=60) as r:
-            j = json.load(r)
-        if j.get("status") != "done" or not j.get("d"):
-            sys.exit("%s: no finished audit (status %s)" % (aid, j.get("status")))
-        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
-            json.dump(j, f)
-        try:
-            make(aid, f.name, base)
-        finally:
-            os.remove(f.name)
+    try:
+        for aid in ids:
+            j = fetch(aid)
+            with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
+                json.dump(j, f)
+            try:
+                make(aid, f.name, base, (names or {}).get(aid))
+            finally:
+                os.remove(f.name)
+    finally:
+        srv.shutdown()
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:])
+    a = sys.argv[1:]
+    if a[:1] == ["--json"] and len(a) == 3:  # a local copy of an audit, for testing
+        srv = serve()
+        make(a[2], a[1], "http://127.0.0.1:%d" % srv.server_address[1])
+    else:
+        sys.exit("Use share.py to build pages from lair-api; this takes: --json <audit.json> <audit id>")
