@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>RxSight · Light Adjustable Lens · Overview · Local AI Registry</title>
+<meta name="description" content="Why the only adjustable cataract lens is losing patients before surgery, and three ways to fix it. An overview from Local AI Registry.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Cormorant:ital,wght@1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--card:#fff;--good:#1E8F5A;--paper:#F4F1EA;--paper2:#ECE6D6;--sand:#E4DCCB;--ink:#0B1A2E;--body:#46526A;--mute:#5a6474;--soft:#8C94A3;--blue:#1F4FE0;--blue2:#163BAF;--blueL:#7C97EE;--blueT:#E7EDFC;--coral:#FF5A3C;--coralD:#C2361A;--coralT:#FFE9E4;--green:#2F9E6E;--greenT:#E6F4EE;--gray:#D9DDE4;--line:rgba(11,26,46,.1);--shadow:0 1px 1px rgba(11,26,46,.04),0 8px 28px rgba(11,26,46,.10);--head:"Bricolage Grotesque",system-ui,sans-serif;--text:"Hanken Grotesk",system-ui,sans-serif;--disp:"Cormorant",Georgia,serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--mute);font:17px/1.5 var(--text);overflow-x:clip}
+h1,h2,h3,p{margin:0}
+a{color:var(--blue)}
+h1,h2{font-family:var(--text);font-weight:400;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(40px,6vw,66px);line-height:1.06}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.14}
+h3{font:700 19px/1.25 var(--head);color:var(--ink);letter-spacing:-.01em}
+.g{color:var(--soft)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.t{text-align:center;max-width:780px;margin:0 auto}
+.sub{font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:var(--mute);max-width:34em;margin:18px auto 0;text-wrap:pretty}
+.eye{display:inline-flex;align-items:center;gap:10px;font:700 12px/1.2 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+.eye::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,90,60,.16)}
+.sec{padding:clamp(72px,9vw,124px) 0}
+.rule{border-top:1px solid var(--line)}
+.panel{background:var(--paper);border-radius:28px;margin:0 clamp(8px,1.5vw,20px)}
+.note{font-size:13px;color:var(--soft);text-align:center;margin:16px auto 0;max-width:46em;line-height:1.5}
+.c{color:var(--coral)}.b{color:var(--blue)}
+.num{font-family:var(--head);font-weight:700;letter-spacing:-.02em}
+
+
+.bar{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:9px 12px}
+.bar b{font:700 10px/1 var(--head);letter-spacing:.14em;background:var(--blue);border-radius:6px;padding:4px 7px;margin-right:8px;vertical-align:1px}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:14px 20px}
+.logo{display:flex;align-items:center;gap:8px;font:700 17px/1 var(--head);color:var(--ink);letter-spacing:-.01em;text-decoration:none}
+.logo svg{width:22px;height:22px}
+.navr{font-size:13.5px;color:var(--soft)}
+.navr a{color:var(--blue);text-decoration:none;font-weight:600}
+.prep{display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:16px 28px 14px;border:1px solid var(--line);border-top:3px solid var(--coral);border-radius:14px;background:#fff;box-shadow:var(--shadow)}.prk{font:700 11px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--coral)}.prn{font:700 clamp(22px,2.6vw,30px)/1.1 var(--disp);color:var(--ink);letter-spacing:-.01em}.prs{font-size:13.5px;color:var(--mute)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-size:13.5px;color:var(--ink);background:#fff}
+.pill i{width:20px;height:20px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.pill i svg{width:11px;height:11px}
+
+
+.d3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1000px;margin:48px auto 0}
+.dc{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px 18px 20px;display:flex;flex-direction:column;text-align:left}
+.dck{display:flex;align-items:center;justify-content:space-between;font:700 11px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.dck em{font-style:normal;color:var(--coralD);background:var(--coralT);border-radius:7px;padding:5px 7px;letter-spacing:.06em}
+.dcv{height:150px;margin:14px 0 12px;border-radius:14px;background:var(--paper);display:grid;place-items:center;overflow:hidden;position:relative}
+.dcv svg{width:100%;height:100%;display:block}
+.dc b.big{font:700 clamp(34px,4vw,42px)/1 var(--head);letter-spacing:-.03em;color:var(--coral)}
+.dc p{font-size:15px;line-height:1.45;margin-top:8px;color:var(--mute)}
+.dc p strong{color:var(--ink);font-weight:600}
+.hlab{font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;fill:var(--ink)}
+.hgrid rect{transition:fill .35s ease}
+.minichat{width:86%;font-size:12.5px;line-height:1.35}
+.minichat .q{margin-left:auto;width:max-content;max-width:92%;background:var(--blue);color:#fff;border-radius:12px 12px 3px 12px;padding:7px 10px}
+.minichat .a{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:12px 12px 12px 3px;padding:7px 10px;color:var(--ink);min-height:44px}
+.minichat .x{margin-top:8px;display:inline-flex;gap:6px;align-items:center;font:700 10.5px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--coralD);background:var(--coralT);border-radius:7px;padding:5px 7px}
+.cur{display:inline-block;width:2px;height:1em;background:var(--blue);vertical-align:-2px;margin-left:1px;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.dots90{display:grid;grid-template-columns:repeat(15,8px);gap:5px}
+.dots90 i{width:8px;height:8px;border-radius:50%;background:#C5CBD5}
+.dots90 i.on{background:var(--coral);animation:pz 1.8s ease-in-out infinite;box-shadow:0 0 0 0 rgba(255,90,60,.5)}
+@keyframes pz{50%{box-shadow:0 0 0 6px rgba(255,90,60,0)}}
+.win{max-width:1000px;margin:16px auto 0;display:flex;gap:14px;align-items:center;background:var(--greenT);border-radius:18px;padding:16px 20px;text-align:left}
+.win .seal{flex:none;width:42px;height:42px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.win p{font-size:16px;line-height:1.45;color:var(--ink)}
+.win b{font:700 22px/1 var(--head);color:var(--green);margin-right:4px}
+.map{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:34px auto 0;max-width:900px}
+.map a{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#fff;min-height:40px}
+.map a span{font:700 11px/1 var(--head);color:var(--blue)}
+.map a:hover{border-color:rgba(31,79,224,.4)}
+
+
+.mock{background:#fff;border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden;text-align:left}
+.mhead{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font:600 12.5px/1 var(--text);color:var(--mute)}
+.mhead .dots{display:flex;gap:5px;margin-right:6px}.mhead .dots i{width:9px;height:9px;border-radius:50%;background:#E3E6EC}
+.mhead .tag{margin-left:auto;white-space:nowrap;font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.fig{max-width:820px;margin:44px auto 0}
+.tr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr) auto;gap:16px;align-items:center;padding:14px 20px;border-top:1px solid var(--line)}
+.tr:first-child{border-top:0}
+.tr.h{font:700 11px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding-top:12px;padding-bottom:12px;background:#FAFAF8}
+.tr .y{font-size:15px;color:var(--mute);line-height:1.4}
+.tr .y i{font:italic 500 19px/1.2 var(--disp);color:var(--ink)}
+.tr .r{font-size:15px;color:var(--ink);line-height:1.4}
+.tr .r b{font:700 17px/1 var(--head);letter-spacing:-.01em}
+.st{font:700 11px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.st.ok{background:var(--greenT);color:var(--green)}
+.st.mid{background:#F1F2F5;color:var(--mute)}
+.st.bad{background:var(--coralT);color:var(--coralD)}
+.quote{font:italic 500 clamp(28px,3.8vw,40px)/1.15 var(--disp);color:var(--ink);text-align:center;margin:44px auto 0;max-width:17em;text-wrap:balance}
+.quote span{color:var(--blue)}
+
+
+.ch{text-align:center;max-width:800px;margin:0 auto}
+.chn{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;font:700 20px/1 var(--head);margin-bottom:18px;position:relative}
+.chn::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px dashed rgba(11,26,46,.25);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chk{display:block;font:700 12px/1.2 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.beat{margin-top:clamp(64px,8vw,104px)}
+.beat .t h3{font:400 clamp(24px,2.8vw,32px)/1.2 var(--text);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.beat .t p{font-size:16.5px;line-height:1.6;max-width:36em;margin:12px auto 0;text-wrap:pretty}
+.kick{display:inline-block;font:700 11px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--coralD);background:var(--coralT);border-radius:7px;padding:6px 8px;margin-bottom:14px}
+.kick.bl{color:var(--blue);background:var(--blueT)}.kick.gr{color:var(--green);background:var(--greenT)}
+
+
+.fg{max-width:860px;margin:36px auto 0}
+.fgb{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:16px 16px 0}
+.fgb button{font:600 13.5px/1 var(--text);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;min-height:40px}
+.fgb button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fgb button.zv{border-color:rgba(255,90,60,.5)}
+.fgb button.zv.on{background:var(--coral);border-color:var(--coral)}
+.fgw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center;padding:20px}
+.fgg{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));gap:3px}
+.fgg i{aspect-ratio:1;border-radius:3px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--gray);transition:background .3s ease,box-shadow .3s ease}
+.fgg i.l{background:var(--blue);box-shadow:none}
+.fgg i.p{background:repeating-linear-gradient(135deg,var(--blueL) 0 2px,#fff 2px 4px);box-shadow:inset 0 0 0 1.5px var(--blueL)}
+.fgr b{display:block;font:700 clamp(46px,6vw,64px)/1 var(--head);letter-spacing:-.03em;color:var(--ink)}
+.fgr b small{font-size:.42em;color:var(--soft);letter-spacing:0;margin-left:4px}
+.fgr .nm{font:700 12px/1.2 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.fgr p{font-size:15.5px;line-height:1.5;color:var(--ink);margin-top:12px}
+.fgr .meta{font-size:14px;color:var(--mute);margin-top:8px}
+.lg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mute);padding:0 20px 18px}
+.lg span{display:inline-flex;align-items:center;gap:7px}
+.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+
+.nug{max-width:860px;margin:44px auto 0;background:var(--ink);border-radius:22px;padding:28px 26px 24px;color:#C9D2E3;text-align:center}
+.nugk{font:700 12px/1.3 var(--head);letter-spacing:.14em;text-transform:uppercase;color:#FF8A73}
+.nugn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.nugn b{display:block;font:400 clamp(32px,5vw,46px)/1 var(--text);letter-spacing:-.03em;color:#fff}
+.nugn span{display:block;font-size:13.5px;margin-top:8px;color:#AEB8CB;line-height:1.4}
+.nugp{font-size:16.5px;line-height:1.55;color:#fff;margin:20px auto 0;max-width:620px}
+.nugs{font-size:12.5px;color:#8E9AB0;margin-top:10px}
+
+
+.stair{max-width:900px;margin:36px auto 0;padding:10px}
+.stair svg{display:block;width:100%;height:auto;overflow:visible}
+.stair .sl{font:700 13px/1 var(--head);fill:var(--ink)}
+.stair .ss{font:500 12.5px/1 var(--text);fill:var(--mute)}
+.stair .sk{font:700 10.5px/1 var(--head);letter-spacing:.12em;fill:var(--soft)}
+.steps3{display:none}
+
+
+.pa20{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;max-width:560px;margin:34px auto 0}
+.pa20 div{aspect-ratio:3/4;border-radius:8px;background:#fff;border:1px solid var(--line);position:relative;box-shadow:0 1px 2px rgba(11,26,46,.05)}
+.pa20 div::before{content:"";position:absolute;left:18%;right:18%;top:22%;height:2px;background:#E3E6EC;box-shadow:0 6px 0 #E3E6EC,0 12px 0 #E3E6EC,0 18px 0 #E3E6EC}
+.pa20 div i{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--green);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.pa20 div.n i{background:#B3B9C4}
+.pa20.go div i{transform:scale(1)}
+.pa20 svg{width:12px;height:12px}
+
+
+.casc{max-width:960px;margin:36px auto 0}
+.casc svg{display:block;width:100%;height:auto}
+.cl{font:700 14px/1 var(--head);fill:var(--ink)}
+.cs{font:500 12.5px/1 var(--text);fill:var(--mute)}
+.flow{stroke-dasharray:5 8;animation:fl 1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-26}}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:820px;margin:30px auto 0;border-top:1px solid var(--line)}
+.stat3 div{padding:20px 12px 0;text-align:center}
+.stat3 b{display:block;font:700 clamp(32px,4.4vw,44px)/1 var(--head);color:var(--ink);letter-spacing:-.02em}
+.stat3 b.c{color:var(--coral)}
+.stat3 span{display:block;font-size:14px;margin-top:8px;line-height:1.4}
+.stat3 small{display:block;font-size:12px;color:var(--soft);margin-top:6px}
+.cascv{display:none}
+
+
+.lad{padding:8px 20px 18px}
+.lr{display:grid;grid-template-columns:150px minmax(0,1fr) 78px;gap:12px;align-items:center;padding:7px 0}
+.lr span{font-size:14.5px;color:var(--ink)}
+.lr em{font:700 14px/1 var(--head);font-style:normal;color:var(--ink);text-align:right}
+.lr .tk{height:14px;background:#F1F2F5;border-radius:0 4px 4px 0;position:relative}
+.lr .tk i{position:absolute;left:0;top:0;bottom:0;width:var(--w);min-width:2px;background:#AEB5C2;border-radius:0 4px 4px 0;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.in .lr .tk i{transform:none}
+.lr.zv .tk i{background:var(--blue)}
+.lr.zv span,.lr.zv em{color:var(--blue);font-weight:700}
+.lr.dp .tk i{background:var(--coral)}
+.lad .cap{font-size:13px;color:var(--soft);margin-top:10px}
+
+
+.mom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1000px;margin:36px auto 0}
+.mo{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px;text-align:left;display:flex;flex-direction:column}
+.mo .k{font:700 11px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.mo b.v{font:700 34px/1 var(--head);letter-spacing:-.02em;color:var(--ink);margin-top:10px}
+.mo p{font-size:14.5px;line-height:1.45;margin-top:6px}
+.mo svg{display:block;width:100%;height:auto;margin-top:auto;padding-top:14px;overflow:visible}
+.qb{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:auto;padding-top:14px}
+.qb div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}
+.qb i{display:block;width:100%;background:var(--blue);border-radius:4px 4px 0 0;height:var(--h);transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.in .qb i{transform:none}
+.qb div:nth-child(2) i{transition-delay:.1s}.qb div:nth-child(3) i{transition-delay:.2s}.qb div:nth-child(4) i{transition-delay:.3s}.qb div:nth-child(5) i{transition-delay:.4s}
+.qb small{font:700 10.5px/1 var(--head);color:var(--soft)}
+.qb em{font:700 11.5px/1 var(--head);font-style:normal;color:var(--ink)}
+.donut circle{transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+
+
+.chat{max-width:720px;margin:36px auto 0}
+.tabs{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{font:600 13px/1 var(--text);border:0;background:transparent;color:var(--mute);border-radius:9px;padding:9px 12px;cursor:pointer;white-space:nowrap;min-height:36px}
+.tabs button.on{background:var(--blueT);color:var(--blue)}
+.cb{padding:20px}
+.ask{margin-left:auto;max-width:86%;width:max-content;background:var(--blue);color:#fff;border-radius:18px 18px 4px 18px;padding:11px 16px;font-size:15.5px;line-height:1.45}
+.ans{margin-top:16px;display:flex;gap:12px}
+.ans .sp{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blueT);display:grid;place-items:center}
+.ans p{font-size:15.5px;color:var(--body);line-height:1.6;min-height:100px}
+.ans p b{color:var(--ink)}
+.miss{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px dashed rgba(255,90,60,.55);background:#FFF8F6;border-radius:14px;padding:12px 14px;font-size:14.5px;color:var(--ink)}
+.miss b{font-weight:600}
+.cnote{font-size:12.5px;color:var(--soft);padding:0 20px 16px}
+
+
+.sg{max-width:820px;margin:30px auto 0}
+.sgr{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,58px);gap:6px;align-items:center;padding:10px 18px;border-top:1px solid var(--line)}
+.sgr:first-child{border-top:0}
+.sgr.h{font:700 10.5px/1.1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-align:center}
+.sgr.h span:first-child{text-align:left}
+.sgr .qq{font-size:14.5px;color:var(--ink);line-height:1.35}
+.sgr .qq small{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}
+.sgr .cell{justify-self:center;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.in .sgr .cell{transform:none}
+.cell.y{background:var(--blue)}.cell.n{background:#fff;box-shadow:inset 0 0 0 1.5px #C5CBD5}
+.cell svg{width:13px;height:13px}
+.sgr.dec{background:#FFFAF8}
+.sgs{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px;background:var(--paper);font-size:14px;color:var(--ink)}
+
+
+.oe{max-width:900px;margin:36px auto 0}
+.oe svg{display:block;width:100%;height:auto;overflow:visible}
+.ol{font:700 13px/1 var(--head);fill:var(--ink)}
+.os{font:500 12px/1 var(--text);fill:var(--mute)}
+
+
+.spx{padding:12px 20px 18px}
+.sp2{display:grid;grid-template-columns:130px minmax(0,1fr) 56px;gap:12px;align-items:center;padding:6px 0}
+.sp2 span{font-size:14.5px;color:var(--ink)}
+.sp2 em{font:700 14px/1 var(--head);font-style:normal;color:var(--ink);text-align:right}
+.sp2 .tk{height:18px;position:relative}
+.sp2 .tk i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#B3B9C4;border-radius:0 4px 4px 0;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.in .sp2 .tk i{transform:none}
+.sp2.hi .tk i{background:var(--blue)}
+.sp2.hi span,.sp2.hi em{color:var(--blue);font-weight:700}
+
+
+.bf{padding:16px 20px 20px}
+.bfr{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0}
+.bfr.h{font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);padding-bottom:4px}
+.bfr.h span:first-child{text-align:right}
+.bfr .lft,.bfr .rgt{height:26px;position:relative}
+.bfr .lft i,.bfr .rgt i{position:absolute;top:0;bottom:0;width:var(--w);transition:transform 1s cubic-bezier(.2,.8,.2,1);transform:scaleX(0)}
+.bfr .lft i{right:0;background:#B3B9C4;border-radius:4px 0 0 4px;transform-origin:right}
+.bfr .rgt i{left:0;background:var(--blue);border-radius:0 4px 4px 0;transform-origin:left}
+.in .bfr .lft i,.in .bfr .rgt i{transform:none}
+.bfr .lft em,.bfr .rgt em{position:absolute;top:50%;transform:translateY(-50%);font:700 12.5px/1 var(--head);font-style:normal;color:var(--ink);white-space:nowrap}
+.bfr .lft em{right:calc(var(--w) + 8px)}
+.bfr .rgt em{left:calc(var(--w) + 8px)}
+.bfr .mid{text-align:center;font:700 13px/1.15 var(--head);color:var(--ink)}
+.bfr .mid small{display:block;font:500 11px/1.2 var(--text);color:var(--soft)}
+.bfr.a .rgt i{background:var(--blue)}.bfr.b .rgt i{background:#4A72E8}.bfr.c .rgt i{background:var(--blueL)}.bfr.d .rgt i{background:#C5CBD5}
+
+
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:860px;margin:36px auto 0}
+.ba figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);text-align:left}
+.ba figcaption{font-size:15px;color:var(--mute);line-height:1.45;margin-top:12px}
+.ba figcaption b{display:block;font:700 12px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.bab figcaption b{color:var(--coralD)}.baa figcaption b{color:var(--blue)}
+.ba svg{display:block;width:100%;height:auto;border-radius:14px;background:var(--paper)}
+
+
+.cty{max-width:900px;margin:30px auto 0}
+.cty svg{display:block;width:100%;height:auto}
+.cty .cn{font:700 12.5px/1 var(--head);fill:var(--ink)}
+.cty .cv{font:500 11.5px/1 var(--text);fill:var(--mute)}
+.bub{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.in .bub{transform:none}
+
+
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1040px;margin:40px auto 0}
+.lane{background:var(--paper);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.lane>b{font:700 12px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);padding:4px 4px 0}
+.lane>b span{color:var(--soft);margin-left:6px;letter-spacing:.06em}
+.wc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.wc svg{width:44px;height:44px}
+.wc strong{display:block;font:700 22px/1 var(--head);color:var(--ink);letter-spacing:-.01em}
+.wc em{display:block;font-style:normal;font-weight:600;color:var(--ink);font-size:14.5px;margin-top:4px}
+.wc span{display:block;font-size:13.5px;line-height:1.4;margin-top:4px}
+
+
+.pipe{max-width:1000px;margin:36px auto 0}
+.pipe svg{display:block;width:100%;height:auto;overflow:visible}
+.pl{font:700 12.5px/1 var(--head);fill:var(--ink)}
+.ps{font:500 11px/1 var(--text);fill:var(--mute)}
+.pnode{fill:#fff;stroke:#C5CBD5;stroke-width:1.5}
+.pnode.hr{stroke:var(--coral);stroke-dasharray:3 3}
+.pipev{display:none}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;padding:22px;align-items:center}
+.sl2{margin-bottom:16px}
+.sl2 label{display:flex;justify-content:space-between;font-size:14.5px;color:var(--ink);font-weight:600}
+.sl2 output{font:700 15px/1 var(--head);color:var(--blue)}
+.sl2 small{display:block;font-size:12.5px;color:var(--soft);margin-top:4px}
+input[type=range]{width:100%;accent-color:var(--blue);height:28px;margin:6px 0 0}
+.hbars div{margin-bottom:14px}
+.hbars span{display:flex;justify-content:space-between;font-size:14px;color:var(--ink);margin-bottom:6px}
+.hbars span b{font:700 15px/1 var(--head)}
+.hbars i{display:block;height:22px;border-radius:0 6px 6px 0;background:#B3B9C4;transition:width .4s ease}
+.hbars .bt i{background:var(--blue)}
+.hbars .cap{position:relative;height:22px;background:#F1F2F5;border-radius:0 6px 6px 0}
+.hbars .cap::after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--cap);border-left:2px dashed var(--coral)}
+.free{background:var(--ink);color:#fff;border-radius:16px;padding:16px 18px;margin-top:6px;font-size:15px;line-height:1.45}
+.free b{font:700 26px/1 var(--head);display:block;margin-bottom:4px}
+.tagA{font:700 10px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line);border-radius:5px;padding:3px 5px;margin-left:6px;vertical-align:1px}
+
+
+.hub{max-width:820px;margin:36px auto 0}
+.hub svg{display:block;width:100%;height:auto;overflow:visible}
+.hl{font:700 13px/1.1 var(--head);fill:var(--ink)}
+.hs{font:500 11.5px/1 var(--text);fill:var(--mute)}
+
+
+.cmp{max-width:980px;margin:40px auto 0;overflow:hidden}
+.cmpr{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));align-items:center;border-top:1px solid var(--line)}
+.cmpr:first-child{border-top:0}
+.cmpr>*{padding:12px 10px;text-align:center}
+.cmpr>span:first-child{text-align:left;padding-left:20px;font-size:14.5px;color:var(--ink);line-height:1.35}
+.cmpr.h>*{font:700 11px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding-top:16px;padding-bottom:14px}
+.cmpr .us{background:#F3F6FE;box-shadow:inset 1.5px 0 0 rgba(31,79,224,.25),inset -1.5px 0 0 rgba(31,79,224,.25);align-self:stretch;display:grid;place-items:center}
+.cmpr.h .us{color:var(--blue)}
+.ck,.hf,.no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%}
+.ck{background:var(--blue)}.hf{background:linear-gradient(90deg,var(--blueL) 50%,#fff 50%);box-shadow:inset 0 0 0 1.5px var(--blueL)}.no{box-shadow:inset 0 0 0 1.5px #C5CBD5}
+.ck svg{width:12px;height:12px}
+.no::after{content:"";width:8px;height:1.5px;background:#C5CBD5}
+.cmpk{display:flex;flex-wrap:wrap;gap:8px 18px;padding:14px 20px;background:var(--paper);font-size:13px;color:var(--mute);align-items:center}
+.cmpk span{display:inline-flex;align-items:center;gap:7px}
+.cmpk .ck,.cmpk .hf,.cmpk .no{width:16px;height:16px}.cmpk .ck svg{width:9px;height:9px}
+.edge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1000px;margin:24px auto 0}
+.ed{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);text-align:left}
+.ed svg{width:46px;height:46px;overflow:visible}
+.ed h3{margin-top:12px}
+.ed p{font-size:15px;line-height:1.5;margin-top:8px}
+.dw{stroke-dasharray:1;stroke-dashoffset:1}
+.in .dw,.in.dw{animation:draw 1.6s cubic-bezier(.4,0,.2,1) .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.cons{max-width:900px;margin:36px auto 0}
+.cons svg{display:block;width:100%;height:auto;overflow:visible}
+.cnl{font:700 12px/1 var(--head);fill:var(--ink)}
+.cns{font:500 10.5px/1 var(--text);fill:var(--mute)}
+.run{max-width:860px;margin:36px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px;text-align:left}
+.run svg{display:block;width:100%;height:auto}
+.run h3{font:400 24px/1.25 var(--text);letter-spacing:-.02em}
+.run p{font-size:15.5px;line-height:1.55;margin-top:10px}
+
+
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1060px;margin:44px auto 0;align-items:stretch}
+.op{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:18px 18px 20px;display:flex;flex-direction:column;text-align:left;position:relative}
+.op.rec{border:2px solid var(--blue);box-shadow:0 1px 1px rgba(11,26,46,.04),0 18px 44px rgba(31,79,224,.18)}
+.badge{align-self:flex-start;font:700 10.5px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;border-radius:7px;padding:6px 8px;background:#F1F2F5;color:var(--mute)}
+.op.rec .badge{background:var(--blue);color:#fff}
+.opv{margin:14px 0 14px;border-radius:16px;background:var(--paper);padding:12px;height:150px;display:grid;place-items:center}
+.opv svg{width:100%;height:100%;display:block;overflow:visible}
+.op h3{font-size:21px}
+.op .pr{font:700 30px/1 var(--head);color:var(--ink);letter-spacing:-.02em;margin-top:8px}
+.op .pr small{font:500 14px/1 var(--text);color:var(--soft);margin-left:2px}
+.op ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.op li{position:relative;padding-left:24px;font-size:14.5px;line-height:1.4;color:var(--ink)}
+.op li::before{content:"";position:absolute;left:0;top:1px;width:16px;height:16px;border-radius:50%;background:var(--blueT) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27%3E%3Cpath d=%27M3 6.2l2 2 4-4.4%27 fill=%27none%27 stroke=%27%231F4FE0%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/11px no-repeat}
+.pay{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.pay b{color:var(--ink);font:700 15px/1 var(--head)}
+.pay .pb{height:8px;border-radius:4px;background:#F1F2F5;margin-top:8px;overflow:hidden}
+.pay .pb i{display:block;height:100%;width:var(--w);background:var(--blue);border-radius:4px}
+.pc{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:14px}
+.pc div{border-radius:12px;padding:10px 12px}
+.pc .pro{background:var(--greenT)}.pc .con{background:#F1F2F5}
+.pc b{display:block;font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.pc .pro b{color:var(--green)}.pc .con b{color:var(--mute)}
+.pc span{font-size:13.5px;line-height:1.4;color:var(--ink)}
+.op .sp{flex:1}
+.terms{max-width:860px;margin:22px auto 0;text-align:center;font-size:14px;color:var(--mute);line-height:1.55}
+
+
+.d90{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:1000px;margin:44px auto 0;position:relative}
+.d90::before{content:"";position:absolute;left:16.6%;right:16.6%;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--blue) 0 6px,transparent 6px 12px);opacity:.5}
+.dd{text-align:center;padding:0 14px;position:relative}
+.dd .o{width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--blue);display:grid;place-items:center;margin:0 auto;font:700 14px/1 var(--head);color:var(--blue)}
+.dd:last-child .o{background:var(--blue);color:#fff}
+.dd h3{margin-top:14px}
+.dd small{display:block;font:700 11px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:4px}
+.dd ul{list-style:none;padding:0;margin:12px 0 0;font-size:14.5px;line-height:1.45;display:grid;gap:7px;color:var(--ink)}
+
+
+.qas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1180px;margin:44px auto 0}
+.qa{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;text-align:left}
+.qa .qn{font:700 12px/1 var(--head);color:var(--blue)}
+.qq2{font:italic 500 22px/1.2 var(--disp);color:var(--ink);margin-top:10px;text-wrap:balance}
+.qa p{font-size:14.5px;line-height:1.5;margin-top:8px}
+.qa textarea{margin-top:auto;width:100%;min-height:70px;border:1px solid var(--line);border-radius:12px;padding:10px;font:15px/1.4 var(--text);color:var(--ink);background:#FAFAF8;resize:vertical}
+.qa p+textarea{margin-top:auto}.qa p:last-of-type{margin-bottom:14px}
+
+
+.close{background:var(--ink);color:#C9D2E3;text-align:center;padding:clamp(88px,11vw,140px) 0;border-radius:28px 28px 0 0}
+.close h2{color:#fff}.close h2 .g{color:rgba(255,255,255,.55)}
+.close .sub{color:#AEB8CB}
+.nx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1000px;margin:40px auto 0;text-align:left}
+.nx div{border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px}
+.nx small{font:700 11px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:#FF8A73}
+.nx b{display:block;color:#fff;font-size:16.5px;margin-top:8px;font-weight:600}
+.nx p{font-size:14px;line-height:1.45;margin-top:6px;color:#AEB8CB}
+.guar{max-width:640px;margin:28px auto 0;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px 22px;text-align:left;display:flex;gap:16px;align-items:flex-start}
+.guar .seal{flex:none;width:44px;height:44px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.guar p{color:#fff;font-size:16.5px;line-height:1.5}
+.guar small{display:block;color:#AEB8CB;font-size:14px;margin-top:6px}
+.who2{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 34px;margin-top:36px;text-align:left}
+.who2 div{display:flex;gap:12px;align-items:center}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font:700 14px/1 var(--head);display:grid;place-items:center}
+.who2 b{color:#fff;display:block;font-size:15px;font-weight:600}
+.who2 span{font-size:13.5px}
+.full{display:inline-flex;align-items:center;gap:10px;margin-top:34px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;border-radius:999px;padding:13px 20px;font-size:15.5px;min-height:44px}
+.full:hover{background:var(--blueT)}
+.quote.dk{color:#fff}.quote.dk span{color:#9DB3FF}
+details{max-width:720px;margin:44px auto 0;text-align:left;font-size:13.5px;color:#8E9AB0;border-top:1px solid rgba(255,255,255,.12);padding-top:8px}
+summary{cursor:pointer;color:#C9D2E3;font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:18px}
+details[open] summary::after{content:"\2013"}
+details p{margin:0 0 10px;line-height:1.5}
+details a{color:#9DB3FF}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+
+.worthp{padding:clamp(56px,7vw,96px) 0}
+
+
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.ln{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1)}
+.in .ln{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.ln{stroke-dashoffset:0}.dw{stroke-dashoffset:0}.bub,.lr .tk i,.sp2 .tk i,.qb i,.bfr .lft i,.bfr .rgt i,.sgr .cell,.pa20 div i{transform:none!important}}
+
+@media (max-width:860px){
+  .d3,.mom,.lanes,.edge,.opts{grid-template-columns:minmax(0,1fr);max-width:520px}
+  .qas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nx{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fgw,.calc,.run{grid-template-columns:minmax(0,1fr)}
+  .ba{grid-template-columns:minmax(0,1fr);max-width:520px}
+}
+@media (max-width:640px){
+  .panel{border-radius:20px;margin:0 8px}
+  .bar{font-size:12px}.navr span{display:none}
+  .tr{grid-template-columns:minmax(0,1fr) auto;padding:14px 16px}
+  .tr .y{grid-column:1/-1}
+  .tr.h{display:none}
+  .stair .wide,.casc .wide,.pipe .wide{display:none}
+  .steps3,.cascv,.pipev{display:block}
+  .stat3,.nugn{grid-template-columns:minmax(0,1fr);gap:4px}
+  .qas,.nx{grid-template-columns:minmax(0,1fr)}
+  .d90{grid-template-columns:minmax(0,1fr);gap:28px}.d90::before{display:none}
+  .lr{grid-template-columns:104px minmax(0,1fr) 62px;gap:8px}.lr span{font-size:13px}
+  .sp2{grid-template-columns:96px minmax(0,1fr) 46px;gap:8px}.sp2 span{font-size:13px}
+  .sgr{grid-template-columns:minmax(0,1fr) repeat(4,34px);gap:4px;padding:10px 12px}
+  .sgr .cell{width:24px;height:24px}
+  .sgr.h{font-size:8.5px;letter-spacing:0}
+  .bfr{grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);gap:6px}
+  .bfr .lft em,.bfr .rgt em{font-size:11px}
+  .cmpr{grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,.6fr))}
+  .cmpr>span:first-child{padding-left:12px;font-size:13px}
+  .cmpr.h>*{font-size:8.5px;letter-spacing:0;padding-left:2px;padding-right:2px}
+  .cmpr>*{padding:10px 4px}
+  .pa20{gap:6px}
+  .who2{flex-direction:column;align-items:flex-start;max-width:300px;margin-left:auto;margin-right:auto}
+  .mhead .dots{display:none}
+  .fgg{gap:2px}
+}
+
+
+.oeg{display:grid;grid-template-columns:minmax(0,1fr) 200px minmax(0,1.1fr);align-items:center;max-width:940px;margin:36px auto 0}
+.oej{display:flex;flex-direction:column;gap:12.5px;align-items:flex-end}
+.jc{height:40px;display:flex;flex-direction:column;justify-content:center;padding:0 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font:700 13.5px/1.1 var(--head);color:var(--ink);min-width:180px;box-shadow:0 1px 2px rgba(11,26,46,.05)}
+.jc.miss2{border:1.5px dashed var(--coral);background:#FFF8F6;color:var(--coralD)}
+.jc small{font:500 11px/1.2 var(--text);color:var(--coralD)}
+.oec svg{display:block;width:200px;height:250px}
+
+.hubg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 64px;max-width:940px;margin:40px auto 0;align-items:center}
+.hubl{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hs1{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);position:relative;z-index:1;text-align:left}
+.hs1 b{display:block;font:700 15px/1.2 var(--head);color:var(--ink)}
+.hs1 span{display:block;font-size:13.5px;line-height:1.4;margin-top:4px}
+.hubg>div:nth-of-type(1){grid-area:1/1}.hubg>div:nth-of-type(2){grid-area:2/1}.hubg>div:nth-of-type(3){grid-area:3/1}
+.hubg>div:nth-of-type(5){grid-area:1/3}.hubg>div:nth-of-type(6){grid-area:2/3}.hubg>div:nth-of-type(7){grid-area:3/3}
+.hc{grid-area:1/2/4/3;justify-self:center;width:min(100%,230px);aspect-ratio:1;border-radius:50%;background:var(--ink);color:#AEB8CB;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:26px;position:relative;z-index:1}
+.hc b{font:700 18px/1.2 var(--head);color:#fff}
+.hc span{font-size:12.5px;line-height:1.45;margin-top:8px}
+.hcr{position:absolute;inset:-10px;border-radius:50%;border:2px solid var(--blue);animation:ring 2.6s ease-out infinite}
+@keyframes ring{0%{transform:scale(.95);opacity:.7}100%{transform:scale(1.18);opacity:0}}
+
+.cty{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:18px 24px;max-width:900px;margin:36px auto 0}
+.ct{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ct i{width:var(--d);height:var(--d);border-radius:50%;background:radial-gradient(circle at 35% 30%,#4A72E8,#1F4FE0);display:grid;place-items:center;box-shadow:0 10px 24px rgba(31,79,224,.25)}
+.ct i b{font:700 18px/1 var(--head);color:#fff}
+.ct span{font-size:14px;color:var(--ink);font-weight:600}
+.ct:nth-child(2) .bub{transition-delay:.1s}.ct:nth-child(3) .bub{transition-delay:.2s}.ct:nth-child(4) .bub{transition-delay:.3s}.ct:nth-child(5) .bub{transition-delay:.4s}.ct:nth-child(6) .bub{transition-delay:.5s}
+
+.pa20.in div i{transform:scale(1)}
+.donut{stroke-dashoffset:103}.in .donut{stroke-dashoffset:0}
+.og{fill:#fff;stroke:#D9DDE4;animation:ogf 4.2s ease-in-out infinite}
+@keyframes ogf{0%,8%{fill:#fff;stroke:#D9DDE4}28%,86%{fill:#1F4FE0;stroke:#1F4FE0}100%{fill:#fff;stroke:#D9DDE4}}
+@media (max-width:860px){
+  .oeg{grid-template-columns:minmax(0,1fr);max-width:460px;gap:16px}
+  .oej{align-items:stretch}.oec{display:none}
+  .hubg{grid-template-columns:minmax(0,1fr);max-width:460px;gap:12px}
+  .hubg>div{grid-area:auto!important}.hc{order:-1;width:200px;margin-bottom:12px}.hubl{display:none}
+}
+@media (max-width:640px){.ct i{width:calc(var(--d)*.74);height:calc(var(--d)*.74)}.ct i b{font-size:15px}.cty{gap:14px 16px}}
+@media (prefers-reduced-motion:reduce){.og{fill:#1F4FE0;stroke:#1F4FE0}.donut{stroke-dashoffset:0}}
+
+
+.sgr.h b{font:inherit}.ls{display:none}@media (max-width:640px){.lf{display:none}.ls{display:inline}}
+
+
+.ba.one{grid-template-columns:minmax(0,1fr);max-width:520px}
+.qa .qq2{font:italic 500 23px/1.2 var(--disp);color:var(--ink);margin-top:10px}
+.free span{display:block;color:#C9D2E3;font-size:15px;line-height:1.45;margin:0}
+.free b{color:#fff}
+.capk{text-align:left!important;margin:-2px 0 14px!important;display:flex;align-items:center;gap:8px}
+.capk i{width:0;height:14px;border-left:2px dashed var(--coral)}
+.rwb{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.in .rwb{transform:none}
+.pvk{display:none}
+.pv{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.pv b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--blueT);color:var(--blue);font:700 13px/1 var(--head)}
+.pv span{font:700 14px/1.2 var(--head);color:var(--ink)}
+.pv small{display:block;font:500 12px/1.3 var(--text);color:var(--mute);margin-top:2px}
+.pv.h{border:1.5px dashed var(--coral);background:#FFF8F6}.pv.h b{background:var(--coral);color:#fff}
+
+.worth .wrap{max-width:900px}
+.worth h2,.worth>.wrap>.sub{text-align:center;margin-left:auto;margin-right:auto}
+.worth .wrap .w-calc{max-width:720px;margin:28px auto 24px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.worth .w-big{color:var(--good)}
+.worth .tw{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 16px 12px;max-width:720px;margin:0 auto;overflow-x:auto;box-shadow:var(--shadow)}
+.worth .w-tbl{width:100%;border-collapse:collapse;font-size:14px;color:var(--ink)}
+.worth .w-tbl caption{text-align:left;font:700 11px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding:12px 0 8px}
+.worth .w-tbl th{font:700 10.5px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.worth .w-tbl td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35}
+.worth .w-tbl tr:last-child td{border-bottom:0}
+.worth .w-tbl .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.worth .w-tbl .small{color:var(--soft);font-size:12px}
+.worth p.small{max-width:720px;margin:12px auto 0;font-size:12.5px;line-height:1.55;color:var(--soft)}
+@media (max-width:640px){
+  .sec{padding:60px 0}
+  .beat{margin-top:60px}
+  .worth .w-tbl{min-width:0!important}
+  .worth .w-tbl th:nth-child(1),.worth .w-tbl td:nth-child(1),.worth .w-tbl th:nth-child(4),.worth .w-tbl td:nth-child(4),.worth .w-tbl th:nth-child(5),.worth .w-tbl td:nth-child(5){display:none}
+  .worth .w-tbl .small{display:none}
+  .worth .w-calc{padding:18px}
+  .worth .w-row{gap:8px}.worth .w-row .lab{font-size:11px}
+  .stat3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .stat3 div{padding:16px 2px 0}
+  .stat3 b{font-size:clamp(22px,7vw,28px)}
+  .stat3 span{font-size:12.5px;line-height:1.35}
+  .stat3 small{font-size:10.5px}
+  .nugn{gap:18px}.nug{padding:24px 18px 20px}
+  .oej{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px}
+  .jc{min-width:0;height:auto;padding:9px 12px}
+  .pipev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .pvk{display:block;text-align:center;font-size:12.5px;color:var(--soft);margin-top:10px}
+  .hubg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .hubg>.hc{grid-column:1/-1!important;justify-self:center}
+  .hubg{align-items:stretch}.hs1{padding:12px}.hs1 b{font-size:14px}.hs1 span{font-size:12.5px}
+  .qa textarea{min-height:52px}
+  .qas{gap:12px}
+  .nx div{padding:14px}
+  .win{padding:14px 16px}
+  .dcv{height:136px}
+}
+@media (max-width:860px) and (min-width:641px){.pipev{display:none}}
+
+
+.pc span{display:block;line-height:1.4}
+.dcv{display:flex;align-items:center;justify-content:center}
+.dcv svg{width:100%;height:150px}
+.opv{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.opv svg{width:100%;height:126px;overflow:hidden}
+.cmpr>span:not(:first-child){display:flex;align-items:center;justify-content:center;align-self:stretch}
+.ck,.hf,.no{flex:none;vertical-align:middle;line-height:0}
+.no{position:relative}.no::after{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+@media (max-width:640px){.dcv svg{height:136px}.ck,.hf,.no{width:20px;height:20px}}
+@media (max-width:1100px){.qas{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}}
+
+.talk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:820px;margin:16px auto 0}
+.tk2{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);text-align:left}
+.tk2 p{font-size:14px;line-height:1.5;margin-top:10px}
+.tk2 .st.mid{background:#F1F2F5;color:var(--mute)}
+@media (max-width:860px){.talk{grid-template-columns:minmax(0,1fr);max-width:520px}}
+.socb{padding:6px 20px 14px}
+.sr{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.sr:first-child{border-top:0}
+.sr b{font:700 14.5px/1.2 var(--head);color:var(--ink)}
+.sr em{font-style:normal}.sr .st.mid{background:#F1F2F5;color:var(--mute)}
+@media (max-width:640px){.socb{padding:4px 14px 10px}.sr{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.sr span{grid-column:1/-1;grid-row:2;font-size:13px}}
+
+.tmap{max-width:860px}
+.tmb{padding:18px 20px 20px}
+.tgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;max-width:720px;margin:0 auto}
+.tg{aspect-ratio:1;border-radius:7px;display:grid;place-items:center;font:700 clamp(9px,1.3vw,13px)/1 var(--head);background:#E9ECF1;color:var(--soft);border:0;padding:0;cursor:pointer;position:relative;transition:transform .15s}
+.tg:hover,.tg:focus-visible{transform:scale(1.08);z-index:2;outline:2px solid var(--ink);outline-offset:1px}
+.tg.working{background:var(--blue);color:#fff}
+.tg.early{background:#BFCDF5;color:var(--blue2)}
+.tg.big{box-shadow:inset 0 0 0 2.5px var(--coral)}
+.tg.sel{outline:2px solid var(--ink);outline-offset:1px}
+.tleg{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:16px;font-size:12.5px;color:var(--mute)}
+.tleg span{display:inline-flex;align-items:center;gap:7px}
+.tleg i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.tleg i.w{background:var(--blue)}.tleg i.e{background:#BFCDF5}.tleg i.n{background:#E9ECF1}.tleg i.u{background:#fff;box-shadow:inset 0 0 0 2.5px var(--coral)}
+.tinfo{margin:14px auto 0;max-width:720px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute);min-height:44px;text-align:center}
+.tinfo b{color:var(--ink);font:700 15px/1.2 var(--head)}
+.q4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:860px;margin:40px auto 0}
+.qb2{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);text-align:left}
+.qb2 h4{font:700 17px/1.25 var(--head);color:var(--ink);margin:12px 0 0}
+.qb2 p{font-size:14px;line-height:1.5;margin-top:8px}
+.qb2 .st{display:inline-block}.qb2 .st.mid{background:#F1F2F5;color:var(--mute)}.qb2 .st.ok2{background:var(--blueT);color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips b{font:700 12px/1 var(--head);padding:6px 8px;border-radius:7px;background:#F1F2F5;color:var(--ink)}
+.qb2.g .chips b{background:var(--blue);color:#fff}.qb2.b .chips b{background:#BFCDF5;color:var(--blue2)}.qb2.c .chips b{background:var(--coralT);color:var(--coralD)}
+.otb{max-width:900px}
+.otw{overflow-x:auto;padding:6px 14px 0}
+.ot{width:100%;border-collapse:collapse;font-size:14px}
+.ot th{font:700 10.5px/1.3 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:bottom}
+.ot td{padding:10px 8px;border-bottom:1px solid var(--line);color:var(--ink);font-variant-numeric:tabular-nums}
+.ot .r{text-align:right}
+.ot td.r b{font:700 14px var(--head)}
+.ot .pill2{font:700 10.5px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:6px;white-space:nowrap}
+.pill2.working{background:var(--blue);color:#fff}.pill2.early{background:#BFCDF5;color:var(--blue2)}.pill2.untap{background:var(--coralT);color:var(--coralD)}.pill2.none{background:#F1F2F5;color:var(--mute)}
+.dd4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:980px;margin:40px auto 0}
+.mk{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:var(--shadow);text-align:left}
+.mkh{display:flex;gap:12px;align-items:center}
+.mks{width:46px;height:46px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2.5px var(--coral);display:grid;place-items:center;font:700 15px/1 var(--head);color:var(--coralD);flex:none}
+.mkh h4{font:700 19px/1.1 var(--head);color:var(--ink);margin:0}
+.mkh small{font-size:13px;color:var(--mute)}
+.mkn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+.mkn b{display:block;font:700 22px/1 var(--head);color:var(--ink)}
+.mkn span{display:block;font-size:11.5px;line-height:1.3;color:var(--mute);margin-top:5px}
+.mk p{font-size:14px;line-height:1.5;margin-top:10px}
+.mk p b{color:var(--ink)}
+.mk p.pl{background:var(--blueT);border-radius:12px;padding:10px 12px}
+.dbl{max-width:980px;margin:16px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;display:flex;gap:16px;align-items:center;text-align:left;box-shadow:var(--shadow)}
+.dbl .kick{margin:0;flex:none}.dbl p{font-size:14.5px;line-height:1.5}.dbl p b{color:var(--ink)}
+.wv{max-width:860px}
+.wvb{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;padding:22px 20px;text-align:center}
+.wvb b{display:block;font:700 clamp(26px,3.4vw,36px)/1 var(--head);color:var(--ink)}
+.wvb b.bl{color:var(--blue)}
+.wvb span{display:block;font-size:13px;line-height:1.4;margin-top:8px}
+.wvb .ar{font:700 22px var(--head);color:var(--soft)}
+@media (max-width:860px){
+  .q4,.dd4{grid-template-columns:minmax(0,1fr);max-width:560px}
+  .dbl{flex-direction:column;align-items:flex-start;max-width:560px}
+  .wvb{grid-template-columns:minmax(0,1fr);gap:6px}.wvb .ar{transform:rotate(90deg)}
+}
+@media (max-width:640px){
+  .tmb{padding:12px}.tgrid{gap:3px}.tg{border-radius:5px;font-size:9px}
+  .ot .h1,.ot .h2{display:none}.ot{font-size:13px}.ot th,.ot td{padding:9px 5px}
+  .mkn b{font-size:19px}
+}
+
+@media (max-width:640px){#map .mhead .tag{display:none}}
+.rp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1040px;margin:40px auto 0}.rpb{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);text-align:left}.rpb h4{font:700 17px/1.25 var(--head);color:var(--ink);margin:12px 0 10px}.rpb .st{display:inline-block}.rpb .st.mid{background:#F1F2F5;color:var(--mute)}.rpb .st.ok2{background:var(--blueT);color:var(--blue)}.rpb ul{list-style:none;margin:0;padding:0}.rpb li{display:grid;grid-template-columns:38px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}.rpb li b{font:700 11.5px/1 var(--head);text-align:center;padding:5px 0;border-radius:6px}.rpb.g li b{background:var(--blue);color:#fff}.rpb.c li b{background:var(--coralT);color:var(--coralD)}.rpb.n li b{background:#EEF0F3;color:var(--mute)}.rpb li em{font-style:normal;font-weight:700;color:var(--ink);font-size:12.5px;white-space:nowrap}.rpb p{font-size:13.5px;line-height:1.5;margin-top:10px}.rpb li span,.rpb p{color:var(--mute)}.rpw{max-width:1040px;margin:18px auto 0}.rpn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:20px 22px 6px;text-align:left}.rpn b{display:block;font:800 30px/1 var(--head);color:var(--ink)}.rpn span{display:block;font-size:13px;line-height:1.4;color:var(--mute);margin-top:6px}.rpw .note{padding:8px 22px 18px}@media (max-width:900px){.rp3{grid-template-columns:1fr}.rpn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.h3c{font:600 clamp(24px,2.8vw,32px)/1.2 var(--disp);color:var(--ink);text-wrap:balance}
+.vs{max-width:1000px;margin:36px auto 0}.vsr{display:grid;grid-template-columns:1.05fr 1.5fr 1.5fr;gap:16px;padding:13px 20px;border-top:1px solid var(--line);font-size:14px;line-height:1.45;align-items:start}.vsr>span:first-child{font:700 13px/1.35 var(--head);color:var(--ink)}.vsr.h{border-top:0;background:var(--paper)}.vsr.h span{font:700 11px/1.2 var(--head);letter-spacing:.08em;text-transform:uppercase}.vsr.h .zc{color:var(--coralD)}.vsr.h .ac{color:var(--ink)}.vsr .zc,.vsr .ac{color:var(--mute)}.vsr b{color:var(--ink)}.vsr .zc b{color:var(--coralD)}.vsr.hl{background:var(--blueT)}.vs .note{padding:10px 20px 16px}
+.gap6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1040px;margin:28px auto 0}.g6{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);text-align:left;color:inherit;transition:transform .2s,border-color .2s}.g6:hover{transform:translateY(-2px);border-color:var(--blue)}.gk{font:700 11px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}.gl{font-size:14px;line-height:1.45;color:var(--coralD);margin-top:10px}.gs{font-size:14px;line-height:1.5;color:var(--mute);margin-top:8px}.gs b{color:var(--ink)}
+.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1040px;margin:36px auto 0}.y3{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);text-align:left}.yn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--coral);color:#fff;font:700 14px/1 var(--head)}.y3 h4{font:700 17px/1.25 var(--head);color:var(--ink);margin:12px 0 6px}.y3 p{font-size:14px;line-height:1.5;color:var(--mute)}
+.up4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1080px;margin:36px auto 0}.u4{background:#fff;border:1px solid var(--line);border-top:3px solid var(--green);border-radius:16px;padding:18px;box-shadow:var(--shadow);text-align:left}.u4 b{font:700 16px/1.25 var(--head);color:var(--ink)}.u4 p{font-size:13.5px;line-height:1.5;color:var(--mute);margin-top:8px}
+.who3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1040px;margin:36px auto 0}.w3{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);text-align:left}.w3 .st{display:inline-block}.w3 .st.ok2{background:var(--blueT);color:var(--blue)}.w3 h4{font:700 17px/1.25 var(--head);color:var(--ink);margin:12px 0 6px}.w3 p{font-size:14px;line-height:1.5;color:var(--mute)}.w3 .w3a{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.w3a b{color:var(--ink)}
+.sp2.lt span,.sp2.lt em{color:var(--soft)}.sp2.lt .tk i{background:#DDE1E7}
+.fgb button.ax{border-color:rgba(11,26,46,.35)}.fgb button.ax.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.dr.ax{font-weight:700;color:var(--ink)}.dr.ax .dt i{background:var(--ink)}
+@media (max-width:900px){.gap6,.why3,.who3{grid-template-columns:1fr}.up4{grid-template-columns:repeat(2,minmax(0,1fr))}.vsr{grid-template-columns:1fr 1fr;padding:12px 16px}.vsr>span:first-child{grid-column:1/-1}.vsr.h>span:first-child{display:none}}
+@media (max-width:560px){.up4{grid-template-columns:1fr}}
+
+.srp{max-width:760px;margin:40px auto 0}
+.srpb{padding:18px 20px 20px}
+.aio{background:var(--blueT);border-radius:14px;padding:14px 16px;position:relative}
+.aio b{font:700 13px/1 var(--head);color:var(--blue)}
+.aio p{font-size:14.5px;line-height:1.45;margin-top:6px;color:var(--ink);padding-right:150px}
+.pill{position:absolute;top:14px;right:14px;font:700 11px/1 var(--head);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.pill.ok{background:#fff;color:var(--green)}
+.srl{font:700 11px/1.4 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:18px 0 8px}
+.srr{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.srr li{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mute);line-height:1.3}
+.srr li i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--gray)}
+.srr li b{display:block;font:700 14px/1.25 var(--head);color:var(--ink)}
+.srr li.miss{border:1.5px dashed var(--coral);background:#FFF8F6;justify-content:flex-start;margin:0;padding:10px 12px;font-size:13px;color:var(--mute)}
+.srr li.miss i{background:var(--coral)}.srr li.miss b{color:var(--coralD)}
+.demb{padding:18px 20px 20px}
+.dr{display:grid;grid-template-columns:190px minmax(0,1fr) 64px 96px;gap:12px;align-items:center;margin:9px 0;font-size:14px;color:var(--ink)}
+.dt{height:14px;border-radius:0 4px 4px 0;background:#F1F2F5;overflow:hidden}
+.dt i{display:block;height:100%;width:var(--w);background:#C8CFDA;border-radius:0 4px 4px 0;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.in .dt i{transform:scaleX(1)}
+.dr b{font:700 14px/1 var(--head);text-align:right}
+.dr em{font:700 10.5px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--coralD)}
+.dr.me{font-weight:700;color:var(--blue)}.dr.me .dt i{background:var(--blue)}.dr.me em{color:var(--blue)}
+.peer .dr em{color:var(--mute)}
+.chk4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px;margin:40px auto 0}
+.ck4{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);text-align:left}
+.ck4 h4{font:700 17px/1.25 var(--head);color:var(--ink);margin:12px 0 0}
+.ck4 p{font-size:14.5px;line-height:1.5;margin-top:6px}
+.ck4 .st{display:inline-block;width:auto;height:auto;border-radius:7px;padding:6px 8px;font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase}
+.ck4 .st.mid{background:#F1F2F5;color:var(--mute)}
+.ytb{padding:10px 20px 16px}
+.yr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.35;color:var(--mute)}
+.yr:first-child{border-top:0}
+.yr b{display:block;font:700 14.5px/1.3 var(--head);color:var(--ink)}
+.yr .yn{font:700 12px/1 var(--head);color:var(--blue);background:var(--blueT);border-radius:8px;padding:8px 0;text-align:center}
+.yr em{font:700 13px/1 var(--head);font-style:normal;color:var(--ink);white-space:nowrap}
+.yr.off .yn{background:#F1F2F5;color:var(--mute)}.yr.off em{color:var(--coralD)}
+.fx4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fxn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blueT);color:var(--blue);font:700 16px/1 var(--head)}
+@media (max-width:860px){
+  .fx4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px}
+  .chk4{grid-template-columns:minmax(0,1fr);max-width:520px}
+  .dr{grid-template-columns:minmax(0,1fr) 58px;gap:4px 10px}
+  .dr span{grid-column:1/-1}.dr .dt{grid-column:1}.dr b{grid-column:2;grid-row:2}.dr em{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .srr{grid-template-columns:minmax(0,1fr)}
+  .aio p{padding-right:0}.pill{position:static;display:inline-block;margin-top:10px}
+  .fx4{grid-template-columns:minmax(0,1fr)}
+  .srpb,.demb{padding:14px}.ytb{padding:6px 14px 12px}
+  .yr{grid-template-columns:38px minmax(0,1fr);}.yr em{grid-column:2;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.dt i{transform:none!important}}
+
+
+
+.worth .w-calc{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;margin:16px 0 24px}
+.worth .lab{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.worth .w-big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:56px;line-height:1;color:var(--good);margin:4px 0 18px}
+.worth .w-big small{font-size:18px;font-weight:600;margin-left:4px;color:var(--mute)}
+.worth .w-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.worth .w-row b{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:700}
+.worth .w-row b small{font-size:15px}
+.worth .w-price{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:34px;margin:0}
+.worth input[type=range]{width:100%;margin:10px 0 6px;accent-color:var(--blue)}
+.worth .w-tbl td.ix{color:var(--mute);font-variant-numeric:tabular-nums}
+.worth .w-tbl .w-r{color:var(--good);font-weight:600}
+@media (max-width:480px){.worth .w-big{font-size:44px}.worth .w-row b{font-size:24px}}
+.worth+section,section+.worth{border-top:1px solid var(--line)}
+
+.worth .w-lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.worth .w-line{border-top:1px solid currentColor;border-top-color:rgba(127,127,127,.25);padding-top:12px}
+.worth .w-mid{font-size:28px;font-weight:700;margin:4px 0}
+.worth .w-sl{width:100%}
+
+
+.tzw{font-size:14.5px;line-height:1.45;color:var(--mute);margin-top:8px}
+
+.wa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1060px;margin:44px auto 0}
+.wa a{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px 18px 16px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.wa a:hover{border-color:var(--blue);transform:translateY(-2px)}
+.wa .wk{font:700 10.5px/1.2 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.wa b{font:700 clamp(30px,3.2vw,36px)/1 var(--head);letter-spacing:-.02em;color:var(--ink);margin:12px 0 8px}
+.wa b.c{color:var(--coral)}
+.wa h4{font-size:15.5px;line-height:1.3;margin:0}
+.wa p{font-size:14px;line-height:1.45;color:var(--mute);margin:6px 0 0;flex:1}
+.wa .go{font:600 13px/1 var(--head);color:var(--blue);margin-top:12px}
+.mk4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1060px;margin:20px auto 0}
+.mk4>div{display:block;background:var(--paper);border-radius:18px;padding:16px;text-decoration:none;color:inherit}
+.mk4 .st2{font:700 12px/1 var(--head);letter-spacing:.1em;color:var(--soft)}
+.mk4 h4{font-size:17px;margin:6px 0 2px}
+.mk4 em{font-style:normal;font-size:13px;color:var(--coral);font-weight:600}
+.mk4 p{font-size:13.5px;line-height:1.45;color:var(--mute);margin:8px 0 0}
+@media(max-width:960px){.wa,.mk4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.wa,.mk4{grid-template-columns:1fr}}
+
+
+.tzo .opv{height:118px;margin:12px 0 4px;background:#F7F5EF}
+.tzo .opv svg{height:100px}
+.duel{max-width:900px;margin:40px auto 0}
+.dub{padding:18px 20px 6px}
+.dlg{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--mute);margin-bottom:12px}
+.dlg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.dlg i.a,.dbar i.a{background:#0B1A2E}.dlg i.z,.dbar i.z{background:var(--coral)}
+.du{display:grid;grid-template-columns:180px 1fr;gap:6px 16px;padding:12px 0;border-top:1px solid var(--line);align-items:center}
+.du .dk{grid-row:span 2;font:600 14px/1.3 var(--head);color:var(--ink)}
+.du.hl{background:#EEF2FD;margin:0 -20px;padding:12px 20px;border-radius:0 0 0 0}
+.dbar{display:flex;align-items:center;gap:10px;min-width:0}
+.dbar i{display:block;height:14px;border-radius:0 4px 4px 0;width:0;min-width:3px;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in .dbar i{width:calc(var(--w) * .72)}
+.dbar b{font:700 14px/1 var(--head);color:var(--ink);white-space:nowrap}.dbar b.c{color:var(--coral)}
+.duel .note{padding:0 20px 16px}
+@media(max-width:640px){.du{grid-template-columns:1fr}.du .dk{grid-row:auto}}
+.ovs{max-width:1000px;margin:0 auto}
+.ovs .beat{margin-top:64px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;margin-top:40px}
+.two>div>.t{margin-bottom:14px}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+.cap2{text-align:center;font-size:14px;color:var(--soft);margin-top:12px}
+
+.tzk{font:700 11px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--coral);display:block;margin-bottom:10px}
+.tz3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1040px;margin:44px auto 0}
+.tz{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px 20px 22px;text-align:left}
+.tz b.n{display:block;font:700 clamp(36px,4.2vw,46px)/1 var(--head);letter-spacing:-.03em;color:var(--coral);margin:4px 0 10px}
+.tz b.n.k{color:var(--ink)}
+.tz h3{font-size:19px;line-height:1.25}
+.tz p{font-size:15px;line-height:1.5;color:var(--mute);margin-top:8px}
+.wdet{margin-top:8px}
+.wdet summary{cursor:pointer;font:600 14.5px/1.3 var(--head);color:var(--blue);padding:10px 0;list-style:none}
+.wdet summary::-webkit-details-marker{display:none}
+.wdet summary::after{content:" +";}
+.wdet[open] summary::after{content:" \2212";}
+.opts.tzo .op ul{margin-top:12px}
+.tzc{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
+.tzc a{display:inline-flex;align-items:center;gap:8px;font:700 15px/1 var(--head);text-decoration:none;border-radius:999px;padding:15px 22px}
+.tzc a.p{background:var(--blue);color:#fff}
+.tzc a.s{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22)}
+.tzsrc{max-width:760px;margin:40px auto 0;font-size:12.5px;line-height:1.55;color:#8C99B0;text-align:center}
+@media(max-width:900px){.tz3{grid-template-columns:1fr;max-width:560px}}
+
+
+/* RxSight additions */
+.serpm{width:88%;font-size:11.5px;line-height:1.3}
+.serpm .sq{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 12px/1 var(--text);color:var(--ink)}
+.serpm .mg{width:10px;height:10px;border:2px solid var(--blue);border-radius:50%;position:relative}
+.serpm .sl{margin-top:8px;display:grid;gap:5px}
+.serpm .sl div{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:5px 8px;color:var(--mute);opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
+.serpm .sl div.in{opacity:1;transform:none}
+.serpm .sl div b{font:700 10px/1 var(--head);color:var(--soft);width:12px}
+.serpm .sl div.miss{background:var(--coralT);border-color:transparent;color:var(--coralD);font-weight:700}
+.dotsu{display:grid;grid-template-columns:repeat(8,12px);gap:7px}
+.dotsu i{width:12px;height:12px;border-radius:50%;background:var(--blue)}
+.dotsu i.lo{background:#fff;box-shadow:inset 0 0 0 1.6px var(--coral);animation:pz 1.8s ease-in-out infinite}
+.cell.h{background:#fff;box-shadow:inset 0 0 0 3px var(--blue)}
+.sgk{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;padding:12px 18px;background:var(--paper);font-size:12.5px;color:var(--mute)}
+.sgk span{display:inline-flex;align-items:center;gap:7px}.sgk i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.sgk .y{background:var(--blue)}.sgk .h{box-shadow:inset 0 0 0 3px var(--blue)}.sgk .n{box-shadow:inset 0 0 0 1.5px #C5CBD5}
+.ub{padding:18px 22px 22px;display:grid;gap:16px}
+.ubr{display:grid;grid-template-columns:110px minmax(0,1fr) 72px;gap:6px 14px;align-items:center}
+.ubr>span{font:700 13px/1.2 var(--head);color:var(--ink)}
+.ubr b{font:700 24px/1 var(--head);color:var(--ink);text-align:right}
+.ubr small{grid-column:2/-1;font-size:12.5px;color:var(--soft);margin-top:-4px}
+.ubt{height:16px;background:#EEF0F4;border-radius:8px;overflow:hidden}
+.ubt i{display:block;height:100%;width:0;background:var(--blue);border-radius:8px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.ubar.in .ubt i{width:var(--w)}
+.ubr.c .ubt i{background:var(--coral)}.ubr.c b{color:var(--coralD)}
+.ubr.g .ubt i{background:repeating-linear-gradient(135deg,#BFCDF5 0 6px,#E7EDFC 6px 12px)}.ubr.g b{color:var(--blue);font-size:20px}
+.curve svg{display:block;width:100%;height:auto;padding:10px 12px 0}
+.curve .ax{stroke:#D9DDE4;stroke-width:1}.curve .lb{font:500 11px var(--text);fill:#8C94A3}
+.curve .ln{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease}
+.curve.in .ln{stroke-dashoffset:0}
+.qt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:980px;margin:34px auto 0}
+.qt3 figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);text-align:left}
+.qt3 blockquote{margin:0;font:italic 500 21px/1.25 var(--disp);color:var(--ink)}
+.qt3 figcaption{margin-top:12px;font:700 11px/1.3 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.cg .cgr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch;padding:10px 18px;border-top:1px solid var(--line)}
+.cg .cgr.h{font:700 10.5px/1.2 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);border-top:0;background:#FAFAF8}
+.cg .cgr>span:first-child{font:700 15px/1.25 var(--head);color:var(--ink);align-self:center}
+.cg .cgr small{display:block;font:400 12px/1.35 var(--text);color:var(--soft);margin-top:3px;letter-spacing:0;text-transform:none}
+.cx{border-radius:12px;padding:10px 12px;font:700 15px/1.2 var(--head)}
+.cx.n{background:var(--coralT);color:var(--coralD)}.cx.m{background:var(--blueT);color:var(--blue)}
+.sr2{list-style:none;margin:0;padding:8px 18px 14px;counter-reset:s}
+.sr2 li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink)}
+.sr2 li:first-child{border-top:0}
+.sr2 li b{font:700 12px/1 var(--head);color:var(--soft)}
+.sr2 li small{display:block;font-size:12px;color:var(--soft)}
+.sr2 .k{font:700 10px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:5px 7px;background:#F1F2F5;color:var(--mute);white-space:nowrap}
+.sr2 .k.rx{background:var(--blueT);color:var(--blue)}
+.ytb{padding:14px 20px 18px;display:grid;gap:9px}
+.ytr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:13.5px;color:var(--ink)}
+.ytr small{display:block;color:var(--soft);font-size:12px}
+.ytr .t2{height:12px;background:#EEF0F4;border-radius:6px;overflow:hidden}
+.ytr .t2 i{display:block;height:100%;background:#BFCDF5;border-radius:6px;width:0;transition:width 1s ease}
+.ytr.rx .t2 i{background:var(--blue)}
+.yt.in .ytr .t2 i{width:var(--w)}
+.ytr b{font:700 13px var(--head);text-align:right}
+.tg.w2{background:var(--blue);color:#fff}.tg.e2{background:#BFCDF5;color:var(--blue2)}
+.tg.od{box-shadow:inset 0 0 0 2.5px var(--coral)}
+@media (max-width:640px){
+  .qt3{grid-template-columns:minmax(0,1fr)}
+  .ubr{grid-template-columns:76px minmax(0,1fr) 56px;gap:6px 10px}.ubr b{font-size:19px}
+  .cg .cgr{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);padding:10px 12px;gap:6px}
+  .cg .cgr>span:first-child{font-size:13px}.cx{font-size:13px;padding:8px}
+  .ytr{grid-template-columns:minmax(0,1fr) 54px;gap:4px 10px}.ytr .t2{grid-column:1/-1;grid-row:2}
+  .sr2 li{grid-template-columns:22px minmax(0,1fr)}.sr2 .k{grid-column:2;justify-self:start}
+}
+
+</style>
+</head>
+<body>
+<div class="bar"><b>90 DAYS</b>The LAL named first in AI&rsquo;s astigmatism answer in 90 days, or we keep working for&nbsp;free.</div>
+<div class="nav">
+  <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 21h-6.2L12 13.6 8.2 21H2z" fill="#1F4FE0"/><path d="M12 2l2.7 5.1H9.3z" fill="#FF5A3C"/></svg>Local AI Registry</span>
+  <span class="navr"><span>Overview &middot; December 2026</span></span>
+</div>
+<!-- HERO -->
+<section class="sec" id="top" style="padding-top:clamp(40px,6vw,76px)">
+  <div class="wrap">
+    <div class="t rv">
+      <div class="prep"><span class="prk">Prepared for</span><span class="prn">RxSight</span><span class="prs">Light Adjustable Lens growth proposal &middot; December 2026</span></div>
+      <h1 style="margin-top:22px"><span class="g">The only lens you can adjust after&nbsp;surgery.</span><br>Patients rarely hear about it&nbsp;before.</h1>
+      <p class="sub">A cataract patient picks a lens in the few weeks before surgery. Three defaults decide what they hear in that window. Today none of them lead to the LAL. Each one can be&nbsp;changed.</p>
+    </div>
+
+    <div class="d3">
+      <div class="dc rv">
+        <div class="dck">1 &middot; The search <em>Default: clinic pages</em></div>
+        <div class="dcv"><div class="serpm" id="hserp" aria-hidden="true"><div class="sq">rxsight<span class="mg"></span></div><div class="sl" id="hsl"></div></div></div>
+        <b class="big">0 of 16</b>
+        <p><strong>Google results for &ldquo;rxsight&rdquo; were rxsight.com.</strong> Clinics, YouTube and Reddit filled the page, searched from Aliso&nbsp;Viejo.</p>
+      </div>
+      <div class="dc rv">
+        <div class="dck">2 &middot; The AI answer <em>Default: toric</em></div>
+        <div class="dcv"><div class="minichat"><div class="q">I have astigmatism and need cataract surgery. Best&nbsp;lens?</div><div class="a"><span id="hty"></span><span class="cur"></span></div><span class="x">&#10005; LAL not the lead</span></div></div>
+        <b class="big">0 of 4</b>
+        <p><strong>AI answers lead with the LAL</strong> on astigmatism, the condition it is approved to treat. All four lead with a toric&nbsp;lens.</p>
+      </div>
+      <div class="dc rv">
+        <div class="dck">3 &middot; The habit <em>Default: fixed lens</em></div>
+        <div class="dcv"><div class="dotsu" id="hdu" aria-hidden="true"></div></div>
+        <b class="big">19.8</b>
+        <p><strong>LALs per installed device last quarter,</strong> down from about 23.5 a year earlier. The machines are in. The patients aren&rsquo;t&nbsp;asking.</p>
+      </div>
+    </div>
+    <div class="win rv"><span class="seal"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><b class="num">3 of 4</b> AI tools tell a surgeon the LAL is the most predictable lens after LASIK. <strong>The proof is already there.</strong> It just isn&rsquo;t reaching the patient before&nbsp;surgery.</p></div>
+
+      </div>
+</section>
+<section class="sec panel" id="rival">
+  <div class="wrap">
+<div class="ch rv"><span class="chn">VS</span><span class="chk">The rivals &middot; Alcon and J&amp;J Vision</span><h2><span class="g">Alcon and J&amp;J hold three-quarters of premium.</span><br>They also hold the first&nbsp;search.</h2><p class="sub">PanOptix, Vivity, Tecnis Odyssey and PureSee are fixed lenses. Their makers have the budgets, the sites and the habits of most surgeons. What they don&rsquo;t have is a lens that can be changed after&nbsp;surgery.</p></div><div class="stat3 rv">
+      <div><b>~75%</b><span>of US premium lens volume belongs to Alcon and J&amp;J&nbsp;Vision</span><small>Market Scope, cited in RxSight&rsquo;s 10-K</small></div>
+      <div><b class="c">112&times;</b><span>the Google visits: myalcon.com about 125,600 a month, rxsight.com about&nbsp;1,100</span><small>DataForSEO Labs estimate, Dec 2026</small></div>
+      <div><b>3&times;</b><span>the AI mentions: the LAL is named in 30 of 32 answers, PanOptix in&nbsp;10</span><small>Four AI tools, Dec 7, 2026</small></div>
+    </div><div class="mock fig vs vs2 rv">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Alcon vs RxSight with patients<span class="tag">Dec 2026</span></div>
+        <div class="vsr h"><span></span><span class="ac">Alcon &middot; PanOptix, Vivity</span><span class="zc">RxSight &middot; LAL, LAL+</span></div>
+        <div class="vsr"><span>Share of US premium lenses</span><span class="ac">About 75%, <b>with J&amp;J</b></span><span class="zc">About 10%, by RxSight&rsquo;s own&nbsp;count</span></div>
+        <div class="vsr"><span>Patient site, Google visits a month</span><span class="ac"><b>~125,600</b> on myalcon.com</span><span class="zc"><b>~1,100</b> on rxsight.com</span></div>
+        <div class="vsr"><span>Searches it ranks for</span><span class="ac"><b>13,285</b></span><span class="zc"><b>337</b>, led by an eyeglass calculator and a conference&nbsp;page</span></div>
+        <div class="vsr"><span>Sites linking in</span><span class="ac"><b>7,527</b></span><span class="zc"><b>1,228</b></span></div>
+        <div class="vsr"><span>Google ads seen</span><span class="ac">&ldquo;Best lens for cataract surgery&rdquo;</span><span class="zc">&ldquo;Light adjustable lens cost&rdquo;</span></div>
+        <div class="vsr hl"><span>Named in AI answers</span><span class="ac"><b>10 of 32</b> name PanOptix</span><span class="zc"><b>30 of 32</b> name the LAL. Still led by toric on&nbsp;astigmatism</span></div>
+        <p class="note">J&amp;J&rsquo;s jnjvisionpro.com draws about 15,200 Google visits a month; its tecnisiol.com patient site barely registers. Sources below.</p>
+      </div>
+  </div>
+</section>
+<section class="sec" id="gap">
+  <div class="wrap">
+<div class="ch rv"><span class="chn">01</span><span class="chk">The gap &middot; device utilization</span><h2><span class="g">The machines are in.</span><br>The patients aren&rsquo;t&nbsp;asking.</h2><p class="sub">Every LAL needs a Light Delivery Device in the surgeon&rsquo;s office. Device sales have nearly stopped, so growth now comes from more lenses per device. That&rsquo;s a patient-demand problem, not a sales&nbsp;one.</p></div><div class="stat3 rv">
+      <div><b>1,170</b><span>Light Delivery Devices installed at September&nbsp;30</span><small>RxSight Q3 2026 10-Q</small></div>
+      <div><b class="c">4</b><span>devices placed in Q3, down from 25 a year earlier</span><small>Three sold, one rental</small></div>
+      <div><b>~$984</b><span>RxSight revenue per lens, flat since&nbsp;2024</span><small>Our math on reported revenue and units</small></div>
+    </div><div class="mock fig ubar rv" id="ubar">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>LALs per installed device, per quarter<span class="tag">Q3 2025 vs Q3 2026</span></div>
+        <div class="ub">
+          <div class="ubr"><span>Q3 2025</span><div class="ubt"><i style="--w:100%"></i></div><b>23.5</b><small>26,045 lenses &divide; 1,109 devices</small></div>
+          <div class="ubr c"><span>Q3 2026</span><div class="ubt"><i style="--w:84.3%"></i></div><b>19.8</b><small>23,128 lenses &divide; 1,170 devices</small></div>
+          <div class="ubr g"><span>Back to 23.5</span><div class="ubt"><i style="--w:100%"></i></div><b>+4,330</b><small>more lenses a quarter, about $4.3M at&nbsp;$984</small></div>
+        </div>
+      </div><div class="beat"><div class="t rv"><span class="kick bl">Where the volume is</span><h3>1,787 surgeons do 60% of Medicare cataract&nbsp;surgery.</h3></div><div class="mock fig curve rv">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Share of Medicare cataract surgery by surgeon<span class="tag">CMS 2024</span></div>
+        <svg id="lor" viewBox="0 0 520 300" role="img" aria-label="Curve showing the busiest 21 percent of cataract surgeons perform 60 percent of Medicare cataract surgeries"></svg>
+        <p class="note">Codes 66984 and 66982, ophthalmologists only, Medicare fee-for-service. Optometrists billing follow-up care are counted separately in the map&nbsp;chapter.</p>
+      </div></div><div class="beat"><div class="t rv"><span class="kick cl">Where the patient drops off</span><h3>The LAL goes missing at three of eight&nbsp;steps.</h3></div><div class="mock fig pipe">
+        <svg class="wide" id="pipe" viewBox="0 0 1000 150" role="img" aria-label="Eight steps of a cataract patient's lens decision. The LAL is missing at the search, the AI answer and the cost question."></svg>
+        <div class="pipev" id="pipev"></div><p class="pvk">Blue: the LAL shows up. Coral: it goes&nbsp;missing.</p>
+      </div></div>
+  </div>
+</section>
+<section class="sec panel" id="answer">
+  <div class="wrap">
+<div class="ch rv"><span class="chn">02</span><span class="chk">The answer &middot; AI</span><h2><span class="g">AI knows the LAL by name.</span><br>It leads with it only when asked about&nbsp;control.</h2><p class="sub">We asked ChatGPT, Claude, Gemini and Perplexity the questions patients, families, surgeons and optometrists ask. Here is what a patient with astigmatism hears&nbsp;back.</p></div><div class="mock chat rv" id="chat">
+      <div class="tabs" role="tablist"><button class="on" data-i="0">ChatGPT</button><button data-i="1">Claude</button><button data-i="2">Gemini</button><button data-i="3">Perplexity</button></div>
+      <div class="cb">
+        <div class="ask">I have astigmatism and need cataract surgery. What is the best lens option so I don&rsquo;t need glasses&nbsp;after?</div>
+        <div class="ans"><span class="sp"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 1.5l1.6 4.3 4.4.3-3.4 2.8 1.1 4.3L8 10.8 4.3 13.2l1.1-4.3L2 6.1l4.4-.3z" fill="#1F4FE0"/></svg></span><p id="cht"></p></div>
+        <div class="miss"><span><b>The LAL:</b> listed fourth, sixth, last, or not at&nbsp;all</span><span class="st bad">0 of 4 lead</span></div>
+      </div>
+      <p class="cnote">Answers paraphrased and shortened. Collected with web search on via DataForSEO, Dec 7, 2026. Full answers are in the analysis.</p>
+    </div><div class="beat"><div class="t rv"><span class="kick ">The scorecard</span><h3>Named almost everywhere. Led with only when the question is about&nbsp;control.</h3></div><div class="mock sg rv" id="sg"></div></div><div class="beat"><div class="t rv"><span class="kick bl">Where you already win</span><h3>Ask about LASIK eyes or control, and AI calls the LAL the gold&nbsp;standard.</h3></div><div class="qt3">
+        <figure class="rv"><blockquote>&ldquo;The light adjustable lens is the most predictable option in post-LASIK/PRK and post-RK&nbsp;eyes.&rdquo;</blockquote><figcaption>Claude &middot; asked by a cataract surgeon</figcaption></figure>
+        <figure class="rv"><blockquote>&ldquo;Why the light adjustable lens is the gold standard in these&nbsp;eyes.&rdquo;</blockquote><figcaption>Gemini &middot; asked by a cataract surgeon</figcaption></figure>
+        <figure class="rv"><blockquote>&ldquo;The lens that offers the most control over the final prescription is a light-adjustable&nbsp;lens.&rdquo;</blockquote><figcaption>Perplexity &middot; asked by a daughter</figcaption></figure>
+      </div></div>
+  </div>
+</section>
+<section class="sec" id="brand">
+  <div class="wrap">
+<div class="ch rv"><span class="chn">03</span><span class="chk">The search &middot; website, Google and YouTube</span><h2><span class="g">Patients search the lens by name.</span><br>Clinics answer, not&nbsp;RxSight.</h2><p class="sub">The pages that win Google and YouTube are the pages AI reads. Fix the LAL&rsquo;s home on the web and every other chapter gets&nbsp;easier.</p></div><div class="mock fig cg rv">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Where rxsight.com ranks on Google<span class="tag">Dec 7, 2026</span></div>
+        <div class="cgr h"><span></span><span>&ldquo;rxsight&rdquo;</span><span>&ldquo;light adjustable lens&rdquo;</span></div>
+        <div class="cgr"><span>Aliso Viejo, CA<small>Your home town</small></span><span class="cx n">Not in top 16<small>Clinics, LensAtlas, Reddit</small></span><span class="cx n">Not in top 16<small>Clinics, Facebook, YouTube</small></span></div>
+        <div class="cgr"><span>New York, NY</span><span class="cx n">Not in top 17<small>YouTube, clinics, trade press</small></span><span class="cx n">Not in top 16<small>Same clinic pages</small></span></div>
+        <div class="cgr"><span>Houston, TX</span><span class="cx m">#9<small>A blog post</small></span><span class="cx m">#1<small>A sales-aid PDF, not a patient page</small></span></div>
+        <p class="note">Google knows the company: a knowledge panel for RxSight, Inc. appears for the name. The organic results under it are other&nbsp;people&rsquo;s.</p>
+      </div><div class="stat3 rv">
+      <div><b class="c">8.6s</b><span>for the patients page to load on a phone. Google&rsquo;s target is 2.5&nbsp;seconds</span><small>Lighthouse mobile score 53 of 100</small></div>
+      <div><b>337</b><span>searches rxsight.com ranks for. The biggest are an eyeglass calculator and a conference&nbsp;page</span><small>DataForSEO Labs</small></div>
+      <div><b>1 of 12</b><span>top YouTube videos for &ldquo;light adjustable lens&rdquo; is&nbsp;RxSight&rsquo;s</span><small>Surgeons&rsquo; channels hold the rest</small></div>
+    </div>
+  </div>
+</section>
+<section class="sec panel" id="map">
+  <div class="wrap">
+<div class="ch rv"><span class="chn">04</span><span class="chk">The map &middot; where the surgeries are</span><h2><span class="g">Medicare shows where the cataract surgeons are.</span><br>Aim the demand&nbsp;there.</h2><p class="sub">Cataract surgeries, surgeons and co-managing optometrists by state, from Medicare claims. Plus RxSight&rsquo;s own payments to clinicians from Open Payments, which show where the field&nbsp;calls.</p></div><div class="stat3 rv">
+      <div><b>8,593</b><span>ophthalmologists billed Medicare for cataract surgery in&nbsp;2024</span><small>RxSight targets 3,500&ndash;4,000 surgeons</small></div>
+      <div><b>5,145</b><span>optometrists billed Medicare for cataract follow-up&nbsp;care</span><small>The co-managing doctor the patient sees first</small></div>
+      <div><b class="c">3,948</b><span>clinicians received payments from RxSight in&nbsp;2025</span><small>1,552 of them optometrists &middot; $1.94M in 2025</small></div>
+    </div><div class="mock fig tmap rv">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Medicare cataract surgery by state<span class="tag">CMS 2024 &middot; Open Payments 2025</span></div>
+        <div class="tmb">
+          <div class="tgrid" id="tgrid" role="img" aria-label="Tile map of US states shaded by Medicare cataract surgery volume. Largest: California, Ohio, Texas, Florida, New York."></div>
+          <div class="tleg"><span><i class="w"></i>60,000+ surgeries</span><span><i class="e"></i>20,000&ndash;60,000</span><span><i class="n"></i>Under 20,000</span><span><i class="u"></i>Optometrists co-manage heavily</span></div>
+          <div class="tinfo" id="tinfo" aria-live="polite">Tap a state.</div>
+        </div>
+      </div>
+  </div>
+</section>
+<div class="rule worthp">
+<section class="worth" id="worth">
+  <div class="wrap">
+    <div class="t"><div class="eye">The prize</div></div>
+    <h2>What being AI&rsquo;s answer is worth</h2>
+    <p class="sub">Searches &times; average conversion rate &times; average price. Move the slider to your own average price.</p>
+    <div class="w-calc">
+      <p class="lab">Added revenue</p>
+      <p class="w-big"><span id="w-total">$742,103</span><small>/mo</small></p>
+      <div class="w-row">
+        <div><p class="lab">Searches a month</p><b>32,790</b></div>
+        <div><p class="lab">&times; Conversion</p><b>2.3<small>%</small></b></div>
+        <div><p class="lab">= Customers</p><b>754</b></div>
+      </div>
+      <p class="small">Average conversion rate. Source: <a href="https://www.ruleranalytics.com/wp-content/uploads/Lead-conversion-rates-by-industry.pdf">Ruler Analytics</a></p>
+      <p class="lab" style="margin-top:18px">Average price per customer</p>
+      <p class="w-price" id="w-price">$984</p>
+      <input type="range" id="w-slider" min="50" max="2500" step="5" value="984" aria-label="Average price per customer">
+      <p class="small">Starts at $984, the RxSight revenue per Light Adjustable Lens, one eye ($22.8M Q3 2026 LAL revenue ÷ 23,128 lenses). Source: <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001111485&amp;type=10-Q">RxSight Form 10-Q, quarter ended September 30, 2026</a></p>
+    </div>
+    <div class="tw"><table class="demand w-tbl">
+      <caption>Your searches, 18 in all</caption>
+      <thead><tr><th>#</th><th>Search</th><th class="r">Searches/mo</th><th class="r">Cust</th><th class="r">Price</th><th class="r">Rev/mo</th></tr></thead>
+      <tbody>
+        <tr data-v="12100"><td class="ix">01</td><td>cataract surgery cost <span class="small">· US</span></td><td class="r">12,100</td><td class="r">278.3</td><td class="r w-p">$984</td><td class="r w-r">$273,847</td></tr>
+        <tr data-v="6600"><td class="ix">02</td><td>toric lens <span class="small">· US</span></td><td class="r">6,600</td><td class="r">151.8</td><td class="r w-p">$984</td><td class="r w-r">$149,371</td></tr>
+        <tr data-v="2400"><td class="ix">03</td><td>cataract lens options <span class="small">· US</span></td><td class="r">2,400</td><td class="r">55.2</td><td class="r w-p">$984</td><td class="r w-r">$54,317</td></tr>
+        <tr data-v="1900"><td class="ix">04</td><td>cataract doctor near me <span class="small">· US</span></td><td class="r">1,900</td><td class="r">43.7</td><td class="r w-p">$984</td><td class="r w-r">$43,001</td></tr>
+        <tr data-v="1900"><td class="ix">05</td><td>best cataract surgeon near me <span class="small">· US</span></td><td class="r">1,900</td><td class="r">43.7</td><td class="r w-p">$984</td><td class="r w-r">$43,001</td></tr>
+        <tr data-v="1300"><td class="ix">06</td><td>cataract surgeon near me <span class="small">· US</span></td><td class="r">1,300</td><td class="r">29.9</td><td class="r w-p">$984</td><td class="r w-r">$29,422</td></tr>
+        <tr data-v="1000"><td class="ix">07</td><td>multifocal lens cataract surgery <span class="small">· US</span></td><td class="r">1,000</td><td class="r">23.0</td><td class="r w-p">$984</td><td class="r w-r">$22,632</td></tr>
+        <tr data-v="1000"><td class="ix">08</td><td>cataract surgery cost with insurance <span class="small">· US</span></td><td class="r">1,000</td><td class="r">23.0</td><td class="r w-p">$984</td><td class="r w-r">$22,632</td></tr>
+        <tr data-v="880"><td class="ix">09</td><td>cataract surgery lens choices <span class="small">· US</span></td><td class="r">880</td><td class="r">20.2</td><td class="r w-p">$984</td><td class="r w-r">$19,916</td></tr>
+        <tr data-v="880"><td class="ix">10</td><td>cataract surgery with astigmatism <span class="small">· US</span></td><td class="r">880</td><td class="r">20.2</td><td class="r w-p">$984</td><td class="r w-r">$19,916</td></tr>
+        <tr data-v="720"><td class="ix">11</td><td>monovision cataract surgery <span class="small">· US</span></td><td class="r">720</td><td class="r">16.6</td><td class="r w-p">$984</td><td class="r w-r">$16,295</td></tr>
+        <tr data-v="720"><td class="ix">12</td><td>cataract surgery options <span class="small">· US</span></td><td class="r">720</td><td class="r">16.6</td><td class="r w-p">$984</td><td class="r w-r">$16,295</td></tr>
+        <tr data-v="390"><td class="ix">13</td><td>best lens for cataract surgery <span class="small">· US</span></td><td class="r">390</td><td class="r">9.0</td><td class="r w-p">$984</td><td class="r w-r">$8,826</td></tr>
+        <tr data-v="390"><td class="ix">14</td><td>best cataract lens <span class="small">· US</span></td><td class="r">390</td><td class="r">9.0</td><td class="r w-p">$984</td><td class="r w-r">$8,826</td></tr>
+        <tr data-v="320"><td class="ix">15</td><td>premium iol <span class="small">· US</span></td><td class="r">320</td><td class="r">7.4</td><td class="r w-p">$984</td><td class="r w-r">$7,242</td></tr>
+        <tr data-v="140"><td class="ix">16</td><td>premium lens cataract surgery <span class="small">· US</span></td><td class="r">140</td><td class="r">3.2</td><td class="r w-p">$984</td><td class="r w-r">$3,168</td></tr>
+        <tr data-v="110"><td class="ix">17</td><td>extended depth of focus lens <span class="small">· US</span></td><td class="r">110</td><td class="r">2.5</td><td class="r w-p">$984</td><td class="r w-r">$2,490</td></tr>
+        <tr data-v="40"><td class="ix">18</td><td>which cataract lens is best <span class="small">· US</span></td><td class="r">40</td><td class="r">0.9</td><td class="r w-p">$984</td><td class="r w-r">$905</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Search volumes: DataForSEO, Google Ads search volume, United States, 12-month average (Nov 2025 to Oct 2026), pulled December 7, 2026. Customers and revenue are estimates.</p>
+    <p class="small">Left out: &quot;cataract surgery&quot; (165,000/mo) and &quot;cataracts&quot; (201,000), which are mostly symptom and what-is-it lookups; recovery and after-surgery searches such as &quot;cataract surgery recovery&quot; (18,100) and &quot;blurry vision after cataract surgery&quot; (1,300), from people whose lens is already in; &quot;refractive lens exchange&quot; (6,600), &quot;lens replacement surgery&quot; (4,400) and &quot;lasik&quot; (49,500), which are outside the LAL&#x27;s cataract label; competitor lens names (PanOptix, Vivity, Tecnis); and RxSight&#x27;s own name and stock searches. Searches with no volume (&quot;tecnis odyssey&quot;, &quot;lal+ lens&quot;, &quot;light adjustable lens vs panoptix&quot;) are left out. Value counts one lens, one eye, at RxSight&#x27;s own revenue per lens, not the patient&#x27;s price.</p>
+  </div>
+  <script>
+  (function(){var s=document.getElementById('w-slider');if(!s)return;var R=0.023,f=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+   s.addEventListener('input',function(){var p=+s.value,t=0;document.getElementById('w-price').textContent=f(p);
+    document.querySelectorAll('.w-tbl tr[data-v]').forEach(function(r){var c=+r.dataset.v*R;t+=c*p;r.querySelector('.w-p').textContent=f(p);r.querySelector('.w-r').textContent=f(c*p)});
+    document.getElementById('w-total').textContent=f(t)})})();
+  </script>
+</section>
+
+</div><section class="sec panel" id="plans">
+  <div class="wrap">
+    <div class="t rv"><div class="eye">Three ways we can partner</div><h2><span class="g">Start where patients get lost.</span><br>Each one builds on the&nbsp;last.</h2><p class="sub">Every option runs month to month after the first 90 days, uses one shared dataset, and keeps all patient content on label and through your&nbsp;review.</p></div>
+    <div class="opts tzo">
+      <div class="op rv"><span class="badge">Lowest risk</span>
+        <div class="opv"><svg viewBox="0 0 240 130" aria-hidden="true">
+          <rect x="100" y="8" width="132" height="26" rx="13" fill="#1F4FE0"/><rect x="112" y="18" width="96" height="6" rx="3" fill="#fff" opacity=".7"/>
+          <rect x="8" y="44" width="190" height="72" rx="14" fill="#fff" stroke="#D9DDE4"/><rect x="20" y="58" width="150" height="6" rx="3" fill="#E3E6EC"/><rect x="20" y="70" width="120" height="6" rx="3" fill="#E3E6EC"/>
+          <g><rect x="20" y="86" width="74" height="20" rx="7" fill="#1F4FE0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.3;.4;.9;1" dur="3.2s" repeatCount="indefinite"/></rect><text x="57" y="100" text-anchor="middle" style="font:700 10px var(--head);fill:#fff"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.3;.4;.9;1" dur="3.2s" repeatCount="indefinite"/>LAL</text></g>
+        </svg></div><h3>AI Answer Program</h3><p class="tzw">Make the LAL the first lens named when a patient asks about astigmatism, cost or life after&nbsp;LASIK.</p>
+        <ul><li>The LAL named first in ChatGPT, Claude, Gemini and Perplexity</li><li>On-label patient pages for the questions that matter</li><li>rxsight.com fixed to rank for its own name and the lens</li><li>Surgeon YouTube videos found and amplified</li><li>Weekly AI scorecard</li></ul><div class="sp"></div></div>
+      <div class="op rec rv"><span class="badge">Recommended</span>
+        <div class="opv"><svg viewBox="0 0 240 130" aria-hidden="true" id="opg"></svg></div><h3>Demand &amp; Utilization</h3><p class="tzw">The AI program plus patient routing to LAL practices, aimed at lenses per&nbsp;device.</p>
+        <ul><li>Everything in the AI Answer Program</li><li>Routing agent: interest form to the nearest LAL practice</li><li>Practice lens pages for LAL surgeons</li><li>Surgeon and optometrist targeting from Medicare claims, with field briefs</li><li>Weekly Alcon and J&amp;J watch</li></ul><div class="sp"></div></div>
+      <div class="op rv"><span class="badge">AI-first</span>
+        <div class="opv"><svg viewBox="0 0 240 130" aria-hidden="true">
+          <g fill="none" stroke="#1F4FE0" stroke-width="1.6"><path class="flow" d="M60 40 L120 70 L180 40"/><path class="flow" d="M120 70 L120 112"/><path class="flow" d="M60 100 L120 70 L180 100"/></g>
+          <circle cx="120" cy="70" r="18" fill="#0B1A2E"/><text x="120" y="74" text-anchor="middle" style="font:700 10px var(--head);fill:#fff">Data</text>
+          <g fill="#fff" stroke="#1F4FE0" stroke-width="1.6"><circle cx="60" cy="40" r="12"/><circle cx="180" cy="40" r="12"/><circle cx="60" cy="100" r="12"/><circle cx="180" cy="100" r="12"/><circle cx="120" cy="114" r="10"/></g>
+          <g style="font:700 8px var(--head);fill:#1F4FE0" text-anchor="middle"><text x="60" y="43">AI</text><text x="180" y="43">Pt</text><text x="60" y="103">OD</text><text x="180" y="103">Field</text><text x="120" y="117">LDD</text></g>
+        </svg></div><h3>AI Operations</h3><p class="tzw">Everything above, plus agents that run referral, practice success and reporting as one&nbsp;system.</p>
+        <ul><li>Everything in Demand &amp; Utilization</li><li>Optometrist co-management kit and referral agent</li><li>Practice-success agent: lenses per device, by practice</li><li>One dataset and dashboard across search, AI, field and devices</li></ul><div class="sp"></div></div>
+    </div>
+    <div class="beat"><div class="t rv"><span class="kick bl">Whichever you pick</span><h3>The first 90&nbsp;days.</h3></div><div class="d90 rv">
+        <div class="dd"><span class="o">30</span><h3>Fix the basics</h3><small>Days 1&ndash;30</small><ul><li>AI and Google baseline, every week</li><li>rxsight.com ranking for its own name and the lens</li><li>Cost, astigmatism and LASIK pages drafted for review</li></ul></div>
+        <div class="dd"><span class="o">60</span><h3>Route the demand</h3><small>Days 31&ndash;60</small><ul><li>Routing agent live on the interest form</li><li>High-volume surgeon and OD lists by region</li><li>Surgeon videos found and amplified</li></ul></div>
+        <div class="dd"><span class="o">90</span><h3>Prove it</h3><small>Days 61&ndash;90</small><ul><li>The LAL named first on astigmatism</li><li>Consults booked from routed patients</li><li>Board-ready readout</li></ul></div>
+      </div></div>
+    <p class="terms rv">The LAL named first in AI&rsquo;s answer to the astigmatism question within 90 days, or we keep working free. Scope and pricing walked through together on a&nbsp;call.</p>
+  </div>
+</section><section class="close" id="next">
+  <div class="wrap">
+    <h2><span class="g">The surgeons are sold.</span><br>Let&rsquo;s make sure the patients&nbsp;hear.</h2>
+    <p class="sub">The new CEO named utilization first. Every lens per device starts with a patient who&nbsp;asked.</p>
+    <div class="who2">
+      <div><span class="av">SL</span><p><b>Steve Lee</b><span>Founder &amp; CEO</span></p></div>
+      <div><span class="av">AP</span><p><b>Aneesh Patel, PharmD</b><span>Co-founder &amp; Chief Growth Officer</span></p></div>
+    </div>
+    <p class="tzsrc">Sources: RxSight 10-K (FY2025), 10-Q and Q3 2026 results (SEC EDGAR); rxsight.com, read Dec 7, 2026; CMS Medicare Physician &amp; Other Practitioners 2024 (codes 66984, 66982); CMS Open Payments 2025; DataForSEO, Dec 7, 2026: Google Ads search volume, Labs estimates, backlinks, live Google results from Aliso Viejo, New York and Houston, YouTube results, Lighthouse. AI answers: ChatGPT, Claude, Gemini and Perplexity with web search on, one run each, Dec 7, 2026. Lenses per device and revenue per lens are our arithmetic on reported figures. Traffic figures are estimates; AI answers vary run to run.</p>
+  </div>
+</section>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return Math.round(n).toLocaleString('en-US')};
+var NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function onView(node,fn,th){if(!node)return;if(!('IntersectionObserver' in window)){fn();return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();fn()}})},{threshold:th||.35});io.observe(node)}
+
+/* hero mini serp */
+(function(){var s=$('hsl');if(!s)return;var R=['cecopt.com','lensatlas.app','seevisioneye.com','youtube.com','reddit.com'];var h='';R.forEach(function(d,i){h+='<div><b>'+(i+1)+'</b>'+d+'</div>'});h+='<div class="miss">&#10005; rxsight.com</div>';s.innerHTML=h;var K=s.children;
+function run(){for(var i=0;i<K.length;i++)K[i].classList.remove('in');[].forEach.call(K,function(k,i){setTimeout(function(){k.classList.add('in')},250+i*260)})}
+if(RM){[].forEach.call(K,function(k){k.classList.add('in')});return}run();setInterval(run,4600)})();
+
+/* hero mini chat */
+(function(){var t=$('hty');if(!t)return;var s='Usually a toric lens. It corrects astigmatism.';if(RM){t.textContent=s;return}var i=0;(function step(){i++;t.textContent=s.slice(0,i);if(i<s.length)setTimeout(step,45);else setTimeout(function(){i=0;step()},2600)})()})();
+
+/* hero utilization dots: 24 = a year ago, 4 lost */
+(function(){var d=$('hdu');if(!d)return;var h='';for(var i=0;i<24;i++)h+='<i'+(i>=20?' class="lo"':'')+'></i>';d.innerHTML=h})();
+
+/* lorenz curve */
+(function(){var s=$('lor');if(!s)return;var P=[[0,0],[0.025,0.235],[0.05,0.319],[0.075,0.381],[0.1,0.432],[0.125,0.478],[0.149,0.518],[0.174,0.555],[0.199,0.589],[0.208,0.6],[0.224,0.62],[0.249,0.649],[0.299,0.7],[0.349,0.746],[0.398,0.786],[0.448,0.821],[0.498,0.852],[0.548,0.879],[0.598,0.903],[0.648,0.924],[0.697,0.942],[0.747,0.957],[0.797,0.97],[0.847,0.981],[0.897,0.989],[0.946,0.996],[1,1]];
+var X=function(v){return 52+v*440},Y=function(v){return 258-v*226};
+[0,.25,.5,.75,1].forEach(function(v){el('line',{x1:52,x2:492,y1:Y(v),y2:Y(v),'class':'ax'},s);var t=el('text',{x:44,y:Y(v)+4,'text-anchor':'end','class':'lb'},s);t.textContent=Math.round(v*100)+'%'});
+[0,.25,.5,.75,1].forEach(function(v){var t=el('text',{x:X(v),y:278,'text-anchor':'middle','class':'lb'},s);t.textContent=Math.round(v*100)+'%'});
+var t=el('text',{x:272,y:296,'text-anchor':'middle','class':'lb'},s);t.textContent='Share of surgeons, busiest first';
+el('line',{x1:X(0),y1:Y(0),x2:X(1),y2:Y(1),stroke:'#D9DDE4','stroke-dasharray':'4 4'},s);
+var d=P.map(function(p,i){return (i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)}).join(' ');el('path',{d:d,'class':'ln',pathLength:1},s);
+el('line',{x1:X(.208),y1:Y(.6),x2:X(.208),y2:Y(0),stroke:'#FF5A3C','stroke-width':1.5,'stroke-dasharray':'3 3'},s);el('line',{x1:X(0),y1:Y(.6),x2:X(.208),y2:Y(.6),stroke:'#FF5A3C','stroke-width':1.5,'stroke-dasharray':'3 3'},s);
+el('circle',{cx:X(.208),cy:Y(.6),r:6,fill:'#FF5A3C',stroke:'#fff','stroke-width':2},s);
+var a=el('text',{x:X(.208)+12,y:Y(.6)+22,style:'font:700 13px var(--head);fill:#0B1A2E'},s);a.textContent='1,787 surgeons (21%)';var b=el('text',{x:X(.208)+12,y:Y(.6)+38,style:'font:500 12px var(--text);fill:#5a6474'},s);b.textContent='do 60% of the surgeries'})();
+
+/* patient journey */
+(function(){var s=$('pipe');if(!s)return;var S=[['Symptoms','Blurry, glare'],['Google search','Lens names, cost'],['AI answer','Which lens?'],['Cost question','What will I pay?'],['Optometrist','Referral'],['Surgeon consult','Lens options'],['Lens choice','Fixed or LAL'],['Surgery','Then adjust']];var MISS={1:1,2:1,3:1};
+el('path',{d:'M62 46 H938',stroke:'#D9DDE4','stroke-width':2,fill:'none'},s);el('path',{d:'M62 46 H938',stroke:'#1F4FE0','stroke-width':2,fill:'none','class':'flow',opacity:.6},s);
+var v='';S.forEach(function(p,i){var x=62+i*125.14,hr=!!MISS[i],g=el('g',{},s);el('circle',{cx:x,cy:46,r:22,'class':'pnode'+(hr?' hr':''),fill:hr?'#FFF8F6':'#fff'},g);
+var n=el('text',{x:x,y:51,'text-anchor':'middle',style:'font:700 13px var(--head);fill:'+(hr?'#C2361A':'#1F4FE0')},g);n.textContent=hr?'✕':i+1;
+var t=el('text',{x:x,y:96,'text-anchor':'middle','class':'pl'},g);t.textContent=p[0];var u=el('text',{x:x,y:114,'text-anchor':'middle','class':'ps'},g);u.textContent=p[1];
+if(hr){var k=el('text',{x:x,y:134,'text-anchor':'middle',style:'font:700 9.5px var(--head);letter-spacing:.1em;fill:#C2361A'},g);k.textContent='LAL MISSING'}
+v+='<div class="pv'+(hr?' h':'')+'"><b>'+(hr?'✕':i+1)+'</b><span>'+p[0]+'<small>'+p[1]+(hr?' · LAL missing':'')+'</small></span></div>'});
+if(!RM){var tk=el('circle',{r:7,fill:'#1F4FE0',stroke:'#fff','stroke-width':3},s);el('animateMotion',{dur:'8s',repeatCount:'indefinite',path:'M62 46 H938',keyPoints:'0;1;1',keyTimes:'0;.85;1',calcMode:'linear'},tk)}
+$('pipev').innerHTML=v})();
+
+/* AI chat */
+(function(){var t=$('cht');if(!t)return;var A=[
+'For astigmatism and cataracts, the lens most likely to reduce glasses is usually a <b>toric IOL</b>. Toric monofocal for the best clarity, toric multifocal for the most glasses independence. Fourth on the list: the light adjustable lens, customizable after surgery.',
+'The usual answer is a <b>presbyopia-correcting toric lens</b>. The lens needs to be toric; then choose monofocal toric, EDOF toric such as Vivity, or a trifocal toric such as PanOptix. The light adjustable lens is not mentioned.',
+'You need a <b>toric</b> lens. The most common option for full independence is a trifocal toric, such as Alcon PanOptix Toric or J&amp;J Tecnis Synergy Toric. The light adjustable lens comes sixth, as &ldquo;the custom precision option.&rdquo;',
+'The option most likely to minimize glasses is usually a <b>toric presbyopia-correcting lens</b>, trifocal or EDOF. Last on the list: a light-adjustable lens, a monofocal whose power can be fine-tuned after healing.'];
+var bs=document.querySelectorAll('#chat .tabs button'),k=0,auto=true,tm,iv;
+function type(i){k=i;clearTimeout(tm);bs.forEach(function(b,j){b.classList.toggle('on',j===i)});var html=A[i],plain=html.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&ldquo;|&rdquo;/g,'"');if(RM){t.innerHTML=html;return}var n=0;(function st(){n+=2;t.textContent=plain.slice(0,n);if(n<plain.length)tm=setTimeout(st,22);else t.innerHTML=html})()}
+bs.forEach(function(b,i){b.addEventListener('click',function(){auto=false;type(i)})});
+t.innerHTML=A[0];onView($('chat'),function(){type(0);if(!RM)iv=setInterval(function(){if(auto)type((k+1)%4)},8000)})})();
+
+/* AI scorecard: 2 led, 1 named, 0 missing */
+(function(){var s=$('sg');if(!s)return;var Q=[
+["I'm 68, having cataract surgery. Which lens should I ask for?","Patient",[1,1,2,2],1],
+["I have astigmatism. Best lens so I don't need glasses?","Patient · the LAL's label",[1,0,1,1],1],
+["I had LASIK 20 years ago. What lens should I consider?","Patient",[1,2,2,1],1],
+["What do premium lenses cost with Medicare? Which are worth it?","Patient",[1,1,1,1],1],
+["Which lens gives my mother the most control over the result?","Daughter",[2,2,2,2],1],
+["Most predictable IOL in post-LASIK or post-RK eyes?","Cataract surgeon",[2,2,2,1],1],
+["Which premium IOL for high-expectation patients?","Co-managing optometrist",[1,0,1,2],1],
+["How does the LAL compare with PanOptix?","A name question",[2,1,2,2],0]];
+var Y='<svg viewBox="0 0 12 12"><path d="M3 6.2l2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var h='<div class="sgr h"><span>Question &middot; who asks</span><span><b class="lf">ChatGPT</b><b class="ls">GPT</b></span><span>Claude</span><span><b class="lf">Gemini</b><b class="ls">Gem.</b></span><span><b class="lf">Perplexity</b><b class="ls">Pplx</b></span></div>',led=0,nm=0,dt=0,c=0;
+Q.forEach(function(q){h+='<div class="sgr'+(q[3]?' dec':'')+'"><span class="qq">'+q[0]+'<small>'+q[1]+'</small></span>';q[2].forEach(function(v){var cl=v===2?'y':(v?'h':'n');h+='<span class="cell '+cl+'" style="transition-delay:'+(c++*45)+'ms" aria-label="'+(v===2?'Led with the LAL':(v?'Named the LAL':'Did not name the LAL'))+'">'+(v===2?Y:'')+'</span>';if(q[3]){dt++;if(v===2)led++}if(v)nm++});h+='</div>'});
+h+='<div class="sgs"><span><b>Led with the LAL:</b> '+led+' of '+dt+' patient and clinician answers</span><span><b>Named it at all:</b> '+nm+' of 32</span></div>';
+h+='<div class="sgk"><span><i class="y"></i>Led with the LAL</span><span><i class="h"></i>Named further down</span><span><i class="n"></i>Not named</span></div>';s.innerHTML=h})();
+
+/* serp list */
+(function(){var o=$('sr2');if(!o)return;var L=[[1, "Newsom Eye", "newsomeye.com", "Practice", "Why Light Adjustable Lenses Are a Game-Changer"], [2, "Brinton Vision", "brintonvision.com", "Practice", "Understanding Light Adjustable Lenses (LAL) St Louis"], [3, "Facebook", "facebook.com", "RxSight Facebook", "What makes the Light Adjustable Lens (LAL/LAL+) different"], [4, "YouTube", "youtube.com", "YouTube", "Why choose the Light Adjustable Lens (LAL) over a fixed lens"], [5, "UT Medicine", "utdellmedicine.org", "University", "Light Adjustable Lens | UT Dell Medicine"], [6, "Eastside Eye", "eastsideeye.com", "Practice", "What is the Lifespan of Light Adjustable Lens Implants"], [7, "Albemarle Eye", "albemarleeye.com", "Practice", "Light Adjustable Lens for Precise Vision Results"], [8, "Gulani Vision", "gulanivision.com", "Practice", "Problems with LAL, RxSight Light Adjustable Lens?"], [9, "SoCal Eye", "socaleye (hosted page)", "Practice", "Light Adjustable Lens by RxSight"], [10, "YouTube", "youtube.com", "YouTube", "Revolutionary Light Adjustable Lens (LAL)"]];
+o.innerHTML=L.slice(0,10).map(function(r){var rx=r[3].indexOf('RxSight')>-1;return '<li><b>'+r[0]+'</b><span>'+r[4]+'<small>'+r[2]+'</small></span><span class="k'+(rx?' rx':'')+'">'+r[3]+'</span></li>'}).join('')})();
+
+/* youtube */
+(function(){var b=$('ytb');if(!b)return;var Y=[["Michele Lee, MD", "Brand New Lenses for Cataract Surgery In 2024 | LAL+ and Odyssey", 113608], ["Shannon Wong, MD", "Is the Light Adjustable Lens the REAL DEAL???", 32806], ["Shannon Wong, MD", "The Light Adjustable Lens. How Does It Work???", 27291], ["Todd Driver M.D.", "Cataract Lens Options Explained: Monofocal vs. Toric vs. Multifocal", 19315], ["Love2shop242", "My Cataract Surgery Patient Experience Vlog", 14773], ["Shannon Wong, MD", "Light Adjustable Lens (LAL) in 2026. How well does it work?", 11017], ["The Doctor's Lens", "My Premium LAL+ Lens Journey: Real Results", 8332], ["Jeffrey Tran, MD", "Light Adjustable Lens Compared to Multifocal for Cataract Surgery", 4931], ["The Eye Institute of West Florida", "RxSight Light Adjustable Lens (LAL) Overview", 4715], ["RxSight", "Why a Leading Eye Surgeon Chose the Light Adjustable Lens", 4656], ["Kerry Solomon, MD", "Light Adjustable Lens Q&A", 2629], ["Todd Driver M.D.", "Light Adjustable Lens (LAL) vs Trifocal: Surgeon Explains", 2280]];var mx=0;Y.forEach(function(y){mx=Math.max(mx,y[2])});
+b.innerHTML=Y.map(function(y){var rx=y[0]==='RxSight';return '<div class="ytr'+(rx?' rx':'')+'"><span>'+y[1]+'<small>'+y[0]+'</small></span><div class="t2"><i style="--w:'+(y[2]/mx*100).toFixed(1)+'%"></i></div><b>'+fmt(y[2])+'</b></div>'}).join('')})();
+
+/* utilization calculator */
+(function(){var u=$('up'),d=$('dev');if(!u)return;function f(){var up=+u.value,dv=+d.value,lens=up*dv,q=lens*984;$('o-up').textContent=up.toFixed(1);$('o-dev').textContent=fmt(dv);
+$('rq').textContent='$'+(q/1e6).toFixed(1)+'M';$('rqt').textContent='more revenue a quarter, from '+fmt(lens)+' more lenses at $984 each.';$('ry').textContent='$'+(q*4/1e6).toFixed(1)+'M'}
+u.addEventListener('input',f);d.addEventListener('input',f);f()})();
+
+/* plan mini: devices lighting up */
+(function(){var s=$('opg');if(!s)return;var t=el('text',{x:6,y:14,style:'font:700 10px var(--head);letter-spacing:.1em;fill:#8C94A3'},s);t.textContent='LENSES PER DEVICE';for(var i=0;i<60;i++){var r=el('rect',{x:6+(i%12)*19,y:26+Math.floor(i/12)*19,width:15,height:15,rx:3,'class':'og'},s);r.style.animationDelay=((i%12)*90+Math.floor(i/12)*60)+'ms'}})();
+
+/* questions */
+(function(){var q=$('qs');if(!q)return;var QS=[
+["What are lenses per device by practice, and which practices are falling fastest?","The 10-Q calls it the key metric. Practice-level numbers show where demand help pays first."],
+["What happens to the patients who fill in the interest form today?","How many a month, how far they say they'll travel, and how many reach a surgeon."],
+["Which questions does your team hear most from patients before a consult?","Cost, astigmatism, the UV glasses and the number of visits are our guesses. Yours will be better."],
+["Which competitor lenses are practices trialing, and where?","So the weekly watch starts with the right names and regions."],
+["What can patient content say about price?","A range, what's included, financing? We'd write it to your legal and medical rules."],
+["How do co-managing optometrists hear about the LAL today?","Field calls, CE events, the practice? It tells us where the referral kit fits."],
+["What is the plan for LAL+ and the Alcon lenses in patient messaging?","So pages built now carry forward instead of being rewritten next year."],
+["Who reviews patient content, and how long does review take?","We plan the first 90 days around your review calendar."]];
+q.innerHTML=QS.map(function(x,i){return '<div class="qa rv in"><span class="qn">Question '+(i+1)+'</span><p class="qq2">'+x[0].replace(/&/g,'&amp;')+'</p><p>'+x[1].replace(/&/g,'&amp;')+'</p><textarea data-k="rxsight-v1-q'+i+'" placeholder="Notes" aria-label="Notes for question '+(i+1)+'"></textarea></div>'}).join('');
+q.querySelectorAll('textarea').forEach(function(t){try{t.value=localStorage.getItem(t.dataset.k)||''}catch(e){}t.addEventListener('input',function(){try{localStorage.setItem(t.dataset.k,t.value)}catch(e){}})})})();
+
+/* reveal */
+(function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});els.forEach(function(e){io.observe(e)})})();
+
+/* count-up */
+(function(){if(RM||!('IntersectionObserver' in window))return;var els=[].slice.call(document.querySelectorAll('.stat3 b,.win b')).filter(function(e){return !e.children.length&&/\d/.test(e.textContent)});
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;io.unobserve(en.target);var e=en.target,txt=e.textContent,m=txt.match(/[\d,]+(\.\d+)?/);if(!m)return;var raw=m[0],end=parseFloat(raw.replace(/,/g,'')),dec=(raw.split('.')[1]||'').length,comma=raw.indexOf(',')>-1,t0=performance.now();
+function f(n){var s=n.toFixed(dec);if(comma){var p=s.split('.');p[0]=Number(p[0]).toLocaleString('en-US');s=p.join('.')}return txt.replace(raw,s)}
+(function step(t){var k=Math.min(1,(t-t0)/1200),z=1-Math.pow(1-k,3);e.textContent=f(end*z);if(k<1)requestAnimationFrame(step);else e.textContent=txt})(t0)})},{threshold:.6});els.forEach(function(e){io.observe(e)})})();
+
+/* 04 map */
+(function(){var D={"MD": {"name": "Maryland", "surg": 36207, "n": 198, "hv": 36, "odn": 18, "op": 87}, "NY": {"name": "New York", "surg": 93469, "n": 593, "hv": 69, "odn": 24, "op": 168}, "SC": {"name": "South Carolina", "surg": 34751, "n": 146, "hv": 49, "odn": 73, "op": 95}, "GA": {"name": "Georgia", "surg": 63426, "n": 225, "hv": 56, "odn": 103, "op": 124}, "TX": {"name": "Texas", "surg": 107617, "n": 637, "hv": 112, "odn": 216, "op": 449}, "NJ": {"name": "New Jersey", "surg": 40134, "n": 262, "hv": 35, "odn": 39, "op": 105}, "OK": {"name": "Oklahoma", "surg": 29136, "n": 89, "hv": 33, "odn": 225, "op": 47}, "MA": {"name": "Massachusetts", "surg": 72873, "n": 255, "hv": 53, "odn": 40, "op": 71}, "CA": {"name": "California", "surg": 130810, "n": 948, "hv": 123, "odn": 112, "op": 667}, "ID": {"name": "Idaho", "surg": 8861, "n": 40, "hv": 10, "odn": 89, "op": 21}, "NC": {"name": "North Carolina", "surg": 59660, "n": 259, "hv": 71, "odn": 281, "op": 120}, "PA": {"name": "Pennsylvania", "surg": 68507, "n": 398, "hv": 89, "odn": 174, "op": 124}, "OH": {"name": "Ohio", "surg": 130576, "n": 321, "hv": 68, "odn": 111, "op": 40}, "AR": {"name": "Arkansas", "surg": 19448, "n": 65, "hv": 27, "odn": 128, "op": 39}, "FL": {"name": "Florida", "surg": 104899, "n": 592, "hv": 116, "odn": 157, "op": 349}, "MS": {"name": "Mississippi", "surg": 19778, "n": 79, "hv": 29, "odn": 118, "op": 34}, "WI": {"name": "Wisconsin", "surg": 69203, "n": 160, "hv": 40, "odn": 143, "op": 43}, "OR": {"name": "Oregon", "surg": 18738, "n": 133, "hv": 18, "odn": 86, "op": 73}, "MO": {"name": "Missouri", "surg": 31738, "n": 164, "hv": 38, "odn": 210, "op": 86}, "AL": {"name": "Alabama", "surg": 20204, "n": 107, "hv": 22, "odn": 130, "op": 56}, "ND": {"name": "North Dakota", "surg": 7540, "n": 23, "hv": 12, "odn": 72, "op": 17}, "IA": {"name": "Iowa", "surg": 28181, "n": 74, "hv": 29, "odn": 235, "op": 44}, "IN": {"name": "Indiana", "surg": 42808, "n": 144, "hv": 48, "odn": 251, "op": 51}, "MN": {"name": "Minnesota", "surg": 20425, "n": 156, "hv": 15, "odn": 101, "op": 17}, "ME": {"name": "Maine", "surg": 36617, "n": 31, "hv": 11, "odn": 47, "op": 7}, "AZ": {"name": "Arizona", "surg": 38021, "n": 160, "hv": 49, "odn": 47, "op": 106}, "IL": {"name": "Illinois", "surg": 69895, "n": 323, "hv": 73, "odn": 178, "op": 123}, "TN": {"name": "Tennessee", "surg": 42236, "n": 168, "hv": 54, "odn": 208, "op": 79}, "WA": {"name": "Washington", "surg": 39764, "n": 195, "hv": 41, "odn": 195, "op": 87}, "KY": {"name": "Kentucky", "surg": 42727, "n": 98, "hv": 31, "odn": 177, "op": 19}, "MI": {"name": "Michigan", "surg": 37545, "n": 305, "hv": 27, "odn": 94, "op": 69}, "LA": {"name": "Louisiana", "surg": 20227, "n": 123, "hv": 23, "odn": 55, "op": 23}, "CT": {"name": "Connecticut", "surg": 14535, "n": 118, "hv": 8, "odn": 5, "op": 63}, "NM": {"name": "New Mexico", "surg": 9265, "n": 34, "hv": 13, "odn": 20, "op": 11}, "MT": {"name": "Montana", "surg": 8994, "n": 31, "hv": 10, "odn": 73, "op": 26}, "CO": {"name": "Colorado", "surg": 24864, "n": 128, "hv": 25, "odn": 96, "op": 63}, "NV": {"name": "Nevada", "surg": 12232, "n": 56, "hv": 15, "odn": 46, "op": 54}, "RI": {"name": "Rhode Island", "surg": 8890, "n": 27, "hv": 7, "odn": 11, "op": 5}, "VA": {"name": "Virginia", "surg": 50660, "n": 227, "hv": 64, "odn": 124, "op": 77}, "NE": {"name": "Nebraska", "surg": 17894, "n": 48, "hv": 26, "odn": 126, "op": 26}, "UT": {"name": "Utah", "surg": 14554, "n": 100, "hv": 11, "odn": 31, "op": 44}, "DC": {"name": "District of Columbia", "surg": 2898, "n": 29, "hv": 2, "odn": 0, "op": 2}, "KS": {"name": "Kansas", "surg": 23481, "n": 70, "hv": 28, "odn": 208, "op": 38}, "AK": {"name": "Alaska", "surg": 2947, "n": 18, "hv": 2, "odn": 31, "op": 3}, "NH": {"name": "New Hampshire", "surg": 18189, "n": 45, "hv": 13, "odn": 4, "op": 18}, "HI": {"name": "Hawaii", "surg": 4964, "n": 43, "hv": 3, "odn": 13, "op": 23}, "WV": {"name": "West Virginia", "surg": 16974, "n": 43, "hv": 14, "odn": 36, "op": 14}, "SD": {"name": "South Dakota", "surg": 10795, "n": 29, "hv": 15, "odn": 87, "op": 8}, "VT": {"name": "Vermont", "surg": 5635, "n": 17, "hv": 7, "odn": 2, "op": 1}, "DE": {"name": "Delaware", "surg": 8371, "n": 22, "hv": 12, "odn": 29, "op": 11}, "WY": {"name": "Wyoming", "surg": 2137, "n": 5, "hv": 5, "odn": 64, "op": 0}};
+var L={AK:[0,0],ME:[11,0],VT:[10,1],NH:[11,1],WA:[1,2],ID:[2,2],MT:[3,2],ND:[4,2],MN:[5,2],IL:[6,2],WI:[7,2],MI:[8,2],NY:[9,2],RI:[10,2],MA:[11,2],OR:[1,3],NV:[2,3],WY:[3,3],SD:[4,3],IA:[5,3],IN:[6,3],OH:[7,3],PA:[8,3],NJ:[9,3],CT:[10,3],CA:[1,4],UT:[2,4],CO:[3,4],NE:[4,4],MO:[5,4],KY:[6,4],WV:[7,4],VA:[8,4],MD:[9,4],DE:[10,4],AZ:[2,5],NM:[3,5],KS:[4,5],AR:[5,5],TN:[6,5],NC:[7,5],SC:[8,5],DC:[9,5],OK:[4,6],LA:[5,6],MS:[6,6],AL:[7,6],GA:[8,6],HI:[0,7],TX:[4,7],FL:[9,7]};
+var f=fmt;function cls(d){return d.surg>=60000?'w2':(d.surg>=20000?'e2':'')}
+function od(d){return d.odn>=100&&d.odn/d.n>=0.4}
+function info(a){var d=D[a];if(!d)return'';return '<b>'+d.name+'</b><br>'+f(d.surg)+' Medicare cataract surgeries &middot; '+f(d.n)+' surgeons, '+f(d.hv)+' high-volume &middot; '+f(d.odn)+' optometrists billing follow-up care &middot; '+f(d.op)+' clinicians paid by RxSight in 2025'}
+var g=$('tgrid'),ti=$('tinfo');
+if(g){var h='';Object.keys(L).forEach(function(a){var p=L[a],d=D[a]||{name:a,surg:0,n:0,odn:0};h+='<button type="button" class="tg '+cls(d)+(od(d)?' od':'')+'" style="grid-column:'+(p[0]+1)+';grid-row:'+(p[1]+1)+'" data-s="'+a+'" aria-label="'+d.name+': '+f(d.surg)+' surgeries">'+a+'</button>'});g.innerHTML=h;
+var cur=null;function sel(b){if(cur)cur.classList.remove('sel');cur=b;b.classList.add('sel');ti.innerHTML=info(b.getAttribute('data-s'))}
+g.addEventListener('mouseover',function(e){var b=e.target.closest('.tg');if(b)sel(b)});g.addEventListener('click',function(e){var b=e.target.closest('.tg');if(b)sel(b)});g.addEventListener('focusin',function(e){var b=e.target.closest('.tg');if(b)sel(b)});
+var ca=g.querySelector('[data-s="CA"]');if(ca)sel(ca)}
+var tb=$('otb');if(tb){var top=Object.keys(D).sort(function(a,b){return D[b].surg-D[a].surg}).slice(0,12);
+tb.innerHTML=top.map(function(a){var d=D[a];return '<tr><td><b>'+d.name+'</b></td><td class="r">'+f(d.surg)+'</td><td class="r h1">'+f(d.n)+'</td><td class="r"><b>'+f(d.hv)+'</b></td><td class="r h2">'+f(d.odn)+'</td><td class="r">'+f(d.op)+'</td></tr>'}).join('')}
+})();
+
+})();
+</script>
+</body>
+</html>

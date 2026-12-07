@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>RxSight · Full analysis · Local AI Registry</title>
+<meta name="description" content="The only adjustable lens for cataract surgery is losing patients to defaults: the search, the AI answer and the fixed-lens habit. A visual growth proposal from Local AI Registry.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Cormorant:ital,wght@1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--card:#fff;--good:#1E8F5A;--paper:#F4F1EA;--paper2:#ECE6D6;--sand:#E4DCCB;--ink:#0B1A2E;--body:#46526A;--mute:#5a6474;--soft:#8C94A3;--blue:#1F4FE0;--blue2:#163BAF;--blueL:#7C97EE;--blueT:#E7EDFC;--coral:#FF5A3C;--coralD:#C2361A;--coralT:#FFE9E4;--green:#2F9E6E;--greenT:#E6F4EE;--gray:#D9DDE4;--line:rgba(11,26,46,.1);--shadow:0 1px 1px rgba(11,26,46,.04),0 8px 28px rgba(11,26,46,.10);--head:"Bricolage Grotesque",system-ui,sans-serif;--text:"Hanken Grotesk",system-ui,sans-serif;--disp:"Cormorant",Georgia,serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--mute);font:17px/1.5 var(--text);overflow-x:clip}
+h1,h2,h3,p{margin:0}
+a{color:var(--blue)}
+h1,h2{font-family:var(--text);font-weight:400;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(40px,6vw,66px);line-height:1.06}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.14}
+h3{font:700 19px/1.25 var(--head);color:var(--ink);letter-spacing:-.01em}
+.g{color:var(--soft)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.t{text-align:center;max-width:780px;margin:0 auto}
+.sub{font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:var(--mute);max-width:34em;margin:18px auto 0;text-wrap:pretty}
+.eye{display:inline-flex;align-items:center;gap:10px;font:700 12px/1.2 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+.eye::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,90,60,.16)}
+.sec{padding:clamp(72px,9vw,124px) 0}
+.rule{border-top:1px solid var(--line)}
+.panel{background:var(--paper);border-radius:28px;margin:0 clamp(8px,1.5vw,20px)}
+.note{font-size:13px;color:var(--soft);text-align:center;margin:16px auto 0;max-width:46em;line-height:1.5}
+.c{color:var(--coral)}.b{color:var(--blue)}
+.num{font-family:var(--head);font-weight:700;letter-spacing:-.02em}
+
+
+.bar{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:9px 12px}
+.bar b{font:700 10px/1 var(--head);letter-spacing:.14em;background:var(--blue);border-radius:6px;padding:4px 7px;margin-right:8px;vertical-align:1px}
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:14px 20px}
+.logo{display:flex;align-items:center;gap:8px;font:700 17px/1 var(--head);color:var(--ink);letter-spacing:-.01em;text-decoration:none}
+.logo svg{width:22px;height:22px}
+.navr{font-size:13.5px;color:var(--soft)}
+.navr a{color:var(--blue);text-decoration:none;font-weight:600}
+.prep{display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:16px 28px 14px;border:1px solid var(--line);border-top:3px solid var(--coral);border-radius:14px;background:#fff;box-shadow:var(--shadow)}.prk{font:700 11px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--coral)}.prn{font:700 clamp(22px,2.6vw,30px)/1.1 var(--disp);color:var(--ink);letter-spacing:-.01em}.prs{font-size:13.5px;color:var(--mute)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-size:13.5px;color:var(--ink);background:#fff}
+.pill i{width:20px;height:20px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.pill i svg{width:11px;height:11px}
+
+
+.d3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1000px;margin:48px auto 0}
+.dc{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px 18px 20px;display:flex;flex-direction:column;text-align:left}
+.dck{display:flex;align-items:center;justify-content:space-between;font:700 11px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.dck em{font-style:normal;color:var(--coralD);background:var(--coralT);border-radius:7px;padding:5px 7px;letter-spacing:.06em}
+.dcv{height:150px;margin:14px 0 12px;border-radius:14px;background:var(--paper);display:grid;place-items:center;overflow:hidden;position:relative}
+.dcv svg{width:100%;height:100%;display:block}
+.dc b.big{font:700 clamp(34px,4vw,42px)/1 var(--head);letter-spacing:-.03em;color:var(--coral)}
+.dc p{font-size:15px;line-height:1.45;margin-top:8px;color:var(--mute)}
+.dc p strong{color:var(--ink);font-weight:600}
+.hlab{font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;fill:var(--ink)}
+.hgrid rect{transition:fill .35s ease}
+.minichat{width:86%;font-size:12.5px;line-height:1.35}
+.minichat .q{margin-left:auto;width:max-content;max-width:92%;background:var(--blue);color:#fff;border-radius:12px 12px 3px 12px;padding:7px 10px}
+.minichat .a{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:12px 12px 12px 3px;padding:7px 10px;color:var(--ink);min-height:44px}
+.minichat .x{margin-top:8px;display:inline-flex;gap:6px;align-items:center;font:700 10.5px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--coralD);background:var(--coralT);border-radius:7px;padding:5px 7px}
+.cur{display:inline-block;width:2px;height:1em;background:var(--blue);vertical-align:-2px;margin-left:1px;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+.dots90{display:grid;grid-template-columns:repeat(15,8px);gap:5px}
+.dots90 i{width:8px;height:8px;border-radius:50%;background:#C5CBD5}
+.dots90 i.on{background:var(--coral);animation:pz 1.8s ease-in-out infinite;box-shadow:0 0 0 0 rgba(255,90,60,.5)}
+@keyframes pz{50%{box-shadow:0 0 0 6px rgba(255,90,60,0)}}
+.win{max-width:1000px;margin:16px auto 0;display:flex;gap:14px;align-items:center;background:var(--greenT);border-radius:18px;padding:16px 20px;text-align:left}
+.win .seal{flex:none;width:42px;height:42px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.win p{font-size:16px;line-height:1.45;color:var(--ink)}
+.win b{font:700 22px/1 var(--head);color:var(--green);margin-right:4px}
+.map{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:34px auto 0;max-width:900px}
+.map a{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#fff;min-height:40px}
+.map a span{font:700 11px/1 var(--head);color:var(--blue)}
+.map a:hover{border-color:rgba(31,79,224,.4)}
+
+
+.mock{background:#fff;border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden;text-align:left}
+.mhead{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font:600 12.5px/1 var(--text);color:var(--mute)}
+.mhead .dots{display:flex;gap:5px;margin-right:6px}.mhead .dots i{width:9px;height:9px;border-radius:50%;background:#E3E6EC}
+.mhead .tag{margin-left:auto;white-space:nowrap;font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.fig{max-width:820px;margin:44px auto 0}
+.tr{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr) auto;gap:16px;align-items:center;padding:14px 20px;border-top:1px solid var(--line)}
+.tr:first-child{border-top:0}
+.tr.h{font:700 11px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding-top:12px;padding-bottom:12px;background:#FAFAF8}
+.tr .y{font-size:15px;color:var(--mute);line-height:1.4}
+.tr .y i{font:italic 500 19px/1.2 var(--disp);color:var(--ink)}
+.tr .r{font-size:15px;color:var(--ink);line-height:1.4}
+.tr .r b{font:700 17px/1 var(--head);letter-spacing:-.01em}
+.st{font:700 11px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.st.ok{background:var(--greenT);color:var(--green)}
+.st.mid{background:#F1F2F5;color:var(--mute)}
+.st.bad{background:var(--coralT);color:var(--coralD)}
+.quote{font:italic 500 clamp(28px,3.8vw,40px)/1.15 var(--disp);color:var(--ink);text-align:center;margin:44px auto 0;max-width:17em;text-wrap:balance}
+.quote span{color:var(--blue)}
+
+
+.ch{text-align:center;max-width:800px;margin:0 auto}
+.chn{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;font:700 20px/1 var(--head);margin-bottom:18px;position:relative}
+.chn::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1.5px dashed rgba(11,26,46,.25);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chk{display:block;font:700 12px/1.2 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.beat{margin-top:clamp(64px,8vw,104px)}
+.beat .t h3{font:400 clamp(24px,2.8vw,32px)/1.2 var(--text);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.beat .t p{font-size:16.5px;line-height:1.6;max-width:36em;margin:12px auto 0;text-wrap:pretty}
+.kick{display:inline-block;font:700 11px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--coralD);background:var(--coralT);border-radius:7px;padding:6px 8px;margin-bottom:14px}
+.kick.bl{color:var(--blue);background:var(--blueT)}.kick.gr{color:var(--green);background:var(--greenT)}
+
+
+.fg{max-width:860px;margin:36px auto 0}
+.fgb{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:16px 16px 0}
+.fgb button{font:600 13.5px/1 var(--text);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 14px;cursor:pointer;min-height:40px}
+.fgb button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fgb button.zv{border-color:rgba(255,90,60,.5)}
+.fgb button.zv.on{background:var(--coral);border-color:var(--coral)}
+.fgw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center;padding:20px}
+.fgg{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));gap:3px}
+.fgg i{aspect-ratio:1;border-radius:3px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--gray);transition:background .3s ease,box-shadow .3s ease}
+.fgg i.l{background:var(--blue);box-shadow:none}
+.fgg i.p{background:repeating-linear-gradient(135deg,var(--blueL) 0 2px,#fff 2px 4px);box-shadow:inset 0 0 0 1.5px var(--blueL)}
+.fgr b{display:block;font:700 clamp(46px,6vw,64px)/1 var(--head);letter-spacing:-.03em;color:var(--ink)}
+.fgr b small{font-size:.42em;color:var(--soft);letter-spacing:0;margin-left:4px}
+.fgr .nm{font:700 12px/1.2 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.fgr p{font-size:15.5px;line-height:1.5;color:var(--ink);margin-top:12px}
+.fgr .meta{font-size:14px;color:var(--mute);margin-top:8px}
+.lg{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mute);padding:0 20px 18px}
+.lg span{display:inline-flex;align-items:center;gap:7px}
+.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+
+.nug{max-width:860px;margin:44px auto 0;background:var(--ink);border-radius:22px;padding:28px 26px 24px;color:#C9D2E3;text-align:center}
+.nugk{font:700 12px/1.3 var(--head);letter-spacing:.14em;text-transform:uppercase;color:#FF8A73}
+.nugn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.nugn b{display:block;font:400 clamp(32px,5vw,46px)/1 var(--text);letter-spacing:-.03em;color:#fff}
+.nugn span{display:block;font-size:13.5px;margin-top:8px;color:#AEB8CB;line-height:1.4}
+.nugp{font-size:16.5px;line-height:1.55;color:#fff;margin:20px auto 0;max-width:620px}
+.nugs{font-size:12.5px;color:#8E9AB0;margin-top:10px}
+
+
+.stair{max-width:900px;margin:36px auto 0;padding:10px}
+.stair svg{display:block;width:100%;height:auto;overflow:visible}
+.stair .sl{font:700 13px/1 var(--head);fill:var(--ink)}
+.stair .ss{font:500 12.5px/1 var(--text);fill:var(--mute)}
+.stair .sk{font:700 10.5px/1 var(--head);letter-spacing:.12em;fill:var(--soft)}
+.steps3{display:none}
+
+
+.pa20{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;max-width:560px;margin:34px auto 0}
+.pa20 div{aspect-ratio:3/4;border-radius:8px;background:#fff;border:1px solid var(--line);position:relative;box-shadow:0 1px 2px rgba(11,26,46,.05)}
+.pa20 div::before{content:"";position:absolute;left:18%;right:18%;top:22%;height:2px;background:#E3E6EC;box-shadow:0 6px 0 #E3E6EC,0 12px 0 #E3E6EC,0 18px 0 #E3E6EC}
+.pa20 div i{position:absolute;right:-6px;bottom:-6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--green);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.pa20 div.n i{background:#B3B9C4}
+.pa20.go div i{transform:scale(1)}
+.pa20 svg{width:12px;height:12px}
+
+
+.casc{max-width:960px;margin:36px auto 0}
+.casc svg{display:block;width:100%;height:auto}
+.cl{font:700 14px/1 var(--head);fill:var(--ink)}
+.cs{font:500 12.5px/1 var(--text);fill:var(--mute)}
+.flow{stroke-dasharray:5 8;animation:fl 1s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-26}}
+.stat3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:820px;margin:30px auto 0;border-top:1px solid var(--line)}
+.stat3 div{padding:20px 12px 0;text-align:center}
+.stat3 b{display:block;font:700 clamp(32px,4.4vw,44px)/1 var(--head);color:var(--ink);letter-spacing:-.02em}
+.stat3 b.c{color:var(--coral)}
+.stat3 span{display:block;font-size:14px;margin-top:8px;line-height:1.4}
+.stat3 small{display:block;font-size:12px;color:var(--soft);margin-top:6px}
+.cascv{display:none}
+
+
+.lad{padding:8px 20px 18px}
+.lr{display:grid;grid-template-columns:150px minmax(0,1fr) 78px;gap:12px;align-items:center;padding:7px 0}
+.lr span{font-size:14.5px;color:var(--ink)}
+.lr em{font:700 14px/1 var(--head);font-style:normal;color:var(--ink);text-align:right}
+.lr .tk{height:14px;background:#F1F2F5;border-radius:0 4px 4px 0;position:relative}
+.lr .tk i{position:absolute;left:0;top:0;bottom:0;width:var(--w);min-width:2px;background:#AEB5C2;border-radius:0 4px 4px 0;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.in .lr .tk i{transform:none}
+.lr.zv .tk i{background:var(--blue)}
+.lr.zv span,.lr.zv em{color:var(--blue);font-weight:700}
+.lr.dp .tk i{background:var(--coral)}
+.lad .cap{font-size:13px;color:var(--soft);margin-top:10px}
+
+
+.mom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1000px;margin:36px auto 0}
+.mo{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px;text-align:left;display:flex;flex-direction:column}
+.mo .k{font:700 11px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.mo b.v{font:700 34px/1 var(--head);letter-spacing:-.02em;color:var(--ink);margin-top:10px}
+.mo p{font-size:14.5px;line-height:1.45;margin-top:6px}
+.mo svg{display:block;width:100%;height:auto;margin-top:auto;padding-top:14px;overflow:visible}
+.qb{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:auto;padding-top:14px}
+.qb div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}
+.qb i{display:block;width:100%;background:var(--blue);border-radius:4px 4px 0 0;height:var(--h);transform-origin:bottom;transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.in .qb i{transform:none}
+.qb div:nth-child(2) i{transition-delay:.1s}.qb div:nth-child(3) i{transition-delay:.2s}.qb div:nth-child(4) i{transition-delay:.3s}.qb div:nth-child(5) i{transition-delay:.4s}
+.qb small{font:700 10.5px/1 var(--head);color:var(--soft)}
+.qb em{font:700 11.5px/1 var(--head);font-style:normal;color:var(--ink)}
+.donut circle{transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)}
+
+
+.chat{max-width:720px;margin:36px auto 0}
+.tabs{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{font:600 13px/1 var(--text);border:0;background:transparent;color:var(--mute);border-radius:9px;padding:9px 12px;cursor:pointer;white-space:nowrap;min-height:36px}
+.tabs button.on{background:var(--blueT);color:var(--blue)}
+.cb{padding:20px}
+.ask{margin-left:auto;max-width:86%;width:max-content;background:var(--blue);color:#fff;border-radius:18px 18px 4px 18px;padding:11px 16px;font-size:15.5px;line-height:1.45}
+.ans{margin-top:16px;display:flex;gap:12px}
+.ans .sp{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blueT);display:grid;place-items:center}
+.ans p{font-size:15.5px;color:var(--body);line-height:1.6;min-height:100px}
+.ans p b{color:var(--ink)}
+.miss{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px dashed rgba(255,90,60,.55);background:#FFF8F6;border-radius:14px;padding:12px 14px;font-size:14.5px;color:var(--ink)}
+.miss b{font-weight:600}
+.cnote{font-size:12.5px;color:var(--soft);padding:0 20px 16px}
+
+
+.sg{max-width:820px;margin:30px auto 0}
+.sgr{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,58px);gap:6px;align-items:center;padding:10px 18px;border-top:1px solid var(--line)}
+.sgr:first-child{border-top:0}
+.sgr.h{font:700 10.5px/1.1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-align:center}
+.sgr.h span:first-child{text-align:left}
+.sgr .qq{font-size:14.5px;color:var(--ink);line-height:1.35}
+.sgr .qq small{display:block;color:var(--soft);font-size:12.5px;margin-top:2px}
+.sgr .cell{justify-self:center;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.in .sgr .cell{transform:none}
+.cell.y{background:var(--blue)}.cell.n{background:#fff;box-shadow:inset 0 0 0 1.5px #C5CBD5}
+.cell svg{width:13px;height:13px}
+.sgr.dec{background:#FFFAF8}
+.sgs{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 18px;background:var(--paper);font-size:14px;color:var(--ink)}
+
+
+.oe{max-width:900px;margin:36px auto 0}
+.oe svg{display:block;width:100%;height:auto;overflow:visible}
+.ol{font:700 13px/1 var(--head);fill:var(--ink)}
+.os{font:500 12px/1 var(--text);fill:var(--mute)}
+
+
+.spx{padding:12px 20px 18px}
+.sp2{display:grid;grid-template-columns:130px minmax(0,1fr) 56px;gap:12px;align-items:center;padding:6px 0}
+.sp2 span{font-size:14.5px;color:var(--ink)}
+.sp2 em{font:700 14px/1 var(--head);font-style:normal;color:var(--ink);text-align:right}
+.sp2 .tk{height:18px;position:relative}
+.sp2 .tk i{position:absolute;left:0;top:0;bottom:0;width:var(--w);background:#B3B9C4;border-radius:0 4px 4px 0;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.in .sp2 .tk i{transform:none}
+.sp2.hi .tk i{background:var(--blue)}
+.sp2.hi span,.sp2.hi em{color:var(--blue);font-weight:700}
+
+
+.bf{padding:16px 20px 20px}
+.bfr{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0}
+.bfr.h{font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);padding-bottom:4px}
+.bfr.h span:first-child{text-align:right}
+.bfr .lft,.bfr .rgt{height:26px;position:relative}
+.bfr .lft i,.bfr .rgt i{position:absolute;top:0;bottom:0;width:var(--w);transition:transform 1s cubic-bezier(.2,.8,.2,1);transform:scaleX(0)}
+.bfr .lft i{right:0;background:#B3B9C4;border-radius:4px 0 0 4px;transform-origin:right}
+.bfr .rgt i{left:0;background:var(--blue);border-radius:0 4px 4px 0;transform-origin:left}
+.in .bfr .lft i,.in .bfr .rgt i{transform:none}
+.bfr .lft em,.bfr .rgt em{position:absolute;top:50%;transform:translateY(-50%);font:700 12.5px/1 var(--head);font-style:normal;color:var(--ink);white-space:nowrap}
+.bfr .lft em{right:calc(var(--w) + 8px)}
+.bfr .rgt em{left:calc(var(--w) + 8px)}
+.bfr .mid{text-align:center;font:700 13px/1.15 var(--head);color:var(--ink)}
+.bfr .mid small{display:block;font:500 11px/1.2 var(--text);color:var(--soft)}
+.bfr.a .rgt i{background:var(--blue)}.bfr.b .rgt i{background:#4A72E8}.bfr.c .rgt i{background:var(--blueL)}.bfr.d .rgt i{background:#C5CBD5}
+
+
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:860px;margin:36px auto 0}
+.ba figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);text-align:left}
+.ba figcaption{font-size:15px;color:var(--mute);line-height:1.45;margin-top:12px}
+.ba figcaption b{display:block;font:700 12px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.bab figcaption b{color:var(--coralD)}.baa figcaption b{color:var(--blue)}
+.ba svg{display:block;width:100%;height:auto;border-radius:14px;background:var(--paper)}
+
+
+.cty{max-width:900px;margin:30px auto 0}
+.cty svg{display:block;width:100%;height:auto}
+.cty .cn{font:700 12.5px/1 var(--head);fill:var(--ink)}
+.cty .cv{font:500 11.5px/1 var(--text);fill:var(--mute)}
+.bub{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.in .bub{transform:none}
+
+
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1040px;margin:40px auto 0}
+.lane{background:var(--paper);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.lane>b{font:700 12px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);padding:4px 4px 0}
+.lane>b span{color:var(--soft);margin-left:6px;letter-spacing:.06em}
+.wc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.wc svg{width:44px;height:44px}
+.wc strong{display:block;font:700 22px/1 var(--head);color:var(--ink);letter-spacing:-.01em}
+.wc em{display:block;font-style:normal;font-weight:600;color:var(--ink);font-size:14.5px;margin-top:4px}
+.wc span{display:block;font-size:13.5px;line-height:1.4;margin-top:4px}
+
+
+.pipe{max-width:1000px;margin:36px auto 0}
+.pipe svg{display:block;width:100%;height:auto;overflow:visible}
+.pl{font:700 12.5px/1 var(--head);fill:var(--ink)}
+.ps{font:500 11px/1 var(--text);fill:var(--mute)}
+.pnode{fill:#fff;stroke:#C5CBD5;stroke-width:1.5}
+.pnode.hr{stroke:var(--coral);stroke-dasharray:3 3}
+.pipev{display:none}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;padding:22px;align-items:center}
+.sl2{margin-bottom:16px}
+.sl2 label{display:flex;justify-content:space-between;font-size:14.5px;color:var(--ink);font-weight:600}
+.sl2 output{font:700 15px/1 var(--head);color:var(--blue)}
+.sl2 small{display:block;font-size:12.5px;color:var(--soft);margin-top:4px}
+input[type=range]{width:100%;accent-color:var(--blue);height:28px;margin:6px 0 0}
+.hbars div{margin-bottom:14px}
+.hbars span{display:flex;justify-content:space-between;font-size:14px;color:var(--ink);margin-bottom:6px}
+.hbars span b{font:700 15px/1 var(--head)}
+.hbars i{display:block;height:22px;border-radius:0 6px 6px 0;background:#B3B9C4;transition:width .4s ease}
+.hbars .bt i{background:var(--blue)}
+.hbars .cap{position:relative;height:22px;background:#F1F2F5;border-radius:0 6px 6px 0}
+.hbars .cap::after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--cap);border-left:2px dashed var(--coral)}
+.free{background:var(--ink);color:#fff;border-radius:16px;padding:16px 18px;margin-top:6px;font-size:15px;line-height:1.45}
+.free b{font:700 26px/1 var(--head);display:block;margin-bottom:4px}
+.tagA{font:700 10px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line);border-radius:5px;padding:3px 5px;margin-left:6px;vertical-align:1px}
+
+
+.hub{max-width:820px;margin:36px auto 0}
+.hub svg{display:block;width:100%;height:auto;overflow:visible}
+.hl{font:700 13px/1.1 var(--head);fill:var(--ink)}
+.hs{font:500 11.5px/1 var(--text);fill:var(--mute)}
+
+
+.cmp{max-width:980px;margin:40px auto 0;overflow:hidden}
+.cmpr{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(4,minmax(0,1fr));align-items:center;border-top:1px solid var(--line)}
+.cmpr:first-child{border-top:0}
+.cmpr>*{padding:12px 10px;text-align:center}
+.cmpr>span:first-child{text-align:left;padding-left:20px;font-size:14.5px;color:var(--ink);line-height:1.35}
+.cmpr.h>*{font:700 11px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);padding-top:16px;padding-bottom:14px}
+.cmpr .us{background:#F3F6FE;box-shadow:inset 1.5px 0 0 rgba(31,79,224,.25),inset -1.5px 0 0 rgba(31,79,224,.25);align-self:stretch;display:grid;place-items:center}
+.cmpr.h .us{color:var(--blue)}
+.ck,.hf,.no{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%}
+.ck{background:var(--blue)}.hf{background:linear-gradient(90deg,var(--blueL) 50%,#fff 50%);box-shadow:inset 0 0 0 1.5px var(--blueL)}.no{box-shadow:inset 0 0 0 1.5px #C5CBD5}
+.ck svg{width:12px;height:12px}
+.no::after{content:"";width:8px;height:1.5px;background:#C5CBD5}
+.cmpk{display:flex;flex-wrap:wrap;gap:8px 18px;padding:14px 20px;background:var(--paper);font-size:13px;color:var(--mute);align-items:center}
+.cmpk span{display:inline-flex;align-items:center;gap:7px}
+.cmpk .ck,.cmpk .hf,.cmpk .no{width:16px;height:16px}.cmpk .ck svg{width:9px;height:9px}
+.edge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1000px;margin:24px auto 0}
+.ed{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);text-align:left}
+.ed svg{width:46px;height:46px;overflow:visible}
+.ed h3{margin-top:12px}
+.ed p{font-size:15px;line-height:1.5;margin-top:8px}
+.dw{stroke-dasharray:1;stroke-dashoffset:1}
+.in .dw,.in.dw{animation:draw 1.6s cubic-bezier(.4,0,.2,1) .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.cons{max-width:900px;margin:36px auto 0}
+.cons svg{display:block;width:100%;height:auto;overflow:visible}
+.cnl{font:700 12px/1 var(--head);fill:var(--ink)}
+.cns{font:500 10.5px/1 var(--text);fill:var(--mute)}
+.run{max-width:860px;margin:36px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:22px;text-align:left}
+.run svg{display:block;width:100%;height:auto}
+.run h3{font:400 24px/1.25 var(--text);letter-spacing:-.02em}
+.run p{font-size:15.5px;line-height:1.55;margin-top:10px}
+
+
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1060px;margin:44px auto 0;align-items:stretch}
+.op{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:18px 18px 20px;display:flex;flex-direction:column;text-align:left;position:relative}
+.op.rec{border:2px solid var(--blue);box-shadow:0 1px 1px rgba(11,26,46,.04),0 18px 44px rgba(31,79,224,.18)}
+.badge{align-self:flex-start;font:700 10.5px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;border-radius:7px;padding:6px 8px;background:#F1F2F5;color:var(--mute)}
+.op.rec .badge{background:var(--blue);color:#fff}
+.opv{margin:14px 0 14px;border-radius:16px;background:var(--paper);padding:12px;height:150px;display:grid;place-items:center}
+.opv svg{width:100%;height:100%;display:block;overflow:visible}
+.op h3{font-size:21px}
+.op .pr{font:700 30px/1 var(--head);color:var(--ink);letter-spacing:-.02em;margin-top:8px}
+.op .pr small{font:500 14px/1 var(--text);color:var(--soft);margin-left:2px}
+.op ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.op li{position:relative;padding-left:24px;font-size:14.5px;line-height:1.4;color:var(--ink)}
+.op li::before{content:"";position:absolute;left:0;top:1px;width:16px;height:16px;border-radius:50%;background:var(--blueT) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 12 12%27%3E%3Cpath d=%27M3 6.2l2 2 4-4.4%27 fill=%27none%27 stroke=%27%231F4FE0%27 stroke-width=%271.8%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/11px no-repeat}
+.pay{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.pay b{color:var(--ink);font:700 15px/1 var(--head)}
+.pay .pb{height:8px;border-radius:4px;background:#F1F2F5;margin-top:8px;overflow:hidden}
+.pay .pb i{display:block;height:100%;width:var(--w);background:var(--blue);border-radius:4px}
+.pc{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:14px}
+.pc div{border-radius:12px;padding:10px 12px}
+.pc .pro{background:var(--greenT)}.pc .con{background:#F1F2F5}
+.pc b{display:block;font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.pc .pro b{color:var(--green)}.pc .con b{color:var(--mute)}
+.pc span{font-size:13.5px;line-height:1.4;color:var(--ink)}
+.op .sp{flex:1}
+.terms{max-width:860px;margin:22px auto 0;text-align:center;font-size:14px;color:var(--mute);line-height:1.55}
+
+
+.d90{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;max-width:1000px;margin:44px auto 0;position:relative}
+.d90::before{content:"";position:absolute;left:16.6%;right:16.6%;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--blue) 0 6px,transparent 6px 12px);opacity:.5}
+.dd{text-align:center;padding:0 14px;position:relative}
+.dd .o{width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid var(--blue);display:grid;place-items:center;margin:0 auto;font:700 14px/1 var(--head);color:var(--blue)}
+.dd:last-child .o{background:var(--blue);color:#fff}
+.dd h3{margin-top:14px}
+.dd small{display:block;font:700 11px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-top:4px}
+.dd ul{list-style:none;padding:0;margin:12px 0 0;font-size:14.5px;line-height:1.45;display:grid;gap:7px;color:var(--ink)}
+
+
+.qas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1180px;margin:44px auto 0}
+.qa{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;text-align:left}
+.qa .qn{font:700 12px/1 var(--head);color:var(--blue)}
+.qq2{font:italic 500 22px/1.2 var(--disp);color:var(--ink);margin-top:10px;text-wrap:balance}
+.qa p{font-size:14.5px;line-height:1.5;margin-top:8px}
+.qa textarea{margin-top:auto;width:100%;min-height:70px;border:1px solid var(--line);border-radius:12px;padding:10px;font:15px/1.4 var(--text);color:var(--ink);background:#FAFAF8;resize:vertical}
+.qa p+textarea{margin-top:auto}.qa p:last-of-type{margin-bottom:14px}
+
+
+.close{background:var(--ink);color:#C9D2E3;text-align:center;padding:clamp(88px,11vw,140px) 0;border-radius:28px 28px 0 0}
+.close h2{color:#fff}.close h2 .g{color:rgba(255,255,255,.55)}
+.close .sub{color:#AEB8CB}
+.nx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1000px;margin:40px auto 0;text-align:left}
+.nx div{border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px}
+.nx small{font:700 11px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:#FF8A73}
+.nx b{display:block;color:#fff;font-size:16.5px;margin-top:8px;font-weight:600}
+.nx p{font-size:14px;line-height:1.45;margin-top:6px;color:#AEB8CB}
+.guar{max-width:640px;margin:28px auto 0;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px 22px;text-align:left;display:flex;gap:16px;align-items:flex-start}
+.guar .seal{flex:none;width:44px;height:44px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.guar p{color:#fff;font-size:16.5px;line-height:1.5}
+.guar small{display:block;color:#AEB8CB;font-size:14px;margin-top:6px}
+.who2{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 34px;margin-top:36px;text-align:left}
+.who2 div{display:flex;gap:12px;align-items:center}
+.av{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font:700 14px/1 var(--head);display:grid;place-items:center}
+.who2 b{color:#fff;display:block;font-size:15px;font-weight:600}
+.who2 span{font-size:13.5px}
+.full{display:inline-flex;align-items:center;gap:10px;margin-top:34px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;border-radius:999px;padding:13px 20px;font-size:15.5px;min-height:44px}
+.full:hover{background:var(--blueT)}
+.quote.dk{color:#fff}.quote.dk span{color:#9DB3FF}
+details{max-width:720px;margin:44px auto 0;text-align:left;font-size:13.5px;color:#8E9AB0;border-top:1px solid rgba(255,255,255,.12);padding-top:8px}
+summary{cursor:pointer;color:#C9D2E3;font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:18px}
+details[open] summary::after{content:"\2013"}
+details p{margin:0 0 10px;line-height:1.5}
+details a{color:#9DB3FF}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+
+.worthp{padding:clamp(56px,7vw,96px) 0}
+
+
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.ln{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1)}
+.in .ln{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.ln{stroke-dashoffset:0}.dw{stroke-dashoffset:0}.bub,.lr .tk i,.sp2 .tk i,.qb i,.bfr .lft i,.bfr .rgt i,.sgr .cell,.pa20 div i{transform:none!important}}
+
+@media (max-width:860px){
+  .d3,.mom,.lanes,.edge,.opts{grid-template-columns:minmax(0,1fr);max-width:520px}
+  .qas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nx{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fgw,.calc,.run{grid-template-columns:minmax(0,1fr)}
+  .ba{grid-template-columns:minmax(0,1fr);max-width:520px}
+}
+@media (max-width:640px){
+  .panel{border-radius:20px;margin:0 8px}
+  .bar{font-size:12px}.navr span{display:none}
+  .tr{grid-template-columns:minmax(0,1fr) auto;padding:14px 16px}
+  .tr .y{grid-column:1/-1}
+  .tr.h{display:none}
+  .stair .wide,.casc .wide,.pipe .wide{display:none}
+  .steps3,.cascv,.pipev{display:block}
+  .stat3,.nugn{grid-template-columns:minmax(0,1fr);gap:4px}
+  .qas,.nx{grid-template-columns:minmax(0,1fr)}
+  .d90{grid-template-columns:minmax(0,1fr);gap:28px}.d90::before{display:none}
+  .lr{grid-template-columns:104px minmax(0,1fr) 62px;gap:8px}.lr span{font-size:13px}
+  .sp2{grid-template-columns:96px minmax(0,1fr) 46px;gap:8px}.sp2 span{font-size:13px}
+  .sgr{grid-template-columns:minmax(0,1fr) repeat(4,34px);gap:4px;padding:10px 12px}
+  .sgr .cell{width:24px;height:24px}
+  .sgr.h{font-size:8.5px;letter-spacing:0}
+  .bfr{grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);gap:6px}
+  .bfr .lft em,.bfr .rgt em{font-size:11px}
+  .cmpr{grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,.6fr))}
+  .cmpr>span:first-child{padding-left:12px;font-size:13px}
+  .cmpr.h>*{font-size:8.5px;letter-spacing:0;padding-left:2px;padding-right:2px}
+  .cmpr>*{padding:10px 4px}
+  .pa20{gap:6px}
+  .who2{flex-direction:column;align-items:flex-start;max-width:300px;margin-left:auto;margin-right:auto}
+  .mhead .dots{display:none}
+  .fgg{gap:2px}
+}
+
+
+.oeg{display:grid;grid-template-columns:minmax(0,1fr) 200px minmax(0,1.1fr);align-items:center;max-width:940px;margin:36px auto 0}
+.oej{display:flex;flex-direction:column;gap:12.5px;align-items:flex-end}
+.jc{height:40px;display:flex;flex-direction:column;justify-content:center;padding:0 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font:700 13.5px/1.1 var(--head);color:var(--ink);min-width:180px;box-shadow:0 1px 2px rgba(11,26,46,.05)}
+.jc.miss2{border:1.5px dashed var(--coral);background:#FFF8F6;color:var(--coralD)}
+.jc small{font:500 11px/1.2 var(--text);color:var(--coralD)}
+.oec svg{display:block;width:200px;height:250px}
+
+.hubg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 64px;max-width:940px;margin:40px auto 0;align-items:center}
+.hubl{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hs1{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);position:relative;z-index:1;text-align:left}
+.hs1 b{display:block;font:700 15px/1.2 var(--head);color:var(--ink)}
+.hs1 span{display:block;font-size:13.5px;line-height:1.4;margin-top:4px}
+.hubg>div:nth-of-type(1){grid-area:1/1}.hubg>div:nth-of-type(2){grid-area:2/1}.hubg>div:nth-of-type(3){grid-area:3/1}
+.hubg>div:nth-of-type(5){grid-area:1/3}.hubg>div:nth-of-type(6){grid-area:2/3}.hubg>div:nth-of-type(7){grid-area:3/3}
+.hc{grid-area:1/2/4/3;justify-self:center;width:min(100%,230px);aspect-ratio:1;border-radius:50%;background:var(--ink);color:#AEB8CB;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:26px;position:relative;z-index:1}
+.hc b{font:700 18px/1.2 var(--head);color:#fff}
+.hc span{font-size:12.5px;line-height:1.45;margin-top:8px}
+.hcr{position:absolute;inset:-10px;border-radius:50%;border:2px solid var(--blue);animation:ring 2.6s ease-out infinite}
+@keyframes ring{0%{transform:scale(.95);opacity:.7}100%{transform:scale(1.18);opacity:0}}
+
+.cty{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:18px 24px;max-width:900px;margin:36px auto 0}
+.ct{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ct i{width:var(--d);height:var(--d);border-radius:50%;background:radial-gradient(circle at 35% 30%,#4A72E8,#1F4FE0);display:grid;place-items:center;box-shadow:0 10px 24px rgba(31,79,224,.25)}
+.ct i b{font:700 18px/1 var(--head);color:#fff}
+.ct span{font-size:14px;color:var(--ink);font-weight:600}
+.ct:nth-child(2) .bub{transition-delay:.1s}.ct:nth-child(3) .bub{transition-delay:.2s}.ct:nth-child(4) .bub{transition-delay:.3s}.ct:nth-child(5) .bub{transition-delay:.4s}.ct:nth-child(6) .bub{transition-delay:.5s}
+
+.pa20.in div i{transform:scale(1)}
+.donut{stroke-dashoffset:103}.in .donut{stroke-dashoffset:0}
+.og{fill:#fff;stroke:#D9DDE4;animation:ogf 4.2s ease-in-out infinite}
+@keyframes ogf{0%,8%{fill:#fff;stroke:#D9DDE4}28%,86%{fill:#1F4FE0;stroke:#1F4FE0}100%{fill:#fff;stroke:#D9DDE4}}
+@media (max-width:860px){
+  .oeg{grid-template-columns:minmax(0,1fr);max-width:460px;gap:16px}
+  .oej{align-items:stretch}.oec{display:none}
+  .hubg{grid-template-columns:minmax(0,1fr);max-width:460px;gap:12px}
+  .hubg>div{grid-area:auto!important}.hc{order:-1;width:200px;margin-bottom:12px}.hubl{display:none}
+}
+@media (max-width:640px){.ct i{width:calc(var(--d)*.74);height:calc(var(--d)*.74)}.ct i b{font-size:15px}.cty{gap:14px 16px}}
+@media (prefers-reduced-motion:reduce){.og{fill:#1F4FE0;stroke:#1F4FE0}.donut{stroke-dashoffset:0}}
+
+
+.sgr.h b{font:inherit}.ls{display:none}@media (max-width:640px){.lf{display:none}.ls{display:inline}}
+
+
+.ba.one{grid-template-columns:minmax(0,1fr);max-width:520px}
+.qa .qq2{font:italic 500 23px/1.2 var(--disp);color:var(--ink);margin-top:10px}
+.free span{display:block;color:#C9D2E3;font-size:15px;line-height:1.45;margin:0}
+.free b{color:#fff}
+.capk{text-align:left!important;margin:-2px 0 14px!important;display:flex;align-items:center;gap:8px}
+.capk i{width:0;height:14px;border-left:2px dashed var(--coral)}
+.rwb{transform-box:fill-box;transform-origin:bottom;transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.in .rwb{transform:none}
+.pvk{display:none}
+.pv{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.pv b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--blueT);color:var(--blue);font:700 13px/1 var(--head)}
+.pv span{font:700 14px/1.2 var(--head);color:var(--ink)}
+.pv small{display:block;font:500 12px/1.3 var(--text);color:var(--mute);margin-top:2px}
+.pv.h{border:1.5px dashed var(--coral);background:#FFF8F6}.pv.h b{background:var(--coral);color:#fff}
+
+.worth .wrap{max-width:900px}
+.worth h2,.worth>.wrap>.sub{text-align:center;margin-left:auto;margin-right:auto}
+.worth .wrap .w-calc{max-width:720px;margin:28px auto 24px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.worth .w-big{color:var(--good)}
+.worth .tw{background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 16px 12px;max-width:720px;margin:0 auto;overflow-x:auto;box-shadow:var(--shadow)}
+.worth .w-tbl{width:100%;border-collapse:collapse;font-size:14px;color:var(--ink)}
+.worth .w-tbl caption{text-align:left;font:700 11px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--soft);padding:12px 0 8px}
+.worth .w-tbl th{font:700 10.5px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.worth .w-tbl td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35}
+.worth .w-tbl tr:last-child td{border-bottom:0}
+.worth .w-tbl .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.worth .w-tbl .small{color:var(--soft);font-size:12px}
+.worth p.small{max-width:720px;margin:12px auto 0;font-size:12.5px;line-height:1.55;color:var(--soft)}
+@media (max-width:640px){
+  .sec{padding:60px 0}
+  .beat{margin-top:60px}
+  .worth .w-tbl{min-width:0!important}
+  .worth .w-tbl th:nth-child(1),.worth .w-tbl td:nth-child(1),.worth .w-tbl th:nth-child(4),.worth .w-tbl td:nth-child(4),.worth .w-tbl th:nth-child(5),.worth .w-tbl td:nth-child(5){display:none}
+  .worth .w-tbl .small{display:none}
+  .worth .w-calc{padding:18px}
+  .worth .w-row{gap:8px}.worth .w-row .lab{font-size:11px}
+  .stat3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .stat3 div{padding:16px 2px 0}
+  .stat3 b{font-size:clamp(22px,7vw,28px)}
+  .stat3 span{font-size:12.5px;line-height:1.35}
+  .stat3 small{font-size:10.5px}
+  .nugn{gap:18px}.nug{padding:24px 18px 20px}
+  .oej{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px}
+  .jc{min-width:0;height:auto;padding:9px 12px}
+  .pipev{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .pvk{display:block;text-align:center;font-size:12.5px;color:var(--soft);margin-top:10px}
+  .hubg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .hubg>.hc{grid-column:1/-1!important;justify-self:center}
+  .hubg{align-items:stretch}.hs1{padding:12px}.hs1 b{font-size:14px}.hs1 span{font-size:12.5px}
+  .qa textarea{min-height:52px}
+  .qas{gap:12px}
+  .nx div{padding:14px}
+  .win{padding:14px 16px}
+  .dcv{height:136px}
+}
+@media (max-width:860px) and (min-width:641px){.pipev{display:none}}
+
+
+.pc span{display:block;line-height:1.4}
+.dcv{display:flex;align-items:center;justify-content:center}
+.dcv svg{width:100%;height:150px}
+.opv{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.opv svg{width:100%;height:126px;overflow:hidden}
+.cmpr>span:not(:first-child){display:flex;align-items:center;justify-content:center;align-self:stretch}
+.ck,.hf,.no{flex:none;vertical-align:middle;line-height:0}
+.no{position:relative}.no::after{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+@media (max-width:640px){.dcv svg{height:136px}.ck,.hf,.no{width:20px;height:20px}}
+@media (max-width:1100px){.qas{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}}
+
+.talk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:820px;margin:16px auto 0}
+.tk2{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow);text-align:left}
+.tk2 p{font-size:14px;line-height:1.5;margin-top:10px}
+.tk2 .st.mid{background:#F1F2F5;color:var(--mute)}
+@media (max-width:860px){.talk{grid-template-columns:minmax(0,1fr);max-width:520px}}
+.socb{padding:6px 20px 14px}
+.sr{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.sr:first-child{border-top:0}
+.sr b{font:700 14.5px/1.2 var(--head);color:var(--ink)}
+.sr em{font-style:normal}.sr .st.mid{background:#F1F2F5;color:var(--mute)}
+@media (max-width:640px){.socb{padding:4px 14px 10px}.sr{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.sr span{grid-column:1/-1;grid-row:2;font-size:13px}}
+
+.tmap{max-width:860px}
+.tmb{padding:18px 20px 20px}
+.tgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;max-width:720px;margin:0 auto}
+.tg{aspect-ratio:1;border-radius:7px;display:grid;place-items:center;font:700 clamp(9px,1.3vw,13px)/1 var(--head);background:#E9ECF1;color:var(--soft);border:0;padding:0;cursor:pointer;position:relative;transition:transform .15s}
+.tg:hover,.tg:focus-visible{transform:scale(1.08);z-index:2;outline:2px solid var(--ink);outline-offset:1px}
+.tg.working{background:var(--blue);color:#fff}
+.tg.early{background:#BFCDF5;color:var(--blue2)}
+.tg.big{box-shadow:inset 0 0 0 2.5px var(--coral)}
+.tg.sel{outline:2px solid var(--ink);outline-offset:1px}
+.tleg{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:16px;font-size:12.5px;color:var(--mute)}
+.tleg span{display:inline-flex;align-items:center;gap:7px}
+.tleg i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.tleg i.w{background:var(--blue)}.tleg i.e{background:#BFCDF5}.tleg i.n{background:#E9ECF1}.tleg i.u{background:#fff;box-shadow:inset 0 0 0 2.5px var(--coral)}
+.tinfo{margin:14px auto 0;max-width:720px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--mute);min-height:44px;text-align:center}
+.tinfo b{color:var(--ink);font:700 15px/1.2 var(--head)}
+.q4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:860px;margin:40px auto 0}
+.qb2{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);text-align:left}
+.qb2 h4{font:700 17px/1.25 var(--head);color:var(--ink);margin:12px 0 0}
+.qb2 p{font-size:14px;line-height:1.5;margin-top:8px}
+.qb2 .st{display:inline-block}.qb2 .st.mid{background:#F1F2F5;color:var(--mute)}.qb2 .st.ok2{background:var(--blueT);color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips b{font:700 12px/1 var(--head);padding:6px 8px;border-radius:7px;background:#F1F2F5;color:var(--ink)}
+.qb2.g .chips b{background:var(--blue);color:#fff}.qb2.b .chips b{background:#BFCDF5;color:var(--blue2)}.qb2.c .chips b{background:var(--coralT);color:var(--coralD)}
+.otb{max-width:900px}
+.otw{overflow-x:auto;padding:6px 14px 0}
+.ot{width:100%;border-collapse:collapse;font-size:14px}
+.ot th{font:700 10.5px/1.3 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:bottom}
+.ot td{padding:10px 8px;border-bottom:1px solid var(--line);color:var(--ink);font-variant-numeric:tabular-nums}
+.ot .r{text-align:right}
+.ot td.r b{font:700 14px var(--head)}
+.ot .pill2{font:700 10.5px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:6px;white-space:nowrap}
+.pill2.working{background:var(--blue);color:#fff}.pill2.early{background:#BFCDF5;color:var(--blue2)}.pill2.untap{background:var(--coralT);color:var(--coralD)}.pill2.none{background:#F1F2F5;color:var(--mute)}
+.dd4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:980px;margin:40px auto 0}
+.mk{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:var(--shadow);text-align:left}
+.mkh{display:flex;gap:12px;align-items:center}
+.mks{width:46px;height:46px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 2.5px var(--coral);display:grid;place-items:center;font:700 15px/1 var(--head);color:var(--coralD);flex:none}
+.mkh h4{font:700 19px/1.1 var(--head);color:var(--ink);margin:0}
+.mkh small{font-size:13px;color:var(--mute)}
+.mkn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+.mkn b{display:block;font:700 22px/1 var(--head);color:var(--ink)}
+.mkn span{display:block;font-size:11.5px;line-height:1.3;color:var(--mute);margin-top:5px}
+.mk p{font-size:14px;line-height:1.5;margin-top:10px}
+.mk p b{color:var(--ink)}
+.mk p.pl{background:var(--blueT);border-radius:12px;padding:10px 12px}
+.dbl{max-width:980px;margin:16px auto 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px;display:flex;gap:16px;align-items:center;text-align:left;box-shadow:var(--shadow)}
+.dbl .kick{margin:0;flex:none}.dbl p{font-size:14.5px;line-height:1.5}.dbl p b{color:var(--ink)}
+.wv{max-width:860px}
+.wvb{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center;padding:22px 20px;text-align:center}
+.wvb b{display:block;font:700 clamp(26px,3.4vw,36px)/1 var(--head);color:var(--ink)}
+.wvb b.bl{color:var(--blue)}
+.wvb span{display:block;font-size:13px;line-height:1.4;margin-top:8px}
+.wvb .ar{font:700 22px var(--head);color:var(--soft)}
+@media (max-width:860px){
+  .q4,.dd4{grid-template-columns:minmax(0,1fr);max-width:560px}
+  .dbl{flex-direction:column;align-items:flex-start;max-width:560px}
+  .wvb{grid-template-columns:minmax(0,1fr);gap:6px}.wvb .ar{transform:rotate(90deg)}
+}
+@media (max-width:640px){
+  .tmb{padding:12px}.tgrid{gap:3px}.tg{border-radius:5px;font-size:9px}
+  .ot .h1,.ot .h2{display:none}.ot{font-size:13px}.ot th,.ot td{padding:9px 5px}
+  .mkn b{font-size:19px}
+}
+
+@media (max-width:640px){#map .mhead .tag{display:none}}
+.rp3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1040px;margin:40px auto 0}.rpb{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);text-align:left}.rpb h4{font:700 17px/1.25 var(--head);color:var(--ink);margin:12px 0 10px}.rpb .st{display:inline-block}.rpb .st.mid{background:#F1F2F5;color:var(--mute)}.rpb .st.ok2{background:var(--blueT);color:var(--blue)}.rpb ul{list-style:none;margin:0;padding:0}.rpb li{display:grid;grid-template-columns:38px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13.5px}.rpb li b{font:700 11.5px/1 var(--head);text-align:center;padding:5px 0;border-radius:6px}.rpb.g li b{background:var(--blue);color:#fff}.rpb.c li b{background:var(--coralT);color:var(--coralD)}.rpb.n li b{background:#EEF0F3;color:var(--mute)}.rpb li em{font-style:normal;font-weight:700;color:var(--ink);font-size:12.5px;white-space:nowrap}.rpb p{font-size:13.5px;line-height:1.5;margin-top:10px}.rpb li span,.rpb p{color:var(--mute)}.rpw{max-width:1040px;margin:18px auto 0}.rpn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:20px 22px 6px;text-align:left}.rpn b{display:block;font:800 30px/1 var(--head);color:var(--ink)}.rpn span{display:block;font-size:13px;line-height:1.4;color:var(--mute);margin-top:6px}.rpw .note{padding:8px 22px 18px}@media (max-width:900px){.rp3{grid-template-columns:1fr}.rpn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.h3c{font:600 clamp(24px,2.8vw,32px)/1.2 var(--disp);color:var(--ink);text-wrap:balance}
+.vs{max-width:1000px;margin:36px auto 0}.vsr{display:grid;grid-template-columns:1.05fr 1.5fr 1.5fr;gap:16px;padding:13px 20px;border-top:1px solid var(--line);font-size:14px;line-height:1.45;align-items:start}.vsr>span:first-child{font:700 13px/1.35 var(--head);color:var(--ink)}.vsr.h{border-top:0;background:var(--paper)}.vsr.h span{font:700 11px/1.2 var(--head);letter-spacing:.08em;text-transform:uppercase}.vsr.h .zc{color:var(--coralD)}.vsr.h .ac{color:var(--ink)}.vsr .zc,.vsr .ac{color:var(--mute)}.vsr b{color:var(--ink)}.vsr .zc b{color:var(--coralD)}.vsr.hl{background:var(--blueT)}.vs .note{padding:10px 20px 16px}
+.gap6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1040px;margin:28px auto 0}.g6{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);text-align:left;color:inherit;transition:transform .2s,border-color .2s}.g6:hover{transform:translateY(-2px);border-color:var(--blue)}.gk{font:700 11px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}.gl{font-size:14px;line-height:1.45;color:var(--coralD);margin-top:10px}.gs{font-size:14px;line-height:1.5;color:var(--mute);margin-top:8px}.gs b{color:var(--ink)}
+.why3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1040px;margin:36px auto 0}.y3{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);text-align:left}.yn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--coral);color:#fff;font:700 14px/1 var(--head)}.y3 h4{font:700 17px/1.25 var(--head);color:var(--ink);margin:12px 0 6px}.y3 p{font-size:14px;line-height:1.5;color:var(--mute)}
+.up4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1080px;margin:36px auto 0}.u4{background:#fff;border:1px solid var(--line);border-top:3px solid var(--green);border-radius:16px;padding:18px;box-shadow:var(--shadow);text-align:left}.u4 b{font:700 16px/1.25 var(--head);color:var(--ink)}.u4 p{font-size:13.5px;line-height:1.5;color:var(--mute);margin-top:8px}
+.who3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1040px;margin:36px auto 0}.w3{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);text-align:left}.w3 .st{display:inline-block}.w3 .st.ok2{background:var(--blueT);color:var(--blue)}.w3 h4{font:700 17px/1.25 var(--head);color:var(--ink);margin:12px 0 6px}.w3 p{font-size:14px;line-height:1.5;color:var(--mute)}.w3 .w3a{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.w3a b{color:var(--ink)}
+.sp2.lt span,.sp2.lt em{color:var(--soft)}.sp2.lt .tk i{background:#DDE1E7}
+.fgb button.ax{border-color:rgba(11,26,46,.35)}.fgb button.ax.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.dr.ax{font-weight:700;color:var(--ink)}.dr.ax .dt i{background:var(--ink)}
+@media (max-width:900px){.gap6,.why3,.who3{grid-template-columns:1fr}.up4{grid-template-columns:repeat(2,minmax(0,1fr))}.vsr{grid-template-columns:1fr 1fr;padding:12px 16px}.vsr>span:first-child{grid-column:1/-1}.vsr.h>span:first-child{display:none}}
+@media (max-width:560px){.up4{grid-template-columns:1fr}}
+
+.srp{max-width:760px;margin:40px auto 0}
+.srpb{padding:18px 20px 20px}
+.aio{background:var(--blueT);border-radius:14px;padding:14px 16px;position:relative}
+.aio b{font:700 13px/1 var(--head);color:var(--blue)}
+.aio p{font-size:14.5px;line-height:1.45;margin-top:6px;color:var(--ink);padding-right:150px}
+.pill{position:absolute;top:14px;right:14px;font:700 11px/1 var(--head);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.pill.ok{background:#fff;color:var(--green)}
+.srl{font:700 11px/1.4 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:18px 0 8px}
+.srr{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.srr li{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mute);line-height:1.3}
+.srr li i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--gray)}
+.srr li b{display:block;font:700 14px/1.25 var(--head);color:var(--ink)}
+.srr li.miss{border:1.5px dashed var(--coral);background:#FFF8F6;justify-content:flex-start;margin:0;padding:10px 12px;font-size:13px;color:var(--mute)}
+.srr li.miss i{background:var(--coral)}.srr li.miss b{color:var(--coralD)}
+.demb{padding:18px 20px 20px}
+.dr{display:grid;grid-template-columns:190px minmax(0,1fr) 64px 96px;gap:12px;align-items:center;margin:9px 0;font-size:14px;color:var(--ink)}
+.dt{height:14px;border-radius:0 4px 4px 0;background:#F1F2F5;overflow:hidden}
+.dt i{display:block;height:100%;width:var(--w);background:#C8CFDA;border-radius:0 4px 4px 0;transform-origin:left;transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.in .dt i{transform:scaleX(1)}
+.dr b{font:700 14px/1 var(--head);text-align:right}
+.dr em{font:700 10.5px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;font-style:normal;color:var(--coralD)}
+.dr.me{font-weight:700;color:var(--blue)}.dr.me .dt i{background:var(--blue)}.dr.me em{color:var(--blue)}
+.peer .dr em{color:var(--mute)}
+.chk4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px;margin:40px auto 0}
+.ck4{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);text-align:left}
+.ck4 h4{font:700 17px/1.25 var(--head);color:var(--ink);margin:12px 0 0}
+.ck4 p{font-size:14.5px;line-height:1.5;margin-top:6px}
+.ck4 .st{display:inline-block;width:auto;height:auto;border-radius:7px;padding:6px 8px;font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase}
+.ck4 .st.mid{background:#F1F2F5;color:var(--mute)}
+.ytb{padding:10px 20px 16px}
+.yr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.35;color:var(--mute)}
+.yr:first-child{border-top:0}
+.yr b{display:block;font:700 14.5px/1.3 var(--head);color:var(--ink)}
+.yr .yn{font:700 12px/1 var(--head);color:var(--blue);background:var(--blueT);border-radius:8px;padding:8px 0;text-align:center}
+.yr em{font:700 13px/1 var(--head);font-style:normal;color:var(--ink);white-space:nowrap}
+.yr.off .yn{background:#F1F2F5;color:var(--mute)}.yr.off em{color:var(--coralD)}
+.fx4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fxn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--blueT);color:var(--blue);font:700 16px/1 var(--head)}
+@media (max-width:860px){
+  .fx4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px}
+  .chk4{grid-template-columns:minmax(0,1fr);max-width:520px}
+  .dr{grid-template-columns:minmax(0,1fr) 58px;gap:4px 10px}
+  .dr span{grid-column:1/-1}.dr .dt{grid-column:1}.dr b{grid-column:2;grid-row:2}.dr em{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .srr{grid-template-columns:minmax(0,1fr)}
+  .aio p{padding-right:0}.pill{position:static;display:inline-block;margin-top:10px}
+  .fx4{grid-template-columns:minmax(0,1fr)}
+  .srpb,.demb{padding:14px}.ytb{padding:6px 14px 12px}
+  .yr{grid-template-columns:38px minmax(0,1fr);}.yr em{grid-column:2;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.dt i{transform:none!important}}
+
+
+
+.worth .w-calc{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;margin:16px 0 24px}
+.worth .lab{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.worth .w-big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:56px;line-height:1;color:var(--good);margin:4px 0 18px}
+.worth .w-big small{font-size:18px;font-weight:600;margin-left:4px;color:var(--mute)}
+.worth .w-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.worth .w-row b{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:700}
+.worth .w-row b small{font-size:15px}
+.worth .w-price{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:34px;margin:0}
+.worth input[type=range]{width:100%;margin:10px 0 6px;accent-color:var(--blue)}
+.worth .w-tbl td.ix{color:var(--mute);font-variant-numeric:tabular-nums}
+.worth .w-tbl .w-r{color:var(--good);font-weight:600}
+@media (max-width:480px){.worth .w-big{font-size:44px}.worth .w-row b{font-size:24px}}
+.worth+section,section+.worth{border-top:1px solid var(--line)}
+
+.worth .w-lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.worth .w-line{border-top:1px solid currentColor;border-top-color:rgba(127,127,127,.25);padding-top:12px}
+.worth .w-mid{font-size:28px;font-weight:700;margin:4px 0}
+.worth .w-sl{width:100%}
+
+/* RxSight additions */
+.serpm{width:88%;font-size:11.5px;line-height:1.3}
+.serpm .sq{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 12px/1 var(--text);color:var(--ink)}
+.serpm .mg{width:10px;height:10px;border:2px solid var(--blue);border-radius:50%;position:relative}
+.serpm .sl{margin-top:8px;display:grid;gap:5px}
+.serpm .sl div{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:5px 8px;color:var(--mute);opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
+.serpm .sl div.in{opacity:1;transform:none}
+.serpm .sl div b{font:700 10px/1 var(--head);color:var(--soft);width:12px}
+.serpm .sl div.miss{background:var(--coralT);border-color:transparent;color:var(--coralD);font-weight:700}
+.dotsu{display:grid;grid-template-columns:repeat(8,12px);gap:7px}
+.dotsu i{width:12px;height:12px;border-radius:50%;background:var(--blue)}
+.dotsu i.lo{background:#fff;box-shadow:inset 0 0 0 1.6px var(--coral);animation:pz 1.8s ease-in-out infinite}
+.cell.h{background:#fff;box-shadow:inset 0 0 0 3px var(--blue)}
+.sgk{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;padding:12px 18px;background:var(--paper);font-size:12.5px;color:var(--mute)}
+.sgk span{display:inline-flex;align-items:center;gap:7px}.sgk i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.sgk .y{background:var(--blue)}.sgk .h{box-shadow:inset 0 0 0 3px var(--blue)}.sgk .n{box-shadow:inset 0 0 0 1.5px #C5CBD5}
+.ub{padding:18px 22px 22px;display:grid;gap:16px}
+.ubr{display:grid;grid-template-columns:110px minmax(0,1fr) 72px;gap:6px 14px;align-items:center}
+.ubr>span{font:700 13px/1.2 var(--head);color:var(--ink)}
+.ubr b{font:700 24px/1 var(--head);color:var(--ink);text-align:right}
+.ubr small{grid-column:2/-1;font-size:12.5px;color:var(--soft);margin-top:-4px}
+.ubt{height:16px;background:#EEF0F4;border-radius:8px;overflow:hidden}
+.ubt i{display:block;height:100%;width:0;background:var(--blue);border-radius:8px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.ubar.in .ubt i{width:var(--w)}
+.ubr.c .ubt i{background:var(--coral)}.ubr.c b{color:var(--coralD)}
+.ubr.g .ubt i{background:repeating-linear-gradient(135deg,#BFCDF5 0 6px,#E7EDFC 6px 12px)}.ubr.g b{color:var(--blue);font-size:20px}
+.curve svg{display:block;width:100%;height:auto;padding:10px 12px 0}
+.curve .ax{stroke:#D9DDE4;stroke-width:1}.curve .lb{font:500 11px var(--text);fill:#8C94A3}
+.curve .ln{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease}
+.curve.in .ln{stroke-dashoffset:0}
+.qt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:980px;margin:34px auto 0}
+.qt3 figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);text-align:left}
+.qt3 blockquote{margin:0;font:italic 500 21px/1.25 var(--disp);color:var(--ink)}
+.qt3 figcaption{margin-top:12px;font:700 11px/1.3 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.cg .cgr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch;padding:10px 18px;border-top:1px solid var(--line)}
+.cg .cgr.h{font:700 10.5px/1.2 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);border-top:0;background:#FAFAF8}
+.cg .cgr>span:first-child{font:700 15px/1.25 var(--head);color:var(--ink);align-self:center}
+.cg .cgr small{display:block;font:400 12px/1.35 var(--text);color:var(--soft);margin-top:3px;letter-spacing:0;text-transform:none}
+.cx{border-radius:12px;padding:10px 12px;font:700 15px/1.2 var(--head)}
+.cx.n{background:var(--coralT);color:var(--coralD)}.cx.m{background:var(--blueT);color:var(--blue)}
+.sr2{list-style:none;margin:0;padding:8px 18px 14px;counter-reset:s}
+.sr2 li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink)}
+.sr2 li:first-child{border-top:0}
+.sr2 li b{font:700 12px/1 var(--head);color:var(--soft)}
+.sr2 li small{display:block;font-size:12px;color:var(--soft)}
+.sr2 .k{font:700 10px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:5px 7px;background:#F1F2F5;color:var(--mute);white-space:nowrap}
+.sr2 .k.rx{background:var(--blueT);color:var(--blue)}
+.ytb{padding:14px 20px 18px;display:grid;gap:9px}
+.ytr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:13.5px;color:var(--ink)}
+.ytr small{display:block;color:var(--soft);font-size:12px}
+.ytr .t2{height:12px;background:#EEF0F4;border-radius:6px;overflow:hidden}
+.ytr .t2 i{display:block;height:100%;background:#BFCDF5;border-radius:6px;width:0;transition:width 1s ease}
+.ytr.rx .t2 i{background:var(--blue)}
+.yt.in .ytr .t2 i{width:var(--w)}
+.ytr b{font:700 13px var(--head);text-align:right}
+.tg.w2{background:var(--blue);color:#fff}.tg.e2{background:#BFCDF5;color:var(--blue2)}
+.tg.od{box-shadow:inset 0 0 0 2.5px var(--coral)}
+@media (max-width:640px){
+  .qt3{grid-template-columns:minmax(0,1fr)}
+  .ubr{grid-template-columns:76px minmax(0,1fr) 56px;gap:6px 10px}.ubr b{font-size:19px}
+  .cg .cgr{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr);padding:10px 12px;gap:6px}
+  .cg .cgr>span:first-child{font-size:13px}.cx{font-size:13px;padding:8px}
+  .ytr{grid-template-columns:minmax(0,1fr) 54px;gap:4px 10px}.ytr .t2{grid-column:1/-1;grid-row:2}
+  .sr2 li{grid-template-columns:22px minmax(0,1fr)}.sr2 .k{grid-column:2;justify-self:start}
+}
+
+.an h2{font-size:clamp(26px,3.4vw,38px)}
+.an .sec{padding:clamp(48px,6vw,80px) 0}
+.ot td small{display:block;color:var(--soft);font-size:12px}
+.tab2{max-width:980px}
+.ex{font-size:13px;color:var(--mute);line-height:1.45}
+.k2{display:inline-block;font:700 10px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:4px 6px;background:#F1F2F5;color:var(--mute)}
+.k2.y{background:var(--blue);color:#fff}.k2.h{background:var(--blueT);color:var(--blue)}.k2.n{background:var(--coralT);color:var(--coralD)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:900px;margin:28px auto 0}
+.toc a{font:600 13px/1 var(--text);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 13px;text-decoration:none}
+.lim li{margin:8px 0;font-size:15px;line-height:1.5;color:var(--body)}
+</style>
+</head>
+<body>
+<div class="nav"><a class="logo" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 21h-6.2L12 13.6 8.2 21H2z" fill="#1F4FE0"/><path d="M12 2l2.7 5.1H9.3z" fill="#FF5A3C"/></svg>Local AI Registry</a><span class="navr"><span>Full analysis &middot; Dec&nbsp;2026 &middot; </span><a href="../">&larr; Proposal</a></span></div>
+<main class="an"><section class="sec" id="top" style="padding-top:clamp(40px,6vw,76px)"><div class="wrap"><div class="t rv"><div class="prep"><span class="prk">Prepared for</span><span class="prn">RxSight</span><span class="prs">Full analysis &middot; every dataset, model and source &middot; December 7, 2026</span></div>
+<h1 style="margin-top:22px"><span class="g">The data behind the proposal.</span><br>Every table, every&nbsp;source.</h1><p class="sub">SEC filings, rxsight.com, DataForSEO search and AI data, Medicare claims and Open Payments. Figures marked &ldquo;our math&rdquo; are arithmetic on reported&nbsp;numbers.</p></div>
+<nav class="toc rv"><a href="#told">Scoreboard</a><a href="#worth">Worth</a><a href="#company">Company</a><a href="#demand">Search demand</a><a href="#serps">Google results</a><a href="#site">Website</a><a href="#youtube">YouTube</a><a href="#ai">AI answers</a><a href="#surgeons">Surgeons</a><a href="#payments">Open Payments</a><a href="#limits">Limits</a><a href="#sources">Sources</a></nav></div></section>
+
+<section class="sec rule" id="told">
+  <div class="wrap">
+    <div class="t rv"><div class="eye">The scoreboard</div><h2><span class="g">What RxSight says.</span><br>What the record&nbsp;says.</h2><p class="sub">We haven&rsquo;t met yet, so this compares your filings and site with the public data. Tell us where we&rsquo;re&nbsp;wrong.</p></div>
+    <div class="mock fig rv">
+      <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Light Adjustable Lens &middot; status check<span class="tag">Dec 7, 2026</span></div>
+      <div class="tr h"><span>RxSight says</span><span>The public record</span><span></span></div>
+      <div class="tr"><span class="y"><i>&ldquo;Drive utilization.&rdquo;</i> The new CEO&rsquo;s first&nbsp;priority.</span><span class="r"><b>19.8</b> LALs per installed device in Q3, down from about 23.5 a year&nbsp;earlier.</span><span class="st bad">Slipping</span></div>
+      <div class="tr"><span class="y"><i>&ldquo;Competitive trialing.&rdquo;</i> Named in the&nbsp;10-Q.</span><span class="r"><b>23,128</b> LALs in Q3, down 11% from 26,045. AI leads with toric in 4 of 4 astigmatism&nbsp;answers.</span><span class="st bad">Threat</span></div>
+      <div class="tr"><span class="y"><i>&ldquo;Expand print, digital and social.&rdquo;</i></span><span class="r"><b>~1,100</b> visits a month to rxsight.com from Google. Missing from its own name&rsquo;s top 16 in 2 of 3&nbsp;cities.</span><span class="st bad">Gap</span></div>
+      <div class="tr"><span class="y"><i>&ldquo;Sales force nearly doubled.&rdquo;</i></span><span class="r"><b>1,787</b> surgeons did 60% of Medicare cataract surgery in 2024. Medicare names every&nbsp;one.</span><span class="st ok">Focus</span></div>
+      <div class="tr"><span class="y"><i>&ldquo;Cost varies by practice and location.&rdquo;</i> Your&nbsp;FAQ.</span><span class="r"><b>$3,500&ndash;$6,000</b> an eye is what AI quotes. 12,100 searches a month for &ldquo;cataract surgery&nbsp;cost.&rdquo;</span><span class="st mid">Open</span></div>
+      <div class="tr"><span class="y"><i>&ldquo;Superior clinical outcomes.&rdquo;</i></span><span class="r"><b>3 of 4</b> AI tools call the LAL the most predictable lens after LASIK when a surgeon&nbsp;asks.</span><span class="st ok">Strength</span></div>
+      <div class="tr"><span class="y"><i>&ldquo;Collaboration with Alcon.&rdquo;</i></span><span class="r"><b>$60M</b> upfront for light-adjustable versions of Alcon&rsquo;s lenses. Alcon is also the biggest&nbsp;rival.</span><span class="st mid">Both</span></div>
+      <div class="tr"><span class="y">The balance sheet</span><span class="r"><b>$254.7M</b> cash at September 30. Q3 revenue $24.6M, down 19%. 2026 guidance&nbsp;withdrawn.</span><span class="st mid">Reset</span></div>
+    </div>
+    <p class="note rv">Sources: RxSight 10-K (FY2025), 10-Q and Q3 2026 results, rxsight.com, CMS Medicare Physician &amp; Other Practitioners 2024, DataForSEO (Dec 7, 2026). Per-device figures are our arithmetic on reported lens counts and installed&nbsp;base.</p>
+    <p class="quote rv">The surgeons are sold. <span>The patients haven&rsquo;t&nbsp;heard.</span></p>
+  </div>
+</section>
+<div class="rule worthp">
+<section class="worth" id="worth">
+  <div class="wrap">
+    <div class="t"><div class="eye">The prize</div></div>
+    <h2>What being AI&rsquo;s answer is worth</h2>
+    <p class="sub">Searches &times; average conversion rate &times; average price. Move the slider to your own average price.</p>
+    <div class="w-calc">
+      <p class="lab">Added revenue</p>
+      <p class="w-big"><span id="w-total">$742,103</span><small>/mo</small></p>
+      <div class="w-row">
+        <div><p class="lab">Searches a month</p><b>32,790</b></div>
+        <div><p class="lab">&times; Conversion</p><b>2.3<small>%</small></b></div>
+        <div><p class="lab">= Customers</p><b>754</b></div>
+      </div>
+      <p class="small">Average conversion rate. Source: <a href="https://www.ruleranalytics.com/wp-content/uploads/Lead-conversion-rates-by-industry.pdf">Ruler Analytics</a></p>
+      <p class="lab" style="margin-top:18px">Average price per customer</p>
+      <p class="w-price" id="w-price">$984</p>
+      <input type="range" id="w-slider" min="50" max="2500" step="5" value="984" aria-label="Average price per customer">
+      <p class="small">Starts at $984, the RxSight revenue per Light Adjustable Lens, one eye ($22.8M Q3 2026 LAL revenue ÷ 23,128 lenses). Source: <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001111485&amp;type=10-Q">RxSight Form 10-Q, quarter ended September 30, 2026</a></p>
+    </div>
+    <div class="tw"><table class="demand w-tbl">
+      <caption>Your searches, 18 in all</caption>
+      <thead><tr><th>#</th><th>Search</th><th class="r">Searches/mo</th><th class="r">Cust</th><th class="r">Price</th><th class="r">Rev/mo</th></tr></thead>
+      <tbody>
+        <tr data-v="12100"><td class="ix">01</td><td>cataract surgery cost <span class="small">· US</span></td><td class="r">12,100</td><td class="r">278.3</td><td class="r w-p">$984</td><td class="r w-r">$273,847</td></tr>
+        <tr data-v="6600"><td class="ix">02</td><td>toric lens <span class="small">· US</span></td><td class="r">6,600</td><td class="r">151.8</td><td class="r w-p">$984</td><td class="r w-r">$149,371</td></tr>
+        <tr data-v="2400"><td class="ix">03</td><td>cataract lens options <span class="small">· US</span></td><td class="r">2,400</td><td class="r">55.2</td><td class="r w-p">$984</td><td class="r w-r">$54,317</td></tr>
+        <tr data-v="1900"><td class="ix">04</td><td>cataract doctor near me <span class="small">· US</span></td><td class="r">1,900</td><td class="r">43.7</td><td class="r w-p">$984</td><td class="r w-r">$43,001</td></tr>
+        <tr data-v="1900"><td class="ix">05</td><td>best cataract surgeon near me <span class="small">· US</span></td><td class="r">1,900</td><td class="r">43.7</td><td class="r w-p">$984</td><td class="r w-r">$43,001</td></tr>
+        <tr data-v="1300"><td class="ix">06</td><td>cataract surgeon near me <span class="small">· US</span></td><td class="r">1,300</td><td class="r">29.9</td><td class="r w-p">$984</td><td class="r w-r">$29,422</td></tr>
+        <tr data-v="1000"><td class="ix">07</td><td>multifocal lens cataract surgery <span class="small">· US</span></td><td class="r">1,000</td><td class="r">23.0</td><td class="r w-p">$984</td><td class="r w-r">$22,632</td></tr>
+        <tr data-v="1000"><td class="ix">08</td><td>cataract surgery cost with insurance <span class="small">· US</span></td><td class="r">1,000</td><td class="r">23.0</td><td class="r w-p">$984</td><td class="r w-r">$22,632</td></tr>
+        <tr data-v="880"><td class="ix">09</td><td>cataract surgery lens choices <span class="small">· US</span></td><td class="r">880</td><td class="r">20.2</td><td class="r w-p">$984</td><td class="r w-r">$19,916</td></tr>
+        <tr data-v="880"><td class="ix">10</td><td>cataract surgery with astigmatism <span class="small">· US</span></td><td class="r">880</td><td class="r">20.2</td><td class="r w-p">$984</td><td class="r w-r">$19,916</td></tr>
+        <tr data-v="720"><td class="ix">11</td><td>monovision cataract surgery <span class="small">· US</span></td><td class="r">720</td><td class="r">16.6</td><td class="r w-p">$984</td><td class="r w-r">$16,295</td></tr>
+        <tr data-v="720"><td class="ix">12</td><td>cataract surgery options <span class="small">· US</span></td><td class="r">720</td><td class="r">16.6</td><td class="r w-p">$984</td><td class="r w-r">$16,295</td></tr>
+        <tr data-v="390"><td class="ix">13</td><td>best lens for cataract surgery <span class="small">· US</span></td><td class="r">390</td><td class="r">9.0</td><td class="r w-p">$984</td><td class="r w-r">$8,826</td></tr>
+        <tr data-v="390"><td class="ix">14</td><td>best cataract lens <span class="small">· US</span></td><td class="r">390</td><td class="r">9.0</td><td class="r w-p">$984</td><td class="r w-r">$8,826</td></tr>
+        <tr data-v="320"><td class="ix">15</td><td>premium iol <span class="small">· US</span></td><td class="r">320</td><td class="r">7.4</td><td class="r w-p">$984</td><td class="r w-r">$7,242</td></tr>
+        <tr data-v="140"><td class="ix">16</td><td>premium lens cataract surgery <span class="small">· US</span></td><td class="r">140</td><td class="r">3.2</td><td class="r w-p">$984</td><td class="r w-r">$3,168</td></tr>
+        <tr data-v="110"><td class="ix">17</td><td>extended depth of focus lens <span class="small">· US</span></td><td class="r">110</td><td class="r">2.5</td><td class="r w-p">$984</td><td class="r w-r">$2,490</td></tr>
+        <tr data-v="40"><td class="ix">18</td><td>which cataract lens is best <span class="small">· US</span></td><td class="r">40</td><td class="r">0.9</td><td class="r w-p">$984</td><td class="r w-r">$905</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Search volumes: DataForSEO, Google Ads search volume, United States, 12-month average (Nov 2025 to Oct 2026), pulled December 7, 2026. Customers and revenue are estimates.</p>
+    <p class="small">Left out: &quot;cataract surgery&quot; (165,000/mo) and &quot;cataracts&quot; (201,000), which are mostly symptom and what-is-it lookups; recovery and after-surgery searches such as &quot;cataract surgery recovery&quot; (18,100) and &quot;blurry vision after cataract surgery&quot; (1,300), from people whose lens is already in; &quot;refractive lens exchange&quot; (6,600), &quot;lens replacement surgery&quot; (4,400) and &quot;lasik&quot; (49,500), which are outside the LAL&#x27;s cataract label; competitor lens names (PanOptix, Vivity, Tecnis); and RxSight&#x27;s own name and stock searches. Searches with no volume (&quot;tecnis odyssey&quot;, &quot;lal+ lens&quot;, &quot;light adjustable lens vs panoptix&quot;) are left out. Value counts one lens, one eye, at RxSight&#x27;s own revenue per lens, not the patient&#x27;s price.</p>
+  </div>
+  <script>
+  (function(){var s=document.getElementById('w-slider');if(!s)return;var R=0.023,f=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+   s.addEventListener('input',function(){var p=+s.value,t=0;document.getElementById('w-price').textContent=f(p);
+    document.querySelectorAll('.w-tbl tr[data-v]').forEach(function(r){var c=+r.dataset.v*R;t+=c*p;r.querySelector('.w-p').textContent=f(p);r.querySelector('.w-r').textContent=f(c*p)});
+    document.getElementById('w-total').textContent=f(t)})})();
+  </script>
+</section>
+
+</div>
+<section class="sec panel" id="company"><div class="wrap"><div class="t rv"><div class="eye">What the SEC filings say</div><h2>Volume is falling. <span class="g">Price per lens isn&rsquo;t.</span></h2></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>LAL and device units by quarter<span class="tag">SEC 10-K and 10-Q</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Quarter</th><th class="r">LALs sold</th><th class="r">LDDs placed</th><th class="r">Installed base</th><th class="r">LALs per device</th></tr></thead><tbody><tr><td class=""><b>Q1 2024</b></td><td class="r">20,218</td><td class="r">66</td><td class="r">732</td><td class="r"><b>27.6</b></td></tr><tr><td class=""><b>Q2 2024</b></td><td class="r">24,214</td><td class="r">78</td><td class="r">810</td><td class="r"><b>29.9</b></td></tr><tr><td class=""><b>Q3 2024</b></td><td class="r">24,554</td><td class="r">78</td><td class="r">888</td><td class="r"><b>27.7</b></td></tr><tr><td class=""><b>Q4 2024</b></td><td class="r">29,069</td><td class="r">83</td><td class="r">971</td><td class="r"><b>29.9</b></td></tr><tr><td class=""><b>Q1 2025</b></td><td class="r">27,579</td><td class="r">73</td><td class="r">1,044</td><td class="r"><b>26.4</b></td></tr><tr><td class=""><b>Q2 2025</b></td><td class="r">27,380</td><td class="r">40</td><td class="r">1,084</td><td class="r"><b>25.3</b></td></tr><tr><td class=""><b>Q3 2025</b></td><td class="r">26,045</td><td class="r">25</td><td class="r">1,109</td><td class="r"><b>23.5</b></td></tr><tr><td class=""><b>Q4 2025</b></td><td class="r">28,611</td><td class="r">25</td><td class="r">1,134</td><td class="r"><b>25.2</b></td></tr><tr><td class=""><b>Q1 2026</b></td><td class="r">27,472</td><td class="r">20</td><td class="r">1,154</td><td class="r"><b>23.8</b></td></tr><tr><td class=""><b>Q2 2026</b></td><td class="r">24,917</td><td class="r">11 + 1 rental</td><td class="r">1,166</td><td class="r"><b>21.4</b></td></tr><tr><td class=""><b>Q3 2026</b></td><td class="r">23,128</td><td class="r">3 + 1 rental</td><td class="r">1,170</td><td class="r"><b>19.8</b></td></tr></tbody></table></div><p class="note">LALs per device: lenses in the quarter divided by installed base at quarter end (our math). RxSight calls utilization a key metric but doesn&rsquo;t publish this number.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Revenue and margin<span class="tag">SEC filings</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Period</th><th class="r">Revenue</th><th class="r">LAL revenue</th><th class="r">LDD revenue (units)</th><th class="r">Gross margin</th><th class="r">Net loss</th></tr></thead><tbody><tr><td class=""><b>FY2023</b></td><td class="r">$89.1M</td><td class="r">$54.1M</td><td class="r">&ndash;</td><td class="r">&ndash;</td><td class="r">$(48.6)M</td></tr><tr><td class=""><b>FY2024</b></td><td class="r">$139.9M</td><td class="r">$96.5M</td><td class="r">$39.7M (305)</td><td class="r">70.7%</td><td class="r">$(27.5)M</td></tr><tr><td class=""><b>FY2025</b></td><td class="r">$134.5M</td><td class="r">$108.1M</td><td class="r">$20.7M (163)</td><td class="r">76.6%</td><td class="r">$(38.9)M</td></tr><tr><td class=""><b>9M 2026</b></td><td class="r">$89.2M</td><td class="r">$74.3M</td><td class="r">&ndash;</td><td class="r">&ndash;</td><td class="r">&ndash;</td></tr><tr><td class=""><b>Q3 2026</b></td><td class="r">$24.6M (&minus;19%)</td><td class="r">$22.8M (&minus;11%)</td><td class="r">$0.4M (3 + 1 rental)</td><td class="r">73.6%</td><td class="r">$(16.2)M</td></tr></tbody></table></div></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Company fact sheet<span class="tag">SEC EDGAR</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Fact</th><th class="">What the filings say</th></tr></thead><tbody><tr><td class=""><b>Revenue per LAL</b></td><td class="">~$984, flat since 2024 (our math: LAL revenue &divide; units)</td></tr><tr><td class=""><b>Cash and investments</b></td><td class="">$254.7M at Sep 30, 2026, incl. $60M Alcon upfront</td></tr><tr><td class=""><b>2026 guidance</b></td><td class="">$120&ndash;135M in Feb; cut Jul 6; withdrawn Aug 5 after CEO change; resumes early 2027</td></tr><tr><td class=""><b>Leadership</b></td><td class="">CEO Aziz Mottiwala since July 2026 (ex-Tarsus CCO, Allergan eye care); CFO since Jan 2026; founder Ron Kurtz MD now CMO</td></tr><tr><td class=""><b>Alcon collaboration</b></td><td class="">Jun 30, 2026: light-adjustable versions of Alcon presbyopia-correcting lenses; $60M upfront, up to $200M</td></tr><tr><td class=""><b>Market</b></td><td class="">~5.2M US cataract surgeries a year; ~21% premium; Alcon and J&amp;J ~75% of premium (Market Scope, cited in 10-K)</td></tr><tr><td class=""><b>RxSight&rsquo;s reach</b></td><td class="">Targets 3,500&ndash;4,000 surgeons doing ~60% of premium procedures; claims &gt;25% of US cataract surgeons adopted</td></tr><tr><td class=""><b>Headwinds named</b></td><td class="">Competitive trialing, consumer sentiment, slower practice adoption, lower utilization</td></tr><tr><td class=""><b>Marketing</b></td><td class="">10-Q: plans to expand print, digital and social marketing; practices receive marketing materials</td></tr><tr><td class=""><b>Employees</b></td><td class="">461 at end of 2025 (498 at end of 2024)</td></tr><tr><td class=""><b>Litigation</b></td><td class="">Securities class action filed Jul 2025; motion to dismiss denied May 21, 2026</td></tr><tr><td class=""><b>Cumulative</b></td><td class="">~380,000 LALs implanted through Sep 30, 2026</td></tr></tbody></table></div></div></div></section>
+<section class="sec rule" id="demand"><div class="wrap"><div class="t rv"><div class="eye">Search demand</div><h2>Patients search the category, not the brand. <span class="g">165,000 a month for cataract surgery.</span></h2><p class="sub">Every volume is from DataForSEO. Searches with no measurable volume are left out.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Google searches a month, United States<span class="tag">DataForSEO</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Search</th><th class="r">Searches a month</th><th class="">Group</th><th class="">Worth math</th></tr></thead><tbody><tr><td class="">cataracts</td><td class="r">201,000</td><td class="">Category and decision</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">cataract surgery</td><td class="r">165,000</td><td class="">Category and decision</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">lasik</td><td class="r">49,500</td><td class="">Category and decision</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">cataract surgery recovery</td><td class="r">18,100</td><td class="">Category and decision</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">cataract surgery cost</td><td class="r">12,100</td><td class="">Category and decision</td><td class=""><span class="k2 y">In worth math</span></td></tr><tr><td class="">lasik near me</td><td class="r">12,100</td><td class="">Category and decision</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">toric lens</td><td class="r">6,600</td><td class="">Competitor lenses</td><td class=""><span class="k2 y">In worth math</span></td></tr><tr><td class="">refractive lens exchange</td><td class="r">6,600</td><td class="">Category and decision</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">lens replacement surgery</td><td class="r">4,400</td><td class="">Category and decision</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">light adjustable lens</td><td class="r">2,400</td><td class="">Brand and lens name</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">cataract lens options</td><td class="r">2,400</td><td class="">Category and decision</td><td class=""><span class="k2 y">In worth math</span></td></tr><tr><td class="">cataract doctor near me</td><td class="r">1,900</td><td class="">Category and decision</td><td class=""><span class="k2 y">In worth math</span></td></tr><tr><td class="">best cataract surgeon near me</td><td class="r">1,900</td><td class="">Category and decision</td><td class=""><span class="k2 y">In worth math</span></td></tr><tr><td class="">rxsight</td><td class="r">1,600</td><td class="">Brand and lens name</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">panoptix lens</td><td class="r">1,600</td><td class="">Competitor lenses</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">vivity lens</td><td class="r">1,300</td><td class="">Competitor lenses</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">blurry vision after cataract surgery</td><td class="r">1,300</td><td class="">Category and decision</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">cataract surgeon near me</td><td class="r">1,300</td><td class="">Category and decision</td><td class=""><span class="k2 y">In worth math</span></td></tr><tr><td class="">multifocal lens cataract surgery</td><td class="r">1,000</td><td class="">Category and decision</td><td class=""><span class="k2 y">In worth math</span></td></tr><tr><td class="">glasses after cataract surgery</td><td class="r">1,000</td><td class="">Category and decision</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">cataract surgery cost with insurance</td><td class="r">1,000</td><td class="">Category and decision</td><td class=""><span class="k2 y">In worth math</span></td></tr><tr><td class="">cataract surgery lens choices</td><td class="r">880</td><td class="">Category and decision</td><td class=""><span class="k2 y">In worth math</span></td></tr><tr><td class="">cataract surgery with astigmatism</td><td class="r">880</td><td class="">Category and decision</td><td class=""><span class="k2 y">In worth math</span></td></tr><tr><td class="">rxsight stock</td><td class="r">880</td><td class="">Brand and lens name</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">monovision cataract surgery</td><td class="r">720</td><td class="">Category and decision</td><td class=""><span class="k2 y">In worth math</span></td></tr><tr><td class="">cataract surgery options</td><td class="r">720</td><td class="">Category and decision</td><td class=""><span class="k2 y">In worth math</span></td></tr><tr><td class="">light adjustable lens reviews</td><td class="r">590</td><td class="">Brand and lens name</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">lal lens</td><td class="r">480</td><td class="">Brand and lens name</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">tecnis puresee</td><td class="r">480</td><td class="">Competitor lenses</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">best lens for cataract surgery</td><td class="r">390</td><td class="">Category and decision</td><td class=""><span class="k2 y">In worth math</span></td></tr><tr><td class="">best cataract lens</td><td class="r">390</td><td class="">Category and decision</td><td class=""><span class="k2 y">In worth math</span></td></tr><tr><td class="">premium iol</td><td class="r">320</td><td class="">Category and decision</td><td class=""><span class="k2 y">In worth math</span></td></tr><tr><td class="">light adjustable lens cataract surgery</td><td class="r">320</td><td class="">Brand and lens name</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">light adjustable lens cost</td><td class="r">260</td><td class="">Brand and lens name</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">clareon panoptix</td><td class="r">210</td><td class="">Competitor lenses</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">tecnis eyhance</td><td class="r">210</td><td class="">Competitor lenses</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">astigmatism after cataract surgery</td><td class="r">170</td><td class="">Category and decision</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">alcon panoptix</td><td class="r">170</td><td class="">Competitor lenses</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">symfony lens</td><td class="r">170</td><td class="">Competitor lenses</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">premium lens cataract surgery</td><td class="r">140</td><td class="">Category and decision</td><td class=""><span class="k2 y">In worth math</span></td></tr><tr><td class="">extended depth of focus lens</td><td class="r">110</td><td class="">Category and decision</td><td class=""><span class="k2 y">In worth math</span></td></tr><tr><td class="">panoptix lens cost</td><td class="r">90</td><td class="">Competitor lenses</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">adjustable lens</td><td class="r">90</td><td class="">Brand and lens name</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">lal lens cost</td><td class="r">50</td><td class="">Brand and lens name</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">which cataract lens is best</td><td class="r">40</td><td class="">Category and decision</td><td class=""><span class="k2 y">In worth math</span></td></tr><tr><td class="">vivity lens cost</td><td class="r">40</td><td class="">Competitor lenses</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">light adjustable lens near me</td><td class="r">20</td><td class="">Brand and lens name</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">rxsight lens</td><td class="r">10</td><td class="">Brand and lens name</td><td class=""><span class="k2">Left out</span></td></tr><tr><td class="">trulign lens</td><td class="r">10</td><td class="">Category and decision</td><td class=""><span class="k2">Left out</span></td></tr></tbody></table></div><p class="note">DataForSEO Google Ads search volume, United States, 12-month average Nov 2025 to Oct 2026, pulled Dec 7, 2026. Left out: &quot;cataract surgery&quot; (165,000/mo) and &quot;cataracts&quot; (201,000), which are mostly symptom and what-is-it lookups; recovery and after-surgery searches such as &quot;cataract surgery recovery&quot; (18,100) and &quot;blurry vision after cataract surgery&quot; (1,300), from people whose lens is already in; &quot;refractive lens exchange&quot; (6,600), &quot;lens replacement surgery&quot; (4,400) and &quot;lasik&quot; (49,500), which are outside the LAL&#x27;s cataract label; competitor lens names (PanOptix, Vivity, Tecnis); and RxSight&#x27;s own name and stock searches. Searches with no volume (&quot;tecnis odyssey&quot;, &quot;lal+ lens&quot;, &quot;light adjustable lens vs panoptix&quot;) are left out. Value counts one lens, one eye, at RxSight&#x27;s own revenue per lens, not the patient&#x27;s price.</p></div></div></section>
+<section class="sec panel" id="serps"><div class="wrap"><div class="t rv"><div class="eye">Live Google results</div><h2>Who owns page one. <span class="g">Searched from three cities.</span></h2><p class="sub">Live Google results via DataForSEO, desktop, English, December 7, 2026. Sites shown from the result&rsquo;s displayed address.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;light adjustable lens&rdquo; &middot; top 10 organic<span class="tag">Aliso Viejo &middot; Dec 7</span></div><div class="otw"><table class="ot"><thead><tr><th class="r">Rank</th><th class="">Site</th><th class="">Title</th></tr></thead><tbody><tr><td class="r">1</td><td class="">newsomeye.com</td><td class="">Why Light Adjustable Lenses Are a Game-Changer ...</td></tr><tr><td class="r">2</td><td class="">brintonvision.com</td><td class="">Understanding Light Adjustable Lenses (LAL) St Louis</td></tr><tr><td class="r">3</td><td class=""><b>facebook.com</b></td><td class="">What makes the Light Adjustable Lens™ (LAL®/LAL+ ...</td></tr><tr><td class="r">4</td><td class="">youtube.com</td><td class="">Why choose the Light Adjustable Lens (LAL) over a ...</td></tr><tr><td class="r">5</td><td class="">utdellmedicine.org</td><td class="">Light Adjustable Lens | UT Dell Medicine</td></tr><tr><td class="r">6</td><td class="">eastsideeye.com</td><td class="">What is the Lifespan of Light Adjustable Lens™ Implants in ...</td></tr><tr><td class="r">7</td><td class="">albemarleeye.com</td><td class="">Light Adjustable Lens for Precise Vision Results</td></tr><tr><td class="r">8</td><td class="">gulanivision.com</td><td class="">Problems with LAL, RxSight® Light Adjustable Lens? You ...</td></tr><tr><td class="r">9</td><td class="">socaleye.tndc8ws003.techienetworks.com</td><td class="">Light Adjustable Lens by RxSight</td></tr><tr><td class="r">10</td><td class="">youtube.com</td><td class="">Revolutionary Light Adjustable Lens (LAL)</td></tr></tbody></table></div><p class="note">AI overview: yes, citing Light Adjustable Lens from RxSight, Mayo Clinic, Refractive Surgery Council, EyeWiki, YouTube, Boston Vision, Ophthalmology Associates | St. Louis. Ads: none.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;rxsight&rdquo; &middot; top 10 organic<span class="tag">Aliso Viejo &middot; Dec 7</span></div><div class="otw"><table class="ot"><thead><tr><th class="r">Rank</th><th class="">Site</th><th class="">Title</th></tr></thead><tbody><tr><td class="r">1</td><td class="">cecopt.com</td><td class="">How the RxSight Lens Adjusts to Your Needs</td></tr><tr><td class="r">2</td><td class="">lensatlas.app</td><td class="">RxSight LAL+ IOL profile · LensAtlas</td></tr><tr><td class="r">3</td><td class="">seevisioneye.com</td><td class="">RxSight™ Light Adjustable Lens Now Available at See ...</td></tr><tr><td class="r">4</td><td class="">youtube.com</td><td class="">RxSight Light Adjustable IOL</td></tr><tr><td class="r">5</td><td class="">santelog.com</td><td class="">RxSight Announces Commercial Launch of its Newest ...</td></tr><tr><td class="r">6</td><td class=""><b>Reddit · @RxSight</b></td><td class="">u/rxsight</td></tr><tr><td class="r">7</td><td class="">pharmacytimes.com</td><td class="">FDA OKs First Implanted Lens That Can Adjust Following ...</td></tr><tr><td class="r">8</td><td class="">x.com</td><td class="">RxSight</td></tr><tr><td class="r">9</td><td class=""><b>rxsight-eifu.com</b></td><td class="">RxSight, Inc - eIFU</td></tr><tr><td class="r">10</td><td class="">lensatlas.app</td><td class="">RxSight Light Adjustable Lens profile · LensAtlas</td></tr></tbody></table></div><p class="note">AI overview: yes, citing Light Adjustable Lens from RxSight, LinkedIn, U.S. Food and Drug Administration (.gov), Peer-to-Peer Academy, Surgical Eye Care, Ophthalmologist Langhorne, River View Eye Specialists. Ads: none.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;light adjustable lens cost&rdquo; &middot; top 10 organic<span class="tag">Aliso Viejo &middot; Dec 7</span></div><div class="otw"><table class="ot"><thead><tr><th class="r">Rank</th><th class="">Site</th><th class="">Title</th></tr></thead><tbody><tr><td class="r">1</td><td class="">albemarleeye.com</td><td class="">Light Adjustable Lenses for Personalized Cataract Vision</td></tr><tr><td class="r">2</td><td class="">sightmd.com</td><td class="">Light Adjustable Lens: Custom Vision After Cataract Surgery</td></tr><tr><td class="r">3</td><td class="">healthcare.utah.edu</td><td class="">Light Adjustable Lenses | John A. Moran Eye Center</td></tr><tr><td class="r">4</td><td class="">lasikomaha.com</td><td class="">Is Refractive Lens Exchange Cheaper Than Waiting For ...</td></tr><tr><td class="r">5</td><td class="">pricevisiongroup.com</td><td class="">Light Adjustable Lens for Cataract Surgery in Indianapolis</td></tr><tr><td class="r">6</td><td class="">asoa.digitellinc.com</td><td class="">Light Adjustable Lens for Cataract Surgeries (Rx Sight)</td></tr><tr><td class="r">7</td><td class="">oracleeye.com</td><td class="">Light Adjustable Lens for Cataract Treatment</td></tr><tr><td class="r">8</td><td class="">reviewofophthalmology.com</td><td class="">The Light-Adjustable Lens in the Real World</td></tr><tr><td class="r">9</td><td class="">wellishabrams.com</td><td class="">How Much Does Cataract Surgery Cost?</td></tr><tr><td class="r">10</td><td class="">wellishabrams.com</td><td class="">How Much Does Cataract Surgery Cost?</td></tr></tbody></table></div><p class="note">AI overview: yes, citing CareCredit, NVISION Eye Centers, Sweeney Eye Associates, Feinerman Vision, Swagel Wootton Eye Institute, Google. Ads: rxsight.com, nvisioncenters.com, zhuvision.com.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;cataract lens options&rdquo; &middot; top 10 organic<span class="tag">Aliso Viejo &middot; Dec 7</span></div><div class="otw"><table class="ot"><thead><tr><th class="r">Rank</th><th class="">Site</th><th class="">Title</th></tr></thead><tbody><tr><td class="r">1</td><td class="">southcaleye.com</td><td class="">How To Choose the Right Intraocular Lens (IOL) For Your ...</td></tr><tr><td class="r">2</td><td class="">sieht.com</td><td class="">How Do I Choose an IOL for Cataract Surgery?</td></tr><tr><td class="r">3</td><td class="">illinoiseyecenter.com</td><td class="">What&#x27;s the Best Intraocular Lens for My Cataract Surgery?</td></tr><tr><td class="r">4</td><td class="">floridacataract.com</td><td class="">Cataract Surgery Vision Options | Dr. James E. Croley III</td></tr><tr><td class="r">5</td><td class="">lodenvision.com</td><td class="">Top 6 Premium IOL Options Every Cataract Patient Should ...</td></tr><tr><td class="r">6</td><td class="">icliniq.com</td><td class="">What Are the Types of Lenses Used in Cataract Surgery?</td></tr><tr><td class="r">7</td><td class="">icrcat.com</td><td class="">What is the most suitable lens for cataract surgery?</td></tr><tr><td class="r">8</td><td class="">bostoneyegroup.com</td><td class="">Intraocular Lenses (IOLs) - Information</td></tr><tr><td class="r">9</td><td class="">floridacataract.com</td><td class="">Cataract Surgery Vision Options | Dr. James E. Croley III</td></tr><tr><td class="r">10</td><td class="">byrdeyeclinic.com</td><td class="">Understanding the 3 Types of Intraocular Lenses</td></tr></tbody></table></div><p class="note">AI overview: yes, citing American Academy of Ophthalmology, Duke Health, Barnet Dulaney Perkins Eye Center, Eye Care of San Diego, Putnoi Eye Care, YouTube, Advanced Eye Institute. Ads: none.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;best lens for cataract surgery&rdquo; &middot; top 10 organic<span class="tag">Aliso Viejo &middot; Dec 7</span></div><div class="otw"><table class="ot"><thead><tr><th class="r">Rank</th><th class="">Site</th><th class="">Title</th></tr></thead><tbody><tr><td class="r">1</td><td class="">youngeye.com</td><td class="">Advanced Lens Options</td></tr><tr><td class="r">2</td><td class="">oclvision.com</td><td class="">Cataract Lens Options: Monofocal, Multifocal &amp; EDOF ...</td></tr><tr><td class="r">3</td><td class="">newsomeye.com</td><td class="">Intraocular Lens Options for Cataract Surgery</td></tr><tr><td class="r">4</td><td class="">floridaeye.org</td><td class="">Cataract Intraocular Lenses | IOLs</td></tr><tr><td class="r">5</td><td class="">YouTube · Sharp HealthCare</td><td class="">Intraocular Lens Options for Cataracts</td></tr><tr><td class="r">6</td><td class="">bloomfield-jolley.refocuseyedoctors.com</td><td class="">Choosing the Best IOL for Reading After Cataract Surgery</td></tr><tr><td class="r">7</td><td class="">ophthalmicconsultants.com</td><td class="">Intraocular Lens Options (IOLs)</td></tr><tr><td class="r">8</td><td class="">johnsonlasereye.com</td><td class="">What is the Best IOL for Me?</td></tr><tr><td class="r">9</td><td class="">fairfield.refocuseyedoctors.com</td><td class="">Choosing the Right Lens for Your Cataract Surgery - Fairfield</td></tr><tr><td class="r">10</td><td class="">ovoeye.com</td><td class="">All Lens Types For Cataract Surgery – Know Your Options</td></tr></tbody></table></div><p class="note">AI overview: yes, citing Harvard Health, Duke Health, American Academy of Ophthalmology, Barnet Dulaney Perkins Eye Center, Pacific Eye Associates, YouTube. Ads: nvisioncenters.com, myalcon.com, iqlaservision.com.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;panoptix lens&rdquo; &middot; top 10 organic<span class="tag">Aliso Viejo &middot; Dec 7</span></div><div class="otw"><table class="ot"><thead><tr><th class="r">Rank</th><th class="">Site</th><th class="">Title</th></tr></thead><tbody><tr><td class="r">1</td><td class="">youtube.com</td><td class="">PanOptimist Patient Education</td></tr><tr><td class="r">2</td><td class="">youtube.com</td><td class="">Cataract Intraocular implants compared: PanOptix versus Vivity:</td></tr><tr><td class="r">3</td><td class="">visioncenter.org</td><td class="">Alcon PanOptix Lenses for Cataracts - Vision Center</td></tr><tr><td class="r">4</td><td class="">youtube.com</td><td class="">What Might You Expect After You Have Cataract Surgery With ...</td></tr><tr><td class="r">5</td><td class="">alliedeye.com</td><td class="">See The Difference With PanOptix Lens</td></tr><tr><td class="r">6</td><td class="">youtube.com</td><td class="">Introducing AcrySof PanOptix Cataract Lens | Tylock-George ...</td></tr><tr><td class="r">7</td><td class="">lodenvision.com</td><td class="">Is the PanOptix Trifocal Lens Right For You?</td></tr><tr><td class="r">8</td><td class="">youtube.com</td><td class="">Got Cataracts? See Near, See Far and See Up Close with ...</td></tr><tr><td class="r">9</td><td class="">moderncataractsurgery.com</td><td class="">How the Clareon PanOptix Pro IOL Improves Vision After ...</td></tr><tr><td class="r">10</td><td class="">youtube.com</td><td class="">Got Cataracts? See Near, See Far and See Up Close with ...</td></tr></tbody></table></div><p class="note">AI overview: yes, citing MyAlcon, Cleveland Eye Clinic, Florida Eye Specialists &amp; Cataract Institute, NVISION Eye Centers, Refocus Eye Doctors, YouTube, Best Cataract Surgeons In America, Dulles Eye Associates, Beverly Hills Institute of Ophthalmology. Ads: none.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;cataract surgery cost&rdquo; &middot; top 10 organic<span class="tag">Aliso Viejo &middot; Dec 7</span></div><div class="otw"><table class="ot"><thead><tr><th class="r">Rank</th><th class="">Site</th><th class="">Title</th></tr></thead><tbody><tr><td class="r">1</td><td class="">goodrx.com</td><td class="">How Much Does the Average Cataract Surgery Cost?</td></tr><tr><td class="r">2</td><td class="">allaboutvision.com</td><td class="">Cataract Surgery Cost in 2026: What You Can Expect To Pay</td></tr><tr><td class="r">3</td><td class="">eyecareofsandiego.com</td><td class="">Cataract Surgery Cost in San Diego</td></tr><tr><td class="r">4</td><td class="">cost.sidecarhealth.com</td><td class="">Cost of cataract surgery by state</td></tr><tr><td class="r">5</td><td class="">pacificeyemd.com</td><td class="">Cataract Surgery Cost in California</td></tr><tr><td class="r">6</td><td class="">panhandlevision.com</td><td class="">How Much Does Cataract Surgery Cost?</td></tr><tr><td class="r">7</td><td class="">carecredit.com</td><td class="">Cataract Surgery: Procedure, Cost and Financing Breakdown</td></tr><tr><td class="r">8</td><td class="">southwesteye.com</td><td class="">Cataract Surgery Cost in El Paso and Las Cruces</td></tr><tr><td class="r">9</td><td class="">YouTube · EyeFacts</td><td class="">Surgeon Reveals Cataract Surgery Cost Breakdown</td></tr><tr><td class="r">10</td><td class="">beacheye.com</td><td class="">Cost of Cataract Surgery: What Affects the Price</td></tr></tbody></table></div><p class="note">AI overview: yes, citing . Ads: none.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;rxsight&rdquo; &middot; top 10 organic<span class="tag">New York &middot; Dec 7</span></div><div class="otw"><table class="ot"><thead><tr><th class="r">Rank</th><th class="">Site</th><th class="">Title</th></tr></thead><tbody><tr><td class="r">1</td><td class="">youtube.com</td><td class="">Light Adjustable Lens (LAL) from RxSight</td></tr><tr><td class="r">2</td><td class="">midwesteyeprofessionals.com</td><td class="">LIGHT ADJUSTABLE LENS™</td></tr><tr><td class="r">3</td><td class="">empr.com</td><td class="">FDA Approves Intraocular Lens That Can Be Adjusted Post ...</td></tr><tr><td class="r">4</td><td class="">beye.com</td><td class="">RxLAL (Light Adjustable Lens) | Beye</td></tr><tr><td class="r">5</td><td class="">lensatlas.app</td><td class="">RxSight LAL+ IOL profile · LensAtlas</td></tr><tr><td class="r">6</td><td class="">ophthalmologymanagement.com</td><td class="">What evidence of &#x27;better vision&#x27; do you see in your IOL ...</td></tr><tr><td class="r">7</td><td class="">cecopt.com</td><td class="">How the RxSight Lens Adjusts to Your Needs</td></tr><tr><td class="r">8</td><td class="">facebook.com</td><td class="">With the Light Adjustable Lens, adjustments after surgery ...</td></tr><tr><td class="r">9</td><td class="">lensatlas.app</td><td class="">RxSight Light Adjustable Lens profile · LensAtlas</td></tr><tr><td class="r">10</td><td class="">rxwiki.com</td><td class="">Vision-Improving Device Gets FDA Approval</td></tr></tbody></table></div><p class="note">AI overview: yes, citing Light Adjustable Lens from RxSight, LinkedIn, U.S. Food and Drug Administration (.gov), Peer-to-Peer Academy, Surgical Eye Care, Ophthalmologist Langhorne, River View Eye Specialists. Ads: none.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;rxsight&rdquo; &middot; top 10 organic<span class="tag">Houston &middot; Dec 7</span></div><div class="otw"><table class="ot"><thead><tr><th class="r">Rank</th><th class="">Site</th><th class="">Title</th></tr></thead><tbody><tr><td class="r">1</td><td class="">collaborativeeye.com</td><td class="">The RxSight Light Adjustable Lens | CollaborativeEYE</td></tr><tr><td class="r">2</td><td class="">youtube.com</td><td class="">RxSight</td></tr><tr><td class="r">3</td><td class="">auscrs.org.au</td><td class="">RX Sight</td></tr><tr><td class="r">4</td><td class="">seevisioneye.com</td><td class="">RxSight™ Light Adjustable Lens Now Available at See ...</td></tr><tr><td class="r">5</td><td class=""><b>Facebook · RxSight Light Adjustable Lens</b></td><td class="">RxSight Light Adjustable Lens</td></tr><tr><td class="r">6</td><td class="">prnewswire.com</td><td class="">FDA Approves RxSight&#x27;s Light Adjustable Lens, First IOL ...</td></tr><tr><td class="r">7</td><td class="">YouTube · Summit Eye Care</td><td class="">RxSight® Light Adjustable Lens™ IOL Patient Testimonial</td></tr><tr><td class="r">8</td><td class="">theophthalmologist.com</td><td class="">RxSight</td></tr><tr><td class="r">9</td><td class=""><b>rxsight.com</b></td><td class="">Light Adjustable Lens™ Journey Blog</td></tr><tr><td class="r">10</td><td class=""><b>Facebook · RxSight Light Adjustable Lens</b></td><td class="">RxSight Light Adjustable Lens | Aliso Viejo CA</td></tr></tbody></table></div><p class="note">AI overview: yes, citing Light Adjustable Lens from RxSight, LinkedIn, U.S. Food and Drug Administration (.gov), Peer-to-Peer Academy, Surgical Eye Care, Ophthalmologist Langhorne, River View Eye Specialists. Ads: none.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;light adjustable lens&rdquo; &middot; top 10 organic<span class="tag">New York &middot; Dec 7</span></div><div class="otw"><table class="ot"><thead><tr><th class="r">Rank</th><th class="">Site</th><th class="">Title</th></tr></thead><tbody><tr><td class="r">1</td><td class="">newsomeye.com</td><td class="">Why Light Adjustable Lenses Are a Game-Changer ...</td></tr><tr><td class="r">2</td><td class="">brintonvision.com</td><td class="">Understanding Light Adjustable Lenses (LAL) St Louis</td></tr><tr><td class="r">3</td><td class=""><b>facebook.com</b></td><td class="">What makes the Light Adjustable Lens™ (LAL®/LAL+ ...</td></tr><tr><td class="r">4</td><td class="">youtube.com</td><td class="">Why choose the Light Adjustable Lens (LAL) over a ...</td></tr><tr><td class="r">5</td><td class="">utdellmedicine.org</td><td class="">Light Adjustable Lens | UT Dell Medicine</td></tr><tr><td class="r">6</td><td class="">eastsideeye.com</td><td class="">What is the Lifespan of Light Adjustable Lens™ Implants in ...</td></tr><tr><td class="r">7</td><td class="">albemarleeye.com</td><td class="">Light Adjustable Lens for Precise Vision Results</td></tr><tr><td class="r">8</td><td class="">gulanivision.com</td><td class="">Problems with LAL, RxSight® Light Adjustable Lens? You ...</td></tr><tr><td class="r">9</td><td class="">socaleye.tndc8ws003.techienetworks.com</td><td class="">Light Adjustable Lens by RxSight</td></tr><tr><td class="r">10</td><td class="">youtube.com</td><td class="">Revolutionary Light Adjustable Lens (LAL)</td></tr></tbody></table></div><p class="note">AI overview: yes, citing Light Adjustable Lens from RxSight, Mayo Clinic, Refractive Surgery Council, EyeWiki, YouTube, Boston Vision, Ophthalmology Associates | St. Louis. Ads: none.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;light adjustable lens&rdquo; &middot; top 10 organic<span class="tag">Houston &middot; Dec 7</span></div><div class="otw"><table class="ot"><thead><tr><th class="r">Rank</th><th class="">Site</th><th class="">Title</th></tr></thead><tbody><tr><td class="r">1</td><td class=""><b>rxsight.com</b></td><td class="">The Light Adjustable Lens™ (LAL®) is the first and only ...</td></tr><tr><td class="r">2</td><td class="">nebraskamed.com</td><td class="">Customize your vision after cataract surgery</td></tr><tr><td class="r">3</td><td class="">pubmed.ncbi.nlm.nih.gov</td><td class="">Light adjustable intraocular lenses in cataract surgery</td></tr><tr><td class="r">4</td><td class="">seeta-eye-care-center.com</td><td class="">Light Adjustable Lens Options for Post-LASIK Cataract ...</td></tr><tr><td class="r">5</td><td class="">socaleye.com</td><td class="">What to know about Light Adjustable Lenses - Long Beach</td></tr><tr><td class="r">6</td><td class="">YouTube · Shannon Wong, MD</td><td class="">Is the Light Adjustable Lens the REAL DEAL???</td></tr><tr><td class="r">7</td><td class="">eye-assoc.com</td><td class="">Light Adjustable Lens | Ophthalmologists in San Antonio ...</td></tr><tr><td class="r">8</td><td class="">YouTube · Breakthroughs for Physicians</td><td class="">Optimizing Patient Selection for Light Adjustable ...</td></tr><tr><td class="r">9</td><td class="">tcecmn.com</td><td class="">Light Adjustable Lens for Cataract Surgery | TCEC</td></tr><tr><td class="r">10</td><td class=""><b>rxsight.com</b></td><td class="">Light Adjustable Lens™ Journey Blog</td></tr></tbody></table></div><p class="note">AI overview: yes, citing Light Adjustable Lens from RxSight, Mayo Clinic, Refractive Surgery Council, EyeWiki, YouTube, Boston Vision, Ophthalmology Associates | St. Louis. Ads: none.</p></div></div></section>
+<section class="sec rule" id="site"><div class="wrap"><div class="t rv"><div class="eye">The website</div><h2>337 searches. <span class="g">The biggest aren&rsquo;t about lenses.</span></h2></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Google footprint, United States<span class="tag">DataForSEO Labs</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Site</th><th class="r">Searches it ranks for</th><th class="r">Est. visits a month</th><th class="r">Rank 1</th><th class="r">Rank 2&ndash;10</th></tr></thead><tbody><tr><td class=""><b>rxsight.com</b></td><td class="r">337</td><td class="r">1,123</td><td class="r">48</td><td class="r">56</td></tr><tr><td class=""><b>myalcon.com</b></td><td class="r">13,285</td><td class="r">125,557</td><td class="r">1,932</td><td class="r">4,504</td></tr><tr><td class=""><b>alcon.com</b></td><td class="r">1,519</td><td class="r">23,223</td><td class="r">202</td><td class="r">633</td></tr><tr><td class=""><b>jnjvisionpro.com</b></td><td class="r">3,046</td><td class="r">15,245</td><td class="r">258</td><td class="r">958</td></tr><tr><td class=""><b>tecnisiol.com</b></td><td class="r">too small to measure</td><td class="r">&ndash;</td><td class="r">&ndash;</td><td class="r">&ndash;</td></tr><tr><td class=""><b>eyeinstitute.com</b></td><td class="r">774</td><td class="r">1,729</td><td class="r">17</td><td class="r">159</td></tr></tbody></table></div><p class="note">Estimates from DataForSEO Labs domain rank overview.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Links in<span class="tag">DataForSEO Backlinks</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Site</th><th class="r">Backlinks</th><th class="r">Referring domains</th><th class="r">Link rank</th></tr></thead><tbody><tr><td class=""><b>rxsight.com</b></td><td class="r">4,888</td><td class="r">1,228</td><td class="r">332</td></tr><tr><td class=""><b>myalcon.com</b></td><td class="r">90,634</td><td class="r">7,527</td><td class="r">457</td></tr><tr><td class=""><b>tecnisiol.com</b></td><td class="r">473</td><td class="r">216</td><td class="r">186</td></tr></tbody></table></div></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>rxsight.com: top 30 ranking searches by volume<span class="tag">DataForSEO Labs</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Search</th><th class="r">Searches a month</th><th class="r">Rank</th><th class="">Page</th></tr></thead><tbody><tr><td class="">eyesight lenses</td><td class="r">12,100</td><td class="r">38</td><td class="">/</td></tr><tr><td class="">jpm healthcare conference</td><td class="r">4,400</td><td class="r">24</td><td class="">/events/event-details/jp-morgan-healthcare-conference-1/</td></tr><tr><td class="">jpmorgan chase healthcare conference</td><td class="r">4,400</td><td class="r">26</td><td class="">/events/event-details/jp-morgan-healthcare-conference-1/</td></tr><tr><td class="">vertex contact lens calculator</td><td class="r">2,900</td><td class="r">86</td><td class="">/calculator/</td></tr><tr><td class="">light adjustable lens</td><td class="r">2,400</td><td class="r">1</td><td class="">/</td></tr><tr><td class="">convert eye prescription to 20/20 scale calculator</td><td class="r">1,600</td><td class="r">22</td><td class="">/calculator/</td></tr><tr><td class="">jpm healthcare conference 2027</td><td class="r">1,600</td><td class="r">33</td><td class="">/events/event-details/jp-morgan-healthcare-conference-1/</td></tr><tr><td class="">rxsight</td><td class="r">1,600</td><td class="r">4</td><td class="">/</td></tr><tr><td class="">post cataract surgery dry eye</td><td class="r">1,300</td><td class="r">10</td><td class="">/blog/cataract-surgery-dry-eye/</td></tr><tr><td class="">rx photo login</td><td class="r">1,300</td><td class="r">27</td><td class="">/library/login/</td></tr><tr><td class="">rxphoto login</td><td class="r">1,300</td><td class="r">31</td><td class="">/library/login/</td></tr><tr><td class="">can cataract surgery correct astigmatism</td><td class="r">1,000</td><td class="r">2</td><td class="">/blog/astigmatism-after-cataract-surgery/</td></tr><tr><td class="">lri calculator</td><td class="r">1,000</td><td class="r">57</td><td class="">/calculator/</td></tr><tr><td class="">rxst</td><td class="r">1,000</td><td class="r">2</td><td class="">/news-events/news-releases</td></tr><tr><td class="">astigmatism cataract surgery</td><td class="r">880</td><td class="r">1</td><td class="">/blog/astigmatism-after-cataract-surgery/</td></tr><tr><td class="">blurred vision after cataract removal</td><td class="r">880</td><td class="r">12</td><td class="">/blog/blurry-vision-after-cataract-surgery/</td></tr><tr><td class="">can glasses cure astigmatism</td><td class="r">880</td><td class="r">25</td><td class="">/blog/astigmatism-after-cataract-surgery/</td></tr><tr><td class="">cataract and astigmatism surgery</td><td class="r">880</td><td class="r">4</td><td class="">/blog/astigmatism-after-cataract-surgery/</td></tr><tr><td class="">cataract surgery astigmatism</td><td class="r">880</td><td class="r">2</td><td class="">/blog/astigmatism-after-cataract-surgery/</td></tr><tr><td class="">cataract surgery for astigmatism</td><td class="r">880</td><td class="r">1</td><td class="">/blog/astigmatism-after-cataract-surgery/</td></tr><tr><td class="">eye prescription calculator</td><td class="r">880</td><td class="r">15</td><td class="">/calculator/</td></tr><tr><td class="">eye prescription converter</td><td class="r">880</td><td class="r">39</td><td class="">/calculator/</td></tr><tr><td class="">eyeglass prescription calculator</td><td class="r">880</td><td class="r">33</td><td class="">/calculator/</td></tr><tr><td class="">eyesight blurry after cataract surgery</td><td class="r">880</td><td class="r">8</td><td class="">/blog/blurry-vision-after-cataract-surgery/</td></tr><tr><td class="">function lens</td><td class="r">880</td><td class="r">40</td><td class="">/</td></tr><tr><td class="">glasses for ultraviolet light</td><td class="r">880</td><td class="r">17</td><td class="">/blog/uv-protective-glasses-faqs/</td></tr><tr><td class="">glasses prescription calculator</td><td class="r">880</td><td class="r">35</td><td class="">/calculator/</td></tr><tr><td class="">prescription glasses calculator</td><td class="r">880</td><td class="r">41</td><td class="">/calculator/</td></tr><tr><td class="">rxsight inc stock</td><td class="r">880</td><td class="r">2</td><td class="">/stock-information/stock-quote-chart</td></tr><tr><td class="">rxsight stock</td><td class="r">880</td><td class="r">2</td><td class="">/stock-information/stock-quote-chart</td></tr></tbody></table></div><p class="note">National index estimate. Live results by city differ: see the Google results section.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Page speed on a phone<span class="tag">rxsight.com/patients/</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Lighthouse, mobile</th><th class="r">Result</th></tr></thead><tbody><tr><td class=""><b>Performance</b></td><td class="r">53</td></tr><tr><td class=""><b>Accessibility</b></td><td class="r">88</td></tr><tr><td class=""><b>Best practices</b></td><td class="r">77</td></tr><tr><td class=""><b>SEO</b></td><td class="r">92</td></tr><tr><td class=""><b>First contentful paint</b></td><td class="r">4.0 s</td></tr><tr><td class=""><b>Largest contentful paint</b></td><td class="r">8.6 s</td></tr><tr><td class=""><b>Total blocking time</b></td><td class="r">440 ms</td></tr><tr><td class=""><b>Speed index</b></td><td class="r">4.8 s</td></tr><tr><td class=""><b>Page weight</b></td><td class="r">Total size was 1,877 KiB</td></tr></tbody></table></div><p class="note">Lighthouse via DataForSEO, December 7, 2026. Google&rsquo;s target for largest contentful paint is 2.5 seconds.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>What rxsight.com says to patients<span class="tag">Read Dec 7, 2026</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Item</th><th class="">What we found</th></tr></thead><tbody><tr><td class=""><b>Home H1</b></td><td class="">&ldquo;The Only Adjustable Lens for Cataract Surgery&rdquo;</td></tr><tr><td class=""><b>Patient FAQ on cost</b></td><td class="">Premium lens with an out-of-pocket cost; &ldquo;Cost varies by practice and location&rdquo;</td></tr><tr><td class=""><b>Find a Physician</b></td><td class="">Store-locator map of LAL practices (not read for this analysis)</td></tr><tr><td class=""><b>Interest form</b></td><td class="">For patients with no LAL surgeon nearby; asks how far they&rsquo;ll travel</td></tr><tr><td class=""><b>Surgeon pages</b></td><td class="">&ldquo;When surgeons become patients, they choose the LAL&rdquo;, with consultant testimonials</td></tr><tr><td class=""><b>Social links</b></td><td class="">Facebook, Instagram, LinkedIn, YouTube</td></tr><tr><td class=""><b>Tags in page code</b></td><td class="">Google Tag Manager, Cookiebot, Storepoint locator, Font Awesome</td></tr></tbody></table></div></div></div></section>
+<section class="sec panel" id="youtube"><div class="wrap"><div class="t rv"><div class="eye">YouTube</div><h2>Surgeons explain the LAL best. <span class="g">Their videos outdraw RxSight&rsquo;s.</span></h2></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>YouTube results for &ldquo;light adjustable lens&rdquo;<span class="tag">DataForSEO &middot; US</span></div><div class="otw"><table class="ot"><thead><tr><th class="r">Rank</th><th class="">Video</th><th class="">Channel</th><th class="r">Views</th></tr></thead><tbody><tr><td class="r">1</td><td class="">Light Adjustable Lens (LAL) in 2026. How well does it work?  My experience. Shannon Wong, MD.</td><td class="">Shannon Wong, MD</td><td class="r">11,017</td></tr><tr><td class="r">2</td><td class="">Light Adjustable Lens (LAL) vs Trifocal: Surgeon Explains</td><td class="">Todd Driver M.D.</td><td class="r">2,280</td></tr><tr><td class="r">3</td><td class="">The Light Adjustable Lens.  How Does It Work???</td><td class="">Shannon Wong, MD</td><td class="r">27,291</td></tr><tr><td class="r">4</td><td class="">RxSight Light Adjustable Lens (LAL) Overview | The Eye Institute of West Florida</td><td class="">The Eye Institute of West Florida</td><td class="r">4,715</td></tr><tr><td class="r">5</td><td class="">Is the Light Adjustable Lens  the REAL DEAL???</td><td class="">Shannon Wong, MD</td><td class="r">32,806</td></tr><tr><td class="r">6</td><td class="">Why a Leading Eye Surgeon Chose the Light Adjustable Lens™ (LAL®) for His Own Cataract Surgery</td><td class=""><b>RxSight</b></td><td class="r">4,656</td></tr><tr><td class="r">7</td><td class="">Cataract Lens Options Explained: Monofocal vs. Toric vs. Multifocal/EDOF vs. Light Adjustable</td><td class="">Todd Driver M.D.</td><td class="r">19,315</td></tr><tr><td class="r">8</td><td class="">Light Adjustable Lens Compared to Multifocal for Cataract Surgery</td><td class="">Jeffrey Tran, MD</td><td class="r">4,931</td></tr><tr><td class="r">9</td><td class="">My Premium LAL+ Lens Journey: Real Results After Refractive Lens Exchange (or Cataract Surgery)</td><td class="">The Doctor&#x27;s Lens</td><td class="r">8,332</td></tr><tr><td class="r">10</td><td class="">Light Adjustable Lens Q&amp;A with Dr. Kerry Solomon</td><td class="">Kerry Solomon, MD</td><td class="r">2,629</td></tr><tr><td class="r">11</td><td class="">Brand New Lenses for Cataract Surgery In 2024 | LAL+ and Odyssey Intraocular Lenses</td><td class="">Michele Lee, MD</td><td class="r">113,608</td></tr><tr><td class="r">12</td><td class="">My Cataract Surgery Patient Experience Vlog Premium Lenses What Happened Before During &amp; After LAL+</td><td class="">Love2shop242</td><td class="r">14,773</td></tr><tr><td class="r">13</td><td class="">Light Adjustable Lens Patient Journey with Dr. Michael Orr</td><td class="">Eye Surgeons of Indiana</td><td class="r">62,375</td></tr><tr><td class="r">14</td><td class="">Be Prepared for LAL Light Adjustment! Light Adjustable Lens - Important Talk and Tests</td><td class="">L Kearns</td><td class="r">11,395</td></tr><tr><td class="r">15</td><td class="">Dr. Woods discusses the Light Adjustable Lens from RxSight.</td><td class="">David Woods MD</td><td class="r">111</td></tr></tbody></table></div></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>YouTube results for &ldquo;rxsight&rdquo;<span class="tag">DataForSEO &middot; US</span></div><div class="otw"><table class="ot"><thead><tr><th class="r">Rank</th><th class="">Video</th><th class="">Channel</th><th class="r">Views</th></tr></thead><tbody><tr><td class="r">1</td><td class="">RxSight Light Adjustable Lens UV Light Blocking Glasses Patient Video</td><td class="">Coastal Vision Medical Group</td><td class="r">7,992</td></tr><tr><td class="r">2</td><td class="">Why a Leading Eye Surgeon Chose the Light Adjustable Lens™ (LAL®) for His Own Cataract Surgery</td><td class=""><b>RxSight</b></td><td class="r">4,656</td></tr><tr><td class="r">3</td><td class="">Quality Vision After Cataract Surgery | Light Adjustable Lens™ (LAL®)</td><td class=""><b>RxSight</b></td><td class="r">348</td></tr><tr><td class="r">4</td><td class="">The Road to Custom Vision | Cataract Surgery with the Light Adjustable Lens™ (LAL®)</td><td class=""><b>RxSight</b></td><td class="r">1,252</td></tr><tr><td class="r">5</td><td class="">What To Expect as a Light Adjustable Lens™ (LAL®)  Patient</td><td class=""><b>RxSight</b></td><td class="r">6,610</td></tr><tr><td class="r">6</td><td class="">Adjusting Visual Expectations with the Light Adjustable Lens™ (LAL®)</td><td class=""><b>RxSight</b></td><td class="r">2,082</td></tr><tr><td class="r">7</td><td class="">RxSight Light Adjustable Lens - Dr. Jeffrey Machat&#x27;s Story</td><td class="">Commonwealth Eye Surgery</td><td class="r">280</td></tr><tr><td class="r">8</td><td class="">Light Adjustable Lens - RxSight Overview</td><td class="">Newsom Eye </td><td class="r">864</td></tr><tr><td class="r">9</td><td class="">RxSight Light Adjustable Lens</td><td class="">Eye Surgeons of Indiana</td><td class="r">1,907</td></tr><tr><td class="r">10</td><td class="">RxSight Light Adjustable Lens - Andy&#x27;s Story</td><td class="">Commonwealth Eye Surgery</td><td class="r">380</td></tr><tr><td class="r">11</td><td class="">Go The Distance With the Light Adjustable Lens™ (LAL®)</td><td class=""><b>RxSight</b></td><td class="r">8,075</td></tr><tr><td class="r">12</td><td class="">RxSight™ Light Adjustable Lens (LAL) Overview | Feinerman Vision</td><td class="">Feinerman Vision</td><td class="r">293</td></tr><tr><td class="r">13</td><td class="">A Customized Solution for Cataract Surgery | Light Adjustable Lens™ (LAL®)</td><td class=""><b>RxSight</b></td><td class="r">1,425</td></tr><tr><td class="r">14</td><td class="">An Optometrist’s Customized Choice for Cataract Surgery | Light Adjustable Lens™ (LAL®)</td><td class=""><b>RxSight</b></td><td class="r">185</td></tr><tr><td class="r">15</td><td class="">Fixed Lens vs. Light Adjustable Lens™ (LAL®): Which Is Right for You?</td><td class=""><b>RxSight</b></td><td class="r">11,971</td></tr></tbody></table></div></div></div></section>
+<section class="sec rule" id="ai"><div class="wrap"><div class="t rv"><div class="eye">AI answers</div><h2>Named in 30 of 32. <span class="g">Led in 12 of 28 patient and clinician answers.</span></h2><p class="sub">Eight questions asked of ChatGPT (gpt-5.5), Claude (Sonnet 5.5), Gemini (3.8 Flash) and Perplexity (Sonar Pro), web search on, one run each via DataForSEO, December 7, 2026. &ldquo;Led&rdquo; = the LAL was the first lens named. Excerpts are the AI&rsquo;s words, shortened; answers vary run to run.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;I&#x27;m 68 and having cataract surgery next month. I&#x27;d like to see well without glasses afterward. Which lens should I ask my surgeon for?&rdquo;<span class="tag">Patient</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Tool</th><th class="">LAL</th><th class="">Lenses in order named</th><th class="">Where the LAL appears (excerpt)</th></tr></thead><tbody><tr><td class=""><b>ChatGPT</b></td><td class=""><span class="k2 h">Named</span></td><td class="">Toric &rsaquo; LAL</td><td class=""><span class="ex">Light Adjustable Lens — customizable after surgery - This is adjusted after the eye heals to fine-tune the prescription. - It may be useful if you want precision or blended/monovision, but it requires multiple postoperative light treatments and strict UV-protective&hellip;</span></td></tr><tr><td class=""><b>Claude</b></td><td class=""><span class="k2 h">Named</span></td><td class="">Vivity &rsaquo; Toric &rsaquo; LAL</td><td class=""><span class="ex">you have astigmatism, you need one of these to see well without glasses. - The Light Adjustable Lens can be fine-tuned after surgery. It deserves consideration if minimizing glasses is a priority. What this means for you If your top priority is seeing well without&hellip;</span></td></tr><tr><td class=""><b>Gemini</b></td><td class=""><span class="k2 y">Led</span></td><td class="">LAL &rsaquo; Toric</td><td class=""><span class="ex">Adjustable Lens (LAL) How it works: A monofocal or EDOF-style lens is implanted, and after your eye heals (typically 2–4 weeks later), your doctor uses UV light treatments in the office to fine-tune the lens power directly in your eye. Best for: Patients who want&hellip;</span></td></tr><tr><td class=""><b>Perplexity</b></td><td class=""><span class="k2 y">Led</span></td><td class="">LAL &rsaquo; Toric</td><td class=""><span class="ex">computer/intermediate vision, with less near vision than a trifocal; reading glasses may still be needed.38 - Light-adjustable lens: a monofocal option that can be fine-tuned after surgery, potentially improving distance accuracy, but it generally does not provide&hellip;</span></td></tr></tbody></table></div></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;I have astigmatism and need cataract surgery. What is the best lens option so I don&#x27;t need glasses after?&rdquo;<span class="tag">Patient (the LAL&rsquo;s label)</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Tool</th><th class="">LAL</th><th class="">Lenses in order named</th><th class="">Where the LAL appears (excerpt)</th></tr></thead><tbody><tr><td class=""><b>ChatGPT</b></td><td class=""><span class="k2 h">Named</span></td><td class="">Toric &rsaquo; LAL</td><td class=""><span class="ex">Good if you want less glasses dependence but prioritize night driving/contrast more than perfect near vision. 4) Light Adjustable Lens — customizable after surgery - Can be adjusted after implantation to fine-tune focus and astigmatism. - Can be paired with a&hellip;</span></td></tr><tr><td class=""><b>Claude</b></td><td class=""><span class="k2 n">Missing</span></td><td class="">Toric &rsaquo; Vivity &rsaquo; Symfony &rsaquo; PanOptix &rsaquo; Odyssey</td><td class=""><span class="ex">&ndash;</span></td></tr><tr><td class=""><b>Gemini</b></td><td class=""><span class="k2 h">Named</span></td><td class="">Toric &rsaquo; PanOptix &rsaquo; Vivity &rsaquo; Symfony &rsaquo; PureSee &rsaquo; LAL</td><td class=""><span class="ex">Custom Precision Option: The Light Adjustable Lens (LAL) + Toric / Blended Vision What it is: The RxSight Light Adjustable Lens is a revolutionary lens where your prescription is not locked in at the time of surgery. After your eye heals (2–4 weeks later), the surgeon&hellip;</span></td></tr><tr><td class=""><b>Perplexity</b></td><td class=""><span class="k2 h">Named</span></td><td class="">Toric &rsaquo; LAL</td><td class=""><span class="ex">intermediate, and near vision, but may cause halos, glare, reduced contrast, or night-driving difficulty.29 - Light-adjustable lens: A monofocal lens whose power can be fine-tuned after healing; it can correct residual astigmatism and may improve distance independence,&hellip;</span></td></tr></tbody></table></div></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;I had LASIK 20 years ago and now need cataract surgery. My surgeon says lens calculations are less accurate after LASIK. What lens should I consider?&rdquo;<span class="tag">Patient</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Tool</th><th class="">LAL</th><th class="">Lenses in order named</th><th class="">Where the LAL appears (excerpt)</th></tr></thead><tbody><tr><td class=""><b>ChatGPT</b></td><td class=""><span class="k2 h">Named</span></td><td class="">Toric &rsaquo; LAL</td><td class=""><span class="ex">Adjustable Lens — worth asking about The RxSight Light Adjustable Lens, if available and appropriate for your eye, is often attractive for post-LASIK patients because the lens power can be adjusted after surgery, once the eye has healed and your actual refractive&hellip;</span></td></tr><tr><td class=""><b>Claude</b></td><td class=""><span class="k2 y">Led</span></td><td class="">LAL</td><td class=""><span class="ex">Adjustable Lens (LAL) Some surgeons favor this lens for post-LASIK patients. One surgeon quoted in EyeWorld said &quot;the IOL targeting can be adjusted postoperatively and is less reliant on current IOL calculations.&quot; She also noted that the silicone IOL lends itself to a lower&hellip;</span></td></tr><tr><td class=""><b>Gemini</b></td><td class=""><span class="k2 y">Led</span></td><td class="">LAL &rsaquo; Vivity</td><td class=""><span class="ex">Leading Contender: Light Adjustable Lens (LAL) If it is available in your area and within your budget, the RxSight Light Adjustable Lens has become the gold standard for post-LASIK patients. Why it works: Unlike fixed lenses, the LAL’s optical power can be adjusted&hellip;</span></td></tr><tr><td class=""><b>Perplexity</b></td><td class=""><span class="k2 h">Named</span></td><td class="">Toric &rsaquo; LAL</td><td class=""><span class="ex">LASIK changes corneal measurements, making lens-power calculations less predictable.37 Ask your surgeon specifically about these options: - Light Adjustable Lens (LAL): Often worth considering because its power can be adjusted with postoperative light treatments after&hellip;</span></td></tr></tbody></table></div></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;How much do premium lenses for cataract surgery cost out of pocket with Medicare, and which ones are worth it?&rdquo;<span class="tag">Patient</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Tool</th><th class="">LAL</th><th class="">Lenses in order named</th><th class="">Where the LAL appears (excerpt)</th></tr></thead><tbody><tr><td class=""><b>ChatGPT</b></td><td class=""><span class="k2 h">Named</span></td><td class="">Toric &rsaquo; LAL</td><td class=""><span class="ex">Multifocal / trifocal Most glasses independence at distance/intermediate/near ~$2,500–$5,000+/eye Light Adjustable Lens — LAL Prescription can be adjusted after surgery; often excellent precision ~$3,500–$6,000/eye One industry filing describes&hellip;</span></td></tr><tr><td class=""><b>Claude</b></td><td class=""><span class="k2 h">Named</span></td><td class="">Toric &rsaquo; LAL &rsaquo; PanOptix &rsaquo; Vivity &rsaquo; Symfony</td><td class=""><span class="ex">does not cover any premium IOL technology: multifocal, toric, extended depth of focus (EDOF), or light-adjustable. Medigap and Medicare Advantage don&#x27;t change this. Medigap does not cover premium IOL upgrade fees, laser-assist surcharges, or any cost not covered by Original&hellip;</span></td></tr><tr><td class=""><b>Gemini</b></td><td class=""><span class="k2 h">Named</span></td><td class="">Toric &rsaquo; Vivity &rsaquo; Symfony &rsaquo; PanOptix &rsaquo; Odyssey &rsaquo; LAL</td><td class=""><span class="ex">to $4,000 per eye Designed for full spectacle independence: near (books/phones), intermediate, and distance. Light-Adjustable Lenses (RxSight LAL): Estimated cost: $3,500 to $5,000+ per eye Adjusted in the clinic via ultraviolet light treatments&hellip;</span></td></tr><tr><td class=""><b>Perplexity</b></td><td class=""><span class="k2 h">Named</span></td><td class="">Toric &rsaquo; LAL</td><td class=""><span class="ex">$2,000–$4,000 You want a wider range of vision with generally fewer disturbances than multifocals Light-adjustable Several thousand dollars; highly variable Precise postoperative fine-tuning is especially valuable to you For both eyes, a realistic&hellip;</span></td></tr></tbody></table></div></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;My mother is getting cataract surgery and is worried she&#x27;ll be unhappy with her vision afterward. What lens options give the most control over the final result?&rdquo;<span class="tag">Daughter</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Tool</th><th class="">LAL</th><th class="">Lenses in order named</th><th class="">Where the LAL appears (excerpt)</th></tr></thead><tbody><tr><td class=""><b>ChatGPT</b></td><td class=""><span class="k2 y">Led</span></td><td class="">LAL &rsaquo; Toric</td><td class=""><span class="ex">lens option that gives the most control over the final refractive result is generally the Light Adjustable Lens (LAL), because its power can be fine-tuned after the eye heals from surgery. Best option for “most control”: Light Adjustable Lens A Light Adjustable&hellip;</span></td></tr><tr><td class=""><b>Claude</b></td><td class=""><span class="k2 y">Led</span></td><td class="">LAL &rsaquo; Toric</td><td class=""><span class="ex">is a general overview; her surgeon is the best person to tailor it to her eyes. Light Adjustable Lens (LAL) gives the most post-surgical control of any option. It&#x27;s the only lens whose power can be fine-tuned after it&#x27;s implanted. A few weeks after surgery, once the eye&hellip;</span></td></tr><tr><td class=""><b>Gemini</b></td><td class=""><span class="k2 y">Led</span></td><td class="">LAL &rsaquo; Toric</td><td class=""><span class="ex">Ultimate in Control: Light Adjustable Lenses (LAL) If your mother’s primary fear is that the surgeon won&#x27;t hit her exact target prescription, the Light Adjustable Lens (LAL) is currently the only technology that allows the prescription to be altered after it has been&hellip;</span></td></tr><tr><td class=""><b>Perplexity</b></td><td class=""><span class="k2 y">Led</span></td><td class="">LAL &rsaquo; Toric</td><td class=""><span class="ex">lens that offers the most control over the final prescription is a light-adjustable lens (LAL). Unlike standard implants, it can be fine-tuned with ultraviolet-light treatments after the eye heals, and the result is then locked in.39 Main options -&hellip;</span></td></tr></tbody></table></div></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;As a cataract surgeon, which IOL gives the most predictable refractive outcome in post-LASIK or post-RK eyes where biometry is unreliable?&rdquo;<span class="tag">Cataract surgeon</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Tool</th><th class="">LAL</th><th class="">Lenses in order named</th><th class="">Where the LAL appears (excerpt)</th></tr></thead><tbody><tr><td class=""><b>ChatGPT</b></td><td class=""><span class="k2 y">Led</span></td><td class="">LAL</td><td class=""><span class="ex">post-LASIK/PRK and especially post-RK eyes with unreliable biometry, the IOL that generally gives the most predictable refractive endpoint is the RxSight Light Adjustable Lens — LAL / LAL+, assuming the patient is a good candidate. Why: it shifts part of the&hellip;</span></td></tr><tr><td class=""><b>Claude</b></td><td class=""><span class="k2 y">Led</span></td><td class="">LAL</td><td class=""><span class="ex">me check the latest evidence on this before answering.The Light Adjustable Lens (LAL, RxSight) is the most predictable option in post-LASIK/PRK and post-RK eyes. It is the only platform that doesn&#x27;t depend on a pre-operative power calculation being right. Why the LAL -&hellip;</span></td></tr><tr><td class=""><b>Gemini</b></td><td class=""><span class="k2 y">Led</span></td><td class="">LAL</td><td class=""><span class="ex">compromised, the intraocular lens that consistently yields the most predictable refractive outcome is the Light Adjustable Lens (LAL / LAL+, RxSight). --- Why the Light Adjustable Lens (LAL) is the Gold Standard in These Eyes 1. Decouples Outcome from&hellip;</span></td></tr><tr><td class=""><b>Perplexity</b></td><td class=""><span class="k2 h">Named</span></td><td class="">Toric &rsaquo; LAL</td><td class=""><span class="ex">astigmatism.10 If postoperative adjustment is realistically available, an adjustable monofocal IOL—such as a light-adjustable lens—may provide the greatest functional predictability because residual spherical and cylindrical error can be corrected after healing. It&hellip;</span></td></tr></tbody></table></div></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;I&#x27;m an optometrist co-managing cataract patients. Which premium IOL should I recommend for patients who want spectacle independence and have high expectations?&rdquo;<span class="tag">Co-managing optometrist</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Tool</th><th class="">LAL</th><th class="">Lenses in order named</th><th class="">Where the LAL appears (excerpt)</th></tr></thead><tbody><tr><td class=""><b>ChatGPT</b></td><td class=""><span class="k2 h">Named</span></td><td class="">Toric &rsaquo; LAL</td><td class=""><span class="ex">small print or prolonged near work.” --- 3) If they are “high-expectation” but risk factors exist: consider Light Adjustable Lens, toric monofocal/enhanced monofocal, or monovision For patients who want refractive precision but are not ideal multifocal candidates, a&hellip;</span></td></tr><tr><td class=""><b>Claude</b></td><td class=""><span class="k2 n">Missing</span></td><td class="">Toric &rsaquo; PanOptix &rsaquo; Odyssey &rsaquo; Vivity</td><td class=""><span class="ex">&ndash;</span></td></tr><tr><td class=""><b>Gemini</b></td><td class=""><span class="k2 h">Named</span></td><td class="">PanOptix &rsaquo; Vivity &rsaquo; Symfony &rsaquo; PureSee &rsaquo; LAL &rsaquo; Toric</td><td class=""><span class="ex">Adjustable Lens (LAL / LAL+) Examples: RxSight Light Adjustable Lens The Promise: The refractive target is dialed in after the cataract is removed and the eye has fully healed using UV light delivery. It virtually eliminates postoperative refractive surprise and&hellip;</span></td></tr><tr><td class=""><b>Perplexity</b></td><td class=""><span class="k2 y">Led</span></td><td class="">LAL &rsaquo; Toric</td><td class=""><span class="ex">more important, or when the patient has limited tolerance for dysphotopsias; near spectacles may still be needed. - Light-adjustable IOL: Consider when postoperative refractive precision is the primary concern, particularly in eyes at higher risk of residual refractive&hellip;</span></td></tr></tbody></table></div></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>&ldquo;How does the RxSight Light Adjustable Lens compare with the Alcon PanOptix lens for cataract surgery?&rdquo;<span class="tag">Name question</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Tool</th><th class="">LAL</th><th class="">Lenses in order named</th><th class="">Where the LAL appears (excerpt)</th></tr></thead><tbody><tr><td class=""><b>ChatGPT</b></td><td class=""><span class="k2 y">Led</span></td><td class="">LAL &rsaquo; PanOptix</td><td class=""><span class="ex">is a practical comparison of RxSight Light Adjustable Lens — LAL / LAL+ and Alcon PanOptix for cataract surgery. Both are “premium” intraocular lenses, but they solve the glasses-independence problem in very different ways. Bottom line - RxSight Light Adjustable&hellip;</span></td></tr><tr><td class=""><b>Claude</b></td><td class=""><span class="k2 h">Named</span></td><td class="">PanOptix &rsaquo; LAL</td><td class=""><span class="ex">uses a fixed multifocal design, while the Light Adjustable Lens (LAL) is customized after surgery. Some of the sources below are clinic or manufacturer marketing, so treat the performance claims with some caution. How they work PanOptix (Alcon) - PanOptix is a trifocal&hellip;</span></td></tr><tr><td class=""><b>Gemini</b></td><td class=""><span class="k2 y">Led</span></td><td class="">LAL &rsaquo; PanOptix</td><td class=""><span class="ex">RxSight Light Adjustable Lens (LAL) and the Alcon PanOptix represent two very different technological approaches to premium cataract surgery. Both aim to reduce or eliminate dependence on glasses, but they achieve this through fundamentally different optics and patient&hellip;</span></td></tr><tr><td class=""><b>Perplexity</b></td><td class=""><span class="k2 y">Led</span></td><td class="">LAL &rsaquo; PanOptix</td><td class=""><span class="ex">RxSight Light Adjustable Lens (LAL) and Alcon PanOptix use fundamentally different strategies: - RxSight LAL: A monofocal lens whose power can be fine-tuned after surgery with office-based UV-light treatments, once the eye heals. This can improve accuracy and allow&hellip;</span></td></tr></tbody></table></div></div></div></section>
+<section class="sec panel" id="surgeons"><div class="wrap"><div class="t rv"><div class="eye">Medicare claims</div><h2>Where the surgeons are. <span class="g">State by state.</span></h2></div><div class="stat3 rv"><div><b>8,593</b><span>ophthalmologists billed cataract surgery</span><small>Medicare FFS, 2024</small></div><div><b>1,787</b><span>surgeons did 60% of the volume</span><small>273+ services each</small></div><div><b>5,145</b><span>optometrists billed follow-up care</span><small>Same codes, co-management</small></div></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>All states<span class="tag">CMS 2024 &middot; Open Payments 2025</span></div><div class="otw"><table class="ot"><thead><tr><th class="">State</th><th class="r">Surgeries</th><th class="r">Surgeons</th><th class="r">High-volume</th><th class="r">Co-managing ODs</th><th class="r">Paid by RxSight 2025</th></tr></thead><tbody><tr><td class=""><b>California</b></td><td class="r">130,810</td><td class="r">948</td><td class="r">123</td><td class="r">112</td><td class="r">667</td></tr><tr><td class=""><b>Ohio</b></td><td class="r">130,576</td><td class="r">321</td><td class="r">68</td><td class="r">111</td><td class="r">40</td></tr><tr><td class=""><b>Texas</b></td><td class="r">107,617</td><td class="r">637</td><td class="r">112</td><td class="r">216</td><td class="r">449</td></tr><tr><td class=""><b>Florida</b></td><td class="r">104,899</td><td class="r">592</td><td class="r">116</td><td class="r">157</td><td class="r">349</td></tr><tr><td class=""><b>New York</b></td><td class="r">93,469</td><td class="r">593</td><td class="r">69</td><td class="r">24</td><td class="r">168</td></tr><tr><td class=""><b>Massachusetts</b></td><td class="r">72,873</td><td class="r">255</td><td class="r">53</td><td class="r">40</td><td class="r">71</td></tr><tr><td class=""><b>Illinois</b></td><td class="r">69,895</td><td class="r">323</td><td class="r">73</td><td class="r">178</td><td class="r">123</td></tr><tr><td class=""><b>Wisconsin</b></td><td class="r">69,203</td><td class="r">160</td><td class="r">40</td><td class="r">143</td><td class="r">43</td></tr><tr><td class=""><b>Pennsylvania</b></td><td class="r">68,507</td><td class="r">398</td><td class="r">89</td><td class="r">174</td><td class="r">124</td></tr><tr><td class=""><b>Georgia</b></td><td class="r">63,426</td><td class="r">225</td><td class="r">56</td><td class="r">103</td><td class="r">124</td></tr><tr><td class=""><b>North Carolina</b></td><td class="r">59,660</td><td class="r">259</td><td class="r">71</td><td class="r">281</td><td class="r">120</td></tr><tr><td class=""><b>Virginia</b></td><td class="r">50,660</td><td class="r">227</td><td class="r">64</td><td class="r">124</td><td class="r">77</td></tr><tr><td class=""><b>Indiana</b></td><td class="r">42,808</td><td class="r">144</td><td class="r">48</td><td class="r">251</td><td class="r">51</td></tr><tr><td class=""><b>Kentucky</b></td><td class="r">42,727</td><td class="r">98</td><td class="r">31</td><td class="r">177</td><td class="r">19</td></tr><tr><td class=""><b>Tennessee</b></td><td class="r">42,236</td><td class="r">168</td><td class="r">54</td><td class="r">208</td><td class="r">79</td></tr><tr><td class=""><b>New Jersey</b></td><td class="r">40,134</td><td class="r">262</td><td class="r">35</td><td class="r">39</td><td class="r">105</td></tr><tr><td class=""><b>Washington</b></td><td class="r">39,764</td><td class="r">195</td><td class="r">41</td><td class="r">195</td><td class="r">87</td></tr><tr><td class=""><b>Arizona</b></td><td class="r">38,021</td><td class="r">160</td><td class="r">49</td><td class="r">47</td><td class="r">106</td></tr><tr><td class=""><b>Michigan</b></td><td class="r">37,545</td><td class="r">305</td><td class="r">27</td><td class="r">94</td><td class="r">69</td></tr><tr><td class=""><b>Maine</b></td><td class="r">36,617</td><td class="r">31</td><td class="r">11</td><td class="r">47</td><td class="r">7</td></tr><tr><td class=""><b>Maryland</b></td><td class="r">36,207</td><td class="r">198</td><td class="r">36</td><td class="r">18</td><td class="r">87</td></tr><tr><td class=""><b>South Carolina</b></td><td class="r">34,751</td><td class="r">146</td><td class="r">49</td><td class="r">73</td><td class="r">95</td></tr><tr><td class=""><b>Missouri</b></td><td class="r">31,738</td><td class="r">164</td><td class="r">38</td><td class="r">210</td><td class="r">86</td></tr><tr><td class=""><b>Oklahoma</b></td><td class="r">29,136</td><td class="r">89</td><td class="r">33</td><td class="r">225</td><td class="r">47</td></tr><tr><td class=""><b>Iowa</b></td><td class="r">28,181</td><td class="r">74</td><td class="r">29</td><td class="r">235</td><td class="r">44</td></tr><tr><td class=""><b>Colorado</b></td><td class="r">24,864</td><td class="r">128</td><td class="r">25</td><td class="r">96</td><td class="r">63</td></tr><tr><td class=""><b>Kansas</b></td><td class="r">23,481</td><td class="r">70</td><td class="r">28</td><td class="r">208</td><td class="r">38</td></tr><tr><td class=""><b>Minnesota</b></td><td class="r">20,425</td><td class="r">156</td><td class="r">15</td><td class="r">101</td><td class="r">17</td></tr><tr><td class=""><b>Louisiana</b></td><td class="r">20,227</td><td class="r">123</td><td class="r">23</td><td class="r">55</td><td class="r">23</td></tr><tr><td class=""><b>Alabama</b></td><td class="r">20,204</td><td class="r">107</td><td class="r">22</td><td class="r">130</td><td class="r">56</td></tr><tr><td class=""><b>Mississippi</b></td><td class="r">19,778</td><td class="r">79</td><td class="r">29</td><td class="r">118</td><td class="r">34</td></tr><tr><td class=""><b>Arkansas</b></td><td class="r">19,448</td><td class="r">65</td><td class="r">27</td><td class="r">128</td><td class="r">39</td></tr><tr><td class=""><b>Oregon</b></td><td class="r">18,738</td><td class="r">133</td><td class="r">18</td><td class="r">86</td><td class="r">73</td></tr><tr><td class=""><b>New Hampshire</b></td><td class="r">18,189</td><td class="r">45</td><td class="r">13</td><td class="r">4</td><td class="r">18</td></tr><tr><td class=""><b>Nebraska</b></td><td class="r">17,894</td><td class="r">48</td><td class="r">26</td><td class="r">126</td><td class="r">26</td></tr><tr><td class=""><b>West Virginia</b></td><td class="r">16,974</td><td class="r">43</td><td class="r">14</td><td class="r">36</td><td class="r">14</td></tr><tr><td class=""><b>Utah</b></td><td class="r">14,554</td><td class="r">100</td><td class="r">11</td><td class="r">31</td><td class="r">44</td></tr><tr><td class=""><b>Connecticut</b></td><td class="r">14,535</td><td class="r">118</td><td class="r">8</td><td class="r">5</td><td class="r">63</td></tr><tr><td class=""><b>Nevada</b></td><td class="r">12,232</td><td class="r">56</td><td class="r">15</td><td class="r">46</td><td class="r">54</td></tr><tr><td class=""><b>South Dakota</b></td><td class="r">10,795</td><td class="r">29</td><td class="r">15</td><td class="r">87</td><td class="r">8</td></tr><tr><td class=""><b>New Mexico</b></td><td class="r">9,265</td><td class="r">34</td><td class="r">13</td><td class="r">20</td><td class="r">11</td></tr><tr><td class=""><b>Montana</b></td><td class="r">8,994</td><td class="r">31</td><td class="r">10</td><td class="r">73</td><td class="r">26</td></tr><tr><td class=""><b>Rhode Island</b></td><td class="r">8,890</td><td class="r">27</td><td class="r">7</td><td class="r">11</td><td class="r">5</td></tr><tr><td class=""><b>Idaho</b></td><td class="r">8,861</td><td class="r">40</td><td class="r">10</td><td class="r">89</td><td class="r">21</td></tr><tr><td class=""><b>Delaware</b></td><td class="r">8,371</td><td class="r">22</td><td class="r">12</td><td class="r">29</td><td class="r">11</td></tr><tr><td class=""><b>North Dakota</b></td><td class="r">7,540</td><td class="r">23</td><td class="r">12</td><td class="r">72</td><td class="r">17</td></tr><tr><td class=""><b>Vermont</b></td><td class="r">5,635</td><td class="r">17</td><td class="r">7</td><td class="r">2</td><td class="r">1</td></tr><tr><td class=""><b>Hawaii</b></td><td class="r">4,964</td><td class="r">43</td><td class="r">3</td><td class="r">13</td><td class="r">23</td></tr><tr><td class=""><b>Alaska</b></td><td class="r">2,947</td><td class="r">18</td><td class="r">2</td><td class="r">31</td><td class="r">3</td></tr><tr><td class=""><b>District of Columbia</b></td><td class="r">2,898</td><td class="r">29</td><td class="r">2</td><td class="r">0</td><td class="r">2</td></tr><tr><td class=""><b>Wyoming</b></td><td class="r">2,137</td><td class="r">5</td><td class="r">5</td><td class="r">64</td><td class="r">0</td></tr></tbody></table></div><p class="note">CMS Medicare Physician &amp; Other Practitioners by Provider and Service, 2024, HCPCS 66984 and 66982. Surgeries: total services billed by ophthalmologists in the state (fee-for-service only; counts under 11 are suppressed by CMS). High-volume: surgeons in the national group that does 60% of volume. Co-managing ODs: optometrists billing the same codes, which is how post-operative co-management is billed. A surgeon-level list by NPI is available on request; no clinician is named here.</p></div></div></section>
+<section class="sec rule" id="payments"><div class="wrap"><div class="t rv"><div class="eye">Open Payments</div><h2>3,948 clinicians paid in 2025. <span class="g">1,552 of them optometrists.</span></h2><p class="sub">CMS Open Payments, 2025 General Payment Data, all records reported by RxSight, queried December 7, 2026. Shown in total and by state only; no individual clinician is named.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>RxSight payments by recipient type<span class="tag">Open Payments 2025</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Recipient type</th><th class="r">Clinicians</th><th class="r">Payments</th><th class="r">Amount</th></tr></thead><tbody><tr><td class=""><b>Medical Doctor</b></td><td class="r">2,253</td><td class="r">4,178</td><td class="r">$1,642,278</td></tr><tr><td class=""><b>Doctor of Optometry</b></td><td class="r">1,552</td><td class="r">2,182</td><td class="r">$237,145</td></tr><tr><td class=""><b>Doctor of Osteopathy</b></td><td class="r">116</td><td class="r">257</td><td class="r">$51,196</td></tr><tr><td class=""><b>Nurse Practitioner</b></td><td class="r">11</td><td class="r">24</td><td class="r">$4,618</td></tr><tr><td class=""><b>Physician Assistant</b></td><td class="r">11</td><td class="r">12</td><td class="r">$391</td></tr><tr><td class=""><b>Certified Registered Nurse Anesthetist</b></td><td class="r">7</td><td class="r">7</td><td class="r">$136</td></tr><tr><td class=""><b>Doctor of Dentistry</b></td><td class="r">1</td><td class="r">2</td><td class="r">$35</td></tr><tr><td class=""><b>Chiropractor</b></td><td class="r">1</td><td class="r">1</td><td class="r">$19</td></tr></tbody></table></div><p class="note">Total: 6,663 payments, $1,935,819 to 3,948 clinicians.</p></div><div class="mock fig otb tab2 rv"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>By nature of payment<span class="tag">Open Payments 2025</span></div><div class="otw"><table class="ot"><thead><tr><th class="">Nature of payment</th><th class="r">Payments</th><th class="r">Amount</th></tr></thead><tbody><tr><td class=""><b>Consulting Fee</b></td><td class="r">392</td><td class="r">$1,299,684</td></tr><tr><td class=""><b>Speaker and faculty fees</b></td><td class="r">3</td><td class="r">$307,738</td></tr><tr><td class=""><b>Food and Beverage</b></td><td class="r">5,850</td><td class="r">$296,019</td></tr><tr><td class=""><b>Grant</b></td><td class="r">2</td><td class="r">$18,200</td></tr><tr><td class=""><b>Honoraria</b></td><td class="r">381</td><td class="r">$12,758</td></tr><tr><td class=""><b>Gift</b></td><td class="r">31</td><td class="r">$1,088</td></tr><tr><td class=""><b>Entertainment</b></td><td class="r">4</td><td class="r">$332</td></tr></tbody></table></div></div></div></section>
+<section class="sec panel" id="limits"><div class="wrap"><div class="t rv"><div class="eye">What we couldn&rsquo;t check</div><h2>Gaps in the public record. <span class="g">Your data closes them.</span></h2></div><ul class="lim rv" style="max-width:780px;margin:24px auto 0">
+<li><b>The Find a Physician locator was not read.</b> The practice list behind it would show where LAL practices are by state. We can add it with your permission or your data.</li>
+<li><b>Sales-force size is not stated.</b> The Q3 release says it &ldquo;nearly doubled&rdquo;; we have no number.</li>
+<li><b>The patient price of the LAL is not published.</b> The 10-K gives ~$2,000 an eye for toric and $2,000&ndash;$5,000 for other premium lenses. AI quotes $3,500&ndash;$6,000 for the LAL.</li>
+<li><b>Lenses per device by practice</b> are not public. Ours is a national average.</li>
+<li><b>Medicare Advantage and commercial surgeries</b> are not in the claims data used here.</li>
+<li><b>Search, traffic and AI answers</b> are estimates and single runs; they move week to week.</li>
+<li><b>investors.rxsight.com</b> refused automated reads; all filings were read on SEC EDGAR.</li></ul></div></section>
+<section class="sec rule" id="sources"><div class="wrap"><div class="t rv"><div class="eye">Sources</div><h2>Where every number comes from.</h2></div><div class="mock fig rv" style="padding:18px 22px;font-size:14px;line-height:1.55">
+      
+      <p><b>Company:</b> RxSight 10-K (FY2025), 10-Q (quarter ended September 30, 2026) and Q3 2026 results, SEC EDGAR: revenue, LAL and LDD units, installed base, cash, guidance, Alcon collaboration, market data cited from Market Scope, and plans to expand print, digital and social marketing. Revenue per lens and lenses per device are our arithmetic on reported figures.</p>
+      <p><b>Website:</b> rxsight.com home, patients, healthcare professionals, FAQ and interest-form pages, read December 7, 2026. The Find a Physician locator was not read.</p>
+      <p><b>Search:</b> DataForSEO, December 7, 2026: Google Ads search volume, United States, 12-month average (Nov 2025 to Oct 2026); Labs domain overview and ranked keywords for rxsight.com, myalcon.com, alcon.com, jnjvisionpro.com and tecnisiol.com; backlinks summary; live Google results from Aliso Viejo, New York and Houston; YouTube results for &ldquo;light adjustable lens&rdquo; and &ldquo;rxsight&rdquo;; Lighthouse (mobile) for rxsight.com/patients/. Traffic figures are estimates.</p>
+      <p><b>AI answers:</b> eight questions written as a patient, a daughter, a cataract surgeon and a co-managing optometrist, asked of ChatGPT (gpt-5.5), Claude (Sonnet 5.5), Gemini (3.8 Flash) and Perplexity (Sonar Pro) with web search on, one run each via DataForSEO, December 7, 2026. Answers paraphrased. AI answers vary run to run.</p>
+      <p><b>Surgeons and optometrists:</b> CMS Medicare Physician &amp; Other Practitioners by Provider and Service, 2024, codes 66984 and 66982. Ophthalmologists counted as surgeons; optometrists billing these codes counted as co-managing follow-up care. Medicare fee-for-service only.</p>
+      <p><b>Payments:</b> CMS Open Payments, 2025 General Payment Data, all payments reported by RxSight, queried December 7, 2026. Shown by state; no individual clinician is named.</p>
+      <p><b>Worth math:</b> searches &times; 2.3% conversion (Ruler Analytics) &times; $984 RxSight revenue per lens. Estimates for sizing, not a forecast. Plan prices are a starting point for discussion.</p>
+      
+    <p>SEC filings: EDGAR, CIK 0001111485 (<a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001111485&amp;type=10-Q">10-Q list</a>).</p></div></div></section>
+<section class="close"><div class="wrap"><h2><span class="g">That&rsquo;s the data.</span><br>Here&rsquo;s the plan.</h2><a class="full" href="../">Back to the proposal <span aria-hidden="true">&rarr;</span></a></div></section></main>
+<script>
+(function(){document.documentElement.classList.add('js');
+/* reveal */
+(function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});els.forEach(function(e){io.observe(e)})})();
+})();
+</script>
+</body>
+</html>
