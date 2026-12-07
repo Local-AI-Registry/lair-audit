@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Prollenium · Revanesse · The short version · Local AI Registry</title>
+<meta name="description" content="The five-minute version of the Revanesse US growth proposal: the price squeeze, the AI answer, the white space and what being the answer is worth.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Revanesse in five minutes">
+<meta property="og:description" content="The five-minute version of the Revanesse US growth proposal: the price squeeze, the AI answer, the white space and what being the answer is worth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Cormorant:ital,wght@1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Steve and Aneesh writing to a new CEO who knows the category cold. Calm, specific, on their side.
+   IDEA: Revanesse won the fridge on price. The price lane is closing; value, the AI answer and training are the way out.
+   COLOUR and TYPE: localairegistry.com system. White ground, Paper panels, Registry Blue, Ink, Coral for one thing at a time.
+   Light mode only (color-scheme: light keeps it readable when the device is in dark mode). */
+
+/* VOICE: Steve and Aneesh writing to a CEO who wants AI in everything. Calm, specific, on their side.
+   IDEA: Zunveyl isn't losing on data. It's losing to defaults: the formulary default, the clinic default, the AI default.
+   COLOUR and TYPE: localairegistry.com system. White ground, Paper panels, Registry Blue, Ink, Coral for one thing at a time.
+   Light mode only (color-scheme: light keeps it readable when the device is in dark mode). */
+:root{--paper:#F4F1EA;--paper2:#ECE6D6;--sand:#E4DCCB;--ink:#0B1A2E;--body:#46526A;--mute:#5a6474;--soft:#8C94A3;--blue:#1F4FE0;--blue2:#163BAF;--blueT:#E7EDFC;--coral:#FF5A3C;--coralT:#FFE9E4;--green:#2F9E6E;--good:#1E8F5A;--greenT:#E6F4EE;--gold:#B8901C;--card:#fff;--line:rgba(11,26,46,.1);--shadow:0 1px 1px rgba(11,26,46,.04),0 8px 28px rgba(11,26,46,.10);--head:"Bricolage Grotesque",system-ui,sans-serif;--text:"Hanken Grotesk",system-ui,sans-serif;--disp:"Cormorant",Georgia,serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--mute);font:17px/1.55 var(--text);overflow-x:clip}
+h1,h2,h3,h4,p{margin:0}
+h1,h2{font-family:var(--text);font-weight:400;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(38px,5.6vw,62px);line-height:1.07}
+h2{font-size:clamp(30px,3.8vw,44px);line-height:1.14}
+h3{font:700 19px/1.3 var(--head);color:var(--ink);letter-spacing:-.01em}
+h4{font:700 15.5px/1.35 var(--head);color:var(--ink)}
+.g{color:var(--soft)}
+a{color:var(--blue)}
+b,strong{color:var(--ink)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.t{text-align:center;max-width:780px;margin:0 auto}
+.sub{font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:var(--mute);max-width:36em;margin:18px auto 0;text-wrap:pretty}
+.eye{display:inline-flex;align-items:center;gap:10px;font:700 12px/1.2 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+.eye::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,90,60,.16)}
+.sec{padding:clamp(64px,8vw,112px) 0}
+.rule{border-top:1px solid var(--line)}
+.panel{background:var(--paper);border-radius:28px;margin:0 clamp(8px,1.5vw,20px)}
+.note{font-size:13px;color:var(--soft);margin-top:14px;line-height:1.5}
+.note.c{text-align:center}
+.small{font-size:13px;color:var(--soft);line-height:1.5}
+.closer{font:italic 500 clamp(28px,3.6vw,38px)/1.15 var(--disp);color:var(--ink);text-align:center;margin:44px auto 0;max-width:18em;text-wrap:balance}
+.closer span{color:var(--blue)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px}
+.card p{font-size:15.5px;line-height:1.55}
+.card h3{margin-bottom:6px}
+.mt{margin-top:40px}.mt2{margin-top:22px}
+
+/* top */
+.bar{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:9px 12px}
+.bar b{color:#fff;font:700 10px/1 var(--head);letter-spacing:.14em;background:var(--blue);border-radius:6px;padding:4px 7px;margin-right:8px;vertical-align:1px}
+.navw{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;max-width:1100px;margin:0 auto;padding:11px 20px}
+.logo{display:flex;align-items:center;gap:8px;font:700 16px/1 var(--head);color:var(--ink);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.logo svg{width:22px;height:22px}
+.nav nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nav nav a{font:600 12.5px/1 var(--head);text-decoration:none;color:var(--ink);padding:8px 11px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.nav nav a:hover{border-color:var(--blue);color:var(--blue)}
+.nav nav a.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media(max-width:860px){.nav nav a:not(.hot){display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:clamp(48px,6vw,84px) 0 40px}
+@media(max-width:920px){.hero{grid-template-columns:1fr}}
+.hero .sub{margin-left:0}
+.for{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-size:13.5px;color:var(--ink);margin-bottom:22px;background:#fff}
+.for i{width:24px;height:24px;border-radius:50%;background:var(--blueT);display:grid;place-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:8px}
+.stats div{padding:22px 12px 0;text-align:center}
+.stats b{display:block;font:700 clamp(30px,4vw,42px)/1 var(--head);color:var(--ink);letter-spacing:-.02em}
+.stats b.c{color:var(--coral)}
+.stats span{display:block;font-size:14px;margin-top:8px;line-height:1.4}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* mock window */
+.mock{background:#fff;border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden;text-align:left}
+.mhead{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font:600 12.5px/1 var(--text);color:var(--mute)}
+.mhead .dots{display:flex;gap:5px;margin-right:6px}.mhead .dots i{width:9px;height:9px;border-radius:50%;background:#E3E6EC}
+.mhead .tag{margin-left:auto;white-space:nowrap;font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.mbody{padding:20px}
+.ask{margin-left:auto;max-width:88%;width:max-content;background:var(--blue);color:#fff;border-radius:18px 18px 4px 18px;padding:11px 16px;font-size:15px;line-height:1.45}
+.ans{margin-top:16px;display:flex;gap:12px}
+.ans .sp{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blueT);display:grid;place-items:center}
+.ans p{font-size:15px;color:var(--body);line-height:1.55}
+.ans p b{color:var(--ink)}
+.miss{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px dashed #F1A18F;background:#FFF8F6;border-radius:14px;padding:11px 14px;font-size:14px;color:#B5341A}
+.miss b{color:#B5341A}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 11.5px/1 var(--head);padding:7px 10px;border-radius:9px;white-space:nowrap}
+.chip.bad{background:var(--coralT);color:#C2361A}.chip.ok{background:var(--greenT);color:var(--green)}.chip.mid{background:#F1F2F5;color:var(--mute)}.chip.blue{background:var(--blueT);color:var(--blue)}
+.caret{display:inline-block;width:2px;height:1em;background:var(--ink);vertical-align:-2px;margin-left:2px;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* chart rows (status) */
+.rows{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 20px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .d{font:700 11.5px/1.25 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.row .w{font-size:15px;color:var(--ink);line-height:1.45}
+.row .w small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+@media(max-width:640px){.row{grid-template-columns:1fr auto}.row .d{grid-column:1/-1}}
+.st{font:700 11px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.st.ok{background:var(--greenT);color:var(--green)}.st.mid{background:#F1F2F5;color:var(--mute)}.st.bad{background:var(--coralT);color:#C2361A}.st.blue{background:var(--blueT);color:var(--blue)}
+
+/* chapter head */
+.chap{text-align:center;padding:clamp(70px,9vw,120px) 0 0}
+.chap .num{font:800 13px/1 var(--head);letter-spacing:.18em;text-transform:uppercase;color:var(--coral)}
+.chap h2{margin-top:14px}
+.big-n{font:800 clamp(64px,10vw,120px)/0.9 var(--head);color:var(--ink);letter-spacing:-.04em}
+
+/* AI grid */
+.aig{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.aig th,.aig td{padding:12px 12px;border-top:1px solid var(--line);text-align:center;vertical-align:middle}
+.aig thead th{border-top:0;font:700 11.5px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);background:var(--paper)}
+.aig td:first-child,.aig th:first-child{text-align:left}
+.aig td:first-child{color:var(--ink);font-weight:600;max-width:340px}
+.aig td:first-child small{display:block;font-weight:400;color:var(--mute);font-size:12.5px;margin-top:3px}
+.aig tr.dec td{background:#FFFBFA}
+.dot{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font:800 13px/1 var(--head)}
+.dot.y{background:var(--greenT);color:var(--green)}.dot.n{background:var(--coralT);color:#C2361A}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+/* bars */
+.bars .b{display:grid;grid-template-columns:110px minmax(0,1fr) 76px;gap:10px;align-items:center;font-size:14px;margin:7px 0;color:var(--ink)}
+.bars .tr{height:11px;border-radius:6px;background:#F1F2F5;overflow:hidden}
+.bars .tr i{display:block;height:100%;background:#C8CFDA;border-radius:6px}
+.bars .b.me{color:var(--blue);font-weight:700}.bars .b.me .tr i{background:var(--blue)}
+.bars .n{font:700 13.5px var(--head);text-align:right}
+
+/* sliders / calculators */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+@media(max-width:860px){.calc{grid-template-columns:1fr}}
+.calc .in{padding:24px;border-right:1px solid var(--line)}
+.calc .out{padding:24px;background:var(--paper)}
+.sl{margin:0 0 16px}
+.sl label{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--ink);font-weight:600}
+.sl label output{font:700 14px var(--head);color:var(--blue);white-space:nowrap}
+.sl small{display:block;font-size:12.5px;color:var(--soft);margin-top:1px}
+.sl input{width:100%;accent-color:var(--blue);margin:8px 0 0}
+.tag{display:inline-block;font:700 10px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;border-radius:6px;vertical-align:1px;margin-left:6px;background:#FFF4D6;color:#7A5A00}
+.tag.d{background:var(--blueT);color:var(--blue)}
+.kpi{border-top:1px solid var(--line);padding:14px 0}
+.kpi:first-child{border-top:0;padding-top:0}
+.kpi .l{font:700 11.5px/1.2 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.kpi .v{font:800 clamp(30px,4vw,44px)/1.05 var(--head);color:var(--ink);letter-spacing:-.02em;margin-top:4px}
+.kpi .v.bl{color:var(--blue)}.kpi .v.gr{color:var(--good)}
+.kpi .s{font-size:13.5px;color:var(--mute);margin-top:3px}
+.verdict{margin-top:6px;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.5;background:#fff;border:1px solid var(--line);color:var(--ink)}
+
+/* argument card */
+.arg{background:var(--ink);color:#C9D2E3;border-radius:24px;padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center}
+.arg .pct{font:800 clamp(64px,9vw,104px)/.9 var(--head);color:#fff;letter-spacing:-.04em}
+.arg .pct small{display:block;font:600 13px/1.3 var(--text);color:#9FB0CC;letter-spacing:0;margin-top:10px;max-width:12em}
+.arg h3{color:#fff;font-size:22px}
+.arg p{font-size:16px;line-height:1.6;margin-top:8px}
+.arg b{color:#fff}
+@media(max-width:700px){.arg{grid-template-columns:1fr}}
+.ask-box{margin-top:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 16px;font-size:15px;color:#fff}
+.ask-box .k{font:700 11px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--coral);display:block;margin-bottom:6px}
+
+/* cascade */
+.casc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.casc{grid-template-columns:1fr}}
+.cs{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
+.cs b{display:block;font:800 40px/1 var(--head);color:var(--ink);letter-spacing:-.02em}
+.cs b.c{color:var(--coral)}
+.cs span{display:block;font-size:14px;margin-top:8px;line-height:1.45}
+.cs a{font-size:12.5px}
+
+/* payer map */
+.payer{display:grid;grid-template-columns:minmax(0,1.3fr) 110px minmax(0,1.6fr);gap:16px;align-items:start;padding:18px 20px;border-top:1px solid var(--line)}
+.payer:first-child{border-top:0}
+.payer .who h4{margin-bottom:3px}.payer .who p{font-size:13.5px;line-height:1.45}
+.payer .do{font-size:14.5px;color:var(--ink);line-height:1.5}
+.payer .do small{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+@media(max-width:760px){.payer{grid-template-columns:1fr}}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}
+.tl .m{border-radius:12px;padding:12px 10px;background:#fff;border:1px solid var(--line);font-size:13px;line-height:1.35;min-height:108px}
+.tl .m b{display:block;font:700 11.5px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.tl .m.hot{background:var(--blue);border-color:var(--blue);color:#DCE5FF}.tl .m.hot b{color:#fff}
+.tl .m.cor{background:var(--coralT);border-color:#F6C3B7;color:#8A2A15}.tl .m.cor b{color:#C2361A}
+@media(max-width:760px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* analogs */
+.an{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px}
+.an .h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.an .h b{font:700 17px/1.2 var(--head)}
+.an .h span{font:700 11px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);white-space:nowrap}
+.an p{font-size:14px;line-height:1.5}
+.an .take{margin-top:auto;padding-top:10px;border-top:1px dashed var(--sand);font-size:14px;color:var(--ink)}
+.an .take i{font-style:normal;font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:4px}
+.an.warn .take i{color:var(--coral)}
+
+/* moves */
+.moves{counter-reset:mv}
+.move{display:grid;grid-template-columns:54px minmax(0,1fr) 170px;gap:18px;padding:22px 0;border-top:1px solid var(--line);align-items:start}
+.move:first-child{border-top:0}
+.move .n{font:800 15px/1 var(--head);color:#fff;background:var(--ink);width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+.move h4{font-size:17.5px;margin-bottom:6px}
+.move p{font-size:15px;line-height:1.55}
+.move .ai{margin-top:10px;font-size:13.5px;color:var(--blue);background:var(--blueT);border-radius:10px;padding:8px 11px;display:inline-block}
+.move .ai b{color:var(--blue)}
+.move .amt{text-align:right}
+.move .amt b{display:block;font:800 22px/1.1 var(--head);color:var(--ink)}
+.move .amt span{font-size:12.5px;color:var(--soft)}
+@media(max-width:760px){.move{grid-template-columns:42px minmax(0,1fr)}.move .amt{grid-column:2;text-align:left}}
+
+/* evidence ledger */
+.led{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.led .li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;padding:14px 18px;border-top:1px solid var(--line);align-items:center}
+.led .li:first-child{border-top:0}
+.led .li .y{font:700 13px var(--head);color:var(--soft)}
+.led .li .w{font-size:14.5px;color:var(--ink);line-height:1.4}
+.led .li .w small{display:block;color:var(--mute);font-size:12.5px}
+
+/* tile map */
+.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;max-width:720px;margin:0 auto}
+.tile{aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 12px/1 var(--head);color:var(--ink);background:#F1F2F5;cursor:default;position:relative;transition:transform .15s}
+.tile small{font:600 9.5px/1 var(--text);opacity:.8;margin-top:3px}
+.tile:hover{transform:scale(1.08);z-index:2}
+.tile.w1{background:var(--blue);color:#fff}.tile.w2{background:#7C97EE;color:#fff}.tile.w3{background:#C7D3F8}
+.tile.pr{outline:2px dashed var(--coral);outline-offset:1px}
+@media(max-width:560px){.tile{font-size:9.5px;border-radius:5px}.tile small{display:none}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:16px;font-size:13.5px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:13px;height:13px;border-radius:4px;display:inline-block}
+
+/* data table */
+table.demand{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+table.geo-t th[data-c]{cursor:pointer;user-select:none}table.geo-t th[data-c]:hover{color:var(--ink)}table.geo-t th.on::after{content:" \2193"}table.geo-t th.on.up::after{content:" \2191"}table.geo-t td.z{font-weight:700}table.geo-t .gs{display:inline-block;white-space:nowrap;font:700 10.5px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:6px}.gs.working{background:#1F4FE0;color:#fff}.gs.early{background:#DCE4FB;color:#1F4FE0}.gs.none{background:#EEF0F3;color:#5B6676}.gs.big{background:#FFE7E1;color:#C2361C}
+table.demand caption{text-align:left;font:700 12px/1.2 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);padding:0 0 10px}
+table.demand th{font:700 11px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);text-align:left;padding:10px;border-bottom:1px solid var(--line);background:var(--paper)}
+table.demand td{padding:10px;border-bottom:1px solid var(--line);color:var(--ink)}
+table.demand .r{text-align:right;font-variant-numeric:tabular-nums}
+.tbox{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.wv{font:700 11px/1 var(--head);padding:5px 8px;border-radius:7px;white-space:nowrap;letter-spacing:.04em}
+.wv.w1{background:var(--blue);color:#fff}.wv.w2{background:#7C97EE;color:#fff}.wv.w3{background:#C7D3F8;color:var(--ink)}
+
+/* KOL list */
+.kl{display:grid;grid-template-columns:36px minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1.1fr);gap:16px;padding:16px 18px;border-top:1px solid var(--line);align-items:start;font-size:14px}
+.kl:first-child{border-top:0}
+.kl .pr{font:800 14px var(--head);color:var(--soft)}
+.kl .nm{font:700 15.5px/1.25 var(--head);color:var(--ink)}
+.kl .rl{color:var(--mute);font-size:13px;margin-top:2px;line-height:1.4}
+.kl .lab{font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+.kl .tx{color:var(--body);line-height:1.45}
+.kl .tx b{color:var(--ink)}
+.badge{display:inline-block;font:700 10px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;padding:4px 7px;border-radius:6px;margin-top:6px}
+.badge.b1{background:#FFF4D6;color:#7A5A00}.badge.b2{background:var(--blueT);color:var(--blue)}.badge.b3{background:var(--greenT);color:var(--green)}
+@media(max-width:860px){.kl{grid-template-columns:28px minmax(0,1fr)}.kl>div:nth-child(n+3){grid-column:2}}
+
+/* workflow */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.flow{grid-template-columns:1fr}}
+.fs{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;position:relative}
+.fs .k{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.fs .k b{font:800 13px var(--head);color:var(--soft)}
+.fs h4{font-size:15px}
+.fs p{font-size:13.5px;line-height:1.45;margin-top:4px}
+.who-b{font:700 10px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:6px}
+.who-b.bot{background:var(--blueT);color:var(--blue)}.who-b.hum{background:#FFF4D6;color:#7A5A00}
+
+/* agents */
+.agent{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.agent .ic{width:38px;height:38px;border-radius:11px;background:var(--blueT);display:grid;place-items:center;margin-bottom:12px}
+.agent h4{font-size:16px}
+.agent p{font-size:14px;line-height:1.5;margin-top:5px}
+.agent .ex{margin-top:10px;font-size:12.5px;color:var(--soft);border-top:1px dashed var(--sand);padding-top:8px}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+@media(max-width:900px){.plans{grid-template-columns:1fr}}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.plan.on{border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,79,224,.10)}
+.plan .pt{font:700 12px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.plan h3{font-size:21px;margin:8px 0 4px}
+.plan .price{font:800 38px/1 var(--head);color:var(--ink);letter-spacing:-.02em;margin:10px 0 2px}
+.plan .price small{font:600 15px var(--text);color:var(--mute)}
+.plan ul{list-style:none;padding:0;margin:16px 0 0;font-size:14.5px;line-height:1.45}
+.plan li{padding:7px 0 7px 24px;border-top:1px solid var(--line);position:relative;color:var(--body)}
+.plan li::before{content:"";position:absolute;left:3px;top:13px;width:9px;height:5px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
+.plan .pay{margin-top:auto;padding-top:16px}
+.plan .pay div{background:var(--paper);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--ink);margin-top:14px}
+.flag{display:inline-block;font:700 10.5px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;background:var(--coral);color:#fff;border-radius:6px;padding:5px 8px;margin-left:8px;vertical-align:3px}
+
+/* phases */
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.ph{grid-template-columns:1fr}}
+.phc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.phc .w{font:700 11.5px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
+.phc h3{margin:8px 0 10px}
+.phc ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.5}
+.phc li{margin:5px 0}
+
+/* questions */
+.q{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.q b{font:700 15.5px/1.35 var(--head);display:block}
+.q p{font-size:13.5px;margin-top:4px}
+.q textarea{width:100%;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:15px/1.45 var(--text);color:var(--ink);background:var(--paper);min-height:64px;resize:vertical}
+
+/* next */
+.nx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.nx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.nx{grid-template-columns:1fr}}
+.nx div{border-top:2px solid var(--ink);padding-top:14px}
+.nx .w{font:700 11.5px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.nx h3{margin:8px 0 6px;font-size:17px}
+.nx p{font-size:14.5px;line-height:1.5}
+
+.ink{background:var(--ink);color:#B8C3D6}
+.ink h2{color:#fff}.ink .g{color:#7F8DA6}
+.contact{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+.av{width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 15px var(--head)}
+.src h3{font-size:15px;margin:18px 0 4px}
+.src p{font-size:13.5px;line-height:1.6}
+.src a{word-break:break-word}
+footer{padding:30px 0 40px;text-align:center;font-size:13px;color:var(--soft)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.45;padding:9px 11px;border-radius:10px;max-width:260px;opacity:0;transition:opacity .12s;z-index:60}
+/* "What being AI's answer is worth" section. Uses the proposal page tokens (--ink, --good, --line...). */
+.worth .w-calc{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:22px;margin:16px 0 24px}
+.worth .lab{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.worth .w-big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:56px;line-height:1;color:var(--good);margin:4px 0 18px}
+.worth .w-big small{font-size:18px;font-weight:600;margin-left:4px;color:var(--mute)}
+.worth .w-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.worth .w-row b{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:700}
+.worth .w-row b small{font-size:15px}
+.worth .w-price{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:34px;margin:0}
+.worth input[type=range]{width:100%;margin:10px 0 6px;accent-color:var(--blue)}
+.worth .w-tbl td.ix{color:var(--mute);font-variant-numeric:tabular-nums}
+.worth .w-tbl .w-r{color:var(--good);font-weight:600}
+@media (max-width:480px){.worth .w-big{font-size:44px}.worth .w-row b{font-size:24px}}
+.worth+section,section+.worth{border-top:1px solid var(--line)}
+
+.worth .w-lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.worth .w-line{border-top:1px solid currentColor;border-top-color:rgba(127,127,127,.25);padding-top:12px}
+.worth .w-mid{font-size:28px;font-weight:700;margin:4px 0}
+.worth .w-sl{width:100%}
+
+.worth{padding:clamp(64px,8vw,112px) 0}
+.worth h2{text-align:center}
+.worth>.wrap>.sub{text-align:center}
+.worth .w-calc{max-width:760px;margin-left:auto;margin-right:auto}
+.worth .tw{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;max-width:900px;margin:0 auto}
+.worth .wrap>.small{max-width:900px;margin:10px auto 0}
+
+.f27{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.f27{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.f27 .card{text-align:center}.f27 .big-n{font-size:clamp(34px,4.4vw,48px)}
+.f27 .card.zero{border-color:var(--coral);box-shadow:inset 0 0 0 1px var(--coral)}
+.f27 .card.zero .big-n{color:var(--coral)}
+.trend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:760px){.trend{grid-template-columns:1fr}}
+.spec td.b{width:38%}.spec .bar{height:12px;border-radius:6px;background:var(--blue);min-width:3px}
+.spec .bar.n{background:var(--coral)}
+.spec td,.spec th{padding:10px 8px;text-align:left;font-size:14.5px;border-bottom:1px solid var(--line)}
+.spec th{font:700 11px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.spec td.r,.spec th.r{text-align:right;white-space:nowrap}
+.ws .card h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ws .size{font:800 30px/1 var(--head);color:var(--ink);letter-spacing:-.02em;margin:6px 0 8px}
+.arg.lite{background:var(--blueT);color:var(--ink)}.arg.lite h3,.arg.lite b{color:var(--ink)}.arg.lite p{color:#33405A}
+.ws .wmove{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14.5px}
+.ws .wmove b{color:var(--blue)}
+
+.dr-q{display:flex;align-items:flex-end;gap:12px;height:170px;padding:10px 4px 0;border-bottom:1px solid var(--line)}
+.dr-q .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.dr-q .b{width:100%;max-width:56px;background:var(--blue);border-radius:8px 8px 0 0}
+.dr-q .v{font:800 15px/1 var(--head);color:var(--ink);margin-bottom:6px}
+.dr-q .l{font-size:12px;color:var(--soft);margin-top:6px;white-space:nowrap}
+.dr-x{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--soft);padding:6px 4px 0}
+.dmap td,.dmap th{padding:10px 8px;text-align:left;font-size:14px;border-bottom:1px solid var(--line);vertical-align:top}
+.dmap th{font:700 11px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.dmap td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+.dmap tr.bk td{background:var(--paper,#F4F1EA);font:700 12px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+
+.nope{background:var(--coralT);border:1px solid var(--coral);border-radius:20px;padding:22px}
+.nope h3{color:#C2361A}
+.tier td,.tier th{padding:10px 8px;font-size:14.5px;border-bottom:1px solid var(--line);text-align:left}
+.tier th{font:700 11px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tier .r{text-align:right;white-space:nowrap}
+#brand .bars .b{grid-template-columns:170px minmax(0,1fr) 64px}
+@media(max-width:640px){#brand .bars .b{grid-template-columns:120px minmax(0,1fr) 56px;font-size:13px}}
+
+/* Prollenium additions */
+.prep{display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:16px 28px 14px;border:1px solid var(--line);border-top:3px solid var(--coral);border-radius:14px;background:#fff;box-shadow:var(--shadow)}
+.prk{font:700 11px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--coral)}
+.prn{font:700 clamp(22px,2.6vw,30px)/1.1 var(--disp);color:var(--ink);letter-spacing:-.01em}
+.prs{font-size:13.5px;color:var(--mute)}
+.hero .prep{align-items:flex-start;margin-bottom:22px}
+.sq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.sq{grid-template-columns:1fr}}
+.vs{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+.vs>div{padding:13px 16px;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink);line-height:1.4}
+.vs>div:nth-child(-n+3){border-top:0;font:700 11px/1.2 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);background:var(--paper)}
+.vs>div.k{font:700 11.5px/1.3 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.vs>div small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.vs .me{background:#F6F8FE}
+@media(max-width:640px){.vs{grid-template-columns:1fr 1fr}.vs>div.k{grid-column:1/-1;background:#FAFAF8;padding-bottom:6px}.vs>div:nth-child(1){display:none}}
+.squeeze{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 20px;box-shadow:var(--shadow)}
+.squeeze svg{display:block;width:100%;height:auto;overflow:visible}
+.sql{font:700 13px/1 var(--head);fill:var(--ink)}.sqs{font:500 12px/1 var(--text);fill:var(--mute)}
+.ind{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(max-width:860px){.ind{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.ind{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ic{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 12px;text-align:center}
+.ic b{display:block;font:700 15px/1.2 var(--head);color:var(--ink)}
+.ic .vol{font:800 22px/1 var(--head);color:var(--ink);margin:8px 0 6px;letter-spacing:-.02em}
+.ic .vol small{font:600 11px var(--text);color:var(--soft)}
+.ic.yes{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.ic.no{background:#FFFBFA;border-style:dashed;border-color:#F1A18F}
+.ic .who{font-size:12px;line-height:1.35;color:var(--mute)}
+.ic .who em{font-style:normal;font-weight:700;color:var(--blue)}
+.ic.no .who em{color:#C2361A}
+.tl5{display:flex;flex-direction:column;gap:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.tl5 .e{display:grid;grid-template-columns:110px 14px minmax(0,1fr);gap:14px;padding:13px 18px;border-top:1px solid var(--line);align-items:start}
+.tl5 .e:first-child{border-top:0}
+.tl5 .d{font:700 12.5px/1.3 var(--head);color:var(--soft)}
+.tl5 .p{width:12px;height:12px;border-radius:50%;background:#C8CFDA;margin-top:3px}
+.tl5 .e.us .p{background:var(--blue)}.tl5 .e.them .p{background:var(--coral)}
+.tl5 .w{font-size:14.5px;color:var(--ink);line-height:1.45}.tl5 .w small{display:block;color:var(--mute);font-size:12.5px}
+.tile.s1{background:var(--blue);color:#fff}.tile.s2{background:#7C97EE;color:#fff}.tile.s3{background:#C7D3F8}.tile.s0{background:#F1F2F5;color:var(--soft)}
+.tile.hire{outline:2px dashed var(--coral);outline-offset:1px}
+.lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.lanes{grid-template-columns:1fr}}
+.lane{background:var(--paper);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.lane>b{font:700 12px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);padding:4px 4px 0}
+.wc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.wc strong{display:block;font:800 22px/1 var(--head);color:var(--ink);letter-spacing:-.01em}
+.wc em{display:block;font-style:normal;font-weight:700;color:var(--ink);font-size:14.5px;margin-top:6px}
+.wc span{display:block;font-size:13.5px;line-height:1.45;margin-top:4px}
+.spark{display:flex;align-items:flex-end;gap:3px;height:70px}
+.spark i{flex:1;background:var(--blue);border-radius:3px 3px 0 0;min-height:2px}
+.spark i.c{background:var(--coral)}
+.mx td,.mx th{padding:10px 8px;font-size:14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.mx th{font:700 11px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);background:var(--paper)}
+.mx td:first-child{font-weight:700;color:var(--ink)}
+.mx .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mx tr.me td{background:#F6F8FE}
+.pill2{display:inline-block;font:700 10.5px/1 var(--head);letter-spacing:.05em;text-transform:uppercase;padding:5px 7px;border-radius:6px;white-space:nowrap}
+.pill2.y{background:var(--greenT);color:var(--green)}.pill2.n{background:var(--coralT);color:#C2361A}.pill2.m{background:#F1F2F5;color:var(--mute)}.pill2.b{background:var(--blueT);color:var(--blue)}
+.quoteb{border-left:3px solid var(--blue);background:#fff;border-radius:0 14px 14px 0;padding:14px 16px;font-size:14.5px;line-height:1.55;color:var(--body)}
+.quoteb b{display:block;font:700 11px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.quoteb.bad{border-left-color:var(--coral)}
+.links3{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.links3 a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 14px var(--text);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:#fff}
+.links3 a:hover{border-color:var(--blue);color:var(--blue)}
+
+/* story pages */
+.nav2{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;padding:14px 20px}
+.navr{font-size:13.5px;color:var(--soft)}
+.d3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1040px;margin:48px auto 0}
+@media(max-width:860px){.d3{grid-template-columns:1fr}}
+.dc{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:18px 18px 20px;display:flex;flex-direction:column;text-align:left}
+.dck{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 11px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.dck em{font-style:normal;color:#C2361A;background:var(--coralT);border-radius:7px;padding:5px 7px;letter-spacing:.06em;white-space:nowrap}
+.dcv{height:150px;margin:14px 0 12px;border-radius:14px;background:var(--paper);display:grid;place-items:center;overflow:hidden;position:relative;padding:10px}
+.dcv svg{width:100%;height:100%;display:block}
+.dc b.big{font:800 clamp(34px,4vw,42px)/1 var(--head);letter-spacing:-.03em;color:var(--coral)}
+.dc p{font-size:15px;line-height:1.45;margin-top:8px}
+.minichat{width:92%;font-size:12.5px;line-height:1.35}
+.minichat .q{margin-left:auto;width:max-content;max-width:92%;background:var(--blue);color:#fff;border-radius:12px 12px 3px 12px;padding:7px 10px}
+.minichat .a{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:12px 12px 12px 3px;padding:7px 10px;color:var(--ink)}
+.minichat .x{margin-top:8px;display:inline-flex;gap:6px;align-items:center;font:700 10.5px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:#C2361A;background:var(--coralT);border-radius:7px;padding:5px 7px}
+.win{max-width:1040px;margin:16px auto 0;display:flex;gap:14px;align-items:center;background:var(--greenT);border-radius:18px;padding:16px 20px;text-align:left}
+.win .seal{flex:none;width:42px;height:42px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.win p{font-size:16px;line-height:1.45;color:var(--ink)}
+.win b{font:800 22px/1 var(--head);color:var(--green);margin-right:4px}
+.map{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:34px auto 0;max-width:900px}
+.map a{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-size:14px;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:#fff;min-height:40px}
+.map a span{font:700 11px/1 var(--head);color:var(--blue)}
+.ch{text-align:center;max-width:820px;margin:0 auto}
+.chn{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--ink);color:#fff;font:700 20px/1 var(--head);margin-bottom:18px}
+.chk{display:block;font:700 12px/1.2 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.beat{margin-top:clamp(56px,7vw,96px)}
+.beat .t h3{font:400 clamp(24px,2.8vw,32px)/1.2 var(--text);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.beat .t p{font-size:16.5px;line-height:1.6;max-width:36em;margin:12px auto 0}
+.kick{display:inline-block;font:700 11px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:#C2361A;background:var(--coralT);border-radius:7px;padding:6px 8px;margin-bottom:14px}
+.kick.bl{color:var(--blue);background:var(--blueT)}.kick.gr{color:var(--green);background:var(--greenT)}
+.fig{max-width:860px;margin:36px auto 0}
+.nug{max-width:880px;margin:40px auto 0;background:var(--ink);border-radius:22px;padding:28px 26px 24px;color:#C9D2E3;text-align:center}
+.nugk{font:700 12px/1.3 var(--head);letter-spacing:.14em;text-transform:uppercase;color:#FF8A73}
+.nugn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+@media(max-width:560px){.nugn{grid-template-columns:1fr}}
+.nugn b{display:block;font:400 clamp(32px,5vw,46px)/1 var(--text);letter-spacing:-.03em;color:#fff}
+.nugn span{display:block;font-size:13.5px;margin-top:8px;color:#AEB8CB;line-height:1.4}
+.nugp{font-size:16.5px;line-height:1.55;color:#fff;margin:20px auto 0;max-width:620px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1060px;margin:44px auto 0;align-items:stretch}
+@media(max-width:900px){.opts{grid-template-columns:1fr}}
+.op{background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;text-align:left}
+.op.rec{border:2px solid var(--blue);box-shadow:0 1px 1px rgba(11,26,46,.04),0 18px 44px rgba(31,79,224,.18)}
+.op .badge{align-self:flex-start;font:700 10.5px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;border-radius:7px;padding:6px 8px;background:#F1F2F5;color:var(--mute);margin:0}
+.op.rec .badge{background:var(--blue);color:#fff}
+.opv{margin:14px 0;border-radius:16px;background:var(--paper);height:130px;display:grid;place-items:center;padding:10px}
+.opv svg{width:100%;height:100%;display:block}
+.op h3{font-size:21px}
+.op .pr{font:800 30px/1 var(--head);color:var(--ink);letter-spacing:-.02em;margin-top:8px}
+.op .pr small{font:500 14px/1 var(--text);color:var(--soft);margin-left:2px}
+.op>p{font-size:14.5px;line-height:1.45;margin-top:8px}
+.op ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.op li{position:relative;padding-left:24px;font-size:14.5px;line-height:1.4;color:var(--ink)}
+.op li::before{content:"";position:absolute;left:3px;top:6px;width:9px;height:5px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
+.op .pb2{margin-top:auto;padding-top:14px}
+.op .pb2 div{background:var(--paper);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--ink);margin-top:14px}
+.n90{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1000px;margin:36px auto 0}
+@media(max-width:860px){.n90{grid-template-columns:1fr}}
+.n90 .s{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;text-align:left}
+.n90 .s .k{display:flex;align-items:center;gap:12px}
+.n90 .s .k b{width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 17px var(--head)}
+.n90 .s .k span{font:700 11px/1.2 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.n90 .s h3{margin-top:12px}
+.n90 .s ul{margin:10px 0 0;padding-left:18px;font-size:14.5px;line-height:1.5}
+.sx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1000px;margin:36px auto 0}
+@media(max-width:760px){.sx{grid-template-columns:1fr}}
+.bigq{font:italic 500 clamp(28px,3.8vw,40px)/1.15 var(--disp);color:var(--ink);text-align:center;margin:44px auto 0;max-width:17em;text-wrap:balance}
+.bigq span{color:var(--blue)}
+
+</style>
+</head>
+<body>
+<div class="bar"><b>90 DAYS</b>Named in AI&rsquo;s &ldquo;best lip filler&rdquo; answer in 90 days, or we keep working for&nbsp;free.</div>
+<div class="nav2">
+  <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 21h-6.2L12 13.6 8.2 21H2z" fill="#1F4FE0"/><path d="M12 2l2.7 5.1H9.3z" fill="#FF5A3C"/></svg>Local AI Registry</a>
+  <span class="navr">Proposal &middot; December 2026</span>
+</div>
+
+<!-- HERO -->
+<section class="sec" id="top" style="padding-top:clamp(40px,6vw,76px)">
+  <div class="wrap">
+    <div class="t rv">
+      <div class="prep"><span class="prk">Prepared for</span><span class="prn">Prollenium Medical Technologies</span><span class="prs">Revanesse US growth proposal &middot; December 2026</span></div>
+      <h1 style="margin-top:22px"><span class="g">Revanesse won the fridge on&nbsp;price.</span><br>Three defaults now point somewhere&nbsp;else.</h1>
+    </div>
+    <div class="d3">
+      <div class="dc rv">
+        <div class="dck">1 &middot; The invoice <em>Default: points</em></div>
+        <div class="dcv"><svg viewBox="0 0 240 130" role="img" aria-label="Four rivals have loyalty programs; Revanesse has none">
+          <g font-family="Bricolage Grotesque,system-ui" font-weight="700" font-size="11">
+          <rect x="8" y="8" width="104" height="30" rx="8" fill="#fff" stroke="#C7D3F8"/><text x="60" y="27" text-anchor="middle" fill="#1F4FE0">Allē</text>
+          <rect x="128" y="8" width="104" height="30" rx="8" fill="#fff" stroke="#C7D3F8"/><text x="180" y="27" text-anchor="middle" fill="#1F4FE0">ASPIRE</text>
+          <rect x="8" y="48" width="104" height="30" rx="8" fill="#fff" stroke="#C7D3F8"/><text x="60" y="67" text-anchor="middle" fill="#1F4FE0">Evolus Rewards</text>
+          <rect x="128" y="48" width="104" height="30" rx="8" fill="#fff" stroke="#C7D3F8"/><text x="180" y="67" text-anchor="middle" fill="#1F4FE0">RHA program</text>
+          <rect x="58" y="90" width="124" height="32" rx="8" fill="#FFF8F6" stroke="#FF5A3C" stroke-dasharray="4 3"/><text x="120" y="110" text-anchor="middle" fill="#C2361A">Revanesse: none</text></g></svg></div>
+        <b class="big">0</b>
+        <p><strong>patient loyalty programs for Revanesse.</strong> Every rival pays practices and patients back. Evolus launched its filler on&nbsp;it.</p>
+      </div>
+      <div class="dc rv">
+        <div class="dck">2 &middot; The AI answer <em>Default: Kysse</em></div>
+        <div class="dcv"><div class="minichat"><div class="q">Best lip filler for a natural look, less&nbsp;swelling?</div><div class="a">&ldquo;Ask about <b>Restylane Kysse</b> or <b>Juvéderm Volbella XC</b>.&rdquo;</div><span class="x">&#10005; Revanesse not mentioned</span></div></div>
+        <b class="big">0 of 4</b>
+        <p><strong>AI tools name Revanesse for the biggest question in the category.</strong> ChatGPT, Gemini, Perplexity and Claude all&nbsp;skip&nbsp;it.</p>
+      </div>
+      <div class="dc rv">
+        <div class="dck">3 &middot; The face <em>Default: midface</em></div>
+        <div class="dcv"><svg viewBox="0 0 240 130" role="img" aria-label="Two of six facial areas approved">
+          <g font-family="Bricolage Grotesque,system-ui" font-weight="700" font-size="11">
+          <rect x="6" y="10" width="72" height="50" rx="10" fill="#1F4FE0"/><text x="42" y="40" text-anchor="middle" fill="#fff">Lips</text>
+          <rect x="84" y="10" width="72" height="50" rx="10" fill="#1F4FE0"/><text x="120" y="40" text-anchor="middle" fill="#fff">Folds</text>
+          <rect x="162" y="10" width="72" height="50" rx="10" fill="#fff" stroke="#F1A18F" stroke-dasharray="4 3"/><text x="198" y="40" text-anchor="middle" fill="#C2361A">Under-eye</text>
+          <rect x="6" y="70" width="72" height="50" rx="10" fill="#fff" stroke="#F1A18F" stroke-dasharray="4 3"/><text x="42" y="100" text-anchor="middle" fill="#C2361A">Cheek</text>
+          <rect x="84" y="70" width="72" height="50" rx="10" fill="#fff" stroke="#F1A18F" stroke-dasharray="4 3"/><text x="120" y="100" text-anchor="middle" fill="#C2361A">Chin</text>
+          <rect x="162" y="70" width="72" height="50" rx="10" fill="#fff" stroke="#F1A18F" stroke-dasharray="4 3"/><text x="198" y="100" text-anchor="middle" fill="#C2361A">Jaw</text></g></svg></div>
+        <b class="big">2 of 6</b>
+        <p><strong>facial areas Revanesse is FDA-approved for.</strong> Rivals added five US approvals in 2026. The last Revanesse one was&nbsp;2020.</p>
+      </div>
+    </div>
+    <div class="win rv"><span class="seal"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><b>4 of 4</b> AI tools already recommend Revanesse Versa for nasolabial folds with less swelling, and LaserAway sells Lips+ on <strong>&ldquo;20% more product&rdquo;</strong>. The value story exists. Nobody is telling it on purpose. That&rsquo;s the opening.</p></div>
+      </div>
+</section>
+<!-- TOLD -->
+<section class="sec panel" id="told">
+  <div class="wrap">
+    <div class="t rv"><div class="eye">The scoreboard</div><h2><span class="g">You told us it competes on price.</span><br>Here&rsquo;s what that&rsquo;s up&nbsp;against.</h2></div>
+    <div class="vs fig rv">
+      <div>&nbsp;</div><div>Evolysse &middot; Evolus</div><div class="me">Revanesse &middot; Prollenium</div>
+      <div class="k">Time on the US market</div><div>20 months<small>Approved Feb 2025</small></div><div class="me">9+ years<small>Versa approved Aug 2017</small></div>
+      <div class="k">Launch reach</div><div>15,000+ accounts on day one<small>Its toxin accounts</small></div><div class="me">Not public<small>Regional Area Sales Managers</small></div>
+      <div class="k">US filler revenue</div><div>$22.6M in 2025<small>$7.9M in Q3 2026</small></div><div class="me">Not reported</div>
+      <div class="k">Loyalty</div><div>Evolus Rewards<small>Plus a toxin bundle</small></div><div class="me">None found</div>
+      <div class="k">Google searches a month</div><div>1,300 &ldquo;evolysse&rdquo;</div><div class="me">1,300 &ldquo;revanesse&rdquo;<small>Flat for five years</small></div>
+      <div class="k">AI answers naming it</div><div>2 of 32</div><div class="me">20 of 32<small>0 of 4 for &ldquo;best lip filler&rdquo;</small></div>
+      <div class="k">What&rsquo;s next</div><div>Sculpt (Q4 2026), Lips (2027)</div><div class="me">No US filing found<small>Shape+ and Sculpt+ studied abroad</small></div>
+    </div>
+    <p class="note c">Evolus releases (Feb and Apr 2025) and Q3 2026 results; FDA PMA P160042; DataForSEO search volume and AI answers (ChatGPT, Gemini, Perplexity, Claude with web search), US, Dec 7, 2026.</p>
+  </div>
+</section>
+
+<section class="worth" id="worth">
+  <div class="wrap">
+    <h2>What being AI&rsquo;s answer is worth</h2>
+    <p class="sub">Searches &times; average conversion rate &times; average price. Move the slider to your own average price.</p>
+    <div class="w-calc">
+      <p class="lab">Added revenue</p>
+      <p class="w-big"><span id="w-total">$3,958,311</span><small>/mo</small></p>
+      <div class="w-row">
+        <div><p class="lab">Searches a month</p><b>240,700</b></div>
+        <div><p class="lab">&times; Conversion</p><b>2.3<small>%</small></b></div>
+        <div><p class="lab">= Customers</p><b>5,536</b></div>
+      </div>
+      <p class="small">Average conversion rate. Source: <a href="https://www.ruleranalytics.com/wp-content/uploads/Lead-conversion-rates-by-industry.pdf">Ruler Analytics</a></p>
+      <p class="lab" style="margin-top:18px">Average price per customer</p>
+      <p class="w-price" id="w-price">$715</p>
+      <input type="range" id="w-slider" min="50" max="2500" step="5" value="715" aria-label="Average price per customer">
+      <p class="small">Starts at $715, the average fee for one hyaluronic acid filler treatment in the US (2023). Source: <a href="https://plasticsurgery.org/Documents/News/Statistics/2023/cosmetic-procedures-average-cost-2023.pdf">American Society of Plastic Surgeons, 2023 Procedural Statistics, cosmetic procedures average cost</a></p>
+    </div>
+    <div class="tw"><table class="demand w-tbl">
+      <caption>Your searches, 8 in all</caption>
+      <thead><tr><th>#</th><th>Search</th><th class="r">Searches/mo</th><th class="r">Cust</th><th class="r">Price</th><th class="r">Rev/mo</th></tr></thead>
+      <tbody>
+        <tr data-v="74000"><td class="ix">01</td><td>lip filler <span class="small">· US</span></td><td class="r">74,000</td><td class="r">1702.0</td><td class="r w-p">$715</td><td class="r w-r">$1,216,930</td></tr>
+        <tr data-v="74000"><td class="ix">02</td><td>lip filler near me <span class="small">· US</span></td><td class="r">74,000</td><td class="r">1702.0</td><td class="r w-p">$715</td><td class="r w-r">$1,216,930</td></tr>
+        <tr data-v="27100"><td class="ix">03</td><td>dermal filler <span class="small">· US</span></td><td class="r">27,100</td><td class="r">623.3</td><td class="r w-p">$715</td><td class="r w-r">$445,659</td></tr>
+        <tr data-v="27100"><td class="ix">04</td><td>nasolabial fold filler <span class="small">· US</span></td><td class="r">27,100</td><td class="r">623.3</td><td class="r w-p">$715</td><td class="r w-r">$445,659</td></tr>
+        <tr data-v="18100"><td class="ix">05</td><td>lip filler cost <span class="small">· US</span></td><td class="r">18,100</td><td class="r">416.3</td><td class="r w-p">$715</td><td class="r w-r">$297,654</td></tr>
+        <tr data-v="9900"><td class="ix">06</td><td>how much is lip filler <span class="small">· US</span></td><td class="r">9,900</td><td class="r">227.7</td><td class="r w-p">$715</td><td class="r w-r">$162,806</td></tr>
+        <tr data-v="8100"><td class="ix">07</td><td>filler near me <span class="small">· US</span></td><td class="r">8,100</td><td class="r">186.3</td><td class="r w-p">$715</td><td class="r w-r">$133,204</td></tr>
+        <tr data-v="2400"><td class="ix">08</td><td>best lip filler <span class="small">· US</span></td><td class="r">2,400</td><td class="r">55.2</td><td class="r w-p">$715</td><td class="r w-r">$39,468</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Search volumes: DataForSEO, Google Ads search volume, United States, 12-month average (Nov 2025 to Oct 2026), pulled December 7, 2026. Customers and revenue are estimates.</p>
+    <p class="small">Left out: competitor brand searches (&quot;juvederm&quot; 33,100/mo, &quot;restylane&quot; 12,100, &quot;rha filler&quot; 3,600, &quot;belotero&quot; 2,400) and Revanesse&#x27;s own brand searches; &quot;under eye filler&quot; (22,200), &quot;cheek filler&quot;, &quot;chin filler&quot; and &quot;jaw filler&quot; (14,800 each), because no Revanesse product is FDA-approved for those areas in the US yet; and &quot;best filler for lips&quot;, which Google counts with &quot;best lip filler&quot;. Searches with little or no volume (&quot;revanesse near me&quot;, &quot;revanesse cost&quot;) are left out. Value is patient spend on the first treatment at the practices AI points to, not Prollenium revenue.</p>
+  </div>
+  <script>
+  (function(){var s=document.getElementById('w-slider');if(!s)return;var R=0.023,f=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+   s.addEventListener('input',function(){var p=+s.value,t=0;document.getElementById('w-price').textContent=f(p);
+    document.querySelectorAll('.w-tbl tr[data-v]').forEach(function(r){var c=+r.dataset.v*R;t+=c*p;r.querySelector('.w-p').textContent=f(p);r.querySelector('.w-r').textContent=f(c*p)});
+    document.getElementById('w-total').textContent=f(t)})})();
+  </script>
+</section>
+
+
+<section class="sec" id="squeeze">
+  <div class="wrap">
+    <div class="ch rv"><span class="chn">01</span><span class="chk">The squeeze</span><h2><span class="g">The leader is discounting.</span><br>Cheaper has no&nbsp;floor.</h2></div>
+    <div class="nug rv">
+      <div class="nugk">Juvéderm US net revenue, AbbVie filings</div>
+      <div class="nugn"><div><b>$469M</b><span>2024</span></div><div><b>$385M</b><span>2025, down 18%, &ldquo;unfavourable pricing&rdquo;</span></div><div><b>&minus;6.3%</b><span>Q3 2026 vs Q3 2025</span></div></div>
+      <p class="nugp">When the biggest brand cuts price to defend share, a brand whose only reason is &ldquo;cheaper&rdquo; loses its gap. Galderma calls the market &ldquo;aggressive promotional activity.&rdquo; Evolus sells with points and a toxin bundle.</p>
+    </div>
+        <div class="quoteb rv" style="border-left-color:var(--green);max-width:760px;margin:28px auto 0">
+      <b>The way out</b>Don&rsquo;t sell cheaper. Sell more: 1.2 mL in every syringe, less swelling, made in North&nbsp;America.</div>
+  </div>
+</section>
+<!-- 06 WHITE SPACE -->
+<section class="sec panel" id="ws">
+  <div class="wrap">
+    <div class="ch rv"><span class="chn">02</span><span class="chk">White space</span><h2><span class="g">Where nobody has won&nbsp;yet.</span><br>Product, brand and&nbsp;channel.</h2></div>
+    <div class="lanes fig" style="max-width:1060px">
+      <div class="lane rv"><b>Product</b>
+        <div class="wc"><strong>66,600/mo</strong><em>Midface, chin, jaw, under-eye</em><span>A US indication roadmap from Shape+ and Sculpt+.</span></div>
+        <div class="wc"><strong>60,500/mo</strong><em>PDRN</em><span>VAMP Advanced into a category nobody owns.</span></div>
+      </div>
+      <div class="lane rv"><b>Brand</b>
+        <div class="wc"><strong>+20%</strong><em>&ldquo;More in every syringe&rdquo;</em><span>Value per mL instead of a lower price.</span></div>
+        <div class="wc"><strong>0 of 4</strong><em>&ldquo;Best lip filler&rdquo; in AI</em><span>The biggest answer in the category, undefended.</span></div>
+      </div>
+      <div class="lane rv"><b>Channel</b>
+        <div class="wc"><strong>PACE US</strong><em>Train new injectors first</em><span>Education lives in Ontario today.</span></div>
+        <div class="wc"><strong>Verified</strong><em>Authorized-provider finder</em><span>Answers the grey market, books patients for your accounts.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sec" id="plans">
+  <div class="wrap">
+    <div class="t rv"><div class="eye">Working together</div><h2><span class="g">Three ways to&nbsp;start.</span><br>Each sized to pay for itself in&nbsp;syringes.</h2></div>
+    <div class="grid g3 fig" style="max-width:1000px">
+      <div class="card rv"><span class="st ok">Lowest risk</span><h3 style="margin-top:10px">AI Answer Program</h3><p>Revanesse in the &ldquo;best lip filler&rdquo; and value answers, a US site built for patients and AI, and a verified-provider finder.</p></div>
+      <div class="card rv" style="border-color:var(--blue)"><span class="st mid">Recommended</span><h3 style="margin-top:10px">Brand &amp; Growth</h3><p>Adds the value-per-mL repositioning, a loyalty design, every US practice scored and weekly briefs for each Area Sales Manager.</p></div>
+      <div class="card rv"><span class="st ok">AI-first</span><h3 style="margin-top:10px">Commercial Operations</h3><p>Adds agents for account scoring and reorders, a US PACE front door for new injectors, and a national-accounts playbook.</p></div>
+    </div>
+<div class="t rv" style="margin-top:72px"><div class="eye">Whichever you pick</div><h2 style="font-size:clamp(26px,3vw,36px)">The first 90&nbsp;days.</h2></div>
+    <div class="n90">
+      <div class="s rv"><div class="k"><b>30</b><span>Days 1–30</span></div><h3>Build the picture</h3><ul><li>AI and search baseline, 32 questions</li><li>Every US aesthetic practice scored; Open Payments for six makers</li><li>Your shipments by ZIP against demand</li></ul></div>
+      <div class="s rv"><div class="k"><b>60</b><span>Days 31–60</span></div><h3>Put it to work</h3><ul><li>US site live without the country gate</li><li>Value, swelling and aftercare pages AI can cite</li><li>First territory briefs to Area Sales Managers</li></ul></div>
+      <div class="s rv"><div class="k"><b>90</b><span>Days 61–90</span></div><h3>Prove it</h3><ul><li>Revanesse named in AI&rsquo;s &ldquo;best lip filler&rdquo; answer</li><li>Loyalty and pricing options to leadership</li><li>Indication and PDRN roadmap for the board</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ink">
+  <div class="wrap t">
+    <h2>Evolus has the points. Allergan has the budget. <span class="g">Revanesse can have the better&nbsp;answer.</span></h2>
+    <p class="sub" style="color:#B8C3D6">Start before the spring lip season. The AI answers being written now are the ones patients will read in&nbsp;March.</p>
+    <div class="contact"><span class="av">SL</span><span style="text-align:left;color:#fff">Steve Lee<br><small style="color:#9FB0CC">Founder &amp; CEO</small></span><span class="av" style="background:var(--coral)">AP</span><span style="text-align:left;color:#fff">Aneesh Patel, PharmD<br><small style="color:#9FB0CC">Co-founder &amp; Chief Growth Officer</small></span></div>
+    <div class="links3"><a href="../">See the full proposal &rarr;</a><a href="../analysis/">Read the full analysis &rarr;</a></div>
+  </div>
+</section>
+
+<section class="sec src">
+  <div class="wrap">
+    <div class="t"><div class="eye">Sources</div><h2>Where these numbers come&nbsp;from.</h2></div>
+    <p style="margin-top:20px">Company and products: Prollenium releases (Business Wire, 2025–2026); prollenium.com, read Dec 7, 2026; FDA PMA P160042 and supplements S003, S010, S019, S032. Competitors: AbbVie FY2025 10-K and 2026 quarterly 8-Ks; Galderma FY2025 and 9M 2026 results; Evolus releases and Q3 2026 results; Revance, Merz and Croma approvals (FDA PMA P250020, P250021). Market: ASPS 2024 Procedural Statistics; ASPS 2023 average fee ($715). Channel: LaserAway articles; job postings found by web search. Search, web and AI: DataForSEO, Dec 7, 2026, United States (Google Ads search volume, 12-month average to Oct 2026; Google Trends; Labs; Backlinks; live Google results; Lighthouse; ChatGPT, Gemini, Perplexity and Claude with web search, eight questions, one run each; LLM Mentions). Social: Google results for each profile and web search, Dec 7, 2026; approximate. Worth math: searches × 2.3% (Ruler Analytics) × $715; an estimate for sizing, not a forecast. Full detail in the <a href="../analysis/#sources">analysis</a>.</p>
+  </div>
+</section>
+<footer>Local AI Registry · Prepared for Prollenium Medical Technologies · December 2026 · Confidential</footer>
+<div id="tip"></div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const tip=$('tip');
+function showTip(h,e){tip.innerHTML=h;tip.style.opacity=1;tip.style.left=Math.min(e.clientX+14,innerWidth-280)+'px';tip.style.top=(e.clientY+14)+'px';}
+function hideTip(){tip.style.opacity=0;}
+const SH={"NM":13,"AZ":9,"FL":6,"SC":7,"NV":7,"TN":9,"CA":7,"NJ":6,"NY":5,"CT":9,"LA":6,"CO":5,"TX":8,"NC":9,"MN":7,"UT":6,"MI":7,"IL":6,"IN":10,"GA":4,"VA":5,"WA":4,"MO":6,"MD":4,"PA":4,"MA":4,"OH":4};
+const HIRE={CT:"CT/RI",RI:"CT/RI",DC:"Washington, DC",IN:"Indiana",KY:"Louisville",UT:"Utah",TX:"Austin, Dallas",FL:"Greater Orlando",CA:"Northern Orange County"};
+const GRID=[["AK",0,0],["ME",11,0],["WI",6,1],["VT",10,1],["NH",11,1],["WA",1,2],["ID",2,2],["MT",3,2],["ND",4,2],["MN",5,2],["IL",6,2],["MI",7,2],["NY",9,2],["MA",10,2],["OR",1,3],["NV",2,3],["WY",3,3],["SD",4,3],["IA",5,3],["IN",6,3],["OH",7,3],["PA",8,3],["NJ",9,3],["CT",10,3],["RI",11,3],["CA",1,4],["UT",2,4],["CO",3,4],["NE",4,4],["MO",5,4],["KY",6,4],["WV",7,4],["VA",8,4],["MD",9,4],["DE",10,4],["AZ",2,5],["NM",3,5],["KS",4,5],["AR",5,5],["TN",6,5],["NC",7,5],["SC",8,5],["DC",9,5],["OK",4,6],["LA",5,6],["MS",6,6],["AL",7,6],["GA",8,6],["HI",0,7],["TX",4,7],["FL",9,7]];
+const tl=$('tiles');
+if(tl){tl.innerHTML=GRID.map(([s,c,r])=>{const v=SH[s];const cls=v==null?'s0':v>=9?'s1':v>=6?'s2':'s3';return `<div class="tile ${cls} ${HIRE[s]?'hire':''}" data-s="${s}" style="grid-column:${c+1};grid-row:${r+1}">${s}<small>${v!=null?v+'%':''}</small></div>`}).join('');
+tl.querySelectorAll('.tile').forEach(t=>{const s=t.dataset.s,v=SH[s];const h=`<b>${s}</b><br>${v!=null?`Revanesse: ${v} of every 100 Revanesse + Juvéderm searches`:'No measurable Revanesse search interest'}${HIRE[s]?`<br><i>ASM hiring seen: ${HIRE[s]}</i>`:''}`;t.onmousemove=e=>showTip(h,e);t.onclick=e=>showTip(h,e);t.onmouseleave=hideTip;});}
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+})();
+</script>
+</body>
+</html>
