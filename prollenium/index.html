@@ -461,6 +461,14 @@ footer{padding:30px 0 40px;text-align:center;font-size:13px;color:var(--soft)}
 .links3{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
 .links3 a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 14px var(--text);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:#fff}
 .links3 a:hover{border-color:var(--blue);color:var(--blue)}
+/* nav fix: one row, scrolls sideways, active section follows the reader */
+.nav{max-width:1240px;gap:18px}
+.nav nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0;flex:1 1 auto;justify-content:flex-start;padding:2px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent)}
+.nav nav::-webkit-scrollbar{display:none}
+.nav nav a{flex:0 0 auto;white-space:nowrap}
+.nav nav a:first-child{margin-left:14px}.nav nav a:last-child{margin-right:28px}
+@media(max-width:860px){.nav nav a:not(.hot){display:inline-block}.nav{gap:10px;padding:9px 14px}.logo{font-size:0;gap:0;flex:0 0 auto}.logo svg{width:26px;height:26px;flex:0 0 26px}}
 
 /* story pages */
 .nav2{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;padding:14px 20px}

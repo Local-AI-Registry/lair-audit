@@ -461,6 +461,14 @@ footer{padding:30px 0 40px;text-align:center;font-size:13px;color:var(--soft)}
 .links3{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
 .links3 a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 14px var(--text);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:#fff}
 .links3 a:hover{border-color:var(--blue);color:var(--blue)}
+/* nav fix: one row, scrolls sideways, active section follows the reader */
+.nav{max-width:1240px;gap:18px}
+.nav nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0;flex:1 1 auto;justify-content:flex-start;padding:2px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent)}
+.nav nav::-webkit-scrollbar{display:none}
+.nav nav a{flex:0 0 auto;white-space:nowrap}
+.nav nav a:first-child{margin-left:14px}.nav nav a:last-child{margin-right:28px}
+@media(max-width:860px){.nav nav a:not(.hot){display:inline-block}.nav{gap:10px;padding:9px 14px}.logo{font-size:0;gap:0;flex:0 0 auto}.logo svg{width:26px;height:26px;flex:0 0 26px}}
 
 /* story pages */
 .nav2{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;padding:14px 20px}
@@ -657,10 +665,26 @@ footer{padding:30px 0 40px;text-align:center;font-size:13px;color:var(--soft)}
       <b>The way out</b>Don&rsquo;t sell cheaper. Sell more: 1.2 mL in every syringe, less swelling, made in North&nbsp;America.</div>
   </div>
 </section>
-<!-- 06 WHITE SPACE -->
-<section class="sec panel" id="ws">
+<!-- 02 FIELD -->
+<section class="sec panel" id="field">
   <div class="wrap">
-    <div class="ch rv"><span class="chn">02</span><span class="chk">White space</span><h2><span class="g">Where nobody has won&nbsp;yet.</span><br>Product, brand and&nbsp;channel.</h2></div>
+    <div class="ch rv"><span class="chn">02</span><span class="chk">The field</span><h2><span class="g">You can see three rivals&rsquo;&nbsp;reps.</span><br>Nobody can see&nbsp;yours.</h2>
+      <p class="sub">Federal Open Payments records list every meal and speaker fee a maker gives a clinician. Only makers that sell something Medicare or Medicaid pays for have to report, so Prollenium never has. Galderma, Revance and Merz do.</p></div>
+    <div class="grid g4 fig" style="max-width:960px">
+      <div class="cs rv"><b>18,123</b><span>clinicians paid by Galderma, Revance or Merz in 2025</span></div>
+      <div class="cs rv"><b>58%</b><span>were nurse practitioners, physician assistants or other non-physicians</span></div>
+      <div class="cs rv"><b class="c">2,775</b><span>are in the six states where Revanesse gets 4% of brand searches</span></div>
+      <div class="cs rv"><b>0</b><span>Prollenium records, 2019&ndash;2025</span></div>
+    </div>
+    <div class="quoteb rv" style="border-left-color:var(--green);max-width:760px;margin:28px auto 0"><b>What it means</b>Rivals can&rsquo;t map your reps from public data. You can map theirs, clinician by clinician, and choose where to fight.</div>
+    <p class="note c" style="margin-top:18px">CMS Open Payments, 2025 general payments, pulled Dec 7, 2026. Galderma: payments with no drug named. AbbVie left out because its aesthetics payments can&rsquo;t be separated.</p>
+  </div>
+</section>
+
+<!-- 06 WHITE SPACE -->
+<section class="sec" id="ws">
+  <div class="wrap">
+    <div class="ch rv"><span class="chn">03</span><span class="chk">White space</span><h2><span class="g">Where nobody has won&nbsp;yet.</span><br>Product, brand and&nbsp;channel.</h2></div>
     <div class="lanes fig" style="max-width:1060px">
       <div class="lane rv"><b>Product</b>
         <div class="wc"><strong>66,600/mo</strong><em>Midface, chin, jaw, under-eye</em><span>A US indication roadmap from Shape+ and Sculpt+.</span></div>
@@ -679,7 +703,7 @@ footer{padding:30px 0 40px;text-align:center;font-size:13px;color:var(--soft)}
 </section>
 
 
-<section class="sec" id="plans">
+<section class="sec panel" id="plans">
   <div class="wrap">
     <div class="t rv"><div class="eye">Working together</div><h2><span class="g">Three ways to&nbsp;start.</span><br>Each sized to pay for itself in&nbsp;syringes.</h2></div>
     <div class="grid g3 fig" style="max-width:1000px">
@@ -708,7 +732,7 @@ footer{padding:30px 0 40px;text-align:center;font-size:13px;color:var(--soft)}
 <section class="sec src">
   <div class="wrap">
     <div class="t"><div class="eye">Sources</div><h2>Where these numbers come&nbsp;from.</h2></div>
-    <p style="margin-top:20px">Company and products: Prollenium releases (Business Wire, 2025–2026); prollenium.com, read Dec 7, 2026; FDA PMA P160042 and supplements S003, S010, S019, S032. Competitors: AbbVie FY2025 10-K and 2026 quarterly 8-Ks; Galderma FY2025 and 9M 2026 results; Evolus releases and Q3 2026 results; Revance, Merz and Croma approvals (FDA PMA P250020, P250021). Market: ASPS 2024 Procedural Statistics; ASPS 2023 average fee ($715). Channel: LaserAway articles; job postings found by web search. Search, web and AI: DataForSEO, Dec 7, 2026, United States (Google Ads search volume, 12-month average to Oct 2026; Google Trends; Labs; Backlinks; live Google results; Lighthouse; ChatGPT, Gemini, Perplexity and Claude with web search, eight questions, one run each; LLM Mentions). Social: Google results for each profile and web search, Dec 7, 2026; approximate. Worth math: searches × 2.3% (Ruler Analytics) × $715; an estimate for sizing, not a forecast. Full detail in the <a href="../analysis/#sources">analysis</a>.</p>
+    <p style="margin-top:20px">Company and products: Prollenium releases (Business Wire, 2025–2026); prollenium.com, read Dec 7, 2026; FDA PMA P160042 and supplements S003, S010, S019, S032. Competitors: AbbVie FY2025 10-K and 2026 quarterly 8-Ks; Galderma FY2025 and 9M 2026 results; Evolus releases and Q3 2026 results; Revance, Merz and Croma approvals (FDA PMA P250020, P250021). Market: ASPS 2024 Procedural Statistics; ASPS 2023 average fee ($715). Channel: LaserAway articles; job postings found by web search. Search, web and AI: DataForSEO, Dec 7, 2026, United States (Google Ads search volume, 12-month average to Oct 2026; Google Trends; Labs; Backlinks; live Google results; Lighthouse; ChatGPT, Gemini, Perplexity and Claude with web search, eight questions, one run each; LLM Mentions). Social: Google results for each profile and web search, Dec 7, 2026; approximate. Worth math: searches × 2.3% (Ruler Analytics) × $715; an estimate for sizing, not a forecast. Field: CMS Open Payments 2025 general payments and 2019&ndash;2025 summaries, Dec 7, 2026. Full detail in the <a href="../analysis/#sources">analysis</a>.</p>
   </div>
 </section>
 <footer>Local AI Registry · Prepared for Prollenium Medical Technologies · December 2026 · Confidential</footer>
