@@ -154,10 +154,6 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 - Assurances follow the business type (`trustMed()`). Never promise one business per area or an open spot: the wording is soft
   ("Limited spots": "We take on a small number of businesses like yours in each area") so more than one practice in a town can be
   taken on later. The root `index.html` still mentions area exclusivity; it is off-limits for edits, so change it only on request.
-- Concept drawings (`stIll()`, `STIL`, `STIL_FOR` by section id): a small moving line drawing beside each section headline (chat
-  answer, map pins, search box, climbing line, name tags linking, checklist, widening gap, boxes into one, people walking in, bars
-  with a star, a road with flags, a magnifier). `stSec()` wraps the kicker and headline with it in `.sthd` (headline left, drawing
-  right, 84px on phones); `stMotion()` reveals the kicker, headline and drawing on their own. Base styles are the finished picture.
 - Explainer scenes (`stScene()`, `SCN`, `SCN_FOR`, words from `SCX`): a quiet, plain-language picture under the headline of the
   sections where one explains the idea: AI checks the web and names one business (answer), Google's top 3 map spots (map), a
   searched service the homepage never mentions (demand), two names AI keeps apart until "formerly" links them (rebrand), the places
