@@ -148,6 +148,15 @@ table.plans tr.grp td{background:var(--paper2,transparent);font-weight:700;color
 .ex .post .ph{font-weight:700;margin:0 0 6px;color:var(--ink)}
 .ex .post ul{margin:0 0 10px;padding-left:18px}
 .ex .post li{margin:0 0 6px}
+.offer .steps{margin:16px 0;padding-left:20px}
+.offer .steps li{margin:0 0 10px;line-height:1.5}
+.offer .paybox{display:flex;flex-direction:column;gap:10px;margin:18px 0 10px}
+@media(min-width:720px){.offer .paybox{flex-direction:row}}
+.offer .btn{display:block;text-align:center;padding:14px 18px;border-radius:12px;font-weight:700;text-decoration:none;background:var(--blue);color:var(--paper);flex:1}
+.offer .btn.ghost{background:transparent;color:var(--paper);border:2px solid var(--blue-soft)}
+.offer .btn:hover{filter:brightness(1.08)}
+.offer .pnote{font-size:13px;opacity:.8}
+.next a{color:var(--blue)}
 </style>
 </head>
 <body>
@@ -462,7 +471,7 @@ table.plans tr.grp td{background:var(--paper2,transparent);font-weight:700;color
     </details>
 
     <details class="acc">
-      <summary><span class="sh">E. Your website moved to WordPress, in under a month</span><span class="ss">Same look you like. Your property. Starting as soon as next week.</span></summary>
+      <summary><span class="sh">E. Your website moved to WordPress, in under a month</span><span class="ss">Same look you like. Your property. It starts as soon as you secure your spot.</span></summary>
       <div class="more">
         <p>The slow updates come from the platform the site runs on. So Caron&rsquo;s team rebuilds your site on WordPress, in your name, and keeps the design you like.</p>
         <ul class="facts">
@@ -470,7 +479,7 @@ table.plans tr.grp td{background:var(--paper2,transparent);font-weight:700;color
           <li>Built for AI from day one: surgeon and procedure markup for Dr. Rodman and Dr. Bender, an <code>llms.txt</code>, and fast pages</li>
           <li>Your team can post a photo or a blog the same day, or send it to us and we publish it</li>
           <li>You own the site outright: no platform fee, and nothing to hand back if you change agencies</li>
-          <li>Done in under a month. We can start next week</li>
+          <li>Built in under a month, alongside your current site, and launched when your Influx contract ends</li>
         </ul>
         <div class="stats">
           <div class="stat"><span class="num">$6,000</span><p>One-time cost of the move on its own, or alongside any other plan.</p></div>
@@ -482,10 +491,10 @@ table.plans tr.grp td{background:var(--paper2,transparent);font-weight:700;color
 
     <h3 class="tl-h">Timeline</h3>
     <ol class="tl">
-      <li><b>This week</b>Kickoff call. Your Registry record verified, Google profile shared with us, and the five questions sent to Influx.</li>
-      <li><b>Next week</b>The WordPress rebuild starts. Old addresses corrected, directories synced, RealSelf updated. Your photo backlog starts posting to Google.</li>
-      <li><b>By mid-December</b>Your new WordPress site live, in under a month. Rebuilt procedure pages, weekly Google posts and review replies running, and the Heights press release out.</li>
-      <li><b>About day 90, mid-February</b>Named in AI answers for your target procedures and on page one of Google for them, ahead of spring consult season.</li>
+      <li><b>December: secure your spot</b>$5,000 holds your exclusivity and starts the WordPress rebuild. Kickoff with Leslie, your Registry record verified, and the groundwork begins, starting with your old addresses.</li>
+      <li><b>January: no billing</b>We keep building alongside your current site, so the pages Influx is finishing now carry over. You give Influx notice mid-January. If you add the GoHighLevel move, we rebuild it while we still have access.</li>
+      <li><b>February 1: billing resumes</b>Authority at $5,000 a month, with the full scope of work: weekly Google posts, review replies, blogs, videos and press.</li>
+      <li><b>Launch, then 90 days</b>Your new site goes live when your Influx contract ends. Our 90-day guarantee starts on launch day.</li>
     </ol>
   </div>
 </section>
@@ -669,27 +678,38 @@ table.plans tr.grp td{background:var(--paper2,transparent);font-weight:700;color
       </div>
     </details>
 
-    <div class="offer">
-      <p class="part">Our recommendation</p>
-      <p class="price"><span class="num">Authority, $5,000/mo</span></p>
-      <p>Your WordPress move, a $6,000 value, included. Everything on this page, plus videos, research explainers, editorials and weekly content. 90-day guarantee, month to month. We can start the rebuild next week.</p>
+    <div class="offer" id="start">
+      <p class="part">Your custom start plan</p>
+      <p class="price"><span class="num">$5,000 now</span></p>
+      <p>Built around your Influx contract, so you never pay for two services and don&rsquo;t lose time on the new website.</p>
+      <ol class="steps">
+        <li><b>Secure your spot today.</b> $5,000 locks in your exclusivity, so we won&rsquo;t take on a competing facial plastic practice near you, and starts your WordPress rebuild and the groundwork behind it.</li>
+        <li><b>January is paused.</b> No billing in January while we build alongside your current site.</li>
+        <li><b>February 1, billing resumes</b> at $5,000 a month for Authority, with the full scope of work. Your WordPress move, a $6,000 value, stays included.</li>
+        <li><b>Optional: GoHighLevel move, $1,000 one-time.</b> We rebuild your setup as it works today: the lead form with photo upload, your pipeline stages and notes, minus the clutter. We need access before Influx shuts the account down.</li>
+      </ol>
+      <div class="paybox">
+        <a class="btn" href="https://buy.stripe.com/dRmeVd2AR6ZQh0S8qTejK0b" target="_blank" rel="noopener">Start with the GoHighLevel move: $5,000 + $1,000</a>
+        <a class="btn ghost" href="https://buy.stripe.com/00w14n3EV3NEcKC4aDejK03" target="_blank" rel="noopener">Start Authority only: $5,000</a>
+      </div>
+      <p class="pnote">Secure checkout by Stripe. Either way, billing pauses in January and resumes February 1. Month to month after that, with our 90-day guarantee from launch.</p>
     </div>
-    <p class="small">Smaller plans start at $500 a month if you&rsquo;d rather begin with the basics. No setup fee, no contract. We don&rsquo;t run or mark up ads. You approve everything before it goes live.</p>
+    <p class="small">No setup fee, no contract. We don&rsquo;t run or mark up ads. You approve everything before it goes live.</p>
   </div>
 </section>
 
 <section class="next">
   <div class="wrap">
     <h2>Next step</h2>
-    <p>Dr. Rodman, thank you for making time on your admin day. This page has everything we covered, so you can come back to it.</p>
-    <p>If you&rsquo;d like to move ahead, we start with a 30-minute kickoff with you or your office manager this week: your Google profile shared with us, your Registry record confirmed, and the five Influx questions sent the same day. The WordPress rebuild starts next week and is live in under a month. From then on, photos and drafts come to us, and you approve.</p>
+    <p>Dr. Rodman and Leslie, thank you for your time. This page has everything we covered, including the custom start plan we built around your Influx contract.</p>
+    <p>When you&rsquo;re ready, <a href="#start">secure your spot with $5,000</a>. That holds your exclusivity and starts the rebuild right away. We&rsquo;ll set a 30-minute kickoff with Leslie the same week. January is paused, and billing resumes February 1. From then on, photos and drafts come to us, and you approve.</p>
     <p class="sig">Bridgette DeBrino<br><span class="small">VP, Marketing and Sales, Local AI Registry · (561) 436-0607 · bridgette@localairegistry.com</span></p>
     <p class="sig">Steve Lee<br><span class="small">CEO and Founder, Local AI Registry</span></p>
   </div>
 </section>
 
 <footer class="wrap src">
-  <p><strong>Sources.</strong> Our conversation notes with Face Forward Houston (November 9, 2026). faceforwardhouston.com home page, blog and <code>/llms.txt</code>, read November 16, 2026. DataForSEO, November 16, 2026: live Google mobile results from Houston for &ldquo;facial plastic surgeon houston,&rdquo; &ldquo;face lift houston,&rdquo; &ldquo;deep plane facelift houston,&rdquo; &ldquo;rhinoplasty houston,&rdquo; &ldquo;lip lift houston&rdquo; and &ldquo;facial feminization surgery houston&rdquo; (including Google AI summaries); ChatGPT (gpt-5.5) and Perplexity (sonar) answers with web search; Google business listing for Face Forward Houston (176 reviews shown in Google results); ranked keywords, domain overview, backlinks, page checks and Lighthouse test for faceforwardhouston.com; Google Ads search volumes for Texas and Houston. RealSelf, Superpages and Yobi listings for Dr. Regina Rodman (November 2026). Afters (realafters.com) practice page for Face Forward Houston. Local AI Registry audit of a medical aesthetic practice on Influx (November 2, 2026, from its Boulevard data, shared without its name). American Society of Plastic Surgeons, 2024 Procedural Statistics, average surgeon/physician fees. Ruler Analytics average lead conversion rate (2.3%). BrightLocal Local Consumer Review Survey (March 2026). Pew Research Center. SOCi Local Visibility Index (2026). Examples of our work: Yahoo Finance and IPS News copies of the Local AI Registry launch release (August 25, 2026); Perplexity answer and YouTube results and video data from DataForSEO, November 17, 2026; eye surgery practice blog post (compeyecare.com, November 13, 2026), Perplexity (sonar) answer for a Westerville patient, DataForSEO, November 17, 2026, and turnaround from our project notes (September 25 to 30, 2026). Customers and revenue are estimates.</p>
+  <p><strong>Sources.</strong> Our conversation notes with Face Forward Houston (November 9, 2026) and our call of December 4, 2026. faceforwardhouston.com home page, blog and <code>/llms.txt</code>, read November 16, 2026. DataForSEO, November 16, 2026: live Google mobile results from Houston for &ldquo;facial plastic surgeon houston,&rdquo; &ldquo;face lift houston,&rdquo; &ldquo;deep plane facelift houston,&rdquo; &ldquo;rhinoplasty houston,&rdquo; &ldquo;lip lift houston&rdquo; and &ldquo;facial feminization surgery houston&rdquo; (including Google AI summaries); ChatGPT (gpt-5.5) and Perplexity (sonar) answers with web search; Google business listing for Face Forward Houston (176 reviews shown in Google results); ranked keywords, domain overview, backlinks, page checks and Lighthouse test for faceforwardhouston.com; Google Ads search volumes for Texas and Houston. RealSelf, Superpages and Yobi listings for Dr. Regina Rodman (November 2026). Afters (realafters.com) practice page for Face Forward Houston. Local AI Registry audit of a medical aesthetic practice on Influx (November 2, 2026, from its Boulevard data, shared without its name). American Society of Plastic Surgeons, 2024 Procedural Statistics, average surgeon/physician fees. Ruler Analytics average lead conversion rate (2.3%). BrightLocal Local Consumer Review Survey (March 2026). Pew Research Center. SOCi Local Visibility Index (2026). Examples of our work: Yahoo Finance and IPS News copies of the Local AI Registry launch release (August 25, 2026); Perplexity answer and YouTube results and video data from DataForSEO, November 17, 2026; eye surgery practice blog post (compeyecare.com, November 13, 2026), Perplexity (sonar) answer for a Westerville patient, DataForSEO, November 17, 2026, and turnaround from our project notes (September 25 to 30, 2026). Customers and revenue are estimates.</p>
 </footer>
 
 </main>

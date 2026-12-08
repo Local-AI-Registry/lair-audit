@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light only">
+<title>L&rsquo;Atelier Aesthetics: AI visibility audit and proposal | Local AI Registry</title>
+<script>(function(){var ok=false;try{ok=sessionStorage.getItem('ltUnlocked')==='1';}catch(e){} if(!ok) document.documentElement.className+=' locked';})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500;1,600&family=Hanken+Grotesk:wght@400;600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Old-device safe: no CSS variables, no grid. Flexbox with -webkit- prefixes. ES5 only. */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#FFFFFF;color:#0B1A2E;font-family:'Hanken Grotesk',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:19px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:#1F4FE0}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.015em;line-height:1.1;text-wrap:balance}
+h2{font-size:48px}
+h3{font-size:24px;line-height:1.2}
+p{margin:0 0 14px;text-wrap:pretty}
+.serif{font-family:Cormorant,Georgia,serif;font-style:italic;font-weight:600;color:#A0573F;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.narrow{max-width:780px}
+.sub{font-size:20px;color:#3E4A5C;max-width:660px;margin-top:16px}
+.small{font-size:15px;color:#556070}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+section{padding:96px 0;position:relative}
+.blush{background:#FBF3EF}
+.sand{background:#FDF9F6}
+.flex{display:-webkit-box;display:-webkit-flex;display:flex}
+.btn{display:inline-block;background:#1F4FE0;color:#fff;font-weight:700;font-size:18px;text-decoration:none;border-radius:999px;padding:16px 28px;min-height:48px;border:0;cursor:pointer;-webkit-transition:-webkit-transform .2s,box-shadow .2s;transition:transform .2s,box-shadow .2s;box-shadow:0 10px 24px rgba(31,79,224,.22);text-align:center}
+.btn:hover{-webkit-transform:translateY(-1px);transform:translateY(-1px);box-shadow:0 14px 30px rgba(31,79,224,.28)}
+.btn.small{font-size:16px;padding:11px 20px;min-height:44px;box-shadow:none}
+.tlink{font-weight:700;text-decoration:none;font-size:18px;display:inline-block;padding:14px 4px}
+.deco{display:block;width:120px;height:18px;margin:22px 0 0}
+.center{text-align:center}
+.nw{white-space:nowrap}
+.legend{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:12px 4px 2px;font-size:16px;font-weight:700}
+.legend span{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:0 18px 6px 0}
+.legend i{display:inline-block;width:22px;height:5px;border-radius:3px;margin-right:8px}
+.axis{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;font-size:15px;color:#556070;margin:4px 4px 0}
+main{overflow:hidden}
+.center .deco{margin-left:auto;margin-right:auto}
+.center .sub{margin-left:auto;margin-right:auto}
+
+/* Password gate */
+#gate{display:none}
+.locked body{overflow:hidden}
+.locked body>*{visibility:hidden}
+.locked #gate{visibility:visible;display:-webkit-box;display:-webkit-flex;display:flex;position:fixed;left:0;top:0;right:0;bottom:0;z-index:9999;background:#FBE9E1;background:-webkit-linear-gradient(top,#FFF8F4 0%,#FBDCCF 60%,#F5BFB2 100%);background:linear-gradient(180deg,#FFF8F4 0%,#FBDCCF 60%,#F5BFB2 100%);-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;padding:20px}
+#gate .gcard{background:#fff;border-radius:26px;max-width:420px;width:100%;padding:34px 28px;text-align:center;box-shadow:0 30px 80px rgba(110,50,30,.16)}
+#gate .wm{font-family:Philosopher,Georgia,serif;letter-spacing:.32em;font-size:15px;color:#A0573F;margin:0}
+#gate h1{font-family:Cormorant,Georgia,serif;font-weight:600;font-style:italic;font-size:40px;line-height:1.1;margin:12px 0 8px;color:#0B1A2E}
+#gate p{font-size:17px;color:#3E4A5C;margin:0 0 20px}
+#gate input{width:100%;font-size:18px;padding:14px 16px;border:2px solid #EBDDD5;border-radius:14px;background:#fff;color:#0B1A2E;margin-bottom:12px;min-height:52px}
+#gate input:focus{outline:none;border-color:#1F4FE0}
+#gate button{width:100%;font-size:18px;font-weight:700;padding:15px;border:0;border-radius:14px;background:#1F4FE0;color:#fff;cursor:pointer;min-height:52px}
+#gate .gerr{color:#C2361A;font-size:15px;min-height:20px;margin:10px 0 0}
+#gate small{display:block;margin-top:16px;color:#556070;font-size:15px}
+
+/* Promo + header */
+.promo{background:#0B1A2E;color:#fff;text-align:center;font-size:15px;padding:10px 16px}
+.promo b{color:#FFC9B5}
+header.hdr{position:-webkit-sticky;position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid #F1E6E0}
+.hdr .wrap{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;height:68px}
+.logo{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;color:#0B1A2E;font-weight:700;text-decoration:none;font-size:16px;white-space:nowrap}
+.logo svg{width:22px;height:22px;margin-right:8px}
+.logo .x{color:#A0573F;margin:0 10px;font-weight:400}
+.logo .wm{font-family:Philosopher,Georgia,serif;letter-spacing:.22em;font-weight:400;color:#A0573F;font-size:15px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:#E98A7A;background:-webkit-linear-gradient(left,#F4B49E,#E3708A);background:linear-gradient(90deg,#F4B49E,#E3708A)}
+
+/* Hero */
+.hero{padding:56px 0 90px;background:#FFF8F4;background:-webkit-linear-gradient(top,#FFFFFF 0%,#FFF4EE 55%,#FCE6DD 100%);background:linear-gradient(180deg,#FFFFFF 0%,#FFF4EE 55%,#FCE6DD 100%);overflow:hidden}
+.hero .row{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.hero .copy{-webkit-flex:1 1 54%;flex:1 1 54%;padding-right:40px}
+.hero .art{-webkit-flex:1 1 46%;flex:1 1 46%;position:relative}
+.pill{display:inline-block;background:#fff;border:1px solid #F0DDD3;color:#3E4A5C;border-radius:999px;font-size:15px;padding:7px 14px;margin-bottom:22px}
+.hero h1{font-size:64px;line-height:1.02}
+.hero h1 .serif{display:block;font-size:66px;margin-top:6px}
+.lead{font-size:21px;color:#3E4A5C;margin:22px 0 26px;max-width:540px}
+.tldr{background:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 18px 50px rgba(110,50,30,.08);margin:0 0 26px;max-width:560px;border:1px solid #F4E7E0}
+.tldr p.lab{font-size:15px;font-weight:700;color:#556070;margin:0 0 8px}
+.tldr ul{list-style:none;margin:0;padding:0}
+.tldr li{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;font-size:17px;line-height:1.4;padding:9px 0;border-top:1px solid #F5EEEA}
+.tldr li:first-child{border-top:0}
+.dot{-webkit-flex:none;flex:none;width:24px;height:24px;border-radius:50%;margin:0 12px 0 0;text-align:center;font-size:15px;line-height:24px;font-weight:700}
+.dot.g{background:#E3F4EC;color:#1F7A53}
+.dot.b{background:#FFE7E1;color:#C2361A}
+.cta-row{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.cta-row .btn{margin-right:18px}
+.arch{position:relative;max-width:440px;margin:0 auto}
+.arch .frame{border-radius:220px 220px 26px 26px;overflow:hidden;background:#F6D9CC;box-shadow:0 40px 80px -30px rgba(160,87,63,.45);position:relative;z-index:2}
+.arch .frame img{width:100%;height:auto;object-fit:cover;object-position:50% 20%}
+.arch .sun{position:absolute;left:-12%;right:-12%;top:-6%;z-index:1;width:124%;height:auto}
+.arch .plate{position:relative;z-index:3;background:#fff;border-radius:16px;padding:12px 16px;margin:-30px 20px 0;text-align:center;box-shadow:0 18px 40px rgba(110,50,30,.12)}
+.arch .plate b{display:block;font-size:17px}
+.arch .plate span{font-size:15px;color:#556070}
+.askcard{position:relative;z-index:4;margin:18px auto 0;max-width:360px;background:#fff;border-radius:18px;padding:14px 14px 12px;box-shadow:0 24px 50px rgba(11,26,46,.16);font-size:15px;line-height:1.35}
+.askcard .who{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;color:#556070;font-size:14px;margin-bottom:8px}
+.askcard .who img{width:18px;height:18px;margin-right:8px}
+.askcard .q{background:#F4F0EE;border-radius:14px 14px 4px 14px;padding:8px 11px;margin-bottom:10px}
+.askcard .slot{border:1.5px dashed #E3A38F;border-radius:12px;padding:8px 11px;color:#A0573F;font-weight:700}
+.bob{-webkit-animation:bob 6s ease-in-out infinite;animation:bob 6s ease-in-out infinite}
+@-webkit-keyframes bob{0%,100%{-webkit-transform:translateY(0)}50%{-webkit-transform:translateY(-8px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.sway{transform-box:fill-box;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;-webkit-animation:sway 7s ease-in-out infinite alternate;animation:sway 7s ease-in-out infinite alternate}
+@-webkit-keyframes sway{from{-webkit-transform:rotate(-2deg)}to{-webkit-transform:rotate(2.5deg)}}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2.5deg)}}
+.rays{transform-box:fill-box;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;-webkit-animation:spin 60s linear infinite;animation:spin 60s linear infinite}
+@-webkit-keyframes spin{to{-webkit-transform:rotate(8deg)}}
+@keyframes spin{to{transform:rotate(8deg)}}
+
+/* Motion: hero entrance, typing card, marquee, wipes, counters, shimmer */
+.js .hero .ln,.js .hero .lead,.js .hero .tldr li,.js .hero .cta-row,.js .hero .pill{opacity:0;-webkit-transform:translateY(22px);transform:translateY(22px);-webkit-transition:opacity .7s cubic-bezier(.2,.7,.2,1),-webkit-transform .7s cubic-bezier(.2,.7,.2,1);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .hero .art{opacity:0;-webkit-transform:scale(.94);transform:scale(.94);-webkit-transition:opacity 1s ease,-webkit-transform 1.2s cubic-bezier(.2,.7,.2,1);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.js .hero.ready .ln,.js .hero.ready .lead,.js .hero.ready .tldr li,.js .hero.ready .cta-row,.js .hero.ready .pill,.js .hero.ready .art{opacity:1;-webkit-transform:none;transform:none}
+.hero .ln{display:inline-block}
+.hero .serif.ln{display:block}
+.think{display:none;padding:6px 2px 10px}
+.think span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#C9B8AF;margin-right:5px;-webkit-animation:blink 1s infinite;animation:blink 1s infinite}
+.think span:nth-child(2){-webkit-animation-delay:.15s;animation-delay:.15s}.think span:nth-child(3){-webkit-animation-delay:.3s;animation-delay:.3s}
+.askcard.typing .think{display:block}
+.askcard .slot{-webkit-transition:opacity .4s,-webkit-transform .4s;transition:opacity .4s,transform .4s;position:relative;overflow:hidden}
+.askcard.hide .slot{opacity:0;-webkit-transform:translateY(8px);transform:translateY(8px)}
+.askcard.lit .slot{background:#FFF5F1;border-style:solid}
+.askcard .slot:after,.btn.shine:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:-webkit-linear-gradient(left,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));-webkit-transform:skewX(-20deg);transform:skewX(-20deg)}
+.askcard.lit .slot:after{-webkit-animation:sweep 1.1s ease-out;animation:sweep 1.1s ease-out}
+.btn.shine{position:relative;overflow:hidden}
+.btn.shine:after{background:-webkit-linear-gradient(left,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));-webkit-animation:sweep 3.6s ease-in-out infinite;animation:sweep 3.6s ease-in-out infinite}
+@-webkit-keyframes sweep{0%{left:-60%}60%,100%{left:130%}}
+@keyframes sweep{0%{left:-60%}60%,100%{left:130%}}
+.caret{display:inline-block;width:2px;height:1em;background:#0B1A2E;vertical-align:-2px;margin-left:2px;-webkit-animation:blink 1s steps(2) infinite;animation:blink 1s steps(2) infinite}
+.marq{background:#0B1A2E;color:#FBE3D9;overflow:hidden;white-space:nowrap;padding:16px 0;font-family:Cormorant,Georgia,serif;font-style:italic;font-weight:600;font-size:26px}
+.marq .tr{display:inline-block;-webkit-animation:marq 38s linear infinite;animation:marq 38s linear infinite}
+.marq span{margin:0 22px}
+.marq i{font-style:normal;color:#E3A38F;font-size:18px;vertical-align:3px}
+@-webkit-keyframes marq{from{-webkit-transform:translateX(0)}to{-webkit-transform:translateX(-50%)}}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.js h2.rv{-webkit-clip-path:inset(0 100% 0 0);clip-path:inset(0 100% 0 0);opacity:1;-webkit-transform:none;transform:none;-webkit-transition:-webkit-clip-path 1s cubic-bezier(.2,.7,.2,1);transition:clip-path 1s cubic-bezier(.2,.7,.2,1)}
+.js h2.rv.in{-webkit-clip-path:inset(0 0 0 0);clip-path:inset(0 0 0 0)}
+.deco path{stroke-dasharray:60;stroke-dashoffset:60;-webkit-transition:stroke-dashoffset 1s .3s ease-out;transition:stroke-dashoffset 1s .3s ease-out}
+.deco.in path,.nojs .deco path{stroke-dashoffset:0}
+.js .from-l{-webkit-transform:translateX(-36px);transform:translateX(-36px)}
+.js .from-r{-webkit-transform:translateX(36px);transform:translateX(36px)}
+.js .zoom{-webkit-transform:scale(.92);transform:scale(.92)}
+.js .from-l.in,.js .from-r.in,.js .zoom.in{-webkit-transform:none;transform:none}
+.tile,.stat,.col,.q,.mem{-webkit-transition:-webkit-transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,opacity .6s;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,opacity .6s}
+.tile.in:hover,.stat.in:hover,.col.in:hover,.q.in:hover{-webkit-transform:translateY(-4px);transform:translateY(-4px);box-shadow:0 26px 50px -30px rgba(110,50,30,.45)}
+.story .ph img{-webkit-animation:kb 14s ease-in-out infinite alternate;animation:kb 14s ease-in-out infinite alternate}
+.story .ph .kb{display:block;overflow:hidden;border-radius:20px}
+@-webkit-keyframes kb{from{-webkit-transform:scale(1)}to{-webkit-transform:scale(1.07)}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.grow rect{transform-box:fill-box;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;-webkit-transform:scaleY(0);transform:scaleY(0);-webkit-transition:-webkit-transform .7s cubic-bezier(.2,.7,.2,1);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.in .grow rect,.nojs .grow rect{-webkit-transform:none;transform:none}
+.steps .fillline{position:absolute;left:23px;top:8px;width:2px;height:0;background:#E3708A;background:-webkit-linear-gradient(top,#F4B49E,#E3708A);background:linear-gradient(180deg,#F4B49E,#E3708A)}
+.step.in .k{-webkit-animation:pop .6s cubic-bezier(.2,.7,.2,1.4);animation:pop .6s cubic-bezier(.2,.7,.2,1.4)}
+@-webkit-keyframes pop{0%{-webkit-transform:scale(.4)}100%{-webkit-transform:scale(1)}}
+@keyframes pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+.step.goal .k{-webkit-animation:ring 2.4s ease-out infinite;animation:ring 2.4s ease-out infinite}
+@-webkit-keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,90,60,.5)}70%,100%{box-shadow:0 0 0 16px rgba(255,90,60,0)}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,90,60,.5)}70%,100%{box-shadow:0 0 0 16px rgba(255,90,60,0)}}
+.loadbar{-webkit-transition:width 1.8s cubic-bezier(.4,0,.2,1);transition:width 1.8s cubic-bezier(.4,0,.2,1)}
+.gift svg{-webkit-animation:wiggle 3.2s ease-in-out infinite;animation:wiggle 3.2s ease-in-out infinite;-webkit-transform-origin:50% 80%;transform-origin:50% 80%}
+@-webkit-keyframes wiggle{0%,80%,100%{-webkit-transform:rotate(0)}85%{-webkit-transform:rotate(-9deg)}90%{-webkit-transform:rotate(8deg)}95%{-webkit-transform:rotate(-4deg)}}
+@keyframes wiggle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-9deg)}90%{transform:rotate(8deg)}95%{transform:rotate(-4deg)}}
+.final .rise{transform-box:fill-box;-webkit-transform:translateY(60px);transform:translateY(60px);-webkit-transition:-webkit-transform 2.4s cubic-bezier(.2,.7,.2,1);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.final .skyline.in .rise,.nojs .final .rise{-webkit-transform:none;transform:none}
+.sticky{-webkit-transition:-webkit-transform .4s cubic-bezier(.2,.7,.2,1);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+
+/* Functional medicine */
+.fm{background:#F2F8F6}
+.fm .serif{color:#1E6F67}
+.fm .deco path{stroke:#7BBDB4}
+.fm .wcard{border-color:#D5EAE6}
+.fm .w-big{color:#1E6F67}
+.fmrow{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;margin-top:30px}
+.fmrow .wcard{-webkit-flex:1 1 55%;flex:1 1 55%;margin-top:0}
+.fmrow .fmbars{-webkit-flex:1 1 45%;flex:1 1 45%;margin-left:28px;background:#fff;border-radius:26px;padding:24px;border:1px solid #D5EAE6}
+.fm .bar .fill{background:#7BBDB4}
+.fm .bar.top .fill{background:#1E6F67}
+.both{margin-top:22px;background:#0B1A2E;color:#fff;border-radius:22px;padding:22px 24px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.both .bn{font-size:44px;font-weight:700;margin-right:18px;color:#A7E3D9;font-variant-numeric:tabular-nums}
+.both p{margin:0;font-size:18px;-webkit-flex:1 1 260px;flex:1 1 260px;color:#E9EEF5}
+.leaf{transform-box:fill-box;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;-webkit-animation:sway 5s ease-in-out infinite alternate;animation:sway 5s ease-in-out infinite alternate}
+
+/* Reveal */
+.js .rv{opacity:0;-webkit-transform:translateY(18px);transform:translateY(18px);-webkit-transition:opacity .6s cubic-bezier(.2,.7,.2,1),-webkit-transform .6s cubic-bezier(.2,.7,.2,1);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;-webkit-transform:none;transform:none}
+
+/* Story */
+.story{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;margin-top:40px}
+.story .ph{-webkit-flex:0 0 38%;flex:0 0 38%;margin-right:36px;position:relative}
+.story .ph img{border-radius:26px;width:100%;box-shadow:0 30px 60px -30px rgba(110,50,30,.4)}
+.story .ph p{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:22px;color:#A0573F;margin:14px 4px 0}
+.quotes{-webkit-flex:1 1 auto;flex:1 1 auto}
+.q{background:#fff;border-radius:22px;padding:22px 24px;margin:0 0 16px;border:1px solid #F2E3DB;box-shadow:0 18px 40px -26px rgba(110,50,30,.3)}
+.q blockquote{margin:0 0 12px;font-family:Cormorant,Georgia,serif;font-style:italic;font-weight:500;font-size:27px;line-height:1.2;color:#0B1A2E}
+.q blockquote:before{content:"\201C";color:#E3A38F}
+.q blockquote:after{content:"\201D";color:#E3A38F}
+.q p{margin:0;font-size:17px;line-height:1.45;color:#3E4A5C;border-top:1px solid #F5ECE7;padding-top:12px}
+.q p b{color:#0B1A2E}
+
+/* Sculptra chart */
+.two{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:36px}
+.two .t{-webkit-flex:1 1 44%;flex:1 1 44%;padding-right:36px}
+.two .v{-webkit-flex:1 1 56%;flex:1 1 56%}
+.chart{background:#fff;border-radius:24px;padding:20px 18px 12px;border:1px solid #F2E3DB;box-shadow:0 24px 50px -30px rgba(110,50,30,.3)}
+.chart svg{width:100%;height:auto;display:block}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;-webkit-transition:stroke-dashoffset 2.2s cubic-bezier(.2,.7,.2,1);transition:stroke-dashoffset 2.2s cubic-bezier(.2,.7,.2,1)}
+.in .draw,.nojs .draw,.reduce .draw{stroke-dashoffset:0}
+.d2{-webkit-transition-delay:.5s;transition-delay:.5s}
+.quoteband{margin-top:22px;border-left:4px solid #E3A38F;padding:6px 0 6px 18px;font-size:18px;color:#0B1A2E}
+
+/* Scoreboard */
+.tiles{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:30px -9px 0}
+.tile{-webkit-flex:1 1 300px;flex:1 1 300px;margin:9px;background:#fff;border-radius:22px;padding:22px 22px 20px;border:1px solid #F0E6E1}
+.tile .tag{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.tag.s{background:#E3F4EC;color:#1F7A53}.tag.w{background:#FFF3D6;color:#8A5A00}.tag.f{background:#FFE7E1;color:#C2361A}
+.tile .n{font-size:46px;font-weight:700;line-height:1;margin:0 0 8px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tile .n small{font-size:20px;color:#556070;font-weight:600;margin-left:4px}
+.tile p{font-size:17px;line-height:1.4;margin:0;color:#3E4A5C}
+.tile .mini{height:8px;background:#F4EEEA;border-radius:999px;margin:4px 0 12px;overflow:hidden}
+.tile .mini i{display:block;height:100%;border-radius:999px;width:0;-webkit-transition:width 1.2s cubic-bezier(.2,.7,.2,1);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.dose{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:26px;background:#fff;border-radius:22px;padding:20px 22px;border:1.5px dashed #E3A38F}
+.dose svg{-webkit-flex:none;flex:none;width:150px;height:auto;margin-right:22px}
+.dose p{margin:0;font-size:18px}
+
+/* Bars */
+.bars{margin-top:28px;max-width:780px}
+.bh{font-size:17px;font-weight:700;margin:26px 0 12px}
+.bar{margin:0 0 14px}
+.bar .bl{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;font-size:17px;margin-bottom:6px}
+.bar .bl b{font-variant-numeric:tabular-nums}
+.bar .track{height:16px;background:#F4EEEA;border-radius:999px;overflow:hidden}
+.bar .fill{height:100%;border-radius:999px;width:0;-webkit-transition:width 1.2s cubic-bezier(.2,.7,.2,1);transition:width 1.2s cubic-bezier(.2,.7,.2,1);background:#C9B8AF}
+.bar.you .fill{background:#1F4FE0}
+.bar.you .bl{color:#1F4FE0;font-weight:700}
+.note{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;border-radius:18px;padding:16px 18px;margin-top:20px;max-width:780px;font-size:18px;line-height:1.45;background:#EAF5EF}
+
+/* Worth */
+.wcard{background:#fff;border-radius:26px;padding:28px 26px;margin-top:30px;border:1px solid #F2E3DB;box-shadow:0 30px 60px -36px rgba(110,50,30,.35)}
+.lab{font-size:15px;font-weight:700;color:#556070;margin:0 0 4px}
+.w-big{font-size:64px;font-weight:700;line-height:1;color:#1F7A53;margin:4px 0 18px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.w-big small{font-size:20px;color:#556070;font-weight:600;margin-left:4px}
+.eq{display:-webkit-box;display:-webkit-flex;display:flex;border-top:1px solid #F2E9E4;padding-top:16px;margin-bottom:8px}
+.eq div{-webkit-flex:1 1 0;flex:1 1 0}
+.eq b{font-size:30px;font-variant-numeric:tabular-nums}
+.w-price{font-size:36px;font-weight:700;margin:0}
+input[type=range]{width:100%;margin:12px 0 8px;accent-color:#1F4FE0;min-height:32px}
+.presets{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:4px -4px 10px}
+.presets button{font:inherit;font-size:15px;font-weight:600;border:1.5px solid #EBDDD5;background:#fff;border-radius:999px;padding:9px 14px;margin:4px;min-height:44px;cursor:pointer;color:#0B1A2E}
+.presets button.on{background:#0B1A2E;border-color:#0B1A2E;color:#fff}
+.covers{font-size:20px;margin:18px 0 6px;font-weight:600}
+.covers b,.covers span{color:#1F4FE0}
+.wait{font-size:18px;background:#FFF1EE;border-radius:14px;padding:12px 16px;margin:10px 0 0}
+.wait b{color:#C2361A}
+details{margin-top:18px;border-top:1px solid #F0E6E1;padding-top:6px}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:12px 0;min-height:44px;color:#1F4FE0}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+caption{text-align:left;font-weight:700;padding:6px 0 10px}
+th,td{padding:8px 8px;border-bottom:1px solid #F3ECE8;text-align:left}
+th{color:#556070;font-weight:700}
+.r{text-align:right;font-variant-numeric:tabular-nums}
+td.ix{color:#8A93A0}
+.w-r{color:#1F7A53;font-weight:600}
+
+/* Urgency */
+.stats{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:28px -9px 0}
+.stat{-webkit-flex:1 1 220px;flex:1 1 220px;margin:9px;background:#fff;border-radius:22px;padding:22px;border:1px solid #F0E6E1}
+.stat .n{font-size:48px;font-weight:700;line-height:1;margin:0 0 8px;color:#0B1A2E;letter-spacing:-.02em}
+.stat p{font-size:17px;line-height:1.4;margin:0 0 6px;color:#3E4A5C}
+.stat .src{font-size:14px;color:#556070;margin:0}
+.spot{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:26px;background:#0B1A2E;color:#fff;border-radius:22px;padding:22px 24px}
+.spot .pin{-webkit-flex:none;flex:none;width:54px;height:54px;margin-right:18px}
+.spot b{font-size:22px;display:block}
+.spot span{color:#E7D6CD;font-size:17px}
+.live{display:inline-block;width:10px;height:10px;border-radius:50%;background:#4ADE80;margin-right:8px;vertical-align:1px;-webkit-animation:blink 2s infinite;animation:blink 2s infinite}
+@-webkit-keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+/* Plan timeline */
+.steps{margin-top:34px;max-width:820px;position:relative}
+.steps:before{content:"";position:absolute;left:23px;top:8px;bottom:8px;width:2px;background:#F0DDD3}
+.step{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;margin:0 0 22px;position:relative}
+.step .k{-webkit-flex:none;flex:none;width:48px;height:48px;border-radius:50%;background:#fff;border:2px solid #E3A38F;color:#A0573F;font-weight:700;font-size:15px;text-align:center;line-height:44px;margin-right:18px;position:relative;z-index:1}
+.step h3{font-size:22px;margin:8px 0 6px}
+.step p{font-size:18px;margin:0;color:#3E4A5C}
+.step.goal .k{background:#FF5A3C;border-color:#FF5A3C;color:#fff}
+.step.goal h3{color:#C2361A}
+.site{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-top:46px;background:#fff;border-radius:28px;padding:30px 28px;border:1px solid #F2E3DB;box-shadow:0 30px 60px -36px rgba(110,50,30,.35)}
+.site .ph{-webkit-flex:none;flex:none;width:230px;margin-right:34px}
+.site .ph svg{width:100%;height:auto}
+.site ul{list-style:none;padding:0;margin:14px 0 0}
+.site li{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;font-size:18px;margin:0 0 10px}
+.site li svg{-webkit-flex:none;flex:none;width:22px;height:22px;margin:3px 10px 0 0}
+.ribbon{display:inline-block;background:#FFE3D9;color:#A0573F;font-weight:700;font-size:15px;border-radius:999px;padding:5px 12px;margin-bottom:10px}
+
+/* 11 services wheel (from the LAIR proposal system) */
+.bpgrid{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;margin:26px -9px 0}
+.bpwheel{width:100%;padding:9px}
+.bpcard{width:100%;margin:9px;background:#fff;border-radius:24px;padding:26px 24px;border:1px solid #F2E3DB;box-shadow:0 30px 60px -36px rgba(110,50,30,.35)}
+.fw{display:none;width:100%;height:auto}
+.fw .nd{cursor:pointer}
+.fw .nd .c,.fw .nd .hl,.fw .nd .n,.fw .nd .t{-webkit-transition:all .3s;transition:all .3s}
+.fw .nd:hover .c{stroke-width:4}
+.fw .nd.on .c{fill:#1F4FE0}
+.fw .nd.on .n{fill:#fff}
+.fw .nd.on .hl{opacity:.16}
+.fw .nd.on .t{fill:#0B1A2E;font-weight:800}
+.fw .flow{-webkit-animation:dash 30s linear infinite;animation:dash 30s linear infinite}
+@-webkit-keyframes dash{to{stroke-dashoffset:-300}}
+@keyframes dash{to{stroke-dashoffset:-300}}
+.chips11{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -4px}
+.chips11 button{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;width:46%;width:calc(50% - 8px);margin:4px;background:#fff;border:1.5px solid #EBDDD5;border-radius:14px;padding:9px 10px;font:inherit;font-size:15px;color:#0B1A2E;cursor:pointer;min-height:48px;text-align:left}
+.chips11 button b{display:inline-block;width:30px;height:30px;border-radius:50%;border:2px solid #1F4FE0;color:#1F4FE0;text-align:center;line-height:26px;font-size:12px;margin-right:8px;-webkit-flex:none;flex:none}
+.chips11 button.on{border-color:#1F4FE0;background:#EEF2FE}
+.chips11 button.on b{background:#1F4FE0;color:#fff}
+.bpk{font-size:14px;font-weight:700;color:#556070;margin:0 0 6px}
+.bpt{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:36px;font-weight:600;line-height:1.05;margin:0 0 12px;color:#0B1A2E}
+.svcl{padding-left:20px;margin:0 0 12px;font-size:17px}
+.svcl li{margin-bottom:6px}
+.diff{background:#FBF5F2;border-radius:12px;padding:10px 12px;font-size:16px;color:#0B1A2E}
+.foryou{border-left:3px solid #E3A38F;background:#FFF5F1;border-radius:0 12px 12px 0;padding:10px 12px;margin:12px 0;font-size:16px;color:#0B1A2E}
+.bpnav{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:flex-end;justify-content:flex-end;margin-top:12px;font-size:15px;color:#556070}
+.bpnav .tb{width:48px;height:48px;border-radius:50%;border:1.5px solid #EBDDD5;background:#fff;font-size:18px;cursor:pointer;margin:0 8px;color:#0B1A2E}
+@media (min-width:880px){.fw{display:block}.chips11{display:none}.bpwheel{width:58%}.bpcard{width:40%;width:calc(42% - 18px)}}
+
+/* Keep your guy */
+.split{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:28px -9px 0}
+.col{-webkit-flex:1 1 300px;flex:1 1 300px;margin:9px;background:#fff;border-radius:22px;padding:22px 24px;border:1px solid #F0E6E1}
+.col h3{font-size:20px;margin:0 0 10px}
+.col ul{margin:0;padding-left:20px;font-size:17px}
+.col li{margin-bottom:6px}
+.col.us{border:2px solid #1F4FE0}
+
+/* Price */
+.pwrap{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;margin-top:34px}
+.pcard{-webkit-flex:1 1 58%;flex:1 1 58%;background:#fff;border-radius:28px;padding:30px 28px;border:2px solid #1F4FE0;box-shadow:0 40px 80px -40px rgba(31,79,224,.45);position:relative}
+.pside{-webkit-flex:1 1 42%;flex:1 1 42%;margin-left:26px}
+.badge{display:inline-block;background:#0B1A2E;color:#fff;font-size:14px;font-weight:700;border-radius:999px;padding:5px 12px;margin-bottom:12px}
+.was{font-size:24px;color:#8A93A0;text-decoration:line-through;margin:6px 0 0}
+.now{font-size:68px;font-weight:700;line-height:1;margin:2px 0 6px;letter-spacing:-.02em}
+.now small{font-size:22px;color:#556070;font-weight:600}
+.why{font-size:17px;color:#3E4A5C;margin:0 0 16px}
+.gift{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;background:#FFF1EA;background:-webkit-linear-gradient(left,#FFF4EE,#FDE3DA);background:linear-gradient(90deg,#FFF4EE,#FDE3DA);border-radius:18px;padding:16px 18px;margin:0 0 18px}
+.gift svg{-webkit-flex:none;flex:none;width:46px;height:46px;margin-right:14px}
+.gift b{display:block;font-size:19px}
+.gift span{font-size:16px;color:#3E4A5C}
+.incl{list-style:none;padding:0;margin:0 0 18px}
+.incl li{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;font-size:17px;margin:0 0 9px}
+.incl li svg{-webkit-flex:none;flex:none;width:22px;height:22px;margin:2px 10px 0 0}
+.code{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;background:#F3F7FF;border:1.5px dashed #1F4FE0;border-radius:14px;padding:10px 12px;margin:14px 0 0}
+.code b{font-size:20px;letter-spacing:.04em;color:#1F4FE0;margin-right:12px}
+.code span{font-size:15px;color:#3E4A5C;-webkit-flex:1 1 160px;flex:1 1 160px}
+.code button{font:inherit;font-size:15px;font-weight:700;border:0;background:#1F4FE0;color:#fff;border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer;margin-left:auto}
+.paybtn{display:block;width:100%;margin-top:6px}
+.math{background:#fff;border-radius:22px;padding:22px;border:1px solid #F0E6E1;margin-bottom:16px}
+.math .big{font-family:Cormorant,Georgia,serif;font-style:italic;font-weight:600;font-size:32px;line-height:1.1;margin:0 0 8px;color:#0B1A2E}
+.seal{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;background:#fff;border-radius:22px;padding:18px 20px;border:1px solid #F0E6E1}
+.seal svg{-webkit-flex:none;flex:none;width:76px;height:76px;margin-right:16px}
+.seal p{margin:0;font-size:17px}
+.until{font-size:16px;color:#A0573F;font-weight:700;margin:14px 0 0;text-align:center}
+
+/* Team + proof */
+.team{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:center;justify-content:center;margin:30px -10px 0}
+.mem{width:200px;margin:10px;text-align:center}
+.mem .ar{border-radius:100px 100px 18px 18px;overflow:hidden;background:#F6E3DA;margin-bottom:12px}
+.mem .ar img{width:100%;height:auto}
+.mem b{display:block;font-size:18px}
+.mem span{font-size:16px;color:#556070}
+.logos{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin:26px 0 0}
+.logos img{height:24px;width:auto;margin:8px 16px;opacity:.85}
+.debra{max-width:720px;margin:34px auto 0;background:#fff;border-radius:22px;padding:22px 24px;border:1px solid #F2E3DB;text-align:center}
+.debra p{margin:0;font-family:Cormorant,Georgia,serif;font-style:italic;font-size:26px;line-height:1.25}
+
+/* Final */
+.final{background:#FCE3D8;background:-webkit-linear-gradient(top,#FFF6F1 0%,#FCDCCD 55%,#F6B9A8 100%);background:linear-gradient(180deg,#FFF6F1 0%,#FCDCCD 55%,#F6B9A8 100%);text-align:center;overflow:hidden}
+.final h2{font-size:56px}
+.final .sub{margin-left:auto;margin-right:auto}
+.final .code{max-width:460px;margin:18px auto 0;text-align:left;background:#fff}
+.final .skyline{display:block;width:100%;max-width:900px;height:auto;margin:40px auto -96px}
+.sign{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:26px;margin:28px 0 0;color:#0B1A2E}
+footer{background:#0B1A2E;color:#D8DEE8;padding:40px 0;font-size:15px}
+footer a{color:#FFC9B5}
+footer summary{color:#fff}
+footer li{margin-bottom:6px}
+
+/* ===== Elegance layer: one ivory canvas, editorial serif headings, hairlines, softer cards ===== */
+body{background:#FBF8F5}
+section{padding:112px 0}
+.blush,.sand,.fm{background:transparent}
+#story,#worth,#plan,#price{background:-webkit-radial-gradient(50% 0,ellipse 70% 420px,rgba(247,225,214,.6),rgba(251,248,245,0));background:radial-gradient(ellipse 70% 420px at 50% 0,rgba(247,225,214,.6),rgba(251,248,245,0))}
+#fm{background:-webkit-radial-gradient(50% 0,ellipse 70% 420px,rgba(214,236,231,.6),rgba(251,248,245,0));background:radial-gradient(ellipse 70% 420px at 50% 0,rgba(214,236,231,.6),rgba(251,248,245,0))}
+h2{font-family:Cormorant,Georgia,serif;font-weight:600;font-size:60px;line-height:1.02;letter-spacing:-.012em;color:#0B1A2E}
+h2 .serif{font-weight:500}
+h2:before{content:"";display:block;width:44px;height:1px;background:#C89B84;margin:0 0 24px}
+.center h2:before,.final h2:before{margin-left:auto;margin-right:auto}
+.deco{display:none}
+.sub{font-size:20px;line-height:1.6;color:#4A5568}
+.hero{background:transparent;padding:64px 0 100px}
+.hero h1{font-family:Cormorant,Georgia,serif;font-weight:600;font-size:84px;line-height:.98;letter-spacing:-.015em}
+.hero h1 .serif{font-size:72px;font-weight:500;margin-top:8px}
+.pill{background:transparent;border:0;border-bottom:1px solid #E3CFC4;border-radius:0;padding:0 0 8px;font-size:15px;color:#6B5B53}
+.tldr,.tile,.stat,.col,.q,.wcard,.chart,.math,.seal,.site,.bpcard,.fmbars,.dose,.debra{border:1px solid #EEE4DD;border-radius:20px;box-shadow:0 1px 2px rgba(60,30,20,.04),0 24px 48px -32px rgba(60,30,20,.22)}
+.dose{border-style:solid}
+.btn{box-shadow:0 8px 20px -8px rgba(31,79,224,.45)}
+.tile .tag{background:none!important;padding:0;font-size:14px;font-weight:700;letter-spacing:.01em}
+.tile .tag:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px;background:currentColor}
+.tile .n,.stat .n{font-family:Cormorant,Georgia,serif;font-weight:600;font-size:58px;letter-spacing:-.01em}
+.tile .n,.stat .n{color:#0B1A2E}
+.tile .n small{font-family:'Hanken Grotesk',Arial,sans-serif}
+.tile .mini{height:3px;margin:6px 0 14px}
+.bar .track{height:6px}
+.w-big{font-family:Cormorant,Georgia,serif;font-weight:600;font-size:76px}
+.now{font-family:Cormorant,Georgia,serif;font-weight:600;font-size:84px}
+.q blockquote{font-size:28px}
+.marq{background:transparent;color:#0B1A2E;border-top:1px solid #EADFD8;border-bottom:1px solid #EADFD8;font-weight:500;font-size:25px;padding:18px 0}
+.marq i{color:#C89B84;font-size:12px;vertical-align:5px}
+.arch{max-width:460px}
+.arch .arches{position:absolute;left:-11%;top:-7%;width:122%;height:auto;z-index:1}
+.arch .frame{box-shadow:0 50px 90px -50px rgba(110,60,40,.55);background:#DCDCDC}
+.arch .frame:after{content:"";position:absolute;left:10px;top:10px;right:10px;bottom:10px;border:1px solid rgba(255,255,255,.75);border-radius:210px 210px 18px 18px;pointer-events:none}
+.arch .plate{border:1px solid #EEE4DD;box-shadow:0 20px 40px -24px rgba(60,30,20,.3)}
+.arch .plate b{font-family:Cormorant,Georgia,serif;font-size:23px;font-weight:600}
+.askcard{border:1px solid #EEE4DD;box-shadow:0 20px 40px -26px rgba(11,26,46,.3)}
+.al{stroke-dasharray:1700;stroke-dashoffset:1700;-webkit-transition:stroke-dashoffset 2.6s cubic-bezier(.2,.7,.2,1);transition:stroke-dashoffset 2.6s cubic-bezier(.2,.7,.2,1)}
+.al.a2{-webkit-transition-delay:.25s;transition-delay:.25s}.al.a3{-webkit-transition-delay:.5s;transition-delay:.5s}
+.hero.ready .al,.nojs .al,.reduce .al{stroke-dashoffset:0}
+.final{background:-webkit-linear-gradient(top,#FBF8F5 0%,#F9EAE2 70%,#F6E0D5 100%);background:linear-gradient(180deg,#FBF8F5 0%,#F9EAE2 70%,#F6E0D5 100%)}
+.final .skyline{margin:56px auto -112px}
+.final h2{font-size:64px}
+.fixline{display:block;margin-top:10px;font-size:17px;color:#3E4A5C}
+.spot,.both{border-radius:20px}
+.steps:before{background:#EADFD8;width:1px}
+.step .k{border-width:1px;background:#FBF8F5}
+.gift{border:1px solid #F2DDD2}
+.promo{font-size:14px;letter-spacing:.01em;padding:9px 16px}
+@media (max-width:760px){
+  section{padding:76px 0}
+  h2{font-size:42px}
+  .hero h1{font-size:58px}
+  .hero h1 .serif{font-size:50px}
+  .final h2{font-size:46px}
+  .tile .n,.stat .n{font-size:50px}
+  .w-big{font-size:56px}
+  .now{font-size:64px}
+  .arch .arches{left:-4%;width:108%;top:-4%}
+}
+
+/* ===== Homepage clip (laptop + phone, choreographed tour) ===== */
+.showcase{margin-top:64px}
+.sc-head{text-align:center;max-width:660px;margin:0 auto 26px}
+.sc-t{font-family:Cormorant,Georgia,serif;font-weight:600;font-size:48px;line-height:1.04;margin-top:8px}
+.sc-t .serif{font-weight:500}
+.clip{position:relative;max-width:1000px;margin:0 auto;padding:30px 0 10px}
+.clip:before{content:"";position:absolute;left:4%;right:4%;top:10%;bottom:0;background:-webkit-radial-gradient(50% 55%,ellipse,rgba(242,203,186,.75),rgba(251,248,245,0) 68%);background:radial-gradient(ellipse at 50% 55%,rgba(242,203,186,.75),rgba(251,248,245,0) 68%)}
+.stage{position:relative;max-width:980px;margin:0 auto;padding:0 168px 46px 0;-webkit-perspective:2000px;perspective:2000px}
+.dev{position:relative}
+.lap{-webkit-transform:rotateX(18deg) translateY(40px) scale(.96);transform:rotateX(18deg) translateY(40px) scale(.96);-webkit-transform-origin:50% 100%;transform-origin:50% 100%;opacity:.0;-webkit-transition:-webkit-transform 1.8s cubic-bezier(.2,.7,.2,1),opacity 1.2s ease;transition:transform 1.8s cubic-bezier(.2,.7,.2,1),opacity 1.2s ease}
+.ph{position:absolute;right:0;bottom:0;width:206px;opacity:0;-webkit-transform:translateY(70px);transform:translateY(70px);-webkit-transition:-webkit-transform 1.6s .45s cubic-bezier(.2,.7,.2,1),opacity 1.2s .45s ease;transition:transform 1.6s .45s cubic-bezier(.2,.7,.2,1),opacity 1.2s .45s ease;z-index:3}
+.clip.in .lap,.clip.in .ph,.nojs .lap,.reduce .lap,.reduce .ph{opacity:1;-webkit-transform:none;transform:none}
+.bez{background:#101114;border-radius:20px;padding:11px 11px 15px;box-shadow:0 80px 120px -70px rgba(70,35,20,.7),0 0 0 1px rgba(255,255,255,.05) inset}
+.scr{position:relative;overflow:hidden;border-radius:6px;background:#FBF8F5;padding-top:62.5%}
+.base{position:relative;height:15px;margin:0 -7%;background:#CFC8C2;background:-webkit-linear-gradient(top,#EEE9E4,#B5ADA6);background:linear-gradient(180deg,#EEE9E4,#B5ADA6);border-radius:2px 2px 22px 22px;box-shadow:0 34px 44px -26px rgba(60,30,20,.55)}
+.base:after{content:"";position:absolute;left:41%;right:41%;top:0;height:5px;background:#A39B94;border-radius:0 0 8px 8px}
+.ph .bez{border-radius:38px;padding:9px;box-shadow:0 60px 90px -40px rgba(40,20,10,.65),0 0 0 1px rgba(255,255,255,.06) inset}
+.ph .scr{border-radius:30px;padding-top:208%}
+.bar{position:absolute;left:0;right:0;top:0;height:32px;background:#F4F0ED;border-bottom:1px solid #E7E0DB;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:0 12px;z-index:6;font-size:12px;color:#556070}
+.bar .dots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#DDD4CE;margin-right:6px}
+.bar .url{-webkit-flex:1 1 auto;flex:1 1 auto;margin:0 12px;background:#fff;border-radius:999px;height:21px;line-height:21px;text-align:center;font-size:12px;color:#3E4A5C;max-width:330px}
+.bar .url svg{display:inline-block;vertical-align:-2px;margin-right:6px}
+.bar .spd{font-weight:700;color:#1F7A53;font-size:12px;opacity:0;-webkit-transition:opacity .5s;transition:opacity .5s}
+.bar .spd.on{opacity:1}
+.bar .ld{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:#C89B84}
+.ph .bar{height:40px;padding:12px 14px 0;background:#FBF8F5;border:0}
+.ph .bar .url{margin:0 8px 0 0;background:#EFEAE6;font-size:11px}
+.vp{position:absolute;left:0;right:0;top:32px;bottom:0;overflow:hidden;background:#FBF8F5}
+.ph .vp{top:40px}
+.site-w{position:absolute;left:0;top:0;width:1100px;-webkit-transform-origin:0 0;transform-origin:0 0;font-family:'Hanken Grotesk',Arial,sans-serif;color:#0B1A2E;font-size:16px;line-height:1.5;-webkit-transition:opacity .6s;transition:opacity .6s}
+.site-w.fade{opacity:0}
+.site-w p{margin:0}
+.hp{position:relative;background:#FBF8F5;will-change:transform}
+/* nav */
+.hp-nav{position:absolute;left:0;right:0;top:0;z-index:5;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;height:82px;padding:0 60px;background:rgba(251,248,245,0);-webkit-transition:background .5s,box-shadow .5s;transition:background .5s,box-shadow .5s}
+.hp-nav.solid{background:rgba(251,248,245,.98);box-shadow:0 1px 0 #EFE6E0}
+.hp-wm{font-family:Philosopher,Georgia,serif;letter-spacing:.34em;font-size:22px;color:#A0573F;line-height:1}
+.hp-wm small{display:block;font-size:9px;letter-spacing:.56em;margin-top:7px;color:#B98A70}
+.hp-links span{margin:0 18px;font-size:15px;color:#3E4A5C}
+.hp-bk,.hp-btn{display:inline-block;background:#0B1A2E;color:#fff;border-radius:999px;padding:13px 26px;font-size:15px;font-weight:600;-webkit-transition:background .35s,-webkit-transform .35s,box-shadow .35s;transition:background .35s,transform .35s,box-shadow .35s}
+.hp-btn.hov{background:#A0573F;-webkit-transform:translateY(-2px);transform:translateY(-2px);box-shadow:0 14px 26px -12px rgba(160,87,63,.7)}
+.hp-btn.sage{background:#1E6F67}
+.hp-btn.rose{background:#C89B84}
+/* hero */
+.hp-hero{display:-webkit-box;display:-webkit-flex;display:flex;height:690px;background:#F8EEE8}
+.hp-himg{position:relative;-webkit-flex:0 0 50%;flex:0 0 50%;overflow:hidden;background:#DCDCDC}
+.hp-himg img{position:absolute;left:0;top:0;width:100%;height:112%;object-fit:cover;object-position:50% 10%;will-change:transform}
+.hp-badge{position:absolute;left:34px;bottom:34px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:999px;padding:11px 18px;font-size:14px;font-weight:600;color:#0B1A2E}
+.hp-hcopy{position:relative;-webkit-flex:1 1 50%;flex:1 1 50%;padding:170px 70px 0 74px;background:-webkit-radial-gradient(70% 40%,ellipse 80% 70%,#F7DCCF,#FBF8F5 75%);background:radial-gradient(ellipse 80% 70% at 70% 40%,#F7DCCF,#FBF8F5 75%)}
+.hp-lines{position:absolute;right:46px;top:120px;width:300px;height:auto;opacity:.9}
+.hp-kick{position:relative;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#A0573F;margin-bottom:22px!important}
+.hp-kick.c{text-align:center}
+.hp-h1{position:relative;font-family:Cormorant,Georgia,serif;font-weight:500;font-size:112px;line-height:.9;margin:0 0 28px;letter-spacing:-.02em}
+.hp-h1 span{display:block}
+.hp-i{font-style:italic;color:#A0573F}
+.hp-lede{position:relative;font-size:19px;color:#4A5568;max-width:400px;margin-bottom:34px!important;line-height:1.55}
+/* marquee */
+.hp-marq{overflow:hidden;white-space:nowrap;border-top:1px solid #EFE3DC;border-bottom:1px solid #EFE3DC;padding:22px 0;background:#fff}
+.hp-mt{display:inline-block;-webkit-animation:marq 30s linear infinite;animation:marq 30s linear infinite}
+.hp-mt span{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:30px;margin:0 26px;color:#0B1A2E}
+.hp-mt i{font-style:normal;color:#C89B84;font-size:11px;vertical-align:6px}
+/* meet */
+.hp-meet{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:110px 80px}
+.hp-mimg{-webkit-flex:0 0 420px;flex:0 0 420px;height:540px;border-radius:210px 210px 16px 16px;overflow:hidden;margin-right:80px}
+.hp-mimg img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;-webkit-transform:scale(1.18);transform:scale(1.18);-webkit-transition:-webkit-transform 2.2s cubic-bezier(.2,.7,.2,1);transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
+.hp-mask{-webkit-clip-path:inset(100% 0 0 0 round 210px 210px 16px 16px);clip-path:inset(100% 0 0 0 round 210px 210px 16px 16px);-webkit-transition:-webkit-clip-path 1.5s cubic-bezier(.65,0,.35,1);transition:clip-path 1.5s cubic-bezier(.65,0,.35,1)}
+.hp-mask.on{-webkit-clip-path:inset(0 0 0 0 round 210px 210px 16px 16px);clip-path:inset(0 0 0 0 round 210px 210px 16px 16px)}
+.hp-mask.on img{-webkit-transform:scale(1);transform:scale(1)}
+.hp-h2{font-family:Cormorant,Georgia,serif;font-weight:500;font-size:64px;line-height:1;text-align:center;margin:0 0 44px;letter-spacing:-.015em}
+.hp-h2 i{color:#A0573F}
+.hp-h2.l{text-align:left;margin-bottom:24px}
+.hp-p{font-size:18px;color:#4A5568;line-height:1.65;max-width:460px}
+.hp-q{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:30px;line-height:1.2;color:#0B1A2E;margin-top:30px!important;padding-left:22px;border-left:1px solid #C89B84;max-width:460px}
+/* treatments */
+.hp-sec{padding:100px 60px 110px;background:#fff}
+.hp-cards{display:-webkit-box;display:-webkit-flex;display:flex}
+.hp-card{-webkit-flex:1 1 0;flex:1 1 0;margin:0 14px;padding-bottom:6px;-webkit-transition:-webkit-transform .5s cubic-bezier(.2,.7,.2,1),opacity .9s,box-shadow .5s;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .9s,box-shadow .5s}
+.hp-ph{height:330px;border-radius:165px 165px 12px 12px;overflow:hidden;background:#EFE6E0;margin-bottom:22px}
+.hp-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;-webkit-transition:-webkit-transform 1.2s cubic-bezier(.2,.7,.2,1);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.hp-ph.tone{background:-webkit-linear-gradient(top,#F7E4DA,#EACABB);background:linear-gradient(180deg,#F7E4DA,#EACABB);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+.hp-ph.sage{background:-webkit-linear-gradient(top,#E8F2EF,#CFE3DD);background:linear-gradient(180deg,#E8F2EF,#CFE3DD)}
+.hp-ph svg{width:62%;height:auto;-webkit-transition:-webkit-transform 1.2s cubic-bezier(.2,.7,.2,1);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.hp-card b{display:block;font-family:Cormorant,Georgia,serif;font-size:30px;font-weight:600;margin-bottom:6px}
+.hp-card span{display:block;font-size:15px;color:#556070;max-width:280px}
+.hp-card em{display:inline-block;margin-top:12px;font-style:normal;font-size:14px;font-weight:600;color:#A0573F;opacity:0;-webkit-transform:translateX(-8px);transform:translateX(-8px);-webkit-transition:all .4s;transition:all .4s}
+.hp-card.hov{-webkit-transform:translateY(-10px);transform:translateY(-10px)}
+.hp-card.hov .hp-ph svg,.hp-card.hov .hp-ph img{-webkit-transform:scale(1.08);transform:scale(1.08)}
+.hp-card.hov em{opacity:1;-webkit-transform:none;transform:none}
+/* booking */
+.hp-book{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:110px 80px;background:-webkit-radial-gradient(80% 50%,ellipse 60% 80%,#F7E3D9,#FBF8F5 70%);background:radial-gradient(ellipse 60% 80% at 80% 50%,#F7E3D9,#FBF8F5 70%)}
+.hp-bkl{-webkit-flex:1 1 45%;flex:1 1 45%;padding-right:50px}
+.hp-cal{position:relative;-webkit-flex:0 0 500px;flex:0 0 500px;background:#fff;border-radius:22px;padding:30px 28px 26px;box-shadow:0 40px 80px -40px rgba(90,45,25,.45);border:1px solid #F0E6E0}
+.hp-calh{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:baseline;align-items:baseline;margin-bottom:22px}
+.hp-calh b{font-family:Cormorant,Georgia,serif;font-size:32px;font-weight:600}
+.hp-calh span{font-size:14px;color:#556070}
+.hp-days{display:-webkit-box;display:-webkit-flex;display:flex}
+.hp-days div{-webkit-flex:1 1 0;flex:1 1 0;text-align:center;margin:0 4px}
+.hp-days b{display:block;font-size:13px;color:#556070;font-weight:600;margin-bottom:12px}
+.hp-days span{display:block;border:1px solid #E7D9D0;border-radius:10px;padding:10px 0;margin-bottom:9px;font-size:14px;font-weight:600;color:#0B1A2E;-webkit-transition:all .35s;transition:all .35s}
+.hp-days span.x{color:#B8AFA9;text-decoration:line-through;border-color:#F1EBE7;background:#FBF8F5;font-weight:400}
+.hp-days span.hov{border-color:#C89B84;background:#FFF5F0}
+.hp-days span.sel{background:#0B1A2E;border-color:#0B1A2E;color:#fff;-webkit-transform:scale(1.06);transform:scale(1.06)}
+.hp-toast{position:absolute;left:28px;right:28px;bottom:-26px;background:#fff;border-radius:14px;padding:13px 16px;font-size:15px;font-weight:600;box-shadow:0 20px 40px -18px rgba(11,26,46,.35);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;opacity:0;-webkit-transform:translateY(16px);transform:translateY(16px);-webkit-transition:all .6s cubic-bezier(.2,.7,.2,1);transition:all .6s cubic-bezier(.2,.7,.2,1)}
+.hp-toast svg{margin-right:10px}
+.hp-toast.show{opacity:1;-webkit-transform:none;transform:none}
+/* functional medicine + words */
+.hp-fm{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:stretch;align-items:stretch;padding:70px 60px 110px}
+.hp-fmi,.hp-words{-webkit-flex:1 1 0;flex:1 1 0;border-radius:20px;padding:46px}
+.hp-fmi{background:#EDF5F2;margin-right:24px}
+.hp-fmi .hp-kick{color:#1E6F67}
+.hp-fmi .hp-h2 i{color:#1E6F67}
+.hp-fmi .hp-p{margin-bottom:24px!important}
+.hp-words{background:#fff;border:1px solid #EFE6E0}
+.hp-stars{font-family:Cormorant,Georgia,serif;font-size:72px;font-weight:600;line-height:1;margin-bottom:22px!important}
+.hp-stars span{font-size:22px;color:#C89B84;letter-spacing:.12em;vertical-align:20px;margin-left:10px}
+.hp-chip{display:inline-block;border:1px solid #E3CFC4;border-radius:999px;padding:9px 17px;font-size:14px;margin:0 8px 10px 0;color:#3E4A5C}
+/* footer */
+.hp-foot{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;background:#1A1414;color:#E9DCD5;padding:64px 60px 80px;font-size:15px;line-height:1.7}
+.hp-wm.lt{color:#E7C3AF;display:block;margin-bottom:18px}
+/* reveal states inside the mock */
+.hp-r{opacity:0;-webkit-transform:translateY(26px);transform:translateY(26px);-webkit-transition:opacity .9s cubic-bezier(.2,.7,.2,1),-webkit-transform .9s cubic-bezier(.2,.7,.2,1);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.hp-r.on{opacity:1;-webkit-transform:none;transform:none}
+.hp-card.hp-r.on.hov{-webkit-transform:translateY(-10px);transform:translateY(-10px)}
+.hp-al{stroke-dasharray:1200;stroke-dashoffset:1200;-webkit-transition:stroke-dashoffset 2.6s cubic-bezier(.2,.7,.2,1);transition:stroke-dashoffset 2.6s cubic-bezier(.2,.7,.2,1)}
+.hp-al.on{stroke-dashoffset:0}
+.nojs .hp-r,.reduce .hp-r{opacity:1;-webkit-transform:none;transform:none}
+.nojs .hp-mask,.reduce .hp-mask{-webkit-clip-path:none;clip-path:none}
+.nojs .hp-mask img,.reduce .hp-mask img{-webkit-transform:none;transform:none}
+.nojs .hp-al,.reduce .hp-al{stroke-dashoffset:0}
+.nojs .site-w{-webkit-transform:scale(.73);transform:scale(.73)}
+.reduce .hp-mt{-webkit-animation:none;animation:none}
+/* cursor */
+.cur{position:absolute;left:62%;top:110%;z-index:8;width:22px;height:22px;pointer-events:none;-webkit-transition:left 1s cubic-bezier(.45,.05,.2,1),top 1s cubic-bezier(.45,.05,.2,1),opacity .4s;transition:left 1s cubic-bezier(.45,.05,.2,1),top 1s cubic-bezier(.45,.05,.2,1),opacity .4s;filter:drop-shadow(0 3px 5px rgba(0,0,0,.25))}
+.cur svg{display:block}
+.cur i{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;background:rgba(200,155,132,.45);opacity:0;-webkit-transform:scale(.2);transform:scale(.2)}
+.cur.clk i{-webkit-animation:clk .7s ease-out;animation:clk .7s ease-out}
+@-webkit-keyframes clk{0%{opacity:.9;-webkit-transform:scale(.2)}100%{opacity:0;-webkit-transform:scale(2.4)}}
+@keyframes clk{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(2.4)}}
+.ph .cur svg{display:none}
+.ph .cur i{opacity:.0;width:30px;height:30px;left:-4px;top:-4px;background:rgba(11,26,46,.18);-webkit-transform:scale(1);transform:scale(1);-webkit-transition:opacity .3s;transition:opacity .3s}
+.ph .cur.touch i{opacity:1}
+/* phone layout of the same homepage */
+.site-w.m{width:390px}
+.m .hp-nav{height:64px;padding:0 22px}
+.m .hp-links{display:none}
+.m .hp-wm{font-size:17px}
+.m .hp-wm small{font-size:7px}
+.m .hp-bk{padding:9px 16px;font-size:13px}
+.m .hp-hero{display:block;height:auto}
+.m .hp-himg{height:470px}
+.m .hp-himg img{height:118%}
+.m .hp-badge{left:18px;bottom:18px;font-size:12px;padding:8px 14px}
+.m .hp-hcopy{padding:40px 24px 54px}
+.m .hp-lines{right:14px;top:20px;width:170px}
+.m .hp-h1{font-size:76px}
+.m .hp-lede{font-size:16px}
+.m .hp-mt span{font-size:24px;margin:0 16px}
+.m .hp-meet{display:block;padding:60px 24px}
+.m .hp-mimg{width:342px;height:420px;margin:0 0 34px}
+.m .hp-h2{font-size:46px;margin-bottom:30px}
+.m .hp-p{font-size:16px}
+.m .hp-q{font-size:24px}
+.m .hp-sec{padding:60px 20px}
+.m .hp-cards{display:block}
+.m .hp-card{margin:0 4px 34px}
+.m .hp-ph{height:260px}
+.m .hp-book{display:block;padding:60px 22px 80px}
+.m .hp-bkl{padding:0 0 28px}
+.m .hp-cal{padding:22px 14px 22px}
+.m .hp-days div{margin:0 2px}
+.m .hp-days span{font-size:12px;padding:9px 0}
+.m .hp-toast{left:12px;right:12px;font-size:13px}
+.m .hp-fm{display:block;padding:40px 20px 70px}
+.m .hp-fmi{margin:0 0 18px}
+.m .hp-fmi,.m .hp-words{padding:30px}
+.m .hp-foot{display:block;padding:46px 24px 60px}
+.m .hp-foot div{margin-bottom:20px}
+/* callouts */
+.call{position:absolute;z-index:4;background:#fff;border:1px solid #EADBD2;border-radius:999px;padding:8px 15px;font-size:14px;color:#0B1A2E;box-shadow:0 14px 30px -16px rgba(60,30,20,.35);opacity:0;-webkit-transform:translateY(10px);transform:translateY(10px);-webkit-transition:opacity .6s,-webkit-transform .6s cubic-bezier(.2,.7,.2,1);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1);white-space:nowrap}
+.call:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#C89B84;margin-right:8px;vertical-align:1px}
+.call b{color:#1F7A53}
+.call.on{opacity:1;-webkit-transform:none;transform:none}
+.call.c1{left:0;top:0}.call.c2{left:-2%;top:46%}.call.c3{right:0;top:12%}.call.c4{left:6%;bottom:0}
+/* mobile page: phone only */
+.clip.solo .stage{padding:0;max-width:280px}
+.clip.solo .lap{display:none}
+.clip.solo .ph{position:relative;width:100%}
+.clip.solo .call{display:none}
+@media (max-width:760px){.sc-t{font-size:36px}}
+
+/* Mobile sticky */
+.sticky{display:none}
+@media (max-width:760px){
+  body{font-size:18px}
+  h2{font-size:36px}
+  section{padding:68px 0}
+  .hero{padding:34px 0 64px}
+  .hero .row,.story,.two,.pwrap,.site{-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column}
+  .hero .copy,.two .t{padding-right:0}
+  .hero h1{font-size:44px}
+  .hero h1 .serif{font-size:46px}
+  .hero .art{width:100%;margin-top:34px}
+  .eq .lab{font-size:13px}
+  .sticky .btn{white-space:nowrap}
+  .story .ph{width:100%;margin:0 0 24px}
+  .two .v,.pcard,.pside{width:100%}
+  .pside{margin:20px 0 0}
+  .site .ph{width:190px;margin:0 auto 20px}
+  .now{font-size:54px}
+  .w-big{font-size:48px}
+  .eq b{font-size:24px}
+  .final h2{font-size:42px}
+  .fmrow{-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column}
+  .fmrow .wcard,.fmrow .fmbars{width:100%}
+  .fmrow .fmbars{margin:18px 0 0}
+  .marq{font-size:21px}
+  .dose{-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;-webkit-align-items:flex-start;align-items:flex-start}
+  .dose svg{margin:0 0 14px}
+  .hdr .btn,.logo .x,.logo .wm{display:none}
+  .arch .sun{left:-4%;width:108%}
+  .sticky.on{display:-webkit-box;display:-webkit-flex;display:flex}
+  .sticky{display:none;-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;position:fixed;left:10px;right:10px;bottom:10px;z-index:60;background:#0B1A2E;color:#fff;border-radius:999px;padding:8px 8px 8px 18px;font-size:15px;box-shadow:0 14px 30px rgba(11,26,46,.3)}
+  .sticky .btn{padding:10px 18px;min-height:44px;font-size:16px;box-shadow:none}
+  .mem{width:150px}
+}
+@media (prefers-reduced-motion:reduce){.bob,.sway,.rays,.fw .flow,.live,.marq .tr,.story .ph img,.btn.shine:after,.gift svg,.step.goal .k,.leaf{-webkit-animation:none;animation:none}.js .rv,.js .hero .ln,.js .hero .lead,.js .hero .tldr li,.js .hero .cta-row,.js .hero .pill,.js .hero .art{opacity:1;-webkit-transform:none;transform:none;-webkit-transition:none;transition:none}.js h2.rv{-webkit-clip-path:none;clip-path:none}.grow rect,.final .rise{-webkit-transform:none;transform:none}}
+@media (max-width:760px){h2{font-size:42px}.hero h1{font-size:58px}.hero h1 .serif{font-size:50px}.final h2{font-size:46px}}
+</style>
+</head>
+<body class="nojs">
+<script>document.body.className='js';try{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.className+=' reduce';}catch(e){}</script>
+
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateH">
+  <form class="gcard" id="gateF" autocomplete="off">
+    <p class="wm">L&rsquo;ATELIER</p>
+    <h1 id="gateH">For Mayte, with care.</h1>
+    <p>Your private proposal. The password is in Bridgette&rsquo;s&nbsp;email.</p>
+    <label class="sr" for="gatePw">Password</label>
+    <input id="gatePw" type="password" placeholder="Password" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button type="submit">Open my proposal</button>
+    <div class="gerr" id="gateErr" aria-live="polite"></div>
+    <small>Questions? Text Bridgette at (561)&nbsp;436-0607.</small>
+  </form>
+</div>
+
+<div class="promo">Because Deborah sent you: <b>$4,500 a month</b> with code <b>LAIR500OFF</b>, plus a <b>$15,000 website rebuild, free,</b> if you start by Thursday, Dec&nbsp;10.</div>
+
+<header class="hdr"><span class="prog" id="prog" aria-hidden="true"></span>
+  <div class="wrap">
+    <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 21h-6.2L12 13.6 8.2 21H2z" fill="#1F4FE0"/><path d="M12 2l2.7 5.1H9.3z" fill="#B5A47E"/></svg>Local AI Registry<span class="x">&times;</span><span class="wm">L&rsquo;ATELIER</span></span>
+    <a class="btn small" href="#price">See your offer</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap row">
+    <div class="copy">
+      <span class="pill">For Mayte Liz Fuster, APRN &middot; L&rsquo;Atelier Aesthetics, Miami&nbsp;Lakes</span>
+      <h1><span class="ln">Hi, Mayte.</span> <span class="serif ln">Let&rsquo;s fill <span class="nw">your afternoons.</span></span></h1>
+      <p class="lead">You told us the dream: a full book at L&rsquo;Atelier, so the hospital becomes your choice, not your&nbsp;paycheck. Here&rsquo;s how AI helps get you&nbsp;there.</p>
+      <div class="tldr">
+        <p class="lab">The 20-second version</p>
+        <ul>
+          <li><span class="dot g">&#10003;</span><span>Your reviews are the best around: <b>5.0 stars from&nbsp;99.</b></span></li>
+          <li><span class="dot g">&#10003;</span><span>AI already likes you. You score <b>56</b>. The local average is&nbsp;43.</span></li>
+          <li><span class="dot b">!</span><span>But AI names you in <b>13 of 28</b> answers. The other 15 are patients going&nbsp;elsewhere.</span></li>
+          <li><span class="dot b">!</span><span>ChatGPT doesn&rsquo;t name you yet. Your site takes <b>7 seconds</b> to&nbsp;load.</span></li>
+        </ul>
+      </div>
+      <div class="cta-row">
+        <a class="btn" href="#price">See your offer</a>
+        <a class="tlink" href="sms:+15614360607">Text Bridgette &rarr;</a>
+      </div>
+    </div>
+    <div class="art" id="heroArt">
+      <div class="arch">
+        <svg class="arches" viewBox="0 0 560 700" aria-hidden="true">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="38%" r="60%"><stop offset="0" stop-color="#F7DCCF" stop-opacity=".95"/><stop offset=".55" stop-color="#FBEAE2" stop-opacity=".55"/><stop offset="1" stop-color="#FBF8F5" stop-opacity="0"/></radialGradient>
+            <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9B39C"/><stop offset=".5" stop-color="#B9826A"/><stop offset="1" stop-color="#E2C2AE"/></linearGradient>
+          </defs>
+          <ellipse cx="280" cy="300" rx="300" ry="330" fill="url(#glow)"/>
+          <path class="al" d="M10 700V270A270 270 0 0 1 550 270V700" fill="none" stroke="url(#rg)" stroke-width="1.2"/>
+          <path class="al a2" d="M34 700V280A246 246 0 0 1 526 280V700" fill="none" stroke="url(#rg)" stroke-width="1" opacity=".7"/>
+          <path class="al a3" d="M58 700V290A222 222 0 0 1 502 290V700" fill="none" stroke="url(#rg)" stroke-width=".8" opacity=".45"/>
+          <g class="al a3" stroke="url(#rg)" stroke-width="1" opacity=".55"><line x1="280" y1="0" x2="280" y2="18"/><circle cx="280" cy="26" r="3.5" fill="none"/></g>
+        </svg>
+        <div class="frame"><img src="img/mayte-portrait.jpg" alt="Mayte Liz Fuster, APRN, founder of L'Atelier Aesthetics" width="760" height="884"></div>
+        <div class="plate"><b>Mayte Liz Fuster, APRN</b><span>Hospital mornings. Studio&nbsp;afternoons.</span></div>
+        <div class="askcard" id="ask" aria-label="A patient asks ChatGPT who's the best for Sculptra in Miami Lakes. The answer should be L'Atelier Aesthetics.">
+          <div class="who"><img src="img/l-chatgpt.svg" alt="">ChatGPT</div>
+          <div class="q" id="askQ">Who&rsquo;s the best for Sculptra in Miami&nbsp;Lakes?</div>
+          <div class="think" id="askT" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="slot" id="askA">L&rsquo;Atelier Aesthetics</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div class="tr"><span>Sculptra</span><i>&#9670;</i><span>Radiesse</span><i>&#9670;</i><span>RF microneedling</span><i>&#9670;</i><span>Facial harmonization</span><i>&#9670;</i><span>IV therapy</span><i>&#9670;</i><span>Medical weight loss</span><i>&#9670;</i><span>Botox</span><i>&#9670;</i><span>Functional medicine, 2027</span><i>&#9670;</i><span>The Art of Skin</span><i>&#9670;</i><span>Sculptra</span><i>&#9670;</i><span>Radiesse</span><i>&#9670;</i><span>RF microneedling</span><i>&#9670;</i><span>Facial harmonization</span><i>&#9670;</i><span>IV therapy</span><i>&#9670;</i><span>Medical weight loss</span><i>&#9670;</i><span>Botox</span><i>&#9670;</i><span>Functional medicine, 2027</span><i>&#9670;</i><span>The Art of Skin</span><i>&#9670;</i></div></div>
+
+<section id="story" class="blush">
+  <div class="wrap">
+    <h2 class="rv">Hospital to studio. <span class="serif">Full circle.</span></h2>
+    <svg class="deco rv" viewBox="0 0 120 18" aria-hidden="true"><path d="M2 9h40M78 9h40" stroke="#E3A38F" stroke-width="2" stroke-linecap="round"/><path d="M60 2l7 7-7 7-7-7z" fill="none" stroke="#A0573F" stroke-width="2"/></svg>
+    <p class="sub rv">Five minutes on the phone and we felt it. This is the story AI should be telling about&nbsp;you.</p>
+    <div class="story">
+      <div class="ph rv"><span class="kb"><img src="img/mayte-treating.jpg" alt="Mayte with a patient at L'Atelier, wearing her pink gloves" width="720" height="882" loading="lazy"></span><p>The pink gloves. We noticed.</p></div>
+      <div class="quotes">
+        <div class="q rv"><blockquote>I wanted to see the patients before they get to the&nbsp;hospital.</blockquote><p><b>That&rsquo;s your why.</b> It becomes your first press release and the heart of your Google&nbsp;story.</p></div>
+        <div class="q rv"><blockquote>I&rsquo;m not looking at the skin itself. I&rsquo;m going&nbsp;inside.</blockquote><p><b>Nobody else in Miami Lakes can say that.</b> A nurse, then an infectious disease APRN, who reads facial anatomy like a&nbsp;chart.</p></div>
+        <div class="q rv"><blockquote>We talk about how they feel, their sleep, everything.</blockquote><p><b>That closeness is why you have 99 five-star reviews.</b> We make sure AI reads every one of&nbsp;them.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sculptra">
+  <div class="wrap">
+    <h2 class="rv">Ads are filler. <span class="serif">This is Sculptra.</span></h2>
+    <svg class="deco rv" viewBox="0 0 120 18" aria-hidden="true"><path d="M2 9h40M78 9h40" stroke="#E3A38F" stroke-width="2" stroke-linecap="round"/><path d="M60 2l7 7-7 7-7-7z" fill="none" stroke="#A0573F" stroke-width="2"/></svg>
+    <div class="two">
+      <div class="t rv">
+        <p>You know this better than anyone. Filler looks great on day one. Then it fades, and the patient pays&nbsp;again.</p>
+        <p>Ads work the same way. Stop paying, and the phone stops&nbsp;ringing.</p>
+        <p><b>Sculptra is slower, and it lasts.</b> It builds the patient&rsquo;s own collagen, and the result keeps improving. That&rsquo;s what we build for you online: your own reputation, growing every month, working while you&rsquo;re at the&nbsp;hospital.</p>
+      </div>
+      <div class="v rv">
+        <div class="chart">
+          <svg viewBox="0 0 560 330" role="img" aria-label="Illustration: ad results rise and fall with spending, while your own reputation builds slowly and keeps growing">
+            <line x1="40" y1="280" x2="540" y2="280" stroke="#E6DAD3" stroke-width="2"/>
+            <line x1="300" y1="40" x2="300" y2="280" stroke="#E6DAD3" stroke-width="2" stroke-dasharray="4 6"/>
+            <path class="draw" d="M40 270 C60 150 80 150 100 200 C120 140 140 140 160 195 C180 140 200 140 220 195 C240 140 260 140 280 195 C292 230 300 262 320 272 C380 276 460 276 540 276" fill="none" stroke="#E98A7A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="draw d2" d="M40 272 C120 266 180 252 240 222 C320 182 400 120 540 54" fill="none" stroke="#1F4FE0" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="540" cy="54" r="7" fill="#1F4FE0"/>
+            </svg>
+          <div class="axis"><span>Month 1</span><span>Ads paused &darr;</span><span>Month 12</span></div>
+          <div class="legend"><span style="color:#B5503F"><i style="background:#E98A7A"></i>Ads: up while you pay</span><span style="color:#1F4FE0"><i style="background:#1F4FE0"></i>Your reputation keeps growing</span></div>
+        </div>
+        <p class="small" style="margin-top:10px">Illustration of the idea, not your data.</p>
+      </div>
+    </div>
+    <p class="quoteband rv">Bridgette lived this at her last practice in Boca. As organic rankings grew, ad spend fell from about $15,000 a month to $9,000 to $12,000, and 2 to 3 new patients a week said AI sent&nbsp;them.</p>
+  </div>
+</section>
+
+<section id="today" class="sand">
+  <div class="wrap">
+    <h2 class="rv">Here&rsquo;s what patients see. <span class="serif">Today.</span></h2>
+    <svg class="deco rv" viewBox="0 0 120 18" aria-hidden="true"><path d="M2 9h40M78 9h40" stroke="#E3A38F" stroke-width="2" stroke-linecap="round"/><path d="M60 2l7 7-7 7-7-7z" fill="none" stroke="#A0573F" stroke-width="2"/></svg>
+    <p class="sub rv">From the audit we walked through together. Three things are strong. A few need a gentle&nbsp;touch-up.</p>
+    <div class="tiles">
+      <div class="tile rv"><span class="tag s">Strong</span><p class="n">5.0<small>&#9733;</small></p><div class="mini"><i data-w="100%" style="width:100%;background:#1F7A53"></i></div><p>From 99 reviews. The best rating of anyone near&nbsp;you.</p></div>
+      <div class="tile rv"><span class="tag s">Strong</span><p class="n">56<small>/ 100</small></p><div class="mini"><i data-w="56%" style="width:56%;background:#1F7A53"></i></div><p>Your AI score. The local average is 43. The leader has&nbsp;96.</p></div>
+      <div class="tile rv"><span class="tag w">Working</span><p class="n">13<small>of 28</small></p><div class="mini"><i data-w="46%" style="width:46%;background:#D19A2A"></i></div><p>AI answers that name you. The other 15 name someone&nbsp;else.</p></div>
+      <div class="tile rv"><span class="tag f">Fix</span><p class="n">0</p><div class="mini"><i data-w="2%" style="width:2%;background:#C2361A"></i></div><p>ChatGPT answers that name you. Gemini and Perplexity sometimes&nbsp;do.</p></div>
+      <div class="tile rv"><span class="tag f">Slow</span><p class="n">7<small>seconds</small></p><div class="mini"><i data-w="100%" style="width:100%;background:#C2361A"></i></div><p>For your site to load on a phone. We aim for under&nbsp;2.</p></div>
+      <div class="tile rv"><span class="tag f">Fix</span><p class="n">6<small>of 9</small></p><div class="mini"><i data-w="67%" style="width:67%;background:#C2361A"></i></div><p>Key directories where you&rsquo;re missing. And no press articles&nbsp;yet.</p></div>
+    </div>
+    <div class="dose rv">
+      <svg viewBox="0 0 150 80" aria-hidden="true"><rect x="4" y="18" width="142" height="44" rx="22" fill="#fff" stroke="#0B1A2E" stroke-width="3"/><line x1="75" y1="18" x2="75" y2="62" stroke="#0B1A2E" stroke-width="3"/><text x="40" y="47" font-size="18" font-weight="700" text-anchor="middle" fill="#1F7A53" font-family="Hanken Grotesk,Arial">364</text><text x="110" y="47" font-size="18" font-weight="700" text-anchor="middle" fill="#C2361A" font-family="Hanken Grotesk,Arial">346</text></svg>
+      <p><b>One quick fix, right away.</b> Your Google profile and website say Suite 364. Your Fresha page says Suite 346. To you, that&rsquo;s a typo. To AI, it&rsquo;s a transposed dose: it starts to doubt it&rsquo;s the same practice.<br><span class="fixline">The fix: in Fresha, change your location address to Suite 364. We&rsquo;ll also match your name everywhere. Google says &ldquo;MedSpa and Wellness,&rdquo; Fresha says &ldquo;MedSpa &amp; Skin&nbsp;Clinic.&rdquo;</span></p>
+    </div>
+    <p class="small rv" style="margin-top:16px">Measured December 3, 2026, during our audit call, from Miami Lakes. Details in Sources below.</p>
+  </div>
+</section>
+
+<section id="names">
+  <div class="wrap">
+    <h2 class="rv">They have the name. <span class="serif">You have the story.</span></h2>
+    <svg class="deco rv" viewBox="0 0 120 18" aria-hidden="true"><path d="M2 9h40M78 9h40" stroke="#E3A38F" stroke-width="2" stroke-linecap="round"/><path d="M60 2l7 7-7 7-7-7z" fill="none" stroke="#A0573F" stroke-width="2"/></svg>
+    <p class="sub rv">You said it&rsquo;s hard to compete with a med spa that has &ldquo;Miami Lakes&rdquo; in its name. That used to be true. Google&rsquo;s latest update started punishing pages stuffed with place names. AI reads the whole story instead. And yours is&nbsp;better.</p>
+    <div class="bars rv" id="barsA">
+      <p class="bh">AI answers that name each practice, out of&nbsp;24</p>
+      <div class="bar"><div class="bl"><span>Miami Lakes Med Spa</span><b>22</b></div><div class="track"><div class="fill" style="width:92%" data-w="92"></div></div></div>
+      <div class="bar you"><div class="bl"><span>L&rsquo;Atelier Aesthetics</span><b>9</b></div><div class="track"><div class="fill" style="width:38%" data-w="38"></div></div></div>
+      <p class="bh">Google searches each one shows up&nbsp;for</p>
+      <div class="bar"><div class="bl"><span>Miami Lakes Med Spa</span><b>about 400</b></div><div class="track"><div class="fill" style="width:100%" data-w="100"></div></div></div>
+      <div class="bar you"><div class="bl"><span>L&rsquo;Atelier Aesthetics</span><b>64</b></div><div class="track"><div class="fill" style="width:16%" data-w="16"></div></div></div>
+    </div>
+    <div class="note rv"><span class="dot g">&#10003;</span><span>The good news: their Google visits dipped this year after that update. Yours are&nbsp;climbing.</span></div>
+  </div>
+</section>
+
+<section id="worth" class="blush">
+  <div class="wrap narrow">
+    <h2 class="rv">What one AI pick <span class="serif">is worth.</span></h2>
+    <svg class="deco rv" viewBox="0 0 120 18" aria-hidden="true"><path d="M2 9h40M78 9h40" stroke="#E3A38F" stroke-width="2" stroke-linecap="round"/><path d="M60 2l7 7-7 7-7-7z" fill="none" stroke="#A0573F" stroke-width="2"/></svg>
+    <p class="sub rv">Searches near you, times how often searchers book, times what a new patient spends with&nbsp;you.</p>
+    <div class="wcard rv">
+      <p class="lab">Added revenue a month</p>
+      <p class="w-big"><span id="w-total">$7,245</span><small>/mo</small></p>
+      <div class="eq">
+        <div><p class="lab">Searches a month</p><b>630</b></div>
+        <div><p class="lab">&times; Book</p><b>2.3%</b></div>
+        <div><p class="lab">= New patients</p><b>14.5</b></div>
+      </div>
+      <p class="small">Average conversion rate: <a href="https://www.ruleranalytics.com/wp-content/uploads/Lead-conversion-rates-by-industry.pdf">Ruler Analytics</a>.</p>
+      <p class="lab" style="margin-top:20px">What a new patient spends with you</p>
+      <p class="w-price" id="w-price">$500</p>
+      <input type="range" id="w-slider" min="300" max="3000" step="25" value="500" aria-label="What a new patient spends with you">
+      <div class="presets" role="group" aria-label="Quick prices">
+        <button type="button" class="on" data-p="500">$500 upper-face Botox</button>
+        <button type="button" data-p="950">$950 full-face Botox</button>
+        <button type="button" data-p="1500">$1,500 a regular&rsquo;s year</button>
+      </div>
+      <p class="small">$500 is the least a new patient spends with you, your own number from our call. Patients come back about 3 times a year, so a regular is worth about&nbsp;$1,500.</p>
+      <p class="covers">About <span id="w-cover">9</span> new patients a month cover the plan. Or just <b>3</b> new regulars.</p>
+      <p class="wait">Each month you wait is about <b id="w-wait">$7,245</b> in patients AI sends to someone&nbsp;else.</p>
+    </div>
+    <details class="rv">
+      <summary>See all 18 searches</summary>
+      <div class="tw"><table class="w-tbl">
+        <caption>Searches near you, 18 in all</caption>
+        <thead><tr><th>#</th><th>Search</th><th class="r">Searches/mo</th><th class="r">Patients</th><th class="r">Price</th><th class="r">Rev/mo</th></tr></thead>
+        <tbody>
+        <tr data-v="110"><td class="ix">01</td><td>sculptra miami <span class="small">· Florida</span></td><td class="r">110</td><td class="r">2.5</td><td class="r w-p">$500</td><td class="r w-r">$1,265</td></tr>
+        <tr data-v="90"><td class="ix">02</td><td>med spa miami lakes <span class="small">· Florida</span></td><td class="r">90</td><td class="r">2.1</td><td class="r w-p">$500</td><td class="r w-r">$1,035</td></tr>
+        <tr data-v="70"><td class="ix">03</td><td>botox near me <span class="small">· Hialeah</span></td><td class="r">70</td><td class="r">1.6</td><td class="r w-p">$500</td><td class="r w-r">$805</td></tr>
+        <tr data-v="70"><td class="ix">04</td><td>med spa near me <span class="small">· Hialeah</span></td><td class="r">70</td><td class="r">1.6</td><td class="r w-p">$500</td><td class="r w-r">$805</td></tr>
+        <tr data-v="40"><td class="ix">05</td><td>sculptra near me <span class="small">· Hialeah</span></td><td class="r">40</td><td class="r">0.9</td><td class="r w-p">$500</td><td class="r w-r">$460</td></tr>
+        <tr data-v="40"><td class="ix">06</td><td>med spa near me <span class="small">· Miami Lakes</span></td><td class="r">40</td><td class="r">0.9</td><td class="r w-p">$500</td><td class="r w-r">$460</td></tr>
+        <tr data-v="30"><td class="ix">07</td><td>weight loss miami lakes <span class="small">· Florida</span></td><td class="r">30</td><td class="r">0.7</td><td class="r w-p">$500</td><td class="r w-r">$345</td></tr>
+        <tr data-v="30"><td class="ix">08</td><td>microneedling near me <span class="small">· Hialeah</span></td><td class="r">30</td><td class="r">0.7</td><td class="r w-p">$500</td><td class="r w-r">$345</td></tr>
+        <tr data-v="30"><td class="ix">09</td><td>botox near me <span class="small">· Miami Lakes</span></td><td class="r">30</td><td class="r">0.7</td><td class="r w-p">$500</td><td class="r w-r">$345</td></tr>
+        <tr data-v="20"><td class="ix">10</td><td>iv therapy miami lakes <span class="small">· Florida</span></td><td class="r">20</td><td class="r">0.5</td><td class="r w-p">$500</td><td class="r w-r">$230</td></tr>
+        <tr data-v="20"><td class="ix">11</td><td>radiesse miami <span class="small">· Florida</span></td><td class="r">20</td><td class="r">0.5</td><td class="r w-p">$500</td><td class="r w-r">$230</td></tr>
+        <tr data-v="20"><td class="ix">12</td><td>sculptra near me <span class="small">· Miami Lakes</span></td><td class="r">20</td><td class="r">0.5</td><td class="r w-p">$500</td><td class="r w-r">$230</td></tr>
+        <tr data-v="10"><td class="ix">13</td><td>rf microneedling near me <span class="small">· Hialeah</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">14</td><td>medical weight loss near me <span class="small">· Hialeah</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">15</td><td>radiesse near me <span class="small">· Hialeah</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">16</td><td>microneedling near me <span class="small">· Miami Lakes</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">17</td><td>rf microneedling near me <span class="small">· Miami Lakes</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">18</td><td>medical weight loss near me <span class="small">· Miami Lakes</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Search volumes: DataForSEO, Google Ads search volume for Florida (searches naming Miami or Miami Lakes) and for Hialeah and Miami Lakes (near me searches), December 3, 2026. Patients and revenue are estimates.</p>
+      <p class="small">Left out on purpose: searches like &ldquo;botox miami lakes&rdquo; and &ldquo;fillers miami lakes&rdquo; have too few searches to measure. Functional medicine searches are counted separately, in the next section. Near me searches from Miami Gardens, Doral and Opa-locka are left out to keep this&nbsp;conservative.</p>
+    </details>
+  </div>
+</section>
+
+<section id="fm" class="fm">
+  <div class="wrap">
+    <h2 class="rv">Your 2027 practice. <span class="serif">Already being searched.</span></h2>
+    <svg class="deco rv" viewBox="0 0 120 18" aria-hidden="true"><path d="M2 9h40M78 9h40" stroke="#E3A38F" stroke-width="2" stroke-linecap="round"/><path d="M60 2l7 7-7 7-7-7z" fill="none" stroke="#1E6F67" stroke-width="2"/></svg>
+    <p class="sub rv">Functional medicine is where you&rsquo;re headed: keeping people well before they ever need the hospital. People near you are asking for it right now. Here&rsquo;s what being AI&rsquo;s answer for it could be&nbsp;worth.</p>
+    <div class="fmrow">
+      <div class="wcard rv from-l">
+        <p class="lab">Potential added revenue a month</p>
+        <p class="w-big"><span id="fm-total">$10,465</span><small>/mo</small></p>
+        <div class="eq">
+          <div><p class="lab">Searches a month</p><b>910</b></div>
+          <div><p class="lab">&times; Book</p><b>2.3%</b></div>
+          <div><p class="lab">= New patients</p><b>21</b></div>
+        </div>
+        <p class="lab" style="margin-top:18px">What a first consult is worth</p>
+        <p class="w-price" id="fm-price">$500</p>
+        <input type="range" id="fm-slider" min="250" max="2500" step="25" value="500" aria-label="What a functional medicine first consult is worth">
+        <div class="presets" id="fm-presets" role="group" aria-label="Quick prices">
+          <button type="button" class="on" data-p="500">$500 first consult</button>
+          <button type="button" data-p="1200">$1,200 full workup</button>
+        </div>
+        <p class="small">$500 to $1,200 is the range for a comprehensive functional medicine consult (<a href="https://www.aurorahealthcare.org/services/integrative-medicine/consultations">Aurora Health Care</a>). We start at the low end.</p>
+      </div>
+      <div class="fmbars rv from-r" id="barsF">
+        <svg viewBox="0 0 120 60" width="90" height="45" aria-hidden="true" style="display:block;margin-bottom:6px"><path d="M60 58V30" stroke="#1E6F67" stroke-width="4" stroke-linecap="round"/><g class="leaf"><path d="M60 34c-14 0-24-8-26-22 14 0 24 8 26 22z" fill="#7BBDB4"/></g><g class="leaf" style="animation-delay:-2.5s;-webkit-animation-delay:-2.5s"><path d="M60 28c4-14 16-22 30-20-2 14-14 22-30 20z" fill="#1E6F67"/></g></svg>
+        <p class="bh" style="margin-top:0">What people near you ask for</p>
+        <div class="bar top"><div class="bl"><span>Hormone therapy, Miami</span><b>210</b></div><div class="track"><div class="fill" style="width:100%" data-w="100"></div></div></div>
+        <div class="bar top"><div class="bl"><span>Functional medicine, Miami</span><b>170</b></div><div class="track"><div class="fill" style="width:81%" data-w="81"></div></div></div>
+        <div class="bar"><div class="bl"><span>Peptide therapy, Miami</span><b>170</b></div><div class="track"><div class="fill" style="width:81%" data-w="81"></div></div></div>
+        <div class="bar"><div class="bl"><span>Near me, Hialeah and Miami Lakes</span><b>170</b></div><div class="track"><div class="fill" style="width:81%" data-w="81"></div></div></div>
+        <div class="bar"><div class="bl"><span>Holistic doctor, Miami</span><b>140</b></div><div class="track"><div class="fill" style="width:67%" data-w="67"></div></div></div>
+        <div class="bar"><div class="bl"><span>Integrative medicine, Miami</span><b>50</b></div><div class="track"><div class="fill" style="width:24%" data-w="24"></div></div></div>
+        <p class="small" style="margin:8px 0 0">Searches a month. DataForSEO, December 3, 2026.</p>
+      </div>
+    </div>
+    <div class="both rv zoom"><span class="bn" id="both-total">$17,710</span><p>a month in potential, aesthetics and functional medicine together. That&rsquo;s why we start laying the groundwork now: so AI already knows you for it the day you open that&nbsp;door.</p></div>
+    <details class="rv">
+      <summary>See all 21 functional medicine searches</summary>
+      <div class="tw"><table class="fm-tbl">
+        <caption>Functional medicine searches near you, 21 in all</caption>
+        <thead><tr><th>#</th><th>Search</th><th class="r">Searches/mo</th><th class="r">Patients</th><th class="r">Price</th><th class="r">Rev/mo</th></tr></thead>
+        <tbody>
+        <tr data-v="210"><td class="ix">01</td><td>hormone replacement therapy miami <span class="small">· Florida</span></td><td class="r">210</td><td class="r">4.8</td><td class="r w-p">$500</td><td class="r w-r">$2,415</td></tr>
+        <tr data-v="170"><td class="ix">02</td><td>functional medicine miami <span class="small">· Florida</span></td><td class="r">170</td><td class="r">3.9</td><td class="r w-p">$500</td><td class="r w-r">$1,955</td></tr>
+        <tr data-v="170"><td class="ix">03</td><td>peptide therapy miami <span class="small">· Florida</span></td><td class="r">170</td><td class="r">3.9</td><td class="r w-p">$500</td><td class="r w-r">$1,955</td></tr>
+        <tr data-v="140"><td class="ix">04</td><td>holistic doctor miami <span class="small">· Florida</span></td><td class="r">140</td><td class="r">3.2</td><td class="r w-p">$500</td><td class="r w-r">$1,610</td></tr>
+        <tr data-v="50"><td class="ix">05</td><td>integrative medicine miami <span class="small">· Florida</span></td><td class="r">50</td><td class="r">1.1</td><td class="r w-p">$500</td><td class="r w-r">$575</td></tr>
+        <tr data-v="20"><td class="ix">06</td><td>peptide therapy near me <span class="small">· Hialeah</span></td><td class="r">20</td><td class="r">0.5</td><td class="r w-p">$500</td><td class="r w-r">$230</td></tr>
+        <tr data-v="10"><td class="ix">07</td><td>functional medicine near me <span class="small">· Hialeah</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">08</td><td>functional medicine doctor near me <span class="small">· Hialeah</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">09</td><td>integrative medicine near me <span class="small">· Hialeah</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">10</td><td>hormone replacement therapy near me <span class="small">· Hialeah</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">11</td><td>holistic doctor near me <span class="small">· Hialeah</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">12</td><td>longevity clinic near me <span class="small">· Hialeah</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">13</td><td>bioidentical hormones near me <span class="small">· Hialeah</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">14</td><td>functional medicine near me <span class="small">· Miami Lakes</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">15</td><td>functional medicine doctor near me <span class="small">· Miami Lakes</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">16</td><td>integrative medicine near me <span class="small">· Miami Lakes</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">17</td><td>hormone replacement therapy near me <span class="small">· Miami Lakes</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">18</td><td>holistic doctor near me <span class="small">· Miami Lakes</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">19</td><td>peptide therapy near me <span class="small">· Miami Lakes</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">20</td><td>longevity clinic near me <span class="small">· Miami Lakes</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        <tr data-v="10"><td class="ix">21</td><td>bioidentical hormones near me <span class="small">· Miami Lakes</span></td><td class="r">10</td><td class="r">0.2</td><td class="r w-p">$500</td><td class="r w-r">$115</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Search volumes: DataForSEO, Google Ads search volume for Florida (searches naming Miami) and for Hialeah and Miami Lakes (near me searches), December 3, 2026. Patients and revenue are estimates of potential once you offer these services.</p>
+      <p class="small">Left out on purpose: &ldquo;naturopathic doctor&rdquo; and &ldquo;wellness clinic&rdquo; searches (a different kind of practice), and searches naming Miami Lakes or Hialeah, which have too few searches to measure.</p>
+    </details>
+  </div>
+</section>
+
+<section id="now">
+  <div class="wrap">
+    <h2 class="rv">AI names a short list. <span class="serif">The spots fill once.</span></h2>
+    <svg class="deco rv" viewBox="0 0 120 18" aria-hidden="true"><path d="M2 9h40M78 9h40" stroke="#E3A38F" stroke-width="2" stroke-linecap="round"/><path d="M60 2l7 7-7 7-7-7z" fill="none" stroke="#A0573F" stroke-width="2"/></svg>
+    <p class="sub rv">Google gave a page of links. AI gives two or three names, with a story for each. Whoever earns that spot first is hard to move. You saw it on Instagram years ago: the early ones&nbsp;stayed.</p>
+    <div class="stats">
+      <div class="stat rv"><p class="n">22 of 24</p><p>AI answers in your area that name Miami Lakes Med Spa&nbsp;today.</p><p class="src">Our audit, Dec 3, 2026</p></div>
+      <div class="stat rv"><p class="n">45%</p><p>of US adults used AI for a local recommendation last year. It was 6% the year&nbsp;before.</p><p class="src">BrightLocal, 2026</p></div>
+      <div class="stat rv"><p class="n">1.2%</p><p>of local businesses get recommended by ChatGPT at&nbsp;all.</p><p class="src">SOCi Local Visibility Index, 2026</p></div>
+    </div>
+    <div class="two" style="margin-top:44px">
+      <div class="t rv">
+        <h3>Early is easier to keep.</h3>
+        <p style="margin-top:12px">Like collagen, it compounds. Every month adds reviews and replies, pages, press and listings that agree. A med spa that starts later has to out-build all of it. That makes it much harder to move you&nbsp;out.</p>
+        <p class="small">AI lists do change, which is why the work keeps going after day&nbsp;90.</p>
+      </div>
+      <div class="v rv">
+        <div class="chart">
+          <svg viewBox="0 0 560 300" role="img" aria-label="Illustration: your history stacks up month by month, while a competitor who starts in month 7 begins far behind">
+            <line x1="30" y1="250" x2="540" y2="250" stroke="#E6DAD3" stroke-width="2"/>
+            <g id="stackY" class="grow" fill="#1F4FE0">
+              <rect x="40" y="236" width="28" height="14" rx="4"/><rect x="80" y="222" width="28" height="28" rx="4"/><rect x="120" y="206" width="28" height="44" rx="4"/><rect x="160" y="188" width="28" height="62" rx="4"/><rect x="200" y="168" width="28" height="82" rx="4"/><rect x="240" y="146" width="28" height="104" rx="4"/><rect x="280" y="122" width="28" height="128" rx="4"/><rect x="320" y="98" width="28" height="152" rx="4"/><rect x="360" y="76" width="28" height="174" rx="4"/><rect x="400" y="56" width="28" height="194" rx="4"/><rect x="440" y="38" width="28" height="212" rx="4"/><rect x="480" y="22" width="28" height="228" rx="4"/>
+            </g>
+            <g class="grow" fill="#E3A38F">
+              <rect x="294" y="243" width="14" height="7" rx="3"/><rect x="334" y="236" width="14" height="14" rx="3"/><rect x="374" y="226" width="14" height="24" rx="3"/><rect x="414" y="214" width="14" height="36" rx="3"/><rect x="454" y="200" width="14" height="50" rx="3"/><rect x="494" y="184" width="14" height="66" rx="3"/>
+            </g>
+            </svg>
+          <div class="axis"><span>Start now</span><span>A year later</span></div>
+          <div class="legend"><span style="color:#1F4FE0"><i style="background:#1F4FE0"></i>You, starting now</span><span style="color:#A0573F"><i style="background:#E3A38F"></i>A late starter</span></div>
+        </div>
+        <p class="small" style="margin-top:10px">Illustration of the idea, not a forecast.</p>
+      </div>
+    </div>
+    <div class="spot rv">
+      <svg class="pin" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 50s16-15 16-27a16 16 0 0 0-32 0c0 12 16 27 16 27z" fill="#FFC9B5"/><circle cx="27" cy="23" r="6" fill="#0B1A2E"/></svg>
+      <div><b>One med spa in Miami Lakes.</b><span><span class="live"></span>Your spot is open as of December 3, 2026. We won&rsquo;t take on a competitor near&nbsp;you.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="plan" class="sand">
+  <div class="wrap">
+    <h2 class="rv">Here&rsquo;s how we <span class="serif">fill your book.</span></h2>
+    <svg class="deco rv" viewBox="0 0 120 18" aria-hidden="true"><path d="M2 9h40M78 9h40" stroke="#E3A38F" stroke-width="2" stroke-linecap="round"/><path d="M60 2l7 7-7 7-7-7z" fill="none" stroke="#A0573F" stroke-width="2"/></svg>
+    <p class="sub rv">Built around the three you want more of: biostimulators, RF microneedling you can hand off, and functional medicine for&nbsp;2027.</p>
+    <div class="steps" id="steps"><span class="fillline" id="fillline" aria-hidden="true"></span>
+      <div class="step rv"><span class="k">Wk 1</span><div><h3>The quick fixes.</h3><p>Fresha&rsquo;s Suite 346 corrected to 364, and one name everywhere. Your new website gets&nbsp;started.</p></div></div>
+      <div class="step rv"><span class="k">30</span><div><h3>Listed everywhere AI looks.</h3><p>About 40 directories, all synced to your Google profile. Change it once, it changes everywhere. Online booking turned on, so patients can book at&nbsp;midnight.</p></div></div>
+      <div class="step rv"><span class="k">60</span><div><h3>Your story, in the news.</h3><p>Press release one: from the ICU to Miami Lakes. Your Instagram reels posted as full YouTube videos, with descriptions AI can&nbsp;read.</p></div></div>
+      <div class="step rv"><span class="k">90</span><div><h3>The foundation is set.</h3><p>Weekly Google posts. Spam links cleaned up. Best-of guides for Sculptra and med spas in Miami&nbsp;Lakes.</p></div></div>
+      <div class="step goal rv"><span class="k">Goal</span><div><h3>AI names you. Or we keep working free.</h3><p>We agree on the answers on day one. If AI doesn&rsquo;t name you for them by day 90, we work for free until it&nbsp;does.</p></div></div>
+      <div class="step rv"><span class="k">2027</span><div><h3>Functional medicine, ready on day one.</h3><p>Pages, press and AI answers in place before you open that door. So the hospital becomes&nbsp;optional.</p></div></div>
+    </div>
+
+    <div class="showcase" id="website">
+      <div class="sc-head rv">
+        <span class="ribbon">A $15,000 rebuild. Free through Thursday, Dec 10.</span>
+        <h3 class="sc-t">A first look at <span class="serif">a potential new home&nbsp;page.</span></h3>
+        <p class="small" style="margin:6px 0 0">Concept design, built from your brand: your rose gold, your story, your&nbsp;photos.</p>
+      </div>
+
+      <div class="clip" id="clip" role="img" aria-label="Concept homepage for L'Atelier Aesthetics shown on a laptop and a phone: The Art of Skin hero with Mayte's portrait, her hospital-to-studio story, signature treatments, online booking where a Thursday 2:30 PM appointment is booked, functional medicine coming in 2027, and the Suite 364 address.">
+        <div class="stage">
+          <div class="dev lap" id="lap">
+            <div class="bez"><div class="scr">
+              <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="url"><svg viewBox="0 0 12 14" width="10" height="12" aria-hidden="true"><rect x="1" y="6" width="10" height="7" rx="2" fill="#8A93A0"/><path d="M3.5 6V4.5a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="#8A93A0" stroke-width="1.5"/></svg>latelier.skin</span><span class="spd">1.8s</span><span class="ld"></span></div>
+              <div class="vp">
+                <div class="site-w">
+                  <nav class="hp-nav"><span class="hp-wm">L&rsquo;ATELIER<small>AESTHETICS</small></span><span class="hp-links"><span>About</span><span>Aesthetics</span><span>Wellness</span><span>Reviews</span></span><span class="hp-bk">Book online</span></nav>
+                  <div class="hp">
+                    <header class="hp-hero">
+                      <div class="hp-himg"><img src="img/mayte-portrait.jpg" alt="" width="760" height="884"><span class="hp-badge hp-r">5.0 &#9733; &middot; 99 Google reviews</span></div>
+                      <div class="hp-hcopy">
+                        <svg class="hp-lines" viewBox="0 0 300 420" aria-hidden="true"><path class="hp-al" d="M6 420V150A144 144 0 0 1 294 150V420" fill="none" stroke="#C89B84" stroke-width="1"/></svg>
+                        <p class="hp-kick hp-r">Medspa &amp; wellness &middot; Miami Lakes</p>
+                        <h4 class="hp-h1"><span class="hp-r">The Art</span><span class="hp-r hp-i">of Skin.</span></h4>
+                        <p class="hp-lede hp-r">Regenerative aesthetics and wellness by Mayte Liz Fuster, APRN. Natural results, built from your own&nbsp;collagen.</p>
+                        <p class="hp-r"><span class="hp-btn" data-t="cta">Book a consultation</span></p>
+                      </div>
+                    </header>
+                    <div class="hp-marq"><div class="hp-mt"><span>Sculptra</span><i>&#9670;</i><span>Radiesse</span><i>&#9670;</i><span>RF microneedling</span><i>&#9670;</i><span>Facial harmonization</span><i>&#9670;</i><span>IV therapy</span><i>&#9670;</i><span>Medical weight loss</span><i>&#9670;</i><span>Sculptra</span><i>&#9670;</i><span>Radiesse</span><i>&#9670;</i><span>RF microneedling</span><i>&#9670;</i><span>Facial harmonization</span><i>&#9670;</i><span>IV therapy</span><i>&#9670;</i><span>Medical weight loss</span><i>&#9670;</i></div></div>
+
+                    <section class="hp-meet" data-stop="meet">
+                      <div class="hp-mimg hp-mask"><img src="img/mayte-treating.jpg" alt="" width="720" height="882"></div>
+                      <div class="hp-mtx">
+                        <p class="hp-kick hp-r">Meet Mayte</p>
+                        <h5 class="hp-h2 l hp-r">From the hospital <i>to the studio.</i></h5>
+                        <p class="hp-p hp-r">An infectious disease APRN who began as a nurse, Mayte brings a clinician&rsquo;s eye to the face. Regenerative, natural results, and time to talk about how you feel, how you sleep, everything.</p>
+                        <p class="hp-q hp-r">&ldquo;I wanted to see the patients before they get to the hospital.&rdquo;</p>
+                      </div>
+                    </section>
+
+                    <section class="hp-sec" data-stop="treat">
+                      <p class="hp-kick c hp-r">Signature treatments</p>
+                      <h5 class="hp-h2 hp-r">Results that look like <i>you.</i></h5>
+                      <div class="hp-cards">
+                        <div class="hp-card hp-r" data-t="card"><div class="hp-ph tone"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="66" fill="none" stroke="#B9826A" stroke-width="1"/><circle cx="100" cy="100" r="48" fill="none" stroke="#B9826A" stroke-width=".8" opacity=".6"/><circle cx="100" cy="100" r="30" fill="none" stroke="#B9826A" stroke-width=".6" opacity=".4"/><circle cx="100" cy="34" r="3" fill="#B9826A"/></svg></div><b>Sculptra &amp; Radiesse</b><span>Biostimulators that rebuild your own collagen over&nbsp;months.</span><em>Explore &rarr;</em></div>
+                        <div class="hp-card hp-r"><div class="hp-ph"><img src="img/studio.jpg" alt="" width="432" height="756"></div><b>RF microneedling</b><span>Tighter, smoother skin with little&nbsp;downtime.</span><em>Explore &rarr;</em></div>
+                        <div class="hp-card hp-r"><div class="hp-ph tone sage"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100 46C80 76 70 94 70 112a30 30 0 0 0 60 0c0-18-10-36-30-66z" fill="none" stroke="#4E8F86" stroke-width="1.2"/><path d="M100 70c-12 18-18 30-18 42a18 18 0 0 0 36 0c0-12-6-24-18-42z" fill="none" stroke="#4E8F86" stroke-width=".8" opacity=".55"/></svg></div><b>IV &amp; wellness</b><span>Hydration, weight loss and recovery, done&nbsp;medically.</span><em>Explore &rarr;</em></div>
+                      </div>
+                    </section>
+
+                    <section class="hp-book" data-stop="book">
+                      <div class="hp-bkl">
+                        <p class="hp-kick hp-r">Online booking</p>
+                        <h5 class="hp-h2 l hp-r">Book your <i>afternoon.</i></h5>
+                        <p class="hp-p hp-r">Pick a time that suits you. Confirmed instantly, day or&nbsp;night.</p>
+                      </div>
+                      <div class="hp-cal hp-r">
+                        <div class="hp-calh"><b>December</b><span>Afternoon appointments</span></div>
+                        <div class="hp-days">
+                          <div><b>Mon</b><span class="x">12:30</span><span class="x">2:30</span><span>4:00</span></div>
+                          <div><b>Tue</b><span>12:30</span><span class="x">2:30</span><span class="x">4:00</span></div>
+                          <div><b>Wed</b><span class="x">12:30</span><span>2:30</span><span class="x">4:00</span></div>
+                          <div><b>Thu</b><span class="x">12:30</span><span data-t="slot">2:30</span><span>4:00</span></div>
+                          <div><b>Fri</b><span>12:30</span><span class="x">2:30</span><span class="x">4:00</span></div>
+                        </div>
+                        <div class="hp-toast"><svg viewBox="0 0 22 22" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#E3F4EC"/><path d="M6 11.5l3.2 3L16 8" fill="none" stroke="#1F7A53" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>You&rsquo;re booked. Thursday, 2:30&nbsp;PM.</div>
+                      </div>
+                    </section>
+
+                    <section class="hp-fm" data-stop="fm">
+                      <div class="hp-fmi"><p class="hp-kick hp-r">Coming 2027</p><h5 class="hp-h2 l hp-r">Functional <i>medicine.</i></h5><p class="hp-p hp-r">Hormones, metabolism and prevention, from the same hands you already trust.</p><p class="hp-r"><span class="hp-btn sage">Join the list</span></p></div>
+                      <div class="hp-words hp-r"><p class="hp-kick">What patients mention most</p><p class="hp-stars">5.0 <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span></p><span class="hp-chip">Welcoming atmosphere</span><span class="hp-chip">Personalized care</span><span class="hp-chip">Genuine care</span><span class="hp-chip">Painless process</span></div>
+                    </section>
+
+                    <footer class="hp-foot" data-stop="foot">
+                      <div><span class="hp-wm lt">L&rsquo;ATELIER<small>AESTHETICS</small></span><p>6625 Miami Lakes Drive, Suite 364<br>Miami Lakes, FL 33014</p></div>
+                      <div><p>(786) 977-7546<br>Mon to Fri 9 to 8 &middot; Sat 9 to 6</p></div>
+                      <div><span class="hp-btn rose">Book online</span></div>
+                    </footer>
+                  </div>
+                </div>
+                <span class="cur" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 3l14 8-6 1.6L10 19z" fill="#0B1A2E" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><i></i></span>
+              </div>
+            </div></div>
+            <div class="base" aria-hidden="true"></div>
+          </div>
+          <div class="dev ph" id="pho" aria-hidden="true"><div class="bez"><div class="scr"><div class="bar"><span class="url">latelier.skin</span><span class="spd">1.8s</span><span class="ld"></span></div><div class="vp"></div></div></div></div>
+        </div>
+        <span class="call c1"><b>1.8s</b> to load, not 7</span>
+        <span class="call c2">Your story, told the way AI reads it</span>
+        <span class="call c3">Booking open day and night</span>
+        <span class="call c4">Suite 364, matching Google</span>
+      </div>
+      <p class="small center" style="margin-top:22px">Concept design for illustration. Patient topics are from your Google profile, checked December 3,&nbsp;2026.</p>
+    </div>
+  </div>
+</section>
+
+<section id="eleven">
+  <div class="wrap">
+    <h2 class="rv">What your plan <span class="serif">pays for.</span></h2>
+    <svg class="deco rv" viewBox="0 0 120 18" aria-hidden="true"><path d="M2 9h40M78 9h40" stroke="#E3A38F" stroke-width="2" stroke-linecap="round"/><path d="M60 2l7 7-7 7-7-7z" fill="none" stroke="#A0573F" stroke-width="2"/></svg>
+    <p class="sub rv">Eleven services, run by one team from one verified profile of your practice. Tap any one to see what we do for&nbsp;you.</p>
+    <div class="bpgrid bp rv" id="blueprint">
+      <div class="bpwheel"><svg class="fw" viewBox="0 0 760 620" role="group" aria-label="The 11 checks around your Blueprint"><defs><marker id="arh" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#405D7B"/></marker></defs><circle cx="380" cy="310" r="208" fill="none" stroke="#CECBB8" stroke-width="2.5" stroke-dasharray="6 9" class="flow"/><line class="sp" data-i="0" x1="380" y1="310" x2="380.0" y2="102.0" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="1" x1="380" y1="310" x2="492.5" y2="135.0" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="2" x1="380" y1="310" x2="569.2" y2="223.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="3" x1="380" y1="310" x2="585.9" y2="339.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="4" x1="380" y1="310" x2="537.2" y2="446.2" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="5" x1="380" y1="310" x2="438.6" y2="509.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="6" x1="380" y1="310" x2="321.4" y2="509.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="7" x1="380" y1="310" x2="222.8" y2="446.2" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="8" x1="380" y1="310" x2="174.1" y2="339.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="9" x1="380" y1="310" x2="190.8" y2="223.6" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><line class="sp" data-i="10" x1="380" y1="310" x2="267.5" y2="135.0" stroke="rgba(11,26,46,.10)" stroke-width="1.5"/><path d="M421.3 106.1 A208 208 0 0 1 455.4 116.2" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M525.0 160.8 A208 208 0 0 1 548.3 187.7" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M582.6 262.9 A208 208 0 0 1 587.7 298.1" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M575.9 379.9 A208 208 0 0 1 561.1 412.3" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M507.0 474.7 A208 208 0 0 1 477.1 494.0" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M397.8 517.2 A208 208 0 0 1 362.2 517.2" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M282.9 494.0 A208 208 0 0 1 253.0 474.7" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M198.9 412.3 A208 208 0 0 1 184.1 379.9" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M172.3 298.1 A208 208 0 0 1 177.4 262.9" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M211.7 187.7 A208 208 0 0 1 235.0 160.8" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><path d="M304.6 116.2 A208 208 0 0 1 338.7 106.1" fill="none" stroke="#405D7B" stroke-opacity=".35" stroke-width="2" marker-end="url(#arh)"/><circle class="halo" cx="380" cy="310" r="88" fill="#1F4FE0" opacity=".12"/><circle cx="380" cy="310" r="70" fill="#0F1A2A"/><circle cx="380" cy="310" r="62" fill="none" stroke="#D9CBA8" stroke-width="1.2"/><text x="380" y="306" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" font-family="Hanken Grotesk,Arial">Your profile</text><text x="380" y="330" text-anchor="middle" font-size="14" font-weight="600" fill="#D9CBA8" font-family="Hanken Grotesk,Arial">one true story</text><g class="nd" data-i="0" tabindex="0" role="button" aria-label="01 Directories"><circle class="hl" cx="380.0" cy="102.0" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="380.0" cy="102.0" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="380.0" y="107.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">01</text><text class="t" x="380.0" y="64.0" text-anchor="middle" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Directories</text></g><g class="nd" data-i="1" tabindex="0" role="button" aria-label="02 PR"><circle class="hl" cx="492.5" cy="135.0" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="492.5" cy="135.0" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="492.5" y="140.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">02</text><text class="t" x="520.6" y="104.0" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">PR</text></g><g class="nd" data-i="2" tabindex="0" role="button" aria-label="03 Video"><circle class="hl" cx="569.2" cy="223.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="569.2" cy="223.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="569.2" y="229.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">03</text><text class="t" x="616.5" y="211.3" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Video</text></g><g class="nd" data-i="3" tabindex="0" role="button" aria-label="04 SEO"><circle class="hl" cx="585.9" cy="339.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="585.9" cy="339.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="585.9" y="345.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">04</text><text class="t" x="637.4" y="351.9" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">SEO</text></g><g class="nd" data-i="4" tabindex="0" role="button" aria-label="05 Website"><circle class="hl" cx="537.2" cy="446.2" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="537.2" cy="446.2" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="537.2" y="451.7" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">05</text><text class="t" x="576.5" y="481.0" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Website</text></g><g class="nd" data-i="5" tabindex="0" role="button" aria-label="06 Reputation"><circle class="hl" cx="438.6" cy="509.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="438.6" cy="509.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="438.6" y="515.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">06</text><text class="t" x="453.3" y="557.8" text-anchor="start" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Reputation</text></g><g class="nd" data-i="6" tabindex="0" role="button" aria-label="07 Google profile"><circle class="hl" cx="321.4" cy="509.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="321.4" cy="509.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="321.4" y="515.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">07</text><text class="t" x="306.7" y="557.8" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Google profile</text></g><g class="nd" data-i="7" tabindex="0" role="button" aria-label="08 Photos"><circle class="hl" cx="222.8" cy="446.2" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="222.8" cy="446.2" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="222.8" y="451.7" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">08</text><text class="t" x="183.5" y="481.0" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Photos</text></g><g class="nd" data-i="8" tabindex="0" role="button" aria-label="09 Articles"><circle class="hl" cx="174.1" cy="339.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="174.1" cy="339.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="174.1" y="345.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">09</text><text class="t" x="122.6" y="351.9" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Articles</text></g><g class="nd" data-i="9" tabindex="0" role="button" aria-label="10 Best-of guides"><circle class="hl" cx="190.8" cy="223.6" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="190.8" cy="223.6" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="190.8" y="229.1" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">10</text><text class="t" x="143.5" y="211.3" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">Best-of guides</text></g><g class="nd" data-i="10" tabindex="0" role="button" aria-label="11 AI monitoring"><circle class="hl" cx="267.5" cy="135.0" r="38" fill="#1F4FE0" opacity="0"/><circle class="c" cx="267.5" cy="135.0" r="26" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text class="n" x="267.5" y="140.5" text-anchor="middle" font-size="16" font-weight="800" fill="#1F4FE0" font-family="Hanken Grotesk,Arial">11</text><text class="t" x="239.4" y="104.0" text-anchor="end" font-size="18" font-weight="600" fill="#2C3A4F" font-family="Hanken Grotesk,Arial">AI monitoring</text></g></svg><div class="chips11" role="group" aria-label="The 11 checks"><button type="button" class="nd" data-i="0"><b>01</b><span>Directories</span></button><button type="button" class="nd" data-i="1"><b>02</b><span>PR</span></button><button type="button" class="nd" data-i="2"><b>03</b><span>Video</span></button><button type="button" class="nd" data-i="3"><b>04</b><span>SEO</span></button><button type="button" class="nd" data-i="4"><b>05</b><span>Website</span></button><button type="button" class="nd" data-i="5"><b>06</b><span>Reputation</span></button><button type="button" class="nd" data-i="6"><b>07</b><span>Google profile</span></button><button type="button" class="nd" data-i="7"><b>08</b><span>Photos</span></button><button type="button" class="nd" data-i="8"><b>09</b><span>Articles</span></button><button type="button" class="nd" data-i="9"><b>10</b><span>Best-of guides</span></button><button type="button" class="nd" data-i="10"><b>11</b><span>AI monitoring</span></button></div></div>
+      <div class="bpcard" aria-live="polite">
+        <p class="bpk" id="bpK">Service 01 of 11</p>
+        <h3 class="bpt" id="bpT">Directory listings</h3>
+        <ul class="svcl" id="bpL"><li>Hand submissions to the directories AI reads</li><li>Data networks that feed hundreds of sites</li><li>Duplicate and wrong listings cleaned up</li></ul>
+        <div class="diff" id="bpD"><b>Why it&rsquo;s different:</b> One profile means every directory says the same thing.</div>
+        <div class="foryou" id="bpY"><b>For you:</b> suite 364 everywhere. Change your Google profile once, and all 40 follow.</div>
+        <div class="bpnav"><button type="button" class="tb" id="bpPrev" aria-label="Previous service">&larr;</button><span id="bpN">1 / 11</span><button type="button" class="tb" id="bpNext" aria-label="Next service">&rarr;</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="partner" class="blush">
+  <div class="wrap">
+    <h2 class="rv">Keep your guy? <span class="serif">If you like him, yes.</span></h2>
+    <svg class="deco rv" viewBox="0 0 120 18" aria-hidden="true"><path d="M2 9h40M78 9h40" stroke="#E3A38F" stroke-width="2" stroke-linecap="round"/><path d="M60 2l7 7-7 7-7-7z" fill="none" stroke="#A0573F" stroke-width="2"/></svg>
+    <p class="sub rv">He runs your Google ads and posts your reels. We do the part nobody&rsquo;s doing yet: getting AI to name you. Send us his list and we&rsquo;ll make sure you never pay twice.</p>
+    <div class="split">
+      <div class="col rv"><h3>Your current marketer</h3><ul><li>Google ads, about $500 a month</li><li>Posting to Instagram, Facebook, TikTok, YouTube</li><li>Your current website</li></ul></div>
+      <div class="col us rv"><h3>Local AI Registry</h3><ul><li>Getting named by ChatGPT, Gemini and Perplexity</li><li>Directories, press, best-of guides and articles</li><li>Your rebuilt website, kept fast every month</li><li>A monthly report with screenshot proof</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <h2 class="rv">Your price, <span class="serif">with Deborah&rsquo;s thanks.</span></h2>
+    <svg class="deco rv" viewBox="0 0 120 18" aria-hidden="true"><path d="M2 9h40M78 9h40" stroke="#E3A38F" stroke-width="2" stroke-linecap="round"/><path d="M60 2l7 7-7 7-7-7z" fill="none" stroke="#A0573F" stroke-width="2"/></svg>
+    <div class="pwrap">
+      <div class="pcard rv">
+        <span class="badge">Referred by Deborah</span>
+        <p class="was">$5,000 a month</p>
+        <p class="now">$4,500<small>/mo</small></p>
+        <p class="why">All 11 services in the circle above, every month. Month to month. No&nbsp;contract.</p>
+        <div class="gift">
+          <svg viewBox="0 0 46 46" aria-hidden="true"><rect x="6" y="18" width="34" height="24" rx="4" fill="#fff" stroke="#A0573F" stroke-width="2.5"/><rect x="3" y="11" width="40" height="9" rx="3" fill="#F6D2C3" stroke="#A0573F" stroke-width="2.5"/><line x1="23" y1="11" x2="23" y2="42" stroke="#A0573F" stroke-width="2.5"/><path d="M23 11c-4-8-13-6-10 0M23 11c4-8 13-6 10 0" fill="none" stroke="#A0573F" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <div><b>Plus a $15,000 website rebuild, free.</b><span>Start by Thursday, December 10, 2026.</span></div>
+        </div>
+        <ul class="incl">
+          <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#E3F4EC"/><path d="M6 11.5l3.2 3L16 8" fill="none" stroke="#1F7A53" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>$500 off every month, because Deborah sent&nbsp;you</li>
+          <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#E3F4EC"/><path d="M6 11.5l3.2 3L16 8" fill="none" stroke="#1F7A53" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>90-day guarantee: named by AI, or we work&nbsp;free</li>
+          <li><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11" fill="#E3F4EC"/><path d="M6 11.5l3.2 3L16 8" fill="none" stroke="#1F7A53" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>The only med spa we take in Miami&nbsp;Lakes</li>
+        </ul>
+        <a class="btn paybtn paylink shine" href="https://buy.stripe.com/00w14n3EV3NEcKC4aDejK03?prefilled_promo_code=LAIR500OFF" target="_blank" rel="noopener">Start now for $4,500/mo</a>
+        <div class="code"><b>LAIR500OFF</b><span>Already added at checkout. If not, type it in for $500&nbsp;off.</span><button type="button" class="copyc">Copy code</button></div>
+        <p class="until">The free $15,000 website ends Thursday, December 10, 2026.</p>
+      </div>
+      <div class="pside">
+        <div class="math rv"><p class="big">3 new regulars a month cover it.</p><p style="margin:0;font-size:17px">A regular visits about 3 times a year at $500 or more, so she&rsquo;s worth about $1,500. Each month&rsquo;s three new regulars earn back that month&rsquo;s fee. Everyone after that is&nbsp;growth.</p></div>
+        <div class="seal rv">
+          <svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="35" fill="#fff" stroke="#A0573F" stroke-width="2.5"/><circle cx="38" cy="38" r="28" fill="none" stroke="#E3A38F" stroke-width="1.5" stroke-dasharray="3 4"/><text x="38" y="38" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-weight="700" font-size="20" fill="#0B1A2E">90</text><text x="38" y="54" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-weight="700" font-size="11" fill="#A0573F">DAYS</text></svg>
+          <p><b>Our guarantee.</b> If AI doesn&rsquo;t name you for what we agree on by day 90, we keep working for free until it&nbsp;does.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team" class="sand">
+  <div class="wrap center">
+    <h2 class="rv">The people <span class="serif">behind it.</span></h2>
+    <svg class="deco rv" viewBox="0 0 120 18" aria-hidden="true"><path d="M2 9h40M78 9h40" stroke="#E3A38F" stroke-width="2" stroke-linecap="round"/><path d="M60 2l7 7-7 7-7-7z" fill="none" stroke="#A0573F" stroke-width="2"/></svg>
+    <p class="sub rv">Steve worked on Google Search, then helped launch Evolus and worked at Revance. Bridgette spent 15 years in South Florida&nbsp;aesthetics.</p>
+    <div class="logos rv">
+      <img src="img/l-google.svg" alt="Google" height="24">
+      <img src="img/l-evolus.svg" alt="Evolus" height="24">
+      <img src="img/co-revance.png" alt="Revance" height="24">
+      <img src="img/yahoo-finance.png" alt="Yahoo Finance, where our launch release ran" height="24">
+    </div>
+    <div class="team">
+      <div class="mem rv"><div class="ar"><img src="img/team-bridgette-debrino.jpg" alt="Bridgette DeBrino" width="264" height="320" loading="lazy"></div><b>Bridgette DeBrino</b><span>Your day-to-day person.</span></div>
+      <div class="mem rv"><div class="ar"><img src="img/team-steve-lee.jpg" alt="Steve Lee" width="264" height="320" loading="lazy"></div><b>Steve Lee</b><span>Founder. Ex-Google.</span></div>
+      <div class="mem rv"><div class="ar"><img src="img/team-caron-cooper.jpg" alt="Caron Cooper" width="264" height="320" loading="lazy"></div><b>Caron Cooper</b><span>Builds your new website.</span></div>
+    </div>
+    <div class="debra rv"><p>Deborah has been with us a little over 90 days. Ask her how it&rsquo;s going. We&rsquo;d love that.</p></div>
+  </div>
+</section>
+
+<section class="final" id="next">
+  <div class="wrap narrow">
+    <h2 class="rv">Ready, Mayte? <span class="serif" style="display:block">Let&rsquo;s fill <span class="nw">your afternoons.</span></span></h2>
+    <p class="sub rv">One step holds Miami Lakes for you and locks in the free $15,000 website. Month to month, so you&rsquo;re never&nbsp;stuck.</p>
+    <p class="rv" style="margin-top:26px"><a class="btn paylink shine" href="https://buy.stripe.com/00w14n3EV3NEcKC4aDejK03?prefilled_promo_code=LAIR500OFF" target="_blank" rel="noopener">Start now for $4,500/mo</a></p>
+    <div class="code rv"><b>LAIR500OFF</b><span>$500 off every&nbsp;month.</span><button type="button" class="copyc">Copy code</button></div>
+    <p class="rv" style="margin-top:18px">Rather talk first? Text or call Bridgette at <a href="tel:+15614360607" id="ctaCall">(561)&nbsp;436-0607</a> or email <a href="mailto:bridgette@localairegistry.com">bridgette@localairegistry.com</a>.</p>
+    <p class="sign rv">Warmly, Bridgette &amp; Steve</p>
+    <svg class="skyline rv" viewBox="0 0 900 170" aria-hidden="true">
+      <g class="rise">
+        <path d="M250 170A200 200 0 0 1 650 170" fill="#FBE6DC"/>
+        <g stroke="#FBF8F5" stroke-width="5"><line x1="250" y1="120" x2="650" y2="120"/><line x1="250" y1="138" x2="650" y2="138"/><line x1="250" y1="154" x2="650" y2="154"/></g>
+        <path d="M210 170A240 240 0 0 1 690 170" fill="none" stroke="#C89B84" stroke-width="1.2"/>
+        <path d="M180 170A270 270 0 0 1 720 170" fill="none" stroke="#C89B84" stroke-width="1" opacity=".55"/>
+        <path d="M150 170A300 300 0 0 1 750 170" fill="none" stroke="#C89B84" stroke-width=".8" opacity=".3"/>
+      </g>
+      <line x1="0" y1="169.5" x2="900" y2="169.5" stroke="#E6D6CC" stroke-width="1"/>
+    </svg>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <details>
+      <summary>Sources and how we measured</summary>
+      <ul>
+        <li>Audit call with Mayte Liz Fuster, APRN, and Bridgette DeBrino, recorded in Fathom, December 3, 2026: her quotes, goals, average first-visit spend ($500), visits per year (about 3), the AI score (56, local average 43, leader 96), AI answers naming her (13 of 28), the 24-question comparison with Miami Lakes Med Spa (22 vs. 9), ChatGPT, Gemini and Perplexity results, site speed (7 seconds), directories (listed correctly on 3 of 9 checked), Google searches each practice appears for, backlinks and the suite number mismatch.</li>
+        <li>Fresha listing (Suite 346, &ldquo;MedSpa &amp; Skin Clinic&rdquo;) and Google Business Profile via DataForSEO (Suite 364, &ldquo;MedSpa and Wellness Miami Lakes&rdquo;), checked December 3, 2026.</li>
+        <li>DataForSEO, Google Ads search volume for Florida, Hialeah and Miami Lakes, December 3, 2026 (aesthetics and functional medicine searches).</li>
+        <li>Aurora Health Care, integrative and functional medicine consultations: $500 to $1,200 for a comprehensive consult.</li>
+        <li>Ruler Analytics, average lead conversion rate (2.3%).</li>
+        <li>BrightLocal Local Consumer Review Survey, 2026: US adults who used AI for a local business recommendation.</li>
+        <li>SOCi Local Visibility Index, 2026: share of local businesses ChatGPT recommends.</li>
+        <li>Bridgette DeBrino&rsquo;s results at her previous Boca Raton and Delray Beach practice, as described on the call.</li>
+        <li>Photos: latelier.skin. Instagram @latelier_aesthetics, viewed December 3, 2026.</li>
+        <li>Revenue figures are estimates. Charts marked &ldquo;illustration&rdquo; show an idea, not measured data.</li>
+      </ul>
+    </details>
+    <p style="margin-top:16px">&copy; 2026 Local AI Registry &middot; Prepared for L&rsquo;Atelier Aesthetics, 6625 Miami Lakes Drive, Suite 364, Miami Lakes,&nbsp;FL</p>
+    <p>AI is evolving every day, and Local AI Registry&rsquo;s dedicated local AI research team is always figuring out the best&nbsp;approach.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><span>Free $15K site until Dec 10</span><a class="btn small" href="#price">See offer</a></div>
+
+<script>
+(function(){
+  var d=document, w=window;
+  function $(id){return d.getElementById(id);}
+  function each(list,fn){for(var i=0;i<list.length;i++)fn(list[i],i);}
+  function hasC(el,c){return (' '+el.className+' ').indexOf(' '+c+' ')>-1;}
+  function addC(el,c){if(!hasC(el,c))el.className+=(el.className?' ':'')+c;}
+  function rmC(el,c){el.className=(' '+el.className+' ').replace(' '+c+' ',' ').replace(/^\s+|\s+$/g,'');}
+
+  /* Open tracking */
+  var TRACK_URL='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec';
+  var SLUG='latelier-skin';
+  var team=/[?&]team=1/.test(w.location.search);
+  try{ if(team) localStorage.setItem('lairTeam','1'); if(localStorage.getItem('lairTeam')==='1') team=true; }catch(e){}
+  function track(ev){ if(!TRACK_URL||team) return; var i=new Image(); i.src=TRACK_URL+'?p='+encodeURIComponent(SLUG)+'&e='+ev+'&t='+(+new Date()); }
+  track('open');
+
+  /* Reveal on scroll */
+  var rv=d.querySelectorAll('.rv');
+  function revealNow(){ each(rv,function(el){ if(el.getBoundingClientRect().top<w.innerHeight) addC(el,'in'); }); }
+  if('IntersectionObserver' in w){
+    var io=new IntersectionObserver(function(en){ each(en,function(e){ if(e.isIntersecting){ addC(e.target,'in'); io.unobserve(e.target);} }); },{rootMargin:'0px 0px -8% 0px'});
+    each(rv,function(el){ io.observe(el); });
+  } else { each(rv,function(el){ addC(el,'in'); }); }
+
+  /* Password gate (a light lock, not real security) */
+  var PW='artofskin';
+  var gf=$('gateF');
+  if(gf){ gf.onsubmit=function(ev){ if(ev&&ev.preventDefault) ev.preventDefault(); var v=($('gatePw').value||'').replace(/\s+/g,'').toLowerCase();
+      if(v===PW){ track('unlock'); try{sessionStorage.setItem('ltUnlocked','1');}catch(e){} d.documentElement.className=d.documentElement.className.replace(/\s*locked/g,''); w.scrollTo(0,0); setTimeout(revealNow,50); heroGo(); }
+      else { track('wrong'); $('gateErr').innerHTML='That password didn\'t match. Check Bridgette\'s email and try again.'; }
+      return false; };
+    if(/locked/.test(d.documentElement.className)){ try{$('gatePw').focus();}catch(e){} } }
+  var cc=$('ctaCall'); if(cc){ cc.onclick=function(){ track('cta'); }; }
+
+  var still=hasC(d.body,'reduce');
+  /* Hero entrance (after the gate) */
+  var heroEl=d.querySelector('.hero');
+  function heroGo(){ if(!heroEl||hasC(heroEl,'ready')) return;
+    var parts=heroEl.querySelectorAll('.pill,.ln,.lead,.tldr li,.cta-row'); each(parts,function(el,k){ el.style.webkitTransitionDelay=el.style.transitionDelay=(120+k*110)+'ms'; });
+    var art=heroEl.querySelector('.art'); if(art){ art.style.webkitTransitionDelay=art.style.transitionDelay='250ms'; }
+    setTimeout(function(){ addC(heroEl,'ready'); },40); setTimeout(askLoop,1400); }
+  if(!/locked/.test(d.documentElement.className)) heroGo();
+
+  /* ChatGPT card: types the question, thinks, then names her */
+  var ask=$('ask'), askQ=$('askQ'), askFull=askQ?askQ.innerHTML.replace('&nbsp;',' '):'', askRunning=false;
+  function askLoop(){ if(!ask||askRunning) return; if(still){ addC(ask,'lit'); return; } askRunning=true; run(); }
+  function run(){ var words=askFull.split(' '), k=0; addC(ask,'hide'); rmC(ask,'lit');
+    (function t(){ k++; askQ.innerHTML=words.slice(0,k).join(' ')+(k<words.length?'<span class="caret"></span>':''); if(k<words.length) setTimeout(t,110+Math.random()*70);
+      else { addC(ask,'typing'); setTimeout(function(){ rmC(ask,'typing'); rmC(ask,'hide'); addC(ask,'lit'); setTimeout(run,7000); },1300); } })(); }
+
+  /* Bars */
+  each([$('barsA'),$('barsF')],function(ba){ if(!ba) return;
+    var fill=function(){ each(ba.querySelectorAll('.fill'),function(f,k){ setTimeout(function(){ f.style.width=f.getAttribute('data-w')+'%'; },k*120); }); };
+    if('IntersectionObserver' in w){ var o=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ fill(); o.disconnect(); } },{threshold:.25}); o.observe(ba); } else fill(); });
+
+  /* Mini bars in tiles (no CSS variables on old devices) */
+  each(d.querySelectorAll('.mini i,.bar .fill'),function(i){ i.style.width='0'; });
+  function fillMini(t){ each(t.querySelectorAll('.mini i'),function(i){ i.style.width=i.getAttribute('data-w'); }); }
+  each(d.querySelectorAll('.tile'),function(t){ if('IntersectionObserver' in w){ var o=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ setTimeout(function(){fillMini(t);},200); o.disconnect(); } },{threshold:.3}); o.observe(t); } else fillMini(t); });
+
+  /* 11 services wheel */
+  var BP={"K": ["Directory listings", "Press releases", "Video", "SEO", "Website care", "Reputation", "Google profile", "Photo codifying", "Independent articles", "Best-of guides", "AI monitoring"], "L": [["Hand submissions to the directories AI reads", "Data networks that feed hundreds of sites", "Duplicate and wrong listings cleaned up"], ["Press releases built from your story", "Sent out every quarter, picked up by news sites"], ["Your reels posted as full YouTube videos", "Descriptions and answers AI can read"], ["A map of every search your patients make", "Code that tells AI your services and hours", "Articles, trusted links and service pages"], ["A site that loads fast on phones", "Updates, security, backups and uptime every month"], ["Every review answered in your voice", "A QR code for reviews after every visit", "Unhappy patients reach you first"], ["Profile optimized from your verified details", "Weekly posts and review replies"], ["Every photo renamed to say who, what and where", "Your details written into each file and geotag", "Alt text on every image"], ["A feature article on an independent editorial site", "Vetted links to your own pages"], ["Placement in independent best-of guides", "Kept current as guides update"], ["Monthly report with screenshot proof of every AI answer", "Wrong facts found and fixed"]], "D": ["One profile means every directory says the same thing.", "Most SEO agencies don't do PR at all.", "AI uses YouTube as a source.", "Same SEO basics as an agency, fed by one verified Blueprint.", "Fixed once, then watched every month.", "Protects the asset that already works.", "Kept current every week, not set up once.", "Almost no agency does this.", "Real editorial sites, not paid \"news\" placements.", "AI often quotes these guides directly.", "You see exactly what each AI says, every month."], "Y": ["suite 364 everywhere. Change your Google profile once, and all 40 follow.", "from the ICU to Miami Lakes: your story, sent to the press each quarter.", "the reels you already post, turned into full YouTube videos with real descriptions.", "pages for Sculptra, Radiesse, RF microneedling and, in 2027, functional medicine.", "your rebuilt site, fast and bilingual. Free if you start by Dec 10.", "a QR code at checkout. Happy patients post a photo review. Unhappy ones reach you first.", "weekly posts from your Instagram, so Google sees you're active.", "your studio and treatment photos labeled so AI knows what and where.", "a feature on your hospital-to-studio story, on an independent site.", "\"best Sculptra in Miami Lakes\" and \"best med spa in Miami Lakes\" guides.", "screenshots each month of what ChatGPT says when Miami Lakes asks."]};
+  var bpSel=0, nds=d.querySelectorAll('.bp .nd'), sps=d.querySelectorAll('.bp .sp'), bpAuto=!hasC(d.body,'reduce');
+  function esc2(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function bp(i){
+    bpSel=(i+11)%11;
+    $('bpK').innerHTML='Service '+(bpSel<9?'0':'')+(bpSel+1)+' of 11';
+    $('bpT').innerHTML=esc2(BP.K[bpSel]);
+    var h=''; for(var k=0;k<BP.L[bpSel].length;k++) h+='<li>'+esc2(BP.L[bpSel][k])+'</li>';
+    $('bpL').innerHTML=h;
+    $('bpD').innerHTML='<b>Why it\'s different:</b> '+esc2(BP.D[bpSel]);
+    $('bpY').innerHTML='<b>For you:</b> '+esc2(BP.Y[bpSel]);
+    $('bpN').innerHTML=(bpSel+1)+' / 11';
+    for(var n=0;n<nds.length;n++){ var on=+nds[n].getAttribute('data-i')===bpSel; if(nds[n].tagName.toLowerCase()==='button') nds[n].className=on?'nd on':'nd'; else nds[n].setAttribute('class',on?'nd on':'nd'); }
+    for(var q=0;q<sps.length;q++){ var on2=+sps[q].getAttribute('data-i')===bpSel; sps[q].setAttribute('stroke',on2?'#1F4FE0':'rgba(11,26,46,.10)'); sps[q].setAttribute('stroke-width',on2?'3':'1.5'); sps[q].setAttribute('stroke-dasharray',on2?'2 6':''); }
+  }
+  for(var n2=0;n2<nds.length;n2++){
+    nds[n2].onclick=function(){ bp(+this.getAttribute('data-i')); bpAuto=false; };
+    nds[n2].onkeydown=function(e){ if(e.keyCode===13||e.keyCode===32){ if(e.preventDefault) e.preventDefault(); bp(+this.getAttribute('data-i')); bpAuto=false; } };
+  }
+  $('bpPrev').onclick=function(){ bp(bpSel-1); bpAuto=false; }; $('bpNext').onclick=function(){ bp(bpSel+1); bpAuto=false; };
+  bp(0);
+  setInterval(function(){ if(bpAuto && d.visibilityState!=='hidden'){ var r=$('blueprint').getBoundingClientRect(); if(r.top<w.innerHeight && r.bottom>0) bp(bpSel+1); } },4500);
+
+  /* Payment links + copy code */
+  each(d.querySelectorAll('.paylink'),function(a){ a.onclick=function(){ track('pay'); }; });
+  each(d.querySelectorAll('.copyc'),function(b){ b.onclick=function(){
+    var done=function(){ b.innerHTML='Copied'; setTimeout(function(){ b.innerHTML='Copy code'; },2000); };
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText('LAIR500OFF').then(done,function(){ b.innerHTML='LAIR500OFF'; }); return; } }catch(e){}
+    b.innerHTML='LAIR500OFF'; }; });
+
+  /* Scroll progress */
+  var prog=$('prog'), ticking=false;
+  function onScroll(){ ticking=false; var y=w.pageYOffset||d.documentElement.scrollTop, h=d.documentElement.scrollHeight-w.innerHeight; if(prog) prog.style.width=(h>0?Math.min(100,y/h*100):0)+'%'; }
+  w.addEventListener('scroll',function(){ if(!ticking){ ticking=true; (w.requestAnimationFrame||function(f){setTimeout(f,16);})(onScroll); } },false);
+  onScroll();
+
+  /* Sticky bar after the hero */
+  var st=$('sticky'), hero=d.querySelector('.hero');
+  w.addEventListener('scroll',function(){ if(!st||!hero) return; var b=hero.getBoundingClientRect().bottom; if(b<0) addC(st,'on'); else rmC(st,'on'); },false);
+
+  /* Motion roles: slide, zoom, stagger */
+  function tag(sel,c){ each(d.querySelectorAll(sel),function(el){ addC(el,c); if(!hasC(el,'rv')) addC(el,'rv'); }); }
+  tag('.story .ph','from-l'); tag('.two .t','from-l'); tag('.two .v','from-r'); tag('.pcard','from-l'); tag('.pside > *','from-r'); tag('.site','zoom'); tag('.spot','zoom'); tag('.dose','zoom');
+  each(d.querySelectorAll('.quotes .q'),function(q){ addC(q,'from-r'); });
+  each(d.querySelectorAll('.quotes,.tiles,.stats,.split,.team,.steps'),function(g){ var k=0; each(g.children,function(c){ if(hasC(c,'rv')){ c.style.webkitTransitionDelay=c.style.transitionDelay=(k*110)+'ms'; k++; } }); });
+  each(d.querySelectorAll('.grow'),function(g){ each(g.querySelectorAll('rect'),function(r,k){ r.style.webkitTransitionDelay=r.style.transitionDelay=(k*70)+'ms'; }); });
+  if('IntersectionObserver' in w){ var io3=new IntersectionObserver(function(en){ each(en,function(e){ if(e.isIntersecting){ addC(e.target,'in'); io3.unobserve(e.target);} }); },{rootMargin:'0px 0px -8% 0px'});
+    each(d.querySelectorAll('.rv:not(.in)'),function(el){ io3.observe(el); }); } else { each(d.querySelectorAll('.rv'),function(el){ addC(el,'in'); }); }
+
+  /* Count-up numbers */
+  function countUp(el){ if(el.getAttribute('data-done')||still) return; el.setAttribute('data-done','1');
+    var node=el.firstChild; if(!node||node.nodeType!==3) return; var txt=node.nodeValue, m=txt.match(/([\d,]+(?:\.\d+)?)/); if(!m) return;
+    var raw=m[1], to=parseFloat(raw.replace(/,/g,'')), dec=(raw.split('.')[1]||'').length, comma=raw.indexOf(',')>-1, pre=txt.slice(0,m.index), post=txt.slice(m.index+raw.length), t0=null, dur=1500;
+    function fmt(v){ var s2=v.toFixed(dec); if(comma) s2=s2.replace(/\B(?=(\d{3})+(?!\d))/g,','); return pre+s2+post; }
+    var raf=w.requestAnimationFrame||function(f){setTimeout(function(){f(+new Date());},16);};
+    function step(ts){ if(!t0) t0=ts; var k=Math.min(1,(ts-t0)/dur); k=1-Math.pow(1-k,3); node.nodeValue=fmt(to*k); if(k<1) raf(step); else node.nodeValue=txt; }
+    node.nodeValue=fmt(0); raf(step); }
+  var nums=d.querySelectorAll('.tile .n,.stat .n,.eq b,.both .bn');
+  if('IntersectionObserver' in w){ var io4=new IntersectionObserver(function(en){ each(en,function(e){ if(e.isIntersecting){ countUp(e.target); io4.unobserve(e.target);} }); },{threshold:.6}); each(nums,function(n){ io4.observe(n); }); }
+
+  /* Timeline line fills as you scroll; phone loader */
+  var steps=$('steps'), fl=$('fillline'), lb=$('loadbar');
+  function tl(){ if(!steps||!fl) return; var r=steps.getBoundingClientRect(), h=r.height-16, p=(w.innerHeight*0.6-r.top)/h; p=Math.max(0,Math.min(1,p)); fl.style.height=(p*h)+'px'; }
+  w.addEventListener('scroll',tl,false); tl();
+  if(lb && 'IntersectionObserver' in w){ var io8=new IntersectionObserver(function(en){ if(en[0].isIntersecting){ io8.disconnect(); setTimeout(function(){ lb.setAttribute('width','150'); },300); } },{threshold:.5}); io8.observe(lb); } else if(lb){ lb.setAttribute('width','150'); }
+
+  /* Hero art parallax (desktop) */
+  var art2=$('heroArt');
+  w.addEventListener('scroll',function(){ if(!art2||still||w.innerWidth<900) return; var y=w.pageYOffset||d.documentElement.scrollTop; if(y<900){ var t='translate3d(0,'+(y*0.1).toFixed(1)+'px,0)'; art2.style.webkitTransform=t; art2.style.transform=t; } },false);
+
+
+  /* Homepage clip: laptop + phone, a choreographed tour of the new homepage */
+  (function(){
+    var clip=$('clip'), lap=$('lap'), pho=$('pho'); if(!clip||!lap) return;
+    var reduce=hasC(d.body,'reduce');
+    var lapVp=lap.querySelector('.vp'), lapSw=lapVp.querySelector('.site-w');
+    var phVp=pho.querySelector('.vp');
+    var sw2=lapSw.cloneNode(true); addC(sw2,'m'); phVp.appendChild(sw2);
+    var cur2=lapVp.querySelector('.cur').cloneNode(true); phVp.appendChild(cur2);
+    function mk(dev,vp,sw,W){ return {dev:dev,vp:vp,sw:sw,W:W,hp:sw.querySelector('.hp'),nav:sw.querySelector('.hp-nav'),img:sw.querySelector('.hp-himg img'),cur:vp.querySelector('.cur'),bar:dev.querySelector('.bar'),y:0,sc:1,stops:{},rs:[],max:0}; }
+    var D=[mk(lap,lapVp,lapSw,1100), mk(pho,phVp,sw2,390)];
+    function topIn(el,root){ var t=0; while(el&&el!==root){ t+=el.offsetTop; el=el.offsetParent; } return t; }
+    var solo=false;
+    function fit(){
+      solo=clip.parentNode.clientWidth<700; if(solo) addC(clip,'solo'); else rmC(clip,'solo');
+      each(D,function(o){
+        o.sc=o.vp.clientWidth/o.W||1; var t='scale('+o.sc+')'; o.sw.style.webkitTransform=t; o.sw.style.transform=t;
+        o.vh=o.vp.clientHeight/o.sc; o.max=Math.max(0,o.hp.offsetHeight-o.vh);
+        var navH=o.nav.offsetHeight; o.stops={top:0};
+        each(o.hp.querySelectorAll('[data-stop]'),function(s){ var n=s.getAttribute('data-stop'); o.stops[n]=Math.min(o.max,topIn(s,o.hp)-navH+(n==='fm'?30:-6)); });
+        o.stops.foot=o.max;
+        o.rs=[]; each(o.hp.querySelectorAll('.hp-r,.hp-mask,.hp-al'),function(el){ o.rs.push([el,topIn(el,o.hp)]); });
+        render(o); });
+    }
+    function render(o){
+      var t='translate3d(0,'+(-o.y).toFixed(1)+'px,0)'; o.hp.style.webkitTransform=t; o.hp.style.transform=t;
+      if(o.y>40) addC(o.nav,'solid'); else rmC(o.nav,'solid');
+      if(o.img){ var p='translate3d(0,'+(o.y*0.22).toFixed(1)+'px,0)'; o.img.style.webkitTransform=p; o.img.style.transform=p; }
+      var lim=o.y+o.vh*0.86; for(var i=0;i<o.rs.length;i++){ if(o.rs[i][1]<lim && o.live) addC(o.rs[i][0],'on'); }
+    }
+    function act(){ return solo?[D[1]]:D; }
+    function prim(){ return solo?D[1]:D[0]; }
+    var raf=w.requestAnimationFrame||function(f){return setTimeout(f,16);};
+    function ease(k){ return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; }
+    function go(name,dur,done){ var L=act(), from=[], t0=+new Date(); each(L,function(o,i){ from[i]=o.y; });
+      (function f(){ var k=Math.min(1,(+new Date()-t0)/dur), e=ease(k); each(L,function(o,i){ o.y=from[i]+((o.stops[name]||0)-from[i])*e; render(o); }); if(k<1) raf(f); else if(done) done(); })(); }
+    function el(o,sel){ return o.sw.querySelector(sel); }
+    function point(sel,cb){ var o=prim(), e=el(o,sel); if(!e) return; var r=e.getBoundingClientRect(), v=o.vp.getBoundingClientRect();
+      o.cur.style.left=(r.left-v.left+r.width*0.55)+'px'; o.cur.style.top=(r.top-v.top+r.height*0.55)+'px'; if(cb) setTimeout(cb,1050); }
+    function tap(){ var o=prim(); rmC(o.cur,'clk'); void o.cur.offsetWidth; addC(o.cur,'clk'); addC(o.cur,'touch'); setTimeout(function(){ rmC(o.cur,'touch'); },500); }
+    function hov(sel,on){ each(act(),function(o){ var e=el(o,sel); if(e){ if(on) addC(e,'hov'); else rmC(e,'hov'); } }); }
+    function cls(sel,c,on){ each(act(),function(o){ var e=el(o,sel); if(e){ if(on) addC(e,c); else rmC(e,c); } }); }
+    function call(n,on){ var c=clip.querySelector('.call.c'+n); if(c){ if(on) addC(c,'on'); else rmC(c,'on'); } }
+    function cursorAway(){ var o=prim(); o.cur.style.left='70%'; o.cur.style.top='112%'; }
+    var Q=[], timer=null;
+    function seq(list){ Q=list.slice(); next(); }
+    function next(){ var s=Q.shift(); if(!s) return; timer=setTimeout(function(){ s[1](); next(); },s[0]); }
+    function reset(){ each(D,function(o){ o.live=false; o.y=0; each(o.rs,function(r){ rmC(r[0],'on'); }); render(o); });
+      each(['.hp-btn[data-t=cta]','.hp-card[data-t=card]','[data-t=slot]'],function(s){ cls(s,'hov',false); }); cls('[data-t=slot]','sel',false); cls('.hp-toast','show',false); cursorAway(); }
+    function load(cb){ each(act(),function(o){ var ld=o.bar.querySelector('.ld'), sp=o.bar.querySelector('.spd'); addC(o.sw,'fade'); rmC(sp,'on'); ld.style.webkitTransition=ld.style.transition='none'; ld.style.width='0'; ld.style.opacity='1';
+        setTimeout(function(){ ld.style.webkitTransition=ld.style.transition='width 1.5s cubic-bezier(.4,0,.2,1)'; ld.style.width='100%'; },60);
+        setTimeout(function(){ rmC(o.sw,'fade'); addC(sp,'on'); ld.style.opacity='0'; o.live=true; render(o); },1500); });
+      setTimeout(cb,1500); }
+    function loop(){
+      reset(); call(1,true);
+      load(function(){ seq([
+        [1800,function(){ point('.hp-btn[data-t=cta]'); }],
+        [1100,function(){ hov('.hp-btn[data-t=cta]',true); }],
+        [1500,function(){ hov('.hp-btn[data-t=cta]',false); cursorAway(); call(1,false); go('meet',1900); }],
+        [800,function(){ call(2,true); }],
+        [3200,function(){ call(2,false); go('treat',1800); }],
+        [2100,function(){ point('.hp-card[data-t=card]'); }],
+        [1000,function(){ hov('.hp-card[data-t=card]',true); }],
+        [1900,function(){ hov('.hp-card[data-t=card]',false); cursorAway(); go('book',1900); }],
+        [800,function(){ call(3,true); }],
+        [1500,function(){ point('[data-t=slot]'); }],
+        [1050,function(){ hov('[data-t=slot]',true); }],
+        [450,function(){ tap(); cls('[data-t=slot]','sel',true); }],
+        [550,function(){ cls('.hp-toast','show',true); }],
+        [2600,function(){ call(3,false); cursorAway(); go('fm',1800); }],
+        [3300,function(){ go('foot',1600); }],
+        [700,function(){ call(4,true); }],
+        [3000,function(){ call(4,false); each(act(),function(o){ addC(o.sw,'fade'); }); }],
+        [900,function(){ loop(); }]
+      ]); });
+    }
+    fit(); w.addEventListener('resize',function(){ fit(); },false); w.addEventListener('load',fit,false);
+    if(reduce){ addC(clip,'in'); each(D,function(o){ o.live=true; render(o); each(o.rs,function(r){ addC(r[0],'on'); }); }); return; }
+    var started=false;
+    if('IntersectionObserver' in w){ new IntersectionObserver(function(en){ if(en[0].isIntersecting && !started){ started=true; addC(clip,'in'); setTimeout(function(){ fit(); loop(); },900); } },{threshold:.25}).observe(clip); }
+    else { addC(clip,'in'); each(D,function(o){ o.live=true; each(o.rs,function(r){ addC(r[0],'on'); }); }); }
+  })();
+
+  /* Worth calculator */
+  var R=0.023, PLAN=4500, s=$('w-slider'), aesT=7245, fmT=10465;
+  function both(){ var b=$('both-total'); if(b && b.getAttribute('data-done')!=='1'||!b) {} if(b){ b.setAttribute('data-done','1'); b.innerHTML=money(aesT+fmT); } }
+  function money(n){ var x=Math.round(n).toString(); return '$'+x.replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+  function setPrice(p){
+    var t=0; $('w-price').innerHTML=money(p);
+    each(d.querySelectorAll('.w-tbl tr[data-v]'),function(r){ var c=(+r.getAttribute('data-v'))*R; t+=c*p; r.querySelector('.w-p').innerHTML=money(p); r.querySelector('.w-r').innerHTML=money(c*p); });
+    $('w-total').innerHTML=money(t); $('w-wait').innerHTML=money(t); aesT=t; both();
+    $('w-cover').innerHTML=Math.max(1,Math.ceil(PLAN/p));
+    each(d.querySelectorAll('#worth .presets button'),function(x){ if(+x.getAttribute('data-p')===+p) addC(x,'on'); else rmC(x,'on'); });
+  }
+  if(s){ var onS=function(){ setPrice(+s.value); }; s.oninput=onS; s.onchange=onS;
+    each(d.querySelectorAll('#worth .presets button'),function(b){ b.onclick=function(){ s.value=b.getAttribute('data-p'); setPrice(+b.getAttribute('data-p')); }; });
+    setPrice(500); }
+  var fs=$('fm-slider');
+  function setFm(p){ var t=0; $('fm-price').innerHTML=money(p);
+    each(d.querySelectorAll('.fm-tbl tr[data-v]'),function(r){ var c=(+r.getAttribute('data-v'))*R; t+=c*p; r.querySelector('.w-p').innerHTML=money(p); r.querySelector('.w-r').innerHTML=money(c*p); });
+    $('fm-total').innerHTML=money(t); fmT=t; both();
+    each(d.querySelectorAll('#fm-presets button'),function(x){ if(+x.getAttribute('data-p')===+p) addC(x,'on'); else rmC(x,'on'); }); }
+  if(fs){ var onF=function(){ setFm(+fs.value); }; fs.oninput=onF; fs.onchange=onF;
+    each(d.querySelectorAll('#fm-presets button'),function(b){ b.onclick=function(){ fs.value=b.getAttribute('data-p'); setFm(+b.getAttribute('data-p')); }; });
+    setFm(500); }
+})();
+</script>
+</body>
+</html>
