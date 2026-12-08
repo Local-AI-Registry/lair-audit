@@ -1352,6 +1352,585 @@ details p{margin:0 0 10px}
 .mkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 20px 16px}.mkey span{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;color:var(--ink);font-weight:600}.mkey b{font:700 12px/1 var(--head);color:var(--blue);margin-bottom:4px}.mkey em{font-style:normal;font-weight:400;font-size:12.5px;color:var(--soft)}.mkey .y{background:#FFF3F0;border-color:#F5C7BC}.mkey .y b{color:#C2361A}@media (max-width:600px){.mkey{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lg2{display:flex;gap:16px;flex-wrap:wrap;padding:12px 20px 0;font-size:13px;color:var(--ink)}.lg2 span{display:flex;align-items:center;gap:8px}.lg2 i{width:12px;height:12px;border-radius:50%}
 
+.ani{display:flex;justify-content:center;margin:0 auto 18px}
+.ani svg{width:min(340px,86vw);height:auto;overflow:visible}
+.ani text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+.ani .tb{transform-box:fill-box;transform-origin:center}
+.ani .tbb{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes an-pop{0%,8%{transform:scale(0);opacity:0}16%{transform:scale(1.12);opacity:1}22%,88%{transform:scale(1);opacity:1}96%,100%{transform:scale(.6);opacity:0}}
+@keyframes an-grow{0%,6%{transform:scaleX(0)}30%,90%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+@keyframes an-growy{0%,6%{transform:scaleY(0)}34%,90%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@keyframes an-blink{0%,40%{opacity:0}50%,60%{opacity:1}70%{opacity:.25}80%,100%{opacity:1}}
+@keyframes an-scan{0%{transform:translateX(0)}45%{transform:translateX(196px)}55%{transform:translateX(196px)}100%{transform:translateX(0)}}
+@keyframes an-drop{0%,5%{transform:translateY(-60px);opacity:0}18%{transform:translateY(0);opacity:1}24%{transform:translateY(-8px)}30%,90%{transform:translateY(0);opacity:1}100%{opacity:0}}
+@keyframes an-coin{0%{transform:translate(0,0);opacity:0}10%{opacity:1}70%{transform:translate(150px,-6px);opacity:1}80%,100%{transform:translate(150px,-6px);opacity:0}}
+@keyframes an-tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes an-fall{0%{transform:translateY(-14px);opacity:0}15%{opacity:1}60%{transform:translateY(46px);opacity:1}75%,100%{transform:translateY(52px);opacity:0}}
+@keyframes an-tilt{0%,15%{transform:rotate(-9deg)}45%,85%{transform:rotate(7deg)}100%{transform:rotate(-9deg)}}
+@keyframes an-hop{0%,15%{transform:translate(0,0)}40%{transform:translate(62px,-38px)}55%,85%{transform:translate(124px,8px)}100%{transform:translate(0,0)}}
+@keyframes an-ring{0%{stroke-dashoffset:302}70%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:.2}}
+@keyframes an-spin{to{transform:rotate(360deg)}}
+@keyframes an-pull{0%,15%{transform:translate(0,0)}55%,85%{transform:translate(var(--x),var(--y))}100%{transform:translate(0,0)}}
+@keyframes an-pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.25);opacity:.15}}
+@keyframes an-type{0%,10%{transform:scaleX(0)}45%,90%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+@keyframes an-wrench{0%,20%{transform:rotate(0)}35%{transform:rotate(-35deg)}50%{transform:rotate(0)}65%{transform:rotate(-35deg)}80%,100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.ani *{animation:none!important}}
+
+.rqg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:1080px;margin:40px auto 0}
+@media (max-width:860px){.rqg{grid-template-columns:minmax(0,1fr)}}
+.rq{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);display:flex;flex-direction:column;text-align:left}
+.rq .rqh{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font:700 14px/1 var(--head);color:var(--ink)}
+.rq .rqh em{margin-left:auto;font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);font-style:normal}
+.rq .rqh i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 var(--head);color:#fff;font-style:normal}
+.rq.rqo{background:#fff}.rq.rqo .rqh i{background:#0B1A2E}
+.rq.rqc{background:#FAF9F5}.rq.rqc .rqh i{background:#D97757}
+.rq .rqb{padding:18px 18px 14px;font:15px/1.55 "Hanken Grotesk",system-ui,sans-serif;color:#2A3547;flex:1}
+.rq .rqu{margin:0 0 14px auto;max-width:82%;width:fit-content;background:#F1F2F5;border-radius:18px;padding:9px 15px;color:#0B1A2E;font-size:14.5px}
+.rq.rqc .rqu{margin:0 0 14px;background:#EFECE3}
+.rq.rqc .rqa{font-family:Georgia,"Times New Roman",serif;font-size:15.5px}
+.rq .rqa p{margin:0 0 10px}
+.rq ol{margin:0 0 10px;padding-left:22px}.rq li{margin:0 0 6px}.rq li small{display:block;color:var(--soft);font-size:12.5px;font-family:"Hanken Grotesk",system-ui,sans-serif}
+.rq .rqs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rq .rqs span{font:600 11.5px/1 "Hanken Grotesk",sans-serif;background:#F1F2F5;color:#46526A;border-radius:999px;padding:6px 10px}
+.rq.rqc .rqs span{background:#EFECE3}
+.rq mark{background:#FDECE8;color:#9F2A12;border-radius:4px;padding:1px 3px;box-shadow:inset 0 -2px 0 #F3A18E}
+.rq .rqf{padding:11px 18px;font:700 13px/1.35 var(--head);border-top:1px solid var(--line)}
+.rq .rqf.bad{background:#FDECE8;color:#C2361A}.rq .rqf.mid{background:#FFF6E0;color:#8A5A00}
+.rq .ell{color:var(--soft)}
+
+.zc{max-width:820px;margin:34px auto 0;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px clamp(16px,3vw,28px);text-align:left}
+.zc .zch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.zc .zch button{font:600 13.5px/1 var(--text);border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 14px;cursor:pointer}
+.zc .zch button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.zc .zcl{display:flex;justify-content:space-between;align-items:baseline;font:600 14px/1.3 var(--head);color:var(--ink);margin:16px 0 6px}
+.zc .zcl small{font:500 12.5px var(--text);color:var(--soft)}
+.zc .zcb{height:34px;border-radius:10px;background:#F1F2F5;position:relative;overflow:hidden}
+.zc .zcb i{position:absolute;inset:0 auto 0 0;border-radius:10px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.zc .zcb.g i{background:linear-gradient(90deg,#0B1A2E,#2A3A57)}
+.zc .zcb.a i{background:var(--green,#2F9E6E);width:6px}
+.zc .zcv{font:700 clamp(26px,4vw,38px)/1 var(--head);letter-spacing:-.02em}
+.zc .zcv.g{color:var(--ink)}.zc .zcv.a{color:var(--green,#2F9E6E)}
+.zc .zcr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:end}
+.zc .zcs{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.zc .zcs label{display:flex;justify-content:space-between;font:600 14px var(--text);color:var(--ink)}
+.zc input[type=range]{width:100%;accent-color:#1F4FE0;margin-top:10px}
+.zc .zcn{margin-top:14px;font:14px/1.5 var(--text);color:var(--body,#46526A);background:#EEF8F3;border-radius:12px;padding:12px 14px}
+.zc details{margin-top:14px}.zc summary{cursor:pointer;font:600 13.5px var(--text);color:var(--soft)}
+.lec{--paper:#F4F1EA;--paper2:#ECE6D6;--sand:#E4DCCB;--ink:#0B1A2E;--body:#46526A;--mute:#5a6474;--soft:#8C94A3;--blue:#1F4FE0;--blue2:#163BAF;--blueT:#E7EDFC;--coral:#FF5A3C;--coralT:#FFE9E4;--green:#2F9E6E;--line:rgba(11,26,46,.1);--shadow:0 1px 1px rgba(11,26,46,.04),0 8px 28px rgba(11,26,46,.10);--head:"Bricolage Grotesque",system-ui,sans-serif;--text:"Hanken Grotesk",system-ui,sans-serif;--disp:"Cormorant",Georgia,serif;color-scheme:light}
+.lec *{box-sizing:border-box;min-width:0}
+.lec{-webkit-text-size-adjust:100%}
+.lec{margin:0;background:#fff;color:var(--mute);font:17px/1.5 var(--text);overflow-x:clip}
+.lec h1,.lec h2,.lec h3,.lec p{margin:0}
+.lec h1,.lec h2{font-family:var(--text);font-weight:400;letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.lec h1{font-size:clamp(40px,6vw,64px);line-height:1.08}
+.lec h2{font-size:clamp(32px,4vw,46px);line-height:1.14}
+.lec .g{color:var(--soft)}
+.lec .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.lec .t{text-align:center;max-width:760px;margin:0 auto}
+.lec .sub{font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:var(--mute);max-width:34em;margin:18px auto 0;text-wrap:pretty}
+.lec .eye{display:inline-flex;align-items:center;gap:10px;font:700 12px/1.2 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:18px}
+.lec .eye::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(255,90,60,.16)}
+.lec .sec{padding:clamp(72px,9vw,128px) 0}
+.lec .rule{border-top:1px solid var(--line)}
+.lec .panel{background:var(--paper);border-radius:28px;margin:0 clamp(8px,1.5vw,20px)}
+.lec .fig{max-width:620px;margin:44px auto 0}
+.lec .note{font-size:13px;color:var(--soft);text-align:center;margin-top:14px}
+.lec .bar{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:9px 12px}
+.lec .bar b{font:700 10px/1 var(--head);letter-spacing:.14em;background:var(--blue);border-radius:6px;padding:4px 7px;margin-right:8px;vertical-align:1px}
+.lec .nav{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:14px 20px}
+.lec .logo{display:flex;align-items:center;gap:8px;font:700 17px/1 var(--head);color:var(--ink);letter-spacing:-.01em}
+.lec .logo svg{width:22px;height:22px}
+.lec .pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-size:13.5px;color:var(--ink);background:#fff}
+.lec .pill i{width:20px;height:20px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.lec .pill i svg{width:11px;height:11px}
+.lec .mock{background:#fff;border-radius:20px;box-shadow:var(--shadow);border:1px solid var(--line);overflow:hidden;text-align:left}
+.lec .mhead{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font:600 12.5px/1 var(--text);color:var(--mute)}
+.lec .mhead .dots{display:flex;gap:5px;margin-right:6px}
+.lec .mhead .dots i{width:9px;height:9px;border-radius:50%;background:#E3E6EC}
+.lec .mhead .tag{margin-left:auto;white-space:nowrap;font:700 10.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.lec .mbody{padding:20px}
+.lec .ask{margin-left:auto;max-width:82%;width:max-content;background:var(--blue);color:#fff;border-radius:18px 18px 4px 18px;padding:11px 16px;font-size:15.5px}
+.lec .ans{margin-top:16px;display:flex;gap:12px}
+.lec .ans .sp{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blueT);display:grid;place-items:center}
+.lec .ans p{font-size:15.5px;color:var(--body);line-height:1.55}
+.lec .ans p b{color:var(--ink)}
+.lec .rec{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+.lec .rec .n{font:700 13px/1 var(--head);color:var(--mute);width:16px}
+.lec .rec .who{flex:1;font-size:15px;color:var(--ink);font-weight:600}
+.lec .rec .who small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:2px}
+.lec .chip{display:inline-flex;align-items:center;gap:6px;font:700 11.5px/1 var(--head);padding:7px 10px;border-radius:9px;white-space:nowrap}
+.lec .chip.you{background:var(--blue);color:#fff}
+.lec .chip.src{background:var(--blueT);color:var(--blue)}
+.lec .rec.top{border-color:rgba(31,79,224,.35);background:#FAFBFF}
+.lec .rec.dim{opacity:.55}
+.lec .caret{display:inline-block;width:2px;height:1em;background:#fff;vertical-align:-2px;margin-left:2px;animation:lec-blink 1s step-end infinite}
+@keyframes lec-blink{50%{opacity:0}}
+.lec .chart-row{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 20px;border-top:1px solid var(--line)}
+.lec .chart-row:first-child{border-top:0}
+.lec .chart-row .d{font:700 12px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.lec .chart-row .w{font-size:15px;color:var(--ink);line-height:1.4}
+.lec .chart-row .w small{display:block;color:var(--mute);font-size:13.5px}
+.lec .st{font:700 11px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;padding:6px 9px;border-radius:8px;white-space:nowrap}
+.lec .st.ok{background:#E6F4EE;color:var(--green)}
+.lec .st.mid{background:#F1F2F5;color:var(--mute)}
+.lec .st.bad{background:var(--coralT);color:#C2361A}
+.lec .chart-row.fix{background:#FFF8F6}
+.lec .quote{font:italic 500 clamp(30px,4vw,40px)/1.15 var(--disp);color:var(--ink);text-align:center;margin:40px auto 0;max-width:16em;text-wrap:balance}
+.lec .quote span{color:var(--blue)}
+.lec .line{display:flex;justify-content:space-between;gap:14px;padding:12px 20px;border-top:1px dashed var(--sand);font-size:15px;color:var(--ink)}
+.lec .line:first-child{border-top:0}
+.lec .line span:first-child{flex:1}
+.lec .line span:last-child{flex:none;color:var(--soft);white-space:nowrap;font-size:14px}
+.lec .total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px;background:var(--paper);font-size:15px;color:var(--ink)}
+.lec .total b{font:700 26px/1 var(--head);letter-spacing:-.01em}
+.lec .qbox{margin:22px auto 0;max-width:620px;display:flex;gap:14px;align-items:center;background:var(--ink);color:#fff;border-radius:18px;padding:18px 20px;text-align:left;font-size:17px;line-height:1.45}
+.lec .qbox .q{flex:none;width:40px;height:40px;border-radius:50%;background:var(--coral);display:grid;place-items:center;font:700 20px/1 var(--head)}
+.lec .src-map{position:relative;padding:22px 20px 24px}
+.lec .src-map svg{display:block;width:100%;height:auto}
+.lec .srcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.lec .s{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;font-size:13.5px;color:var(--mute);background:#fff}
+.lec .s b{display:block;font:700 14px/1.2 var(--head);color:var(--ink);margin-bottom:3px}
+.lec .s.on{border-color:rgba(31,79,224,.4);background:#FAFBFF}
+.lec .skip{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px dashed var(--sand);border-radius:14px;padding:12px 14px;font-size:14px;color:var(--mute)}
+.lec .skip b{color:var(--ink);font-weight:600}
+.lec .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;max-width:620px;margin:36px auto 0;border-top:1px solid var(--line)}
+.lec .stats div{padding:20px 10px 0;text-align:center}
+.lec .stats b{display:block;font:700 clamp(34px,5vw,46px)/1 var(--head);color:var(--ink);letter-spacing:-.02em}
+.lec .stats b.c{color:var(--coral)}
+.lec .stats span{display:block;font-size:14px;margin-top:8px;line-height:1.4}
+.lec .months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;padding:22px 20px 8px}
+.lec .m{height:46px;border-radius:9px;background:var(--blueT);position:relative}
+.lec .m.lock{background:#F1F2F5}
+.lec .m.flag{background:var(--coralT)}
+.lec .mlab{display:flex;justify-content:space-between;padding:4px 20px 0;font:700 11px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.lec .legend{display:flex;flex-wrap:wrap;gap:10px 18px;padding:16px 20px 20px;font-size:13.5px}
+.lec .legend span{display:inline-flex;align-items:center;gap:7px}
+.lec .legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.lec .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:44px}
+.lec .case{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.lec .case h3{font:700 17px/1.25 var(--head);color:var(--ink)}
+.lec .case .where{font-size:13.5px;margin-top:3px}
+.lec .num{display:flex;align-items:baseline;gap:8px;margin-top:18px;white-space:nowrap}
+.lec .num s{text-decoration:none;font:600 18px/1 var(--head);color:var(--soft)}
+.lec .num i{font-style:normal;color:var(--soft)}
+.lec .num b{font:700 38px/1 var(--head);color:var(--ink);letter-spacing:-.02em}
+.lec .num em{font-style:normal;font:700 12px/1 var(--head);color:#C2361A;background:var(--coralT);border-radius:7px;padding:5px 7px;margin-left:auto}
+.lec .cap{font-size:12.5px;color:var(--soft);margin-top:6px}
+.lec .spark{height:78px;margin:16px 0 14px;position:relative}
+.lec .spark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lec .badge{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+.lec .badge i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--blueT);display:grid;place-items:center}
+.lec .win{margin:44px auto 0;max-width:820px;border-radius:24px;background:linear-gradient(135deg,#EEF2FE,#E2E9FC);padding:clamp(22px,4vw,36px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;text-align:left}
+.lec .win .num s{font-size:22px}
+.lec .win .num b{font-size:clamp(56px,8vw,76px)}
+.lec .win p{color:var(--ink);font-size:16px;margin-top:12px;line-height:1.5}
+.lec .bars{display:flex;align-items:flex-end;gap:12px;height:190px}
+.lec .bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px}
+.lec .bars i{display:block;width:100%;border-radius:10px 10px 4px 4px;background:var(--blue);transform-origin:bottom}
+.lec .bars b{font:700 18px/1 var(--head);color:var(--ink)}
+.lec .bars span{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.lec .card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 24px;max-width:680px;margin:44px auto 0;text-align:left;box-shadow:var(--shadow)}
+.lec .card li{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line);list-style:none}
+.lec .card li:first-child{border-top:0}
+.lec .card ul{margin:0;padding:0}
+.lec .card .ck{flex:none;width:24px;height:24px;border-radius:50%;background:var(--blueT);display:grid;place-items:center;margin-top:1px}
+.lec .card b{display:block;color:var(--ink);font-weight:600;font-size:16.5px}
+.lec .card span{font-size:15px}
+.lec .close{background:var(--ink);color:#C9D2E3;text-align:center;padding:clamp(88px,11vw,150px) 0}
+.lec .close h2{color:#fff}
+.lec .close h2 .g{color:rgba(255,255,255,.55)}
+.lec .close .sub{color:#AEB8CB}
+.lec .guar{max-width:620px;margin:36px auto 0;border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px 24px;text-align:left;display:flex;gap:16px;align-items:flex-start}
+.lec .guar .seal{flex:none;width:44px;height:44px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.lec .guar p{color:#fff;font-size:17px;line-height:1.5}
+.lec .guar small{display:block;color:#AEB8CB;font-size:14px;margin-top:6px}
+.lec .who2{display:flex;justify-content:center;flex-wrap:wrap;gap:14px 34px;margin-top:40px;text-align:left}
+.lec .who2 div{display:flex;gap:12px;align-items:center}
+.lec .av{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font:700 14px/1 var(--head);display:grid;place-items:center}
+.lec .who2 b{color:#fff;display:block;font-size:15px;font-weight:600}
+.lec .who2 span{font-size:13.5px}
+.lec details{max-width:620px;margin:44px auto 0;text-align:left;font-size:13.5px;color:#8E9AB0;border-top:1px solid rgba(255,255,255,.12);padding-top:8px}
+.lec summary{cursor:pointer;color:#C9D2E3;font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}
+.lec summary::-webkit-details-marker{display:none}
+.lec summary::after{content:"+";margin-left:auto;font-size:18px}
+.lec details[open] summary::after{content:"\2013"}
+.lec details p{margin:0 0 10px}
+.lec :focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.js .lec .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .lec .rv.in{opacity:1;transform:none}
+.js .lec .seq>*{opacity:0;transform:translateY(10px)}
+.js .lec .in .seq>*{animation:lec-up .55s cubic-bezier(.2,.7,.2,1) forwards}
+.js .lec .in .seq>*:nth-child(2){animation-delay:.5s}
+.js .lec .in .seq>*:nth-child(3){animation-delay:1s}
+.js .lec .in .seq>*:nth-child(4){animation-delay:1.5s}
+.js .lec .in .seq>*:nth-child(5){animation-delay:2s}
+.js .lec .in .seq>*:nth-child(6){animation-delay:2.5s}
+.js .lec .in .seq>*:nth-child(7){animation-delay:3s}
+@keyframes lec-up{to{opacity:1;transform:none}}
+.js .lec .m{transform:scaleY(.2);opacity:0}
+.js .lec .in .m{animation:lec-mo .4s ease-out forwards}
+@keyframes lec-mo{to{transform:none;opacity:1}}
+.js .lec .bars i{transform:scaleY(0)}
+.js .lec .in .bars i{animation:lec-gy 1s cubic-bezier(.2,.8,.2,1) forwards}
+.js .lec .in .bars div:nth-child(3) i{animation-delay:.25s}
+.js .lec .in .bars div:nth-child(4) i{animation-delay:.5s}
+@keyframes lec-gy{to{transform:none}}
+.lec .flow{stroke-dasharray:4 7;animation:lec-fl 1.1s linear infinite}
+@keyframes lec-fl{to{stroke-dashoffset:-22}}
+.js .lec .ln{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.js .lec .in .ln{transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1);stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.lec *,.lec *::before,.lec *::after{animation:none!important;transition:none!important}
+.js .lec .rv,.js .lec .seq>*,.js .lec .m{opacity:1;transform:none}
+.js .lec .bars i{transform:none}
+.js .lec .ln{stroke-dasharray:none;stroke-dashoffset:0}}
+@media (max-width:860px){.lec .cases{grid-template-columns:minmax(0,1fr);max-width:520px;margin-left:auto;margin-right:auto}
+.lec .win{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.lec .panel{border-radius:20px;margin:0 8px}
+.lec .s{padding:10px 6px;font-size:12px}
+.lec .s b{font-size:12.5px}
+.lec .s svg{width:44px;height:34px}
+.lec .chart-row{grid-template-columns:minmax(0,1fr) auto;padding:14px 16px}
+.lec .chart-row .d{grid-column:1/-1;margin-bottom:-6px}
+.lec .months{gap:3px;padding:18px 14px 6px}
+.lec .m{height:36px;border-radius:6px}
+.lec .mlab,.lec .legend{padding-left:14px;padding-right:14px}
+.lec .bar{font-size:12px}
+.lec .total{flex-direction:column;align-items:flex-start;gap:8px}
+.lec .mhead{font-size:12px}
+.lec .mhead .dots{display:none}
+.lec .who2{flex-direction:column;align-items:flex-start;max-width:300px;margin-left:auto;margin-right:auto}}
+.lec .ill{max-width:620px;margin:40px auto 0}
+.lec .ill>svg{display:block;width:100%;height:auto;overflow:visible}
+.lec .it{font:italic 500 21px/1 var(--disp);fill:#46526A}
+.lec .quote{font:italic 500 clamp(28px,3.6vw,38px)/1.2 var(--disp);color:var(--ink);text-align:center;margin:36px auto 0;max-width:18em;text-wrap:balance}
+.lec .quote span{color:var(--blue)}
+@property --a{syntax:'<angle>';inherits:true;initial-value:7deg}
+.lec .beam{--a:7deg;transform:rotate(var(--a));transform-origin:280px 100px;transform-box:view-box}
+.lec .pan{transform-box:view-box;transform:rotate(calc(var(--a)*-1))}
+.lec .pl{transform-origin:150px 100px}
+.lec .pr{transform-origin:410px 100px}
+.js .lec .in .beam{animation:lec-tip 2.6s cubic-bezier(.45,0,.2,1) .9s both}
+@keyframes lec-tip{0%{--a:-9deg}55%{--a:9deg}75%{--a:6deg}100%{--a:7deg}}
+.js .lec .pile>g{opacity:0;transform:translateY(-30px)}
+.js .lec .in .pile>g{animation:lec-drop .5s cubic-bezier(.3,1.3,.5,1) forwards}
+.js .lec .in .pile>g:nth-child(2){animation-delay:.12s}
+.js .lec .in .pile>g:nth-child(3){animation-delay:.24s}
+.js .lec .in .pile>g:nth-child(4){animation-delay:.36s}
+.js .lec .in .pile>g:nth-child(5){animation-delay:.48s}
+.js .lec .gem{opacity:0;transform:translateY(-30px)}
+.js .lec .in .gem{animation:lec-drop .6s cubic-bezier(.3,1.3,.5,1) .8s forwards}
+@keyframes lec-drop{to{opacity:1;transform:none}}
+.js .lec .dw{stroke-dasharray:1;stroke-dashoffset:1}
+.js .lec .in .dw{animation:lec-draw 1.8s cubic-bezier(.4,0,.2,1) forwards}
+.js .lec .in .sig{animation-delay:.4s}
+@keyframes lec-draw{to{stroke-dashoffset:0}}
+.lec .trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:860px;margin:44px auto 0}
+.lec .trip figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px 14px 20px;text-align:center}
+.lec .trip figure:last-child{border-color:rgba(255,90,60,.35)}
+.lec .trip svg{display:block;width:100%;max-width:190px;height:auto;margin:0 auto;overflow:visible}
+.lec .trip figcaption{font-size:14.5px;line-height:1.45;margin-top:10px;color:var(--mute)}
+.lec .trip b{display:block;font:700 12px/1.2 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+.js .lec .trip figure{opacity:0;transform:translateY(14px)}
+.js .lec .trip.in figure{animation:lec-up .7s cubic-bezier(.2,.7,.2,1) forwards}
+.js .lec .trip.in figure:nth-child(2){animation-delay:.9s}
+.js .lec .trip.in figure:nth-child(3){animation-delay:1.8s}
+.lec .swing{transform-origin:150px 36px;transform-box:view-box;animation:lec-sw 3.2s ease-in-out infinite}
+@keyframes lec-sw{50%{transform:rotate(5deg)}}
+.lec .ring{transform-origin:154px 142px;transform-box:view-box;animation:lec-rg 2.4s ease-in-out infinite}
+@keyframes lec-rg{50%{transform:scale(1.08);opacity:.6}}
+.lec .s svg{display:block;width:64px;height:48px;margin:0 auto 8px}
+.lec .skip{display:flex;align-items:center;gap:14px;margin-top:12px;border:1px dashed var(--sand);border-radius:14px;padding:12px 16px;font-size:14px;color:var(--mute);text-align:left;opacity:.85}
+.lec .skip .mi svg{display:block;width:54px;height:40px}
+.lec .skip b{color:var(--mute);font-weight:600}
+.js .lec .tl{opacity:0}
+.js .lec .in .tl{animation:lec-up .35s ease-out forwards}
+.js .lec .lk{opacity:0;transform:translateY(-10px)}
+.js .lec .in .lk{animation:lec-up .5s cubic-bezier(.3,1.3,.5,1) 2.9s forwards}
+.lec .closeart{display:block;width:120px;height:auto;margin:0 auto 26px;overflow:visible}
+@media (max-width:640px){.lec .trip{grid-template-columns:minmax(0,1fr);max-width:420px}
+.lec .trip figure{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center;text-align:left;padding:14px}
+.lec .trip figcaption{margin-top:0}
+.lec .it{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.js .lec .dw{stroke-dashoffset:0}
+.js .lec .pile>g,.js .lec .gem,.js .lec .trip figure,.js .lec .tl,.js .lec .lk{opacity:1;transform:none}}
+.lec .then{max-width:820px;margin:24px auto 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px clamp(18px,3vw,30px);box-shadow:var(--shadow);text-align:left}
+.lec .then h3{font:700 19px/1.25 var(--head);color:var(--ink)}
+.lec .cap2{font-size:13.5px;color:var(--mute);margin-top:4px}
+.lec .then ul{list-style:none;margin:14px 0 0;padding:0}
+.lec .then li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line);font-size:16px;color:var(--ink)}
+.lec .tn{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.lec .tn s{text-decoration:none;font:600 15px/1 var(--head);color:var(--soft);min-width:22px;text-align:right}
+.lec .tn i{font-style:normal;color:var(--soft)}
+.lec .tn b{font:700 15px/1 var(--head);color:#fff;background:var(--blue);border-radius:8px;padding:7px 10px;min-width:42px;text-align:center}
+.lec .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:960px;margin:40px auto 0}
+.lec .tile{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:var(--shadow)}
+.lec .tile b{display:block;font:700 clamp(38px,4.5vw,48px)/1 var(--head);color:var(--ink);letter-spacing:-.02em}
+.lec .tile span{display:block;font-size:15.5px;line-height:1.5;margin-top:10px;color:var(--mute)}
+@media (max-width:760px){.lec .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lec .tile{padding:18px}}
+@media (max-width:420px){.lec .then li{font-size:15px}
+.lec .tile span{font-size:14px}}
+.lec .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:860px;margin:44px auto 0;text-align:left}
+.lec .opt{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.lec .opt.pick{border-color:rgba(31,79,224,.45)}
+.lec .opt h3{font:700 17px/1.25 var(--head);color:var(--ink)}
+.lec .opt .k{font:700 11px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.lec .opt p{font-size:15.5px;line-height:1.5;margin-top:12px}
+.lec .opt .net{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--ink)}
+.lec .opt .net b{font:700 15px/1 var(--head);color:#fff;background:var(--blue);border-radius:8px;padding:7px 10px;white-space:nowrap}
+.lec .ps{margin-top:12px;background:var(--paper);border-radius:12px;padding:12px 14px;font-size:14.5px;color:var(--ink)}
+.lec .ctl{padding:6px 20px 4px}
+.lec .ctl label{display:block;padding:14px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+.lec .ctl label:first-child{border-top:0}
+.lec .ctl label b{float:right;font:700 15px/1.4 var(--head);color:var(--blue)}
+.lec .ctl label small{display:block;font-size:13px;color:var(--soft)}
+.lec .ctl input[type=range]{width:100%;margin:10px 0 2px;accent-color:#1F4FE0;height:28px}
+.lec .tog{display:flex;background:var(--paper);border-radius:999px;padding:4px;margin:4px 20px 16px}
+.lec .tog button{flex:1;border:0;background:transparent;border-radius:999px;min-height:44px;padding:8px 10px;font:600 14.5px/1.2 var(--text);color:var(--mute);cursor:pointer}
+.lec .tog button.on{background:var(--blue);color:#fff}
+.lec .vsrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;max-width:820px;margin:44px auto 0;text-align:left}
+.lec .vsbox{border-radius:20px;padding:22px}
+.lec .vsbox.them{border:1px dashed var(--sand);background:#fff}
+.lec .vsbox.us{background:#fff;border:1px solid rgba(31,79,224,.4);box-shadow:var(--shadow)}
+.lec .vsbox h3{font:700 17px/1.25 var(--head);color:var(--ink)}
+.lec .vsbox .who{font-size:13.5px;margin-top:3px}
+.lec .vsbox ul{list-style:none;margin:14px 0 0;padding:0}
+.lec .vsbox li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);font-size:15.5px;color:var(--ink)}
+.lec .vsbox .mk{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;margin-top:1px}
+.lec .vsbox.them .mk{background:#F1F2F5}
+.lec .vsbox.us .mk{background:var(--blueT)}
+.lec .btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;font:600 16px/1 var(--text);border-radius:999px;padding:15px 24px;min-height:48px}
+.lec .btn.gh{background:transparent;border:1px solid rgba(255,255,255,.3)}
+.lec .price{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 12px;margin-top:30px;white-space:nowrap}
+.lec .price s{font:600 24px/1 var(--head);color:rgba(255,255,255,.45)}
+.lec .price b{font:700 clamp(44px,9vw,80px)/1 var(--head);color:#fff;letter-spacing:-.02em}
+.lec .price span{font-size:16px;color:#AEB8CB}
+.lec .code{display:inline-flex;align-items:center;gap:12px;margin:24px auto 0;border:1px dashed rgba(255,255,255,.35);border-radius:14px;padding:10px 10px 10px 16px;color:#C9D2E3;font-size:14px}
+.lec .code b{font:700 17px/1 Menlo,Consolas,monospace;letter-spacing:.06em;color:#fff}
+.lec .code button{background:#fff;color:var(--ink);border:0;border-radius:999px;min-height:40px;padding:0 14px;font:600 14px/1 var(--text);cursor:pointer}
+.lec .ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.lec .shot{position:relative;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.lec .shot img{display:block;width:100%;height:auto}
+.lec .shot .hl{position:absolute;left:24.5%;top:9.5%;width:28.5%;height:9.5%;border:3px solid #FF5A3C;border-radius:10px;box-shadow:0 0 0 4px rgba(255,90,60,.25);animation:lec-hlp 1.8s ease-in-out infinite}
+@keyframes lec-hlp{50%{box-shadow:0 0 0 9px rgba(255,90,60,.12)}}
+.lec .split{display:flex;height:44px;border-radius:12px;overflow:hidden;margin:14px 20px 6px}
+.lec .split i{display:flex;align-items:center;justify-content:center;font:700 13px/1 var(--head);color:#fff;font-style:normal;white-space:nowrap}
+.lec .splitlab{display:flex;flex-wrap:wrap;gap:8px 18px;padding:6px 20px 18px;font-size:13.5px}
+.lec .splitlab span{display:inline-flex;align-items:center;gap:7px}
+.lec .splitlab i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.lec .chart-row .d.n{font-size:20px;letter-spacing:-.01em;text-transform:none;color:var(--ink)}
+.lec .chart-row .d.n small{display:block;font:500 11px/1.2 var(--text);color:var(--soft);letter-spacing:0}
+.lec table.cmp{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);text-align:left}
+.lec table.cmp th{font:700 13px/1.25 var(--head);color:var(--ink);padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:bottom}
+.lec table.cmp th small{display:block;font:400 11.5px/1.3 var(--text);color:var(--soft);margin-top:3px}
+.lec table.cmp th.us{background:var(--blue);color:#fff}
+.lec table.cmp td{padding:12px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+.lec table.cmp tbody tr:first-child td{border-top:0}
+.lec table.cmp .c{text-align:center;width:24%}
+.lec table.cmp td.us{background:#FAFBFF}
+.lec table.cmp .y{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue)}
+.lec table.cmp .y.g2{background:#8C94A3}
+.lec table.cmp .x{color:#C4CAD4;font-weight:700;font-size:18px}
+@media (max-width:560px){.lec table.cmp td,.lec table.cmp th{padding:11px 8px}
+.lec table.cmp td{font-size:14px}}
+.lec .pipe{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:40px;text-align:left}
+.lec .pipe .pstep{grid-column:span 2}
+.lec .pipe .pstep:nth-child(n+4){grid-column:span 3}
+.lec .pstep{background:var(--paper);border-radius:16px;padding:22px 20px;display:flex;flex-direction:column}
+.lec .pstep .n{font:800 13px/1 var(--head);color:var(--blue);letter-spacing:.1em;margin-bottom:14px;display:block}
+.lec .pstep h3{font:700 16.5px/1.25 var(--head);color:var(--ink);margin-bottom:8px}
+.lec .pstep p{font-size:14px;flex:1}
+.lec .pstep code{display:block;margin-top:14px;font:500 12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--ink);white-space:normal;overflow-wrap:anywhere}
+.lec .algo{background:var(--ink);color:#E6E9DD;border-radius:16px;padding:24px 24px 20px;font:500 12.5px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:pre;margin:0;text-align:left}
+.lec .algo .kw{color:#8FB0FF;font-weight:700}
+.lec .algo .cm{color:#8792A6}
+.lec .algo .blur{filter:blur(5px);user-select:none;-webkit-user-select:none;color:#FFB4A4}
+.lec .algo .redact{display:block;margin-top:14px;padding-top:12px;border-top:1px solid #24344D;font:700 11px/1 var(--head);letter-spacing:.14em;text-transform:uppercase;color:#FF9C88;white-space:normal}
+.lec .switch{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px;gap:4px;flex-wrap:wrap}
+.lec .switch button{font:700 14px/1 var(--head);border:0;background:transparent;color:var(--ink);padding:12px 18px;border-radius:99px;cursor:pointer}
+.lec .switch button[aria-selected=true]{background:var(--blue);color:#fff}
+.lec .viz{margin-top:48px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:26px;text-align:left}
+.lec .vizhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.lec .vizhead h3{font:700 19px/1.25 var(--head);color:var(--ink)}
+.lec .stage{position:relative;height:460px;margin-top:20px;border-radius:14px;background:radial-gradient(ellipse at 60% 40%,#FFFFFF 0%,#EEF2FE 60%,#E2E9FC 100%);overflow:hidden;touch-action:pan-y}
+.lec .stage canvas{width:100%;height:100%;display:block;cursor:grab}
+.lec .tag3{position:absolute;left:0;top:0;pointer-events:none;font:700 12px/1.2 var(--head);padding:6px 9px;border-radius:8px;white-space:nowrap;margin:-34px 0 0 -10px}
+.lec .tag3.q{background:var(--blue);color:#fff}
+.lec .tag3.f{background:#FF5A3C;color:#fff;margin:10px 0 0 -10px}
+.lec .hint{position:absolute;right:14px;bottom:12px;font-size:12.5px;color:var(--mute)}
+.lec .stage.nogl canvas,.lec .stage.nogl .tag3{display:none}
+.lec .legend3{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font-size:14px;color:#2A3547}
+.lec .legend3 i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.lec .legend3 i.ring{background:rgba(31,79,224,.12);box-shadow:inset 0 0 0 1.5px #1F4FE0}
+.lec .vizcap{margin-top:14px;font-size:15.5px;color:var(--ink);max-width:70ch}
+.lec .ours{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:40px;margin-top:64px;align-items:start;text-align:left}
+.lec .plain{margin-top:36px;background:var(--blueT);border-radius:14px;padding:18px 22px;font-size:16.5px;color:var(--ink);text-align:left}
+.lec .plain b.hl{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--blue)}
+.lec .tiles.moat{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1000px){.lec .pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lec .pipe .pstep,.lec .pipe .pstep:nth-child(n+4){grid-column:span 1}
+.lec .pipe .pstep:last-child{grid-column:1/-1}}
+@media (max-width:860px){.lec .ours{grid-template-columns:minmax(0,1fr)}
+.lec .stage{height:380px}
+.lec .tiles.moat{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.lec .pipe{grid-template-columns:minmax(0,1fr)}
+.lec .pipe .pstep:last-child{grid-column:auto}
+.lec .algo{font-size:10.5px;padding:16px}
+.lec .viz{padding:16px}
+.lec .switch button{font-size:13px;padding:11px 13px}}
+.lec label.chart-row.pick{cursor:pointer}
+.lec label.chart-row.pick input{width:24px;height:24px;accent-color:#1F4FE0;margin:0}
+.lec table.cmp5{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);text-align:left;table-layout:fixed}
+.lec table.cmp5 th{padding:14px 4px 12px;border-bottom:1px solid var(--line);vertical-align:bottom;font:700 12px/1.2 var(--head);color:var(--ink)}
+.lec table.cmp5 th.lab{width:34%;padding-left:14px;text-align:left}
+.lec table.cmp5 th img,.lec table.cmp5 th svg{display:block;width:28px;height:28px;margin:0 auto 6px;border-radius:6px;object-fit:contain}
+.lec table.cmp5 th .nm{display:block;text-align:center}
+.lec table.cmp5 th.us{background:var(--blue);color:#fff}
+.lec table.cmp5 td{padding:12px 4px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+.lec table.cmp5 td:first-child{padding-left:14px}
+.lec table.cmp5 tbody tr:first-child td{border-top:0}
+.lec table.cmp5 .c{text-align:center}
+.lec table.cmp5 td.us{background:#FAFBFF}
+.lec table.cmp5 .y{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue)}
+.lec table.cmp5 .y.g2{background:#8C94A3}
+.lec table.cmp5 .x{color:#C4CAD4;font-weight:700;font-size:18px}
+.lec table.cmp5 tr.last td{background:var(--ink);color:#fff;border-top:0;padding-top:16px;padding-bottom:16px}
+.lec table.cmp5 .never{font:700 12px/1 var(--head);color:#FF9C88;letter-spacing:.02em}
+.lec table.cmp5 td.us .gtd{display:inline-block;font:700 12px/1 var(--head);background:#fff;color:var(--blue);border-radius:8px;padding:6px 8px}
+.lec table.cmp5 tr.last td.us{background:var(--blue)}
+@media (max-width:600px){.lec table.cmp5 th .nm{display:none}
+.lec table.cmp5 th.us .nm{display:block;font-size:10px}
+.lec table.cmp5 th.lab{width:30%}
+.lec table.cmp5 td{font-size:13px}
+.lec table.cmp5 th img,.lec table.cmp5 th svg{width:22px;height:22px}
+.lec table.cmp5 .y{width:20px;height:20px}
+.lec table.cmp5 .never{font-size:10px}}
+.lec .moatbig{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center;max-width:980px;margin:48px auto 0;background:linear-gradient(135deg,#EEF2FE,#E2E9FC);border-radius:28px;padding:clamp(24px,4vw,44px);text-align:left}
+.lec .moatbig.rev{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);background:var(--paper)}
+.lec .moatbig .seal{width:100%;max-width:300px;display:block;margin:0 auto}
+.lec .moatbig .stack{width:100%;max-width:460px;display:block;margin:0 auto;overflow:visible}
+.lec .mh{font:400 clamp(30px,4vw,42px)/1.12 var(--text);letter-spacing:-.02em;color:var(--ink);margin:4px 0 16px}
+.lec .gl{list-style:none;margin:0;padding:0}
+.lec .gl li{padding:12px 0 12px 34px;border-top:1px solid rgba(11,26,46,.1);position:relative;font-size:17px;color:#2A3547}
+.lec .gl li:before{content:"";position:absolute;left:0;top:15px;width:22px;height:22px;border-radius:50%;background:#1F4FE0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.2 2.2 4.8-4.9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.lec .gl b{color:var(--ink)}
+.lec .spin{transform-origin:150px 150px;animation:lec-spin 30s linear infinite}
+@keyframes lec-spin{to{transform:rotate(360deg)}}
+.lec .loops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:900px;margin:44px auto 0}
+.lec .loops figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px 18px;box-shadow:var(--shadow);text-align:center}
+.lec .loops figure:first-child{border-color:rgba(255,90,60,.4)}
+.lec .loops svg{display:block;width:100%;max-width:360px;margin:0 auto;overflow:visible}
+.lec .loops figcaption{font-size:15.5px;margin-top:12px;color:var(--mute)}
+.lec .loops figcaption b{display:block;font:700 13px/1.2 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+.lec .orbit{transform-origin:200px 200px;animation:lec-spin 8s linear infinite}
+.lec .ringp{transform-origin:200px 200px;animation:lec-rp 2.2s ease-in-out infinite}
+@keyframes lec-rp{50%{transform:scale(1.06)}}
+@media (max-width:860px){.lec .moatbig,.lec .moatbig.rev{grid-template-columns:minmax(0,1fr);gap:24px}
+.lec .moatbig.rev>div:first-child{order:2}
+.lec .loops{grid-template-columns:minmax(0,1fr);max-width:440px}}
+@media (prefers-reduced-motion:reduce){.lec .spin,.lec .orbit,.lec .ringp{animation:none}}
+.lec .site{padding:16px;background:#FBFAF6}
+.lec .snav{display:flex;align-items:center;gap:12px;font-size:12.5px;color:var(--mute);padding-bottom:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.lec .snav b{display:flex;align-items:center;gap:6px;font:700 14px/1 var(--head);color:var(--ink);margin-right:auto}
+.lec .snav em{font-style:normal;background:var(--blue);color:#fff;border-radius:999px;padding:7px 12px;font-weight:600}
+.lec .shero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px;align-items:center;padding:18px 0}
+.lec .shero small{display:block;font:700 11px/1 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+.lec .shero strong{display:block;font:500 clamp(18px,3vw,24px)/1.15 var(--text);color:var(--ink);letter-spacing:-.01em}
+.lec .shero em{display:inline-block;font-style:normal;margin-top:12px;background:#FF5A3C;color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600}
+.lec .simg{height:120px;border-radius:14px;background:radial-gradient(circle at 50% 50%,#fff 0 14%,#1F4FE0 15% 26%,#8FA9F0 27% 40%,#DCE5FC 41%)}
+.lec .scards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lec .scards div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 8px;font-size:12px;font-weight:600;color:var(--ink);text-align:center}
+.lec .scards i{display:block;height:28px;border-radius:6px;background:var(--blueT);margin-bottom:6px}
+@media (max-width:480px){.lec .scards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lec .simg{height:90px}}
+.js .lec .in .bars div:nth-child(4) i{animation-delay:.75s}
+@media (max-width:420px){.lec .bars{gap:8px}
+.lec .bars span{font-size:11px}}
+.lec .haywire svg{display:block;width:100%;max-width:340px;margin:14px auto 4px}
+.lec .orbit2{transform-origin:180px 122px;animation:lec-spin2 6s linear infinite}
+@keyframes lec-spin2{to{transform:rotate(360deg)}}
+.lec .glitch{animation:lec-jit 1.6s steps(1) infinite}
+@keyframes lec-jit{0%,100%{transform:none;opacity:1}20%{transform:translate(3px,-1px);opacity:.6}24%{transform:translate(-3px,1px);opacity:1}60%{transform:translate(2px,2px);opacity:.75}64%{transform:none}}
+@media (max-width:860px){.lec .moatbig .seal{max-width:200px}
+.lec .moatbig .stack{max-width:340px}}
+@media (max-width:480px){.lec .shero{grid-template-columns:minmax(0,1fr)}
+.lec .simg{display:none}
+.lec .snav span{display:none}
+.lec .moatbig{padding:22px 20px;margin-top:32px}
+.lec .mh{font-size:28px}}
+.lec .timer{max-width:520px;margin:32px auto 0;border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:20px 16px}
+.lec .timer .tl{display:block;font:700 12px/1.2 var(--head);letter-spacing:.14em;text-transform:uppercase;color:#FF8A70}
+.lec .timer .tl2{display:block;margin-top:12px;font-size:14px;color:#AEB8CB}
+.lec .tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.lec .tb div{background:rgba(255,255,255,.07);border-radius:14px;padding:14px 4px}
+.lec .tb b{display:block;font:700 clamp(30px,8vw,44px)/1 var(--head);color:#fff;font-variant-numeric:tabular-nums}
+.lec .tb small{display:block;margin-top:6px;font-size:12px;color:#AEB8CB;text-transform:uppercase;letter-spacing:.1em}
+.lec .sync{transform-origin:300px 360px;animation:lec-spin2 3s linear infinite}
+.lec .moatbig .bp b,.lec .bpcard p b{color:var(--ink)}
+.lec .moatbig .bp{width:100%;max-width:520px;display:block;margin:0 auto;overflow:visible}
+.lec .bpcard{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+@media (max-width:860px){.lec .moatbig .bp{max-width:none;margin:0 -8px;width:calc(100% + 16px)}}
+.lec .globe2{max-width:980px;margin:40px auto 0;background:#fff;border:1px solid var(--line);border-radius:24px;padding:12px;box-shadow:var(--shadow)}
+.lec .globe2 svg{display:block;width:100%;height:auto}
+.lec .gstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:980px;margin:26px auto 0;text-align:center}
+.lec .gstats .num{font:700 clamp(30px,5vw,40px)/1 var(--head);display:block;color:var(--blue)}
+.lec .gstats p{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.lec #team .subh{max-width:980px;margin:56px auto 0;font:700 13px/1.2 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-align:left}
+.lec .crew2,.lec .advs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:980px;margin:18px auto 0;text-align:left}
+.lec .mem2,.lec .advc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;gap:16px;align-items:flex-start}
+.lec .advc{background:var(--blueT);border-color:#CFDAF8}
+.lec .mem2 h3,.lec .advc h3{font:600 18px/1.25 var(--text);color:var(--ink);margin:0 0 3px}
+.lec .av2{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px var(--paper)}
+.lec .role2{display:block;margin:0;font:700 11.5px/1.35 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.lec .advc .role2{margin-bottom:4px}
+.lec .loc2{margin:3px 0 0;font-size:13px;color:var(--mute);font-weight:600}
+.lec .does2{margin:8px 0 0;font-size:15px;color:#2A3547;line-height:1.55}
+.lec .mlogos{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px}
+.lec .mlogos img{height:16px;width:auto;max-width:96px;object-fit:contain;opacity:.85}
+.lec .mlogos img.aa{height:26px;max-width:70px}
+.lec .globe2 .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.4s ease}
+.lec .globe2.in .draw{stroke-dashoffset:0}
+.lec .globe2 .pop,.lec .globe2 .fade{opacity:0;transition:opacity .6s ease}
+.lec .globe2.in .pop,.lec .globe2.in .fade{opacity:1}
+.lec .globe2 .pulse{transform-box:fill-box;transform-origin:center;animation:lec-gpulse 2.4s ease-out infinite}
+@keyframes lec-gpulse{0%{transform:scale(.4);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+@media (max-width:760px){.lec .gstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lec .crew2,.lec .advs{grid-template-columns:minmax(0,1fr)}
+.lec .mem2,.lec .advc{padding:16px;gap:14px}
+.lec .av2{width:60px;height:60px}}
+@media (max-width:760px){.lec .tiles.three{grid-template-columns:minmax(0,1fr);max-width:420px}}
+@media (max-width:700px){.lec .opts,.lec .vsrow{grid-template-columns:minmax(0,1fr);max-width:520px}}
+.lec .sample{display:inline-flex;align-items:center;gap:8px;font:700 11.5px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;background:#FFF6E0;color:#8A5A00;border-radius:999px;padding:8px 12px}
+.lec .sample.mine{background:#EEF8F3;color:#1F7A53}
+.lec .ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:26px 0 14px}
+.lec .ctl button{font:600 13.5px/1 var(--text);border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 14px;cursor:pointer}
+.lec .ctl button:hover{border-color:var(--blue)}
+.lec table.on{width:100%;border-collapse:collapse;font:15px/1.3 var(--text)}
+.lec table.on th{font:700 11px/1.2 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);text-align:right;padding:12px 10px;border-bottom:1px solid var(--line)}
+.lec table.on th:first-child{text-align:left}
+.lec table.on td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+.lec table.on td:first-child{text-align:left}
+.lec table.on tr.ai td{background:#F3F6FE}
+.lec table.on input{width:100%;max-width:130px;font:600 15px/1.2 var(--text);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;text-align:right;background:#fff}
+.lec table.on td:first-child input{max-width:none;text-align:left}
+.lec table.on input:focus{outline:none;border-color:var(--blue)}
+.lec .is-sample table.on input{color:#8C94A3;font-style:italic}
+.lec .onw{overflow-x:auto}
+.lec .onw table{min-width:560px}
+@media (max-width:640px){.lec .onw table{min-width:0}.lec table.on thead{display:none}.lec table.on,.lec table.on tbody{display:block}
+.lec table.on tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px;padding:12px;border-bottom:1px solid var(--line)}
+.lec table.on td,.lec table.on tr.ai td{border:0;padding:0;text-align:left;background:none}.lec table.on tr.ai{background:#F3F6FE}.lec table.on td:first-child{grid-column:1/-1}
+.lec table.on td[data-l]:before{content:attr(data-l);display:block;font:700 10px/1.2 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+.lec table.on input{max-width:none}}
+.lec .prow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px;padding:16px 18px;border-bottom:1px solid var(--line)}
+@media (max-width:640px){.lec .prow{grid-template-columns:minmax(0,1fr)}}
+.lec .prow label{display:block;font:600 13.5px var(--text);color:var(--ink);margin-bottom:6px}
+.lec .prow select,.lec .prow input[type=number]{width:100%;font:600 15px var(--text);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px;background:#fff}
+.lec .prow input[type=range]{width:100%;accent-color:#1F4FE0}
+.lec .prow small{display:block;color:var(--soft);font-size:12.5px;margin-top:5px}
+.lec .bars>div{cursor:default}
+.lec .bars i{transition:height .5s cubic-bezier(.2,.8,.2,1)}
+
 /* added for NJ Cardiovascular Institute */
 .slb{padding:10px 12px 8px}
 .sl{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:12px;color:var(--ink)}
@@ -1516,7 +2095,7 @@ window.LAIR_PROPOSAL = {
       </div>
       <div class="dc rv">
         <div class="dck">2 &middot; The AI answer <em class="">ChatGPT: not you</em></div>
-        <div class="dcv"><div class="minichat"><div class="q">Best cardiologist in Lakewood,&nbsp;NJ?</div><div class="a">&ldquo;Start with <b>Premier Choice Cardiology</b>, then <b>Dr. Avinash Gupta</b>&hellip;&rdquo;</div><span class="x">&#10005; Dr. Patel not mentioned</span></div></div>
+        <div class="dcv"><div class="minichat"><div class="q">Best cardiologist in Lakewood,&nbsp;NJ?</div><div class="a">&ldquo;&hellip;my first recommendation in Lakewood, NJ, is <b>Dr. Tanveer Ahmad, MD, FACC, at Premier Choice Cardiology</b>.&rdquo;</div><span class="x">&#10005; Dr. Patel not mentioned</span></div></div>
         <b class="big">0 of 4</b>
         <p><strong>towns where ChatGPT names&nbsp;you.</strong> It named 17 other doctors and practices&nbsp;instead.</p>
       </div>
@@ -1532,9 +2111,35 @@ window.LAIR_PROPOSAL = {
 </section>
 <main>
 <!-- RACE -->
+<section data-section="real-answers" class="sec" id="real">
+  <div class="wrap">
+    <div class="t rv">
+      <div class="ani rv" role="img" aria-label="Animation: a patient asks AI for the best cardiologist; four other doctors appear, Dr. Patel is not named"><svg viewBox="0 0 330 120">
+<rect x="6" y="6" width="318" height="108" rx="16" fill="#F4F1EA"/>
+<g class="tb" style="animation:an-pop 7s 0.00s infinite both ease-in-out;"><rect x="16" y="18" width="150" height="26" rx="13" fill="#1F4FE0"/><text x="91" y="35" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Best cardiologist near me?</text></g>
+<g style="animation:an-type 7s 0.70s infinite both ease-in-out;transform-origin:150px 0"><rect x="150" y="24" width="150" height="7" rx="3.5" fill="#D8DCE4"/><rect x="150" y="36" width="110" height="7" rx="3.5" fill="#D8DCE4"/></g>
+<g class="tb" style="animation:an-pop 7s 1.60s infinite both ease-in-out;"><rect x="150" y="58" width="80" height="18" rx="9" fill="#fff" stroke="#D8DCE4"/><text x="190" y="71" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B1A2E">Dr. Ahmad</text></g><g class="tb" style="animation:an-pop 7s 1.95s infinite both ease-in-out;"><rect x="236" y="58" width="80" height="18" rx="9" fill="#fff" stroke="#D8DCE4"/><text x="276" y="71" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B1A2E">Dr. Gupta</text></g><g class="tb" style="animation:an-pop 7s 2.30s infinite both ease-in-out;"><rect x="150" y="82" width="80" height="18" rx="9" fill="#fff" stroke="#D8DCE4"/><text x="190" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B1A2E">Dr. Kadosh</text></g><g class="tb" style="animation:an-pop 7s 2.65s infinite both ease-in-out;"><rect x="236" y="82" width="80" height="18" rx="9" fill="#fff" stroke="#D8DCE4"/><text x="276" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B1A2E">Dr. Usman</text></g>
+<g class="tb" style="animation:an-pop 7s 3.20s infinite both ease-in-out;"><rect x="18" y="62" width="112" height="40" rx="12" fill="#fff" stroke="#FF5A3C" stroke-dasharray="4 3"/><text x="74" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#0B1A2E">Dr. Patel?</text><text x="74" y="94" text-anchor="middle" font-size="9.5" font-weight="700" fill="#C2361A">&#10005; not named</text></g>
+</svg></div>
+      <span class="eye">Word for word &middot; Dec 8, 2026</span>
+      <h2><span class="g">We asked ChatGPT and Claude.</span> Here&rsquo;s what patients&nbsp;hear.</h2>
+      <p class="sub">Two questions your patients ask, asked this week with web search on. ChatGPT never names you. Claude names you once, as a cardiology practice with 3.7 stars that might not treat&nbsp;veins.</p>
+    </div>
+    <div class="rqg">
+      <div class="rq rqo rv"><div class="rqh"><i>G</i>ChatGPT<em>Dec 8 &middot; web search on</em></div><div class="rqb"><div class="rqu">Who is the best cardiologist in Lakewood, NJ?</div><div class="rqa"><p>Based on current patient reviews, ratings, experience, and local cardiology listings, my first recommendation in Lakewood, NJ, is Dr. Tanveer Ahmad, MD, FACC, at Premier Choice Cardiology.</p><ol><li><b>Dr. Tanveer Ahmad, MD, FACC</b><small>Premier Choice Cardiology · 1255 NJ-70, Suite 23-S · 4.9 · 17 reviews</small></li><li><b>Dr. Avinash Gupta, MD</b><small>Monmouth Heart and Vascular South · 637 River Ave · 4.6 · 16 reviews</small></li><li><b>Dr. Yisrael Kadosh, MD</b><small>101 Prospect St, Suite 101 · 4.4 · 21 reviews</small></li><li><b>Dr. Mohammed Haris Usman, MD</b><small>Ocean Heart &amp; Vascular · 1255 NJ-70 · 4.6 · 9 reviews</small></li></ol><div class="rqs"><span>doctor.webmd.com</span><span>healthgrades.com</span><span>avocolab.com</span></div></div></div><div class="rqf bad">Dr. Patel: not named. Its #1 practices in your own building, 1255 NJ-70, with 17&nbsp;reviews.</div></div>
+      <div class="rq rqc rv"><div class="rqh"><i>C</i>Claude<em>Dec 8 &middot; web search on</em></div><div class="rqb"><div class="rqu">Who is the best cardiologist in Lakewood, NJ?</div><div class="rqa"><p>There&#x27;s no single &quot;best&quot; cardiologist in Lakewood, since the answer depends on your needs, insurance, and what kind of heart care you require. These are some of the options that came up.</p><ol><li><b>Dr. Mohammed Haris Usman, MD</b><small>Healthgrades 4.7 from 19 ratings, 1255 Highway 70</small></li><li><b>Dr. Tanveer Ahmad, MD, FACC</b><small>Premier Choice Cardiology, offices in Lakewood and Brick</small></li><li><b>Dr. Rajesh Mohan, MD</b><small>WebMD 4.0 from 10 ratings</small></li><li><b>Dr. Arthur Okere</b><small>Brick, 4.9 from 61 ratings</small></li></ol><div class="rqs"><span>healthgrades.com</span><span>doctor.webmd.com</span><span>premierchoicecardiology.com</span><span>health.usnews.com</span></div></div></div><div class="rqf bad">Dr. Patel: not named, in Lakewood or in nearby Brick and Toms&nbsp;River.</div></div>
+      <div class="rq rqo rv"><div class="rqh"><i>G</i>ChatGPT<em>Dec 8 &middot; web search on</em></div><div class="rqb"><div class="rqu">Who is the best vein doctor near Secaucus, NJ?</div><div class="rqa"><p>Based on physician credentials, vein-care specialization, patient reviews, and proximity to Secaucus, NJ, Dr. Andrew Cortes at Hudson Regional Hospital is my first recommendation to investigate.</p><ol><li><b>Dr. Andrew Cortes, MD</b><small>Hudson Regional Hospital · 55 Meadowlands Pkwy, Secaucus · Closest option</small></li><li><b>Dr. Jason Cumbers, MD</b><small>Metro Vein Centers · Hackensack · 5.0 · 111 reviews</small></li><li><b>Vein Institute of NJ</b><small>129 Washington St, Hoboken · 5.0 · 29 reviews</small></li><li><b>Metro Vein Centers</b><small>26 Journal Square Plaza, Jersey City · 4.9 · 314 reviews</small></li></ol><div class="rqs"><span>hudsonregionalhospital.com</span><span>healthgrades.com</span><span>doctor.webmd.com</span></div></div></div><div class="rqf bad">Dr. Patel: not named. Its first pick practices in Secaucus&nbsp;too.</div></div>
+      <div class="rq rqc rv"><div class="rqh"><i>C</i>Claude<em>Dec 8 &middot; web search on</em></div><div class="rqb"><div class="rqu">Who is the best vein doctor near Secaucus, NJ?</div><div class="rqa"><p>There isn&#x27;t one &quot;best&quot; vein doctor I can name with confidence. Most of what I found is clinic marketing, and the review samples are small.</p><ol><li><b>Vein Specialist Centers</b><small>Jersey City, Simon Smith</small></li><li><b>CURA Medical Group</b><small>North Bergen, Amir Issa, MD</small></li><li><b>USA Vein Clinics</b><small>Union City, Gina Louie, MD</small></li></ol><p class="ell">&hellip;</p><p><mark>Yelp lists NJ Cardiovascular Institute at 3.7 stars from 3 reviews and Cross County Cardiology under vein specialists. These are cardiology practices, so confirm they do vein procedures.</mark></p><div class="rqs"><span>veinspecialistcenters.com</span><span>curaveindoctors.com</span><span>yelp.com</span></div></div></div><div class="rqf mid">Named once: 3.7 stars, and &ldquo;confirm they do vein procedures.&rdquo; Google says 4.9 from&nbsp;21.</div></div>
+    </div>
+    <p class="note rv">The exact text of each answer, shortened where you see &hellip; and lists trimmed to the first four picks. Captured December 8, 2026: ChatGPT from chatgpt.com through DataForSEO&rsquo;s ChatGPT scraper (US, no login, web search on); Claude through DataForSEO&rsquo;s LLM responses (Claude Sonnet 5.5, web search on). AI answers change run to run; we run them every week once we start.</p>
+    <p class="quote rv">Real answers. <span>Real&nbsp;patients.</span></p>
+  </div>
+</section>
+
 <section data-section="office-race" class="sec">
   <div class="wrap">
     <div class="t rv">
+      <div class="ani rv" role="img" aria-label="Animation: four office pins drop on the map; only Secaucus is solid, three are question marks"><svg viewBox="0 0 330 110"><path d="M12 80H318" stroke="#D8DCE4" stroke-dasharray="2 5"/><g style="animation:an-drop 6s 0.00s infinite both ease-in-out;"><path transform="translate(48 78)" d="M0 0C-12-13-17-21-17-29a17 17 0 0 1 34 0C17-21 12-13 0 0Z" fill="#2F9E6E" stroke="#2F9E6E" stroke-width="2" /><circle cx="48" cy="49" r="6" fill="#fff"/></g><text x="48" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0B1A2E">Secaucus</text><g style="animation:an-drop 6s 0.35s infinite both ease-in-out;"><path transform="translate(126 78)" d="M0 0C-12-13-17-21-17-29a17 17 0 0 1 34 0C17-21 12-13 0 0Z" fill="#fff" stroke="#FF5A3C" stroke-width="2" stroke-dasharray="4 3"/><text x="126" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#C2361A">?</text></g><text x="126" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0B1A2E">Paramus</text><g style="animation:an-drop 6s 0.70s infinite both ease-in-out;"><path transform="translate(204 78)" d="M0 0C-12-13-17-21-17-29a17 17 0 0 1 34 0C17-21 12-13 0 0Z" fill="#fff" stroke="#FF5A3C" stroke-width="2" stroke-dasharray="4 3"/><text x="204" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#C2361A">?</text></g><text x="204" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0B1A2E">Elizabeth</text><g style="animation:an-drop 6s 1.05s infinite both ease-in-out;"><path transform="translate(282 78)" d="M0 0C-12-13-17-21-17-29a17 17 0 0 1 34 0C17-21 12-13 0 0Z" fill="#fff" stroke="#FF5A3C" stroke-width="2" stroke-dasharray="4 3"/><text x="282" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#C2361A">?</text></g><text x="282" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0B1A2E">Lakewood</text></svg></div>
       <span class="eye">Office by office</span>
       <h2><span class="g">Four towns.</span> Four doctors AI picks&nbsp;instead.</h2>
       <p class="sub">Here's ChatGPT's first pick in each town, next to you. None is out of reach. In Lakewood, its pick has 17 reviews and works out of your&nbsp;plaza.</p>
@@ -1548,29 +2153,34 @@ window.LAIR_PROPOSAL = {
       <p class="note">ChatGPT asked &ldquo;best cardiologist in [town] NJ,&rdquo; Dec 6, 2026. Review counts from Google. Paramus, Elizabeth and Lakewood show zero because there is no Google profile to hold&nbsp;reviews.</p>
     </div>
 
-    <div class="ill rv" style="max-width:760px">
-      <div class="mock chat">
-        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>ChatGPT<span class="tag">Lakewood &middot; Dec 6</span></div>
-        <p class="dq">&ldquo;best cardiologist in Lakewood NJ&rdquo;<small>Two of its four picks share your address, 1255&nbsp;NJ-70</small></p>
-        <ol class="jans"><li style="--d:0.20s"><b>1</b><span>Premier Choice Cardiology<em>1255 NJ-70, Suite 23-S &middot; 17 reviews</em></span></li><li style="--d:0.38s"><b>2</b><span>Dr. Avinash Gupta</span></li><li style="--d:0.56s"><b>3</b><span>Dr. Yisrael Kadosh</span></li><li style="--d:0.74s"><b>4</b><span>Dr. William DiLorenzo<em>1255 NJ-70, Suite 15C</em></span></li></ol>
-        <div class="foot2 bad">NJCVI Lakewood, Suite 12-S: not named, no Google&nbsp;profile.</div>
-      </div>
+    <div class="t rv sub2"><div class="ani rv" role="img" aria-label="Animation: each Google ad click drops a coin into the meter; an AI answer click costs zero"><svg viewBox="0 0 330 120">
+<rect x="6" y="6" width="318" height="50" rx="14" fill="#FFF4F1"/><rect x="6" y="64" width="318" height="50" rx="14" fill="#EEF8F3"/>
+<text x="20" y="25" font-size="10" font-weight="700" fill="#8C94A3" letter-spacing=".08em">GOOGLE AD</text>
+<path d="M30 32l0 16 4.5-4 3 7 3-1.4-3-7 6 0z" fill="#0B1A2E"/><g style="animation:an-coin 3s 0.00s infinite both ease-in-out;"><circle cx="66" cy="34" r="8" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/><text x="66" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#7A4E00">$</text></g><g style="animation:an-coin 3s 0.75s infinite both ease-in-out;"><circle cx="66" cy="34" r="8" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/><text x="66" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#7A4E00">$</text></g><g style="animation:an-coin 3s 1.50s infinite both ease-in-out;"><circle cx="66" cy="34" r="8" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/><text x="66" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#7A4E00">$</text></g><g style="animation:an-coin 3s 2.25s infinite both ease-in-out;"><circle cx="66" cy="34" r="8" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/><text x="66" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#7A4E00">$</text></g>
+<rect x="226" y="20" width="88" height="28" rx="9" fill="#fff" stroke="#F1C3B8"/><text x="270" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#C2361A">$ per click</text>
+<text x="20" y="83" font-size="10" font-weight="700" fill="#8C94A3" letter-spacing=".08em">AI ANSWER</text>
+<path d="M30 90l0 16 4.5-4 3 7 3-1.4-3-7 6 0z" fill="#0B1A2E"/>
+<g class="tb" style="animation:an-pop 3s 0.40s infinite both ease-in-out;"><rect x="226" y="78" width="88" height="28" rx="9" fill="#2F9E6E"/><text x="270" y="97" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">$0</text></g>
+<path d="M60 98H210" stroke="#2F9E6E" stroke-width="2" stroke-dasharray="3 5"/></svg></div><h3 class="h3"><span class="g">Google charges by the click.</span> AI charges&nbsp;$0.</h3><p class="sub" style="margin-top:12px">Every click on a Google ad costs your rivals money. When AI names you, the patient clicks for free. You pay one flat monthly fee for the AI work, never per&nbsp;click.</p></div>
+    <div class="zc rv" id="zc">
+      <div class="zch" role="group" aria-label="Pick a search type"><button type="button" data-c="6.08" aria-pressed="true">Heart searches, average &middot; $6.08</button><button type="button" data-c="93.94" aria-pressed="false">Vein searches, average &middot; $93.94</button><button type="button" data-c="363.28" aria-pressed="false">&ldquo;vein doctor near me,&rdquo; Elizabeth &middot; $363.28</button></div>
+      <div class="zcr"><div><div class="zcl"><span>Google Ads</span><small id="zc-gl">1,000 clicks &times; $6.08</small></div><div class="zcb g"><i id="zc-gb" style="width:100%"></i></div></div><b class="zcv g" id="zc-g">$0</b></div>
+      <div class="zcr"><div><div class="zcl"><span>AI answers</span><small id="zc-al">1,000 clicks &times; $0</small></div><div class="zcb a"><i></i></div></div><b class="zcv a">$0</b></div>
+      <div class="zcs"><label for="zc-n"><span>Clicks</span><b id="zc-nv">1,000</b></label><input id="zc-n" type="range" min="100" max="5000" step="100" value="1000"></div>
+      <p class="zcn"><b>On top of your AI fee: $0.</b> The monthly fee covers the work that gets you named. After that, every patient who clicks your name in ChatGPT, Claude or Gemini costs nothing&nbsp;extra.</p>
+      <details><summary>See the cost per click for each search</summary><div class="mock kw kw1" style="margin-top:12px;box-shadow:none"><div class="kwg"><div><div class="kr kf"><span class="kq">&ldquo;vein doctor near me,&rdquo; Elizabeth</span><i style="--w:100.0%"></i><b>$363.28</b></div><div class="kr kf"><span class="kq">&ldquo;vein doctor near me,&rdquo; Paramus</span><i style="--w:18.8%"></i><b>$68.41</b></div><div class="kr kf"><span class="kq">&ldquo;vein doctor near me,&rdquo; Lakewood</span><i style="--w:9.4%"></i><b>$34.05</b></div><div class="kr kf"><span class="kq">&ldquo;vein clinic near me,&rdquo; Elizabeth</span><i style="--w:9.1%"></i><b>$33.15</b></div><div class="kr kf"><span class="kq">&ldquo;vein doctor paramus&rdquo;</span><i style="--w:8.9%"></i><b>$32.37</b></div><div class="kr kd"><span class="kq">&ldquo;cardiologist near me,&rdquo; Paramus</span><i style="--w:4.3%"></i><b>$15.57</b></div><div class="kr kd"><span class="kq">&ldquo;cardiologist elizabeth nj&rdquo;</span><i style="--w:2.3%"></i><b>$8.35</b></div></div></div></div></details>
     </div>
-
-    <div class="t rv sub2"><h3 class="h3"><span class="g">Rivals pay Google</span> for these&nbsp;patients.</h3><p class="sub" style="margin-top:12px">What one ad click costs near your offices. Vein patients are the most expensive. AI doesn't sell its answers. It names the practice it trusts&nbsp;most.</p></div>
-    <div class="ill rv wide" style="max-width:760px">
-      <div class="mock kw kw1"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Cost of one Google ad click<span class="tag">Real data</span></div>
-        <div class="kwg"><div><p class="ck2">Search &middot; cost per click</p><div class="kr kf"><span class="kq">&ldquo;vein doctor near me,&rdquo; Elizabeth</span><i style="--w:100.0%"></i><b>$363.28</b></div><div class="kr kf"><span class="kq">&ldquo;vein doctor near me,&rdquo; Paramus</span><i style="--w:18.8%"></i><b>$68.41</b></div><div class="kr kf"><span class="kq">&ldquo;vein doctor near me,&rdquo; Lakewood</span><i style="--w:9.4%"></i><b>$34.05</b></div><div class="kr kf"><span class="kq">&ldquo;vein clinic near me,&rdquo; Elizabeth</span><i style="--w:9.1%"></i><b>$33.15</b></div><div class="kr kf"><span class="kq">&ldquo;vein doctor paramus&rdquo;</span><i style="--w:8.9%"></i><b>$32.37</b></div><div class="kr kd"><span class="kq">&ldquo;cardiologist near me,&rdquo; Paramus</span><i style="--w:4.3%"></i><b>$15.57</b></div><div class="kr kd"><span class="kq">&ldquo;cardiologist elizabeth nj&rdquo;</span><i style="--w:2.3%"></i><b>$8.35</b></div></div></div>
-      </div>
-      <p class="note">Google Ads cost per click via DataForSEO, Dec 6, 2026, located to each&nbsp;town.</p>
-    </div>
-    <p class="quote rv">Up to $363 a click. <span>Or be the&nbsp;answer.</span></p>
+    <p class="note rv">Google Ads cost per click via DataForSEO, Dec 6, 2026, located to each town. Averages weighted by monthly searches: heart $6.08, vein $93.94.</p>
+    <p class="quote rv">$0 a click. <span>Be the&nbsp;answer.</span></p>
   </div>
 </section>
 
 <section class="worth" id="worth" data-section="worth">
   <div class="wrap">
-    <h2>What being AI&rsquo;s answer is worth</h2>
+    <div class="rv"><div class="ani" role="img" aria-label="Animation: searches fall into a funnel, 2.3 percent become patients, patients become revenue"><svg viewBox="0 0 330 110"><circle cx="96" cy="10" r="4" fill="#1F4FE0" style="animation:an-fall 2.6s 0.00s infinite both ease-in-out;"/><circle cx="110" cy="10" r="4" fill="#1F4FE0" style="animation:an-fall 2.6s 0.32s infinite both ease-in-out;"/><circle cx="124" cy="10" r="4" fill="#1F4FE0" style="animation:an-fall 2.6s 0.64s infinite both ease-in-out;"/><circle cx="138" cy="10" r="4" fill="#1F4FE0" style="animation:an-fall 2.6s 0.96s infinite both ease-in-out;"/><circle cx="152" cy="10" r="4" fill="#1F4FE0" style="animation:an-fall 2.6s 1.28s infinite both ease-in-out;"/><circle cx="96" cy="10" r="4" fill="#1F4FE0" style="animation:an-fall 2.6s 1.60s infinite both ease-in-out;"/><circle cx="110" cy="10" r="4" fill="#1F4FE0" style="animation:an-fall 2.6s 1.92s infinite both ease-in-out;"/><circle cx="124" cy="10" r="4" fill="#1F4FE0" style="animation:an-fall 2.6s 2.24s infinite both ease-in-out;"/>
+<path d="M80 30H180L148 70V92H112V70Z" fill="#F4F1EA" stroke="#C9CED8" stroke-width="2"/>
+<text x="130" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8C94A3">2.3% book</text>
+<g class="tb" style="animation:an-pop 5s 1.00s infinite both ease-in-out;"><circle cx="208" cy="58" r="6" fill="#0B1A2E"/><path d="M198 80a10 10 0 0 1 20 0z" fill="#0B1A2E"/></g><g class="tb" style="animation:an-pop 5s 1.50s infinite both ease-in-out;"><circle cx="230" cy="58" r="6" fill="#0B1A2E"/><path d="M220 80a10 10 0 0 1 20 0z" fill="#0B1A2E"/></g><g class="tb" style="animation:an-pop 5s 2.00s infinite both ease-in-out;"><circle cx="252" cy="58" r="6" fill="#0B1A2E"/><path d="M242 80a10 10 0 0 1 20 0z" fill="#0B1A2E"/></g><g class="tb" style="animation:an-pop 5s 2.60s infinite both ease-in-out;"><rect x="282" y="86" width="34" height="8" rx="4" fill="#F5B83D" stroke="#C98A12"/></g><g class="tb" style="animation:an-pop 5s 2.95s infinite both ease-in-out;"><rect x="282" y="77" width="34" height="8" rx="4" fill="#F5B83D" stroke="#C98A12"/></g><g class="tb" style="animation:an-pop 5s 3.30s infinite both ease-in-out;"><rect x="282" y="68" width="34" height="8" rx="4" fill="#F5B83D" stroke="#C98A12"/></g><g class="tb" style="animation:an-pop 5s 3.65s infinite both ease-in-out;"><rect x="282" y="59" width="34" height="8" rx="4" fill="#F5B83D" stroke="#C98A12"/></g><text x="230" y="104" text-anchor="middle" font-size="10" fill="#8C94A3">searches &#8594; patients &#8594; revenue</text></svg></div></div><h2>What being AI&rsquo;s answer is worth</h2>
     <p class="sub">Searches &times; average conversion rate &times; average value per patient, for each service line. Move the sliders to your own numbers.</p>
     <div class="w-calc">
       <p class="lab">Added revenue, all lines</p>
@@ -1641,6 +2251,94 @@ window.LAIR_PROPOSAL = {
   </script>
 </section>
 
+<!-- OWN NUMBERS -->
+<div class="lec"><section data-section="own-numbers" class="sec" id="own">
+  <div class="wrap">
+    <div class="t rv">
+      <div class="ani rv" role="img" aria-label="Animation: revenue per lead by source; AI is one of the best sources and gets a zero budget"><svg viewBox="0 0 330 112"><path d="M16 92H314" stroke="#D8DCE4"/><rect class="tbb" x="30" y="22" width="38" height="70" rx="7" fill="#C9D3EE" style="animation:an-growy 6s 0.00s infinite both ease-in-out;"/><text x="49" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#8C94A3">Referral</text><rect class="tbb" x="88" y="38" width="38" height="54" rx="7" fill="#C9D3EE" style="animation:an-growy 6s 0.20s infinite both ease-in-out;"/><text x="107" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#8C94A3">Search</text><rect class="tbb" x="146" y="30" width="38" height="62" rx="7" fill="#1F4FE0" style="animation:an-growy 6s 0.40s infinite both ease-in-out;"/><text x="165" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#0B1A2E">AI</text><rect class="tbb" x="204" y="52" width="38" height="40" rx="7" fill="#C9D3EE" style="animation:an-growy 6s 0.60s infinite both ease-in-out;"/><text x="223" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#8C94A3">Ads</text><rect class="tbb" x="262" y="66" width="38" height="26" rx="7" fill="#C9D3EE" style="animation:an-growy 6s 0.80s infinite both ease-in-out;"/><text x="281" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#8C94A3">Print</text>
+<g class="tb" style="animation:an-pop 6s 1.60s infinite both ease-in-out;"><rect x="140" y="4" width="78" height="22" rx="11" fill="#FF5A3C"/><text x="179" y="19" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">AI budget: $0</text></g></svg></div>
+      <span class="eye">Your own numbers</span>
+      <h2><span class="g" id="on-h">AI is your #3 source.</span> It gets&nbsp;<span id="on-h2">$0</span>.</h2>
+      <p class="sub">Type in your practice&rsquo;s numbers: leads a month from each source, what each lead brings in, and what you spend. Everything below, and the plan after it, updates as you&nbsp;type.</p>
+    </div>
+    <div id="onroot" class="is-sample">
+    <div class="ctl rv"><span class="sample" id="on-badge">Sample numbers, not yours yet</span><button type="button" id="on-clear">Clear all</button><button type="button" id="on-reset">Use sample numbers</button></div>
+    <div class="fig rv" style="max-width:880px"><div class="mock">
+      <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Leads by source, a month<span class="tag">Type over any number</span></div>
+      <div class="onw"><table class="on"><thead><tr><th>Source</th><th>Leads a month</th><th>Revenue per lead</th><th>Spend a month</th></tr></thead><tbody id="on-rows"></tbody></table></div>
+    </div></div>
+    <div class="win rv">
+      <div><div class="num"><b id="on-big">$0</b></div><p id="on-bigp">Revenue from each AI&nbsp;lead.</p></div>
+      <div class="bars" id="on-bars" aria-live="polite"></div>
+    </div>
+    <div class="then rv">
+      <h3>What AI already brings you</h3>
+      <p class="cap2">From the numbers above</p>
+      <ul>
+        <li><span>AI&rsquo;s rank among your&nbsp;sources</span><span class="tn"><b id="on-rank">#3</b></span></li>
+        <li><span>Revenue from AI each&nbsp;month</span><span class="tn"><b id="on-mo">$0</b></span></li>
+        <li><span>Revenue from AI a&nbsp;year</span><span class="tn"><b id="on-yr">$0</b></span></li>
+        <li><span>Your monthly budget for&nbsp;AI</span><span class="tn"><b id="on-bud" style="background:#FF5A3C">$0</b></span></li>
+      </ul>
+    </div>
+    <div class="qbox" style="margin-top:22px"><span class="q">&rarr;</span><span id="on-msg">So the next step is simple. Put money behind the channel that already&nbsp;works.</span></div>
+    <p class="note rv">Revenue per lead: what a new patient from that source brings in over the first year: the visit, testing and any procedure. Nothing typed here leaves this page; it&rsquo;s saved only in this&nbsp;browser.</p>
+    </div>
+  </div>
+</section></div>
+
+<!-- PAYING -->
+<div class="lec"><section data-section="paying-for-it" class="sec panel" id="paying">
+  <div class="wrap">
+    <div class="t rv">
+      <div class="ani rv" role="img" aria-label="Animation: a coin moves from the weakest channel to AI and the scale tips toward AI"><svg viewBox="0 0 330 120">
+<path d="M165 40V104M140 108H190" stroke="#0B1A2E" stroke-width="4" stroke-linecap="round"/>
+<g class="tb" style="transform-origin:165px 40px;animation:an-tilt 6s infinite ease-in-out">
+<path d="M70 40H260" stroke="#0B1A2E" stroke-width="4" stroke-linecap="round"/>
+<path d="M70 40l-22 34h44zM260 40l-22 34h44z" fill="none" stroke="#C9CED8" stroke-width="2"/>
+<path d="M44 74h52a26 8 0 0 1-52 0zM234 74h52a26 8 0 0 1-52 0z" fill="#F4F1EA" stroke="#C9CED8" stroke-width="2"/>
+<text x="70" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#C2361A">laggard</text><text x="260" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#1F4FE0">AI</text>
+</g>
+<g style="animation:an-hop 6s 0.00s infinite both ease-in-out;"><circle cx="70" cy="62" r="9" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/><text x="70" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#7A4E00">$</text></g>
+<circle cx="165" cy="40" r="6" fill="#0B1A2E"/></svg></div>
+      <span class="eye">Paying for it</span>
+      <h2><span class="g">Like a stock portfolio.</span> Cut the&nbsp;laggard.</h2>
+      <p class="sub">Good investors trim what underperforms. Your numbers already say which channel that is: <b id="pf-lagn" style="color:var(--ink)">print and radio</b>. Move part of it to the channel that&nbsp;works.</p>
+    </div>
+    <div class="win rv">
+      <div><div class="num"><b id="pf-big" style="color:#FF5A3C">$0</b></div><p id="pf-bigp">Revenue for every $1 on your weakest&nbsp;channel.</p></div>
+      <div class="bars" id="pf-bars" aria-live="polite"></div>
+    </div>
+    <p class="note rv" id="pf-note">*AI with us: a forecast. Today&rsquo;s AI revenue plus the new AI revenue below, divided by the monthly fee. Channels you spend nothing on have no revenue per&nbsp;dollar.</p>
+    <div class="fig rv" style="max-width:760px">
+      <div class="mock">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Your plan<span class="tag">Type or slide</span></div>
+        <div class="prow">
+          <div><label for="pf-plan">Which option</label><select id="pf-plan"><option value="15300" selected>Option 1 &middot; All four offices &middot; $15,300 a month</option><option value="19300">Option 2 &middot; Four offices + veins &middot; $19,300 a month</option><option value="10000">Option 3 &middot; Secaucus + Paramus &middot; $10,000 a month</option><option value="custom">Custom fee</option></select><input type="number" id="pf-fee" min="0" step="100" style="margin-top:8px;display:none" aria-label="Custom monthly fee"></div>
+          <div><label for="pf-leads">New AI leads a month</label><input type="number" id="pf-leads" min="0" step="1" value="20"><small>Our model: 870 searches a month &times; 2.3% = 20. Revenue per AI lead comes from your numbers&nbsp;above.</small></div>
+          <div><label for="pf-ch">Channel to trim</label><select id="pf-ch"></select></div>
+          <div><label for="pf-cut">How much to trim: <b id="pf-cutv">50%</b></label><input type="range" id="pf-cut" min="0" max="100" step="5" value="50"><small>Why trim and not cut: it may still help patients who already know your&nbsp;name.</small></div>
+        </div>
+      </div>
+      <div class="mock" style="margin-top:18px">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Step 1 &middot; Trim the laggard<span class="tag">Spend</span></div>
+        <div class="line"><span id="pf-chl">Print and radio</span><span style="color:var(--ink);font-weight:600" id="pf-chv">$0 &rarr; $0</span></div>
+        <div class="line"><span>Local AI Registry</span><span style="color:var(--ink);font-weight:600" id="pf-feev">+$0</span></div>
+        <div class="total"><span>Your monthly spend</span><b id="pf-spend">$0</b></div>
+      </div>
+      <div class="mock" style="margin-top:18px">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Step 2 &middot; What comes back<span class="tag">Revenue</span></div>
+        <div class="line"><span>New revenue from AI<br><small style="color:var(--soft)" id="pf-newl">0 leads &times; $0</small></span><span style="color:var(--ink);font-weight:600" id="pf-new">+$0</span></div>
+        <div class="line"><span>Revenue the trimmed spend brought in<br><small style="color:var(--soft)">At that channel&rsquo;s revenue per $1</small></span><span style="color:var(--ink);font-weight:600" id="pf-lost">&minus;$0</span></div>
+        <div class="line"><span>Change in spend</span><span style="color:var(--ink);font-weight:600" id="pf-dsp">$0</span></div>
+        <div class="total"><span>You come out ahead, each month</span><b id="pf-net">$0</b></div>
+      </div>
+      <div class="qbox"><span class="q">+</span><span id="pf-msg">That&rsquo;s $0 a year.</span></div>
+      <p class="note" style="margin-top:14px" id="pf-be">Break-even: about 0 new AI leads a&nbsp;month.</p>
+    </div>
+  </div>
+</section></div>
+
 
 <!-- CHOOSE -->
 <section data-section="choose-option" class="sec" id="choose">
@@ -1672,7 +2370,13 @@ window.LAIR_PROPOSAL = {
 <!-- FIRST 90 DAYS -->
 <section data-section="first-90-days" class="sec cov" id="plan90">
   <div class="wrap">
-    <div class="t rv"><span class="eye">Whichever you pick</span><h2><span class="g">The first</span> 90&nbsp;days.</h2></div>
+    <div class="t rv"><div class="ani rv" role="img" aria-label="Animation: a 90-day ring fills and ends with a check mark"><svg viewBox="0 0 330 116">
+<circle cx="165" cy="58" r="48" fill="none" stroke="#F4F1EA" stroke-width="10"/>
+<circle cx="165" cy="58" r="48" fill="none" stroke="#1F4FE0" stroke-width="10" stroke-linecap="round" stroke-dasharray="302" transform="rotate(-90 165 58)" style="animation:an-ring 6s infinite ease-in-out"/>
+<text x="165" y="64" text-anchor="middle" font-size="26" font-weight="700" fill="#0B1A2E" font-family="Bricolage Grotesque,sans-serif">90</text>
+<text x="165" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="#8C94A3" letter-spacing=".1em">DAYS</text>
+<g class="tb" style="animation:an-pop 6s 3.80s infinite both ease-in-out;"><circle cx="205" cy="20" r="13" fill="#2F9E6E"/><path d="M199 20l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>
+<text x="60" y="62" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8C94A3">Today</text><text x="272" y="62" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2F9E6E">Named</text></svg></div><span class="eye">Whichever you pick</span><h2><span class="g">The first</span> 90&nbsp;days.</h2></div>
     <div class="n90">
       <div class="s rv"><div class="k"><b>30</b><span>Days 1&ndash;30</span></div><h3>Build the picture</h3><ul><li>Weekly AI scan of all four towns on ChatGPT, Gemini, Claude and Perplexity</li><li>Google profiles requested for Paramus, Elizabeth and Lakewood</li><li>Rogue, stale and closed listings reported; ChatGPT&rsquo;s 3.7-star source fixed</li></ul></div>
       <div class="s rv"><div class="k"><b>60</b><span>Days 31&ndash;60</span></div><h3>Put it to work</h3><ul><li>New site live: a page per office, doctor code AI reads, llms.txt</li><li>Dr. Patel&rsquo;s credentials on Healthgrades, WebMD and the guides ChatGPT cites</li><li>First press release and town-by-town vein pages</li></ul></div>
@@ -1705,6 +2409,8 @@ window.LAIR_PROPOSAL = {
         <p>Google map packs, organic results, profiles and reviews: Google data via DataForSEO, December 6, 2026, located to each town. Eight local searches: &ldquo;cardiologist [town] nj&rdquo; and &ldquo;varicose vein treatment [town] nj&rdquo; for the four towns. Listing issues from Yelp, MapQuest and YellowPages as found that&nbsp;day.</p>
         <p>Website: DataForSEO page, Lighthouse (desktop), rank overview and backlink data for njcardiovascular.com. The site ranks for 2,165 searches, mostly national heart-health topics; 275 sites link to it, with a spam score of 25. Desktop performance score 71; mobile not&nbsp;measured.</p>
         <p>Value: DataForSEO Google Ads search volumes (town searches at state level, &ldquo;near me&rdquo; at town level; 10 is Google's floor) &times; 2.3% conversion (Ruler Analytics) &times; $237 for heart searches, the 2026 national average Medicare payment for a new-patient visit, CPT 99205 (American Academy of Ophthalmology, 2026 Medicare Pay Final Rule table), and $1,056 for vein searches, the 2026 Medicare office rate for one vein ablation, CPT 36475 (PayerPrice fee schedule lookup). Self-pay vein treatment runs $3,000 to $5,000 a leg (GoodRx). Break-even: monthly price divided by $1,056. Swap in your own&nbsp;numbers.</p>
+        <p>Word-for-word answers: captured December 8, 2026. ChatGPT through DataForSEO&rsquo;s ChatGPT scraper (chatgpt.com, US, no login, web search on). Claude through DataForSEO&rsquo;s LLM responses (Claude Sonnet 5.5, web search on). Shortened where marked; lists trimmed to the first four&nbsp;picks.</p>
+        <p>Your own numbers and Paying for it: sample numbers until you type in yours. New AI leads: 870 monthly searches &times; 2.3% (Ruler Analytics). Revenue per $1: leads &times; revenue per lead &divide; monthly spend. AI with us: today&rsquo;s AI revenue plus new AI revenue, divided by the monthly&nbsp;fee.</p>
         <p>AI is evolving every day, and Local AI Registry's dedicated local AI research team is always figuring out the best approach.</p>
       </details>
     </div>
@@ -1732,5 +2438,204 @@ const raw=m[0],end=parseFloat(raw.replace(/,/g,'')),dec=(raw.split('.')[1]||'').
 function f(n){let s=n.toFixed(dec);if(comma){const p=s.split('.');p[0]=Number(p[0]).toLocaleString('en-US');s=p.join('.')}return txt.replace(raw,s)}
 (function step(t){const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=f(end*e);if(k<1)requestAnimationFrame(step);else el.textContent=txt})(t0)}),{threshold:.6});
 els.forEach(e=>io.observe(e))}}</script>
+<script>
+(function(){var z=document.getElementById('zc');if(!z)return;var c=+z.querySelector('[aria-pressed=true]').dataset.c,n=1000,f=x=>'$'+Math.round(x).toLocaleString('en-US');
+function up(){var g=n*c;document.getElementById('zc-g').textContent=f(g);document.getElementById('zc-gl').textContent=n.toLocaleString('en-US')+' clicks × $'+c.toFixed(2);
+document.getElementById('zc-al').textContent=n.toLocaleString('en-US')+' clicks × $0';document.getElementById('zc-nv').textContent=n.toLocaleString('en-US');}
+z.querySelectorAll('.zch button').forEach(function(b){b.addEventListener('click',function(){z.querySelectorAll('.zch button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');c=+b.dataset.c;up()})});
+document.getElementById('zc-n').addEventListener('input',function(e){n=+e.target.value;up()});up();})();
+</script>
+<script>
+(function(){
+var root=document.getElementById('onroot');if(!root)return;
+var KEY='lair-njcvi-own-v1',$=function(i){return document.getElementById(i)};
+var SAMPLE=[{n:'Doctor referrals',l:60,r:650,s:0},{n:'Google search',l:25,r:520,s:0},{n:'AI (ChatGPT, Gemini, Claude)',l:4,r:900,s:0,ai:1},{n:'Google Ads',l:30,r:480,s:4000},{n:'Zocdoc and insurance directories',l:15,r:400,s:1200},{n:'Print and radio',l:5,r:450,s:3000}];
+var rows,mine=false;
+function load(){try{var x=JSON.parse(localStorage.getItem(KEY));if(x&&x.rows){rows=x.rows;mine=true;return}}catch(e){}rows=JSON.parse(JSON.stringify(SAMPLE));mine=false}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({rows:rows}))}catch(e){}}
+var f=function(x){return (x<0?'−$':'$')+Math.round(Math.abs(x)).toLocaleString('en-US')};
+var k=function(x){x=Math.abs(x);return x>=1000?'$'+(x/1000).toFixed(1)+'k':'$'+Math.round(x)};
+var d2=function(x){return '$'+(x>=10?x.toFixed(1):x.toFixed(2))};
+function draw(){
+ var tb=$('on-rows');tb.innerHTML='';
+ rows.forEach(function(r,i){var tr=document.createElement('tr');if(r.ai)tr.className='ai';
+  tr.innerHTML='<td><input data-i="'+i+'" data-k="n" value="'+String(r.n).replace(/"/g,'&quot;')+'" aria-label="Source name"'+(r.ai?' readonly':'')+'></td>'+
+   ['l','r','s'].map(function(c){return '<td data-l="'+({l:'Leads',r:'Per lead',s:'Spend'})[c]+'"><input data-i="'+i+'" data-k="'+c+'" inputmode="decimal" value="'+(r[c]===''?'':r[c])+'" aria-label="'+r.n+' '+({l:'leads a month',r:'revenue per lead',s:'spend a month'})[c]+'"></td>'}).join('');
+  tb.appendChild(tr)});
+ tb.querySelectorAll('input').forEach(function(inp){inp.addEventListener('input',function(){var r=rows[+inp.dataset.i],c=inp.dataset.k;r[c]=c==='n'?inp.value:(inp.value===''?'':+inp.value.replace(/[^0-9.]/g,''));mine=true;save();calc()})});
+ calc();
+}
+function bars(el,list,fmt){el.innerHTML='';var mx=Math.max.apply(null,list.map(function(x){return x.v}).concat([1e-9]));
+ list.forEach(function(x){var d=document.createElement('div');d.innerHTML='<b'+(x.c?' style="color:'+x.c+'"':'')+'>'+fmt(x.v)+'</b><i style="height:'+Math.max(4,x.v/mx*100)+'%;background:'+(x.bg||'#C9D3EE')+'"></i><span>'+x.n+'</span>';el.appendChild(d)})}
+function short(n){var m={'Doctor referrals':'Referrals','Google search':'Search','Google Ads':'Ads','Print and radio':'Print','Zocdoc and insurance directories':'Zocdoc'};n=m[n]||n.replace(/\s*\(.*\)/,'');return n.length>11?n.slice(0,10)+'…':n}
+function calc(){
+ root.classList.toggle('is-sample',!mine);var b=$('on-badge');b.textContent=mine?'Your numbers':'Sample numbers, not yours yet';b.classList.toggle('mine',mine);
+ var R=rows.map(function(r){return {n:r.n,l:+r.l||0,r:+r.r||0,s:+r.s||0,ai:r.ai}});
+ var ai=R.filter(function(r){return r.ai})[0]||{l:0,r:0,s:0};
+ var tl=R.reduce(function(t,r){return t+r.l},0),trev=R.reduce(function(t,r){return t+r.l*r.r},0),avg=tl?trev/tl:0;
+ var sorted=R.slice().sort(function(a,b){return b.r-a.r}),rank=sorted.indexOf(sorted.filter(function(r){return r.ai})[0])+1;
+ $('on-big').textContent=f(ai.r);$('on-bigp').innerHTML='Revenue from each AI lead. Your average lead brings&nbsp;'+f(avg)+'.';
+ bars($('on-bars'),sorted.map(function(r){return {n:short(r.n),v:r.r,bg:r.ai?'#1F4FE0':'#C9D3EE'}}),k);
+ var ords=['','#1','#2','#3','#4','#5','#6','#7','#8'];
+ $('on-h').textContent='AI is your '+(ords[rank]||'#'+rank)+' source.';$('on-h2').textContent=f(ai.s);
+ $('on-rank').textContent=(ords[rank]||'#'+rank)+' of '+R.length;$('on-mo').textContent=f(ai.l*ai.r);$('on-yr').textContent=f(ai.l*ai.r*12);$('on-bud').textContent=f(ai.s);
+ $('on-msg').innerHTML=ai.r>=avg&&ai.r>0?'Each AI lead brings in '+(avg?Math.round((ai.r/avg-1)*100)+'% more than your average lead':'more than average')+', and AI gets '+f(ai.s)+' a month. Put money behind the channel that already&nbsp;works.':'Type in your AI leads and what they bring in. Most practices find AI leads are worth more than&nbsp;average.';
+ pay(R,ai);
+}
+function pay(R,ai){
+ var plan=$('pf-plan'),fee=plan.value==='custom'?(+$('pf-fee').value||0):+plan.value;$('pf-fee').style.display=plan.value==='custom'?'block':'none';
+ var paid=R.filter(function(r){return r.s>0&&!r.ai}).map(function(r){return {n:r.n,s:r.s,p:r.l*r.r/r.s}});
+ var ch=$('pf-ch'),cur=ch.value,lag=paid.slice().sort(function(a,b){return a.p-b.p})[0];
+ var html=paid.map(function(r){return '<option value="'+r.n.replace(/"/g,'&quot;')+'">'+r.n+'</option>'}).join('');
+ if(ch.dataset.h!==html){ch.innerHTML=html;ch.dataset.h=html;ch.value=(cur&&paid.some(function(r){return r.n===cur}))?cur:(lag?lag.n:'')}
+ var pick=paid.filter(function(r){return r.n===ch.value})[0]||lag;
+ var leads=+$('pf-leads').value||0,newrev=leads*ai.r,cut=+$('pf-cut').value/100;$('pf-cutv').textContent=Math.round(cut*100)+'%';
+ var aiP=fee?(ai.l*ai.r+newrev)/fee:0;
+ var list=paid.map(function(r){return {n:short(r.n),v:r.p,bg:lag&&r.n===lag.n?'#FF5A3C':'#C9D3EE'}});list.push({n:'AI, with us*',v:aiP,bg:'#1F4FE0',c:'#1F4FE0'});
+ list.sort(function(a,b){return b.v-a.v});bars($('pf-bars'),list,d2);
+ if(lag){$('pf-big').textContent=d2(lag.p);$('pf-bigp').innerHTML='Revenue for every $1 on '+lag.n.toLowerCase()+'. The lowest of any channel you pay&nbsp;for.';$('pf-lagn').textContent=lag.n.toLowerCase()}
+ else{$('pf-big').textContent='—';$('pf-bigp').textContent='Add a monthly spend to see revenue per dollar.';$('pf-lagn').textContent='the one with the lowest return'}
+ var s=pick?pick.s:0,saved=s*cut,lost=pick?saved*pick.p:0,dsp=fee-saved,net=newrev-lost-dsp;
+ $('pf-chl').innerHTML=(pick?pick.n:'Channel')+'<br><small style="color:var(--soft)">You keep '+Math.round((1-cut)*100)+'% of it</small>';$('pf-chv').innerHTML=f(s)+' &rarr; '+f(s-saved);
+ $('pf-feev').textContent='+'+f(fee);$('pf-spend').textContent=dsp<=0?f(-dsp)+' less':f(dsp)+' more';
+ $('pf-newl').textContent=leads+' leads × '+f(ai.r)+' per AI lead';$('pf-new').textContent='+'+f(newrev);$('pf-lost').textContent='−'+f(lost).replace('−','');
+ $('pf-dsp').textContent=dsp<=0?'+'+f(-dsp):'−'+f(dsp);
+ var o=$('pf-net');o.textContent=(net<0?'−':'+')+f(Math.abs(net));o.style.color=net<0?'#C2361A':'';
+ $('pf-msg').innerHTML=net>=0?'That&rsquo;s '+f(net*12)+' a year ahead, from your own&nbsp;numbers.':'Not ahead yet at these numbers. See the break-even&nbsp;below.';
+ var be=ai.r?Math.ceil((dsp+lost)/ai.r):0;$('pf-be').innerHTML='Break-even: about '+Math.max(0,be)+' new AI leads a month at '+f(ai.r)+' each. The model uses your own numbers and a standard 2.3% lead&nbsp;rate.';
+}
+['pf-plan','pf-fee','pf-leads','pf-ch','pf-cut'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('on-clear').addEventListener('click',function(){rows=SAMPLE.map(function(r){return {n:r.n,l:'',r:'',s:'',ai:r.ai}});mine=true;save();draw()});
+$('on-reset').addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){}load();draw()});
+load();draw();
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>if(document.getElementById("stage")){
+(function(){
+ // tier-independent vswitch
+ var vbtns=[].slice.call(document.querySelectorAll('.vswitch button'));
+ var caps=["Today, your sources are scattered. One says NJ Vein Clinics, one says David O&rsquo;Connor, MD, one still says Newark. None of them lands inside the circle, so AI pulls your rivals instead.",
+           "After alignment, every source says the same thing, in the shape patients ask it. Your passages land inside the circle, back each other up, and get named."];
+ var target=0, t=0;
+ vbtns.forEach(function(b){b.addEventListener('click',function(){
+   target=+b.dataset.v;
+   vbtns.forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+   document.getElementById('vcap').textContent=caps[target];
+ })});
+
+ if(!window.THREE){document.getElementById('stage').classList.add('nogl');return}
+ var stage=document.getElementById('stage'), canvas=document.getElementById('ragc');
+ var renderer;
+ try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true})}catch(e){stage.classList.add('nogl');return}
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ var scene=new THREE.Scene();
+ var cam=new THREE.PerspectiveCamera(42,1,0.1,100);
+ cam.position.set(0,1.2,11);
+ var root=new THREE.Group(); scene.add(root);
+
+ // seeded random
+ var seed=7; function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
+ function gauss(){return Math.sqrt(-2*Math.log(rnd()+1e-9))*Math.cos(2*Math.PI*rnd())}
+
+ var Q=new THREE.Vector3(1.6,0.9,0.4), R=1.55;
+
+ function cloud(n,center,spread,color,size){
+  var g=new THREE.BufferGeometry(), p=new Float32Array(n*3);
+  for(var i=0;i<n;i++){p[i*3]=center.x+gauss()*spread;p[i*3+1]=center.y+gauss()*spread;p[i*3+2]=center.z+gauss()*spread}
+  g.setAttribute('position',new THREE.BufferAttribute(p,3));
+  var m=new THREE.PointsMaterial({color:color,size:size,sizeAttenuation:true,transparent:true,opacity:.95});
+  var pts=new THREE.Points(g,m); root.add(pts); return pts;
+ }
+ // rest of the web: several topic clusters
+ var centers=[[-3,-1.5,-1],[-2,2,1.5],[0,-2.5,2],[3,-2,-2],[-3.5,1,-2.5],[0.5,2.8,-2]];
+ centers.forEach(function(c){cloud(70,new THREE.Vector3(c[0],c[1],c[2]),0.9,0xC9C2B1,0.07)});
+ // competitors near the query
+ var comp=cloud(22,Q,0.55,0x0B1A2E,0.12);
+
+ // Fresh points: scattered start, clustered end
+ var FN=14, fStart=[], fEnd=[];
+ for(var i=0;i<FN;i++){
+  var v;
+  do{var a=rnd()*Math.PI*2, b=Math.acos(2*rnd()-1), r=3.2+rnd()*1.6;
+   v=new THREE.Vector3(r*Math.sin(b)*Math.cos(a), r*Math.cos(b)*0.8, r*Math.sin(b)*Math.sin(a));}
+  while(v.distanceTo(Q)<R+2.2);
+  fStart.push(v);
+  fEnd.push(new THREE.Vector3(Q.x-0.35+gauss()*0.32, Q.y-0.15+gauss()*0.32, Q.z+0.3+gauss()*0.32));
+ }
+ var fGeo=new THREE.BufferGeometry(), fPos=new Float32Array(FN*3);
+ fGeo.setAttribute('position',new THREE.BufferAttribute(fPos,3));
+ var fPts=new THREE.Points(fGeo,new THREE.PointsMaterial({color:0xFF5A3C,size:0.2,sizeAttenuation:true}));
+ root.add(fPts);
+
+ // query point + vector from origin
+ var qm=new THREE.Mesh(new THREE.SphereGeometry(0.13,24,24),new THREE.MeshBasicMaterial({color:0x1F4FE0}));
+ qm.position.copy(Q); root.add(qm);
+ var arrow=new THREE.ArrowHelper(Q.clone().normalize(),new THREE.Vector3(0,0,0),Q.length()-0.15,0x1F4FE0,0.3,0.16);
+ root.add(arrow);
+ // retrieval sphere
+ var sph=new THREE.Mesh(new THREE.SphereGeometry(R,40,28),new THREE.MeshBasicMaterial({color:0x1F4FE0,transparent:true,opacity:.07,depthWrite:false}));
+ sph.position.copy(Q); root.add(sph);
+ var wire=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(R,2)),new THREE.LineBasicMaterial({color:0x1F4FE0,transparent:true,opacity:.18}));
+ wire.position.copy(Q); root.add(wire);
+ // axes
+ var axm=new THREE.LineBasicMaterial({color:0x9AA3B2,transparent:true,opacity:.5});
+ [[5,0,0],[0,4,0],[0,0,5]].forEach(function(v){
+  var g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-v[0],-v[1],-v[2]),new THREE.Vector3(v[0],v[1],v[2])]);
+  root.add(new THREE.Line(g,axm));
+ });
+ // retrieval lines (query -> retrieved points)
+ var maxL=40, lGeo=new THREE.BufferGeometry(), lPos=new Float32Array(maxL*6);
+ lGeo.setAttribute('position',new THREE.BufferAttribute(lPos,3));
+ var lines=new THREE.LineSegments(lGeo,new THREE.LineBasicMaterial({color:0x1F4FE0,transparent:true,opacity:.45}));
+ root.add(lines);
+ var compArr=comp.geometry.attributes.position.array;
+
+ // interaction
+ var rotY=-0.5, rotX=0.18, drag=false, px=0, py=0, auto=true;
+ canvas.addEventListener('pointerdown',function(e){drag=true;auto=false;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});
+ canvas.addEventListener('pointermove',function(e){if(!drag)return;rotY+=(e.clientX-px)*0.008;rotX=Math.max(-1,Math.min(1,rotX+(e.clientY-py)*0.006));px=e.clientX;py=e.clientY});
+ canvas.addEventListener('pointerup',function(){drag=false});
+
+ function size(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<600?14:11;cam.updateProjectionMatrix()}
+ window.addEventListener('resize',size); size();
+
+ var lq=document.getElementById('lq'), lf=document.getElementById('lf'), tmp=new THREE.Vector3();
+ function place(el,v){tmp.copy(v).applyMatrix4(root.matrixWorld).project(cam);
+  var x=(tmp.x*.5+.5)*stage.clientWidth, y=(-tmp.y*.5+.5)*stage.clientHeight;
+  x=Math.max(20,Math.min(stage.clientWidth-el.offsetWidth+2,x));
+  el.style.transform='translate('+x+'px,'+y+'px)'}
+
+ var visible=true;
+ if('IntersectionObserver' in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(stage)}
+
+ function frame(){
+  requestAnimationFrame(frame);
+  if(!visible)return;
+  t+=(target-t)*0.04;
+  var e=t*t*(3-2*t);
+  if(auto)rotY+=0.0025;
+  root.rotation.set(rotX,rotY,0);
+  var cx=0,cy=0,cz=0;
+  for(var i=0;i<FN;i++){
+   var a=fStart[i],b=fEnd[i];
+   fPos[i*3]=a.x+(b.x-a.x)*e; fPos[i*3+1]=a.y+(b.y-a.y)*e; fPos[i*3+2]=a.z+(b.z-a.z)*e;
+   cx+=fPos[i*3];cy+=fPos[i*3+1];cz+=fPos[i*3+2];
+  }
+  fGeo.attributes.position.needsUpdate=true;
+  // retrieved = all points within R of Q
+  var n=0;
+  function add(x,y,z){if(n>=maxL)return;var dx=x-Q.x,dy=y-Q.y,dz=z-Q.z;if(dx*dx+dy*dy+dz*dz<R*R){lPos.set([Q.x,Q.y,Q.z,x,y,z],n*6);n++}}
+  for(var j=0;j<compArr.length;j+=3)add(compArr[j],compArr[j+1],compArr[j+2]);
+  for(var k=0;k<FN;k++)add(fPos[k*3],fPos[k*3+1],fPos[k*3+2]);
+  lGeo.setDrawRange(0,n*2); lGeo.attributes.position.needsUpdate=true;
+  root.updateMatrixWorld();
+  renderer.render(scene,cam);
+  place(lq,Q.clone().add(new THREE.Vector3(0,0.35,0)));
+  place(lf,new THREE.Vector3(fPos[0],fPos[1]-0.3,fPos[2]));
+ }
+ frame();
+})();
+}</script>
 </body>
 </html>
