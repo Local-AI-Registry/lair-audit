@@ -149,15 +149,17 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 - Assurances follow the business type (`trustMed()`). Never promise one business per area or an open spot: the wording is soft
   ("Limited spots": "We take on a small number of businesses like yours in each area") so more than one practice in a town can be
   taken on later. The root `index.html` still mentions area exclusivity; it is off-limits for edits, so change it only on request.
-- Explainer scenes (`stScene()`, `SCN`, `SCN_FOR` by section id, words from `SCX`): a full-width looping animation under the
-  headline of each key section that acts out its idea in plain language: AI checks the web and names one business (answer), Google's
-  top 3 map spots (map), a searched service the homepage never mentions (demand), two names AI keeps apart until "formerly" links
-  them (rebrand), the places AI checks before naming anyone, ticked from the business's own check results (checks), the leader
-  pulling away (why now), nine vendors into one team (cost), searchers to AI to two lanes (worth), and the road to day 90 (plan).
-  Quick, not a video: steps `k1`..`k5` appear in turn in about 1.5s and stay (only the orb pulse, dashes and flow dots keep
-  moving); base styles are the finished scene (reduced motion shows it). Names
-  come only from the audit (the business, its closest rival, its town and service, the first missing service, the old and new
-  name), else neutral words. Text lives inside the SVG (640 wide), so keep labels short and check at 390px.
+- Concept drawings (`stIll()`, `STIL`, `STIL_FOR` by section id): a small moving line drawing beside each section headline (chat
+  answer, map pins, search box, climbing line, name tags linking, checklist, widening gap, boxes into one, people walking in, bars
+  with a star, a road with flags, a magnifier). `stSec()` wraps the kicker and headline with it in `.sthd` (headline left, drawing
+  right, 84px on phones); `stMotion()` reveals the kicker, headline and drawing on their own. Base styles are the finished picture.
+- Explainer scenes (`stScene()`, `SCN`, `SCN_FOR`, words from `SCX`): a quiet, plain-language picture under the headline of the
+  sections where one explains the idea: AI checks the web and names one business (answer), Google's top 3 map spots (map), a
+  searched service the homepage never mentions (demand), two names AI keeps apart until "formerly" links them (rebrand), the places
+  AI checks, ticked from the business's own results (checks), searchers to AI to two lanes (worth), the road to day 90 (plan).
+  They are not the main attraction: no card, max 600px wide, muted caption; steps `k1`..`k5` fade in once in about a second and
+  nothing loops. Why now and the cost have none (their own diagrams sit right under the headline). Names come only from the audit,
+  else neutral words. Text lives inside the SVG (640 wide), so keep labels short and check at 390px.
 - Keep it short: gap cards show the first sentence of the finding only (`stFirst()`; the full text is in the closed table), the
   searched-services finding groups searches by service ("laser hair removal near me" and "... <town>" are one service, their
   searches added), and the searches table leaves "who wins it" blank when the scan has no name for it.
