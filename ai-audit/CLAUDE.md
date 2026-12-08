@@ -171,6 +171,12 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   On wider screens the headline is never under the picture (fine on phones).
   A page too tall for the screen switches to `lrB` first; if it still does not fit, `.lrtight` drops the grey "why" lines.
   Each drawing plays once when its page shows. If a frame still can't fit the screen (short or landscape phones), the frames just stack.
+  The book ends on a 7th page, the scorecard (`.lrS`): "Six rules. Here's how you're doing on each." One row per rule with
+  this business's own result (green good, coral bad, blue context) and a jump to its section: 1 search trend (`stMarket().chg`),
+  2 named in n of m answers, 3 checks passing, 4 their name change (`RB`) else directory listings, 5 the demand insight
+  (services the homepage never mentions), 6 who AI names most (`AIM`, only when `AIM[0]` equals rule 2's count, so the rows never disagree). Fewer than six rows: "on the ones we measured". A rule without data drops out (fewer than 3: no page);
+  a row whose section is missing loses its link. After the book one line bridges into their answers ("Rule 2 says AI gives
+  one answer. Here's whose name it gave when we asked.").
   Live audit only: these teaching frames stay in this page. Never copy them into client proposal pages or the `/a/<id>/` preview;
   those go to the client and this is too much background for them.
 - Explainer scenes (`stScene()`, `SCN`, `SCN_FOR`, words from `SCX`): a quiet, plain-language picture beside the headline of the
