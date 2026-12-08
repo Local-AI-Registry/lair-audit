@@ -149,12 +149,14 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 - Assurances follow the business type (`trustMed()`). Never promise one business per area or an open spot: the wording is soft
   ("Limited spots": "We take on a small number of businesses like yours in each area") so more than one practice in a town can be
   taken on later. The root `index.html` still mentions area exclusivity; it is off-limits for edits, so change it only on request.
-- Concept drawings (`stIll()`, `STIL`, `STIL_FOR` by section id): a small moving line drawing beside each section headline that
-  explains its idea without numbers (chat answer, map pins, search box, climbing line, name tags linking, checklist, widening gap,
-  boxes into one, people walking in, bars with a star, a road with flags, a magnifier). `stSec()` wraps the kicker and headline with
-  it in `.sthd` (headline left, drawing right, 84px on phones); `stMotion()` reveals the kicker, headline and drawing on their own.
-  Base styles are the finished picture (reduced motion shows it); animations start on `.in`. New section ids get a drawing by adding
-  them to `STIL_FOR`.
+- Explainer scenes (`stScene()`, `SCN`, `SCN_FOR` by section id, words from `SCX`): a full-width looping animation under the
+  headline of each key section that acts out its idea in plain language: AI checks the web and names one business (answer), Google's
+  top 3 map spots (map), a searched service the homepage never mentions (demand), two names AI keeps apart until "formerly" links
+  them (rebrand), the places AI checks before naming anyone, ticked from the business's own check results (checks), the leader
+  pulling away (why now), nine vendors into one team (cost), searchers to AI to two lanes (worth), and the road to day 90 (plan).
+  Steps `k1`..`k5` appear in turn on one 10s loop and restart; base styles are the finished scene (reduced motion shows it). Names
+  come only from the audit (the business, its closest rival, its town and service, the first missing service, the old and new
+  name), else neutral words. Text lives inside the SVG (640 wide), so keep labels short and check at 390px.
 - Keep it short: gap cards show the first sentence of the finding only (`stFirst()`; the full text is in the closed table), the
   searched-services finding groups searches by service ("laser hair removal near me" and "... <town>" are one service, their
   searches added), and the searches table leaves "who wins it" blank when the scan has no name for it.

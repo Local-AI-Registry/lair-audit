@@ -2098,59 +2098,60 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
  .strblk{grid-template-columns:1fr;gap:12px;padding:18px}.strblk .rbn b{font-size:36px}
  .strbdo li{padding-left:50px;font-size:14.5px}.strbdo li:before{left:12px}
 }
-/* concept illustrations (stIll): headline left, drawing right; base styles are the finished picture */
-.sthd{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:32px;align-items:center}
-.sthd .sth{margin-bottom:22px}
-.stil{width:150px;height:auto;display:block;overflow:visible}
-.stil *{transform-box:fill-box;transform-origin:center}
-.stil .pp{fill:#fff;stroke:#E4DED2;stroke-width:1.5}
-.stil .fb{fill:#1F4FE0}.stil .fbs,.stil .tb{fill:#DCE5FF}.stil .fl{fill:#ECE7DD}.stil .fg{fill:#A9B1BE}.stil .fc{fill:#FF5A3C}
-.stil .ln{fill:none;stroke:#B9B2A4;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.stil .lnb,.stil .lnc{fill:none;stroke:#1F4FE0;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.stil .lnc{stroke:#FF5A3C}
-.stil .dot,.stil .end{fill:#1F4FE0}
-.stil .sh{fill:rgba(11,26,46,.12)}
-.stil .cg{fill:#E2F5EC;stroke:#0E8A5F;stroke-width:1.5}.stil .cmiss{fill:#FFF4F1;stroke:#FF5A3C;stroke-width:1.5;stroke-dasharray:4 3}
-.stil .caret{fill:#1F4FE0}
-.stil .lnk{stroke:#1F4FE0;stroke-width:3;stroke-dasharray:4 4;fill:none}.stil .knot{fill:#0E8A5F}.stil .tick,.stil .tickw{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.stil .tickw.big{stroke-width:6}
-.stil .bxg{fill:#0E8A5F}.stil .bxc{fill:#FF5A3C}
-.stil .gapf{fill:rgba(255,90,60,.12)}.stil .arr{fill:none;stroke:#FF5A3C;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.stil .one{fill:#1F4FE0}
-.stil .star{fill:#FFB020}
-.stil .road{fill:none;stroke:#E4DED2;stroke-width:12;stroke-linecap:round}.stil .roadd{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:6 7}
-.stil .lens{fill:rgba(31,79,224,.1);stroke:#1F4FE0;stroke-width:5}.stil .handle{stroke:#1F4FE0;stroke-width:8;stroke-linecap:round}
-.stil .draw{stroke-dasharray:240}
-@keyframes stilUp{from{opacity:0;transform:translateY(10px)}}
-@keyframes stilIn{from{opacity:0}}
-@keyframes stilPop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.12)}100%{transform:none}}
-@keyframes stilDrop{0%{opacity:0;transform:translateY(-30px)}60%{opacity:1;transform:translateY(3px)}100%{transform:none}}
-@keyframes stilDraw{from{stroke-dashoffset:240}}
-@keyframes stilGrowX{from{transform:scaleX(0)}}
-@keyframes stilGrowY{from{transform:scaleY(0)}}
-@keyframes stilBlink{50%{opacity:0}}
-@keyframes stilPulse{0%,100%{transform:none}50%{transform:scale(1.25)}}
-@keyframes stilWalk{from{opacity:0;transform:translateX(-26px)}}
-@keyframes stilSlideL{from{opacity:0;transform:translateX(-24px)}}
-@keyframes stilSlideR{from{opacity:0;transform:translateX(24px)}}
-@keyframes stilDash{to{stroke-dashoffset:-26}}
-@keyframes stilScan{0%,100%{transform:none}50%{transform:translate(-26px,-14px)}}
-@keyframes stilBob{0%,100%{transform:none}50%{transform:translateY(-3px)}}
-:is(.in .stil,.stil.in) .a1{animation:stilSlideR .5s ease .2s both}:is(.in .stil,.stil.in) .a2{animation:stilUp .5s ease .7s both}:is(.in .stil,.stil.in) .a3{animation:stilUp .5s ease .95s both}:is(.in .stil,.stil.in) .a4{animation:stilUp .5s ease 1.2s both}
-:is(.in .stil,.stil.in) .d1{animation:stilPulse 1.6s ease-in-out 1.6s infinite}
-:is(.in .il-map,.il-map.in) .p1{animation:stilDrop .7s ease .3s both}:is(.in .il-map,.il-map.in) .p2{animation:stilDrop .7s ease .6s both}:is(.in .il-map,.il-map.in) .p3{animation:stilDrop .7s ease .85s both}:is(.in .il-map,.il-map.in) .p1s{animation:stilIn .4s ease .9s both}
-:is(.in .il-search,.il-search.in) .type{transform-origin:left center;animation:stilGrowX 1.1s steps(9) .3s both}:is(.in .il-search,.il-search.in) .caret{animation:stilBlink 1s steps(1) 1.4s infinite}
-:is(.in .il-search,.il-search.in) .c1{animation:stilPop .5s ease 1.4s both}:is(.in .il-search,.il-search.in) .c2{animation:stilPop .5s ease 1.6s both}:is(.in .il-search,.il-search.in) .c4{animation:stilPop .5s ease 1.8s both}:is(.in .il-search,.il-search.in) .c3{animation:stilIn .4s ease 2s both,stilBob 1.8s ease-in-out 2.4s infinite}
-:is(.in .il-traffic,.il-traffic.in) .draw,:is(.in .il-cal,.il-cal.in) .draw{animation:stilDraw 1.6s ease .3s both}:is(.in .il-traffic,.il-traffic.in) .end,:is(.in .il-cal,.il-cal.in) .end{animation:stilPop .5s ease 1.7s both,stilPulse 1.8s ease-in-out 2.4s infinite}
-:is(.in .il-rebrand,.il-rebrand.in) .tagL{animation:stilSlideL .6s ease .2s both}:is(.in .il-rebrand,.il-rebrand.in) .tagR{animation:stilSlideR .6s ease .2s both}:is(.in .il-rebrand,.il-rebrand.in) .lnk{animation:stilGrowX .6s ease .8s both,stilDash 1.2s linear 1.4s infinite}:is(.in .il-rebrand,.il-rebrand.in) .knot,:is(.in .il-rebrand,.il-rebrand.in) .tick{animation:stilPop .5s ease 1.3s both}
-:is(.in .il-checks,.il-checks.in) .r1{animation:stilUp .45s ease .3s both}:is(.in .il-checks,.il-checks.in) .r2{animation:stilUp .45s ease .6s both}:is(.in .il-checks,.il-checks.in) .r3{animation:stilUp .45s ease .9s both}
-:is(.in .il-gap,.il-gap.in) .draw{animation:stilDraw 1.4s ease .3s both}:is(.in .il-gap,.il-gap.in) .d2{animation-delay:.45s}:is(.in .il-gap,.il-gap.in) .gapf{animation:stilIn 1s ease 1.2s both}:is(.in .il-gap,.il-gap.in) .arr{animation:stilIn .5s ease 1.6s both}
-:is(.in .il-cost,.il-cost.in) .b1{animation:stilSlideL .45s ease .2s both}:is(.in .il-cost,.il-cost.in) .b2{animation:stilSlideL .45s ease .4s both}:is(.in .il-cost,.il-cost.in) .b3{animation:stilSlideL .45s ease .6s both}:is(.in .il-cost,.il-cost.in) .one{animation:stilPop .6s ease 1s both}:is(.in .il-cost,.il-cost.in) .tickw{animation:stilIn .4s ease 1.5s both}
-:is(.in .il-worth,.il-worth.in) .w1{animation:stilWalk .7s ease .2s both}:is(.in .il-worth,.il-worth.in) .w2{animation:stilWalk .7s ease .5s both}:is(.in .il-worth,.il-worth.in) .w3{animation:stilWalk .7s ease .8s both}
-:is(.in .il-proof,.il-proof.in) .g1,:is(.in .il-proof,.il-proof.in) .g2,:is(.in .il-proof,.il-proof.in) .g3,:is(.in .il-proof,.il-proof.in) .g4{transform-origin:bottom center;animation:stilGrowY .6s ease .3s both}:is(.in .il-proof,.il-proof.in) .g2{animation-delay:.45s}:is(.in .il-proof,.il-proof.in) .g3{animation-delay:.6s}:is(.in .il-proof,.il-proof.in) .g4{animation-delay:.75s}:is(.in .il-proof,.il-proof.in) .star{animation:stilPop .5s ease 1.3s both}
-:is(.in .il-plan,.il-plan.in) .roadd{animation:stilDash 1.4s linear infinite}:is(.in .il-plan,.il-plan.in) .fl1{animation:stilDrop .6s ease .3s both}:is(.in .il-plan,.il-plan.in) .fl2{animation:stilDrop .6s ease .6s both}:is(.in .il-plan,.il-plan.in) .fl3{animation:stilDrop .6s ease .9s both}
-:is(.in .il-sum,.il-sum.in) .glass{animation:stilScan 3.6s ease-in-out .6s infinite}
-@media (max-width:600px){.sthd{grid-template-columns:minmax(0,1fr) 84px;gap:12px;align-items:start}.stil{width:84px;margin-top:2px}}
-@media (prefers-reduced-motion:reduce){.stil *{animation:none!important}}
+/* explainer scenes (stScene) */
+.stscn{margin:6px 0 26px;padding:14px 10px 6px;background:#fff;border:1px solid #EAE5DA;border-radius:20px;box-shadow:0 10px 30px rgba(11,26,46,.05)}
+.stscn svg{display:block;width:100%;max-width:760px;height:auto;margin:0 auto;overflow:visible}
+.stscn .t{font-family:var(--fb);font-weight:600;fill:#0B1A2E}.stscn .s{font-size:19px}.stscn .xs{font-size:16px}.stscn .xxs{font-size:15px}
+.stscn .cap{font:500 21px var(--fs,Georgia);fill:#0B1A2E}.stscn .m{fill:#5A647A;font-weight:500}.stscn .w{fill:#fff;font-weight:700}.stscn .c{fill:#C2381E}.stscn .b{fill:#1F4FE0}
+.stscn .fb{fill:#1F4FE0}.stscn .fc{fill:#FF5A3C}.stscn .fg{fill:#A9B1BE}.stscn .fgr{fill:#0E8A5F}
+.stscn .bub{fill:#EEF2FF}.stscn .card{fill:#fff;stroke:#E4DED2;stroke-width:1.5}.stscn .soft{fill:#F1EDE5}.stscn .soft2{fill:#F4F1EA;stroke:#E4DED2}
+.stscn .hlb,.stscn .hlbw{fill:#1F4FE0}.stscn .hlg{fill:#0E8A5F}.stscn .noc2{fill:#FF5A3C}
+.stscn .orbc{fill:#1F4FE0}.stscn .orbr{fill:none;stroke:#1F4FE0;stroke-width:2;opacity:.35}
+.stscn .dash{fill:none;stroke:#B9B2A4;stroke-width:2.5;stroke-dasharray:5 6;stroke-linecap:round}
+.stscn .lnb{fill:none;stroke:#1F4FE0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.stscn .mapb{fill:#F7F4EE;stroke:#E4DED2}.stscn .road{fill:none;stroke:#E2DCD0;stroke-width:9;stroke-linecap:round}
+.stscn .scring{fill:none;stroke:#1F4FE0;stroke-width:3}
+.stscn .lens{fill:rgba(31,79,224,.1);stroke:#1F4FE0;stroke-width:4}.stscn .handle{stroke:#1F4FE0;stroke-width:6;stroke-linecap:round}
+.stscn .link{fill:none;stroke:#0E8A5F;stroke-width:4;stroke-dasharray:7 6;stroke-linecap:round}
+.stscn .okc{fill:#0E8A5F}.stscn .noc{fill:#FF5A3C}.stscn .wk{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.stscn .ax{stroke:#D9D3C6;stroke-width:2}.stscn .lr{fill:none;stroke:#FF5A3C;stroke-width:4;stroke-linecap:round}.stscn .lb{fill:none;stroke:#1F4FE0;stroke-width:4;stroke-linecap:round}
+.stscn .gapf{fill:rgba(255,90,60,.1)}.stscn .arrw{stroke:#FF5A3C;stroke-width:2.5;stroke-dasharray:4 4}
+.stscn .one{fill:#1F4FE0}
+.stscn .roadw{fill:none;stroke:#E4DED2;stroke-width:16;stroke-linecap:round}.stscn .roadd{fill:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:8 9}
+.stscn .pole{stroke:#8C94A3;stroke-width:2.5}
+.stscn .car{fill:#1F4FE0;stroke:#fff;stroke-width:3;opacity:0}
+.stscn .fd{opacity:0}
+.stscn .draw{stroke-dasharray:700}
+/* the loop: each step appears in turn, everything holds, then it starts again */
+@keyframes scK1{0%,2%{opacity:0;transform:translateY(10px)}8%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes scK2{0%,14%{opacity:0;transform:translateY(10px)}20%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes scK3{0%,28%{opacity:0;transform:translateY(10px)}34%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes scK4{0%,44%{opacity:0;transform:translateY(10px)}50%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes scK5{0%,60%{opacity:0;transform:translateY(10px)}66%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
+@keyframes scDraw{0%,14%{stroke-dashoffset:700}40%,100%{stroke-dashoffset:0}}
+@keyframes scDraw3{0%,28%{stroke-dashoffset:700}52%,100%{stroke-dashoffset:0}}
+@keyframes scPulse{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(1.25);opacity:0}}
+@keyframes scDash{to{stroke-dashoffset:-34}}
+@keyframes scType{0%,4%{clip-path:inset(0 100% 0 0)}16%,100%{clip-path:inset(0 0 0 0)}}
+@keyframes scScan{0%,100%{transform:translate(0,0)}25%{transform:translate(-60px,-50px)}50%{transform:translate(-20px,-30px)}75%{transform:translate(-70px,-10px)}}
+@keyframes scDrop{0%,14%{transform:translateY(-40px);opacity:0}22%{transform:translateY(4px);opacity:1}26%,90%{transform:none;opacity:1}97%,100%{opacity:0}}
+@keyframes scVend{0%,28%{transform:none;opacity:1}44%,90%{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}100%{transform:none;opacity:0}}
+@keyframes scFlow{0%{opacity:0;transform:translate(110px,90px)}8%{opacity:1}45%{transform:translate(290px,90px)}90%{opacity:1;transform:translate(452px,calc(90px + var(--ty)))}100%{opacity:0;transform:translate(452px,calc(90px + var(--ty)))}}
+@keyframes scCar{0%,8%{offset-distance:0%;opacity:1}70%,92%{offset-distance:100%;opacity:1}100%{offset-distance:100%;opacity:0}}
+:is(.in .stscn,.stscn.in) .k1{animation:scK1 10s ease infinite}:is(.in .stscn,.stscn.in) .k2{animation:scK2 10s ease infinite}:is(.in .stscn,.stscn.in) .k3{animation:scK3 10s ease infinite}
+:is(.in .stscn,.stscn.in) .k4{animation:scK4 10s ease infinite}:is(.in .stscn,.stscn.in) .k5{animation:scK5 10s ease infinite}
+:is(.in .stscn,.stscn.in) .orbr{transform-box:fill-box;transform-origin:center;animation:scPulse 1.6s ease-out infinite}
+:is(.in .stscn,.stscn.in) .dash,:is(.in .stscn,.stscn.in) .link,:is(.in .stscn,.stscn.in) .roadd{animation:scDash 1.2s linear infinite}
+:is(.in .stscn,.stscn.in) .type{animation:scType 10s steps(14) infinite}
+:is(.in .stscn,.stscn.in) .scan{animation:scScan 3s ease-in-out infinite}
+:is(.in .stscn,.stscn.in) .drop>g:nth-child(1){animation:scDrop 10s ease infinite}:is(.in .stscn,.stscn.in) .drop>g:nth-child(2){animation:scDrop 10s ease -.5s infinite}:is(.in .stscn,.stscn.in) .drop>g:nth-child(3){animation:scDrop 10s ease -1s infinite}
+:is(.in .stscn,.stscn.in) .sc-gap .k2 .draw{animation:scDraw 10s ease infinite}:is(.in .stscn,.stscn.in) .sc-gap .k3 .draw{animation:scDraw3 10s ease infinite}
+:is(.in .stscn,.stscn.in) .vend{animation:scVend 10s ease infinite}
+:is(.in .stscn,.stscn.in) .fd{animation:scFlow 3.2s ease-in-out calc(var(--i)*.55s) infinite}
+.sc-plan .car{offset-path:path("M30 150C150 150 170 90 320 90S500 40 610 40");offset-rotate:0deg}
+:is(.in .stscn,.stscn.in) .car{animation:scCar 10s ease-in-out infinite}
+@media (max-width:600px){.stscn{margin:4px -8px 22px;padding:10px 4px 4px;border-radius:16px}}
+@media (prefers-reduced-motion:reduce){.stscn *{animation:none!important}.stscn .fd,.stscn .car{display:none}.stscn .vend{opacity:.35}}
 .stlogos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 34px;margin-top:18px;background:#fff;border:1px solid #EAE5DA;border-radius:16px;padding:22px}
 .stlogos img{height:30px;width:auto;max-width:130px;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .3s,opacity .3s}
 .stlogos img:hover{filter:none;opacity:1}.stlogos img.aa{height:46px;max-width:110px}
@@ -3314,40 +3315,79 @@ function stData(){const E=engs().filter(e=>e[0]!==0),town=String(B.city||(D.vol_
  const VL=D.vol_loc&&D.vol_loc.level,local=TOTAL>0&&VL!=='country',sh=SHARE??0,vis=ANS.visits>1?ANS.visits:1;
  const cust=local?TOTAL*RATE():null,lost=cust==null?null:capN(cust*(1-sh)),val=price==null?null:price*vis,PR=planPrice(),be=val?Math.max(1,Math.ceil(PR/val)):null;
  return {E,town,svc,noun,nn,rows,ri,rival:ri>0?WHO[ri]:null,ti,VL,local,sh,vis,cust,lost,val,PR,be}}
-/* concept illustrations: a small moving line drawing beside each section's headline, explaining its idea without numbers.
-   Base styles are the finished picture (what reduced motion shows); the animations start when the section scrolls in (.in). */
-const STIL={
- /* AI answers: a chat answer listing names, the first one starred */
- answer:'<rect x="18" y="14" width="124" height="92" rx="16" class="pp"/><rect x="74" y="24" width="56" height="14" rx="7" class="tb a1"/><g class="a2"><circle cx="34" cy="54" r="6" class="fb"/><path d="M34 51l1 2h2l-1.6 1.3.6 2.2-2-1.2-2 1.2.6-2.2L31 53h2z" fill="#fff"/><rect x="46" y="50" width="62" height="8" rx="4" class="fb"/></g><g class="a3"><circle cx="34" cy="72" r="6" class="fl"/><rect x="46" y="68" width="48" height="8" rx="4" class="fl"/></g><g class="a4"><circle cx="34" cy="90" r="6" class="fl"/><rect x="46" y="86" width="54" height="8" rx="4" class="fl"/></g><circle cx="124" cy="31" r="2" class="dot d1"/>',
- /* map spots: a map with three pins dropping in, one of them yours */
- map:'<rect x="14" y="20" width="132" height="86" rx="14" class="pp"/><path d="M14 64c30-14 46 12 76-4s38-10 56-6" class="ln"/><path d="M58 20l-8 86M112 20l10 86" class="ln"/><g class="mp p1"><path d="M44 58c0-9 7-15 14-15s14 6 14 15c0 10-14 22-14 22S44 68 44 58z" class="fb"/><circle cx="58" cy="57" r="5" fill="#fff"/></g><g class="mp p2"><path d="M88 46c0-7 5-12 11-12s11 5 11 12c0 8-11 18-11 18S88 54 88 46z" class="fg"/><circle cx="99" cy="46" r="4" fill="#fff"/></g><g class="mp p3"><path d="M112 76c0-6 5-10 10-10s10 4 10 10c0 7-10 16-10 16s-10-9-10-16z" class="fg"/><circle cx="122" cy="76" r="3.5" fill="#fff"/></g><ellipse cx="58" cy="84" rx="9" ry="3" class="sh p1s"/>',
- /* searches: a search box typing, then service chips, one missing (dashed) */
- search:'<rect x="14" y="16" width="132" height="28" rx="14" class="pp"/><circle cx="31" cy="30" r="6" class="ln"/><path d="M35.5 34.5l4 4" class="ln"/><rect x="46" y="26" width="56" height="8" rx="4" class="fb type"/><rect x="105" y="25" width="2" height="10" class="caret"/><rect x="14" y="56" width="58" height="18" rx="9" class="cg c1"/><rect x="78" y="56" width="68" height="18" rx="9" class="cg c2"/><rect x="14" y="82" width="70" height="18" rx="9" class="cmiss c3"/><path d="M44 91h10" class="lnc c3"/><rect x="90" y="82" width="56" height="18" rx="9" class="cg c4"/>',
- /* visits over time: a line that climbs, with a moving dot */
- traffic:'<rect x="14" y="16" width="132" height="90" rx="14" class="pp"/><path d="M28 92h104M28 34v58" class="ln"/><path d="M30 84l20-8 18 4 20-18 18 6 22-28" class="lnb draw"/><circle cx="128" cy="40" r="5" class="fb end"/>',
- /* name change: two name tags, a link drawing between them */
- rebrand:'<g class="tagL"><rect x="10" y="38" width="58" height="44" rx="10" class="pp"/><rect x="10" y="38" width="58" height="8" rx="4" class="fc"/><rect x="20" y="56" width="38" height="6" rx="3" class="fl"/><rect x="20" y="68" width="26" height="6" rx="3" class="fl"/></g><g class="tagR"><rect x="92" y="38" width="58" height="44" rx="10" class="pp"/><rect x="92" y="38" width="58" height="8" rx="4" class="fb"/><rect x="102" y="56" width="38" height="6" rx="3" class="fl"/><rect x="102" y="68" width="26" height="6" rx="3" class="fl"/></g><path d="M68 60h24" class="lnk"/><circle cx="80" cy="60" r="9" class="knot"/><path d="M76 60.5l3 3 5.5-6" class="tick"/>',
- /* the checks: a list being checked off, some ticks, some crosses */
- checks:'<rect x="30" y="10" width="100" height="100" rx="14" class="pp"/><rect x="62" y="4" width="36" height="12" rx="6" class="fl"/><g class="r1"><rect x="44" y="30" width="14" height="14" rx="4" class="bxg"/><path d="M47.5 37l2.5 2.5 5-5" class="tickw"/><rect x="66" y="34" width="50" height="6" rx="3" class="fl"/></g><g class="r2"><rect x="44" y="54" width="14" height="14" rx="4" class="bxc"/><path d="M48 58l6 6M54 58l-6 6" class="tickw"/><rect x="66" y="58" width="42" height="6" rx="3" class="fl"/></g><g class="r3"><rect x="44" y="78" width="14" height="14" rx="4" class="bxc"/><path d="M48 82l6 6M54 82l-6 6" class="tickw"/><rect x="66" y="82" width="46" height="6" rx="3" class="fl"/></g>',
- /* why now: two lines drifting apart, the gap filling in */
- gap:'<rect x="14" y="16" width="132" height="90" rx="14" class="pp"/><path d="M28 70L132 34 132 86 28 74z" class="gapf"/><path d="M28 70l104-36" class="lnc draw"/><path d="M28 74l104 12" class="lnb draw d2"/><path d="M132 38v44" class="arr"/><path d="M128 42l4-5 4 5M128 78l4 5 4-5" class="arr"/>',
- /* one price: separate boxes sliding into one */
- cost:'<g class="bx b1"><rect x="14" y="24" width="26" height="22" rx="6" class="fl"/></g><g class="bx b2"><rect x="14" y="52" width="26" height="22" rx="6" class="fl"/></g><g class="bx b3"><rect x="14" y="80" width="26" height="22" rx="6" class="fl"/></g><path d="M48 63h22" class="ln"/><path d="M64 57l6 6-6 6" class="ln"/><rect x="80" y="28" width="66" height="70" rx="14" class="one"/><path d="M96 64l9 9 18-20" class="tickw big"/>',
- /* worth it: people walking in through a door */
- worth:'<rect x="98" y="22" width="44" height="80" rx="8" class="pp"/><rect x="106" y="30" width="28" height="72" rx="4" class="fbs"/><circle cx="128" cy="68" r="2" class="fb"/><g class="ppl w1"><circle cx="30" cy="60" r="7" class="fb"/><path d="M20 92c0-10 4-18 10-18s10 8 10 18z" class="fb"/></g><g class="ppl w2"><circle cx="56" cy="60" r="7" class="fb"/><path d="M46 92c0-10 4-18 10-18s10 8 10 18z" class="fb"/></g><g class="ppl w3"><circle cx="82" cy="60" r="7" class="fb"/><path d="M72 92c0-10 4-18 10-18s10 8 10 18z" class="fb"/></g><path d="M14 102h132" class="ln"/>',
- /* proof: bars growing, the last one starred */
- proof:'<rect x="14" y="16" width="132" height="90" rx="14" class="pp"/><rect x="34" y="72" width="16" height="20" rx="4" class="fl g1"/><rect x="58" y="62" width="16" height="30" rx="4" class="fl g2"/><rect x="82" y="50" width="16" height="42" rx="4" class="fbs g3"/><rect x="106" y="32" width="16" height="60" rx="4" class="fb g4"/><path d="M114 20l2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.8-3.7 5.3-.8z" class="star"/>',
- /* the plan: a road with milestone flags */
- plan:'<path d="M14 96c30 0 26-30 56-30s34-26 76-30" class="road"/><path d="M14 96c30 0 26-30 56-30s34-26 76-30" class="roadd"/><g class="fl1"><path d="M30 92V72" class="ln"/><path d="M30 72h14l-4 5 4 5H30" class="fb"/></g><g class="fl2"><path d="M76 64V44" class="ln"/><path d="M76 44h14l-4 5 4 5H76" class="fg"/></g><g class="fl3"><path d="M126 38V18" class="ln"/><path d="M126 18h14l-4 5 4 5h-14" class="fc"/></g>',
- /* the short version: a magnifying glass over a page */
- sum:'<rect x="24" y="12" width="76" height="96" rx="12" class="pp"/><rect x="36" y="28" width="44" height="7" rx="3.5" class="fb"/><rect x="36" y="44" width="52" height="6" rx="3" class="fl"/><rect x="36" y="58" width="40" height="6" rx="3" class="fl"/><rect x="36" y="72" width="48" height="6" rx="3" class="fl"/><g class="glass"><circle cx="104" cy="64" r="20" class="lens"/><path d="M118 78l18 18" class="handle"/></g>',
- /* busy months: a calendar with a season wave */
- cal:'<rect x="18" y="18" width="124" height="88" rx="14" class="pp"/><rect x="18" y="18" width="124" height="18" rx="9" class="fbs"/><path d="M30 86c14 0 16-30 30-30s16 22 30 22 16-30 30-34" class="lnb draw"/><circle cx="60" cy="56" r="4" class="fc end"/>'};
-const STIL_FOR={'st-answer':'answer','st-local-map':'map','st-pack':'map','st-demand':'search','st-traffic':'traffic','st-rebrand':'rebrand','st-hold':'checks','st-why-now':'gap','st-cost':'cost','st-worth':'worth','st-proof':'proof','st-plan':'plan','st-sum':'sum','st-local-cal':'cal','st-local-ads':'search'};
-function stIll(id){const k=Object.keys(STIL_FOR).find(p=>id===p||id.startsWith(p+'-'));if(!k)return '';const n=STIL_FOR[k];
- return '<svg class="stil il-'+n+'" viewBox="0 0 160 120" aria-hidden="true" focusable="false">'+STIL[n]+'</svg>'}
-function stSec(id,kick,h,body,cls){const il=stIll(id),hd='<div class="stk">'+kick+'</div><h2 class="sth">'+h+'</h2>';
- return '<section class="sts rv'+(cls?' '+cls:'')+'" id="'+id+'">'+(il?'<div class="sthd"><div>'+hd+'</div>'+il+'</div>':hd)+body+'</section>'}
+/* explainer scenes (stScene): a looping, plain-language animation inside a section that acts out its idea step by step.
+   Groups k1..k5 appear in turn on one 10s loop (stage keyframes in the CSS); base styles are the finished scene (reduced motion). */
+let SCX={};
+const scT=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1).trim()+'…':s};
+const scTx=(x,y,t,c,a)=>'<text x="'+x+'" y="'+y+'" class="'+(c||'t')+'"'+(a?' text-anchor="'+a+'"':'')+'>'+X(t)+'</text>';
+const scOrb=(x,y,r)=>'<g class="orb"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="orbc"/><path d="M'+x+' '+(y-r*.5)+'l'+(r*.14)+' '+(r*.36)+' '+(r*.36)+' '+(r*.14)+'-'+(r*.36)+' '+(r*.14)+'-'+(r*.14)+' '+(r*.36)+'-'+(r*.14)+'-'+(r*.36)+'-'+(r*.36)+'-'+(r*.14)+' '+(r*.36)+'-'+(r*.14)+'z" fill="#fff"/><circle cx="'+x+'" cy="'+y+'" r="'+(r+8)+'" class="orbr"/></g>';
+const scPerson=(x,y,c)=>'<g><circle cx="'+x+'" cy="'+(y-14)+'" r="10" class="'+(c||'fb')+'"/><path d="M'+(x-16)+' '+(y+18)+'c0-14 7-22 16-22s16 8 16 22z" class="'+(c||'fb')+'"/></g>';
+const scChk=(x,y,ok)=>'<g><circle cx="'+x+'" cy="'+y+'" r="11" class="'+(ok?'okc':'noc')+'"/><path d="'+(ok?'M'+(x-5)+' '+y+'l3.5 3.5 6.5-7':'M'+(x-4)+' '+(y-4)+'l8 8M'+(x+4)+' '+(y-4)+'l-8 8')+'" class="wk"/></g>';
+const SCN={
+ /* how AI answers: someone asks, AI checks the web, one name comes back */
+ answer:()=>{const q='Best '+scT(SCX.svc||'option',16)+' in '+scT(SCX.town||'town',14)+'?',lead=scT(SCX.lead||'A rival',20),me=scT(SCX.me,20),you=SCX.leadIsMe;
+  return '<g class="k1">'+scPerson(30,120)+'<rect x="56" y="62" width="234" height="44" rx="16" class="bub"/>'+scTx(173,90,q,'t xs','middle')+'</g>'+
+  '<g class="k2"><path d="M296 86h16" class="dash"/>'+scOrb(344,86,28)+scTx(344,140,'Checks the web','t xxs m','middle')+'</g>'+
+  '<g class="k3"><path d="M378 86h22" class="dash"/><rect x="404" y="30" width="226" height="118" rx="16" class="card"/>'+scTx(420,56,'AI answers','t xs m')+'</g>'+
+  '<g class="k4"><rect x="416" y="68" width="202" height="32" rx="10" class="'+(you?'hlg':'hlb')+'"/>'+scTx(428,89,'★ '+scT(you?SCX.me:SCX.lead||'A rival',25),'t xxs w')+'</g>'+
+  '<g class="k5"><rect x="416" y="108" width="202" height="28" rx="9" class="soft"/>'+scTx(428,127,'2. Another name','t xxs m')+scTx(320,196,'People call the name AI gives first.','t cap','middle')+'</g>'},
+ /* Google's map: the top 3 spots are the short list AI reads */
+ map:()=>'<g class="k1"><rect x="20" y="10" width="600" height="160" rx="18" class="mapb"/><path d="M20 120c120-40 220 30 330-10s180-20 270-30M160 10l-30 160M430 10l40 160" class="road"/>'+scPerson(320,118,'fc')+scTx(320,158,'Someone nearby searches','t xxs m','middle')+'</g>'+
+  '<g class="k2"><g class="drop">'+scPin(200,62,1)+scPin(450,56,2)+scPin(540,112,3)+'</g></g>'+
+  '<g class="k3"><circle cx="200" cy="62" r="25" class="scring"/><circle cx="450" cy="56" r="25" class="scring"/><circle cx="540" cy="112" r="25" class="scring"/></g>'+
+  '<g class="k4">'+scTx(320,202,'Google shows 3 first. AI reads those 3 first too.','t cap','middle')+'</g>',
+ /* a service AI can't find on your site */
+ search:()=>{const m=scT(SCX.miss||'a service',18).toLowerCase(),r=scT(SCX.lead||'A rival',18);
+  return '<g class="k1"><rect x="14" y="40" width="268" height="40" rx="20" class="card"/><circle cx="36" cy="59" r="7" class="lnb"/><path d="M41 64l5 5" class="lnb"/><g class="type">'+scTx(54,65,m+' near me','t xs')+'</g></g>'+
+  '<g class="k2"><path d="M286 60h14" class="dash"/><rect x="304" y="16" width="150" height="138" rx="16" class="card"/>'+scTx(320,40,'Your homepage','t xxs m')+'<rect x="320" y="54" width="90" height="10" rx="5" class="soft"/><rect x="320" y="74" width="110" height="10" rx="5" class="soft"/><rect x="320" y="94" width="70" height="10" rx="5" class="soft"/><g class="scan"><circle cx="404" cy="116" r="17" class="lens"/><path d="M416 128l11 11" class="handle"/></g></g>'+
+  '<g class="k3"><rect x="314" y="160" width="130" height="28" rx="10" class="noc2"/>'+scTx(379,179,'Not mentioned','t xxs w','middle')+'</g>'+
+  '<g class="k4"><path d="M458 86h4" class="dash"/><rect x="462" y="50" width="176" height="72" rx="14" class="hlbw"/>'+scTx(550,80,scT(SCX.lead||'A rival',23),'t xxs w','middle')+scTx(550,104,'lists it ★','t xs w','middle')+'</g>'+
+  '<g class="k5">'+scTx(148,128,'AI can only recommend','t cap','middle')+scTx(148,154,'what it can read.','t cap','middle')+'</g>'},
+ /* a name change: AI sees two practices until something links them */
+ rebrand:()=>{const o=scT(SCX.old,26),n=scT(SCX.nw,26);
+  return '<g class="k1"><rect x="14" y="30" width="222" height="96" rx="16" class="card"/><rect x="14" y="30" width="222" height="10" rx="5" class="fc"/>'+scTx(30,68,o,'t xs')+scTx(30,92,'Years of reviews and links','t xxs m')+scTx(30,112,'Old address, old phone','t xxs m')+'</g>'+
+  '<g class="k2"><rect x="404" y="30" width="222" height="96" rx="16" class="card"/><rect x="404" y="30" width="222" height="10" rx="5" class="fb"/>'+scTx(420,68,n,'t xs')+scTx(420,92,'Starting over','t xxs m')+scTx(420,112,'New address, new phone','t xxs m')+'</g>'+
+  '<g class="k3">'+scOrb(320,78,24)+'<text x="320" y="136" class="t xs c" text-anchor="middle">Two different places?</text></g>'+
+  '<g class="k4"><path d="M238 78h44M358 78h44" class="link"/><rect x="160" y="150" width="320" height="32" rx="16" class="hlg"/>'+scTx(320,171,'“formerly '+scT(SCX.old,30)+'”','t xxs w','middle')+'</g>'+
+  '<g class="k5">'+scTx(320,214,'One practice, with all its history.','t cap','middle')+'</g>'},
+ /* the checks: AI looks at many places before it names anyone */
+ checks:()=>{const P=[['Reviews',1],['Directories',0],['News',0],['Videos',0],['Website',0],['Photos',1]],ok=SCX.okSet;
+  return '<g class="k1">'+scOrb(60,96,30)+scTx(60,150,'Before AI names','t xs m','middle')+scTx(60,168,'anyone, it checks','t xs m','middle')+'</g>'+
+  P.map((p,i)=>{const x=150+i*80,good=ok?ok.has(p[0]):p[1];return '<g class="k'+(i<2?2:i<4?3:4)+'"><rect x="'+(x-34)+'" y="56" width="68" height="80" rx="14" class="card"/>'+scTx(x,124,p[0],'t xxs m','middle')+scChk(x,90,good)+'</g>'}).join('')+
+  '<g class="k5">'+scTx(380,190,'Each one it can\'t confirm makes it pick someone else.','t cap','middle')+'</g>'},
+ /* why now: every month the leader pulls further ahead */
+ gap:()=>'<g class="k1"><path d="M60 170h540" class="ax"/>'+['Now','+3 mo','+6 mo','+9 mo','+12 mo'].map((m,i)=>scTx(60+i*135,192,m,'t xxs m','middle')).join('')+'</g>'+
+  '<g class="k2"><path d="M60 140C200 130 300 100 600 40" class="lr draw"/>'+scTx(600,30,scT(SCX.lead||'The leader',22),'t xs c','end')+'</g>'+
+  '<g class="k3"><path d="M60 148C200 148 300 146 600 140" class="lb draw"/>'+scTx(600,132,'You, waiting','t xs b','end')+'</g>'+
+  '<g class="k4"><path d="M60 140C200 130 300 100 600 40L600 140C300 146 200 148 60 148z" class="gapf"/><path d="M560 56v76" class="arrw"/></g>'+
+  '<g class="k5">'+scTx(250,60,'More reviews, more mentions,','t cap','middle')+scTx(250,86,'more of AI\'s answers.','t cap','middle')+'</g>',
+ /* one team instead of nine vendors */
+ cost:()=>{const V=['Listings','PR','Video','SEO','Website','Reviews','Google','Photos','Links'];
+  return '<g class="k1">'+V.map((v,i)=>{const x=40+(i%3)*92,y=30+Math.floor(i/3)*52;return '<g class="vend" style="--dx:'+(470-x)+'px;--dy:'+(80-y)+'px"><rect x="'+x+'" y="'+y+'" width="82" height="40" rx="10" class="soft2"/>'+scTx(x+41,y+25,v,'t xxs m','middle')+'</g>'}).join('')+'</g>'+
+  '<g class="k2">'+scTx(160,196,'9 vendors, 9 contracts','t xs c','middle')+'</g>'+
+  '<g class="k3"><path d="M330 100h50" class="dash"/><path d="M372 92l8 8-8 8" class="lnb"/></g>'+
+  '<g class="k4"><rect x="400" y="40" width="200" height="120" rx="20" class="one"/>'+scTx(500,94,'One team','t s w','middle')+scTx(500,120,'All 11 fixes','t xs w','middle')+'</g>'+
+  '<g class="k5">'+scTx(500,196,'One plan, one price','t xs b','middle')+'</g>'},
+ /* what it's worth: searches become people, AI picks where they go */
+ worth:()=>'<g class="k1"><circle cx="70" cy="90" r="34" class="card"/><circle cx="66" cy="86" r="12" class="lnb"/><path d="M75 95l10 10" class="lnb"/>'+scTx(70,146,'People search','t xs m','middle')+'</g>'+
+  '<g class="k2"><path d="M110 90h110" class="dash"/>'+scOrb(260,90,28)+scTx(260,146,'They ask AI','t xs m','middle')+'</g>'+
+  '<g class="k3"><path d="M296 82C360 82 390 58 452 58M296 98C360 98 390 132 452 132" class="dash"/><rect x="460" y="30" width="160" height="56" rx="14" class="hlbw"/>'+scTx(540,64,'Book with you','t s w','middle')+'<rect x="460" y="104" width="160" height="56" rx="14" class="noc2"/>'+scTx(540,138,'Book elsewhere','t s w','middle')+'</g>'+
+  '<g class="k4 flow">'+[0,1,2,3,4,5].map(i=>'<circle cx="0" cy="0" r="6" class="'+(i%3===0?'fb':'fc')+' fd" style="--i:'+i+';--ty:'+(i%3===0?-32:42)+'px"/>').join('')+'</g>'+
+  '<g class="k5">'+scTx(320,204,'Being AI\'s answer moves people to the top lane.','t cap','middle')+'</g>',
+ /* the plan: kickoff, fixes month by month, in AI answers by day 90 */
+ plan:()=>'<g class="k1"><path d="M30 150C150 150 170 90 320 90S500 40 610 40" class="roadw"/><path d="M30 150C150 150 170 90 320 90S500 40 610 40" class="roadd"/></g>'+
+  '<g class="k2">'+scFlag(60,148,'This week','fb')+'</g><g class="k3">'+scFlag(200,118,'Month 1','fg')+'</g><g class="k4">'+scFlag(360,86,'Day 90','fgr')+'<rect x="300" y="150" width="200" height="32" rx="16" class="hlg"/>'+scTx(400,171,'In AI answers, or billing stops','t xxs w','middle')+'</g>'+
+  '<g class="k5">'+scFlag(560,44,'Month 8','fc')+'</g><circle r="9" class="car" cx="0" cy="0"/>'};
+function scPin(x,y,n){return '<g><path d="M'+x+' '+(y+30)+'C'+(x-6)+' '+(y+20)+' '+(x-17)+' '+(y+10)+' '+(x-17)+' '+y+'a17 17 0 0 1 34 0c0 '+10+'-11 20-17 30z" class="fg"/>'+scTx(x,y+6,n,'t xs w','middle')+'</g>'}
+function scFlag(x,y,l,c){return '<g><path d="M'+x+' '+y+'V'+(y-38)+'" class="pole"/><path d="M'+x+' '+(y-38)+'h22l-6 7 6 7H'+x+'" class="'+c+'"/>'+scTx(x,y+20,l,'t xxs m','middle')+'</g>'}
+const SCN_FOR={'st-answer':'answer','st-local-map':'map','st-pack':'map','st-demand':'search','st-rebrand':'rebrand','st-hold':'checks','st-why-now':'gap','st-cost':'cost','st-worth':'worth','st-plan':'plan'};
+const SCN_ALT={answer:'Someone asks AI for a recommendation, AI checks the web, and names one business first.',map:'Google shows three businesses first on the map, and AI reads those three first.',
+ search:'Someone searches for a service, AI looks at the homepage, cannot find it, and recommends a business that lists it.',rebrand:'AI sees the old and new names as two practices until something says one was formerly the other.',
+ checks:'AI checks reviews, directories, news, videos, the website and photos before it names anyone.',gap:'Each month the leader gains more reviews and mentions while waiting stays flat, so the gap widens.',
+ cost:'Nine separate vendors replaced by one team and one plan.',worth:'People search, ask AI, and book with whoever AI names.',plan:'A road from kickoff this week, to month 1, to day 90 in AI answers, to month 8.'};
+function stScene(id){const k=Object.keys(SCN_FOR).find(p=>id===p||id.startsWith(p+'-'));if(!k)return '';const n=SCN_FOR[k],h=n==='rebrand'||n==='checks'?224:216;
+ return '<figure class="stscn sc-'+n+'"><svg viewBox="0 0 640 '+h+'" role="img" aria-label="'+X(SCN_ALT[n])+'">'+SCN[n]()+'</svg></figure>'}
+function stSec(id,kick,h,body,cls){return '<section class="sts rv'+(cls?' '+cls:'')+'" id="'+id+'"><div class="stk">'+kick+'</div><h2 class="sth">'+h+'</h2>'+stScene(id)+body+'</section>'}
 const stP=(d,c,t)=>'<path'+(c?' class="'+c+'"':'')+' pathLength="1" d="'+d+'" style="--d:'+t+'s"/>',stO=(x,y,r,t)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="--d:'+t+'s"/>';
 const CHA={1:stP('M30 26h112a16 16 0 0 1 16 16v38a16 16 0 0 1-16 16H72l-22 18V96H30a16 16 0 0 1-16-16V42a16 16 0 0 1 16-16z','',0)+stP('M34 50h92','',.5)+stP('M34 70h62','',.7)+stP('M122 94h72a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14h-10v16l-18-16h-44a14 14 0 0 1-14-14v-26a14 14 0 0 1 14-14z','a',.8)+stP('M160 110l3.5 7.5 8 1-6 5.5 1.8 8-7.3-4-7.3 4 1.8-8-6-5.5 8-1z','a',1.4)+stP('M196 22v16M188 30h16','',1.6)+stP('M14 132v10M9 137h10','',1.8),
  2:stP('M14 156h196','',0)+stP('M40 156v-30','w',.2)+stP('M72 156v-46','w',.3)+stP('M104 156v-36','w',.4)+stP('M136 156v-70','w',.5)+stP('M168 156v-96','w',.6)+stP('M40 118L72 96 104 106 136 72 168 44 200 20','a',.8)+stP('M186 20h14v14','a',1.7)+stO(40,118,4,1.2)+stO(104,106,4,1.4)+stO(168,44,4,1.6),
@@ -3443,7 +3483,7 @@ function stInsights(A){const out=[],{town,svc,noun,ti,ri}=A,T=ti>0?stName2(WHO[t
  /* one row per service: "laser hair removal near me" and "laser hair removal <town>" are the same service, so their searches add up */
  DM.filter(x=>x.term).forEach(x=>{const k=x.term.toLowerCase(),g=byT[k]||(byT[k]={term:x.term,typ:0,on:null});g.typ+=(x.typ??x.v)||0;if(x.on===true)g.on=true;else if(x.on===false&&g.on!==true)g.on=false});
  const svcd=Object.values(byT).sort((a,b)=>b.typ-a.typ);
- if(svcd.length>=2){const miss=svcd.filter(x=>x.on===false),mv=miss.reduce((a,x)=>a+x.typ,0),growT=(ANS.grow||[]).join(' ').toLowerCase();
+ if(svcd.length>=2){const miss=svcd.filter(x=>x.on===false);if(miss[0])SCX.miss=miss[0].term;const mv=miss.reduce((a,x)=>a+x.typ,0),growT=(ANS.grow||[]).join(' ').toLowerCase();
   if(miss.length)add({id:'demand',sec:'st-demand',tone:'bad',w:46+Math.min(14,mv/50)+(miss.some(x=>growT.includes(x.term.toLowerCase()))?20:0)+(/More of one|Sell more/.test(G)?10:0),
    big:miss.length+' of '+svcd.length,lab:'searched services your homepage never mentions',
    h:(miss.length===1?'People in '+X(town)+' search for '+X(miss[0].term.toLowerCase())+' about '+fmt(miss[0].typ??miss[0].v)+' times a month. <em>Your homepage never mentions it.</em>':
@@ -3790,6 +3830,9 @@ function stCost(A,L){const P=planPrice(),old=VEND.reduce((a,x)=>a+x[1],0),n=CK.l
 const trBad=x=>!!(x&&x.tone==='bad'&&/since/.test(x.lab));
 function _unused_stTrustN(t){if(!(t>0))return null;const h=stTrust(t);if(!h)return null;const m=h.match(/<span>(\d+) things AI can confirm<\/span>/g);if(!m||m.length<2)return null;const n=m.map(x=>+x.match(/\d+/)[0]);return {a:n[0],b:n[1]}}
 function vStory(){STCH=[];shareProbe();const A=stData(),{E,town,svc,noun,nn,rows,ri,rival,ti}=A,L=stLocal(A),sc=D.score||{},me=X(ME),when=audDate(AUD_J||null),T=ti>0?stName2(WHO[ti]):null;
+ /* what the explainer scenes say: this business's own names, else neutral words */
+ const SCL={Reviews:'Reputation management',Directories:'Directory listings',News:'PR',Videos:'Video',Website:'Web management',Photos:'Photo codifying'};
+ SCX={me:stName2(B.short||B.full||ME),lead:T,town,svc,old:RB&&RB.old,nw:RB&&RB.new,okSet:new Set(Object.keys(SCL).filter(k=>(D.ct||[]).some(c=>c.c===SCL[k]&&c.st==='p')))};
  const named=AIT?AIT.n:null,asked=AIT?AIT.m:null,INS=stInsights(A),TR=stTraffic(),PK=stPacks(),DM=stDemand(A),MK=stMarket(),PE=stPerEngine();
  /* cover: the one-sentence finding, with the question on a phone */
  let H;
@@ -3798,7 +3841,7 @@ function vStory(){STCH=[];shareProbe();const A=stData(),{E,town,svc,noun,nn,rows
  else if(AIM&&ri>0)H=nm1+' is already one of AI\'s first picks in '+X(town)+'. <em>Next: the searches it still sends elsewhere.</em>';
  else H='AI named '+nm1+' in '+(named!=null?named+' of '+asked:'some')+' answers. <em>Here\'s how to win the rest.</em>';
  const top=rows.find(r=>r.c&&r.c.length||r.ai&&r.ai.length||r.n>0)||rows[0]||null,  /* the most-searched question where AI named someone (live scans keep the names in .ai) */
- topYou=top&&top.n>0,firstN=top&&top.c&&top.c.length?stName2(top.c[0]):null;
+ topYou=top&&top.n>0,firstN=top&&top.c&&top.c.length?stName2(top.c[0]):null;SCX.leadIsMe=!!topYou;
  const nRiv=WHO.length-1,lead='We asked '+stEngs(E)+' the questions people ask when they look for a '+X(svc)+' in '+X(town)+', read every answer, and pulled '+(TR?MONTHS.length+' months of Google data':'Google data')+' on you and '+(nRiv===1?'your closest rival':'your '+nRiv+' closest rivals')+'.';
  const chips=[asked?asked+' AI answers read':'',rows.length?rows.length+' everyday searches':'',nRiv?nRiv+' rivals':'',TR?MONTHS.length+' months of Google visits':'',D.vt?'12 months of search demand':''].filter(Boolean);
  const navf=have=>'<nav class="stnav" aria-label="Chapters"><a class="lg" href="./" data-home title="Start a new search">'+LOGO+'<span>Local AI Registry</span></a><button type="button" class="stcur" aria-expanded="false" aria-label="Chapters"><i>1</i><span>Summary</span><em aria-hidden="true"></em></button><div class="stnl">'+STC.filter(c=>have.includes('id="'+c[0]+'"')).map((c,i)=>'<a href="#'+c[0]+'" data-st="'+c[0]+'"><i>'+(i+1)+'</i>'+c[1]+'</a>').join('')+'</div><button type="button" class="stcta" data-ckx="open">Get started</button><i class="stprog"></i></nav>';
@@ -3813,7 +3856,7 @@ function vStory(){STCH=[];shareProbe();const A=stData(),{E,town,svc,noun,nn,rows
   (gone?' <em>About '+fmt(gone)+' '+(gone===1?noun:noun+'s')+' a month go to someone else.</em>':'');
  const fun=[A.local&&TOTAL?[fmt(TOTAL),'searches a month','for what you offer in '+X(town),'']:null,named!=null?[named+' of '+asked,'AI answers name you','asked like a '+noun+' would',named/asked<.25?'x':'']:null,
   leadN!=null&&T?[leadN+' of '+asked,'answers name '+X(T),'the name AI gives most','o']:null,gone?[fmt(gone),noun+'s a month','who ask AI and book elsewhere','x']:null].filter(Boolean);
- const chS='<section class="sts stsum rv" id="st-sum"><div class="sthd"><div><div class="stk">The short version</div><h2 class="sth">'+(core||sum.length+' things we found that matter most.')+'</h2></div>'+stIll('st-sum')+'</div>'+goal+
+ const chS='<section class="sts stsum rv" id="st-sum"><div class="stk">The short version</div><h2 class="sth">'+(core||sum.length+' things we found that matter most.')+'</h2>'+goal+
   (fun.length>=3?'<div class="stfun">'+fun.map((f,i)=>'<div class="'+f[3]+'" style="--i:'+i+'"><b>'+f[0]+'</b><span>'+f[1]+'</span><small>'+f[2]+'</small></div>').join('<i aria-hidden="true"></i>')+'</div>':'')+
   (sum.length?'<div class="stwhy3"><span class="k">Why, and what we do about it</span>'+sum.map(x=>'<a href="#'+x.sec+'" data-stgo="'+x.sec+'" class="t-'+x.tone+'"><b>'+x.big+'</b><span>'+X(x.lab)+'</span><em>See it →</em></a>').join('')+
    '<a href="#st-plan" data-stgo="st-plan" class="t-plan"><b>Day 90</b><span>In AI answers, or billing stops</span><em>The plan →</em></a></div>':'')+'</section>';
@@ -3983,8 +4026,7 @@ function stCount(root){if(RM)return;root.querySelectorAll('.stfind .b b,.stkpis 
 const STG='.stlt-t,.stlt-f ol,.stdocs,.stlogos,.stdem,.stchips,.csps,.stengp,.sthow,.stpk,.stcal,.stmkt,.stleg';
 function stMotion(){const out=[];
  STAGE.querySelectorAll('.story .sts.rv').forEach(sec=>{sec.classList.remove('rv');sec.classList.add('stsx');
-  /* a headline with a drawing (.sthd): its kicker, headline and drawing reveal on their own, like any other header */
-  [...sec.children].flatMap(c=>c.classList.contains('sthd')?[...c.firstElementChild.children,c.lastElementChild]:[c]).forEach((c,i)=>{if(c.classList.contains('stanc'))return;c.classList.add('rv','rvb');c.style.setProperty('--rd',(c.classList.contains('sth')?.08:0)+'s');out.push(c)})});
+  [...sec.children].forEach((c,i)=>{if(c.classList.contains('stanc'))return;c.classList.add('rv','rvb');c.style.setProperty('--rd',(c.classList.contains('sth')?.08:0)+'s');out.push(c)})});
  STAGE.querySelectorAll(STG).forEach(g=>{g.classList.add('stg');[...g.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,14)))});
  STAGE.querySelectorAll('.sthc.amp svg').forEach(v=>[...v.children].forEach((c,i)=>c.style.setProperty('--j',Math.min(i,40))));
  STAGE.querySelectorAll('.sthg').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i%3)));
