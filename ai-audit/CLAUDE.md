@@ -165,8 +165,10 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   mid-turn it finishes to the nearer page, so a turn is never on screen at rest. Nothing to click, just
   page dots, "1 of 6" and a quiet "Scroll" hint. The ↑ and ↓ keys turn pages while the book is on screen. Pages fill the screen's height but never get wider than the
   chapter card (8px more margin each side on phones); type sized with vh/vw. Reduced motion switches pages without sliding.
-  The chapter card is the header (no second header in the book; `.lrhd` is an empty spacer), so page 1 arrives right under it; pages sit
-  just below the header, not centered. If a page is too tall, `.lrtight` drops its grey "why" line first.
+  The chapter card is the header (no second header in the book; `.lrhd` is hidden), so page 1 follows it. Each page is centered
+  on the screen. Wider screens mix three layouts (`lrA` headline over the picture with the words under it, `lrB` words beside the
+  picture, `lrC` a wide picture over a headline | words row), in the order A B C A B C; phones stack picture then words.
+  A page too tall for the screen switches to `lrB` first; if it still does not fit, `.lrtight` drops the grey "why" lines.
   Each drawing plays once when its page shows. If a frame still can't fit the screen (short or landscape phones), the frames just stack.
   Live audit only: these teaching frames stay in this page. Never copy them into client proposal pages or the `/a/<id>/` preview;
   those go to the client and this is too much background for them.
