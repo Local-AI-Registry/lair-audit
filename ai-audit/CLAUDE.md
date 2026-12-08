@@ -149,6 +149,17 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 - Assurances follow the business type (`trustMed()`). Never promise one business per area or an open spot: the wording is soft
   ("Limited spots": "We take on a small number of businesses like yours in each area") so more than one practice in a town can be
   taken on later. The root `index.html` still mentions area exclusivity; it is off-limits for edits, so change it only on request.
+- Concept drawings (`stIll()`, `STIL`, `STIL_FOR` by section id): a small moving line drawing beside each section headline that
+  explains its idea without numbers (chat answer, map pins, search box, climbing line, name tags linking, checklist, widening gap,
+  boxes into one, people walking in, bars with a star, a road with flags, a magnifier). `stSec()` wraps the kicker and headline with
+  it in `.sthd` (headline left, drawing right, 84px on phones); `stMotion()` reveals the kicker, headline and drawing on their own.
+  Base styles are the finished picture (reduced motion shows it); animations start on `.in`. New section ids get a drawing by adding
+  them to `STIL_FOR`.
+- Keep it short: gap cards show the first sentence of the finding only (`stFirst()`; the full text is in the closed table), the
+  searched-services finding groups searches by service ("laser hair removal near me" and "... <town>" are one service, their
+  searches added), and the searches table leaves "who wins it" blank when the scan has no name for it.
+- The cover phone and "How AI answers today" use the most-searched question where AI named someone (`.c`, live scans' `.ai`, or
+  the business itself), not simply the most-searched one, so a live audit always has its phone.
 - Name change (`stRebrand()`, `RB`): when a business changed its name, our team researches it by hand and saves it on the audit with
   lair-api `PUT /audits/<id>/rebrand` (team key; `DELETE` removes it). `GET /audits/<id>` returns it as `rebrand`, and the story shows
   "Your name change" at the top of chapter 3, plus a "Google visits since ..." finding in the short version when visits fell 25% or more.
