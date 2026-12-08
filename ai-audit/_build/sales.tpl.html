@@ -2099,6 +2099,10 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .stsumd .sdl{font:600 14px/1.25 var(--fb);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stsumd .sdd{display:flex;gap:5px;min-width:0}
 .stsumd .sdd i{flex:1 1 0;min-width:3px;max-width:14px;aspect-ratio:1;border-radius:50%;background:#ECE7DD}
+.stback{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:25;display:inline-flex;align-items:center;gap:8px;padding:11px 18px 11px 14px;border:0;border-radius:999px;background:#0B1A2E;color:#fff;font:700 14px var(--fb);box-shadow:0 10px 30px rgba(11,26,46,.28);cursor:pointer;opacity:0;transform:translate(-50%,12px);transition:opacity .25s ease,transform .25s ease}
+.stback.on{opacity:1;transform:translate(-50%,0)}.stback[hidden]{display:none}.stback:hover{background:#1F4FE0}.stback:focus-visible{outline:3px solid #9DB4FF;outline-offset:2px}
+.stback i{width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 19V6m-6 6 6-6 6 6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 19V6m-6 6 6-6 6 6' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+@media print{.stback{display:none}}
 .stsumd .sdd i.me{background:#1F4FE0}.stsumd .sdd i.sdmi{background:#fff;box-shadow:inset 0 0 0 1.5px #FF8A73}.stsumd p.sdop{color:var(--ink)}.stsumd p.sdop b{color:#D7261B}.stsumd p.sdop+p{margin-top:4px;padding-top:0;border-top:0}.stsumd .sdd i.sdld{background:#8C94A3}
 .stsumd .sdn{font:800 20px var(--fu);text-align:right}.stsumd .sdn.me{color:#1F4FE0}.stsumd .sdn.sdld{color:#5A647A}
 .stsumd p{margin:12px 0 0;padding-top:12px;border-top:1px solid #F0ECE3;font-size:14px;color:var(--muted)}.stsumd p b{color:var(--ink)}
@@ -4175,6 +4179,15 @@ function stWire(){stHero();const rv=[...STAGE.querySelectorAll('.story .rv')].fi
   stWire.io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');stCount(e.target);stWire.io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px',threshold:.08});rv.forEach(el=>stWire.io.observe(el))}
  else rv.forEach(el=>el.classList.add('in'));
  STAGE.querySelectorAll('[data-stgo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();stTo(a.dataset.stgo)}));
+ /* after a jump from the summary, a pill takes them back to it; it leaves once they're back at the summary */
+ const sumS=document.getElementById('st-sum');if(stWire.b)removeEventListener('scroll',stWire.b);
+ if(sumS){let back=STAGE.querySelector('.stback'),from=null,away=false;
+  if(!back){back=document.createElement('button');back.type='button';back.className='stback';back.hidden=true;back.innerHTML='<i aria-hidden="true"></i>Back to summary';STAGE.appendChild(back)}
+  const hide=()=>{back.classList.remove('on');back.hidden=true;away=false};
+  sumS.querySelectorAll('[data-stgo]').forEach(a=>a.addEventListener('click',()=>{from=a;away=false;back.hidden=false;requestAnimationFrame(()=>back.classList.add('on'))}));
+  back.onclick=()=>{const t=from;hide();stTo('st-sum');if(t)setTimeout(()=>t.focus({preventScroll:true}),700)};
+  stWire.b=()=>{if(back.hidden)return;const r=sumS.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)away=true;else if(away)hide()};
+  addEventListener('scroll',stWire.b,{passive:true})}
  const links=[...STAGE.querySelectorAll('.stnav [data-st]')];if(!links.length)return;
  const ids=STC.map(c=>c[0]),secs=ids.map(id=>document.getElementById(id)).filter(Boolean);
  const on=()=>{let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.35)k=i});let hit=null;links.forEach(a=>{const o=a.dataset.st===(secs[k]&&secs[k].id);a.classList.toggle('on',o);if(o)hit=a});

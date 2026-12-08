@@ -68,7 +68,8 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   to someone else."), then one quiet card of dots (`stSumDots()`, `.stsumd`: one dot per AI answer, a row for "You" and a row
   for the leader, plus one line with the searches a month), then "Why, and what we do about it" as a light list (`.stwhy3`: the
   top 3 findings, always one strength, each a colored dot, the number in bold and an arrow to its section, plus a Day 90 row
-  linking to the plan). Keep it calm: no big number tiles here. When they're already named at least as often as every
+  linking to the plan). After a jump from one of these rows, a navy "Back to summary" pill (`.stback`) floats at the bottom;
+  it takes them back to the summary and leaves once they return there. Keep it calm: no big number tiles here. When they're already named at least as often as every
   rival, leading can read as "it's working", so the headline turns to the gap ("No rival gets named more than you. Yet AI
   leaves you out of X of Y answers…"), their empty dots get a coral ring and the card ends with "The opening is the N
   answers that leave you out". No KPI tiles
