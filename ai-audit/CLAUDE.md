@@ -154,12 +154,18 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 - Assurances follow the business type (`trustMed()`). Never promise one business per area or an open spot: the wording is soft
   ("Limited spots": "We take on a small number of businesses like yours in each area") so more than one practice in a town can be
   taken on later. The root `index.html` still mentions area exclusivity; it is off-limits for edits, so change it only on request.
+- Chapter 2 opens by teaching (`stHow()`, section `st-how`, class `stlrn`): six drawn frames (`LRF` drawings, `LRT` words), picture
+  beside words with sides alternating, stacked on phones: people ask now, one answer not ten links, AI recommends who it can trust
+  (what others say about you is folded in here), trust is earned by looking the same everywhere, AI can only recommend what it can
+  read, and the snowball. Words are the same for every business; frame 5's bubble uses their missing service (`SCX.miss`). Each
+  frame ends with a link to the part of their audit it explains (`.lrgo`, hidden when that section isn't in the audit); only those
+  links carry their numbers. One short draw-in per frame as it scrolls in, then still.
 - Explainer scenes (`stScene()`, `SCN`, `SCN_FOR`, words from `SCX`): a quiet, plain-language picture beside the headline of the
-  sections where one explains the idea (`stSec()` puts them in `.sthx`: headline left, scene right; stacked under 900px): AI checks the web and names one business (answer), Google's top 3 map spots (map), a
-  searched service the homepage never mentions (demand), two names AI keeps apart until "formerly" links them (rebrand), the places
-  AI checks, ticked from the business's own results (checks), searchers to AI to two lanes (worth), the road to day 90 (plan).
+  sections where one explains the idea (`stSec()` puts them in `.sthx`: headline left, scene right; stacked under 900px): Google's top 3 map spots (map),
+  searchers to AI to two lanes (worth), the road to day 90 (plan). Only these. How AI answers, what people search for, the name
+  change and what holds you back have none on purpose: those headlines sat lost among diagrams, so keep them plain.
   They are not the main attraction: no card, max 600px wide, muted caption; steps `k1`..`k5` fade in once in about a second and
-  nothing loops. Why now and the cost have none (their own diagrams sit right under the headline). Names come only from the audit,
+  nothing loops. Names come only from the audit,
   else neutral words. Text lives inside the SVG (640 wide), so keep labels short and check at 390px.
 - Keep it short: gap cards show the first sentence of the finding only (`stFirst()`; the full text is in the closed table), the
   searched-services finding groups searches by service ("laser hair removal near me" and "... <town>" are one service, their
