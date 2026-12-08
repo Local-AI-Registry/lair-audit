@@ -2121,6 +2121,25 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 @media (max-width:600px){.stsumd{padding:18px 16px 14px}.stsumd .sdr{grid-template-columns:minmax(0,1fr) 30px;gap:4px 10px}.stsumd .sdl{grid-column:1/-1}
  .stsumd .sdd{gap:3px}.stsumd .sdd i{max-width:11px}.stsum .stwhy3 a>span{font-size:14.5px}}
 /* explainer scenes (stScene) */
+/* chapter 2 opener (stHow): six drawn frames, picture beside words, sides alternate; stacked on phones */
+.stlrn .lrf{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:center;padding:30px 0;border-top:1px solid var(--rule)}
+.stlrn .lrf.lrr{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.stlrn .lrf.lrr .lrpic{order:2}
+.stlrn .lrpic{background:#fff;border-radius:24px;padding:clamp(12px,2vw,22px);border:1px solid #EAE5DA}
+.stlrn svg{display:block;width:100%;height:auto;overflow:visible}
+.stlrn svg *{transform-box:fill-box;transform-origin:center}
+.stlrn svg text{font:700 19px var(--fb);fill:#0B1A2E}.stlrn svg .lrw{fill:#fff}.stlrn svg .lrtm{fill:#5A647A;font-weight:600;font-size:17px}.stlrn svg .lrtc{fill:#C2381E}
+.stlrn .lrp{fill:#fff;stroke:#E4DED2;stroke-width:2}.stlrn .lrs{fill:#ECE7DD}.stlrn .lrb{fill:#1F4FE0}.stlrn .lrbt{fill:#E8EEFF}.stlrn .lrc{fill:#FF5A3C}.stlrn .lrct{fill:#FFF0EC;stroke:#FF5A3C;stroke-width:2}.stlrn .lrg{fill:#0E8A5F}.stlrn .lrk{fill:#0B1A2E}.stlrn .lrst{fill:#FFB020}
+.stlrn .lrln{fill:none;stroke:#8C94A3;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.stlrn .lrlb{fill:none;stroke:#1F4FE0;stroke-linecap:round}.stlrn .lrlw{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.stlrn .lraw{stroke:#fff;stroke-width:6;opacity:.55}.stlrn .lrdc{fill:none;stroke:#FF5A3C;stroke-width:2.5;stroke-dasharray:6 6}.stlrn .lrhill{fill:none;stroke:#ECE7DD;stroke-width:22;stroke-linecap:round}
+.stlrn .lrn{display:inline-flex;align-items:center;gap:8px;font:700 13px var(--fb);color:#1F4FE0;margin-bottom:8px}.stlrn .lrn b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#E8EEFF}
+.stlrn h3{font:500 clamp(24px,2.6vw,32px)/1.12 var(--fs);letter-spacing:-.01em;color:var(--ink);margin:0 0 10px}.stlrn h3 em{font-style:italic;color:var(--muted)}
+.stlrn .lrsay{font-size:17px;line-height:1.5;color:var(--ink);margin:0 0 12px}
+.stlrn .lrwhy{font-size:15px;line-height:1.5;color:var(--muted);margin:0 0 16px;padding-left:14px;border-left:3px solid var(--rule)}
+.stlrn .lrgo{display:inline-flex;gap:8px;align-items:center;font:700 14px var(--fb);color:#1F4FE0;text-decoration:none;padding:9px 14px;border-radius:12px;background:#EEF2FF}.stlrn .lrgo:hover{background:#DCE5FF}.stlrn .lrgo i{font-style:normal}
+:is(.in .lrf,.lrf.in) .lr1{animation:lrUp .5s ease both}:is(.in .lrf,.lrf.in) .lr2{animation:lrUp .5s ease .3s both}:is(.in .lrf,.lrf.in) .lr3{animation:lrPop .5s cubic-bezier(.3,1.6,.5,1) .6s both}:is(.in .lrf,.lrf.in) .lr4{animation:lrUp .5s ease .85s both}:is(.in .lrf,.lrf.in) .lrfade{animation:lrFade 1s ease .5s both}
+@keyframes lrUp{from{opacity:0;transform:translateY(12px)}}@keyframes lrPop{from{opacity:0;transform:scale(.4)}}@keyframes lrFade{to{opacity:.35}}
+@media (max-width:760px){.stlrn .lrf,.stlrn .lrf.lrr{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 0}.stlrn .lrf.lrr .lrpic{order:0}.stlrn .lrpic{padding:6px;border-radius:18px}}
+@media (prefers-reduced-motion:reduce){.stlrn svg *{animation:none!important}}
 .stscn{margin:0 0 22px;opacity:.92}
 .sthx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:40px;align-items:center;margin:0 0 30px}.sthx .sth{margin-bottom:0;font-size:clamp(26px,2.9vw,34px)}.sthx .stscn{margin:0}
 @media (max-width:900px){.sthx{display:block;margin:0}.sthx .sth{margin-bottom:22px;font-size:clamp(28px,3.8vw,42px)}.sthx .stscn{margin:0 0 22px}}
@@ -3683,13 +3702,57 @@ const FIXM={'Directory listings':1,'Google profile':1,'Web management':1,'Reputa
 /* closes each market section: what we do about it, and one real thing we'd do for this business */
 function stHelp(t,ex){return '<div class="sthelp"><span class="hk">What we\'ll do</span><p>'+(ex||t)+'</p></div>'}
 /* how AI picks a business: the question, the 11 places it checks (in your colors), the name it gives */
-function stHow(A,T){const ck=CK.filter(c=>!/AI monitoring/.test(c.c)),top=A.rows.find(r=>r.v)||A.rows[0];if(ck.length<6||!top)return '';
- const you=top.n>0,bad=ck.filter(c=>/^[FN]/.test(c.st||'')).length;
- return stSec('st-how','How AI picks a business','AI doesn\'t rank websites. <em>It names the business it can confirm in the most places.</em>',
-  '<div class="sthow"><div class="hw"><span class="hk">1 · Someone asks</span><div class="hq">'+X(top.q)+'</div></div><i class="hl" aria-hidden="true"></i>'+
-  '<div class="hw"><span class="hk">2 · AI checks '+ck.length+' places</span><div class="hg">'+ck.map((c,i)=>'<span class="s-'+stName(c.st)+'" style="--i:'+i+'" title="'+X(SHORTC[c.c]||c.c)+'">'+stIco(c.c,'currentColor')+'<em>'+X(SHORTC[c.c]||c.c)+'</em></span>').join('')+'</div></div><i class="hl" aria-hidden="true"></i>'+
-  '<div class="hw"><span class="hk">3 · It names who checks out</span><div class="ha'+(you?' y':'')+'"><b>'+(you?'★ '+X(stName2(B.short||B.full||ME)):'Someone else')+'</b><small>'+(you?'You checked out on this one.':bad+' of your '+ck.length+' places came up short, so AI went with a business it could confirm.')+'</small></div></div></div>'+
-  stSrc('Green: you pass. Amber: needs work. Red: failed. Each one is a check from this audit.'))}
+/* chapter 2 opener: how AI picks a business, taught in six drawn frames (same words for everyone; only the links carry their numbers) */
+const LRCK='<path d="M-6 0l4 4 8-8" class="lrlw" style="stroke-width:3"/>',LRX='<path d="M-5-5l10 10m0-10-10 10" class="lrlw" style="stroke-width:3"/>';
+const lrStar=(x,y,r)=>{let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,q=k%2?r*.45:r;d+=(k?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+' '+(y+q*Math.sin(a)).toFixed(1)}return '<path d="'+d+'z" class="lrst"/>'};
+const lrShop=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" class="lrp"/><path d="M'+(x-6)+' '+y+'h'+(w+12)+'l-10-28H'+(x+4)+'z" class="lrc"/>'+
+ [1,2,3,4].map(k=>'<path d="M'+(x+k*w/5)+' '+(y-28)+'v28" class="lraw"/>').join('')+'<rect x="'+(x+w/2-14)+'" y="'+(y+h-54)+'" width="28" height="54" rx="4" class="lrbt"/>';
+const lrPerson=(x,y,c)=>'<circle cx="'+x+'" cy="'+y+'" r="18" class="'+c+'"/><path d="M'+(x-30)+' '+(y+64)+'c0-24 13-38 30-38s30 14 30 38z" class="'+c+'"/>';
+const lrTile=(x,y,ic)=>'<g transform="translate('+x+' '+y+')"><rect width="76" height="62" rx="14" class="lrp"/>'+ic+'</g>';
+const LRF=[
+ ()=>'<g class="lr1"><rect x="20" y="118" width="160" height="46" rx="23" class="lrp"/><circle cx="46" cy="141" r="8" class="lrln"/><path d="M52 147l7 7" class="lrln"/><text x="68" y="147" class="lrtm">near me</text><text x="100" y="196" class="lrtm" text-anchor="middle">Before</text></g>'+
+  '<path d="M196 141h40m-12-12 12 12-12 12" class="lrln lr2"/>'+
+  '<g class="lr3"><rect x="252" y="40" width="212" height="132" rx="24" class="lrb"/><path d="M300 170l-4 26 28-26z" class="lrb"/><text x="272" y="82" class="lrw">Who\'s the best one</text><text x="272" y="110" class="lrw">near me that\'s open</text><text x="272" y="138" class="lrw">on Saturday?</text></g>'+
+  '<g class="lr4">'+lrPerson(292,226,'lrk')+'<text x="400" y="262" class="lrtm" text-anchor="middle">Now</text></g>',
+ ()=>'<g class="lr1"><rect x="20" y="24" width="170" height="240" rx="18" class="lrp"/><g class="lrfade">'+[0,1,2,3,4].map(k=>'<rect x="40" y="'+(46+k*44)+'" width="'+[96,84,104,76,92][k]+'" height="10" rx="5" class="lrb"/><rect x="40" y="'+(62+k*44)+'" width="'+[128,120,110,124,116][k]+'" height="8" rx="4" class="lrs"/>').join('')+'</g><text x="105" y="292" class="lrtm" text-anchor="middle">A page of links</text></g>'+
+  '<path d="M206 150h40m-12-12 12 12-12 12" class="lrln lr2"/>'+
+  '<g class="lr3"><rect x="262" y="84" width="200" height="132" rx="22" class="lrp"/><circle cx="290" cy="114" r="14" class="lrb"/><path d="M290 105v18M281 114h18" class="lrlw" style="stroke-width:3"/><text x="314" y="120" class="lrtm">AI\'s answer</text><rect x="282" y="144" width="160" height="48" rx="14" class="lrg"/><text x="362" y="175" class="lrw" text-anchor="middle">★ One name</text></g>'+
+  '<text x="362" y="250" class="lrtm lr4" text-anchor="middle">One answer</text>',
+ ()=>'<g class="lr1">'+lrShop(186,150,108,100)+'</g>'+
+  '<g class="lr2">'+lrTile(40,40,lrStar(38,32,15))+lrTile(40,176,'<rect x="16" y="16" width="44" height="30" rx="4" class="lrs"/><rect x="22" y="22" width="16" height="10" rx="2" class="lrb"/>')+
+  lrTile(364,40,'<path d="M38 14c-9 0-15 7-15 15 0 11 15 22 15 22s15-11 15-22c0-8-6-15-15-15z" class="lrb"/><circle cx="38" cy="29" r="5" class="lrp" style="stroke:none"/>')+lrTile(364,176,'<path d="M30 18v26l22-13z" class="lrc"/>')+
+  '<rect x="150" y="16" width="132" height="44" rx="14" class="lrp"/><text x="216" y="45" text-anchor="middle" style="font-size:16px">"Best in town"</text></g>'+
+  '<g class="lr3"><g transform="translate(128 62)"><circle r="13" class="lrg"/>'+LRCK+'</g><g transform="translate(128 198)"><circle r="13" class="lrg"/>'+LRCK+'</g><g transform="translate(352 62)"><circle r="13" class="lrg"/>'+LRCK+'</g><g transform="translate(352 198)"><circle r="13" class="lrc"/>'+LRX+'</g></g>'+
+  '<g class="lr4"><circle cx="306" cy="104" r="36" class="lrbt" style="opacity:.85"/><circle cx="306" cy="104" r="36" class="lrlb" style="stroke-width:8"/><path d="M331 129l24 24" class="lrlb" style="stroke-width:12"/></g>',
+ ()=>{const card=(x,y,t,bad)=>'<rect x="'+x+'" y="'+y+'" width="112" height="70" rx="12" class="'+(bad?'lrct':'lrp')+'"/><text x="'+(x+56)+'" y="'+(y+32)+'" text-anchor="middle" style="font-size:16px"'+(bad?' class="lrtc"':'')+'>'+t+'</text><rect x="'+(x+24)+'" y="'+(y+46)+'" width="64" height="8" rx="4" class="'+(bad?'lrc':'lrs')+'"'+(bad?' style="opacity:.4"':'')+'/>';
+  return '<g class="lr1">'+card(20,34,'Your Name')+card(146,34,'Your Name')+card(272,34,'Your Name')+'</g><g class="lr3"><circle cx="432" cy="69" r="30" class="lrg"/><path d="M419 69l9 9 16-16" class="lrlw"/></g>'+
+   '<text x="202" y="140" class="lrtm" text-anchor="middle">Matches everywhere: AI trusts it</text>'+
+   '<g class="lr2">'+card(20,176,'Your Name')+card(146,176,'Old Name',1)+card(272,176,'Your Nm Co',1)+'</g><g class="lr4"><circle cx="432" cy="211" r="30" class="lrc"/><text x="432" y="222" text-anchor="middle" class="lrw" style="font-size:30px">?</text></g>'+
+   '<text x="202" y="282" class="lrtm" text-anchor="middle">Mixed up: AI isn\'t sure</text>'},
+ ()=>{const m=X(scT(SCX.miss||'That service',20)),cap=m.charAt(0).toUpperCase()+m.slice(1);
+  return '<g class="lr1"><rect x="12" y="14" width="216" height="80" rx="20" class="lrb"/><path d="M40 92l-2 20 20-20z" class="lrb"/><text x="120" y="47" class="lrw" text-anchor="middle" style="font-size:17px">'+cap+'</text><text x="120" y="74" class="lrw" text-anchor="middle" style="font-size:17px">near me?</text></g>'+
+   '<g class="lr2"><rect x="30" y="128" width="178" height="150" rx="14" class="lrp"/><text x="119" y="152" class="lrtm" text-anchor="middle">Your website</text><rect x="48" y="166" width="142" height="28" rx="8" class="lrs"/><rect x="48" y="202" width="142" height="28" rx="8" class="lrs"/><rect x="48" y="238" width="142" height="28" rx="8" class="lrdc"/><text x="119" y="258" class="lrtc" text-anchor="middle" style="font-size:15px">not mentioned</text></g>'+
+   '<path d="M220 203h36m-11-11 11 11-11 11" class="lrln lr3"/>'+
+   '<g class="lr4"><rect x="270" y="128" width="190" height="150" rx="14" class="lrp"/><text x="365" y="152" class="lrtm" text-anchor="middle">Another website</text><rect x="288" y="166" width="154" height="28" rx="8" class="lrs"/><rect x="288" y="202" width="154" height="28" rx="8" class="lrs"/><rect x="288" y="238" width="154" height="28" rx="8" class="lrg"/><text x="365" y="258" class="lrw" text-anchor="middle" style="font-size:15px">Listed here ★</text></g>'},
+ ()=>'<path d="M20 70C140 80 220 150 300 200S420 270 470 276" class="lrhill"/>'+
+  '<g class="lr1"><circle cx="70" cy="58" r="14" class="lrp"/><text x="70" y="30" class="lrtm" text-anchor="middle">Named</text></g>'+
+  '<g class="lr2"><circle cx="190" cy="108" r="24" class="lrp"/>'+lrStar(190,108,10)+'<text x="190" y="68" class="lrtm" text-anchor="middle">Chosen</text></g>'+
+  '<g class="lr3"><circle cx="300" cy="166" r="34" class="lrp"/>'+lrStar(288,158,10)+lrStar(312,174,10)+'<text x="300" y="114" class="lrtm" text-anchor="middle">Reviewed</text></g>'+
+  '<g class="lr4"><circle cx="420" cy="214" r="48" class="lrb"/>'+lrStar(402,206,12)+lrStar(434,196,12)+lrStar(424,236,12)+'<text x="420" y="150" class="lrtm" text-anchor="middle">Named again</text></g>'];
+const LRT=[
+ ['People ask now','People stopped searching. <em>They started asking.</em>','Two words in a box became a whole question, asked the way you\'d ask a friend.','Longer questions carry more detail, like open Saturday or good for beginners. AI picks the business whose information matches all of it.','Before: a short search typed in a box. Now: a whole question asked out loud.'],
+ ['One answer','Google gave ten choices. <em>AI gives one.</em>','There\'s no page two. If AI doesn\'t say your name, the customer never hears it.','Fourth place on Google still got clicks. In an AI answer, the first name gets the call.','Google shows a page of links. AI gives one answer with one name.'],
+ ['Trust','AI doesn\'t rank websites. <em>It recommends who it can trust.</em>','Before it names anyone, AI checks what the web says about them: reviews, news, maps, videos and local lists.','Your website is a start. What customers, reporters and local lists say is what AI believes. Every place that vouches for you counts; every place it can\'t confirm, it picks someone it can.','AI looks at a business through a magnifying glass and checks reviews, news, maps, videos and local lists.'],
+ ['Consistency','AI\'s trust is earned <em>by looking the same everywhere.</em>','Same name, same phone, same address on every site. When it all matches, AI trusts it. When it doesn\'t, AI isn\'t sure you\'re one business.','Old names, old numbers and old addresses split one business into several in AI\'s eyes, and none of them looks strong.','Three matching name cards make AI sure. Cards with different names leave AI unsure.'],
+ ['Your website','AI can only recommend <em>what it can read.</em>','If you offer it but your website never says it, AI doesn\'t know. It sends that customer to someone who wrote it down.','Each service needs its own plain words on a page AI can read. Menus and price lists inside pictures don\'t count.','Someone asks for a service. Your website doesn\'t mention it, so AI recommends a website that does.'],
+ ['It snowballs','The first name AI trusts <em>keeps winning.</em>','AI names you, people come, they leave reviews, so AI names you even more. It rolls downhill and grows.','It works the same way for a rival. Whoever starts rolling first is the hardest to catch.','A snowball rolls downhill and grows: named, chosen, reviewed, named again.']];
+function stHow(A,T){const named=AIT?AIT.n:null,asked=AIT?AIT.m:null,np=CK.filter(c=>/^P/.test(c.st||'')).length;
+ const go=[['st-answer-1','See what AI said when we asked'],['st-answer-1',named!=null&&asked?'You: named in '+named+' of '+asked+' answers':'See how AI answers today'],
+  ['st-hold-1',CK.length?'You: '+np+' of '+CK.length+' checks pass':'See what holds you back'],RB?['st-rebrand','See your name change']:['st-hold-1','See your listings'],['st-demand','See what people search for'],['st-why-now','See why timing matters']];
+ const fr=LRT.map((t,i)=>'<div class="lrf'+(i%2?' lrr':'')+'"><div class="lrpic"><svg viewBox="0 0 480 300" role="img" aria-label="'+X(t[4])+'">'+LRF[i]()+'</svg></div>'+
+  '<div class="lrtx"><span class="lrn"><b>'+(i+1)+'</b>'+t[0]+'</span><h3>'+t[1]+'</h3><p class="lrsay">'+t[2]+'</p><p class="lrwhy">'+t[3]+'</p>'+
+  '<a class="lrgo" href="#'+go[i][0]+'" data-stgo="'+go[i][0]+'">'+X(go[i][1])+' <i aria-hidden="true">→</i></a></div></div>').join('');
+ return stSec('st-how','How AI picks a business','AI picks businesses differently than Google. <em>Here\'s how, in six pictures.</em>',fr,'stlrn')}
 /* the Blueprint: all 11 spokes, today and after, with each spoke's fix (tap a spoke) */
 function stBlue(A){const n=CK.length;if(n<6)return '';const W=880,H=640,C=[440,320],R=205;
  const nodes=CK.map((c,i)=>{const a=-Math.PI/2+i/n*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),x=C[0]+ca*R,y=C[1]+sa*R,s=stName(c.st),nm=X(SHORTC[c.c]||c.c);
@@ -4062,6 +4125,7 @@ function stWire(){stHero();const rv=[...STAGE.querySelectorAll('.story .rv')].fi
   stWire.io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');stCount(e.target);stWire.io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px',threshold:.08});rv.forEach(el=>stWire.io.observe(el))}
  else rv.forEach(el=>el.classList.add('in'));
  STAGE.querySelectorAll('[data-stgo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();stTo(a.dataset.stgo)}));
+ STAGE.querySelectorAll('.stlrn .lrgo').forEach(a=>{if(!document.getElementById(a.dataset.stgo))a.hidden=true});
  /* after a jump from the summary, a pill takes them back to it; it leaves once they're back at the summary */
  const sumS=document.getElementById('st-sum');if(stWire.b)removeEventListener('scroll',stWire.b);
  if(sumS){let back=STAGE.querySelector('.stback'),from=null,away=false;
