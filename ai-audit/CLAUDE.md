@@ -68,7 +68,7 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   to someone else."), then one quiet card of dots (`stSumDots()`, `.stsumd`: one dot per AI answer, a row for "You" and a row
   for the leader, plus one line with the searches a month), then "Why, and what we do about it" as a light list (`.stwhy3`: the
   top 3 findings, always one strength, each a colored dot, the number in bold and an arrow to its section, plus a Day 90 row
-  linking to the plan). After a jump from one of these rows, a navy "Back to summary" pill (`.stback`) floats at the bottom;
+  linking to the plan). The summary ends with a quiet "What we looked at" line (answers read, searches, rivals, months of data) and the "Share the preview" button (`.stmeth`); the cover stays clean: kicker, prepared for, headline, one lead sentence and the phone. After a jump from one of these rows, a navy "Back to summary" pill (`.stback`) floats at the bottom;
   it takes them back to the summary and leaves once they return there. Keep it calm: no big number tiles here. When they're already named at least as often as every
   rival, leading can read as "it's working", so the headline turns to the gap ("No rival gets named more than you. Yet AI
   leaves you out of X of Y answers…"), their empty dots get a coral ring and the card ends with "The opening is the N
@@ -78,7 +78,7 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   (`stHelp(text, example)` shows one line: the specific example built from their data, else the general line). The fix is told
   inside the story: chapter 3 ends with a navy link card into the Blueprint ("These N usually take a separate vendor each. We fix
   them as one plan: the Blueprint"), and the plan timeline lists each month's checks (`FIXM`). Gap cards carry no fix line.
-- 1 Where you stand (`st-answer`, never "the bad news"): opens with `stHow()` ("How AI picks a business", the primer for anyone new
+- 1 How AI picks a business (`st-answer`, was "Where you stand"; the chapter card's line is "AI picks businesses differently than Google. Here's how, in six pictures.", never "the bad news"): opens with `stHow()` ("How AI picks a business", the primer for anyone new
   to AI search), then one section (`#st-search` is an anchor span in it), "How AI answers today" (`st-answer-1`; `#st-answer-2` and
   `#st-score` are anchor spans inside it): their biggest search as a chat beside one board (who AI names near you as bars, you
   included, plus pills for answers naming you per assistant), then the searches that matter, and the Google visits chart when visits are falling.
@@ -141,7 +141,7 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   `<details>`; `stTo()` opens it when a link points inside). Checks use plain names (`SHORTC`: Reviews, News coverage, Search basics,
   Photo tags, Website care, AI tracking, Articles about you, Best-of lists), "Google's top 3 map spots" never "map pack", and the plan
   phases (`PHS`) avoid SEO terms. The worth section shows "Based on $X average spend per <noun>. Change" (`stSpendVis()`).
-- Design pass 3 (calm, clean): nav labels are short (Summary, Where you stand, Your market, What's missing, The fix, Why now, Cost,
+- Design pass 3 (calm, clean): nav labels are short (Summary, How AI picks, Your market, What's missing, The fix, Why now, Cost,
   Worth it, Plan) so the bar fits from 1024px (between 601 and 1180px the number dots and the wordmark hide). Chapter cards have no
   big outlined number (it disagreed with the nav's numbering). Navy is kept for chapter cards, the Blueprint price card, the price
   card and the closing band; callouts (`.stcall`), the worth total (`.stworth2`) and a lone "What it means" are white cards.
@@ -154,12 +154,37 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 - Assurances follow the business type (`trustMed()`). Never promise one business per area or an open spot: the wording is soft
   ("Limited spots": "We take on a small number of businesses like yours in each area") so more than one practice in a town can be
   taken on later. The root `index.html` still mentions area exclusivity; it is off-limits for edits, so change it only on request.
+- Chapter 2 opens by teaching (`stHow()`, section `st-how`, class `stlrn`): six drawn frames (`LRF` drawings, `LRT` words), picture
+  beside words with sides alternating, stacked on phones: people ask now, one answer not ten links, AI recommends who it can trust
+  (what others say about you is folded in here), trust is earned by looking the same everywhere, AI can only recommend what it can
+  read, and the snowball. Words are the same for every business; frame 5's bubble uses their missing service (`SCX.miss`). Each
+  frame ends with a link to the part of their audit it explains (`.lrgo`, hidden when that section isn't in the audit); only those
+  links carry their numbers. It reads like a picture book (`lrBook()`): the stage pins under the nav and each stretch of scrolling
+  (80% of a screen) turns one page as one upward move: the page drifts up and fades out while the next rises from below and
+  fades in (the old one is mostly gone first), following the scroll itself (scrubbed, backwards too). When scrolling stops
+  mid-turn it finishes to the nearer page, so a turn is never on screen at rest. Nothing to click, just
+  page dots, "1 of 6" and a quiet "Scroll" hint. The ↑ and ↓ keys turn pages while the book is on screen. Pages fill the screen's height but never get wider than the
+  chapter card (8px more margin each side on phones); type sized with vh/vw. Reduced motion switches pages without sliding.
+  The chapter card is the header (no second header in the book; `.lrhd` is hidden), so page 1 follows it. Each page is centered
+  on the screen. Wider screens mix three layouts (`lrA` headline over the picture with the words under it, `lrB` words beside the
+  picture, `lrC` a headline | words row over a wide picture), in the order A B C A B C; phones stack picture then words.
+  On wider screens the headline is never under the picture (fine on phones).
+  A page too tall for the screen switches to `lrB` first; if it still does not fit, `.lrtight` drops the grey "why" lines.
+  Each drawing plays once when its page shows. If a frame still can't fit the screen (short or landscape phones), the frames just stack.
+  The book ends on a 7th page, the scorecard (`.lrS`): "Six rules. Here's how you're doing on each." One row per rule with
+  this business's own result (green good, coral bad, blue context) and a jump to its section: 1 search trend (`stMarket().chg`),
+  2 named in n of m answers, 3 checks passing, 4 their name change (`RB`) else directory listings, 5 the demand insight
+  (services the homepage never mentions), 6 who AI names most (`AIM`, only when `AIM[0]` equals rule 2's count, so the rows never disagree). Fewer than six rows: "on the ones we measured". A rule without data drops out (fewer than 3: no page);
+  a row whose section is missing loses its link. After the book one line bridges into their answers ("Rule 2 says AI gives
+  one answer. Here's whose name it gave when we asked.").
+  Live audit only: these teaching frames stay in this page. Never copy them into client proposal pages or the `/a/<id>/` preview;
+  those go to the client and this is too much background for them.
 - Explainer scenes (`stScene()`, `SCN`, `SCN_FOR`, words from `SCX`): a quiet, plain-language picture beside the headline of the
-  sections where one explains the idea (`stSec()` puts them in `.sthx`: headline left, scene right; stacked under 900px): AI checks the web and names one business (answer), Google's top 3 map spots (map), a
-  searched service the homepage never mentions (demand), two names AI keeps apart until "formerly" links them (rebrand), the places
-  AI checks, ticked from the business's own results (checks), searchers to AI to two lanes (worth), the road to day 90 (plan).
+  sections where one explains the idea (`stSec()` puts them in `.sthx`: headline left, scene right; stacked under 900px): Google's top 3 map spots (map),
+  searchers to AI to two lanes (worth), the road to day 90 (plan). Only these. How AI answers, what people search for, the name
+  change and what holds you back have none on purpose: those headlines sat lost among diagrams, so keep them plain.
   They are not the main attraction: no card, max 600px wide, muted caption; steps `k1`..`k5` fade in once in about a second and
-  nothing loops. Why now and the cost have none (their own diagrams sit right under the headline). Names come only from the audit,
+  nothing loops. Names come only from the audit,
   else neutral words. Text lives inside the SVG (640 wide), so keep labels short and check at 390px.
 - Keep it short: gap cards show the first sentence of the finding only (`stFirst()`; the full text is in the closed table), the
   searched-services finding groups searches by service ("laser hair removal near me" and "... <town>" are one service, their
