@@ -2305,7 +2305,10 @@ details.stsrc p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--muted
 }
 
 .stshare{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:8px 14px 8px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font:600 13.5px var(--fb);cursor:pointer;transition:background .2s}
-.stshare:hover{background:rgba(255,255,255,.16)}.stshare svg{width:16px;height:16px}
+.stshare:hover{background:rgba(255,255,255,.16)}
+.stmeth{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:26px}
+.stmeth p{flex:1 1 320px;margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}.stmeth p b{display:block;font:700 11px var(--fb);letter-spacing:.14em;text-transform:uppercase;margin-bottom:2px}
+.stmeth .stshare{margin:0;border-color:var(--rule);background:#fff;color:var(--ink)}.stmeth .stshare:hover{background:#EEF2FF}.stshare svg{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -3859,8 +3862,9 @@ function vStory(){STCH=[];shareProbe();const A=stData(),{E,town,svc,noun,nn,rows
  const nRiv=WHO.length-1,lead='We asked '+stEngs(E)+' the questions people ask when they look for a '+X(svc)+' in '+X(town)+', read every answer, and pulled '+(TR?MONTHS.length+' months of Google data':'Google data')+' on you and '+(nRiv===1?'your closest rival':'your '+nRiv+' closest rivals')+'.';
  const chips=[asked?asked+' AI answers read':'',rows.length?rows.length+' everyday searches':'',nRiv?nRiv+' rivals':'',TR?MONTHS.length+' months of Google visits':'',D.vt?'12 months of search demand':''].filter(Boolean);
  const navf=have=>'<nav class="stnav" aria-label="Chapters"><a class="lg" href="./" data-home title="Start a new search">'+LOGO+'<span>Local AI Registry</span></a><button type="button" class="stcur" aria-expanded="false" aria-label="Chapters"><i>1</i><span>Summary</span><em aria-hidden="true"></em></button><div class="stnl">'+STC.filter(c=>have.includes('id="'+c[0]+'"')).map((c,i)=>'<a href="#'+c[0]+'" data-st="'+c[0]+'"><i>'+(i+1)+'</i>'+c[1]+'</a>').join('')+'</div><button type="button" class="stcta" data-ckx="open">Get started</button><i class="stprog"></i></nav>';
- const cover='<header class="stcov" id="st-top"><div class="stcvi"><div class="stcvt"><div class="stk">AI visibility audit'+(when?' · '+X(when):'')+'</div><div class="stfor">Prepared for <b>'+X(B.full||ME)+'</b>'+(B.city?' · '+X(B.city):'')+'</div>'+(new URLSearchParams(location.search).get('audit')?'<button type="button" class="stshare" data-stshare><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10M6 6l4-3.5L14 6M4 10.5V16a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 16 16v-5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Share the preview</span></button>':'')+'<h1>'+H+'</h1><p class="stlead">'+lead+'</p>'+
-  '<div class="stchips">'+chips.map(c=>'<span>'+c+'</span>').join('')+'</div></div>'+(top&&(firstN||top.n>0||top.ai&&top.ai.length)?stPhone(top.q,stName2(B.short||B.full||ME),topYou):'')+'</div><div class="stcart" data-deco aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i>'+stStars()+'<b class="sh s1"></b><b class="sh s2"></b><b class="sh s3"></b></div><div class="stcue" aria-hidden="true">Scroll<i></i></div></header>';
+ const shareB=(new URLSearchParams(location.search).get('audit')?'<button type="button" class="stshare" data-stshare><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10M6 6l4-3.5L14 6M4 10.5V16a1.5 1.5 0 0 0 1.5 1.5h9A1.5 1.5 0 0 0 16 16v-5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Share the preview</span></button>':'');
+ const cover='<header class="stcov" id="st-top"><div class="stcvi"><div class="stcvt"><div class="stk">AI visibility audit'+(when?' · '+X(when):'')+'</div><div class="stfor">Prepared for <b>'+X(B.full||ME)+'</b>'+(B.city?' · '+X(B.city):'')+'</div>'+'<h1>'+H+'</h1><p class="stlead">'+lead+'</p>'+
+  '</div>'+(top&&(firstN||top.n>0||top.ai&&top.ai.length)?stPhone(top.q,stName2(B.short||B.full||ME),topYou):'')+'</div><div class="stcart" data-deco aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i>'+stStars()+'<b class="sh s1"></b><b class="sh s2"></b><b class="sh s3"></b></div><div class="stcue" aria-hidden="true">Scroll<i></i></div></header>';
 
  /* the short version: the 4 strongest findings, with at least one thing that's working */
  let sum=INS.slice(0,3);const good=INS.find(x=>x.tone==='good');if(good&&!sum.includes(good))sum=sum.slice(0,2).concat(good);
@@ -3874,7 +3878,8 @@ function vStory(){STCH=[];shareProbe();const A=stData(),{E,town,svc,noun,nn,rows
  const chS='<section class="sts stsum rv" id="st-sum"><div class="stk">The short version</div><h2 class="sth">'+(core||sum.length+' things we found that matter most.')+'</h2>'+goal+
   stSumDots(named,asked,leadN,T,A.local&&TOTAL?TOTAL:null,town,noun,ahead)+
   (sum.length?'<div class="stwhy3"><span class="k">Why, and what we do about it</span>'+sum.map(x=>'<a href="#'+x.sec+'" data-stgo="'+x.sec+'" class="t-'+x.tone+'"><i></i><span><b>'+x.big+'</b> '+X(x.lab)+'</span><em>→</em></a>').join('')+
-   '<a href="#st-plan" data-stgo="st-plan" class="t-plan"><i></i><span><b>Day 90</b> in AI answers, or billing stops</span><em>→</em></a></div>':'')+'</section>';
+   '<a href="#st-plan" data-stgo="st-plan" class="t-plan"><i></i><span><b>Day 90</b> in AI answers, or billing stops</span><em>→</em></a></div>':'')+
+  (chips.length||shareB?'<div class="stmeth">'+(chips.length?'<p><b>What we looked at</b>'+chips.join(' · ')+'</p>':'')+shareB+'</div>':'')+'</section>';
 
  /* chapter 1: what AI says */
  let ch1='';const pk0=PK?PK.cnt[0]:null;
