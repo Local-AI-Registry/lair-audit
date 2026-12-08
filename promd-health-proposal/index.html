@@ -2007,6 +2007,7 @@ details p{margin:0 0 10px}
 .toldask{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;max-width:980px;margin:28px auto 0;font:600 14.5px var(--text);color:var(--ink)}
 .toldask[hidden]{display:none}
 .toldask button{font:600 14px/1 var(--text);border:0;background:#1F4FE0;color:#fff;border-radius:999px;padding:11px 16px;cursor:pointer}
+.ikteam{text-align:center;margin:10px 0 0;font:500 12px/1.4 var(--text)}.ikteam a{color:#8C94A3!important;text-decoration:underline;text-underline-offset:2px}.ikteam a:hover{color:#fff!important}
 .ik-hl{box-shadow:inset 4px 0 0 #1F4FE0;background:#F3F6FE}
 .fromyou{display:inline-block;font:700 10px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;background:#E6F4EE;color:#1F7A53;border-radius:6px;padding:4px 6px;margin-left:6px;vertical-align:middle}
 
@@ -3139,6 +3140,7 @@ function apply(){
  document.querySelectorAll('[data-ik-rival]').forEach(function(el){var on=A.rival&&el.dataset.ikRival===A.rival;if(on)el.classList.add('ik-hl');var t=el.querySelector('.fromyou');if(on&&!t){var sp=document.createElement('span');sp.className='fromyou';sp.textContent='Who you lose to';(el.querySelector('[data-ik-tag]')||el).appendChild(sp)}else if(!on&&t)t.remove()});
  document.querySelectorAll('[data-ik-goal]').forEach(function(el){el.hidden=!A.goal;if(A.goal)el.querySelector('em').textContent=label(Q.filter(function(d){return d.id==='goal'})[0],A.goal)});
 }
+var ft=document.querySelector('footer.foot');if(ft&&!document.getElementById('ikteam')){var tl=document.createElement('p');tl.className='ikteam';tl.innerHTML='<a href="#" id="ikteam" data-ik-open>LAIR team: enter client&nbsp;numbers</a>';ft.appendChild(tl)}
 var qs=new URLSearchParams(location.search);
 if(qs.get('intake')==='1'||(!A._seen&&qs.get('intake')!=='0'))open(-1);
 apply();
