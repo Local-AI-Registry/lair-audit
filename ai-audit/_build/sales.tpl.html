@@ -2142,12 +2142,26 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 @media (max-width:760px){.stlrn .lrf,.stlrn .lrf.lrr{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 0}.stlrn .lrf.lrr .lrpic{order:0}.stlrn .lrpic{padding:6px;border-radius:18px}}
 /* book mode (.lrbk, set by lrBook): one frame per screen, the page turns as you scroll */
 .stlrn.lrbk .lrstage{position:sticky;top:var(--lrtop,72px);height:calc(100vh - var(--lrtop,72px))}
-.stlrn.lrbk .lrf{position:absolute;left:0;right:0;top:0;bottom:48px;margin:auto 0;height:fit-content;border-top:0;padding:0;will-change:opacity,transform}
+.stlrn.lrbk .lrf{position:absolute;left:0;right:0;top:calc(var(--lrhh,0px) + clamp(12px,3.5vh,44px));bottom:48px;margin:0 auto auto;height:fit-content;border-top:0;padding:0;will-change:opacity,transform}
 .stlrn.lrbk .lrnav{position:absolute;left:0;right:0;bottom:12px;display:flex;align-items:center;gap:14px}
 .stlrn .lrdots{display:flex;gap:7px}.stlrn .lrdots i{width:9px;height:9px;border-radius:50%;background:#D9D3C6;transition:background .3s,transform .3s}.stlrn .lrdots i.on{background:#1F4FE0;transform:scale(1.25)}
 .stlrn .lrpg{font:600 13px var(--fb);color:var(--muted)}
 .stlrn .lrhint{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:600 13px var(--fb);color:var(--muted)}.stlrn .lrhint::after{content:"";width:2px;height:16px;border-radius:2px;background:linear-gradient(#8C94A3,transparent)}
 @media (max-width:760px){.stlrn.lrbk .lrf{bottom:52px}.stlrn.lrbk .lrnav{bottom:8px}}
+/* book pages fill the screen: out of the story column, picture as large as the height allows, text sized to the screen */
+.stlrn.lrbk .lrstage{--lrw:min(1360px,calc(100vw - 2*max(5vw,20px)));width:100vw;margin-left:calc(50% - 50vw)}
+.stlrn.lrbk .lrf,.stlrn.lrbk .lrnav,.stlrn.lrbk .lrhd{width:var(--lrw);margin-left:auto;margin-right:auto}
+.stlrn .lrhd .sth{margin-bottom:8px}.stlrn.lrbk .lrhd{padding-top:clamp(8px,2vh,24px)}.stlrn.lrbk .lrhd .sth{font-size:clamp(22px,min(2.4vw,3.6vh),36px);margin:6px 0 0}
+.stlrn.lrtight .lrwhy{display:none}
+.stlrn.lrbk .lrf{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,4vw,72px)}.stlrn.lrbk .lrf.lrr{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+.stlrn.lrbk .lrpic{width:100%;max-width:calc((100vh - var(--lrtop,72px) - 130px)*1.6);justify-self:center;border-radius:clamp(20px,2vw,32px);padding:clamp(14px,2vw,32px)}
+.stlrn.lrbk .lrn{font-size:clamp(13px,1.6vh,16px)}.stlrn.lrbk .lrn b{width:clamp(26px,3.2vh,32px);height:clamp(26px,3.2vh,32px)}
+.stlrn.lrbk h3{font-size:clamp(28px,min(3.3vw,5.6vh),62px);margin-bottom:clamp(10px,1.6vh,20px)}
+.stlrn.lrbk .lrsay{font-size:clamp(17px,min(1.55vw,2.5vh),25px);margin-bottom:clamp(12px,2vh,22px)}
+.stlrn.lrbk .lrwhy{font-size:clamp(15px,min(1.2vw,2vh),19px);margin-bottom:clamp(14px,2.2vh,26px)}
+.stlrn.lrbk .lrgo{font-size:clamp(14px,1.8vh,17px);padding:clamp(9px,1.3vh,13px) clamp(14px,1.6vw,20px)}
+@media (max-width:760px){.stlrn.lrbk .lrstage{--lrw:calc(100vw - 32px)}.stlrn.lrbk .lrf,.stlrn.lrbk .lrf.lrr{grid-template-columns:minmax(0,1fr);gap:clamp(14px,2.4vh,24px)}
+ .stlrn.lrbk .lrpic{max-width:none;padding:8px;border-radius:20px}.stlrn.lrbk h3{font-size:clamp(25px,3.7vh,34px)}.stlrn.lrbk .lrsay{font-size:clamp(16px,2.2vh,19px)}.stlrn.lrbk .lrwhy{font-size:clamp(14px,1.85vh,16px)}}
 @media print{.stlrn.lrbk .lrstage{position:static;height:auto}.stlrn.lrbk .lrf{position:static;opacity:1!important;visibility:visible!important;transform:none!important;margin-bottom:24px}.stlrn .lrnav{display:none!important}}
 @media (prefers-reduced-motion:reduce){.stlrn svg *{animation:none!important}}
 .stscn{margin:0 0 22px;opacity:.92}
@@ -3763,14 +3777,19 @@ function stHow(A,T){const named=AIT?AIT.n:null,asked=AIT?AIT.m:null,np=CK.filter
   '<div class="lrtx"><span class="lrn"><b>'+(i+1)+'</b>'+t[0]+'</span><h3>'+t[1]+'</h3><p class="lrsay">'+t[2]+'</p><p class="lrwhy">'+t[3]+'</p>'+
   '<a class="lrgo" href="#'+go[i][0]+'" data-stgo="'+go[i][0]+'">'+X(go[i][1])+' <i aria-hidden="true">→</i></a></div></div>').join('');
  const nav='<div class="lrnav" aria-hidden="true"><span class="lrdots">'+LRT.map((t,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</span><span class="lrpg">1 of '+LRT.length+'</span><span class="lrhint">Scroll</span></div>';
- return stSec('st-how','How AI picks a business','AI picks businesses differently than Google. <em>Here\'s how, in six pictures.</em>','<div class="lrbook"><div class="lrstage">'+fr+nav+'</div></div>','stlrn')}
+ /* the header lives inside the book, so the first page shows with it and it stays put while pages turn */
+ return '<section class="sts rv stlrn" id="st-how"><div class="lrbook"><div class="lrstage"><div class="lrhd"><div class="stk">How AI picks a business</div><h2 class="sth in">AI picks businesses differently than Google. <em>Here\'s how, in six pictures.</em></h2></div>'+fr+nav+'</div></div></section>'}
 /* the book: while it's on screen the stage stays put and each stretch of scrolling turns one page. Off when a frame can't fit the screen. */
-function lrBook(){const sec=document.getElementById('st-how'),bk=sec&&sec.querySelector('.lrbook');if(stWire.l)removeEventListener('scroll',stWire.l);if(!bk)return;
- const st=bk.querySelector('.lrstage'),fr=[...st.querySelectorAll('.lrf')],dots=[...st.querySelectorAll('.lrdots i')],pg=st.querySelector('.lrpg'),nv=document.querySelector('.stnav'),n=fr.length;
+function lrBook(){const sec=document.getElementById('st-how'),bk=sec&&sec.querySelector('.lrbook');if(stWire.l)removeEventListener('scroll',stWire.l);if(stWire.lk)removeEventListener('keydown',stWire.lk);if(!bk)return;
+ bk.classList.add('in');const st=bk.querySelector('.lrstage'),fr=[...st.querySelectorAll('.lrf')],dots=[...st.querySelectorAll('.lrdots i')],pg=st.querySelector('.lrpg'),nv=document.querySelector('.stnav'),n=fr.length;
  const top=(nv?nv.offsetHeight:64)+8,avail=innerHeight-top;sec.style.setProperty('--lrtop',top+'px');
  sec.classList.remove('lrbk');bk.style.height='';fr.forEach(f=>{f.classList.add('on');f.style.opacity=f.style.transform=f.style.visibility='';f.removeAttribute('aria-hidden')});
- const fits=avail>=480&&fr.every(f=>f.scrollHeight+60<=avail);if(!fits)return;
- sec.classList.add('lrbk');const step=Math.round(avail*.8);bk.style.height=(avail+(n-1)*step+Math.round(step*.3))+'px';
+ const hd=st.querySelector('.lrhd');sec.classList.remove('lrtight');
+ /* a page must fit under the header; if not, drop the grey why-line (.lrtight) and try again; else the frames just stack */
+ const fit=()=>{sec.classList.add('lrbk');const hh=hd.offsetHeight;sec.style.setProperty('--lrhh',hh+'px');const ok=fr.every(f=>f.offsetHeight+hh+Math.min(44,Math.max(12,innerHeight*.035))+56<=avail);return ok};
+ let fits=avail>=480&&fit();if(!fits&&avail>=480){sec.classList.add('lrtight');fits=fit()}
+ if(!fits){sec.classList.remove('lrbk','lrtight');return}
+ const step=Math.round(avail*.8);bk.style.height=(avail+(n-1)*step+Math.round(step*.3))+'px';
  const RMq=matchMedia('(prefers-reduced-motion: reduce)'),y0=()=>bk.getBoundingClientRect().top+scrollY-top;let raf=0,cur=-1;
  /* a page turn: page i is shown from p=i-.08 to p=i+.5, then slides up and away by p=i+.7; the next slides in from below from p=i+.72 */
  const paint=()=>{raf=0;const p=(scrollY-y0())/step,rm=RMq.matches;let k=0;
@@ -3781,7 +3800,11 @@ function lrBook(){const sec=document.getElementById('st-how'),bk=sec&&sec.queryS
    f.style.opacity=o.toFixed(3);f.style.transform=y?'translateY('+y.toFixed(1)+'px)':'none';f.style.visibility=o>.01?'visible':'hidden';f.setAttribute('aria-hidden',o>.5?'false':'true');
    f.classList.toggle('on',o>.5);if(o>.5)k=i});
   if(k!==cur){cur=k;dots.forEach((d,i)=>d.classList.toggle('on',i===k));pg.textContent=(k+1)+' of '+n}};
- stWire.l=()=>{if(!raf)raf=requestAnimationFrame(paint)};addEventListener('scroll',stWire.l,{passive:true});paint()}
+ stWire.l=()=>{if(!raf)raf=requestAnimationFrame(paint)};addEventListener('scroll',stWire.l,{passive:true});paint();
+ /* arrow keys turn pages while the book is on screen; past either end they scroll as usual */
+ stWire.lk=e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp'||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a&&a.isContentEditable)return;
+  const p=(scrollY-y0())/step;if(p<-.3||p>n-1+.3)return;const k=cur+(e.key==='ArrowDown'?1:-1);if(k<0||k>n-1)return;e.preventDefault();
+  scrollTo({top:Math.round(y0()+(k+.2)*step),behavior:RMq.matches?'auto':'smooth'})};addEventListener('keydown',stWire.lk)}
 /* the Blueprint: all 11 spokes, today and after, with each spoke's fix (tap a spoke) */
 function stBlue(A){const n=CK.length;if(n<6)return '';const W=880,H=640,C=[440,320],R=205;
  const nodes=CK.map((c,i)=>{const a=-Math.PI/2+i/n*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),x=C[0]+ca*R,y=C[1]+sa*R,s=stName(c.st),nm=X(SHORTC[c.c]||c.c);

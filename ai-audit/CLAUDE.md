@@ -161,8 +161,13 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   frame ends with a link to the part of their audit it explains (`.lrgo`, hidden when that section isn't in the audit); only those
   links carry their numbers. It reads like a picture book (`lrBook()`): the stage pins under the nav and each stretch of scrolling
   (80% of a screen) turns one page. The fade and slide follow the scroll itself (scrubbed, backwards too); nothing to click, just
-  page dots, "1 of 6" and a quiet "Scroll" hint. Reduced motion switches pages without sliding.
-  Each drawing plays once when its page shows. If a frame can't fit the screen (short or landscape phones), the frames just stack.
+  page dots, "1 of 6" and a quiet "Scroll" hint. The ↑ and ↓ keys turn pages while the book is on screen. Pages fill the screen in book mode (out of the story
+  column; the picture is as large as the height allows; type sized with vh/vw). Reduced motion switches pages without sliding.
+  The section header sits inside the pinned stage (`.lrhd`), so page 1 arrives with it right under the chapter card; pages sit
+  just below the header, not centered. If a page is too tall, `.lrtight` drops its grey "why" line first.
+  Each drawing plays once when its page shows. If a frame still can't fit the screen (short or landscape phones), the frames just stack.
+  Live audit only: these teaching frames stay in this page. Never copy them into client proposal pages or the `/a/<id>/` preview;
+  those go to the client and this is too much background for them.
 - Explainer scenes (`stScene()`, `SCN`, `SCN_FOR`, words from `SCX`): a quiet, plain-language picture beside the headline of the
   sections where one explains the idea (`stSec()` puts them in `.sthx`: headline left, scene right; stacked under 900px): Google's top 3 map spots (map),
   searchers to AI to two lanes (worth), the road to day 90 (plan). Only these. How AI answers, what people search for, the name
