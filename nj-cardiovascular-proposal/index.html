@@ -1897,6 +1897,48 @@ details p{margin:0 0 10px}
 .lec .av2{width:60px;height:60px}}
 @media (max-width:760px){.lec .tiles.three{grid-template-columns:minmax(0,1fr);max-width:420px}}
 @media (max-width:700px){.lec .opts,.lec .vsrow{grid-template-columns:minmax(0,1fr);max-width:520px}}
+.lec .onx{max-width:900px;margin:34px auto 0;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(14px,2.6vw,26px);text-align:left}
+.lec .srh,.lec .sr{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) 18px minmax(0,1fr) minmax(0,.95fr);gap:10px;align-items:center}
+.lec .srh{padding:0 12px 8px;font:700 10.5px/1.2 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.lec .srh span:last-child{text-align:right}
+.lec .sr{padding:12px;border-radius:14px;border:1px solid transparent}
+.lec .sr+.sr{border-top-color:var(--line);border-radius:0}
+.lec .sr.ai{background:#F3F6FE;border-color:#D5DFFB;border-radius:14px}
+.lec .sr.ai+.sr{border-top-color:transparent}
+.lec .sn{font:700 15px/1.25 var(--head);color:var(--ink)}.lec .sn small{display:block;font:500 12.5px/1.3 var(--text);color:var(--soft);margin-top:2px}
+.lec .sr.ai .sn{color:#1F4FE0}
+.lec .sf{position:relative;display:block}
+.lec .sf input{width:100%;font:600 16px/1.2 var(--text);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;text-align:right}
+.lec .si{position:relative;display:block}.lec .sf.d input{padding-left:24px}.lec .sf.d .si:before{content:"$";position:absolute;left:11px;top:50%;transform:translateY(-50%);font:600 15px var(--text);color:var(--soft)}
+.lec .sf input::placeholder{color:#C3C8D2}.lec .sf input:focus{outline:none;border-color:#1F4FE0;box-shadow:0 0 0 3px rgba(31,79,224,.12)}
+.lec .sf em{display:none}
+.lec .sx{text-align:center;color:var(--soft);font-weight:700}
+.lec .st{text-align:right;font:700 17px/1.2 var(--head);color:var(--ink)}.lec .st small{display:block;font:500 12px var(--text);color:var(--soft);text-transform:none;letter-spacing:0;display:none}
+.lec .sp{grid-column:2/5;display:flex;align-items:center;gap:10px;font:500 13.5px var(--text);color:var(--soft)}
+.lec .sp .sf{width:150px;flex:none}.lec .sp em{display:none!important}
+.lec .onres{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:24px;align-items:center;margin-top:18px;padding:20px;border-radius:18px;background:linear-gradient(135deg,#EEF2FE,#E2E9FC)}
+.lec .onk span{display:block;font:700 11px/1.2 var(--head);letter-spacing:.08em;text-transform:uppercase;color:#1F4FE0}
+.lec .onk b{display:block;font:700 clamp(40px,6vw,58px)/1.05 var(--head);letter-spacing:-.03em;color:var(--ink);margin:6px 0 4px}
+.lec .onk small{font:500 13.5px/1.4 var(--text);color:#46526A}
+.lec .hb{display:grid;gap:8px}
+.lec .hb>div{display:grid;grid-template-columns:128px minmax(0,1fr) 56px;gap:10px;align-items:center;font:600 13.5px/1.2 var(--text);color:var(--ink)}
+.lec .hb i{display:block;height:14px;border-radius:7px;background:#C9D3EE;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.lec .hb>div.ai{color:#1F4FE0}.lec .hb>div.ai i{background:#1F4FE0}
+.lec .hb b{text-align:right;font:700 14px var(--head)}
+.lec .hb p{margin:0;color:#6B7487;font-size:14px}
+.lec .onmsg{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-top:14px;padding:0 4px}
+.lec .onmsg p{margin:0;font:600 15.5px/1.45 var(--text);color:var(--ink)}
+.lec .onmsg button{flex:none;font:600 13px/1 var(--text);border:0;background:none;color:var(--soft);text-decoration:underline;cursor:pointer;padding:6px}
+@media (max-width:700px){
+.lec .srh{display:none}
+.lec .sr{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);gap:8px 8px;padding:14px 12px}
+.lec .sn{grid-column:1/-1}
+.lec .sf em{display:block;font:600 11px/1.2 var(--text);font-style:normal;color:var(--soft);margin-top:4px}
+.lec .st{grid-column:1/-1;text-align:left;display:flex;gap:6px;align-items:baseline}.lec .st small{display:inline!important}
+.lec .sp{grid-column:1/-1}.lec .sp .sf{width:auto;flex:1}
+.lec .onres{grid-template-columns:minmax(0,1fr);gap:16px;padding:16px}
+.lec .hb>div{grid-template-columns:112px minmax(0,1fr) 50px}
+.lec .onmsg{flex-direction:column;align-items:flex-start;gap:6px}}
 .lec .sample{display:inline-flex;align-items:center;gap:8px;font:700 11.5px/1 var(--head);letter-spacing:.08em;text-transform:uppercase;background:#FFF6E0;color:#8A5A00;border-radius:999px;padding:8px 12px}
 .lec .sample.mine{background:#EEF8F3;color:#1F7A53}
 .lec .ctl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:26px 0 14px}
@@ -2319,32 +2361,19 @@ window.LAIR_PROPOSAL = {
 <text x="96" y="28" font-size="13.5" font-weight="700" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">Revenue per lead:</text><text x="220" y="28" font-size="13.5" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">your numbers</text>
 <rect x="306" y="14" width="2" height="18" fill="#1F4FE0" style="animation:a2-pulse 1s infinite steps(2)"/><path d="M12 120H388" stroke="#D8DCE4" stroke-width="1.5"/><rect x="26" y="58" width="52" height="62" rx="8" fill="#fff" stroke="#AAB1BF" stroke-width="1.8" stroke-dasharray="5 4"/><text x="52" y="96" text-anchor="middle" font-size="20" font-weight="700" fill="#AAB1BF" font-family="Bricolage Grotesque,system-ui,sans-serif" style="animation:a2-pulse 2.4s 0.0s infinite ease-in-out">?</text><text x="52" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">Referrals</text><rect x="100" y="58" width="52" height="62" rx="8" fill="#fff" stroke="#AAB1BF" stroke-width="1.8" stroke-dasharray="5 4"/><text x="126" y="96" text-anchor="middle" font-size="20" font-weight="700" fill="#AAB1BF" font-family="Bricolage Grotesque,system-ui,sans-serif" style="animation:a2-pulse 2.4s 0.3s infinite ease-in-out">?</text><text x="126" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">Search</text><rect x="174" y="58" width="52" height="62" rx="8" fill="#EEF2FD" stroke="#1F4FE0" stroke-width="1.8" stroke-dasharray="5 4"/><text x="200" y="96" text-anchor="middle" font-size="20" font-weight="700" fill="#1F4FE0" font-family="Bricolage Grotesque,system-ui,sans-serif" style="animation:a2-pulse 2.4s 0.6s infinite ease-in-out">?</text><text x="200" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">AI</text><rect x="248" y="58" width="52" height="62" rx="8" fill="#fff" stroke="#AAB1BF" stroke-width="1.8" stroke-dasharray="5 4"/><text x="274" y="96" text-anchor="middle" font-size="20" font-weight="700" fill="#AAB1BF" font-family="Bricolage Grotesque,system-ui,sans-serif" style="animation:a2-pulse 2.4s 0.9s infinite ease-in-out">?</text><text x="274" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">Ads</text><rect x="322" y="58" width="52" height="62" rx="8" fill="#fff" stroke="#AAB1BF" stroke-width="1.8" stroke-dasharray="5 4"/><text x="348" y="96" text-anchor="middle" font-size="20" font-weight="700" fill="#AAB1BF" font-family="Bricolage Grotesque,system-ui,sans-serif" style="animation:a2-pulse 2.4s 1.2s infinite ease-in-out">?</text><text x="348" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">Other</text></svg></div>
       <span class="eye">Your own numbers</span>
-      <h2><span class="g" id="on-h">Where does AI rank among your sources?</span> <span id="on-h2">Let&rsquo;s use your&nbsp;numbers.</span></h2>
-      <p class="sub">Type in your practice&rsquo;s numbers: leads a month from each source, what each lead brings in, and what you spend. Everything below, and the plan after it, updates as you&nbsp;type.</p>
+      <h2><span class="g" id="on-h">What is a patient from AI worth to&nbsp;you?</span> <span id="on-h2">Let&rsquo;s use your&nbsp;numbers.</span></h2>
+      <p class="sub">For each source, type how many new patients it sends you a month and what one of them is worth. Skip any you don&rsquo;t&nbsp;know.</p>
     </div>
-    <div id="onroot">
-    <div class="ctl rv"><span class="sample" id="on-badge">Waiting for your numbers</span><button type="button" id="on-clear">Clear all</button></div>
-    <div class="fig rv" style="max-width:880px"><div class="mock">
-      <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Leads by source, a month<span class="tag">Type over any number</span></div>
-      <div class="onw"><table class="on"><thead><tr><th>Source</th><th>Leads a month</th><th>Revenue per lead</th><th>Spend a month</th></tr></thead><tbody id="on-rows"></tbody></table></div>
-    </div></div>
-    <div class="win rv">
-      <div><div class="num"><b id="on-big">&mdash;</b></div><p id="on-bigp">Revenue from each AI lead, once you fill in the&nbsp;table.</p></div>
-      <div class="bars" id="on-bars" aria-live="polite"></div>
+    <div class="onx rv" id="onroot">
+      <div class="srh" aria-hidden="true"><span>Source</span><span>New patients a month</span><span></span><span>Worth each</span><span>Each month</span></div>
+      <div id="on-rows"></div>
+      <div class="onres" aria-live="polite">
+        <div class="onk"><span>AI&rsquo;s rank</span><b id="on-rank">&mdash;</b><small id="on-rankp">by what one new patient is worth</small></div>
+        <div class="hb" id="on-bars"></div>
+      </div>
+      <div class="onmsg"><p id="on-msg">Fill in at least two sources, AI included, and we&rsquo;ll rank&nbsp;them.</p><button type="button" id="on-clear">Start over</button></div>
     </div>
-    <div class="then rv">
-      <h3>What AI already brings you</h3>
-      <p class="cap2">From the numbers above</p>
-      <ul>
-        <li><span>AI&rsquo;s rank among your&nbsp;sources</span><span class="tn"><b id="on-rank">&mdash;</b></span></li>
-        <li><span>Revenue from AI each&nbsp;month</span><span class="tn"><b id="on-mo">&mdash;</b></span></li>
-        <li><span>Revenue from AI a&nbsp;year</span><span class="tn"><b id="on-yr">&mdash;</b></span></li>
-        <li><span>Your monthly budget for&nbsp;AI</span><span class="tn"><b id="on-bud" style="background:#FF5A3C">$0</b></span></li>
-      </ul>
-    </div>
-    <div class="qbox" style="margin-top:22px"><span class="q">&rarr;</span><span id="on-msg">Fill in leads and revenue per lead for each source, AI included. Nothing is ranked until&nbsp;then.</span></div>
-    <p class="note rv">Revenue per lead: what a new patient from that source brings in over the first year: the visit, testing and any procedure. Nothing typed here leaves this page; it&rsquo;s saved only in this&nbsp;browser.</p>
-    </div>
+    <p class="note rv">&ldquo;Worth each&rdquo; means what a new patient brings in over the first year: the visit, testing and any procedure. Ad spend feeds the next section. Nothing you type leaves this page; it&rsquo;s saved only in this&nbsp;browser.</p>
   </div>
 </section></div>
 
@@ -2843,50 +2872,51 @@ document.getElementById('zc-n').addEventListener('input',function(e){n=+e.target
 <script>
 (function(){
 var root=document.getElementById('onroot');if(!root)return;
-var KEY='lair-njcvi-own-v2',$=function(i){return document.getElementById(i)};
-try{localStorage.removeItem('lair-njcvi-own-v1')}catch(e){}
-var BLANK=[{n:'Doctor referrals'},{n:'Google search'},{n:'AI (ChatGPT, Gemini, Claude)',ai:1},{n:'Google Ads'},{n:'Zocdoc and insurance directories'},{n:'Print and radio'}];
-function fresh(){return BLANK.map(function(r){return {n:r.n,l:'',r:'',s:'',ai:r.ai}})}
+var KEY='lair-njcvi-own-v3',$=function(i){return document.getElementById(i)};
+try{localStorage.removeItem('lair-njcvi-own-v1');localStorage.removeItem('lair-njcvi-own-v2')}catch(e){}
+var BLANK=[{n:'Doctor referrals',h:'Other doctors who send patients'},{n:'Google search',h:'Your website and Google profile'},{n:'AI',h:'ChatGPT, Gemini, Claude',ai:1},{n:'Google Ads',h:'Paid search',p:1},{n:'Other ads',h:'Print, radio, Zocdoc, directories',p:1}];
+function fresh(){return BLANK.map(function(r){return {n:r.n,h:r.h,l:'',r:'',s:'',ai:r.ai,p:r.p}})}
 var rows;
-function load(){try{var x=JSON.parse(localStorage.getItem(KEY));if(x&&x.rows){rows=x.rows;return}}catch(e){}rows=fresh()}
+function load(){try{var x=JSON.parse(localStorage.getItem(KEY));if(x&&x.rows&&x.rows.length===BLANK.length){rows=x.rows;return}}catch(e){}rows=fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({rows:rows}))}catch(e){}}
 var f=function(x){return (x<0?'−$':'$')+Math.round(Math.abs(x)).toLocaleString('en-US')};
-var k=function(x){x=Math.abs(x);return x>=1000?'$'+(x/1000).toFixed(1)+'k':'$'+Math.round(x)};
+var k=function(x){x=Math.abs(x);return x>=10000?'$'+Math.round(x/1000)+'k':x>=1000?'$'+(x/1000).toFixed(1)+'k':'$'+Math.round(x)};
 var d2=function(x){return '$'+(x>=10?x.toFixed(1):x.toFixed(2))};
 var D='—';
+function val(v){return v===''||v==null?'':Number(v).toLocaleString('en-US')}
+function inp(i,c,r,ph,lab,dollar){return '<label class="sf'+(dollar?' d':'')+'"><span class="si"><input data-i="'+i+'" data-k="'+c+'" inputmode="numeric" placeholder="'+ph+'" value="'+val(r[c])+'" aria-label="'+r.n+': '+lab+'"></span><em>'+lab+'</em></label>'}
 function draw(){
- var tb=$('on-rows');tb.innerHTML='';
- rows.forEach(function(r,i){var tr=document.createElement('tr');if(r.ai)tr.className='ai';
-  tr.innerHTML='<td><input data-i="'+i+'" data-k="n" value="'+String(r.n).replace(/"/g,'&quot;')+'" aria-label="Source name"'+(r.ai?' readonly':'')+'></td>'+
-   ['l','r','s'].map(function(c){return '<td data-l="'+({l:'Leads',r:'Per lead',s:'Spend'})[c]+'"><input data-i="'+i+'" data-k="'+c+'" inputmode="decimal" placeholder="'+({l:'0',r:'$',s:'$'})[c]+'" value="'+(r[c]===''||r[c]==null?'':r[c])+'" aria-label="'+r.n+' '+({l:'leads a month',r:'revenue per lead',s:'spend a month'})[c]+'"></td>'}).join('');
-  tb.appendChild(tr)});
- tb.querySelectorAll('input').forEach(function(inp){inp.addEventListener('input',function(){var r=rows[+inp.dataset.i],c=inp.dataset.k;r[c]=c==='n'?inp.value:(inp.value.trim()===''?'':+inp.value.replace(/[^0-9.]/g,''));save();calc()})});
+ var box=$('on-rows');box.innerHTML='';
+ rows.forEach(function(r,i){var d=document.createElement('div');d.className='sr'+(r.ai?' ai':'');
+  d.innerHTML='<div class="sn">'+r.n+'<small>'+r.h+'</small></div>'+inp(i,'l',r,'0','new patients a month')+'<span class="sx">&times;</span>'+inp(i,'r',r,'0','worth each',1)+'<div class="st"><b id="on-t'+i+'">—</b><small>a month</small></div>'+
+   (r.p?'<div class="sp"><span>Ad spend</span>'+inp(i,'s',r,'0','a month',1)+'<span>a month</span></div>':'');
+  box.appendChild(d)});
+ box.querySelectorAll('input').forEach(function(el){el.addEventListener('input',function(){var r=rows[+el.dataset.i],c=el.dataset.k,raw=el.value.replace(/[^0-9.]/g,'');r[c]=raw===''?'':+raw;save();calc()});
+  el.addEventListener('blur',function(){el.value=val(rows[+el.dataset.i][el.dataset.k])})});
  calc();
 }
 function bars(el,list,fmt,empty){el.innerHTML='';if(!list.length){el.innerHTML='<p style="margin:auto;color:#8C94A3;font-size:14px;text-align:center">'+empty+'</p>';return}
  var mx=Math.max.apply(null,list.map(function(x){return x.v}).concat([1e-9]));
  list.forEach(function(x){var d=document.createElement('div');d.innerHTML='<b'+(x.c?' style="color:'+x.c+'"':'')+'>'+fmt(x.v)+'</b><i style="height:'+Math.max(4,x.v/mx*100)+'%;background:'+(x.bg||'#C9D3EE')+'"></i><span>'+x.n+'</span>';el.appendChild(d)})}
-function short(n){var m={'Doctor referrals':'Referrals','Google search':'Search','Google Ads':'Ads','Print and radio':'Print','Zocdoc and insurance directories':'Zocdoc'};n=m[n]||n.replace(/\s*\(.*\)/,'');return n.length>11?n.slice(0,10)+'…':n}
+function short(n){var m={'Doctor referrals':'Referrals','Google search':'Search','Google Ads':'Ads','Other ads':'Other ads'};n=m[n]||n.replace(/\s*\(.*\)/,'');return n.length>11?n.slice(0,10)+'…':n}
 function calc(){
  var R=rows.map(function(r){return {n:r.n,l:+r.l||0,r:+r.r||0,s:+r.s||0,sk:r.s!==''&&r.s!=null,ai:r.ai}});
- var ai=R.filter(function(r){return r.ai})[0]||{l:0,r:0,s:0,sk:false};
- var any=rows.some(function(r){return r.l!==''||r.r!==''||r.s!==''});
- var b=$('on-badge');b.textContent=any?'Your numbers':'Waiting for your numbers';b.classList.toggle('mine',any);
+ R.forEach(function(r,i){$('on-t'+i).textContent=r.l&&r.r?f(r.l*r.r):'—'});
+ var ai=R.filter(function(r){return r.ai})[0];
  var withR=R.filter(function(r){return r.r>0});
- var tl=withR.reduce(function(t,r){return t+r.l},0),trev=withR.reduce(function(t,r){return t+r.l*r.r},0),avg=tl?trev/tl:0;
- var sorted=withR.slice().sort(function(a,b){return b.r-a.r}),rank=ai.r>0?sorted.indexOf(sorted.filter(function(r){return r.ai})[0])+1:0;
- var known=ai.r>0&&withR.length>1;
- $('on-big').textContent=ai.r>0?f(ai.r):D;
- $('on-bigp').innerHTML=ai.r>0?('Revenue from each AI lead.'+(avg&&withR.length>1?' Your average lead brings&nbsp;'+f(avg)+'.':'')):'Revenue from each AI lead, once you fill in the&nbsp;table.';
- bars($('on-bars'),sorted.map(function(r){return {n:short(r.n),v:r.r,bg:r.ai?'#1F4FE0':'#C9D3EE'}}),k,'Your chart fills in as you&nbsp;type.');
- if(known){$('on-h').textContent='AI ranks #'+rank+' of '+withR.length+' by revenue per lead.';$('on-h2').textContent=ai.sk?'It gets '+f(ai.s)+' a month.':'What does it get?'}
- else{$('on-h').textContent='Where does AI rank among your sources?';$('on-h2').innerHTML='Let&rsquo;s use your&nbsp;numbers.'}
+ var tl=withR.reduce(function(t,r){return t+r.l},0),trev=withR.reduce(function(t,r){return t+r.l*r.r},0),avg=tl?trev/tl:withR.reduce(function(t,r){return t+r.r},0)/(withR.length||1);
+ var sorted=withR.slice().sort(function(a,b){return b.r-a.r}),known=ai.r>0&&withR.length>1,rank=known?sorted.indexOf(ai)+1:0;
+ var hb=$('on-bars');
+ if(!withR.length)hb.innerHTML='<p>Your chart fills in as you&nbsp;type.</p>';
+ else{var mx=sorted[0].r;hb.innerHTML=sorted.map(function(r){return '<div'+(r.ai?' class="ai"':'')+'><span>'+r.n+'</span><i style="width:'+Math.max(3,r.r/mx*100)+'%"></i><b>'+k(r.r)+'</b></div>'}).join('')}
  $('on-rank').textContent=known?'#'+rank+' of '+withR.length:D;
- $('on-mo').textContent=ai.l&&ai.r?f(ai.l*ai.r):D;$('on-yr').textContent=ai.l&&ai.r?f(ai.l*ai.r*12):D;$('on-bud').textContent=ai.sk?f(ai.s):D;
+ if(known){$('on-h').textContent='AI ranks #'+rank+' of '+withR.length+'.';$('on-h2').innerHTML='Here&rsquo;s why it&nbsp;matters.'}
+ else{$('on-h').innerHTML='What is a patient from AI worth to&nbsp;you?';$('on-h2').innerHTML='Let&rsquo;s use your&nbsp;numbers.'}
  var m;
- if(!known)m='Fill in leads and revenue per lead for each source, AI included. Nothing is ranked until&nbsp;then.';
- else if(ai.r>avg)m='Each AI lead brings in '+Math.round((ai.r/avg-1)*100)+'% more than your average lead'+(ai.sk?', and AI gets '+f(ai.s)+' a month':'')+'.';
- else m='Each AI lead brings in '+(ai.r<avg?Math.round((1-ai.r/avg)*100)+'% less than':'the same as')+' your average lead today. That is your baseline to beat.';
+ if(!known)m=ai.r>0?'Add what a patient from one more source is worth, and we&rsquo;ll rank&nbsp;them.':'Fill in at least two sources, AI included, and we&rsquo;ll rank&nbsp;them.';
+ else{var pct=Math.round((ai.r/avg-1)*100);
+  m='A new patient from AI is worth '+f(ai.r)+(Math.abs(pct)<1?', the same as your average.':pct>0?', '+pct+'% more than your average.':', '+(-pct)+'% less than your average. That&rsquo;s the baseline to beat.');
+  if(ai.l)m+=' Today AI sends you '+ai.l+' a month: '+f(ai.l*ai.r*12)+' a&nbsp;year.'}
  $('on-msg').innerHTML=m;
  pay(R,ai);
 }
