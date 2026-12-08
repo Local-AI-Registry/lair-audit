@@ -29,7 +29,7 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - `tests/`: Playwright checks, run from `_build`. Main page: `tests/serve.sh node tests/story.js [<slug> ...]` (every demo
   business with no answers, all answers and a friends-and-family code, on a laptop, a tablet and a phone: no script errors, no NaN,
   null, $0 or lone dash, no sideways scroll, every chapter there, old chapter links open the story, Get started opens checkout),
-  plus `saved.js`, `notscored.js`, `v2map.js` (map and checkout) and `shell.js`. Classic page: `tests/audt.js` and the others.
+  plus `saved.js`, `notscored.js`, `rebrand.js`, `v2map.js` (map and checkout) and `shell.js`. Classic page: `tests/audt.js` and the others.
 
 ## Speed (first load)
 - Each demo business's data is its own file, `sets/<slug>.json`, fetched when that demo opens (`loadSet()`); the page keeps only
@@ -149,6 +149,30 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 - Assurances follow the business type (`trustMed()`). Never promise one business per area or an open spot: the wording is soft
   ("Limited spots": "We take on a small number of businesses like yours in each area") so more than one practice in a town can be
   taken on later. The root `index.html` still mentions area exclusivity; it is off-limits for edits, so change it only on request.
+- Explainer scenes (`stScene()`, `SCN`, `SCN_FOR` by section id, words from `SCX`): a full-width looping animation under the
+  headline of each key section that acts out its idea in plain language: AI checks the web and names one business (answer), Google's
+  top 3 map spots (map), a searched service the homepage never mentions (demand), two names AI keeps apart until "formerly" links
+  them (rebrand), the places AI checks before naming anyone, ticked from the business's own check results (checks), the leader
+  pulling away (why now), nine vendors into one team (cost), searchers to AI to two lanes (worth), and the road to day 90 (plan).
+  Quick, not a video: steps `k1`..`k5` appear in turn in about 1.5s and stay (only the orb pulse, dashes and flow dots keep
+  moving); base styles are the finished scene (reduced motion shows it). Names
+  come only from the audit (the business, its closest rival, its town and service, the first missing service, the old and new
+  name), else neutral words. Text lives inside the SVG (640 wide), so keep labels short and check at 390px.
+- Keep it short: gap cards show the first sentence of the finding only (`stFirst()`; the full text is in the closed table), the
+  searched-services finding groups searches by service ("laser hair removal near me" and "... <town>" are one service, their
+  searches added), and the searches table leaves "who wins it" blank when the scan has no name for it.
+- The cover phone and "How AI answers today" use the most-searched question where AI named someone (`.c`, live scans' `.ai`, or
+  the business itself), not simply the most-searched one, so a live audit always has its phone.
+- Name change (`stRebrand()`, `RB`): when a business changed its name, our team researches it by hand and saves it on the audit with
+  lair-api `PUT /audits/<id>/rebrand` (team key; `DELETE` removes it). `GET /audits/<id>` returns it as `rebrand`, and the story shows
+  "Your name change" at the top of chapter 3, plus a "Google visits since ..." finding in the short version when visits fell 25% or more.
+  Nothing is shown without it. Shape (every part optional except `old` and `new`; leave out a part you have no data for, never guess):
+  `{old,new,old_site,new_site,asof, ai:{engine,linked,old:{name,site,address,phone},new:{...},stale_sources:[],src},
+  visits:{months:['YYYY-MM'...],series:[{site,role:'old'|'new'|'other',v:[monthly Google visits]}],src},
+  search:{kw,vol,loc,others:[look-alike names in the results],own_panel,src}, links:{domains,dead_pages,dead_links,home_forwards,
+  dead_examples:[],ok_examples:[],src}}`. Data comes from DataForSEO (Labs historical rank overview per site for visits, Ads search
+  volume and a live SERP from the client's city for the old name, Backlinks for links and 404 pages, the ChatGPT scraper asking about
+  each name); cite it with the date in each `src`. Client data stays in lair-api, never in this public repo. Test: `tests/rebrand.js`.
 - The old step-by-step screens (`vScore`, `vAsk`, `vChecks`, `vWhy`, `vPlan`, `vProp`, `vSum`) are no longer reachable.
 
 ## No intro story
