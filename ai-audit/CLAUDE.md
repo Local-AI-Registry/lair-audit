@@ -167,7 +167,8 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   chapter card (8px more margin each side on phones); type sized with vh/vw. Reduced motion switches pages without sliding.
   The chapter card is the header (no second header in the book; `.lrhd` is hidden), so page 1 follows it. Each page is centered
   on the screen. Wider screens mix three layouts (`lrA` headline over the picture with the words under it, `lrB` words beside the
-  picture, `lrC` a wide picture over a headline | words row), in the order A B C A B C; phones stack picture then words.
+  picture, `lrC` a headline | words row over a wide picture), in the order A B C A B C; phones stack picture then words.
+  On wider screens the headline is never under the picture (fine on phones).
   A page too tall for the screen switches to `lrB` first; if it still does not fit, `.lrtight` drops the grey "why" lines.
   Each drawing plays once when its page shows. If a frame still can't fit the screen (short or landscape phones), the frames just stack.
   Live audit only: these teaching frames stay in this page. Never copy them into client proposal pages or the `/a/<id>/` preview;
