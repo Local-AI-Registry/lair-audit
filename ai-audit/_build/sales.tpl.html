@@ -2122,6 +2122,8 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
  .stsumd .sdd{gap:3px}.stsumd .sdd i{max-width:11px}.stsum .stwhy3 a>span{font-size:14.5px}}
 /* explainer scenes (stScene) */
 .stscn{margin:0 0 22px;opacity:.92}
+.sthx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:40px;align-items:center;margin:0 0 30px}.sthx .sth{margin-bottom:0;font-size:clamp(26px,2.9vw,34px)}.sthx .stscn{margin:0}
+@media (max-width:900px){.sthx{display:block;margin:0}.sthx .sth{margin-bottom:22px;font-size:clamp(28px,3.8vw,42px)}.sthx .stscn{margin:0 0 22px}}
 .stscn svg{display:block;width:100%;max-width:600px;height:auto;margin:0;overflow:visible}
 .stscn .t{font-family:var(--fb);font-weight:600;fill:#0B1A2E}.stscn .s{font-size:19px}.stscn .xs{font-size:16px}.stscn .xxs{font-size:15px}
 .stscn .cap{font:500 19px var(--fs,Georgia);fill:#5A647A}.stscn .m{fill:#5A647A;font-weight:500}.stscn .w{fill:#fff;font-weight:700}.stscn .c{fill:#C2381E}.stscn .b{fill:#1F4FE0}
@@ -3389,7 +3391,9 @@ const SCN_ALT={answer:'Someone asks AI for a recommendation, AI checks the web, 
  cost:'Nine separate vendors replaced by one team and one plan.',worth:'People search, ask AI, and book with whoever AI names.',plan:'A road from kickoff this week, to month 1, to day 90 in AI answers, to month 8.'};
 function stScene(id){const k=Object.keys(SCN_FOR).find(p=>id===p||id.startsWith(p+'-'));if(!k)return '';const n=SCN_FOR[k],h=n==='rebrand'||n==='checks'?224:216;
  return '<figure class="stscn sc-'+n+'"><svg viewBox="0 0 640 '+h+'" role="img" aria-label="'+X(SCN_ALT[n])+'">'+SCN[n]()+'</svg></figure>'}
-function stSec(id,kick,h,body,cls){return '<section class="sts rv'+(cls?' '+cls:'')+'" id="'+id+'"><div class="stk">'+kick+'</div><h2 class="sth">'+h+'</h2>'+stScene(id)+body+'</section>'}
+/* with a scene, the headline sits on the left and the scene on the right (stacked on narrow screens) */
+function stSec(id,kick,h,body,cls){const sc=stScene(id),hd='<div class="stk">'+kick+'</div><h2 class="sth">'+h+'</h2>';
+ return '<section class="sts rv'+(cls?' '+cls:'')+'" id="'+id+'">'+(sc?'<div class="sthx"><div>'+hd+'</div>'+sc+'</div>':hd)+body+'</section>'}
 const stP=(d,c,t)=>'<path'+(c?' class="'+c+'"':'')+' pathLength="1" d="'+d+'" style="--d:'+t+'s"/>',stO=(x,y,r,t)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="--d:'+t+'s"/>';
 const CHA={1:stP('M30 26h112a16 16 0 0 1 16 16v38a16 16 0 0 1-16 16H72l-22 18V96H30a16 16 0 0 1-16-16V42a16 16 0 0 1 16-16z','',0)+stP('M34 50h92','',.5)+stP('M34 70h62','',.7)+stP('M122 94h72a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14h-10v16l-18-16h-44a14 14 0 0 1-14-14v-26a14 14 0 0 1 14-14z','a',.8)+stP('M160 110l3.5 7.5 8 1-6 5.5 1.8 8-7.3-4-7.3 4 1.8-8-6-5.5 8-1z','a',1.4)+stP('M196 22v16M188 30h16','',1.6)+stP('M14 132v10M9 137h10','',1.8),
  2:stP('M14 156h196','',0)+stP('M40 156v-30','w',.2)+stP('M72 156v-46','w',.3)+stP('M104 156v-36','w',.4)+stP('M136 156v-70','w',.5)+stP('M168 156v-96','w',.6)+stP('M40 118L72 96 104 106 136 72 168 44 200 20','a',.8)+stP('M186 20h14v14','a',1.7)+stO(40,118,4,1.2)+stO(104,106,4,1.4)+stO(168,44,4,1.6),
@@ -4037,7 +4041,7 @@ function stCount(root){if(RM)return;root.querySelectorAll('.stfind .b b,.stkpis 
 const STG='.stlt-t,.stlt-f ol,.stdocs,.stlogos,.stdem,.stchips,.csps,.stengp,.sthow,.stpk,.stcal,.stmkt,.stleg';
 function stMotion(){const out=[];
  STAGE.querySelectorAll('.story .sts.rv').forEach(sec=>{sec.classList.remove('rv');sec.classList.add('stsx');
-  [...sec.children].forEach((c,i)=>{if(c.classList.contains('stanc'))return;c.classList.add('rv','rvb');c.style.setProperty('--rd',(c.classList.contains('sth')?.08:0)+'s');out.push(c)})});
+  [...sec.children].flatMap(c=>c.classList.contains('sthx')?[...c.firstElementChild.children,c.lastElementChild]:[c]).forEach((c,i)=>{if(c.classList.contains('stanc'))return;c.classList.add('rv','rvb');c.style.setProperty('--rd',(c.classList.contains('sth')?.08:0)+'s');out.push(c)})});
  STAGE.querySelectorAll(STG).forEach(g=>{g.classList.add('stg');[...g.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,14)))});
  STAGE.querySelectorAll('.sthc.amp svg').forEach(v=>[...v.children].forEach((c,i)=>c.style.setProperty('--j',Math.min(i,40))));
  STAGE.querySelectorAll('.sthg').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i%3)));

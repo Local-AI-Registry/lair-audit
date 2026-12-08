@@ -154,8 +154,8 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 - Assurances follow the business type (`trustMed()`). Never promise one business per area or an open spot: the wording is soft
   ("Limited spots": "We take on a small number of businesses like yours in each area") so more than one practice in a town can be
   taken on later. The root `index.html` still mentions area exclusivity; it is off-limits for edits, so change it only on request.
-- Explainer scenes (`stScene()`, `SCN`, `SCN_FOR`, words from `SCX`): a quiet, plain-language picture under the headline of the
-  sections where one explains the idea: AI checks the web and names one business (answer), Google's top 3 map spots (map), a
+- Explainer scenes (`stScene()`, `SCN`, `SCN_FOR`, words from `SCX`): a quiet, plain-language picture beside the headline of the
+  sections where one explains the idea (`stSec()` puts them in `.sthx`: headline left, scene right; stacked under 900px): AI checks the web and names one business (answer), Google's top 3 map spots (map), a
   searched service the homepage never mentions (demand), two names AI keeps apart until "formerly" links them (rebrand), the places
   AI checks, ticked from the business's own results (checks), searchers to AI to two lanes (worth), the road to day 90 (plan).
   They are not the main attraction: no card, max 600px wide, muted caption; steps `k1`..`k5` fade in once in about a second and
