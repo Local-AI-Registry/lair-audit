@@ -2149,7 +2149,7 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .stlrn .lrhint{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font:600 13px var(--fb);color:var(--muted)}.stlrn .lrhint::after{content:"";width:2px;height:16px;border-radius:2px;background:linear-gradient(#8C94A3,transparent)}
 @media (max-width:760px){.stlrn.lrbk .lrf{bottom:52px}.stlrn.lrbk .lrnav{bottom:8px}}
 /* book pages fill the screen: out of the story column, picture as large as the height allows, text sized to the screen */
-.stlrn.lrbk .lrstage{--lrw:min(1360px,calc(100vw - 2*max(5vw,20px)));width:100vw;margin-left:calc(50% - 50vw)}
+.stlrn.lrbk .lrstage{--lrw:100%}
 .stlrn.lrbk .lrf,.stlrn.lrbk .lrnav,.stlrn.lrbk .lrhd{width:var(--lrw);margin-left:auto;margin-right:auto}
 .stlrn .lrhd .sth{margin-bottom:8px}.stlrn.lrbk .lrhd{padding-top:clamp(8px,2vh,24px)}.stlrn.lrbk .lrhd .sth{font-size:clamp(22px,min(2.4vw,3.6vh),36px);margin:6px 0 0}
 .stlrn.lrtight .lrwhy{display:none}
@@ -2160,7 +2160,7 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .stlrn.lrbk .lrsay{font-size:clamp(17px,min(1.55vw,2.5vh),25px);margin-bottom:clamp(12px,2vh,22px)}
 .stlrn.lrbk .lrwhy{font-size:clamp(15px,min(1.2vw,2vh),19px);margin-bottom:clamp(14px,2.2vh,26px)}
 .stlrn.lrbk .lrgo{font-size:clamp(14px,1.8vh,17px);padding:clamp(9px,1.3vh,13px) clamp(14px,1.6vw,20px)}
-@media (max-width:760px){.stlrn.lrbk .lrstage{--lrw:calc(100vw - 32px)}.stlrn.lrbk .lrf,.stlrn.lrbk .lrf.lrr{grid-template-columns:minmax(0,1fr);gap:clamp(14px,2.4vh,24px)}
+@media (max-width:760px){.stlrn.lrbk .lrstage{--lrw:calc(100% - 16px)}.stlrn.lrbk .lrf,.stlrn.lrbk .lrf.lrr{grid-template-columns:minmax(0,1fr);gap:clamp(14px,2.4vh,24px)}
  .stlrn.lrbk .lrpic{max-width:none;padding:8px;border-radius:20px}.stlrn.lrbk h3{font-size:clamp(25px,3.7vh,34px)}.stlrn.lrbk .lrsay{font-size:clamp(16px,2.2vh,19px)}.stlrn.lrbk .lrwhy{font-size:clamp(14px,1.85vh,16px)}}
 @media print{.stlrn.lrbk .lrstage{position:static;height:auto}.stlrn.lrbk .lrf{position:static;opacity:1!important;visibility:visible!important;transform:none!important;margin-bottom:24px}.stlrn .lrnav{display:none!important}}
 @media (prefers-reduced-motion:reduce){.stlrn svg *{animation:none!important}}
@@ -3345,7 +3345,7 @@ function chipify(root){root.querySelectorAll('.btn,.btn2,.stepper button,.ckgo,.
    Four chapters: what AI says about you, the scoreboard, what holds you back, the prize and the path. Every section's
    headline is the finding itself, one sentence with a real number; one picture each; the source under it. Built only from
    this audit's own data: a section without its data is left out (never a dash where a number should be). */
-const STC=[['st-sum','Summary'],['st-answer','Where you stand'],['st-market','Your market'],['st-why','What\'s missing'],['st-hold','The fix'],['st-now','Why now'],['st-cost','Cost'],['st-prize','Worth it'],['st-plan','Plan']];
+const STC=[['st-sum','Summary'],['st-answer','How AI picks'],['st-market','Your market'],['st-why','What\'s missing'],['st-hold','The fix'],['st-now','Why now'],['st-cost','Cost'],['st-prize','Worth it'],['st-plan','Plan']];
 const LEG={score:'st-score',rival:'st-why',value:'st-worth',ask:'st-search',checks:'st-hold',why:'st-proof',plan:'st-plan',worth:'st-worth',prop:'st-plan',sum:'st-sum',story:'st-top'};
 const stName2=n=>String(n||'').replace(/,\s*(MD|DO|DDS|DMD|OD|FACS|MPH|FICS|PhD)\b.*$/i,'').replace(/\s+(MD|DO|DDS|DMD|OD)$/i,'').replace(/\s*:\s.*$/,'').replace(/\s+[-–—|]\s+.*$/,'').trim();
 const MNF={Jan:'January',Feb:'February',Mar:'March',Apr:'April',May:'May',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'};
@@ -3778,7 +3778,7 @@ function stHow(A,T){const named=AIT?AIT.n:null,asked=AIT?AIT.m:null,np=CK.filter
   '<a class="lrgo" href="#'+go[i][0]+'" data-stgo="'+go[i][0]+'">'+X(go[i][1])+' <i aria-hidden="true">→</i></a></div></div>').join('');
  const nav='<div class="lrnav" aria-hidden="true"><span class="lrdots">'+LRT.map((t,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</span><span class="lrpg">1 of '+LRT.length+'</span><span class="lrhint">Scroll</span></div>';
  /* the header lives inside the book, so the first page shows with it and it stays put while pages turn */
- return '<section class="sts rv stlrn" id="st-how"><div class="lrbook"><div class="lrstage"><div class="lrhd"><div class="stk">How AI picks a business</div><h2 class="sth in">AI picks businesses differently than Google. <em>Here\'s how, in six pictures.</em></h2></div>'+fr+nav+'</div></div></section>'}
+ return '<section class="sts rv stlrn" id="st-how"><div class="lrbook"><div class="lrstage"><div class="lrhd"></div>'+fr+nav+'</div></div></section>'}
 /* the book: while it's on screen the stage stays put and each stretch of scrolling turns one page. Off when a frame can't fit the screen. */
 function lrBook(){const sec=document.getElementById('st-how'),bk=sec&&sec.querySelector('.lrbook');if(stWire.l)removeEventListener('scroll',stWire.l);if(stWire.lk)removeEventListener('keydown',stWire.lk);if(!bk)return;
  bk.classList.add('in');const st=bk.querySelector('.lrstage'),fr=[...st.querySelectorAll('.lrf')],dots=[...st.querySelectorAll('.lrdots i')],pg=st.querySelector('.lrpg'),nv=document.querySelector('.stnav'),n=fr.length;
@@ -3791,20 +3791,25 @@ function lrBook(){const sec=document.getElementById('st-how'),bk=sec&&sec.queryS
  if(!fits){sec.classList.remove('lrbk','lrtight');return}
  const step=Math.round(avail*.8);bk.style.height=(avail+(n-1)*step+Math.round(step*.3))+'px';
  const RMq=matchMedia('(prefers-reduced-motion: reduce)'),y0=()=>bk.getBoundingClientRect().top+scrollY-top;let raf=0,cur=-1;
- /* a page turn: page i is shown from p=i-.08 to p=i+.5, then slides up and away by p=i+.7; the next slides in from below from p=i+.72 */
- const paint=()=>{raf=0;const p=(scrollY-y0())/step,rm=RMq.matches;let k=0;
-  fr.forEach((f,i)=>{const t=p-i;let o=1,y=0;
-   if(t<-.08&&i>0){const a=Math.min(1,(-.08-t)/.2);o=1-a;y=a*50}
-   else if(t>.5&&i<n-1){const a=Math.min(1,(t-.5)/.2);o=1-a;y=-a*50}
+ /* a page turn, as one move upward: page i rests from p=i-.55 to p=i+.45; then over .3 of a step it fades out drifting up
+    while page i+1 rises from below and fades in (the old page is mostly gone before the new one shows) */
+ const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+ const paint=()=>{raf=0;const p=(scrollY-y0())/step,rm=RMq.matches;let k=0,best=-1;
+  fr.forEach((f,i)=>{let o=1,y=0;
+   if(i<n-1&&p>i+.45){const a=(p-i-.45)/.3;o=1-sm(a*1.6);y=-sm(a)*40}
+   if(i>0&&p<i-.25){const a=(p-i+.55)/.3;o=sm((a-.35)/.65);y=(1-sm(a))*40}
    if(rm){o=o>.5?1:0;y=0}
    f.style.opacity=o.toFixed(3);f.style.transform=y?'translateY('+y.toFixed(1)+'px)':'none';f.style.visibility=o>.01?'visible':'hidden';f.setAttribute('aria-hidden',o>.5?'false':'true');
-   f.classList.toggle('on',o>.5);if(o>.5)k=i});
+   f.classList.toggle('on',o>.5);if(o>best){best=o;k=i}});
   if(k!==cur){cur=k;dots.forEach((d,i)=>d.classList.toggle('on',i===k));pg.textContent=(k+1)+' of '+n}};
- stWire.l=()=>{if(!raf)raf=requestAnimationFrame(paint)};addEventListener('scroll',stWire.l,{passive:true});paint();
+ /* never rest mid-turn: when scrolling stops inside a turn, finish it to the nearer page */
+ let idle=0;const settle=()=>{const p=(scrollY-y0())/step,i=Math.floor(p-.45),a=p-.45-i;if(i<0||i>n-2||a>=.3)return;
+  const to=a<.15?i:i+1;scrollTo({top:Math.round(y0()+(to+.1)*step),behavior:RMq.matches?'auto':'smooth'})};
+ stWire.l=()=>{if(!raf)raf=requestAnimationFrame(paint);clearTimeout(idle);idle=setTimeout(settle,160)};addEventListener('scroll',stWire.l,{passive:true});paint();
  /* arrow keys turn pages while the book is on screen; past either end they scroll as usual */
  stWire.lk=e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp'||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a&&a.isContentEditable)return;
   const p=(scrollY-y0())/step;if(p<-.3||p>n-1+.3)return;const k=cur+(e.key==='ArrowDown'?1:-1);if(k<0||k>n-1)return;e.preventDefault();
-  scrollTo({top:Math.round(y0()+(k+.2)*step),behavior:RMq.matches?'auto':'smooth'})};addEventListener('keydown',stWire.lk)}
+  scrollTo({top:Math.round(y0()+(k+.1)*step),behavior:RMq.matches?'auto':'smooth'})};addEventListener('keydown',stWire.lk)}
 /* the Blueprint: all 11 spokes, today and after, with each spoke's fix (tap a spoke) */
 function stBlue(A){const n=CK.length;if(n<6)return '';const W=880,H=640,C=[440,320],R=205;
  const nodes=CK.map((c,i)=>{const a=-Math.PI/2+i/n*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),x=C[0]+ca*R,y=C[1]+sa*R,s=stName(c.st),nm=X(SHORTC[c.c]||c.c);
@@ -4077,7 +4082,7 @@ function vStory(){STCH=[];shareProbe();const A=stData(),{E,town,svc,noun,nn,rows
   '<div class="stend"><div><span class="k">In AI answers by day 90</span><b>Be the name AI gives in '+X(town)+'.</b><p>Or billing stops and we keep working until you do.</p>'+'</div><button type="button" class="btn2" data-ckx="open">Get started →</button></div>');
  const notes=NOTES.length?'<details class="stnotes"><summary>How we measured</summary><ul>'+NOTES.map(n=>'<li>'+X(n)+'</li>').join('')+'</ul></details>':'';
 
- const act1=stChap('st-answer',1,'Where you stand','First, how AI decides who to recommend. Then what it says today when '+noun+'s ask about you.')+stHow(A,T)+ch1+(trafBad?trafS:'');
+ const act1=stChap('st-answer',1,'How AI picks a business','AI picks businesses differently than Google. Here\'s how, in six pictures.')+stHow(A,T)+ch1+(trafBad?trafS:'');
  const mapS=stLocalSecs(A,L,INS,'map'),calS=stLocalSecs(A,L,INS,'cal'),loc=mapS+calS;
  const more=(trafBad?'':trafS)+calS,moreL=[(!trafBad&&trafS)?'your Google visits':'',calS?'the busy months':''].filter(Boolean);
  const act2=(loc||ch2||packS||(!trafBad&&trafS))?stChap('st-market',2,'Your local market','So who is winning '+X(town)+' instead? Here\'s who Google and AI favor today.')+mapS+(mapS?'':packS)+ch2+

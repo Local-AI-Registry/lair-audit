@@ -78,7 +78,7 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   (`stHelp(text, example)` shows one line: the specific example built from their data, else the general line). The fix is told
   inside the story: chapter 3 ends with a navy link card into the Blueprint ("These N usually take a separate vendor each. We fix
   them as one plan: the Blueprint"), and the plan timeline lists each month's checks (`FIXM`). Gap cards carry no fix line.
-- 1 Where you stand (`st-answer`, never "the bad news"): opens with `stHow()` ("How AI picks a business", the primer for anyone new
+- 1 How AI picks a business (`st-answer`, was "Where you stand"; the chapter card's line is "AI picks businesses differently than Google. Here's how, in six pictures.", never "the bad news"): opens with `stHow()` ("How AI picks a business", the primer for anyone new
   to AI search), then one section (`#st-search` is an anchor span in it), "How AI answers today" (`st-answer-1`; `#st-answer-2` and
   `#st-score` are anchor spans inside it): their biggest search as a chat beside one board (who AI names near you as bars, you
   included, plus pills for answers naming you per assistant), then the searches that matter, and the Google visits chart when visits are falling.
@@ -141,7 +141,7 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   `<details>`; `stTo()` opens it when a link points inside). Checks use plain names (`SHORTC`: Reviews, News coverage, Search basics,
   Photo tags, Website care, AI tracking, Articles about you, Best-of lists), "Google's top 3 map spots" never "map pack", and the plan
   phases (`PHS`) avoid SEO terms. The worth section shows "Based on $X average spend per <noun>. Change" (`stSpendVis()`).
-- Design pass 3 (calm, clean): nav labels are short (Summary, Where you stand, Your market, What's missing, The fix, Why now, Cost,
+- Design pass 3 (calm, clean): nav labels are short (Summary, How AI picks, Your market, What's missing, The fix, Why now, Cost,
   Worth it, Plan) so the bar fits from 1024px (between 601 and 1180px the number dots and the wordmark hide). Chapter cards have no
   big outlined number (it disagreed with the nav's numbering). Navy is kept for chapter cards, the Blueprint price card, the price
   card and the closing band; callouts (`.stcall`), the worth total (`.stworth2`) and a lone "What it means" are white cards.
@@ -160,10 +160,12 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   read, and the snowball. Words are the same for every business; frame 5's bubble uses their missing service (`SCX.miss`). Each
   frame ends with a link to the part of their audit it explains (`.lrgo`, hidden when that section isn't in the audit); only those
   links carry their numbers. It reads like a picture book (`lrBook()`): the stage pins under the nav and each stretch of scrolling
-  (80% of a screen) turns one page. The fade and slide follow the scroll itself (scrubbed, backwards too); nothing to click, just
-  page dots, "1 of 6" and a quiet "Scroll" hint. The ↑ and ↓ keys turn pages while the book is on screen. Pages fill the screen in book mode (out of the story
-  column; the picture is as large as the height allows; type sized with vh/vw). Reduced motion switches pages without sliding.
-  The section header sits inside the pinned stage (`.lrhd`), so page 1 arrives with it right under the chapter card; pages sit
+  (80% of a screen) turns one page as one upward move: the page drifts up and fades out while the next rises from below and
+  fades in (the old one is mostly gone first), following the scroll itself (scrubbed, backwards too). When scrolling stops
+  mid-turn it finishes to the nearer page, so a turn is never on screen at rest. Nothing to click, just
+  page dots, "1 of 6" and a quiet "Scroll" hint. The ↑ and ↓ keys turn pages while the book is on screen. Pages fill the screen's height but never get wider than the
+  chapter card (8px more margin each side on phones); type sized with vh/vw. Reduced motion switches pages without sliding.
+  The chapter card is the header (no second header in the book; `.lrhd` is an empty spacer), so page 1 arrives right under it; pages sit
   just below the header, not centered. If a page is too tall, `.lrtight` drops its grey "why" line first.
   Each drawing plays once when its page shows. If a frame still can't fit the screen (short or landscape phones), the frames just stack.
   Live audit only: these teaching frames stay in this page. Never copy them into client proposal pages or the `/a/<id>/` preview;
