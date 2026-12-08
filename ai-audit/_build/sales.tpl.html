@@ -2153,10 +2153,21 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .stlrn.lrbk .lrf,.stlrn.lrbk .lrnav,.stlrn.lrbk .lrhd{width:var(--lrw);margin-left:auto;margin-right:auto}
 .stlrn .lrhd .sth{margin-bottom:8px}.stlrn.lrbk .lrhd{padding-top:clamp(8px,2vh,24px)}.stlrn.lrbk .lrhd .sth{font-size:clamp(22px,min(2.4vw,3.6vh),36px);margin:6px 0 0}
 .stlrn.lrtight .lrwhy{display:none}
-.stlrn.lrbk .lrf{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(28px,4vw,72px)}.stlrn.lrbk .lrf.lrr{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+.stlrn.lrbk .lrhd{display:none}.stlrn.lrbk .lrf{top:0;margin-top:auto;margin-bottom:auto}
+/* three page layouts on wider screens (lrA headline over picture, lrB words beside picture, lrC picture over a two-column caption); phones stack */
+@media (min-width:761px){
+ .stlrn.lrbk .lrf{gap:clamp(18px,3vh,40px)}
+ .stlrn.lrbk .lrA{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+ .stlrn.lrbk .lrA .lrtx{display:contents}.stlrn.lrbk .lrA .lrhx{order:1}.stlrn.lrbk .lrA .lrpic{order:2;max-width:min(620px,calc((100vh - var(--lrtop,72px) - 360px)*1.6))}
+ .stlrn.lrbk .lrA .lrbx{order:3;max-width:620px}.stlrn.lrbk .lrA h3{max-width:24ch;margin-left:auto;margin-right:auto}.stlrn.lrbk .lrA .lrwhy{border-left:0;padding-left:0}
+ .stlrn.lrbk .lrB{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,4vw,64px)}.stlrn.lrbk .lrB .lrpic{order:2}
+ .stlrn.lrbk .lrC{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:clamp(24px,3.5vw,56px);align-items:start}
+ .stlrn.lrbk .lrC .lrtx{display:contents}.stlrn.lrbk .lrC .lrhx{grid-column:1;grid-row:1}.stlrn.lrbk .lrC .lrbx{grid-column:2;grid-row:1}
+ .stlrn.lrbk .lrC .lrpic{grid-column:1/-1;grid-row:2;justify-self:center;max-width:min(720px,calc((100vh - var(--lrtop,72px) - 330px)*1.6))}
+}
 .stlrn.lrbk .lrpic{width:100%;max-width:calc((100vh - var(--lrtop,72px) - 130px)*1.6);justify-self:center;border-radius:clamp(20px,2vw,32px);padding:clamp(14px,2vw,32px)}
 .stlrn.lrbk .lrn{font-size:clamp(13px,1.6vh,16px)}.stlrn.lrbk .lrn b{width:clamp(26px,3.2vh,32px);height:clamp(26px,3.2vh,32px)}
-.stlrn.lrbk h3{font-size:clamp(28px,min(3.3vw,5.6vh),62px);margin-bottom:clamp(10px,1.6vh,20px)}
+.stlrn.lrbk h3{font-size:clamp(26px,min(2.7vw,4.6vh),48px);margin-bottom:clamp(10px,1.6vh,20px)}
 .stlrn.lrbk .lrsay{font-size:clamp(17px,min(1.55vw,2.5vh),25px);margin-bottom:clamp(12px,2vh,22px)}
 .stlrn.lrbk .lrwhy{font-size:clamp(15px,min(1.2vw,2vh),19px);margin-bottom:clamp(14px,2.2vh,26px)}
 .stlrn.lrbk .lrgo{font-size:clamp(14px,1.8vh,17px);padding:clamp(9px,1.3vh,13px) clamp(14px,1.6vw,20px)}
@@ -3773,9 +3784,9 @@ const LRT=[
 function stHow(A,T){const named=AIT?AIT.n:null,asked=AIT?AIT.m:null,np=CK.filter(c=>/^P/.test(c.st||'')).length;
  const go=[['st-answer-1','See what AI said when we asked'],['st-answer-1',named!=null&&asked?'You: named in '+named+' of '+asked+' answers':'See how AI answers today'],
   ['st-hold-1',CK.length?'You: '+np+' of '+CK.length+' checks pass':'See what holds you back'],RB?['st-rebrand','See your name change']:['st-hold-1','See your listings'],['st-demand','See what people search for'],['st-why-now','See why timing matters']];
- const fr=LRT.map((t,i)=>'<div class="lrf'+(i%2?' lrr':'')+'"><div class="lrpic"><svg viewBox="0 0 480 300" role="img" aria-label="'+X(t[4])+'">'+LRF[i]()+'</svg></div>'+
-  '<div class="lrtx"><span class="lrn"><b>'+(i+1)+'</b>'+t[0]+'</span><h3>'+t[1]+'</h3><p class="lrsay">'+t[2]+'</p><p class="lrwhy">'+t[3]+'</p>'+
-  '<a class="lrgo" href="#'+go[i][0]+'" data-stgo="'+go[i][0]+'">'+X(go[i][1])+' <i aria-hidden="true">→</i></a></div></div>').join('');
+ const fr=LRT.map((t,i)=>'<div class="lrf '+['lrA','lrB','lrC'][i%3]+(i%2?' lrr':'')+'"><div class="lrpic"><svg viewBox="0 0 480 300" role="img" aria-label="'+X(t[4])+'">'+LRF[i]()+'</svg></div>'+
+  '<div class="lrtx"><div class="lrhx"><span class="lrn"><b>'+(i+1)+'</b>'+t[0]+'</span><h3>'+t[1]+'</h3></div><div class="lrbx"><p class="lrsay">'+t[2]+'</p><p class="lrwhy">'+t[3]+'</p>'+
+  '<a class="lrgo" href="#'+go[i][0]+'" data-stgo="'+go[i][0]+'">'+X(go[i][1])+' <i aria-hidden="true">→</i></a></div></div></div>').join('');
  const nav='<div class="lrnav" aria-hidden="true"><span class="lrdots">'+LRT.map((t,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</span><span class="lrpg">1 of '+LRT.length+'</span><span class="lrhint">Scroll</span></div>';
  /* the header lives inside the book, so the first page shows with it and it stays put while pages turn */
  return '<section class="sts rv stlrn" id="st-how"><div class="lrbook"><div class="lrstage"><div class="lrhd"></div>'+fr+nav+'</div></div></section>'}
@@ -3786,8 +3797,12 @@ function lrBook(){const sec=document.getElementById('st-how'),bk=sec&&sec.queryS
  sec.classList.remove('lrbk');bk.style.height='';fr.forEach(f=>{f.classList.add('on');f.style.opacity=f.style.transform=f.style.visibility='';f.removeAttribute('aria-hidden')});
  const hd=st.querySelector('.lrhd');sec.classList.remove('lrtight');
  /* a page must fit under the header; if not, drop the grey why-line (.lrtight) and try again; else the frames just stack */
- const fit=()=>{sec.classList.add('lrbk');const hh=hd.offsetHeight;sec.style.setProperty('--lrhh',hh+'px');const ok=fr.every(f=>f.offsetHeight+hh+Math.min(44,Math.max(12,innerHeight*.035))+56<=avail);return ok};
- let fits=avail>=480&&fit();if(!fits&&avail>=480){sec.classList.add('lrtight');fits=fit()}
+ fr.forEach((f,i)=>{f.dataset.l=f.dataset.l||['lrA','lrB','lrC'].find(c=>f.classList.contains(c));f.classList.remove('lrA','lrB','lrC');f.classList.add(f.dataset.l)});
+ const big=f=>{const hh=hd.offsetHeight;sec.style.setProperty('--lrhh',hh+'px');return f.offsetHeight+hh+Math.min(44,Math.max(12,innerHeight*.035))+56>avail};
+ const fit=()=>{sec.classList.add('lrbk');return !fr.some(big)};
+ /* too tall: a stacked layout turns side by side first, then the grey why-line goes */
+ let fits=avail>=480&&fit();if(!fits&&avail>=480){fr.forEach(f=>{if(big(f)&&f.dataset.l!=='lrB'){f.classList.remove('lrA','lrC');f.classList.add('lrB')}});fits=fit()}
+ if(!fits&&avail>=480){sec.classList.add('lrtight');fits=fit()}
  if(!fits){sec.classList.remove('lrbk','lrtight');return}
  const step=Math.round(avail*.8);bk.style.height=(avail+(n-1)*step+Math.round(step*.3))+'px';
  const RMq=matchMedia('(prefers-reduced-motion: reduce)'),y0=()=>bk.getBoundingClientRect().top+scrollY-top;let raf=0,cur=-1;
