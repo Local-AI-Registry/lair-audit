@@ -2058,6 +2058,46 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .sthg{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
 
 .stsubh{margin:48px 0 0;font:800 20px var(--fu);color:var(--ink)}
+/* name change (stRebrand) */
+.strbid{display:grid;grid-template-columns:1fr 110px 1fr;align-items:center;margin-top:24px}
+.strbid .c{background:#fff;border:1px solid #EAE5DA;border-radius:16px;padding:20px 20px 14px;min-width:0}
+.strbid .c.old{border-top:4px solid #FF5A3C}.strbid .c.new{border-top:4px solid #1F4FE0}
+.strbid .t{display:block;font:700 11px var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.strbid .c>b{display:block;margin:4px 0 10px;font:800 19px/1.2 var(--fu);color:var(--ink)}
+.strbid dl{margin:0}.strbid dl div{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:7px 0;border-top:1px solid #F0ECE3;font-size:13.5px}
+.strbid dt{color:var(--muted)}.strbid dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
+.strbid .old dl div.x dd{color:#C2381E;font-weight:700}
+.strbid .mid{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font:700 12px var(--fb);color:#C2381E;position:relative}
+.strbid .mid:before{content:"";position:absolute;left:0;right:0;top:17px;border-top:2px dashed #E7B4A8;z-index:0}
+.strbid .mid i{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;background:#FFE9E3;color:#C2381E;display:grid;place-items:center}
+.strbid .mid.ok{color:#0E8A5F}.strbid .mid.ok i{background:#E2F5EC;color:#0E8A5F}.strbid .mid.ok:before{border-color:#A8DCC4}
+.strbid svg,.strbsr svg,.strblk svg{width:18px;height:18px}
+.strbkp{display:flex;align-items:center;gap:18px;margin:16px 0 6px}.strbkp div{display:flex;flex-direction:column}
+.strbkp b{font:800 34px/1 var(--fu);color:var(--ink)}.strbkp span{font-size:13px;color:var(--muted);margin-top:4px}
+.strbkp .now b{color:#C2381E}.strbkp i{font-style:normal;font-size:24px;color:var(--muted)}
+.strbleg b{color:var(--ink);font-weight:700}
+.strbrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;margin-top:48px}
+.strbrow .stsubh{margin-top:0}
+.strbsr{background:#fff;border:1px solid #EAE5DA;border-radius:16px;padding:16px}
+.strbsr .q{border:1px solid #DADCE0;border-radius:22px;padding:9px 16px;font-size:14.5px;color:var(--ink);margin-bottom:10px}
+.strbsr .r{display:flex;align-items:center;gap:10px;padding:9px 4px;border-top:1px solid #F0ECE3;font-size:14px;color:var(--ink)}
+.strbsr .r i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#FFE9E3;color:#C2381E;flex:none}
+.strbsr .r.me{font-weight:700}.strbsr .r.me i{background:#E2F5EC;color:#0E8A5F}
+.strbsr small{margin-left:auto;font:700 11px var(--fb);color:#C2381E;white-space:nowrap}
+.strblk{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:center;margin-top:36px;background:#fff;border:1px solid #EAE5DA;border-radius:16px;padding:22px}
+.strblk .rbn b{display:block;font:800 44px/1 var(--fu);color:var(--ink)}.strblk .rbn span{display:block;margin-top:6px;font:400 13.5px/1.4 var(--fb);letter-spacing:0;color:var(--muted)}
+.strblk .rbt>div{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:14.5px;line-height:1.5}
+.strblk .rbt i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
+.strblk .ok i{background:#E2F5EC;color:#0E8A5F}.strblk .bad i{background:#FFE9E3;color:#C2381E}
+.strbdo{counter-reset:rb;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.strbdo li{counter-increment:rb;position:relative;background:#fff;border:1px solid #EAE5DA;border-radius:14px;padding:14px 16px 14px 56px;font-size:15px;line-height:1.5;color:var(--body)}
+.strbdo li:before{content:counter(rb);position:absolute;left:16px;top:13px;width:28px;height:28px;border-radius:50%;background:#1F4FE0;color:#fff;display:grid;place-items:center;font:800 14px var(--fu)}
+@media (max-width:600px){
+ .strbid{grid-template-columns:1fr;gap:0}.strbid .mid{flex-direction:row;justify-content:center;padding:12px 0}.strbid .mid:before{display:none}
+ .strbkp b{font-size:28px}.strbrow{grid-template-columns:1fr;gap:16px;margin-top:36px}
+ .strblk{grid-template-columns:1fr;gap:12px;padding:18px}.strblk .rbn b{font-size:36px}
+ .strbdo li{padding-left:50px;font-size:14.5px}.strbdo li:before{left:12px}
+}
 .stlogos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 34px;margin-top:18px;background:#fff;border:1px solid #EAE5DA;border-radius:16px;padding:22px}
 .stlogos img{height:30px;width:auto;max-width:130px;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .3s,opacity .3s}
 .stlogos img:hover{filter:none;opacity:1}.stlogos img.aa{height:46px;max-width:110px}
@@ -3360,6 +3400,10 @@ function stInsights(A){const out=[],{town,svc,noun,ti,ri}=A,T=ti>0?stName2(WHO[t
   if(c==='Reputation management'&&told.has('reviews')||c==='SEO'&&told.has('paradox'))return;
   if(!low&&v[0]>=best*2&&best>0&&v[0]>=10)add({id:'str-'+c,sec:'st-good',tone:'good',w:20+Math.min(10,v[0]/best),big:stTimes(v[0],best),lab:m.m.replace(/\s*\(.*\)$/,''),
    h:'You lead every rival on '+X(m.m.replace(/\s*\(.*\)$/,'').replace(/^(?!Google|Yelp|Apple|Bing|Facebook|Instagram)[A-Z](?![A-Z])/,c=>c.toLowerCase()))+'. <em>'+fmt(v[0])+' for you, '+fmt(best)+' for the best rival.</em>',p:'',fix:'Keep it up. It already counts in your favor.'})}));
+  const RV=stRbVis();
+  if(RV&&RV.d>=25)add({id:'rebrand',sec:'st-rebrand',tone:'bad',w:60+RV.d/4,big:'−'+RV.d+'%',lab:'Google visits since '+RV.pkL,
+   h:'Since the name change, your Google visits fell '+RV.d+'%. <em>'+X(RB.old)+' still holds most of your history.</em>',
+   p:'From about '+fmt(RV.pk)+' a month in '+RV.pkL+' to '+fmt(RV.last)+' in '+RV.lastL+', across your sites.',fix:'Point everything '+X(RB.old)+' earned at '+X(RB.new)+'.'});
  return out.sort((a,b)=>b.w-a.w)}
 
 /* ---------- pictures ---------- */
@@ -3373,7 +3417,7 @@ function stChart(series,labs,opt){opt=opt||{};const W=640,H=220,all=series.flatM
  const ticks=[0,.5,1].map(f=>'<span style="bottom:'+(f*100/1.1)+'%">'+fmt(f*mx/1.1)+'</span>').join('');
  const step=Math.max(1,Math.ceil(labs.length/6));
  return '<div class="stcht" data-ci="'+ci+'"><span class="hint">Hover or tap for each month</span><div class="stchy">'+ticks+'</div><div class="stchp"><div class="stx" hidden><i class="ln"></i><div class="tip"></div></div><svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'+[.25,.5,.75,1].map(f=>'<line x1="0" x2="'+W+'" y1="'+(H-f*H/1.1)+'" y2="'+(H-f*H/1.1)+'" stroke="rgba(11,26,46,.07)" vector-effect="non-scaling-stroke"/>').join('')+lines+'</svg>'+pts+'</div>'+
-  '<div class="stchx">'+labs.map((l,i)=>'<span style="left:'+(i/n*100)+'%">'+(i%step===0||i===n?X(l):'')+'</span>').join('')+'</div>'+
+  '<div class="stchx">'+labs.map((l,i)=>'<span style="left:'+(i/n*100)+'%">'+(i===n||(i%step===0&&n-i>=step/2)?X(l):'')+'</span>').join('')+'</div>'+
   (opt.legend!==false?'<div class="stleg">'+series.map(s=>'<span class="'+(s.me?'me':'')+'"><i style="background:'+(s.col||(s.me?'#1F4FE0':'#A9B1BE'))+'"></i>'+(s.me?'You':X(stName2(s.n)))+' <b>'+fmt(s.v[s.v.length-1])+'</b></span>').join('')+'</div>':'')+'</div>'}
 const stSpark=v=>{if(!v||v.length<3)return '';const mx=Math.max(1,...v),W=84,H=26,p=v.map((x,i)=>(i/(v.length-1)*W).toFixed(1)+','+(H-2-x/mx*(H-4)).toFixed(1)).join(' ');return '<svg class="stspk" viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><polyline pathLength="1" points="'+p+'" fill="none" stroke="#1F4FE0" stroke-width="1.6" stroke-linejoin="round"/></svg>'};
 /* a small drawing for each kind of finding */
@@ -3489,6 +3533,42 @@ function stLocalSecs(A,L,INS,part){let s='';const town=A.town,svc=A.svc;
    '<span id="st-pack" class="stanc"></span>'+stSrc('Google\'s top 3 map spots for each search, read from '+X(town)+'. Searches for your own name are left out.'))}
  return s}
 /* the implication of a section, in one line, before what we do about it */
+/* A name change (RB, researched by our team): what Google and AI still tie to the old name, and how we carry it over */
+const stRbMon=m=>MNF[ymLab(m)]+' '+String(m).slice(0,4);
+const stRbPos=n=>n+(/s$/i.test(n)?'\'':'\'s'),stRbList=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a[0]||'';
+function stRbVis(){const V=RB&&RB.visits;if(!V||!V.months||V.months.length<6||!V.series||!V.series.length)return null;
+ const tot=V.months.map((_,i)=>V.series.reduce((a,s)=>a+(+s.v[i]||0),0)),pi=tot.indexOf(Math.max(...tot)),L=tot.length-1;
+ if(!tot[pi]||pi===L)return null;return {tot,pk:Math.round(tot[pi]),last:Math.round(tot[L]),d:Math.round((1-tot[L]/tot[pi])*100),pkL:stRbMon(V.months[pi]),lastL:stRbMon(V.months[L])}}
+function stRebrand(){if(!RB)return '';const O=X(RB.old),N=X(RB.new),ai=RB.ai,V=RB.visits,sr=RB.search,lk=RB.links,RV=stRbVis(),P=[],src=[],todo=[];
+ const tick='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  cross='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 6l8 8M14 6l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+ if(ai&&ai.old&&ai.new){const F=[['site','Website'],['address','Address'],['phone','Phone']].filter(f=>ai.old[f[0]]||ai.new[f[0]]),diff=F.filter(f=>ai.old[f[0]]&&ai.old[f[0]]!==ai.new[f[0]]);
+  const card=(w,c)=>'<div class="c '+c+'"><span class="t">Ask '+X(ai.engine)+' about</span><b>'+X(w.name)+'</b><dl>'+F.map(f=>'<div'+(ai.old[f[0]]!==ai.new[f[0]]?' class="x"':'')+'><dt>'+f[1]+'</dt><dd>'+(w[f[0]]?X(w[f[0]]):'Not given')+'</dd></div>').join('')+'</dl></div>';
+  P.push('<div class="strbid">'+card(ai.old,'old')+'<div class="mid'+(ai.linked?' ok':'')+'"><i>'+(ai.linked?tick:cross)+'</i><span>'+(ai.linked?'Connected':'Never connected')+'</span></div>'+card(ai.new,'new')+'</div>'+
+   '<p class="stp">'+(ai.linked?X(ai.engine)+' knows '+O+' is now '+N+'.':'Asked about each name, '+X(ai.engine)+' describes two separate practices. For '+O+' it still gives the old '+(diff.length?stRbList(diff.map(f=>f[1].toLowerCase())):'details')+', and neither answer says they are the same.')+
+   (ai.stale_sources&&ai.stale_sources.length?' It cites '+X(stRbList(ai.stale_sources))+' for them.':'')+'</p>');
+  src.push(ai.src);
+  if(!ai.linked)todo.push('Say <b>formerly '+O+'</b> on your website, your Google profile and in the code AI reads, so it learns both names are you.');
+  if(ai.stale_sources&&ai.stale_sources.length)todo.push('Update the old details wherever AI still finds them, starting with the ones it cites: '+X(stRbList(ai.stale_sources))+'.')}
+ if(RV){const col={old:'#FF5A3C',new:'#1F4FE0',other:'#A9B1BE'},lab=V.months.map(m=>ymLab(m)+' '+m.slice(2,4));
+  P.push('<h3 class="stsubh">Google visits to your sites</h3><div class="strbkp"><div><b>'+fmt(RV.pk)+'</b><span>a month in '+RV.pkL+'</span></div><i aria-hidden="true">→</i><div class="now"><b>'+fmt(RV.last)+'</b><span>a month in '+RV.lastL+'</span></div></div>'+
+   stChart(V.series.map(x=>({n:x.site,v:x.v.map(Number),col:col[x.role]})),lab,{legend:false})+
+   '<div class="stleg strbleg">'+V.series.map(x=>'<span><i style="background:'+col[x.role]+'"></i>'+X(x.site)+(x.role==='old'?' (old name)':x.role==='new'?' (new name)':'')+' <b>'+fmt(x.v[x.v.length-1])+'</b></span>').join('')+'</div>');
+  src.push(V.src)}
+ if(sr&&sr.vol){P.push('<div class="strbrow"><div class="strbsr"><div class="q">'+X(sr.kw)+'</div>'+(sr.own_panel?'<div class="r me"><i>'+tick+'</i>Your map listing</div>':'')+(sr.others||[]).map(n=>'<div class="r"><i>'+cross+'</i>'+X(n)+'<small>Not you</small></div>').join('')+'</div>'+
+   '<div><h3 class="stsubh">People still search the old name</h3><p class="stp">About <b>'+fmt(sr.vol)+'</b> searches a month in '+X(sr.loc)+' still use it. '+(sr.others&&sr.others.length?'Google '+(sr.own_panel?'shows your map listing, but every website link under it goes to look-alike practices':'sends them to look-alike practices')+'.':'')+'</p></div></div>');
+  src.push(sr.src);todo.push('Catch those searches with a page that says <b>'+O+' is now '+N+'</b>.')}
+ if(lk&&lk.domains){const dead=lk.dead_pages||0;P.push('<div class="strblk"><div class="rbn"><b>'+fmt(lk.domains)+'</b><span>websites still link to '+X(RB.old_site||'your old site')+'</span></div><div class="rbt">'+
+   (lk.home_forwards?'<div class="ok"><i>'+tick+'</i><span><b>Its home page forwards to '+X(RB.new_site||'your new site')+'.</b>'+(lk.ok_examples&&lk.ok_examples.length?' Links from '+X(stRbList(lk.ok_examples))+' still count.':'')+'</span></div>':'')+
+   (dead?'<div class="bad"><i>'+cross+'</i><span><b>'+fmt(dead)+' old page'+(dead===1?' is':'s are')+' a dead end.</b>'+(lk.dead_links?' '+fmt(lk.dead_links)+' links land on them'+(lk.dead_examples&&lk.dead_examples.length?', including links from '+X(stRbList(lk.dead_examples)):'')+'. They pass nothing on.':'')+'</span></div>':'')+'</div></div>');
+  src.push(lk.src);if(dead)todo.unshift('Forward each of the '+fmt(dead)+' dead pages to its match on '+X(RB.new_site||'your new site')+', so those links count for you again.')}
+ if(!P.length)return '';
+ if(lk||ai)todo.push('Publish one news story about the change, so AI has a source that says both names are yours.');
+ const h=ai&&!ai.linked?'AI still sees '+O+' and '+N+' as two practices. <em>'+(RV&&RV.d>=25?'Your Google visits are down '+RV.d+'% since '+RV.pkL+'.':'Most of what '+O+' built isn\'t reaching you.')+'</em>':
+  RV?'Since the name change, your Google visits are down '+RV.d+'%. <em>'+O+' still holds most of your history.</em>':O+' still holds most of your history. <em>Here\'s how to carry it over.</em>';
+ return stSec('st-rebrand','Your name change',h,'<p class="stp">'+O+' is now '+N+'. Years of reviews, press and links were built under the old name. This is how much of it reaches the new one.</p>'+P.join('')+
+  (todo.length?'<h3 class="stsubh">How we put '+stRbPos(O)+' history to work</h3><ol class="strbdo">'+todo.map(t=>'<li>'+t+'</li>').join('')+'</ol>':'')+
+  stSo('Everything '+O+' earned still counts, once Google and AI know it belongs to '+N+'.')+stSrc(src.filter(Boolean).map(X).join(' ')+(RB.asof?' Researched by our team, '+X(RB.asof)+'.':'')))}
 function stSo(t){return t?'<p class="stso"><b>What it means</b>'+t+'</p>':''}
 /* when each check gets fixed, matching the plan's phases (PHS) */
 const FIXM={'Directory listings':1,'Google profile':1,'Web management':1,'Reputation management':1,'AI monitoring':1,'SEO':3,'Photo codifying':3,'PR':4,'Independent guides':4,'Independent articles':6,'Video':8};
@@ -3772,7 +3852,7 @@ function vStory(){STCH=[];shareProbe();const A=stData(),{E,town,svc,noun,nn,rows
  const more=(trafBad?'':trafS)+calS,moreL=[(!trafBad&&trafS)?'your Google visits':'',calS?'the busy months':''].filter(Boolean);
  const act2=(loc||ch2||packS||(!trafBad&&trafS))?stChap('st-market',2,'Your local market','So who is winning '+X(town)+' instead? Here\'s who Google and AI favor today.')+mapS+(mapS?'':packS)+ch2+
   (more?'<details class="stmore rv"><summary><b>See the numbers</b><span>'+moreL.join(' and ').replace(/^./,c=>c.toUpperCase())+', month by month</span></summary>'+more+'</details>':''):'';
- const act3=stChap('st-why',3,'Why AI is overlooking you','Why them and not you? AI checks the same few places before it names anyone.')+ch3+holdS;
+ const act3=stChap('st-why',3,'Why AI is overlooking you','Why them and not you? AI checks the same few places before it names anyone.')+stRebrand()+ch3+holdS;
  const act4=stChap('st-hold',4,'The fix: one plan','The good news: every one of these is fixable, and one team can fix them all.')+
    stSec('st-blue','The Blueprint','Eleven spokes, one plan. <em>Switch to see where each one stands today.</em>',stBlue(A)+stSrc('Each color is that check\'s status in this audit. Tap a spoke for what we found and what we do. Every item waits for your approval.'))+ch4;
  const act5=stChap('st-now',5,'Why now','Why not wait? Because every month, the gap gets harder to close.')+stSec('st-why-now','The clock','Waiting isn\'t free. <em>Every month, the gap gets wider.</em>',stNow(A,INS,L));
@@ -3921,6 +4001,7 @@ function audDate(j){const raw=j&&(j.finished||j.finished_at||j.completed_at||j.u
  if(!d||isNaN(d)){const m=String(((AUD['AI monitoring']||[])[0]||{}).src||'').match(/([A-Z][a-z]{2}) (\d{1,2}),? (\d{4})/);if(m)d=new Date(m[1]+' '+m[2]+', '+m[3])}
  return d&&!isNaN(d)?d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):null}
 let AUD_J=null;  /* the saved audit record (?audit=), for its date */
+let RB=null;  /* a name change our team researched (lair-api PUT /audits/<id>/rebrand), shown as its own section */
 const start=()=>{const h=location.hash.slice(1);if(D)promoBoot();if(!(D&&hgo(h)))go(D?'scan':'find')};
 const B0=QP.get('b');
 if(DEMOS[B0]){loadSet(B0).then(()=>{ansLoad('b:'+B0);setBiz(B0);start()}).catch(()=>start())}
@@ -3931,7 +4012,7 @@ else if(/^[A-Za-z0-9_-]{4,64}$/.test(QP.get('audit')||'')){
  const priv=()=>{try{localStorage.removeItem('lair-team')}catch(er){}location.replace('/a/'+encodeURIComponent(AID)+'/')};
  msg('Opening your audit…');let tries=0;const t0=Date.now();
  const load=()=>!TEAM?priv():fetch(API+'/audits/'+encodeURIComponent(AID),{headers:{'X-Team-Key':TEAM}}).then(r=>r.status===401?(priv(),null):r.status===404?{status:'missing'}:r.ok?r.json():Promise.reject(r.status)).then(j=>{if(j===null)return;
-  if(j&&j.status==='done'&&j.d&&j.d.biz&&j.d.hit){const k=j.slug||('live-'+j.id);SETS[k]=j.d;SCANNED.add(k);ANS_AID=AID;ansLoad('a:'+AID,j.answers);setBiz(k);start();AUD_J=j;return}
+  if(j&&j.status==='done'&&j.d&&j.d.biz&&j.d.hit){const k=j.slug||('live-'+j.id);RB=j.rebrand&&j.rebrand.old&&j.rebrand.new?j.rebrand:null;SETS[k]=j.d;SCANNED.add(k);ANS_AID=AID;ansLoad('a:'+AID,j.answers);setBiz(k);start();AUD_J=j;return}
   if(j&&j.status==='running'&&Date.now()-t0<6*60e3){msg('Your audit is still being built. This page will open it as soon as it\'s ready.');setTimeout(load,8000);return}
   fail(j&&j.status==='failed'?'This audit didn\'t finish. We can run it again for you.':'We couldn\'t find that audit. The link may be incomplete.')
  }).catch(e=>{if(e&&e.stack)console.error(e);if(++tries<3){msg(tries>1?'Still connecting…':'Opening your audit…');setTimeout(load,1500*tries);return}fail('We couldn\'t reach our server just now. Check your connection, or text us and we\'ll send your audit.')});
