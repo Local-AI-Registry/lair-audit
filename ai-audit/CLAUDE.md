@@ -159,7 +159,9 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   (what others say about you is folded in here), trust is earned by looking the same everywhere, AI can only recommend what it can
   read, and the snowball. Words are the same for every business; frame 5's bubble uses their missing service (`SCX.miss`). Each
   frame ends with a link to the part of their audit it explains (`.lrgo`, hidden when that section isn't in the audit); only those
-  links carry their numbers. One short draw-in per frame as it scrolls in, then still.
+  links carry their numbers. It reads like a picture book (`lrBook()`): the stage pins under the nav and each stretch of scrolling
+  (80% of a screen) turns one page with a fade and slide; page dots, "1 of 6" and a Next button (last page: "Your numbers ↓").
+  Each drawing plays once when its page shows. If a frame can't fit the screen (short or landscape phones), the frames just stack.
 - Explainer scenes (`stScene()`, `SCN`, `SCN_FOR`, words from `SCX`): a quiet, plain-language picture beside the headline of the
   sections where one explains the idea (`stSec()` puts them in `.sthx`: headline left, scene right; stacked under 900px): Google's top 3 map spots (map),
   searchers to AI to two lanes (worth), the road to day 90 (plan). Only these. How AI answers, what people search for, the name

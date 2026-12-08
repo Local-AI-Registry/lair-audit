@@ -2122,6 +2122,7 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
  .stsumd .sdd{gap:3px}.stsumd .sdd i{max-width:11px}.stsum .stwhy3 a>span{font-size:14.5px}}
 /* explainer scenes (stScene) */
 /* chapter 2 opener (stHow): six drawn frames, picture beside words, sides alternate; stacked on phones */
+.stlrn .lrbook{position:relative}.stlrn .lrnav{display:none}
 .stlrn .lrf{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:center;padding:30px 0;border-top:1px solid var(--rule)}
 .stlrn .lrf.lrr{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.stlrn .lrf.lrr .lrpic{order:2}
 .stlrn .lrpic{background:#fff;border-radius:24px;padding:clamp(12px,2vw,22px);border:1px solid #EAE5DA}
@@ -2136,10 +2137,21 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .stlrn .lrsay{font-size:17px;line-height:1.5;color:var(--ink);margin:0 0 12px}
 .stlrn .lrwhy{font-size:15px;line-height:1.5;color:var(--muted);margin:0 0 16px;padding-left:14px;border-left:3px solid var(--rule)}
 .stlrn .lrgo{display:inline-flex;gap:8px;align-items:center;font:700 14px var(--fb);color:#1F4FE0;text-decoration:none;padding:9px 14px;border-radius:12px;background:#EEF2FF}.stlrn .lrgo:hover{background:#DCE5FF}.stlrn .lrgo i{font-style:normal}
-:is(.in .lrf,.lrf.in) .lr1{animation:lrUp .5s ease both}:is(.in .lrf,.lrf.in) .lr2{animation:lrUp .5s ease .3s both}:is(.in .lrf,.lrf.in) .lr3{animation:lrPop .5s cubic-bezier(.3,1.6,.5,1) .6s both}:is(.in .lrf,.lrf.in) .lr4{animation:lrUp .5s ease .85s both}:is(.in .lrf,.lrf.in) .lrfade{animation:lrFade 1s ease .5s both}
+.lrf.on .lr1{animation:lrUp .5s ease both}.lrf.on .lr2{animation:lrUp .5s ease .3s both}.lrf.on .lr3{animation:lrPop .5s cubic-bezier(.3,1.6,.5,1) .6s both}.lrf.on .lr4{animation:lrUp .5s ease .85s both}.lrf.on .lrfade{animation:lrFade 1s ease .5s both}
 @keyframes lrUp{from{opacity:0;transform:translateY(12px)}}@keyframes lrPop{from{opacity:0;transform:scale(.4)}}@keyframes lrFade{to{opacity:.35}}
 @media (max-width:760px){.stlrn .lrf,.stlrn .lrf.lrr{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 0}.stlrn .lrf.lrr .lrpic{order:0}.stlrn .lrpic{padding:6px;border-radius:18px}}
-@media (prefers-reduced-motion:reduce){.stlrn svg *{animation:none!important}}
+/* book mode (.lrbk, set by lrBook): one frame per screen, the page turns as you scroll */
+.stlrn.lrbk .lrstage{position:sticky;top:var(--lrtop,72px);height:calc(100vh - var(--lrtop,72px))}
+.stlrn.lrbk .lrf{position:absolute;left:0;right:0;top:0;bottom:56px;margin:auto 0;height:fit-content;border-top:0;padding:0;opacity:0;visibility:hidden;transform:translateY(28px);transition:opacity .45s ease,transform .5s ease,visibility 0s linear .5s}
+.stlrn.lrbk .lrf.was{transform:translateY(-28px)}
+.stlrn.lrbk .lrf.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease .1s,transform .5s ease .1s,visibility 0s}
+.stlrn.lrbk .lrnav{position:absolute;left:0;right:0;bottom:12px;display:flex;align-items:center;gap:14px}
+.stlrn .lrdots{display:flex;gap:7px}.stlrn .lrdots i{width:9px;height:9px;border-radius:50%;background:#D9D3C6;transition:background .3s,transform .3s}.stlrn .lrdots i.on{background:#1F4FE0;transform:scale(1.25)}
+.stlrn .lrpg{font:600 13px var(--fb);color:var(--muted)}
+.stlrn .lrnext{margin-left:auto;display:inline-flex;gap:8px;align-items:center;padding:10px 18px;border:0;border-radius:999px;background:#0B1A2E;color:#fff;font:700 14px var(--fb);cursor:pointer}.stlrn .lrnext:hover{background:#1F4FE0}.stlrn .lrnext i{font-style:normal}
+@media (max-width:760px){.stlrn.lrbk .lrf{bottom:52px}.stlrn.lrbk .lrnav{bottom:8px}}
+@media print{.stlrn.lrbk .lrstage{position:static;height:auto}.stlrn.lrbk .lrf{position:static;opacity:1;visibility:visible;transform:none;margin-bottom:24px}.stlrn .lrnav{display:none!important}}
+@media (prefers-reduced-motion:reduce){.stlrn svg *{animation:none!important}.stlrn.lrbk .lrf{transition:none!important;transform:none!important}}
 .stscn{margin:0 0 22px;opacity:.92}
 .sthx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:40px;align-items:center;margin:0 0 30px}.sthx .sth{margin-bottom:0;font-size:clamp(26px,2.9vw,34px)}.sthx .stscn{margin:0}
 @media (max-width:900px){.sthx{display:block;margin:0}.sthx .sth{margin-bottom:22px;font-size:clamp(28px,3.8vw,42px)}.sthx .stscn{margin:0 0 22px}}
@@ -3752,7 +3764,19 @@ function stHow(A,T){const named=AIT?AIT.n:null,asked=AIT?AIT.m:null,np=CK.filter
  const fr=LRT.map((t,i)=>'<div class="lrf'+(i%2?' lrr':'')+'"><div class="lrpic"><svg viewBox="0 0 480 300" role="img" aria-label="'+X(t[4])+'">'+LRF[i]()+'</svg></div>'+
   '<div class="lrtx"><span class="lrn"><b>'+(i+1)+'</b>'+t[0]+'</span><h3>'+t[1]+'</h3><p class="lrsay">'+t[2]+'</p><p class="lrwhy">'+t[3]+'</p>'+
   '<a class="lrgo" href="#'+go[i][0]+'" data-stgo="'+go[i][0]+'">'+X(go[i][1])+' <i aria-hidden="true">→</i></a></div></div>').join('');
- return stSec('st-how','How AI picks a business','AI picks businesses differently than Google. <em>Here\'s how, in six pictures.</em>',fr,'stlrn')}
+ const nav='<div class="lrnav"><span class="lrdots" aria-hidden="true">'+LRT.map((t,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</span><span class="lrpg" aria-live="polite">1 of '+LRT.length+'</span><button type="button" class="lrnext">Next <i aria-hidden="true">→</i></button></div>';
+ return stSec('st-how','How AI picks a business','AI picks businesses differently than Google. <em>Here\'s how, in six pictures.</em>','<div class="lrbook"><div class="lrstage">'+fr+nav+'</div></div>','stlrn')}
+/* the book: while it's on screen the stage stays put and each stretch of scrolling turns one page. Off when a frame can't fit the screen. */
+function lrBook(){const sec=document.getElementById('st-how'),bk=sec&&sec.querySelector('.lrbook');if(stWire.l)removeEventListener('scroll',stWire.l);if(!bk)return;
+ const st=bk.querySelector('.lrstage'),fr=[...st.querySelectorAll('.lrf')],dots=[...st.querySelectorAll('.lrdots i')],pg=st.querySelector('.lrpg'),nx=st.querySelector('.lrnext'),nv=document.querySelector('.stnav'),n=fr.length;
+ const top=(nv?nv.offsetHeight:64)+8,avail=innerHeight-top;sec.style.setProperty('--lrtop',top+'px');
+ sec.classList.remove('lrbk');bk.style.height='';fr.forEach(f=>f.classList.add('on'));
+ const fits=avail>=480&&fr.every(f=>f.scrollHeight+70<=avail);if(!fits)return;
+ sec.classList.add('lrbk');const step=Math.round(avail*.8);bk.style.height=(avail+(n-1)*step)+'px';let cur=-1;
+ const show=k=>{if(k===cur)return;cur=k;fr.forEach((f,i)=>{f.classList.toggle('on',i===k);f.classList.toggle('was',i<k);f.setAttribute('aria-hidden',i===k?'false':'true')});dots.forEach((d,i)=>d.classList.toggle('on',i===k));pg.textContent=(k+1)+' of '+n;nx.innerHTML=k<n-1?'Next <i aria-hidden="true">→</i>':'Your numbers <i aria-hidden="true">↓</i>'};
+ const y0=()=>bk.getBoundingClientRect().top+scrollY-top;
+ stWire.l=()=>{const p=(scrollY-y0())/step;show(Math.max(0,Math.min(n-1,Math.floor(p+.35))))};addEventListener('scroll',stWire.l,{passive:true});stWire.l();
+ nx.onclick=()=>{const t=cur<n-1?y0()+(cur+1)*step:y0()+bk.offsetHeight-top+4;scrollTo({top:t,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
 /* the Blueprint: all 11 spokes, today and after, with each spoke's fix (tap a spoke) */
 function stBlue(A){const n=CK.length;if(n<6)return '';const W=880,H=640,C=[440,320],R=205;
  const nodes=CK.map((c,i)=>{const a=-Math.PI/2+i/n*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),x=C[0]+ca*R,y=C[1]+sa*R,s=stName(c.st),nm=X(SHORTC[c.c]||c.c);
@@ -4126,6 +4150,7 @@ function stWire(){stHero();const rv=[...STAGE.querySelectorAll('.story .rv')].fi
  else rv.forEach(el=>el.classList.add('in'));
  STAGE.querySelectorAll('[data-stgo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();stTo(a.dataset.stgo)}));
  STAGE.querySelectorAll('.stlrn .lrgo').forEach(a=>{if(!document.getElementById(a.dataset.stgo))a.hidden=true});
+ lrBook();if(!stWire.lr){stWire.lr=1;let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(lrBook,200)})}
  /* after a jump from the summary, a pill takes them back to it; it leaves once they're back at the summary */
  const sumS=document.getElementById('st-sum');if(stWire.b)removeEventListener('scroll',stWire.b);
  if(sumS){let back=STAGE.querySelector('.stback'),from=null,away=false;
