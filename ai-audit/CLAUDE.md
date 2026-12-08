@@ -65,9 +65,13 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   headline words rise in one by one, chips pop, the phone cycles through the assistants (typed question, a dashed beam from the
   assistant answering, dots, the answer), shooting stars, pointer parallax. Off for reduced motion.
 - One core message, said once (`st-sum`): a short, pointed headline ("AI names you in X of Y answers. About Z <noun>s a month go
-  to someone else."; the searches a month live in the funnel under it), then a funnel (`.stfun`:
-  searches, answers naming you, answers naming the leader, people lost a month; 2×2 on phones), then "Why, and what we do about
-  it": the top 3 findings (always one strength) linking to their sections, plus a Day 90 card linking to the plan. No KPI tiles
+  to someone else."), then one quiet card of dots (`stSumDots()`, `.stsumd`: one dot per AI answer, a row for "You" and a row
+  for the leader, plus one line with the searches a month), then "Why, and what we do about it" as a light list (`.stwhy3`: the
+  top 3 findings, always one strength, each a colored dot, the number in bold and an arrow to its section, plus a Day 90 row
+  linking to the plan). Keep it calm: no big number tiles here. When they're already named at least as often as every
+  rival, leading can read as "it's working", so the headline turns to the gap ("No rival gets named more than you. Yet AI
+  leaves you out of X of Y answers…"), their empty dots get a coral ring and the card ends with "The opening is the N
+  answers that leave you out". No KPI tiles
   elsewhere repeat these numbers.
 - Every section ends with "What it means" (`stSo()`, the implication in one sentence) and, where we act, "What we do about it"
   (`stHelp(text, example)` shows one line: the specific example built from their data, else the general line). The fix is told
@@ -149,15 +153,17 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 - Assurances follow the business type (`trustMed()`). Never promise one business per area or an open spot: the wording is soft
   ("Limited spots": "We take on a small number of businesses like yours in each area") so more than one practice in a town can be
   taken on later. The root `index.html` still mentions area exclusivity; it is off-limits for edits, so change it only on request.
-- Explainer scenes (`stScene()`, `SCN`, `SCN_FOR` by section id, words from `SCX`): a full-width looping animation under the
-  headline of each key section that acts out its idea in plain language: AI checks the web and names one business (answer), Google's
-  top 3 map spots (map), a searched service the homepage never mentions (demand), two names AI keeps apart until "formerly" links
-  them (rebrand), the places AI checks before naming anyone, ticked from the business's own check results (checks), the leader
-  pulling away (why now), nine vendors into one team (cost), searchers to AI to two lanes (worth), and the road to day 90 (plan).
-  Quick, not a video: steps `k1`..`k5` appear in turn in about 1.5s and stay (only the orb pulse, dashes and flow dots keep
-  moving); base styles are the finished scene (reduced motion shows it). Names
-  come only from the audit (the business, its closest rival, its town and service, the first missing service, the old and new
-  name), else neutral words. Text lives inside the SVG (640 wide), so keep labels short and check at 390px.
+- Concept drawings (`stIll()`, `STIL`, `STIL_FOR` by section id): a small moving line drawing beside each section headline (chat
+  answer, map pins, search box, climbing line, name tags linking, checklist, widening gap, boxes into one, people walking in, bars
+  with a star, a road with flags, a magnifier). `stSec()` wraps the kicker and headline with it in `.sthd` (headline left, drawing
+  right, 84px on phones); `stMotion()` reveals the kicker, headline and drawing on their own. Base styles are the finished picture.
+- Explainer scenes (`stScene()`, `SCN`, `SCN_FOR`, words from `SCX`): a quiet, plain-language picture under the headline of the
+  sections where one explains the idea: AI checks the web and names one business (answer), Google's top 3 map spots (map), a
+  searched service the homepage never mentions (demand), two names AI keeps apart until "formerly" links them (rebrand), the places
+  AI checks, ticked from the business's own results (checks), searchers to AI to two lanes (worth), the road to day 90 (plan).
+  They are not the main attraction: no card, max 600px wide, muted caption; steps `k1`..`k5` fade in once in about a second and
+  nothing loops. Why now and the cost have none (their own diagrams sit right under the headline). Names come only from the audit,
+  else neutral words. Text lives inside the SVG (640 wide), so keep labels short and check at 390px.
 - Keep it short: gap cards show the first sentence of the finding only (`stFirst()`; the full text is in the closed table), the
   searched-services finding groups searches by service ("laser hair removal near me" and "... <town>" are one service, their
   searches added), and the searches table leaves "who wins it" blank when the scan has no name for it.

@@ -2001,13 +2001,7 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 @media (prefers-reduced-motion:reduce){.rvb,.stg>*,.sthg>.sthc{opacity:1!important;transform:none!important;transition:none!important}.sthc.amp svg>*{opacity:1!important;scale:1!important;transition:none!important}.stch .stchn,.stch .stcha,.stch .stchtx{transform:none!important}}
 .stso{margin:18px 0 0;padding:0 0 0 18px;border-left:3px solid #FF5A3C;font:500 19px/1.45 var(--fs);color:var(--ink);max-width:46em}
 .stso b{display:block;font:700 11px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:#D7261B;margin-bottom:4px}
-.stfun{display:flex;align-items:stretch;gap:10px;flex-wrap:nowrap;margin:26px 0 8px}.stfun>div{min-width:0}
-.stfun>div{flex:1;background:#fff;border-radius:20px;padding:20px 18px;box-shadow:0 1px 0 var(--rule);display:flex;flex-direction:column;gap:4px}
-.stfun>div b{font:500 40px/1 var(--fs);letter-spacing:-.02em;color:var(--ink)}.stfun>div.x b{color:#D7261B}.stfun>div.o b{color:#5D6878}
-.stfun>div span{font:700 14px var(--fb);color:var(--ink)}.stfun>div small{font-size:12.5px;color:var(--muted);line-height:1.35}
-.stfun>div:last-child{background:#0B1A2E}.stfun>div:last-child b{color:#FF8A73}.stfun>div:last-child span{color:#fff}.stfun>div:last-child small{color:rgba(255,255,255,.65)}
-.stfun>i{align-self:center;width:22px;height:22px;flex:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h12m-5-6 6 6-6 6' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h12m-5-6 6 6-6 6' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;background:#9AA3B2}
-.stwhy3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.stsum .stfun{margin-top:34px}
+.stwhy3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
 @media (max-width:860px){.stwhy3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stwhy3 .k{grid-column:1/-1;font:700 12px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
 .stwhy3 a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:16px;background:#fff;text-decoration:none;color:var(--ink);box-shadow:inset 3px 0 0 #9AA3B2,0 1px 0 var(--rule);transition:transform .25s ease,box-shadow .25s ease}
@@ -2022,7 +2016,7 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .stend{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:34px 0 10px;padding:30px 34px;border-radius:26px;background:radial-gradient(90% 160% at 100% 0%,#22408a 0%,#0B1A2E 62%);color:#fff}
 .stend .k{font:700 12px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:#9DB4FF}.stend b{display:block;font:500 clamp(26px,3vw,38px)/1.1 var(--fs);margin:6px 0}.stend p{margin:0;color:rgba(255,255,255,.75)}
 .stend .btn2{flex:none;background:#fff;color:#0B1A2E}
-@media (max-width:760px){.stfun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.stfun>div{min-width:0;overflow-wrap:anywhere}.stfun>i{display:none}.stfun>div{padding:16px 14px}.stfun>div b{font-size:32px}.stscale{grid-template-columns:auto auto auto}.stscale p{grid-column:1/-1}.stend{flex-direction:column;align-items:flex-start;padding:24px}}
+@media (max-width:760px){.stscale{grid-template-columns:auto auto auto}.stscale p{grid-column:1/-1}.stend{flex-direction:column;align-items:flex-start;padding:24px}}
 .stbp .bt{grid-column:1/-1;justify-self:center;display:flex;gap:4px;margin:0 0 6px;background:#EEF1F6;border-radius:99px;padding:4px}
 .stbp .bt button{font:700 13.5px var(--fb);border:0;border-radius:99px;padding:9px 18px;background:transparent;color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
 .stbp .bt button.on{background:#1F4FE0;color:#fff}.stbp .bt button[data-bm="now"].on{background:#0B1A2E}
@@ -2098,11 +2092,88 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
  .strblk{grid-template-columns:1fr;gap:12px;padding:18px}.strblk .rbn b{font-size:36px}
  .strbdo li{padding-left:50px;font-size:14.5px}.strbdo li:before{left:12px}
 }
+/* the short version, calm: two dot rows (an answer each) and the findings as a light list, not tiles */
+.stsumd{margin-top:30px;padding:22px 24px 18px;background:#fff;border:1px solid #EAE5DA;border-radius:20px}
+.stsumd .k,.stsum .stwhy3 .k{display:block;font:700 12px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.stsumd .sdr{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 34px;align-items:center;gap:14px;padding:6px 0}
+.stsumd .sdl{font:600 14px/1.25 var(--fb);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stsumd .sdd{display:flex;gap:5px;min-width:0}
+.stsumd .sdd i{flex:1 1 0;min-width:3px;max-width:14px;aspect-ratio:1;border-radius:50%;background:#ECE7DD}
+.stsumd .sdd i.me{background:#1F4FE0}.stsumd .sdd i.sdmi{background:#fff;box-shadow:inset 0 0 0 1.5px #FF8A73}.stsumd p.sdop{color:var(--ink)}.stsumd p.sdop b{color:#D7261B}.stsumd p.sdop+p{margin-top:4px;padding-top:0;border-top:0}.stsumd .sdd i.sdld{background:#8C94A3}
+.stsumd .sdn{font:800 20px var(--fu);text-align:right}.stsumd .sdn.me{color:#1F4FE0}.stsumd .sdn.sdld{color:#5A647A}
+.stsumd p{margin:12px 0 0;padding-top:12px;border-top:1px solid #F0ECE3;font-size:14px;color:var(--muted)}.stsumd p b{color:var(--ink)}
+:is(.in .stsumd,.stsumd.in) .sdd i:is(.me,.sdld){animation:stDotIn .35s ease calc(var(--i)*45ms) both}
+@keyframes stDotIn{from{transform:scale(0)}}
+.stsum .stwhy3{display:block;margin-top:28px}
+.stsum .stwhy3 a{display:flex;flex-direction:row;align-items:center;gap:12px;padding:13px 4px;border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--rule);transform:none}
+.stsum .stwhy3 a:last-child{border-bottom:1px solid var(--rule)}
+.stsum .stwhy3 a:hover{background:rgba(31,79,224,.04);box-shadow:none;transform:none}
+.stsum .stwhy3 a>i{flex:none;width:9px;height:9px;border-radius:50%;background:#9AA3B2}
+.stsum .stwhy3 a.t-bad>i{background:#FF5A3C}.stsum .stwhy3 a.t-good>i{background:#0E8A5F}.stsum .stwhy3 a.t-plan>i{background:#1F4FE0}
+.stsum .stwhy3 a>span{flex:1;font-size:15.5px;line-height:1.4;color:var(--body)}
+.stsum .stwhy3 a b{font:700 15.5px var(--fb);letter-spacing:0;color:var(--ink)}
+.stsum .stwhy3 a.t-bad b,.stsum .stwhy3 a.t-good b,.stsum .stwhy3 a.t-plan b{color:var(--ink)}
+.stsum .stwhy3 a>em{margin:0;font:700 16px var(--fb);color:#1F4FE0}
+@media (max-width:600px){.stsumd{padding:18px 16px 14px}.stsumd .sdr{grid-template-columns:minmax(0,1fr) 30px;gap:4px 10px}.stsumd .sdl{grid-column:1/-1}
+ .stsumd .sdd{gap:3px}.stsumd .sdd i{max-width:11px}.stsum .stwhy3 a>span{font-size:14.5px}}
+/* concept illustrations (stIll): headline left, drawing right; base styles are the finished picture */
+.sthd{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:32px;align-items:center}
+.sthd .sth{margin-bottom:22px}
+.stil{width:150px;height:auto;display:block;overflow:visible}
+.stil *{transform-box:fill-box;transform-origin:center}
+.stil .pp{fill:#fff;stroke:#E4DED2;stroke-width:1.5}
+.stil .fb{fill:#1F4FE0}.stil .fbs,.stil .tb{fill:#DCE5FF}.stil .fl{fill:#ECE7DD}.stil .fg{fill:#A9B1BE}.stil .fc{fill:#FF5A3C}
+.stil .ln{fill:none;stroke:#B9B2A4;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stil .lnb,.stil .lnc{fill:none;stroke:#1F4FE0;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}.stil .lnc{stroke:#FF5A3C}
+.stil .dot,.stil .end{fill:#1F4FE0}
+.stil .sh{fill:rgba(11,26,46,.12)}
+.stil .cg{fill:#E2F5EC;stroke:#0E8A5F;stroke-width:1.5}.stil .cmiss{fill:#FFF4F1;stroke:#FF5A3C;stroke-width:1.5;stroke-dasharray:4 3}
+.stil .caret{fill:#1F4FE0}
+.stil .lnk{stroke:#1F4FE0;stroke-width:3;stroke-dasharray:4 4;fill:none}.stil .knot{fill:#0E8A5F}.stil .tick,.stil .tickw{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.stil .tickw.big{stroke-width:6}
+.stil .bxg{fill:#0E8A5F}.stil .bxc{fill:#FF5A3C}
+.stil .gapf{fill:rgba(255,90,60,.12)}.stil .arr{fill:none;stroke:#FF5A3C;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stil .one{fill:#1F4FE0}
+.stil .star{fill:#FFB020}
+.stil .road{fill:none;stroke:#E4DED2;stroke-width:12;stroke-linecap:round}.stil .roadd{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:6 7}
+.stil .lens{fill:rgba(31,79,224,.1);stroke:#1F4FE0;stroke-width:5}.stil .handle{stroke:#1F4FE0;stroke-width:8;stroke-linecap:round}
+.stil .draw{stroke-dasharray:240}
+@keyframes stilUp{from{opacity:0;transform:translateY(10px)}}
+@keyframes stilIn{from{opacity:0}}
+@keyframes stilPop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.12)}100%{transform:none}}
+@keyframes stilDrop{0%{opacity:0;transform:translateY(-30px)}60%{opacity:1;transform:translateY(3px)}100%{transform:none}}
+@keyframes stilDraw{from{stroke-dashoffset:240}}
+@keyframes stilGrowX{from{transform:scaleX(0)}}
+@keyframes stilGrowY{from{transform:scaleY(0)}}
+@keyframes stilBlink{50%{opacity:0}}
+@keyframes stilPulse{0%,100%{transform:none}50%{transform:scale(1.25)}}
+@keyframes stilWalk{from{opacity:0;transform:translateX(-26px)}}
+@keyframes stilSlideL{from{opacity:0;transform:translateX(-24px)}}
+@keyframes stilSlideR{from{opacity:0;transform:translateX(24px)}}
+@keyframes stilDash{to{stroke-dashoffset:-26}}
+@keyframes stilScan{0%,100%{transform:none}50%{transform:translate(-26px,-14px)}}
+@keyframes stilBob{0%,100%{transform:none}50%{transform:translateY(-3px)}}
+:is(.in .stil,.stil.in) .a1{animation:stilSlideR .5s ease .2s both}:is(.in .stil,.stil.in) .a2{animation:stilUp .5s ease .7s both}:is(.in .stil,.stil.in) .a3{animation:stilUp .5s ease .95s both}:is(.in .stil,.stil.in) .a4{animation:stilUp .5s ease 1.2s both}
+:is(.in .stil,.stil.in) .d1{animation:stilPulse 1.6s ease-in-out 1.6s infinite}
+:is(.in .il-map,.il-map.in) .p1{animation:stilDrop .7s ease .3s both}:is(.in .il-map,.il-map.in) .p2{animation:stilDrop .7s ease .6s both}:is(.in .il-map,.il-map.in) .p3{animation:stilDrop .7s ease .85s both}:is(.in .il-map,.il-map.in) .p1s{animation:stilIn .4s ease .9s both}
+:is(.in .il-search,.il-search.in) .type{transform-origin:left center;animation:stilGrowX 1.1s steps(9) .3s both}:is(.in .il-search,.il-search.in) .caret{animation:stilBlink 1s steps(1) 1.4s infinite}
+:is(.in .il-search,.il-search.in) .c1{animation:stilPop .5s ease 1.4s both}:is(.in .il-search,.il-search.in) .c2{animation:stilPop .5s ease 1.6s both}:is(.in .il-search,.il-search.in) .c4{animation:stilPop .5s ease 1.8s both}:is(.in .il-search,.il-search.in) .c3{animation:stilIn .4s ease 2s both,stilBob 1.8s ease-in-out 2.4s infinite}
+:is(.in .il-traffic,.il-traffic.in) .draw,:is(.in .il-cal,.il-cal.in) .draw{animation:stilDraw 1.6s ease .3s both}:is(.in .il-traffic,.il-traffic.in) .end,:is(.in .il-cal,.il-cal.in) .end{animation:stilPop .5s ease 1.7s both,stilPulse 1.8s ease-in-out 2.4s infinite}
+:is(.in .il-rebrand,.il-rebrand.in) .tagL{animation:stilSlideL .6s ease .2s both}:is(.in .il-rebrand,.il-rebrand.in) .tagR{animation:stilSlideR .6s ease .2s both}:is(.in .il-rebrand,.il-rebrand.in) .lnk{animation:stilGrowX .6s ease .8s both,stilDash 1.2s linear 1.4s infinite}:is(.in .il-rebrand,.il-rebrand.in) .knot,:is(.in .il-rebrand,.il-rebrand.in) .tick{animation:stilPop .5s ease 1.3s both}
+:is(.in .il-checks,.il-checks.in) .r1{animation:stilUp .45s ease .3s both}:is(.in .il-checks,.il-checks.in) .r2{animation:stilUp .45s ease .6s both}:is(.in .il-checks,.il-checks.in) .r3{animation:stilUp .45s ease .9s both}
+:is(.in .il-gap,.il-gap.in) .draw{animation:stilDraw 1.4s ease .3s both}:is(.in .il-gap,.il-gap.in) .d2{animation-delay:.45s}:is(.in .il-gap,.il-gap.in) .gapf{animation:stilIn 1s ease 1.2s both}:is(.in .il-gap,.il-gap.in) .arr{animation:stilIn .5s ease 1.6s both}
+:is(.in .il-cost,.il-cost.in) .b1{animation:stilSlideL .45s ease .2s both}:is(.in .il-cost,.il-cost.in) .b2{animation:stilSlideL .45s ease .4s both}:is(.in .il-cost,.il-cost.in) .b3{animation:stilSlideL .45s ease .6s both}:is(.in .il-cost,.il-cost.in) .one{animation:stilPop .6s ease 1s both}:is(.in .il-cost,.il-cost.in) .tickw{animation:stilIn .4s ease 1.5s both}
+:is(.in .il-worth,.il-worth.in) .w1{animation:stilWalk .7s ease .2s both}:is(.in .il-worth,.il-worth.in) .w2{animation:stilWalk .7s ease .5s both}:is(.in .il-worth,.il-worth.in) .w3{animation:stilWalk .7s ease .8s both}
+:is(.in .il-proof,.il-proof.in) .g1,:is(.in .il-proof,.il-proof.in) .g2,:is(.in .il-proof,.il-proof.in) .g3,:is(.in .il-proof,.il-proof.in) .g4{transform-origin:bottom center;animation:stilGrowY .6s ease .3s both}:is(.in .il-proof,.il-proof.in) .g2{animation-delay:.45s}:is(.in .il-proof,.il-proof.in) .g3{animation-delay:.6s}:is(.in .il-proof,.il-proof.in) .g4{animation-delay:.75s}:is(.in .il-proof,.il-proof.in) .star{animation:stilPop .5s ease 1.3s both}
+:is(.in .il-plan,.il-plan.in) .roadd{animation:stilDash 1.4s linear infinite}:is(.in .il-plan,.il-plan.in) .fl1{animation:stilDrop .6s ease .3s both}:is(.in .il-plan,.il-plan.in) .fl2{animation:stilDrop .6s ease .6s both}:is(.in .il-plan,.il-plan.in) .fl3{animation:stilDrop .6s ease .9s both}
+:is(.in .il-sum,.il-sum.in) .glass{animation:stilScan 3.6s ease-in-out .6s infinite}
+@media (max-width:600px){.sthd{grid-template-columns:minmax(0,1fr) 84px;gap:12px;align-items:start}.stil{width:84px;margin-top:2px}}
+@media (prefers-reduced-motion:reduce){.stil *{animation:none!important}}
 /* explainer scenes (stScene) */
-.stscn{margin:6px 0 26px;padding:14px 10px 6px;background:#fff;border:1px solid #EAE5DA;border-radius:20px;box-shadow:0 10px 30px rgba(11,26,46,.05)}
-.stscn svg{display:block;width:100%;max-width:760px;height:auto;margin:0 auto;overflow:visible}
+.stscn{margin:0 0 22px;opacity:.92}
+.stscn svg{display:block;width:100%;max-width:600px;height:auto;margin:0;overflow:visible}
 .stscn .t{font-family:var(--fb);font-weight:600;fill:#0B1A2E}.stscn .s{font-size:19px}.stscn .xs{font-size:16px}.stscn .xxs{font-size:15px}
-.stscn .cap{font:500 21px var(--fs,Georgia);fill:#0B1A2E}.stscn .m{fill:#5A647A;font-weight:500}.stscn .w{fill:#fff;font-weight:700}.stscn .c{fill:#C2381E}.stscn .b{fill:#1F4FE0}
+.stscn .cap{font:500 19px var(--fs,Georgia);fill:#5A647A}.stscn .m{fill:#5A647A;font-weight:500}.stscn .w{fill:#fff;font-weight:700}.stscn .c{fill:#C2381E}.stscn .b{fill:#1F4FE0}
 .stscn .fb{fill:#1F4FE0}.stscn .fc{fill:#FF5A3C}.stscn .fg{fill:#A9B1BE}.stscn .fgr{fill:#0E8A5F}
 .stscn .bub{fill:#EEF2FF}.stscn .card{fill:#fff;stroke:#E4DED2;stroke-width:1.5}.stscn .soft{fill:#F1EDE5}.stscn .soft2{fill:#F4F1EA;stroke:#E4DED2}
 .stscn .hlb,.stscn .hlbw{fill:#1F4FE0}.stscn .hlg{fill:#0E8A5F}.stscn .noc2{fill:#FF5A3C}
@@ -2122,31 +2193,16 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .stscn .car{fill:#1F4FE0;stroke:#fff;stroke-width:3}
 .stscn .fd{opacity:0}
 .stscn .draw{stroke-dasharray:700}
-/* quick, not a video: each step appears in turn in about 1.5s and stays; only the orb pulse, dashes and dots keep moving */
-@keyframes scIn{from{opacity:0;transform:translateY(8px)}}
+/* quiet: the steps fade in once, in about a second, and stay; nothing loops (the page's own scroll motion is the show) */
+@keyframes scIn{from{opacity:0}}
 @keyframes scDraw{from{stroke-dashoffset:700}}
-@keyframes scPulse{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(1.25);opacity:0}}
-@keyframes scDash{to{stroke-dashoffset:-34}}
 @keyframes scType{from{clip-path:inset(0 100% 0 0)}}
-@keyframes scScan{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,-36px)}}
-@keyframes scDrop{0%{transform:translateY(-30px);opacity:0}70%{transform:translateY(3px);opacity:1}100%{transform:none}}
-@keyframes scVend{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
-@keyframes scFlow{0%{opacity:0;transform:translate(110px,90px)}10%{opacity:1}45%{transform:translate(290px,90px)}90%{opacity:1;transform:translate(452px,calc(90px + var(--ty)))}100%{opacity:0;transform:translate(452px,calc(90px + var(--ty)))}}
-@keyframes scCar{from{offset-distance:0%}to{offset-distance:100%}}
-:is(.in .stscn,.stscn.in) :is(.k1,.k2,.k3,.k4,.k5){animation:scIn .4s ease both}
-:is(.in .stscn,.stscn.in) .k2{animation-delay:.25s}:is(.in .stscn,.stscn.in) .k3{animation-delay:.5s}:is(.in .stscn,.stscn.in) .k4{animation-delay:.75s}:is(.in .stscn,.stscn.in) .k5{animation-delay:1s}
-:is(.in .stscn,.stscn.in) .orbr{transform-box:fill-box;transform-origin:center;animation:scPulse 1.6s ease-out infinite}
-:is(.in .stscn,.stscn.in) .dash,:is(.in .stscn,.stscn.in) .link,:is(.in .stscn,.stscn.in) .roadd{animation:scDash 1.2s linear infinite}
+:is(.in .stscn,.stscn.in) :is(.k1,.k2,.k3,.k4,.k5){animation:scIn .5s ease both}
+:is(.in .stscn,.stscn.in) .k2{animation-delay:.2s}:is(.in .stscn,.stscn.in) .k3{animation-delay:.4s}:is(.in .stscn,.stscn.in) .k4{animation-delay:.6s}:is(.in .stscn,.stscn.in) .k5{animation-delay:.8s}
 :is(.in .stscn,.stscn.in) .type{animation:scType .5s steps(12) .1s both}
-:is(.in .stscn,.stscn.in) .scan{animation:scScan 2.4s ease-in-out .6s infinite}
-:is(.in .stscn,.stscn.in) .drop>g{animation:scDrop .45s ease .25s both}:is(.in .stscn,.stscn.in) .drop>g:nth-child(2){animation-delay:.35s}:is(.in .stscn,.stscn.in) .drop>g:nth-child(3){animation-delay:.45s}
-:is(.in .stscn,.stscn.in) .sc-gap .k2 .draw{animation:scDraw .9s ease .25s both}:is(.in .stscn,.stscn.in) .sc-gap .k3 .draw{animation:scDraw .9s ease .5s both}
-:is(.in .stscn,.stscn.in) .vend{animation:scVend .5s ease .5s both}
-:is(.in .stscn,.stscn.in) .fd{animation:scFlow 2.2s ease-in-out calc(1s + var(--i)*.37s) infinite}
-.sc-plan .car{offset-path:path("M30 150C150 150 170 90 320 90S500 40 610 40");offset-rotate:0deg;opacity:1}
-:is(.in .stscn,.stscn.in) .car{animation:scCar 1.3s ease-in-out .2s both}
-@media (max-width:600px){.stscn{margin:4px -8px 22px;padding:10px 4px 4px;border-radius:16px}}
-@media (prefers-reduced-motion:reduce){.stscn *{animation:none!important}.stscn .fd{display:none}.stscn .vend{opacity:.35}}
+:is(.in .stscn,.stscn.in) .sc-gap .k2 .draw{animation:scDraw .9s ease .2s both}:is(.in .stscn,.stscn.in) .sc-gap .k3 .draw{animation:scDraw .9s ease .4s both}
+@media (max-width:600px){.stscn{margin:0 0 18px}}
+@media (prefers-reduced-motion:reduce){.stscn *{animation:none!important}}
 .stlogos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 34px;margin-top:18px;background:#fff;border:1px solid #EAE5DA;border-radius:16px;padding:22px}
 .stlogos img{height:30px;width:auto;max-width:130px;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .3s,opacity .3s}
 .stlogos img:hover{filter:none;opacity:1}.stlogos img.aa{height:46px;max-width:110px}
@@ -3310,12 +3366,44 @@ function stData(){const E=engs().filter(e=>e[0]!==0),town=String(B.city||(D.vol_
  const VL=D.vol_loc&&D.vol_loc.level,local=TOTAL>0&&VL!=='country',sh=SHARE??0,vis=ANS.visits>1?ANS.visits:1;
  const cust=local?TOTAL*RATE():null,lost=cust==null?null:capN(cust*(1-sh)),val=price==null?null:price*vis,PR=planPrice(),be=val?Math.max(1,Math.ceil(PR/val)):null;
  return {E,town,svc,noun,nn,rows,ri,rival:ri>0?WHO[ri]:null,ti,VL,local,sh,vis,cust,lost,val,PR,be}}
+/* concept illustrations: a small moving line drawing beside each section's headline, explaining its idea without numbers.
+   Base styles are the finished picture (what reduced motion shows); the animations start when the section scrolls in (.in). */
+const STIL={
+ /* AI answers: a chat answer listing names, the first one starred */
+ answer:'<rect x="18" y="14" width="124" height="92" rx="16" class="pp"/><rect x="74" y="24" width="56" height="14" rx="7" class="tb a1"/><g class="a2"><circle cx="34" cy="54" r="6" class="fb"/><path d="M34 51l1 2h2l-1.6 1.3.6 2.2-2-1.2-2 1.2.6-2.2L31 53h2z" fill="#fff"/><rect x="46" y="50" width="62" height="8" rx="4" class="fb"/></g><g class="a3"><circle cx="34" cy="72" r="6" class="fl"/><rect x="46" y="68" width="48" height="8" rx="4" class="fl"/></g><g class="a4"><circle cx="34" cy="90" r="6" class="fl"/><rect x="46" y="86" width="54" height="8" rx="4" class="fl"/></g><circle cx="124" cy="31" r="2" class="dot d1"/>',
+ /* map spots: a map with three pins dropping in, one of them yours */
+ map:'<rect x="14" y="20" width="132" height="86" rx="14" class="pp"/><path d="M14 64c30-14 46 12 76-4s38-10 56-6" class="ln"/><path d="M58 20l-8 86M112 20l10 86" class="ln"/><g class="mp p1"><path d="M44 58c0-9 7-15 14-15s14 6 14 15c0 10-14 22-14 22S44 68 44 58z" class="fb"/><circle cx="58" cy="57" r="5" fill="#fff"/></g><g class="mp p2"><path d="M88 46c0-7 5-12 11-12s11 5 11 12c0 8-11 18-11 18S88 54 88 46z" class="fg"/><circle cx="99" cy="46" r="4" fill="#fff"/></g><g class="mp p3"><path d="M112 76c0-6 5-10 10-10s10 4 10 10c0 7-10 16-10 16s-10-9-10-16z" class="fg"/><circle cx="122" cy="76" r="3.5" fill="#fff"/></g><ellipse cx="58" cy="84" rx="9" ry="3" class="sh p1s"/>',
+ /* searches: a search box typing, then service chips, one missing (dashed) */
+ search:'<rect x="14" y="16" width="132" height="28" rx="14" class="pp"/><circle cx="31" cy="30" r="6" class="ln"/><path d="M35.5 34.5l4 4" class="ln"/><rect x="46" y="26" width="56" height="8" rx="4" class="fb type"/><rect x="105" y="25" width="2" height="10" class="caret"/><rect x="14" y="56" width="58" height="18" rx="9" class="cg c1"/><rect x="78" y="56" width="68" height="18" rx="9" class="cg c2"/><rect x="14" y="82" width="70" height="18" rx="9" class="cmiss c3"/><path d="M44 91h10" class="lnc c3"/><rect x="90" y="82" width="56" height="18" rx="9" class="cg c4"/>',
+ /* visits over time: a line that climbs, with a moving dot */
+ traffic:'<rect x="14" y="16" width="132" height="90" rx="14" class="pp"/><path d="M28 92h104M28 34v58" class="ln"/><path d="M30 84l20-8 18 4 20-18 18 6 22-28" class="lnb draw"/><circle cx="128" cy="40" r="5" class="fb end"/>',
+ /* name change: two name tags, a link drawing between them */
+ rebrand:'<g class="tagL"><rect x="10" y="38" width="58" height="44" rx="10" class="pp"/><rect x="10" y="38" width="58" height="8" rx="4" class="fc"/><rect x="20" y="56" width="38" height="6" rx="3" class="fl"/><rect x="20" y="68" width="26" height="6" rx="3" class="fl"/></g><g class="tagR"><rect x="92" y="38" width="58" height="44" rx="10" class="pp"/><rect x="92" y="38" width="58" height="8" rx="4" class="fb"/><rect x="102" y="56" width="38" height="6" rx="3" class="fl"/><rect x="102" y="68" width="26" height="6" rx="3" class="fl"/></g><path d="M68 60h24" class="lnk"/><circle cx="80" cy="60" r="9" class="knot"/><path d="M76 60.5l3 3 5.5-6" class="tick"/>',
+ /* the checks: a list being checked off, some ticks, some crosses */
+ checks:'<rect x="30" y="10" width="100" height="100" rx="14" class="pp"/><rect x="62" y="4" width="36" height="12" rx="6" class="fl"/><g class="r1"><rect x="44" y="30" width="14" height="14" rx="4" class="bxg"/><path d="M47.5 37l2.5 2.5 5-5" class="tickw"/><rect x="66" y="34" width="50" height="6" rx="3" class="fl"/></g><g class="r2"><rect x="44" y="54" width="14" height="14" rx="4" class="bxc"/><path d="M48 58l6 6M54 58l-6 6" class="tickw"/><rect x="66" y="58" width="42" height="6" rx="3" class="fl"/></g><g class="r3"><rect x="44" y="78" width="14" height="14" rx="4" class="bxc"/><path d="M48 82l6 6M54 82l-6 6" class="tickw"/><rect x="66" y="82" width="46" height="6" rx="3" class="fl"/></g>',
+ /* why now: two lines drifting apart, the gap filling in */
+ gap:'<rect x="14" y="16" width="132" height="90" rx="14" class="pp"/><path d="M28 70L132 34 132 86 28 74z" class="gapf"/><path d="M28 70l104-36" class="lnc draw"/><path d="M28 74l104 12" class="lnb draw d2"/><path d="M132 38v44" class="arr"/><path d="M128 42l4-5 4 5M128 78l4 5 4-5" class="arr"/>',
+ /* one price: separate boxes sliding into one */
+ cost:'<g class="bx b1"><rect x="14" y="24" width="26" height="22" rx="6" class="fl"/></g><g class="bx b2"><rect x="14" y="52" width="26" height="22" rx="6" class="fl"/></g><g class="bx b3"><rect x="14" y="80" width="26" height="22" rx="6" class="fl"/></g><path d="M48 63h22" class="ln"/><path d="M64 57l6 6-6 6" class="ln"/><rect x="80" y="28" width="66" height="70" rx="14" class="one"/><path d="M96 64l9 9 18-20" class="tickw big"/>',
+ /* worth it: people walking in through a door */
+ worth:'<rect x="98" y="22" width="44" height="80" rx="8" class="pp"/><rect x="106" y="30" width="28" height="72" rx="4" class="fbs"/><circle cx="128" cy="68" r="2" class="fb"/><g class="ppl w1"><circle cx="30" cy="60" r="7" class="fb"/><path d="M20 92c0-10 4-18 10-18s10 8 10 18z" class="fb"/></g><g class="ppl w2"><circle cx="56" cy="60" r="7" class="fb"/><path d="M46 92c0-10 4-18 10-18s10 8 10 18z" class="fb"/></g><g class="ppl w3"><circle cx="82" cy="60" r="7" class="fb"/><path d="M72 92c0-10 4-18 10-18s10 8 10 18z" class="fb"/></g><path d="M14 102h132" class="ln"/>',
+ /* proof: bars growing, the last one starred */
+ proof:'<rect x="14" y="16" width="132" height="90" rx="14" class="pp"/><rect x="34" y="72" width="16" height="20" rx="4" class="fl g1"/><rect x="58" y="62" width="16" height="30" rx="4" class="fl g2"/><rect x="82" y="50" width="16" height="42" rx="4" class="fbs g3"/><rect x="106" y="32" width="16" height="60" rx="4" class="fb g4"/><path d="M114 20l2.4 4.8 5.3.8-3.8 3.7.9 5.3-4.8-2.5-4.8 2.5.9-5.3-3.8-3.7 5.3-.8z" class="star"/>',
+ /* the plan: a road with milestone flags */
+ plan:'<path d="M14 96c30 0 26-30 56-30s34-26 76-30" class="road"/><path d="M14 96c30 0 26-30 56-30s34-26 76-30" class="roadd"/><g class="fl1"><path d="M30 92V72" class="ln"/><path d="M30 72h14l-4 5 4 5H30" class="fb"/></g><g class="fl2"><path d="M76 64V44" class="ln"/><path d="M76 44h14l-4 5 4 5H76" class="fg"/></g><g class="fl3"><path d="M126 38V18" class="ln"/><path d="M126 18h14l-4 5 4 5h-14" class="fc"/></g>',
+ /* the short version: a magnifying glass over a page */
+ sum:'<rect x="24" y="12" width="76" height="96" rx="12" class="pp"/><rect x="36" y="28" width="44" height="7" rx="3.5" class="fb"/><rect x="36" y="44" width="52" height="6" rx="3" class="fl"/><rect x="36" y="58" width="40" height="6" rx="3" class="fl"/><rect x="36" y="72" width="48" height="6" rx="3" class="fl"/><g class="glass"><circle cx="104" cy="64" r="20" class="lens"/><path d="M118 78l18 18" class="handle"/></g>',
+ /* busy months: a calendar with a season wave */
+ cal:'<rect x="18" y="18" width="124" height="88" rx="14" class="pp"/><rect x="18" y="18" width="124" height="18" rx="9" class="fbs"/><path d="M30 86c14 0 16-30 30-30s16 22 30 22 16-30 30-34" class="lnb draw"/><circle cx="60" cy="56" r="4" class="fc end"/>'};
+const STIL_FOR={'st-answer':'answer','st-local-map':'map','st-pack':'map','st-demand':'search','st-traffic':'traffic','st-rebrand':'rebrand','st-hold':'checks','st-why-now':'gap','st-cost':'cost','st-worth':'worth','st-proof':'proof','st-plan':'plan','st-sum':'sum','st-local-cal':'cal','st-local-ads':'search'};
+function stIll(id){const k=Object.keys(STIL_FOR).find(p=>id===p||id.startsWith(p+'-'));if(!k)return '';const n=STIL_FOR[k];
+ return '<svg class="stil il-'+n+'" viewBox="0 0 160 120" aria-hidden="true" focusable="false">'+STIL[n]+'</svg>'}
 /* explainer scenes (stScene): a looping, plain-language animation inside a section that acts out its idea step by step.
    Groups k1..k5 appear in turn on one 10s loop (stage keyframes in the CSS); base styles are the finished scene (reduced motion). */
 let SCX={};
 const scT=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1).trim()+'…':s};
 const scTx=(x,y,t,c,a)=>'<text x="'+x+'" y="'+y+'" class="'+(c||'t')+'"'+(a?' text-anchor="'+a+'"':'')+'>'+X(t)+'</text>';
-const scOrb=(x,y,r)=>'<g class="orb"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="orbc"/><path d="M'+x+' '+(y-r*.5)+'l'+(r*.14)+' '+(r*.36)+' '+(r*.36)+' '+(r*.14)+'-'+(r*.36)+' '+(r*.14)+'-'+(r*.14)+' '+(r*.36)+'-'+(r*.14)+'-'+(r*.36)+'-'+(r*.36)+'-'+(r*.14)+' '+(r*.36)+'-'+(r*.14)+'z" fill="#fff"/><circle cx="'+x+'" cy="'+y+'" r="'+(r+8)+'" class="orbr"/></g>';
+const scOrb=(x,y,r)=>'<g class="orb"><circle cx="'+x+'" cy="'+y+'" r="'+r+'" class="orbc"/><path d="M'+x+' '+(y-r*.5)+'l'+(r*.14)+' '+(r*.36)+' '+(r*.36)+' '+(r*.14)+'-'+(r*.36)+' '+(r*.14)+'-'+(r*.14)+' '+(r*.36)+'-'+(r*.14)+'-'+(r*.36)+'-'+(r*.36)+'-'+(r*.14)+' '+(r*.36)+'-'+(r*.14)+'z" fill="#fff"/></g>';
 const scPerson=(x,y,c)=>'<g><circle cx="'+x+'" cy="'+(y-14)+'" r="10" class="'+(c||'fb')+'"/><path d="M'+(x-16)+' '+(y+18)+'c0-14 7-22 16-22s16 8 16 22z" class="'+(c||'fb')+'"/></g>';
 const scChk=(x,y,ok)=>'<g><circle cx="'+x+'" cy="'+y+'" r="11" class="'+(ok?'okc':'noc')+'"/><path d="'+(ok?'M'+(x-5)+' '+y+'l3.5 3.5 6.5-7':'M'+(x-4)+' '+(y-4)+'l8 8M'+(x+4)+' '+(y-4)+'l-8 8')+'" class="wk"/></g>';
 const SCN={
@@ -3346,10 +3434,10 @@ const SCN={
   '<g class="k4"><path d="M238 78h44M358 78h44" class="link"/><rect x="160" y="150" width="320" height="32" rx="16" class="hlg"/>'+scTx(320,171,'“formerly '+scT(SCX.old,30)+'”','t xxs w','middle')+'</g>'+
   '<g class="k5">'+scTx(320,214,'One practice, with all its history.','t cap','middle')+'</g>'},
  /* the checks: AI looks at many places before it names anyone */
- checks:()=>{const P=[['Reviews',1],['Directories',0],['News',0],['Videos',0],['Website',0],['Photos',1]],ok=SCX.okSet;
-  return '<g class="k1">'+scOrb(60,96,30)+scTx(60,150,'Before AI names','t xs m','middle')+scTx(60,168,'anyone, it checks','t xs m','middle')+'</g>'+
-  P.map((p,i)=>{const x=150+i*80,good=ok?ok.has(p[0]):p[1];return '<g class="k'+(i<2?2:i<4?3:4)+'"><rect x="'+(x-34)+'" y="56" width="68" height="80" rx="14" class="card"/>'+scTx(x,124,p[0],'t xxs m','middle')+scChk(x,90,good)+'</g>'}).join('')+
-  '<g class="k5">'+scTx(380,190,'Each one it can\'t confirm makes it pick someone else.','t cap','middle')+'</g>'},
+ checks:()=>{const P=['Reviews','Listings','News','Videos','Website','Photos'],ok=SCX.okSet||new Set(),SCL2={Listings:'Directories'};
+  return '<g class="k1">'+scOrb(44,92,26)+scTx(44,140,'AI checks','t xxs m','middle')+'</g>'+
+  P.map((p,i)=>{const x=136+i*86;return '<g class="k'+(i<2?2:i<4?3:4)+'"><rect x="'+(x-38)+'" y="52" width="76" height="80" rx="14" class="card"/>'+scTx(x,120,p,'t xxs m','middle')+scChk(x,86,ok.has(SCL2[p]||p))+'</g>'}).join('')+
+  '<g class="k5">'+scTx(320,186,'Each one it can\'t confirm, it picks someone else.','t cap','middle')+'</g>'},
  /* why now: every month the leader pulls further ahead */
  gap:()=>'<g class="k1"><path d="M60 170h540" class="ax"/>'+['Now','+3 mo','+6 mo','+9 mo','+12 mo'].map((m,i)=>scTx(60+i*135,192,m,'t xxs m','middle')).join('')+'</g>'+
   '<g class="k2"><path d="M60 140C200 130 300 100 600 40" class="lr draw"/>'+scTx(600,30,scT(SCX.lead||'The leader',22),'t xs c','end')+'</g>'+
@@ -3358,7 +3446,7 @@ const SCN={
   '<g class="k5">'+scTx(250,60,'More reviews, more mentions,','t cap','middle')+scTx(250,86,'more of AI\'s answers.','t cap','middle')+'</g>',
  /* one team instead of nine vendors */
  cost:()=>{const V=['Listings','PR','Video','SEO','Website','Reviews','Google','Photos','Links'];
-  return '<g class="k1">'+V.map((v,i)=>{const x=40+(i%3)*92,y=30+Math.floor(i/3)*52;return '<g class="vend" style="--dx:'+(470-x)+'px;--dy:'+(80-y)+'px"><rect x="'+x+'" y="'+y+'" width="82" height="40" rx="10" class="soft2"/>'+scTx(x+41,y+25,v,'t xxs m','middle')+'</g>'}).join('')+'</g>'+
+  return '<g class="k1">'+V.map((v,i)=>{const x=40+(i%3)*92,y=30+Math.floor(i/3)*52;return '<g><rect x="'+x+'" y="'+y+'" width="82" height="40" rx="10" class="soft2"/>'+scTx(x+41,y+25,v,'t xxs m','middle')+'</g>'}).join('')+'</g>'+
   '<g class="k2">'+scTx(160,196,'9 vendors, 9 contracts','t xs c','middle')+'</g>'+
   '<g class="k3"><path d="M330 100h50" class="dash"/><path d="M372 92l8 8-8 8" class="lnb"/></g>'+
   '<g class="k4"><rect x="400" y="40" width="200" height="120" rx="20" class="one"/>'+scTx(500,94,'One team','t s w','middle')+scTx(500,120,'All 11 fixes','t xs w','middle')+'</g>'+
@@ -3367,22 +3455,23 @@ const SCN={
  worth:()=>'<g class="k1"><circle cx="70" cy="90" r="34" class="card"/><circle cx="66" cy="86" r="12" class="lnb"/><path d="M75 95l10 10" class="lnb"/>'+scTx(70,146,'People search','t xs m','middle')+'</g>'+
   '<g class="k2"><path d="M110 90h110" class="dash"/>'+scOrb(260,90,28)+scTx(260,146,'They ask AI','t xs m','middle')+'</g>'+
   '<g class="k3"><path d="M296 82C360 82 390 58 452 58M296 98C360 98 390 132 452 132" class="dash"/><rect x="460" y="30" width="160" height="56" rx="14" class="hlbw"/>'+scTx(540,64,'Book with you','t s w','middle')+'<rect x="460" y="104" width="160" height="56" rx="14" class="noc2"/>'+scTx(540,138,'Book elsewhere','t s w','middle')+'</g>'+
-  '<g class="k4 flow">'+[0,1,2,3,4,5].map(i=>'<circle cx="0" cy="0" r="6" class="'+(i%3===0?'fb':'fc')+' fd" style="--i:'+i+';--ty:'+(i%3===0?-32:42)+'px"/>').join('')+'</g>'+
   '<g class="k5">'+scTx(320,204,'Being AI\'s answer moves people to the top lane.','t cap','middle')+'</g>',
  /* the plan: kickoff, fixes month by month, in AI answers by day 90 */
  plan:()=>'<g class="k1"><path d="M30 150C150 150 170 90 320 90S500 40 610 40" class="roadw"/><path d="M30 150C150 150 170 90 320 90S500 40 610 40" class="roadd"/></g>'+
   '<g class="k2">'+scFlag(60,148,'This week','fb')+'</g><g class="k3">'+scFlag(200,118,'Month 1','fg')+'</g><g class="k4">'+scFlag(360,86,'Day 90','fgr')+'<rect x="300" y="150" width="200" height="32" rx="16" class="hlg"/>'+scTx(400,171,'In AI answers, or billing stops','t xxs w','middle')+'</g>'+
-  '<g class="k5">'+scFlag(560,44,'Month 8','fc')+'</g><circle r="9" class="car" cx="0" cy="0"/>'};
+  '<g class="k5">'+scFlag(560,44,'Month 8','fc')+'</g>'};
 function scPin(x,y,n){return '<g><path d="M'+x+' '+(y+30)+'C'+(x-6)+' '+(y+20)+' '+(x-17)+' '+(y+10)+' '+(x-17)+' '+y+'a17 17 0 0 1 34 0c0 '+10+'-11 20-17 30z" class="fg"/>'+scTx(x,y+6,n,'t xs w','middle')+'</g>'}
 function scFlag(x,y,l,c){return '<g><path d="M'+x+' '+y+'V'+(y-38)+'" class="pole"/><path d="M'+x+' '+(y-38)+'h22l-6 7 6 7H'+x+'" class="'+c+'"/>'+scTx(x,y+20,l,'t xxs m','middle')+'</g>'}
-const SCN_FOR={'st-answer':'answer','st-local-map':'map','st-pack':'map','st-demand':'search','st-rebrand':'rebrand','st-hold':'checks','st-why-now':'gap','st-cost':'cost','st-worth':'worth','st-plan':'plan'};
+/* only where a picture explains the idea; why now and the cost have their own diagrams right under the headline */
+const SCN_FOR={'st-answer':'answer','st-local-map':'map','st-pack':'map','st-demand':'search','st-rebrand':'rebrand','st-hold':'checks','st-worth':'worth','st-plan':'plan'};
 const SCN_ALT={answer:'Someone asks AI for a recommendation, AI checks the web, and names one business first.',map:'Google shows three businesses first on the map, and AI reads those three first.',
  search:'Someone searches for a service, AI looks at the homepage, cannot find it, and recommends a business that lists it.',rebrand:'AI sees the old and new names as two practices until something says one was formerly the other.',
  checks:'AI checks reviews, directories, news, videos, the website and photos before it names anyone.',gap:'Each month the leader gains more reviews and mentions while waiting stays flat, so the gap widens.',
  cost:'Nine separate vendors replaced by one team and one plan.',worth:'People search, ask AI, and book with whoever AI names.',plan:'A road from kickoff this week, to month 1, to day 90 in AI answers, to month 8.'};
 function stScene(id){const k=Object.keys(SCN_FOR).find(p=>id===p||id.startsWith(p+'-'));if(!k)return '';const n=SCN_FOR[k],h=n==='rebrand'||n==='checks'?224:216;
  return '<figure class="stscn sc-'+n+'"><svg viewBox="0 0 640 '+h+'" role="img" aria-label="'+X(SCN_ALT[n])+'">'+SCN[n]()+'</svg></figure>'}
-function stSec(id,kick,h,body,cls){return '<section class="sts rv'+(cls?' '+cls:'')+'" id="'+id+'"><div class="stk">'+kick+'</div><h2 class="sth">'+h+'</h2>'+stScene(id)+body+'</section>'}
+function stSec(id,kick,h,body,cls){const il=stIll(id),hd='<div class="stk">'+kick+'</div><h2 class="sth">'+h+'</h2>';
+ return '<section class="sts rv'+(cls?' '+cls:'')+'" id="'+id+'">'+(il?'<div class="sthd"><div>'+hd+'</div>'+il+'</div>':hd)+stScene(id)+body+'</section>'}
 const stP=(d,c,t)=>'<path'+(c?' class="'+c+'"':'')+' pathLength="1" d="'+d+'" style="--d:'+t+'s"/>',stO=(x,y,r,t)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="--d:'+t+'s"/>';
 const CHA={1:stP('M30 26h112a16 16 0 0 1 16 16v38a16 16 0 0 1-16 16H72l-22 18V96H30a16 16 0 0 1-16-16V42a16 16 0 0 1 16-16z','',0)+stP('M34 50h92','',.5)+stP('M34 70h62','',.7)+stP('M122 94h72a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14h-10v16l-18-16h-44a14 14 0 0 1-14-14v-26a14 14 0 0 1 14-14z','a',.8)+stP('M160 110l3.5 7.5 8 1-6 5.5 1.8 8-7.3-4-7.3 4 1.8-8-6-5.5 8-1z','a',1.4)+stP('M196 22v16M188 30h16','',1.6)+stP('M14 132v10M9 137h10','',1.8),
  2:stP('M14 156h196','',0)+stP('M40 156v-30','w',.2)+stP('M72 156v-46','w',.3)+stP('M104 156v-36','w',.4)+stP('M136 156v-70','w',.5)+stP('M168 156v-96','w',.6)+stP('M40 118L72 96 104 106 136 72 168 44 200 20','a',.8)+stP('M186 20h14v14','a',1.7)+stO(40,118,4,1.2)+stO(104,106,4,1.4)+stO(168,44,4,1.6),
@@ -3694,6 +3783,14 @@ function stRebrand(){if(!RB)return '';const O=X(RB.old),N=X(RB.new),ai=RB.ai,V=R
   stSo('What '+O+' earned still counts, once Google and AI know it\'s '+N+'.')+stSrc(src.filter(Boolean).map(X).join(' ')+(RB.asof?' Researched by our team, '+X(RB.asof)+'.':'')))}
 /* the first sentence only: the card's picture and number already carry the rest (the full text is in "all 15 measures") */
 const stFirst=t=>{const m=String(t||'').match(/^.*?[.!?](?=\s+[A-Z]|$)/);return m?m[0]:String(t||'')};
+/* the short version's one picture: a dot per AI answer, one row for you and one for the name AI gives most (an answer can name
+   both, so they are two rows, never one split row); the searches a month sit in one quiet line under it */
+function stSumDots(named,asked,leadN,T,total,town,noun,ahead){const op=ahead?'You lead'+(leadN!=null&&T?' '+T+' '+named+' to '+leadN:'')+', but that lead only shows up in '+named+' answers. The opening is the ':'';if(named==null||!asked||asked>60)return '';
+ const row=(lab,n,c)=>'<div class="sdr"><span class="sdl">'+lab+'</span><span class="sdd" aria-hidden="true">'+Array.from({length:asked},(_,i)=>'<i'+(i<n?' class="'+c+'"':ahead&&c==='me'?' class="sdmi"':'')+' style="--i:'+i+'"></i>').join('')+'</span><b class="sdn '+c+'">'+n+'</b></div>';
+ return '<div class="stsumd" role="img" aria-label="'+X('AI named you in '+named+' of '+asked+' answers'+(leadN!=null&&T?', and '+T+' in '+leadN:'')+'.'+(ahead?' '+op+(asked-named)+' answers that leave you out.':''))+'"><span class="k">'+(ahead?'Where you lead, and where you\'re missing':asked+' AI answers to what '+X(noun)+'s ask')+'</span>'+
+  row('You',named,'me')+(leadN!=null&&T?row(X(T),leadN,'sdld'):'')+
+  (ahead?'<p class="sdop">'+X(op)+'<b>'+(asked-named)+' answers that leave you out</b>.</p>':'')+
+  (total?'<p>From about <b>'+fmt(total)+'</b> searches a month for what you offer in '+X(town)+'.</p>':'')+'</div>'}
 function stSo(t){return t?'<p class="stso"><b>What it means</b>'+t+'</p>':''}
 /* when each check gets fixed, matching the plan's phases (PHS) */
 const FIXM={'Directory listings':1,'Google profile':1,'Web management':1,'Reputation management':1,'AI monitoring':1,'SEO':3,'Photo codifying':3,'PR':4,'Independent guides':4,'Independent articles':6,'Video':8};
@@ -3847,14 +3944,15 @@ function vStory(){STCH=[];shareProbe();const A=stData(),{E,town,svc,noun,nn,rows
  let sum=INS.slice(0,3);const good=INS.find(x=>x.tone==='good');if(good&&!sum.includes(good))sum=sum.slice(0,2).concat(good);
  const goal=ANS.goal?'<div class="stgoal"><span>Your goal</span><b>'+X(ANS.goal)+'</b>'+(ANS.grow&&ANS.grow.length?'<small>Starting with '+ANS.grow.map(X).join(', ')+'</small>':'')+'</div>':'';
  const gone=A.local&&A.cust>=1?Math.round(A.cust*(1-A.sh)):null,leadN=ti>0&&AIM?AIM[ti]:null;
- const core=(named!=null?'AI names you in '+named+' of '+asked+' answers.':'')+
+ /* already ahead of every rival? say so, then point at the answers that still leave them out */
+ const ahead=named!=null&&asked>named&&ri>0&&AIM&&AIM[ri]!=null&&named>=AIM[ri],miss=asked-named;
+ const core=ahead?'No rival gets named more than you. <em>Yet AI leaves you out of '+miss+' of '+asked+' answers'+(gone?', and about '+fmt(gone)+' '+(gone===1?noun:noun+'s')+' a month still go to someone else.':'.')+'</em>':
+  (named!=null?'AI names you in '+named+' of '+asked+' answers.':'')+
   (gone?' <em>About '+fmt(gone)+' '+(gone===1?noun:noun+'s')+' a month go to someone else.</em>':'');
- const fun=[A.local&&TOTAL?[fmt(TOTAL),'searches a month','for what you offer in '+X(town),'']:null,named!=null?[named+' of '+asked,'AI answers name you','asked like a '+noun+' would',named/asked<.25?'x':'']:null,
-  leadN!=null&&T?[leadN+' of '+asked,'answers name '+X(T),'the name AI gives most','o']:null,gone?[fmt(gone),noun+'s a month','who ask AI and book elsewhere','x']:null].filter(Boolean);
- const chS='<section class="sts stsum rv" id="st-sum"><div class="stk">The short version</div><h2 class="sth">'+(core||sum.length+' things we found that matter most.')+'</h2>'+goal+
-  (fun.length>=3?'<div class="stfun">'+fun.map((f,i)=>'<div class="'+f[3]+'" style="--i:'+i+'"><b>'+f[0]+'</b><span>'+f[1]+'</span><small>'+f[2]+'</small></div>').join('<i aria-hidden="true"></i>')+'</div>':'')+
-  (sum.length?'<div class="stwhy3"><span class="k">Why, and what we do about it</span>'+sum.map(x=>'<a href="#'+x.sec+'" data-stgo="'+x.sec+'" class="t-'+x.tone+'"><b>'+x.big+'</b><span>'+X(x.lab)+'</span><em>See it →</em></a>').join('')+
-   '<a href="#st-plan" data-stgo="st-plan" class="t-plan"><b>Day 90</b><span>In AI answers, or billing stops</span><em>The plan →</em></a></div>':'')+'</section>';
+ const chS='<section class="sts stsum rv" id="st-sum"><div class="sthd"><div><div class="stk">The short version</div><h2 class="sth">'+(core||sum.length+' things we found that matter most.')+'</h2></div>'+stIll('st-sum')+'</div>'+goal+
+  stSumDots(named,asked,leadN,T,A.local&&TOTAL?TOTAL:null,town,noun,ahead)+
+  (sum.length?'<div class="stwhy3"><span class="k">Why, and what we do about it</span>'+sum.map(x=>'<a href="#'+x.sec+'" data-stgo="'+x.sec+'" class="t-'+x.tone+'"><i></i><span><b>'+x.big+'</b> '+X(x.lab)+'</span><em>→</em></a>').join('')+
+   '<a href="#st-plan" data-stgo="st-plan" class="t-plan"><i></i><span><b>Day 90</b> in AI answers, or billing stops</span><em>→</em></a></div>':'')+'</section>';
 
  /* chapter 1: what AI says */
  let ch1='';const pk0=PK?PK.cnt[0]:null;
@@ -4021,7 +4119,8 @@ function stCount(root){if(RM)return;root.querySelectorAll('.stfind .b b,.stkpis 
 const STG='.stlt-t,.stlt-f ol,.stdocs,.stlogos,.stdem,.stchips,.csps,.stengp,.sthow,.stpk,.stcal,.stmkt,.stleg';
 function stMotion(){const out=[];
  STAGE.querySelectorAll('.story .sts.rv').forEach(sec=>{sec.classList.remove('rv');sec.classList.add('stsx');
-  [...sec.children].forEach((c,i)=>{if(c.classList.contains('stanc'))return;c.classList.add('rv','rvb');c.style.setProperty('--rd',(c.classList.contains('sth')?.08:0)+'s');out.push(c)})});
+  /* a headline with a drawing (.sthd): its kicker, headline and drawing reveal on their own, like any other header */
+  [...sec.children].flatMap(c=>c.classList.contains('sthd')?[...c.firstElementChild.children,c.lastElementChild]:[c]).forEach((c,i)=>{if(c.classList.contains('stanc'))return;c.classList.add('rv','rvb');c.style.setProperty('--rd',(c.classList.contains('sth')?.08:0)+'s');out.push(c)})});
  STAGE.querySelectorAll(STG).forEach(g=>{g.classList.add('stg');[...g.children].forEach((c,i)=>c.style.setProperty('--i',Math.min(i,14)))});
  STAGE.querySelectorAll('.sthc.amp svg').forEach(v=>[...v.children].forEach((c,i)=>c.style.setProperty('--j',Math.min(i,40))));
  STAGE.querySelectorAll('.sthg').forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty('--i',i%3)));
