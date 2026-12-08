@@ -2001,13 +2001,7 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 @media (prefers-reduced-motion:reduce){.rvb,.stg>*,.sthg>.sthc{opacity:1!important;transform:none!important;transition:none!important}.sthc.amp svg>*{opacity:1!important;scale:1!important;transition:none!important}.stch .stchn,.stch .stcha,.stch .stchtx{transform:none!important}}
 .stso{margin:18px 0 0;padding:0 0 0 18px;border-left:3px solid #FF5A3C;font:500 19px/1.45 var(--fs);color:var(--ink);max-width:46em}
 .stso b{display:block;font:700 11px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:#D7261B;margin-bottom:4px}
-.stfun{display:flex;align-items:stretch;gap:10px;flex-wrap:nowrap;margin:26px 0 8px}.stfun>div{min-width:0}
-.stfun>div{flex:1;background:#fff;border-radius:20px;padding:20px 18px;box-shadow:0 1px 0 var(--rule);display:flex;flex-direction:column;gap:4px}
-.stfun>div b{font:500 40px/1 var(--fs);letter-spacing:-.02em;color:var(--ink)}.stfun>div.x b{color:#D7261B}.stfun>div.o b{color:#5D6878}
-.stfun>div span{font:700 14px var(--fb);color:var(--ink)}.stfun>div small{font-size:12.5px;color:var(--muted);line-height:1.35}
-.stfun>div:last-child{background:#0B1A2E}.stfun>div:last-child b{color:#FF8A73}.stfun>div:last-child span{color:#fff}.stfun>div:last-child small{color:rgba(255,255,255,.65)}
-.stfun>i{align-self:center;width:22px;height:22px;flex:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h12m-5-6 6 6-6 6' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h12m-5-6 6 6-6 6' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;background:#9AA3B2}
-.stwhy3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}.stsum .stfun{margin-top:34px}
+.stwhy3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
 @media (max-width:860px){.stwhy3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stwhy3 .k{grid-column:1/-1;font:700 12px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
 .stwhy3 a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:16px;background:#fff;text-decoration:none;color:var(--ink);box-shadow:inset 3px 0 0 #9AA3B2,0 1px 0 var(--rule);transition:transform .25s ease,box-shadow .25s ease}
@@ -2022,7 +2016,7 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .stend{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:34px 0 10px;padding:30px 34px;border-radius:26px;background:radial-gradient(90% 160% at 100% 0%,#22408a 0%,#0B1A2E 62%);color:#fff}
 .stend .k{font:700 12px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:#9DB4FF}.stend b{display:block;font:500 clamp(26px,3vw,38px)/1.1 var(--fs);margin:6px 0}.stend p{margin:0;color:rgba(255,255,255,.75)}
 .stend .btn2{flex:none;background:#fff;color:#0B1A2E}
-@media (max-width:760px){.stfun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.stfun>div{min-width:0;overflow-wrap:anywhere}.stfun>i{display:none}.stfun>div{padding:16px 14px}.stfun>div b{font-size:32px}.stscale{grid-template-columns:auto auto auto}.stscale p{grid-column:1/-1}.stend{flex-direction:column;align-items:flex-start;padding:24px}}
+@media (max-width:760px){.stscale{grid-template-columns:auto auto auto}.stscale p{grid-column:1/-1}.stend{flex-direction:column;align-items:flex-start;padding:24px}}
 .stbp .bt{grid-column:1/-1;justify-self:center;display:flex;gap:4px;margin:0 0 6px;background:#EEF1F6;border-radius:99px;padding:4px}
 .stbp .bt button{font:700 13.5px var(--fb);border:0;border-radius:99px;padding:9px 18px;background:transparent;color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
 .stbp .bt button.on{background:#1F4FE0;color:#fff}.stbp .bt button[data-bm="now"].on{background:#0B1A2E}
@@ -2098,6 +2092,30 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
  .strblk{grid-template-columns:1fr;gap:12px;padding:18px}.strblk .rbn b{font-size:36px}
  .strbdo li{padding-left:50px;font-size:14.5px}.strbdo li:before{left:12px}
 }
+/* the short version, calm: two dot rows (an answer each) and the findings as a light list, not tiles */
+.stsumd{margin-top:30px;padding:22px 24px 18px;background:#fff;border:1px solid #EAE5DA;border-radius:20px}
+.stsumd .k,.stsum .stwhy3 .k{display:block;font:700 12px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+.stsumd .sdr{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 34px;align-items:center;gap:14px;padding:6px 0}
+.stsumd .sdl{font:600 14px/1.25 var(--fb);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stsumd .sdd{display:flex;gap:5px;min-width:0}
+.stsumd .sdd i{flex:1 1 0;min-width:3px;max-width:14px;aspect-ratio:1;border-radius:50%;background:#ECE7DD}
+.stsumd .sdd i.me{background:#1F4FE0}.stsumd .sdd i.sdld{background:#8C94A3}
+.stsumd .sdn{font:800 20px var(--fu);text-align:right}.stsumd .sdn.me{color:#1F4FE0}.stsumd .sdn.sdld{color:#5A647A}
+.stsumd p{margin:12px 0 0;padding-top:12px;border-top:1px solid #F0ECE3;font-size:14px;color:var(--muted)}.stsumd p b{color:var(--ink)}
+:is(.in .stsumd,.stsumd.in) .sdd i:is(.me,.sdld){animation:stDotIn .35s ease calc(var(--i)*45ms) both}
+@keyframes stDotIn{from{transform:scale(0)}}
+.stsum .stwhy3{display:block;margin-top:28px}
+.stsum .stwhy3 a{display:flex;flex-direction:row;align-items:center;gap:12px;padding:13px 4px;border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--rule);transform:none}
+.stsum .stwhy3 a:last-child{border-bottom:1px solid var(--rule)}
+.stsum .stwhy3 a:hover{background:rgba(31,79,224,.04);box-shadow:none;transform:none}
+.stsum .stwhy3 a>i{flex:none;width:9px;height:9px;border-radius:50%;background:#9AA3B2}
+.stsum .stwhy3 a.t-bad>i{background:#FF5A3C}.stsum .stwhy3 a.t-good>i{background:#0E8A5F}.stsum .stwhy3 a.t-plan>i{background:#1F4FE0}
+.stsum .stwhy3 a>span{flex:1;font-size:15.5px;line-height:1.4;color:var(--body)}
+.stsum .stwhy3 a b{font:700 15.5px var(--fb);letter-spacing:0;color:var(--ink)}
+.stsum .stwhy3 a.t-bad b,.stsum .stwhy3 a.t-good b,.stsum .stwhy3 a.t-plan b{color:var(--ink)}
+.stsum .stwhy3 a>em{margin:0;font:700 16px var(--fb);color:#1F4FE0}
+@media (max-width:600px){.stsumd{padding:18px 16px 14px}.stsumd .sdr{grid-template-columns:minmax(0,1fr) 30px;gap:4px 10px}.stsumd .sdl{grid-column:1/-1}
+ .stsumd .sdd{gap:3px}.stsumd .sdd i{max-width:11px}.stsum .stwhy3 a>span{font-size:14.5px}}
 /* concept illustrations (stIll): headline left, drawing right; base styles are the finished picture */
 .sthd{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:32px;align-items:center}
 .sthd .sth{margin-bottom:22px}
@@ -3765,6 +3783,13 @@ function stRebrand(){if(!RB)return '';const O=X(RB.old),N=X(RB.new),ai=RB.ai,V=R
   stSo('What '+O+' earned still counts, once Google and AI know it\'s '+N+'.')+stSrc(src.filter(Boolean).map(X).join(' ')+(RB.asof?' Researched by our team, '+X(RB.asof)+'.':'')))}
 /* the first sentence only: the card's picture and number already carry the rest (the full text is in "all 15 measures") */
 const stFirst=t=>{const m=String(t||'').match(/^.*?[.!?](?=\s+[A-Z]|$)/);return m?m[0]:String(t||'')};
+/* the short version's one picture: a dot per AI answer, one row for you and one for the name AI gives most (an answer can name
+   both, so they are two rows, never one split row); the searches a month sit in one quiet line under it */
+function stSumDots(named,asked,leadN,T,total,town,noun){if(named==null||!asked||asked>60)return '';
+ const row=(lab,n,c)=>'<div class="sdr"><span class="sdl">'+lab+'</span><span class="sdd" aria-hidden="true">'+Array.from({length:asked},(_,i)=>'<i'+(i<n?' class="'+c+'"':'')+' style="--i:'+i+'"></i>').join('')+'</span><b class="sdn '+c+'">'+n+'</b></div>';
+ return '<div class="stsumd" role="img" aria-label="'+X('AI named you in '+named+' of '+asked+' answers'+(leadN!=null&&T?', and '+T+' in '+leadN:'')+'.')+'"><span class="k">'+asked+' AI answers to what '+X(noun)+'s ask</span>'+
+  row('You',named,'me')+(leadN!=null&&T?row(X(T),leadN,'sdld'):'')+
+  (total?'<p>From about <b>'+fmt(total)+'</b> searches a month for what you offer in '+X(town)+'.</p>':'')+'</div>'}
 function stSo(t){return t?'<p class="stso"><b>What it means</b>'+t+'</p>':''}
 /* when each check gets fixed, matching the plan's phases (PHS) */
 const FIXM={'Directory listings':1,'Google profile':1,'Web management':1,'Reputation management':1,'AI monitoring':1,'SEO':3,'Photo codifying':3,'PR':4,'Independent guides':4,'Independent articles':6,'Video':8};
@@ -3920,12 +3945,10 @@ function vStory(){STCH=[];shareProbe();const A=stData(),{E,town,svc,noun,nn,rows
  const gone=A.local&&A.cust>=1?Math.round(A.cust*(1-A.sh)):null,leadN=ti>0&&AIM?AIM[ti]:null;
  const core=(named!=null?'AI names you in '+named+' of '+asked+' answers.':'')+
   (gone?' <em>About '+fmt(gone)+' '+(gone===1?noun:noun+'s')+' a month go to someone else.</em>':'');
- const fun=[A.local&&TOTAL?[fmt(TOTAL),'searches a month','for what you offer in '+X(town),'']:null,named!=null?[named+' of '+asked,'AI answers name you','asked like a '+noun+' would',named/asked<.25?'x':'']:null,
-  leadN!=null&&T?[leadN+' of '+asked,'answers name '+X(T),'the name AI gives most','o']:null,gone?[fmt(gone),noun+'s a month','who ask AI and book elsewhere','x']:null].filter(Boolean);
  const chS='<section class="sts stsum rv" id="st-sum"><div class="sthd"><div><div class="stk">The short version</div><h2 class="sth">'+(core||sum.length+' things we found that matter most.')+'</h2></div>'+stIll('st-sum')+'</div>'+goal+
-  (fun.length>=3?'<div class="stfun">'+fun.map((f,i)=>'<div class="'+f[3]+'" style="--i:'+i+'"><b>'+f[0]+'</b><span>'+f[1]+'</span><small>'+f[2]+'</small></div>').join('<i aria-hidden="true"></i>')+'</div>':'')+
-  (sum.length?'<div class="stwhy3"><span class="k">Why, and what we do about it</span>'+sum.map(x=>'<a href="#'+x.sec+'" data-stgo="'+x.sec+'" class="t-'+x.tone+'"><b>'+x.big+'</b><span>'+X(x.lab)+'</span><em>See it →</em></a>').join('')+
-   '<a href="#st-plan" data-stgo="st-plan" class="t-plan"><b>Day 90</b><span>In AI answers, or billing stops</span><em>The plan →</em></a></div>':'')+'</section>';
+  stSumDots(named,asked,leadN,T,A.local&&TOTAL?TOTAL:null,town,noun)+
+  (sum.length?'<div class="stwhy3"><span class="k">Why, and what we do about it</span>'+sum.map(x=>'<a href="#'+x.sec+'" data-stgo="'+x.sec+'" class="t-'+x.tone+'"><i></i><span><b>'+x.big+'</b> '+X(x.lab)+'</span><em>→</em></a>').join('')+
+   '<a href="#st-plan" data-stgo="st-plan" class="t-plan"><i></i><span><b>Day 90</b> in AI answers, or billing stops</span><em>→</em></a></div>':'')+'</section>';
 
  /* chapter 1: what AI says */
  let ch1='';const pk0=PK?PK.cnt[0]:null;

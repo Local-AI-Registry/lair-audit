@@ -65,9 +65,10 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   headline words rise in one by one, chips pop, the phone cycles through the assistants (typed question, a dashed beam from the
   assistant answering, dots, the answer), shooting stars, pointer parallax. Off for reduced motion.
 - One core message, said once (`st-sum`): a short, pointed headline ("AI names you in X of Y answers. About Z <noun>s a month go
-  to someone else."; the searches a month live in the funnel under it), then a funnel (`.stfun`:
-  searches, answers naming you, answers naming the leader, people lost a month; 2×2 on phones), then "Why, and what we do about
-  it": the top 3 findings (always one strength) linking to their sections, plus a Day 90 card linking to the plan. No KPI tiles
+  to someone else."), then one quiet card of dots (`stSumDots()`, `.stsumd`: one dot per AI answer, a row for "You" and a row
+  for the leader, plus one line with the searches a month), then "Why, and what we do about it" as a light list (`.stwhy3`: the
+  top 3 findings, always one strength, each a colored dot, the number in bold and an arrow to its section, plus a Day 90 row
+  linking to the plan). Keep it calm: no big number tiles here. No KPI tiles
   elsewhere repeat these numbers.
 - Every section ends with "What it means" (`stSo()`, the implication in one sentence) and, where we act, "What we do about it"
   (`stHelp(text, example)` shows one line: the specific example built from their data, else the general line). The fix is told
