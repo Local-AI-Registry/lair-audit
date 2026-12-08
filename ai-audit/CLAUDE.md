@@ -154,7 +154,8 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   top 3 map spots (map), a searched service the homepage never mentions (demand), two names AI keeps apart until "formerly" links
   them (rebrand), the places AI checks before naming anyone, ticked from the business's own check results (checks), the leader
   pulling away (why now), nine vendors into one team (cost), searchers to AI to two lanes (worth), and the road to day 90 (plan).
-  Steps `k1`..`k5` appear in turn on one 10s loop and restart; base styles are the finished scene (reduced motion shows it). Names
+  Quick, not a video: steps `k1`..`k5` appear in turn in about 1.5s and stay (only the orb pulse, dashes and flow dots keep
+  moving); base styles are the finished scene (reduced motion shows it). Names
   come only from the audit (the business, its closest rival, its town and service, the first missing service, the old and new
   name), else neutral words. Text lives inside the SVG (640 wide), so keep labels short and check at 390px.
 - Keep it short: gap cards show the first sentence of the finding only (`stFirst()`; the full text is in the closed table), the

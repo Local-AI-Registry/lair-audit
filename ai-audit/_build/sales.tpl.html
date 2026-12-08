@@ -2119,39 +2119,34 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .stscn .one{fill:#1F4FE0}
 .stscn .roadw{fill:none;stroke:#E4DED2;stroke-width:16;stroke-linecap:round}.stscn .roadd{fill:none;stroke:#fff;stroke-width:2.5;stroke-dasharray:8 9}
 .stscn .pole{stroke:#8C94A3;stroke-width:2.5}
-.stscn .car{fill:#1F4FE0;stroke:#fff;stroke-width:3;opacity:0}
+.stscn .car{fill:#1F4FE0;stroke:#fff;stroke-width:3}
 .stscn .fd{opacity:0}
 .stscn .draw{stroke-dasharray:700}
-/* the loop: each step appears in turn, everything holds, then it starts again */
-@keyframes scK1{0%,2%{opacity:0;transform:translateY(10px)}8%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
-@keyframes scK2{0%,14%{opacity:0;transform:translateY(10px)}20%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
-@keyframes scK3{0%,28%{opacity:0;transform:translateY(10px)}34%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
-@keyframes scK4{0%,44%{opacity:0;transform:translateY(10px)}50%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
-@keyframes scK5{0%,60%{opacity:0;transform:translateY(10px)}66%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
-@keyframes scDraw{0%,14%{stroke-dashoffset:700}40%,100%{stroke-dashoffset:0}}
-@keyframes scDraw3{0%,28%{stroke-dashoffset:700}52%,100%{stroke-dashoffset:0}}
+/* quick, not a video: each step appears in turn in about 1.5s and stays; only the orb pulse, dashes and dots keep moving */
+@keyframes scIn{from{opacity:0;transform:translateY(8px)}}
+@keyframes scDraw{from{stroke-dashoffset:700}}
 @keyframes scPulse{0%,100%{transform:scale(1);opacity:.35}50%{transform:scale(1.25);opacity:0}}
 @keyframes scDash{to{stroke-dashoffset:-34}}
-@keyframes scType{0%,4%{clip-path:inset(0 100% 0 0)}16%,100%{clip-path:inset(0 0 0 0)}}
-@keyframes scScan{0%,100%{transform:translate(0,0)}25%{transform:translate(-60px,-50px)}50%{transform:translate(-20px,-30px)}75%{transform:translate(-70px,-10px)}}
-@keyframes scDrop{0%,14%{transform:translateY(-40px);opacity:0}22%{transform:translateY(4px);opacity:1}26%,90%{transform:none;opacity:1}97%,100%{opacity:0}}
-@keyframes scVend{0%,28%{transform:none;opacity:1}44%,90%{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}100%{transform:none;opacity:0}}
-@keyframes scFlow{0%{opacity:0;transform:translate(110px,90px)}8%{opacity:1}45%{transform:translate(290px,90px)}90%{opacity:1;transform:translate(452px,calc(90px + var(--ty)))}100%{opacity:0;transform:translate(452px,calc(90px + var(--ty)))}}
-@keyframes scCar{0%,8%{offset-distance:0%;opacity:1}70%,92%{offset-distance:100%;opacity:1}100%{offset-distance:100%;opacity:0}}
-:is(.in .stscn,.stscn.in) .k1{animation:scK1 10s ease infinite}:is(.in .stscn,.stscn.in) .k2{animation:scK2 10s ease infinite}:is(.in .stscn,.stscn.in) .k3{animation:scK3 10s ease infinite}
-:is(.in .stscn,.stscn.in) .k4{animation:scK4 10s ease infinite}:is(.in .stscn,.stscn.in) .k5{animation:scK5 10s ease infinite}
+@keyframes scType{from{clip-path:inset(0 100% 0 0)}}
+@keyframes scScan{0%,100%{transform:translate(0,0)}50%{transform:translate(-50px,-36px)}}
+@keyframes scDrop{0%{transform:translateY(-30px);opacity:0}70%{transform:translateY(3px);opacity:1}100%{transform:none}}
+@keyframes scVend{to{transform:translate(var(--dx),var(--dy)) scale(.3);opacity:0}}
+@keyframes scFlow{0%{opacity:0;transform:translate(110px,90px)}10%{opacity:1}45%{transform:translate(290px,90px)}90%{opacity:1;transform:translate(452px,calc(90px + var(--ty)))}100%{opacity:0;transform:translate(452px,calc(90px + var(--ty)))}}
+@keyframes scCar{from{offset-distance:0%}to{offset-distance:100%}}
+:is(.in .stscn,.stscn.in) :is(.k1,.k2,.k3,.k4,.k5){animation:scIn .4s ease both}
+:is(.in .stscn,.stscn.in) .k2{animation-delay:.25s}:is(.in .stscn,.stscn.in) .k3{animation-delay:.5s}:is(.in .stscn,.stscn.in) .k4{animation-delay:.75s}:is(.in .stscn,.stscn.in) .k5{animation-delay:1s}
 :is(.in .stscn,.stscn.in) .orbr{transform-box:fill-box;transform-origin:center;animation:scPulse 1.6s ease-out infinite}
 :is(.in .stscn,.stscn.in) .dash,:is(.in .stscn,.stscn.in) .link,:is(.in .stscn,.stscn.in) .roadd{animation:scDash 1.2s linear infinite}
-:is(.in .stscn,.stscn.in) .type{animation:scType 10s steps(14) infinite}
-:is(.in .stscn,.stscn.in) .scan{animation:scScan 3s ease-in-out infinite}
-:is(.in .stscn,.stscn.in) .drop>g:nth-child(1){animation:scDrop 10s ease infinite}:is(.in .stscn,.stscn.in) .drop>g:nth-child(2){animation:scDrop 10s ease -.5s infinite}:is(.in .stscn,.stscn.in) .drop>g:nth-child(3){animation:scDrop 10s ease -1s infinite}
-:is(.in .stscn,.stscn.in) .sc-gap .k2 .draw{animation:scDraw 10s ease infinite}:is(.in .stscn,.stscn.in) .sc-gap .k3 .draw{animation:scDraw3 10s ease infinite}
-:is(.in .stscn,.stscn.in) .vend{animation:scVend 10s ease infinite}
-:is(.in .stscn,.stscn.in) .fd{animation:scFlow 3.2s ease-in-out calc(var(--i)*.55s) infinite}
-.sc-plan .car{offset-path:path("M30 150C150 150 170 90 320 90S500 40 610 40");offset-rotate:0deg}
-:is(.in .stscn,.stscn.in) .car{animation:scCar 10s ease-in-out infinite}
+:is(.in .stscn,.stscn.in) .type{animation:scType .5s steps(12) .1s both}
+:is(.in .stscn,.stscn.in) .scan{animation:scScan 2.4s ease-in-out .6s infinite}
+:is(.in .stscn,.stscn.in) .drop>g{animation:scDrop .45s ease .25s both}:is(.in .stscn,.stscn.in) .drop>g:nth-child(2){animation-delay:.35s}:is(.in .stscn,.stscn.in) .drop>g:nth-child(3){animation-delay:.45s}
+:is(.in .stscn,.stscn.in) .sc-gap .k2 .draw{animation:scDraw .9s ease .25s both}:is(.in .stscn,.stscn.in) .sc-gap .k3 .draw{animation:scDraw .9s ease .5s both}
+:is(.in .stscn,.stscn.in) .vend{animation:scVend .5s ease .5s both}
+:is(.in .stscn,.stscn.in) .fd{animation:scFlow 2.2s ease-in-out calc(1s + var(--i)*.37s) infinite}
+.sc-plan .car{offset-path:path("M30 150C150 150 170 90 320 90S500 40 610 40");offset-rotate:0deg;opacity:1}
+:is(.in .stscn,.stscn.in) .car{animation:scCar 1.3s ease-in-out .2s both}
 @media (max-width:600px){.stscn{margin:4px -8px 22px;padding:10px 4px 4px;border-radius:16px}}
-@media (prefers-reduced-motion:reduce){.stscn *{animation:none!important}.stscn .fd,.stscn .car{display:none}.stscn .vend{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.stscn *{animation:none!important}.stscn .fd{display:none}.stscn .vend{opacity:.35}}
 .stlogos{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 34px;margin-top:18px;background:#fff;border:1px solid #EAE5DA;border-radius:16px;padding:22px}
 .stlogos img{height:30px;width:auto;max-width:130px;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .3s,opacity .3s}
 .stlogos img:hover{filter:none;opacity:1}.stlogos img.aa{height:46px;max-width:110px}
