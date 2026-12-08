@@ -2099,7 +2099,7 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .stsumd .sdl{font:600 14px/1.25 var(--fb);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .stsumd .sdd{display:flex;gap:5px;min-width:0}
 .stsumd .sdd i{flex:1 1 0;min-width:3px;max-width:14px;aspect-ratio:1;border-radius:50%;background:#ECE7DD}
-.stsumd .sdd i.me{background:#1F4FE0}.stsumd .sdd i.sdld{background:#8C94A3}
+.stsumd .sdd i.me{background:#1F4FE0}.stsumd .sdd i.sdmi{background:#fff;box-shadow:inset 0 0 0 1.5px #FF8A73}.stsumd p.sdop{color:var(--ink)}.stsumd p.sdop b{color:#D7261B}.stsumd p.sdop+p{margin-top:4px;padding-top:0;border-top:0}.stsumd .sdd i.sdld{background:#8C94A3}
 .stsumd .sdn{font:800 20px var(--fu);text-align:right}.stsumd .sdn.me{color:#1F4FE0}.stsumd .sdn.sdld{color:#5A647A}
 .stsumd p{margin:12px 0 0;padding-top:12px;border-top:1px solid #F0ECE3;font-size:14px;color:var(--muted)}.stsumd p b{color:var(--ink)}
 :is(.in .stsumd,.stsumd.in) .sdd i:is(.me,.sdld){animation:stDotIn .35s ease calc(var(--i)*45ms) both}
@@ -3785,10 +3785,11 @@ function stRebrand(){if(!RB)return '';const O=X(RB.old),N=X(RB.new),ai=RB.ai,V=R
 const stFirst=t=>{const m=String(t||'').match(/^.*?[.!?](?=\s+[A-Z]|$)/);return m?m[0]:String(t||'')};
 /* the short version's one picture: a dot per AI answer, one row for you and one for the name AI gives most (an answer can name
    both, so they are two rows, never one split row); the searches a month sit in one quiet line under it */
-function stSumDots(named,asked,leadN,T,total,town,noun){if(named==null||!asked||asked>60)return '';
- const row=(lab,n,c)=>'<div class="sdr"><span class="sdl">'+lab+'</span><span class="sdd" aria-hidden="true">'+Array.from({length:asked},(_,i)=>'<i'+(i<n?' class="'+c+'"':'')+' style="--i:'+i+'"></i>').join('')+'</span><b class="sdn '+c+'">'+n+'</b></div>';
- return '<div class="stsumd" role="img" aria-label="'+X('AI named you in '+named+' of '+asked+' answers'+(leadN!=null&&T?', and '+T+' in '+leadN:'')+'.')+'"><span class="k">'+asked+' AI answers to what '+X(noun)+'s ask</span>'+
+function stSumDots(named,asked,leadN,T,total,town,noun,ahead){const op=ahead?'You lead'+(leadN!=null&&T?' '+T+' '+named+' to '+leadN:'')+', but that lead only shows up in '+named+' answers. The opening is the ':'';if(named==null||!asked||asked>60)return '';
+ const row=(lab,n,c)=>'<div class="sdr"><span class="sdl">'+lab+'</span><span class="sdd" aria-hidden="true">'+Array.from({length:asked},(_,i)=>'<i'+(i<n?' class="'+c+'"':ahead&&c==='me'?' class="sdmi"':'')+' style="--i:'+i+'"></i>').join('')+'</span><b class="sdn '+c+'">'+n+'</b></div>';
+ return '<div class="stsumd" role="img" aria-label="'+X('AI named you in '+named+' of '+asked+' answers'+(leadN!=null&&T?', and '+T+' in '+leadN:'')+'.'+(ahead?' '+op+(asked-named)+' answers that leave you out.':''))+'"><span class="k">'+(ahead?'Where you lead, and where you\'re missing':asked+' AI answers to what '+X(noun)+'s ask')+'</span>'+
   row('You',named,'me')+(leadN!=null&&T?row(X(T),leadN,'sdld'):'')+
+  (ahead?'<p class="sdop">'+X(op)+'<b>'+(asked-named)+' answers that leave you out</b>.</p>':'')+
   (total?'<p>From about <b>'+fmt(total)+'</b> searches a month for what you offer in '+X(town)+'.</p>':'')+'</div>'}
 function stSo(t){return t?'<p class="stso"><b>What it means</b>'+t+'</p>':''}
 /* when each check gets fixed, matching the plan's phases (PHS) */
@@ -3943,10 +3944,13 @@ function vStory(){STCH=[];shareProbe();const A=stData(),{E,town,svc,noun,nn,rows
  let sum=INS.slice(0,3);const good=INS.find(x=>x.tone==='good');if(good&&!sum.includes(good))sum=sum.slice(0,2).concat(good);
  const goal=ANS.goal?'<div class="stgoal"><span>Your goal</span><b>'+X(ANS.goal)+'</b>'+(ANS.grow&&ANS.grow.length?'<small>Starting with '+ANS.grow.map(X).join(', ')+'</small>':'')+'</div>':'';
  const gone=A.local&&A.cust>=1?Math.round(A.cust*(1-A.sh)):null,leadN=ti>0&&AIM?AIM[ti]:null;
- const core=(named!=null?'AI names you in '+named+' of '+asked+' answers.':'')+
+ /* already ahead of every rival? say so, then point at the answers that still leave them out */
+ const ahead=named!=null&&asked>named&&ri>0&&AIM&&AIM[ri]!=null&&named>=AIM[ri],miss=asked-named;
+ const core=ahead?'No rival gets named more than you. <em>Yet AI leaves you out of '+miss+' of '+asked+' answers'+(gone?', and about '+fmt(gone)+' '+(gone===1?noun:noun+'s')+' a month still go to someone else.':'.')+'</em>':
+  (named!=null?'AI names you in '+named+' of '+asked+' answers.':'')+
   (gone?' <em>About '+fmt(gone)+' '+(gone===1?noun:noun+'s')+' a month go to someone else.</em>':'');
  const chS='<section class="sts stsum rv" id="st-sum"><div class="sthd"><div><div class="stk">The short version</div><h2 class="sth">'+(core||sum.length+' things we found that matter most.')+'</h2></div>'+stIll('st-sum')+'</div>'+goal+
-  stSumDots(named,asked,leadN,T,A.local&&TOTAL?TOTAL:null,town,noun)+
+  stSumDots(named,asked,leadN,T,A.local&&TOTAL?TOTAL:null,town,noun,ahead)+
   (sum.length?'<div class="stwhy3"><span class="k">Why, and what we do about it</span>'+sum.map(x=>'<a href="#'+x.sec+'" data-stgo="'+x.sec+'" class="t-'+x.tone+'"><i></i><span><b>'+x.big+'</b> '+X(x.lab)+'</span><em>→</em></a>').join('')+
    '<a href="#st-plan" data-stgo="st-plan" class="t-plan"><i></i><span><b>Day 90</b> in AI answers, or billing stops</span><em>→</em></a></div>':'')+'</section>';
 

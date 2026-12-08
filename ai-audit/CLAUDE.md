@@ -68,7 +68,10 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   to someone else."), then one quiet card of dots (`stSumDots()`, `.stsumd`: one dot per AI answer, a row for "You" and a row
   for the leader, plus one line with the searches a month), then "Why, and what we do about it" as a light list (`.stwhy3`: the
   top 3 findings, always one strength, each a colored dot, the number in bold and an arrow to its section, plus a Day 90 row
-  linking to the plan). Keep it calm: no big number tiles here. No KPI tiles
+  linking to the plan). Keep it calm: no big number tiles here. When they're already named at least as often as every
+  rival, leading can read as "it's working", so the headline turns to the gap ("No rival gets named more than you. Yet AI
+  leaves you out of X of Y answers…"), their empty dots get a coral ring and the card ends with "The opening is the N
+  answers that leave you out". No KPI tiles
   elsewhere repeat these numbers.
 - Every section ends with "What it means" (`stSo()`, the implication in one sentence) and, where we act, "What we do about it"
   (`stHelp(text, example)` shows one line: the specific example built from their data, else the general line). The fix is told
