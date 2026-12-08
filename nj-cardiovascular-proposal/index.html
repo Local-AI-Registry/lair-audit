@@ -1348,28 +1348,21 @@ details p{margin:0 0 10px}
 .mkey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 20px 16px}.mkey span{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;color:var(--ink);font-weight:600}.mkey b{font:700 12px/1 var(--head);color:var(--blue);margin-bottom:4px}.mkey em{font-style:normal;font-weight:400;font-size:12.5px;color:var(--soft)}.mkey .y{background:#FFF3F0;border-color:#F5C7BC}.mkey .y b{color:#C2361A}@media (max-width:600px){.mkey{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lg2{display:flex;gap:16px;flex-wrap:wrap;padding:12px 20px 0;font-size:13px;color:var(--ink)}.lg2 span{display:flex;align-items:center;gap:8px}.lg2 i{width:12px;height:12px;border-radius:50%}
 
-.ani{display:flex;justify-content:center;margin:0 auto 18px}
-.ani svg{width:min(340px,86vw);height:auto;overflow:visible}
-.ani text{font-family:"Hanken Grotesk",system-ui,sans-serif}
-.ani .tb{transform-box:fill-box;transform-origin:center}
-.ani .tbb{transform-box:fill-box;transform-origin:50% 100%}
-@keyframes an-pop{0%,8%{transform:scale(0);opacity:0}16%{transform:scale(1.12);opacity:1}22%,88%{transform:scale(1);opacity:1}96%,100%{transform:scale(.6);opacity:0}}
-@keyframes an-grow{0%,6%{transform:scaleX(0)}30%,90%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
-@keyframes an-growy{0%,6%{transform:scaleY(0)}34%,90%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-@keyframes an-blink{0%,40%{opacity:0}50%,60%{opacity:1}70%{opacity:.25}80%,100%{opacity:1}}
-@keyframes an-scan{0%{transform:translateX(0)}45%{transform:translateX(196px)}55%{transform:translateX(196px)}100%{transform:translateX(0)}}
-@keyframes an-drop{0%,5%{transform:translateY(-60px);opacity:0}18%{transform:translateY(0);opacity:1}24%{transform:translateY(-8px)}30%,90%{transform:translateY(0);opacity:1}100%{opacity:0}}
-@keyframes an-coin{0%{transform:translate(0,0);opacity:0}10%{opacity:1}70%{transform:translate(150px,-6px);opacity:1}80%,100%{transform:translate(150px,-6px);opacity:0}}
-@keyframes an-tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-@keyframes an-fall{0%{transform:translateY(-14px);opacity:0}15%{opacity:1}60%{transform:translateY(46px);opacity:1}75%,100%{transform:translateY(52px);opacity:0}}
-@keyframes an-tilt{0%,15%{transform:rotate(-9deg)}45%,85%{transform:rotate(7deg)}100%{transform:rotate(-9deg)}}
-@keyframes an-hop{0%,15%{transform:translate(0,0)}40%{transform:translate(62px,-38px)}55%,85%{transform:translate(124px,8px)}100%{transform:translate(0,0)}}
-@keyframes an-ring{0%{stroke-dashoffset:302}70%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:.2}}
-@keyframes an-spin{to{transform:rotate(360deg)}}
-@keyframes an-pull{0%,15%{transform:translate(0,0)}55%,85%{transform:translate(var(--x),var(--y))}100%{transform:translate(0,0)}}
-@keyframes an-pulse{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.25);opacity:.15}}
-@keyframes an-type{0%,10%{transform:scaleX(0)}45%,90%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
-@keyframes an-wrench{0%,20%{transform:rotate(0)}35%{transform:rotate(-35deg)}50%{transform:rotate(0)}65%{transform:rotate(-35deg)}80%,100%{transform:rotate(0)}}
+.ani{width:100%;max-width:440px;margin:0 auto 22px}
+.ani svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes a2-sweep{0%,8%{transform:translateY(0)}30%,38%{transform:translateY(var(--s1))}60%,68%{transform:translateY(var(--s2))}90%,100%{transform:translateY(0)}}
+@keyframes a2-glide{0%,6%{transform:translateX(0)}22%,30%{transform:translateX(var(--d))}46%,54%{transform:translateX(calc(var(--d)*2))}70%,78%{transform:translateX(calc(var(--d)*3))}96%,100%{transform:translateX(0)}}
+@keyframes a2-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes a2-ring{0%{transform:scale(.7);opacity:.6}100%{transform:scale(1.6);opacity:0}}
+@keyframes a2-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes a2-click{0%,70%,100%{transform:scale(1)}80%{transform:scale(.82)}}
+@keyframes a2-flow{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(var(--d));opacity:0}}
+@keyframes a2-coin{0%,12%{opacity:0;transform:translateY(-10px)}22%,100%{opacity:1;transform:none}}
+@keyframes a2-fill{0%{transform:scaleX(0)}70%,100%{transform:scaleX(1)}}
+@keyframes a2-hop{0%,10%{transform:translate(0,0);opacity:1}45%{transform:translate(var(--hx),var(--hy))}75%{transform:translate(var(--tx),var(--ty));opacity:1}90%,100%{transform:translate(var(--tx),var(--ty));opacity:0}}
+@keyframes a2-in{0%,12%{transform:translate(0,0)}55%,88%{transform:translate(var(--x),var(--y))}100%{transform:translate(0,0)}}
+.ani .fb{transform-box:fill-box;transform-origin:center}
+.ani .fl{transform-box:fill-box;transform-origin:0 50%}
 @media (prefers-reduced-motion:reduce){.ani *{animation:none!important}}
 
 .rqg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:1080px;margin:40px auto 0}
@@ -1909,8 +1902,8 @@ details p{margin:0 0 10px}
 .lec table.on tr.ai td{background:#F3F6FE}
 .lec table.on input{width:100%;max-width:130px;font:600 15px/1.2 var(--text);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;text-align:right;background:#fff}
 .lec table.on td:first-child input{max-width:none;text-align:left}
+.lec table.on input::placeholder{color:#C3C8D2}
 .lec table.on input:focus{outline:none;border-color:var(--blue)}
-.lec .is-sample table.on input{color:#8C94A3;font-style:italic}
 .lec .onw{overflow-x:auto}
 .lec .onw table{min-width:560px}
 @media (max-width:640px){.lec .onw table{min-width:0}.lec table.on thead{display:none}.lec table.on,.lec table.on tbody{display:block}
@@ -2110,9 +2103,9 @@ window.LAIR_PROPOSAL = {
 <section data-section="checkup" class="sec panel">
   <div class="wrap">
     <div class="t rv">
-      <div class="ani rv" role="img" aria-label="Animation: a magnifying glass reads four listings; one is right, three are wrong"><svg viewBox="0 0 330 118"><rect x="14" y="30" width="70" height="62" rx="10" fill="#fff" stroke="#D8DCE4"/><rect x="24" y="42" width="50" height="6" rx="3" fill="#E4E7EE"/><rect x="24" y="54" width="36" height="6" rx="3" fill="#E4E7EE"/><text x="49" y="80" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0B1A2E">Google: you</text><g class="tb" style="animation:an-pop 6s 0.90s infinite both ease-in-out;"><circle cx="76" cy="30" r="10" fill="#2F9E6E"/><text x="76" y="34.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">&#10003;</text></g><rect x="92" y="30" width="70" height="62" rx="10" fill="#fff" stroke="#D8DCE4"/><rect x="102" y="42" width="50" height="6" rx="3" fill="#E4E7EE"/><rect x="102" y="54" width="36" height="6" rx="3" fill="#E4E7EE"/><text x="127" y="80" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0B1A2E">NJ Vein Clinics</text><g class="tb" style="animation:an-pop 6s 1.65s infinite both ease-in-out;"><circle cx="154" cy="30" r="10" fill="#C2361A"/><text x="154" y="34.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">&#10005;</text></g><rect x="170" y="30" width="70" height="62" rx="10" fill="#fff" stroke="#D8DCE4"/><rect x="180" y="42" width="50" height="6" rx="3" fill="#E4E7EE"/><rect x="180" y="54" width="36" height="6" rx="3" fill="#E4E7EE"/><text x="205" y="80" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0B1A2E">Old Newark office</text><g class="tb" style="animation:an-pop 6s 2.40s infinite both ease-in-out;"><circle cx="232" cy="30" r="10" fill="#C2361A"/><text x="232" y="34.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">&#10005;</text></g><rect x="248" y="30" width="70" height="62" rx="10" fill="#fff" stroke="#D8DCE4"/><rect x="258" y="42" width="50" height="6" rx="3" fill="#E4E7EE"/><rect x="258" y="54" width="36" height="6" rx="3" fill="#E4E7EE"/><text x="283" y="80" text-anchor="middle" font-size="8.6" font-weight="700" fill="#0B1A2E">3.7&#9733; from 3</text><g class="tb" style="animation:an-pop 6s 3.15s infinite both ease-in-out;"><circle cx="310" cy="30" r="10" fill="#C2361A"/><text x="310" y="34.5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">&#10005;</text></g>
-<g style="animation:an-scan 6s 0.00s infinite both ease-in-out;"><circle cx="44" cy="64" r="20" fill="rgba(31,79,224,.08)" stroke="#1F4FE0" stroke-width="3"/><path d="M58 78l14 14" stroke="#1F4FE0" stroke-width="5" stroke-linecap="round"/></g>
-<text x="165" y="114" text-anchor="middle" font-size="10" fill="#8C94A3">AI reads every listing. One right, three wrong.</text></svg></div>
+      <div class="ani rv" role="img" aria-label="Four listings AI reads: Google is right; Yelp, MapQuest and ChatGPT show the wrong doctor, an old office and a wrong rating."><svg viewBox="0 0 400 164"><rect x="6" y="22" width="90" height="104" rx="14" fill="#fff" stroke="#2F9E6E"/><text x="18" y="48" font-size="10.5" font-weight="700" fill="#6B7485" letter-spacing=".06em" font-family="Hanken Grotesk,system-ui,sans-serif">GOOGLE</text><text x="18" y="78" font-size="15" font-weight="700" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">NJCVI</text><text x="18" y="98" font-size="11.5" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">4.9&#9733; from 21</text><circle cx="88" cy="26" r="11" fill="#2F9E6E"/><path d="M83.6 26l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><rect x="104" y="22" width="90" height="104" rx="14" fill="#fff" stroke="#F1C3B8"/><text x="116" y="48" font-size="10.5" font-weight="700" fill="#6B7485" letter-spacing=".06em" font-family="Hanken Grotesk,system-ui,sans-serif">YELP</text><text x="116" y="78" font-size="15" font-weight="700" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">David</text><text x="116" y="98" font-size="11.5" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">O&#8217;Connor, MD</text><circle cx="186" cy="26" r="11" fill="#C2361A"/><path d="M182.4 22.4l7.2 7.2M189.6 22.4l-7.2 7.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><rect x="202" y="22" width="90" height="104" rx="14" fill="#fff" stroke="#F1C3B8"/><text x="214" y="48" font-size="10.5" font-weight="700" fill="#6B7485" letter-spacing=".06em" font-family="Hanken Grotesk,system-ui,sans-serif">MAPQUEST</text><text x="214" y="78" font-size="15" font-weight="700" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">Newark</text><text x="214" y="98" font-size="11.5" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">old office</text><circle cx="284" cy="26" r="11" fill="#C2361A"/><path d="M280.4 22.4l7.2 7.2M287.6 22.4l-7.2 7.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><rect x="300" y="22" width="90" height="104" rx="14" fill="#fff" stroke="#F1C3B8"/><text x="312" y="48" font-size="10.5" font-weight="700" fill="#6B7485" letter-spacing=".06em" font-family="Hanken Grotesk,system-ui,sans-serif">CHATGPT</text><text x="312" y="78" font-size="15" font-weight="700" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">3.7&#9733;</text><text x="312" y="98" font-size="11.5" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">from 3 reviews</text><circle cx="382" cy="26" r="11" fill="#C2361A"/><path d="M378.4 22.4l7.2 7.2M385.6 22.4l-7.2 7.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+<rect x="2" y="18" width="98" height="112" rx="17" fill="none" stroke="#1F4FE0" stroke-width="3" style="--d:98px;animation:a2-glide 8s infinite ease-in-out"/>
+<text x="200" y="158" text-anchor="middle" font-size="13" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">AI reads every listing. One is right. Three tell another story.</text></svg></div>
       <span class="eye">Your AI checkup &middot; Dec 6 scan</span>
       <h2><span class="g">Google puts you on the map.</span> ChatGPT leaves you&nbsp;off.</h2>
       <p class="sub">Same town, same day. Google's map shows NJ Cardiovascular Institute in Secaucus. Ask ChatGPT for the best cardiologist in Secaucus and it names four doctors. You aren't one of&nbsp;them.</p>
@@ -2170,12 +2163,13 @@ window.LAIR_PROPOSAL = {
 <section data-section="real-answers" class="sec" id="real">
   <div class="wrap">
     <div class="t rv">
-      <div class="ani rv" role="img" aria-label="Animation: a patient asks AI for the best cardiologist; four other doctors appear, Dr. Patel is not named"><svg viewBox="0 0 330 120">
-<rect x="6" y="6" width="318" height="108" rx="16" fill="#F4F1EA"/>
-<g class="tb" style="animation:an-pop 7s 0.00s infinite both ease-in-out;"><rect x="16" y="18" width="150" height="26" rx="13" fill="#1F4FE0"/><text x="91" y="35" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Best cardiologist near me?</text></g>
-<g style="animation:an-type 7s 0.70s infinite both ease-in-out;transform-origin:150px 0"><rect x="150" y="24" width="150" height="7" rx="3.5" fill="#D8DCE4"/><rect x="150" y="36" width="110" height="7" rx="3.5" fill="#D8DCE4"/></g>
-<g class="tb" style="animation:an-pop 7s 1.60s infinite both ease-in-out;"><rect x="150" y="58" width="80" height="18" rx="9" fill="#fff" stroke="#D8DCE4"/><text x="190" y="71" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B1A2E">Dr. Ahmad</text></g><g class="tb" style="animation:an-pop 7s 1.95s infinite both ease-in-out;"><rect x="236" y="58" width="80" height="18" rx="9" fill="#fff" stroke="#D8DCE4"/><text x="276" y="71" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B1A2E">Dr. Gupta</text></g><g class="tb" style="animation:an-pop 7s 2.30s infinite both ease-in-out;"><rect x="150" y="82" width="80" height="18" rx="9" fill="#fff" stroke="#D8DCE4"/><text x="190" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B1A2E">Dr. Kadosh</text></g><g class="tb" style="animation:an-pop 7s 2.65s infinite both ease-in-out;"><rect x="236" y="82" width="80" height="18" rx="9" fill="#fff" stroke="#D8DCE4"/><text x="276" y="95" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0B1A2E">Dr. Usman</text></g>
-<g class="tb" style="animation:an-pop 7s 3.20s infinite both ease-in-out;"><rect x="18" y="62" width="112" height="40" rx="12" fill="#fff" stroke="#FF5A3C" stroke-dasharray="4 3"/><text x="74" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="#0B1A2E">Dr. Patel?</text><text x="74" y="94" text-anchor="middle" font-size="9.5" font-weight="700" fill="#C2361A">&#10005; not named</text></g>
+      <div class="ani rv" role="img" aria-label="A patient asks AI for the best cardiologist in Lakewood. It lists three other doctors. Dr. Patel is not named."><svg viewBox="0 0 400 204"><rect x="0.5" y="0.5" width="399" height="203" rx="16" fill="#fff" stroke="#E4E7EE"/>
+<rect x="138" y="14" width="248" height="34" rx="17" fill="#1F4FE0"/><text x="262" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="Hanken Grotesk,system-ui,sans-serif">Best cardiologist in Lakewood?</text>
+<circle cx="30" cy="78" r="13" fill="#0B1A2E"/><text x="30" y="82.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" font-family="Bricolage Grotesque,system-ui,sans-serif">AI</text>
+<rect x="54" y="66" width="330" height="24" rx="8" fill="#EEF2FD" style="--s1:28px;--s2:56px;animation:a2-sweep 6s infinite ease-in-out"/>
+<text x="68" y="88" font-size="14" font-weight="600" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif"><tspan fill="#6B7485" font-weight="700">1&#160;&#160;</tspan>Dr. Tanveer Ahmad</text><text x="68" y="116" font-size="14" font-weight="600" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif"><tspan fill="#6B7485" font-weight="700">2&#160;&#160;</tspan>Dr. Avinash Gupta</text><text x="68" y="144" font-size="14" font-weight="600" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif"><tspan fill="#6B7485" font-weight="700">3&#160;&#160;</tspan>Dr. Yisrael Kadosh</text>
+<g style="animation:a2-pulse 2.4s infinite ease-in-out"><rect x="54" y="160" width="330" height="30" rx="9" fill="#FDECE8" stroke="#F1C3B8" stroke-dasharray="5 4"/>
+<circle cx="74" cy="175" r="9" fill="#C2361A"/><path d="M70.4 171.4l7.2 7.2M77.6 171.4l-7.2 7.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><text x="92" y="180" font-size="14" font-weight="700" fill="#C2361A" font-family="Hanken Grotesk,system-ui,sans-serif">Dr. Patel: not named</text></g>
 </svg></div>
       <span class="eye">Word for word &middot; Dec 8, 2026</span>
       <h2><span class="g">We asked ChatGPT and Claude.</span> Here&rsquo;s what patients&nbsp;hear.</h2>
@@ -2195,7 +2189,7 @@ window.LAIR_PROPOSAL = {
 <section data-section="office-race" class="sec">
   <div class="wrap">
     <div class="t rv">
-      <div class="ani rv" role="img" aria-label="Animation: four office pins drop on the map; only Secaucus is solid, three are question marks"><svg viewBox="0 0 330 110"><path d="M12 80H318" stroke="#D8DCE4" stroke-dasharray="2 5"/><g style="animation:an-drop 6s 0.00s infinite both ease-in-out;"><path transform="translate(48 78)" d="M0 0C-12-13-17-21-17-29a17 17 0 0 1 34 0C17-21 12-13 0 0Z" fill="#2F9E6E" stroke="#2F9E6E" stroke-width="2" /><circle cx="48" cy="49" r="6" fill="#fff"/></g><text x="48" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0B1A2E">Secaucus</text><g style="animation:an-drop 6s 0.35s infinite both ease-in-out;"><path transform="translate(126 78)" d="M0 0C-12-13-17-21-17-29a17 17 0 0 1 34 0C17-21 12-13 0 0Z" fill="#fff" stroke="#FF5A3C" stroke-width="2" stroke-dasharray="4 3"/><text x="126" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#C2361A">?</text></g><text x="126" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0B1A2E">Paramus</text><g style="animation:an-drop 6s 0.70s infinite both ease-in-out;"><path transform="translate(204 78)" d="M0 0C-12-13-17-21-17-29a17 17 0 0 1 34 0C17-21 12-13 0 0Z" fill="#fff" stroke="#FF5A3C" stroke-width="2" stroke-dasharray="4 3"/><text x="204" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#C2361A">?</text></g><text x="204" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0B1A2E">Elizabeth</text><g style="animation:an-drop 6s 1.05s infinite both ease-in-out;"><path transform="translate(282 78)" d="M0 0C-12-13-17-21-17-29a17 17 0 0 1 34 0C17-21 12-13 0 0Z" fill="#fff" stroke="#FF5A3C" stroke-width="2" stroke-dasharray="4 3"/><text x="282" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#C2361A">?</text></g><text x="282" y="98" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0B1A2E">Lakewood</text></svg></div>
+      <div class="ani rv" role="img" aria-label="Four offices on the map: Secaucus has a Google profile; Paramus, Elizabeth and Lakewood do not."><svg viewBox="0 0 400 146"><path d="M16 96H384" stroke="#D8DCE4" stroke-width="1.5" stroke-dasharray="2 6"/><g style="animation:a2-bob 2.6s infinite ease-in-out"><path transform="translate(52 92)" d="M0 0C-14-15-20-24-20-33a20 20 0 0 1 40 0C20-24 14-15 0 0Z" fill="#2F9E6E"/><circle cx="52" cy="59" r="7" fill="#fff"/></g><text x="52" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">Secaucus</text><text x="52" y="140" text-anchor="middle" font-size="12" fill="#2F9E6E" font-family="Hanken Grotesk,system-ui,sans-serif">on the map</text><g style="animation:a2-pulse 2.4s 0.4s infinite ease-in-out"><path transform="translate(151 92)" d="M0 0C-14-15-20-24-20-33a20 20 0 0 1 40 0C20-24 14-15 0 0Z" fill="#fff" stroke="#FF5A3C" stroke-width="2" stroke-dasharray="5 4"/><text x="151" y="66" text-anchor="middle" font-size="18" font-weight="700" fill="#C2361A" font-family="Hanken Grotesk,system-ui,sans-serif">?</text></g><text x="151" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">Paramus</text><text x="151" y="140" text-anchor="middle" font-size="12" fill="#C2361A" font-family="Hanken Grotesk,system-ui,sans-serif">no profile</text><g style="animation:a2-pulse 2.4s 0.8s infinite ease-in-out"><path transform="translate(250 92)" d="M0 0C-14-15-20-24-20-33a20 20 0 0 1 40 0C20-24 14-15 0 0Z" fill="#fff" stroke="#FF5A3C" stroke-width="2" stroke-dasharray="5 4"/><text x="250" y="66" text-anchor="middle" font-size="18" font-weight="700" fill="#C2361A" font-family="Hanken Grotesk,system-ui,sans-serif">?</text></g><text x="250" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">Elizabeth</text><text x="250" y="140" text-anchor="middle" font-size="12" fill="#C2361A" font-family="Hanken Grotesk,system-ui,sans-serif">no profile</text><g style="animation:a2-pulse 2.4s 1.2s infinite ease-in-out"><path transform="translate(349 92)" d="M0 0C-14-15-20-24-20-33a20 20 0 0 1 40 0C20-24 14-15 0 0Z" fill="#fff" stroke="#FF5A3C" stroke-width="2" stroke-dasharray="5 4"/><text x="349" y="66" text-anchor="middle" font-size="18" font-weight="700" fill="#C2361A" font-family="Hanken Grotesk,system-ui,sans-serif">?</text></g><text x="349" y="122" text-anchor="middle" font-size="14" font-weight="700" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">Lakewood</text><text x="349" y="140" text-anchor="middle" font-size="12" fill="#C2361A" font-family="Hanken Grotesk,system-ui,sans-serif">no profile</text></svg></div>
       <span class="eye">Office by office</span>
       <h2><span class="g">Four towns.</span> Four doctors AI picks&nbsp;instead.</h2>
       <p class="sub">Here's ChatGPT's first pick in each town, next to you. None is out of reach. In Lakewood, its pick has 17 reviews and works out of your&nbsp;plaza.</p>
@@ -2209,15 +2203,15 @@ window.LAIR_PROPOSAL = {
       <p class="note">ChatGPT asked &ldquo;best cardiologist in [town] NJ,&rdquo; Dec 6, 2026. Review counts from Google. Paramus, Elizabeth and Lakewood show zero because there is no Google profile to hold&nbsp;reviews.</p>
     </div>
 
-    <div class="t rv sub2"><div class="ani rv" role="img" aria-label="Animation: each Google ad click drops a coin into the meter; an AI answer click costs zero"><svg viewBox="0 0 330 120">
-<rect x="6" y="6" width="318" height="50" rx="14" fill="#FFF4F1"/><rect x="6" y="64" width="318" height="50" rx="14" fill="#EEF8F3"/>
-<text x="20" y="25" font-size="10" font-weight="700" fill="#8C94A3" letter-spacing=".08em">GOOGLE AD</text>
-<path d="M30 32l0 16 4.5-4 3 7 3-1.4-3-7 6 0z" fill="#0B1A2E"/><g style="animation:an-coin 3s 0.00s infinite both ease-in-out;"><circle cx="66" cy="34" r="8" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/><text x="66" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#7A4E00">$</text></g><g style="animation:an-coin 3s 0.75s infinite both ease-in-out;"><circle cx="66" cy="34" r="8" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/><text x="66" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#7A4E00">$</text></g><g style="animation:an-coin 3s 1.50s infinite both ease-in-out;"><circle cx="66" cy="34" r="8" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/><text x="66" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#7A4E00">$</text></g><g style="animation:an-coin 3s 2.25s infinite both ease-in-out;"><circle cx="66" cy="34" r="8" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/><text x="66" y="38" text-anchor="middle" font-size="10" font-weight="700" fill="#7A4E00">$</text></g>
-<rect x="226" y="20" width="88" height="28" rx="9" fill="#fff" stroke="#F1C3B8"/><text x="270" y="39" text-anchor="middle" font-size="12" font-weight="700" fill="#C2361A">$ per click</text>
-<text x="20" y="83" font-size="10" font-weight="700" fill="#8C94A3" letter-spacing=".08em">AI ANSWER</text>
-<path d="M30 90l0 16 4.5-4 3 7 3-1.4-3-7 6 0z" fill="#0B1A2E"/>
-<g class="tb" style="animation:an-pop 3s 0.40s infinite both ease-in-out;"><rect x="226" y="78" width="88" height="28" rx="9" fill="#2F9E6E"/><text x="270" y="97" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">$0</text></g>
-<path d="M60 98H210" stroke="#2F9E6E" stroke-width="2" stroke-dasharray="3 5"/></svg></div><h3 class="h3"><span class="g">Google charges by the click.</span> AI charges&nbsp;$0.</h3><p class="sub" style="margin-top:12px">Every click on a Google ad costs your rivals money. When AI names you, the patient clicks for free. You pay one flat monthly fee for the AI work, never per&nbsp;click.</p></div>
+    <div class="t rv sub2"><div class="ani rv" role="img" aria-label="A Google ad click costs about $6.08 and the coins pile up. A click on your name in an AI answer costs $0."><svg viewBox="0 0 400 172">
+<rect x="0.5" y="0.5" width="399" height="80" rx="16" fill="#FFF6F3" stroke="#F6D5CC"/><rect x="0.5" y="90.5" width="399" height="80" rx="16" fill="#F1F9F4" stroke="#CDE9D9"/>
+<text x="20" y="34" font-size="15" font-weight="700" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">Google ad</text><text x="20" y="54" font-size="12.5" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">Rivals pay for every click</text>
+<g class="fb" style="animation:a2-click 1.6s 0s infinite"><path transform="translate(196 26)" d="M0 0v20l5.5-5 3.6 8.4 3.6-1.6-3.6-8.2h7.6z" fill="#0B1A2E" stroke="#fff" stroke-width="1.2"/></g><ellipse cx="300" cy="64" rx="18" ry="6" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/><g style="animation:a2-coin 4.8s 0.0s infinite both"><ellipse cx="300" cy="56" rx="18" ry="6" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/></g><g style="animation:a2-coin 4.8s 0.6s infinite both"><ellipse cx="300" cy="48" rx="18" ry="6" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/></g><g style="animation:a2-coin 4.8s 1.2s infinite both"><ellipse cx="300" cy="40" rx="18" ry="6" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/></g><g style="animation:a2-coin 4.8s 1.8s infinite both"><ellipse cx="300" cy="32" rx="18" ry="6" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/></g><g style="animation:a2-coin 4.8s 2.4s infinite both"><ellipse cx="300" cy="24" rx="18" ry="6" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/></g>
+<text x="384" y="34" text-anchor="end" font-size="15" font-weight="700" fill="#C2361A" font-family="Bricolage Grotesque,system-ui,sans-serif">$6.08</text><text x="384" y="54" text-anchor="end" font-size="12" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">a click</text>
+<text x="20" y="124" font-size="15" font-weight="700" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">AI answer</text><text x="20" y="144" font-size="12.5" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">Patient taps your name</text>
+<g class="fb" style="animation:a2-click 1.6s 0.8s infinite"><path transform="translate(196 116)" d="M0 0v20l5.5-5 3.6 8.4 3.6-1.6-3.6-8.2h7.6z" fill="#0B1A2E" stroke="#fff" stroke-width="1.2"/></g><rect x="262" y="114" width="76" height="34" rx="17" fill="#2F9E6E"/><text x="300" y="136" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Bricolage Grotesque,system-ui,sans-serif">$0</text>
+<text x="384" y="128" text-anchor="end" font-size="12" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">per</text><text x="384" y="144" text-anchor="end" font-size="12" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">click</text>
+</svg></div><h3 class="h3"><span class="g">Google charges by the click.</span> AI charges&nbsp;$0.</h3><p class="sub" style="margin-top:12px">Every click on a Google ad costs your rivals money. When AI names you, the patient clicks for free. You pay one flat monthly fee for the AI work, never per&nbsp;click.</p></div>
     <div class="zc rv" id="zc">
       <div class="zch" role="group" aria-label="Pick a search type"><button type="button" data-c="6.08" aria-pressed="true">Heart searches, average &middot; $6.08</button><button type="button" data-c="93.94" aria-pressed="false">Vein searches, average &middot; $93.94</button><button type="button" data-c="363.28" aria-pressed="false">&ldquo;vein doctor near me,&rdquo; Elizabeth &middot; $363.28</button></div>
       <div class="zcr"><div><div class="zcl"><span>Google Ads</span><small id="zc-gl">1,000 clicks &times; $6.08</small></div><div class="zcb g"><i id="zc-gb" style="width:100%"></i></div></div><b class="zcv g" id="zc-g">$0</b></div>
@@ -2233,10 +2227,12 @@ window.LAIR_PROPOSAL = {
 
 <section class="worth" id="worth" data-section="worth">
   <div class="wrap">
-    <div class="rv"><div class="ani" role="img" aria-label="Animation: searches fall into a funnel, 2.3 percent become patients, patients become revenue"><svg viewBox="0 0 330 110"><circle cx="96" cy="10" r="4" fill="#1F4FE0" style="animation:an-fall 2.6s 0.00s infinite both ease-in-out;"/><circle cx="110" cy="10" r="4" fill="#1F4FE0" style="animation:an-fall 2.6s 0.32s infinite both ease-in-out;"/><circle cx="124" cy="10" r="4" fill="#1F4FE0" style="animation:an-fall 2.6s 0.64s infinite both ease-in-out;"/><circle cx="138" cy="10" r="4" fill="#1F4FE0" style="animation:an-fall 2.6s 0.96s infinite both ease-in-out;"/><circle cx="152" cy="10" r="4" fill="#1F4FE0" style="animation:an-fall 2.6s 1.28s infinite both ease-in-out;"/><circle cx="96" cy="10" r="4" fill="#1F4FE0" style="animation:an-fall 2.6s 1.60s infinite both ease-in-out;"/><circle cx="110" cy="10" r="4" fill="#1F4FE0" style="animation:an-fall 2.6s 1.92s infinite both ease-in-out;"/><circle cx="124" cy="10" r="4" fill="#1F4FE0" style="animation:an-fall 2.6s 2.24s infinite both ease-in-out;"/>
-<path d="M80 30H180L148 70V92H112V70Z" fill="#F4F1EA" stroke="#C9CED8" stroke-width="2"/>
-<text x="130" y="50" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8C94A3">2.3% book</text>
-<g class="tb" style="animation:an-pop 5s 1.00s infinite both ease-in-out;"><circle cx="208" cy="58" r="6" fill="#0B1A2E"/><path d="M198 80a10 10 0 0 1 20 0z" fill="#0B1A2E"/></g><g class="tb" style="animation:an-pop 5s 1.50s infinite both ease-in-out;"><circle cx="230" cy="58" r="6" fill="#0B1A2E"/><path d="M220 80a10 10 0 0 1 20 0z" fill="#0B1A2E"/></g><g class="tb" style="animation:an-pop 5s 2.00s infinite both ease-in-out;"><circle cx="252" cy="58" r="6" fill="#0B1A2E"/><path d="M242 80a10 10 0 0 1 20 0z" fill="#0B1A2E"/></g><g class="tb" style="animation:an-pop 5s 2.60s infinite both ease-in-out;"><rect x="282" y="86" width="34" height="8" rx="4" fill="#F5B83D" stroke="#C98A12"/></g><g class="tb" style="animation:an-pop 5s 2.95s infinite both ease-in-out;"><rect x="282" y="77" width="34" height="8" rx="4" fill="#F5B83D" stroke="#C98A12"/></g><g class="tb" style="animation:an-pop 5s 3.30s infinite both ease-in-out;"><rect x="282" y="68" width="34" height="8" rx="4" fill="#F5B83D" stroke="#C98A12"/></g><g class="tb" style="animation:an-pop 5s 3.65s infinite both ease-in-out;"><rect x="282" y="59" width="34" height="8" rx="4" fill="#F5B83D" stroke="#C98A12"/></g><text x="230" y="104" text-anchor="middle" font-size="10" fill="#8C94A3">searches &#8594; patients &#8594; revenue</text></svg></div></div><h2>What being AI&rsquo;s answer is worth</h2>
+    <div class="rv"><div class="ani" role="img" aria-label="870 searches a month, times 2.3 percent who book, is 20 new patients, worth about $7,568 a month."><svg viewBox="0 0 400 150">
+<rect x="2" y="8" width="108" height="104" rx="16" fill="#fff" stroke="#E4E7EE"/><circle cx="54" cy="38" r="11" fill="none" stroke="#1F4FE0" stroke-width="3.5"/><path d="M62 46l8 8" stroke="#1F4FE0" stroke-width="4" stroke-linecap="round"/><text x="56" y="80" text-anchor="middle" font-size="22" font-weight="700" fill="#0B1A2E" font-family="Bricolage Grotesque,system-ui,sans-serif">870</text><text x="56" y="100" text-anchor="middle" font-size="12" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">searches a month</text><rect x="146" y="8" width="108" height="104" rx="16" fill="#fff" stroke="#E4E7EE"/><circle cx="190" cy="32" r="6" fill="#0B1A2E"/><path d="M181 52a9 9 0 0 1 18 0z" fill="#0B1A2E"/><circle cx="206" cy="32" r="6" fill="#0B1A2E"/><path d="M197 52a9 9 0 0 1 18 0z" fill="#0B1A2E"/><text x="200" y="80" text-anchor="middle" font-size="22" font-weight="700" fill="#0B1A2E" font-family="Bricolage Grotesque,system-ui,sans-serif">20</text><text x="200" y="100" text-anchor="middle" font-size="12" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">new patients</text><rect x="290" y="8" width="108" height="104" rx="16" fill="#EEF2FD" stroke="#1F4FE0"/><ellipse cx="346" cy="48" rx="15" ry="5" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/><ellipse cx="346" cy="40" rx="15" ry="5" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/><ellipse cx="346" cy="32" rx="15" ry="5" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/><text x="344" y="80" text-anchor="middle" font-size="22" font-weight="700" fill="#2F9E6E" font-family="Bricolage Grotesque,system-ui,sans-serif">$7,568</text><text x="344" y="100" text-anchor="middle" font-size="12" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">a month</text>
+<path d="M112 60h26" stroke="#C9CED8" stroke-width="2"/><path d="M134 55l6 5-6 5" fill="none" stroke="#C9CED8" stroke-width="2"/><circle cx="114" cy="60" r="3.5" fill="#1F4FE0" style="--d:22px;animation:a2-flow 1.8s 0.0s infinite linear"/><circle cx="114" cy="60" r="3.5" fill="#1F4FE0" style="--d:22px;animation:a2-flow 1.8s 0.6s infinite linear"/><circle cx="114" cy="60" r="3.5" fill="#1F4FE0" style="--d:22px;animation:a2-flow 1.8s 1.2s infinite linear"/><path d="M256 60h26" stroke="#C9CED8" stroke-width="2"/><path d="M278 55l6 5-6 5" fill="none" stroke="#C9CED8" stroke-width="2"/><circle cx="258" cy="60" r="3.5" fill="#1F4FE0" style="--d:22px;animation:a2-flow 1.8s 0.0s infinite linear"/><circle cx="258" cy="60" r="3.5" fill="#1F4FE0" style="--d:22px;animation:a2-flow 1.8s 0.6s infinite linear"/><circle cx="258" cy="60" r="3.5" fill="#1F4FE0" style="--d:22px;animation:a2-flow 1.8s 1.2s infinite linear"/>
+<text x="127" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">&#215; 2.3% book</text>
+<text x="271" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">&#215; value</text>
+</svg></div></div><h2>What being AI&rsquo;s answer is worth</h2>
     <p class="sub">Searches &times; average conversion rate &times; average value per patient, for each service line. Move the sliders to your own numbers.</p>
     <div class="w-calc">
       <p class="lab">Added revenue, all lines</p>
@@ -2311,33 +2307,34 @@ window.LAIR_PROPOSAL = {
 <div class="lec"><section data-section="own-numbers" class="sec" id="own">
   <div class="wrap">
     <div class="t rv">
-      <div class="ani rv" role="img" aria-label="Animation: revenue per lead by source; AI is one of the best sources and gets a zero budget"><svg viewBox="0 0 330 112"><path d="M16 92H314" stroke="#D8DCE4"/><rect class="tbb" x="30" y="22" width="38" height="70" rx="7" fill="#C9D3EE" style="animation:an-growy 6s 0.00s infinite both ease-in-out;"/><text x="49" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#8C94A3">Referral</text><rect class="tbb" x="88" y="38" width="38" height="54" rx="7" fill="#C9D3EE" style="animation:an-growy 6s 0.20s infinite both ease-in-out;"/><text x="107" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#8C94A3">Search</text><rect class="tbb" x="146" y="30" width="38" height="62" rx="7" fill="#1F4FE0" style="animation:an-growy 6s 0.40s infinite both ease-in-out;"/><text x="165" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#0B1A2E">AI</text><rect class="tbb" x="204" y="52" width="38" height="40" rx="7" fill="#C9D3EE" style="animation:an-growy 6s 0.60s infinite both ease-in-out;"/><text x="223" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#8C94A3">Ads</text><rect class="tbb" x="262" y="66" width="38" height="26" rx="7" fill="#C9D3EE" style="animation:an-growy 6s 0.80s infinite both ease-in-out;"/><text x="281" y="106" text-anchor="middle" font-size="10" font-weight="700" fill="#8C94A3">Print</text>
-<g class="tb" style="animation:an-pop 6s 1.60s infinite both ease-in-out;"><rect x="140" y="4" width="78" height="22" rx="11" fill="#FF5A3C"/><text x="179" y="19" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">AI budget: $0</text></g></svg></div>
+      <div class="ani rv" role="img" aria-label="Five sources, AI among them, with question marks until your own numbers are typed in."><svg viewBox="0 0 400 148"><rect x="70" y="4" width="260" height="38" rx="19" fill="#fff" stroke="#E4E7EE"/>
+<text x="96" y="28" font-size="13.5" font-weight="700" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">Revenue per lead:</text><text x="220" y="28" font-size="13.5" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">your numbers</text>
+<rect x="306" y="14" width="2" height="18" fill="#1F4FE0" style="animation:a2-pulse 1s infinite steps(2)"/><path d="M12 120H388" stroke="#D8DCE4" stroke-width="1.5"/><rect x="26" y="58" width="52" height="62" rx="8" fill="#fff" stroke="#AAB1BF" stroke-width="1.8" stroke-dasharray="5 4"/><text x="52" y="96" text-anchor="middle" font-size="20" font-weight="700" fill="#AAB1BF" font-family="Bricolage Grotesque,system-ui,sans-serif" style="animation:a2-pulse 2.4s 0.0s infinite ease-in-out">?</text><text x="52" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">Referrals</text><rect x="100" y="58" width="52" height="62" rx="8" fill="#fff" stroke="#AAB1BF" stroke-width="1.8" stroke-dasharray="5 4"/><text x="126" y="96" text-anchor="middle" font-size="20" font-weight="700" fill="#AAB1BF" font-family="Bricolage Grotesque,system-ui,sans-serif" style="animation:a2-pulse 2.4s 0.3s infinite ease-in-out">?</text><text x="126" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">Search</text><rect x="174" y="58" width="52" height="62" rx="8" fill="#EEF2FD" stroke="#1F4FE0" stroke-width="1.8" stroke-dasharray="5 4"/><text x="200" y="96" text-anchor="middle" font-size="20" font-weight="700" fill="#1F4FE0" font-family="Bricolage Grotesque,system-ui,sans-serif" style="animation:a2-pulse 2.4s 0.6s infinite ease-in-out">?</text><text x="200" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">AI</text><rect x="248" y="58" width="52" height="62" rx="8" fill="#fff" stroke="#AAB1BF" stroke-width="1.8" stroke-dasharray="5 4"/><text x="274" y="96" text-anchor="middle" font-size="20" font-weight="700" fill="#AAB1BF" font-family="Bricolage Grotesque,system-ui,sans-serif" style="animation:a2-pulse 2.4s 0.9s infinite ease-in-out">?</text><text x="274" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">Ads</text><rect x="322" y="58" width="52" height="62" rx="8" fill="#fff" stroke="#AAB1BF" stroke-width="1.8" stroke-dasharray="5 4"/><text x="348" y="96" text-anchor="middle" font-size="20" font-weight="700" fill="#AAB1BF" font-family="Bricolage Grotesque,system-ui,sans-serif" style="animation:a2-pulse 2.4s 1.2s infinite ease-in-out">?</text><text x="348" y="140" text-anchor="middle" font-size="13" font-weight="700" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">Other</text></svg></div>
       <span class="eye">Your own numbers</span>
-      <h2><span class="g" id="on-h">AI is your #3 source.</span> It gets&nbsp;<span id="on-h2">$0</span>.</h2>
+      <h2><span class="g" id="on-h">Where does AI rank among your sources?</span> <span id="on-h2">Let&rsquo;s use your&nbsp;numbers.</span></h2>
       <p class="sub">Type in your practice&rsquo;s numbers: leads a month from each source, what each lead brings in, and what you spend. Everything below, and the plan after it, updates as you&nbsp;type.</p>
     </div>
-    <div id="onroot" class="is-sample">
-    <div class="ctl rv"><span class="sample" id="on-badge">Sample numbers, not yours yet</span><button type="button" id="on-clear">Clear all</button><button type="button" id="on-reset">Use sample numbers</button></div>
+    <div id="onroot">
+    <div class="ctl rv"><span class="sample" id="on-badge">Waiting for your numbers</span><button type="button" id="on-clear">Clear all</button></div>
     <div class="fig rv" style="max-width:880px"><div class="mock">
       <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Leads by source, a month<span class="tag">Type over any number</span></div>
       <div class="onw"><table class="on"><thead><tr><th>Source</th><th>Leads a month</th><th>Revenue per lead</th><th>Spend a month</th></tr></thead><tbody id="on-rows"></tbody></table></div>
     </div></div>
     <div class="win rv">
-      <div><div class="num"><b id="on-big">$0</b></div><p id="on-bigp">Revenue from each AI&nbsp;lead.</p></div>
+      <div><div class="num"><b id="on-big">&mdash;</b></div><p id="on-bigp">Revenue from each AI lead, once you fill in the&nbsp;table.</p></div>
       <div class="bars" id="on-bars" aria-live="polite"></div>
     </div>
     <div class="then rv">
       <h3>What AI already brings you</h3>
       <p class="cap2">From the numbers above</p>
       <ul>
-        <li><span>AI&rsquo;s rank among your&nbsp;sources</span><span class="tn"><b id="on-rank">#3</b></span></li>
-        <li><span>Revenue from AI each&nbsp;month</span><span class="tn"><b id="on-mo">$0</b></span></li>
-        <li><span>Revenue from AI a&nbsp;year</span><span class="tn"><b id="on-yr">$0</b></span></li>
+        <li><span>AI&rsquo;s rank among your&nbsp;sources</span><span class="tn"><b id="on-rank">&mdash;</b></span></li>
+        <li><span>Revenue from AI each&nbsp;month</span><span class="tn"><b id="on-mo">&mdash;</b></span></li>
+        <li><span>Revenue from AI a&nbsp;year</span><span class="tn"><b id="on-yr">&mdash;</b></span></li>
         <li><span>Your monthly budget for&nbsp;AI</span><span class="tn"><b id="on-bud" style="background:#FF5A3C">$0</b></span></li>
       </ul>
     </div>
-    <div class="qbox" style="margin-top:22px"><span class="q">&rarr;</span><span id="on-msg">So the next step is simple. Put money behind the channel that already&nbsp;works.</span></div>
+    <div class="qbox" style="margin-top:22px"><span class="q">&rarr;</span><span id="on-msg">Fill in leads and revenue per lead for each source, AI included. Nothing is ranked until&nbsp;then.</span></div>
     <p class="note rv">Revenue per lead: what a new patient from that source brings in over the first year: the visit, testing and any procedure. Nothing typed here leaves this page; it&rsquo;s saved only in this&nbsp;browser.</p>
     </div>
   </div>
@@ -2347,22 +2344,22 @@ window.LAIR_PROPOSAL = {
 <div class="lec"><section data-section="paying-for-it" class="sec panel" id="paying">
   <div class="wrap">
     <div class="t rv">
-      <div class="ani rv" role="img" aria-label="Animation: a coin moves from the weakest channel to AI and the scale tips toward AI"><svg viewBox="0 0 330 120">
-<path d="M165 40V104M140 108H190" stroke="#0B1A2E" stroke-width="4" stroke-linecap="round"/>
-<g class="tb" style="transform-origin:165px 40px;animation:an-tilt 6s infinite ease-in-out">
-<path d="M70 40H260" stroke="#0B1A2E" stroke-width="4" stroke-linecap="round"/>
-<path d="M70 40l-22 34h44zM260 40l-22 34h44z" fill="none" stroke="#C9CED8" stroke-width="2"/>
-<path d="M44 74h52a26 8 0 0 1-52 0zM234 74h52a26 8 0 0 1-52 0z" fill="#F4F1EA" stroke="#C9CED8" stroke-width="2"/>
-<text x="70" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#C2361A">laggard</text><text x="260" y="98" text-anchor="middle" font-size="10" font-weight="700" fill="#1F4FE0">AI</text>
-</g>
-<g style="animation:an-hop 6s 0.00s infinite both ease-in-out;"><circle cx="70" cy="62" r="9" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/><text x="70" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="#7A4E00">$</text></g>
-<circle cx="165" cy="40" r="6" fill="#0B1A2E"/></svg></div>
+      <div class="ani rv" role="img" aria-label="A scale: money moves from your weakest channel to AI, and the scale tips toward AI."><svg viewBox="0 0 400 168">
+<path d="M200 46V150M164 152H236" stroke="#0B1A2E" stroke-width="5" stroke-linecap="round"/>
+<path d="M74 34L326 62" stroke="#0B1A2E" stroke-width="5" stroke-linecap="round"/><circle cx="200" cy="48" r="7" fill="#0B1A2E"/>
+<path d="M74 34L50 86M74 34L98 86" stroke="#AAB1BF" stroke-width="1.5"/><path d="M42 86h64a32 10 0 0 1-64 0z" fill="#fff" stroke="#F1C3B8" stroke-width="2"/>
+<path d="M326 62L302 114M326 62L350 114" stroke="#AAB1BF" stroke-width="1.5"/><path d="M294 114h64a32 10 0 0 1-64 0z" fill="#EEF2FD" stroke="#1F4FE0" stroke-width="2"/>
+<ellipse cx="326" cy="108" rx="14" ry="5" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/><ellipse cx="326" cy="101" rx="14" ry="5" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/>
+<g style="--hx:126px;--hy:-46px;--tx:252px;--ty:14px;animation:a2-hop 3.6s infinite ease-in-out"><ellipse cx="74" cy="80" rx="14" ry="5" fill="#F5B83D" stroke="#C98A12" stroke-width="1.5"/></g>
+<text x="74" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#C2361A" font-family="Hanken Grotesk,system-ui,sans-serif">Weakest channel</text>
+<text x="326" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#1F4FE0" font-family="Hanken Grotesk,system-ui,sans-serif">AI</text>
+</svg></div>
       <span class="eye">Paying for it</span>
       <h2><span class="g">Like a stock portfolio.</span> Cut the&nbsp;laggard.</h2>
-      <p class="sub">Good investors trim what underperforms. Your numbers already say which channel that is: <b id="pf-lagn" style="color:var(--ink)">print and radio</b>. Move part of it to the channel that&nbsp;works.</p>
+      <p class="sub">Good investors trim what underperforms. <span id="pf-sub">Fill in your numbers above, and this shows which paid channel returns the least per&nbsp;dollar.</span></p>
     </div>
     <div class="win rv">
-      <div><div class="num"><b id="pf-big" style="color:#FF5A3C">$0</b></div><p id="pf-bigp">Revenue for every $1 on your weakest&nbsp;channel.</p></div>
+      <div><div class="num"><b id="pf-big" style="color:#FF5A3C">&mdash;</b></div><p id="pf-bigp">Revenue for every $1 on your weakest&nbsp;channel.</p></div>
       <div class="bars" id="pf-bars" aria-live="polite"></div>
     </div>
     <p class="note rv" id="pf-note">*AI with us: a forecast. Today&rsquo;s AI revenue plus the new AI revenue below, divided by the monthly fee. Channels you spend nothing on have no revenue per&nbsp;dollar.</p>
@@ -2370,7 +2367,7 @@ window.LAIR_PROPOSAL = {
       <div class="mock">
         <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Your plan<span class="tag">Type or slide</span></div>
         <div class="prow">
-          <div><label for="pf-plan">Which option</label><select id="pf-plan"><option value="15300" selected>Option 1 &middot; All four offices &middot; $15,300 a month</option><option value="19300">Option 2 &middot; Four offices + veins &middot; $19,300 a month</option><option value="10000">Option 3 &middot; Secaucus + Paramus &middot; $10,000 a month</option><option value="custom">Custom fee</option></select><input type="number" id="pf-fee" min="0" step="100" style="margin-top:8px;display:none" aria-label="Custom monthly fee"></div>
+          <div><label for="pf-plan">Monthly fee, all four offices</label><input type="number" id="pf-plan" min="0" step="100" value="15300"><input type="hidden" id="pf-fee"><small>The plan price. Type a different number to try&nbsp;it.</small></div>
           <div><label for="pf-leads">New AI leads a month</label><input type="number" id="pf-leads" min="0" step="1" value="20"><small>Our model: 870 searches a month &times; 2.3% = 20. Revenue per AI lead comes from your numbers&nbsp;above.</small></div>
           <div><label for="pf-ch">Channel to trim</label><select id="pf-ch"></select></div>
           <div><label for="pf-cut">How much to trim: <b id="pf-cutv">50%</b></label><input type="range" id="pf-cut" min="0" max="100" step="5" value="50"><small>Why trim and not cut: it may still help patients who already know your&nbsp;name.</small></div>
@@ -2397,42 +2394,32 @@ window.LAIR_PROPOSAL = {
 
 
 <!-- CHOOSE -->
-<section data-section="choose-option" class="sec" id="choose">
+<section data-section="the-plan" class="sec" id="choose">
   <div class="wrap">
     <div class="t rv">
-      <span class="eye">Three ways to work together</span>
-      <h2><span class="g">Pick how we</span> work&nbsp;together.</h2>
-      <p class="sub">Each one stands on its own. All three come with the 90-day&nbsp;guarantee.</p>
+      <span class="eye">The plan</span>
+      <h2><span class="g">One plan.</span> All four&nbsp;offices.</h2>
+      <p class="sub">Secaucus, Paramus, Elizabeth and Lakewood, on Google&rsquo;s map and in AI&rsquo;s answers. One site, one story, the full Local AI Blueprint, and the 90-day&nbsp;guarantee.</p>
     </div>
-    <div class="w3g rv"><a class="w3" href="#offices"><div class="w3i"><div class="vx v2"><div class="vxh"><span class="dots"><i></i><i></i><i></i></span><span>All offices &middot; live</span><em>4 / 4</em></div><div class="vxb slb"><p class="vk">Found by Google and AI, office by&nbsp;office</p><div class="sl"><span class="sld"></span><b>Secaucus</b><em style="--d:1.00s">On the map</em></div><div class="sl"><span class="sld"></span><b>Paramus</b><em style="--d:1.35s">On the map</em></div><div class="sl"><span class="sld"></span><b>Elizabeth</b><em style="--d:1.70s">On the map</em></div><div class="sl"><span class="sld"></span><b>Lakewood</b><em style="--d:2.05s">On the map</em></div><div class="v1f"><span class="v1n">One site, one story, 11 parts every&nbsp;week</span></div></div></div></div><div class="w3t"><span class="rec r1">Recommended</span><p class="w3n">Option 1</p><b>All four offices</b><span class="w3d">Every office on the map, one site, one story AI can&nbsp;repeat.</span></div></a><a class="w3" href="#veins"><div class="w3i"><div class="vx v1"><div class="vxh"><span class="dots"><i></i><i></i><i></i></span><span>Vein searches &middot; this month</span><em>Week 2 / 4</em></div><div class="vxb"><p class="vk">Vein patients, week by&nbsp;week</p><svg viewBox="0 0 260 150" aria-hidden="true"><defs><linearGradient id="v1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F4FE0" stop-opacity=".22"/><stop offset="1" stop-color="#1F4FE0" stop-opacity="0"/></linearGradient></defs>
-<g stroke="#EEF0F4"><path d="M30 40H240"/><path d="M30 70H240"/><path d="M30 100H240"/><path d="M30 140H240"/></g>
-<path d="M30 120 L70 104 L110 110 L150 84 L190 70 L230 40 L230 140 L30 140Z" fill="url(#v1g)"/><path id="v1l" class="dw" pathLength="1" d="M30 120 L70 104 L110 110 L150 84 L190 70 L230 40" fill="none" stroke="#1F4FE0" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="30" cy="120" r="3" fill="#fff" stroke="#1F4FE0" stroke-width="1.6"/><circle cx="70" cy="104" r="3" fill="#fff" stroke="#1F4FE0" stroke-width="1.6"/><circle cx="110" cy="110" r="3" fill="#fff" stroke="#1F4FE0" stroke-width="1.6"/><circle cx="150" cy="84" r="3" fill="#fff" stroke="#1F4FE0" stroke-width="1.6"/><circle cx="190" cy="70" r="3" fill="#fff" stroke="#1F4FE0" stroke-width="1.6"/>
-<circle cx="230" cy="40" r="5" fill="#FF5A3C"/><circle class="v1r" cx="230" cy="40" r="5" fill="none" stroke="#FF5A3C" stroke-width="1.5"/>
-<g class="v1t"><rect x="150" y="12" width="70" height="18" rx="9" fill="#0B1A2E"/><text x="185" y="24.5" text-anchor="middle" class="vt">Invest here</text></g>
-<circle r="4" fill="#FF5A3C" opacity=".85"><animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.75;1" calcMode="linear"><mpath href="#v1l"/></animateMotion></circle>
-</svg><div class="v1f"><span class="av2">KP</span><span class="v1n">Dr. Patel explains vein care, on video every&nbsp;week</span></div></div></div></div><div class="w3t"><span class="rec r2">Most upside</span><p class="w3n">Option 2</p><b>Four offices + veins</b><span class="w3d">Option 1, plus a vein program for the searches rivals pay most&nbsp;for.</span></div></a><a class="w3" href="#pilot"><div class="w3i"><div class="vx v3"><div class="vxh"><span class="dots"><i></i><i></i><i></i></span><span>Street level</span><em>2 offices</em></div><div class="vxb v3b"><svg viewBox="0 0 260 168" aria-hidden="true"><g stroke="#E6E8EE" stroke-width="7" stroke-linecap="square"><path d="M-10 52H270M-10 118H270M62 -10V180M178 -10V180"/></g>
-<g stroke="#F0F1F5" stroke-width="3"><path d="M-10 86H270M120 -10V180M232 -10V180M8 -10V180"/></g>
-<rect x="190" y="64" width="34" height="44" rx="4" fill="#E9F3EC"/>
-<path d="M-10 150C60 140 120 170 270 132" stroke="#E6E8EE" stroke-width="9" fill="none"/>
-<circle class="v3ring" cx="70" cy="70" r="10" fill="none" stroke="#1F4FE0" stroke-width="1.5"/>
-<circle class="v3ring r2" cx="70" cy="70" r="10" fill="none" stroke="#1F4FE0" stroke-width="1.5"/>
-<path d="M70 70s-11-11-11-19a11 11 0 0 1 22 0c0 8-11 19-11 19z" fill="#0B1A2E"/><circle cx="70" cy="51" r="4" fill="#fff"/>
-</svg><div class="v3p" style="animation-delay:0s"><b>NJCVI Secaucus</b><span>1265 Paterson Plank Rd</span><em><i></i>Goal: named &ldquo;best cardiologist&rdquo; in 90&nbsp;days</em></div><div class="v3p" style="animation-delay:3s"><b>NJCVI Paramus</b><span>1 Sears Dr, Suite 401</span><em><i></i>Goal: on Google&rsquo;s map, then pass Dr.&nbsp;Nissirios</em></div><div class="v3p" style="animation-delay:6s"><b>NJCVI Secaucus</b><span>1265 Paterson Plank Rd</span><em><i></i>Goal: take back &ldquo;vein doctor near&nbsp;me&rdquo;</em></div></div></div></div><div class="w3t"><span class="rec r3">Lowest risk</span><p class="w3n">Option 3</p><b>Secaucus + Paramus</b><span class="w3d">Two offices. Ninety days. Proof&nbsp;first.</span></div></a></div>
-    <p class="quote rv" style="margin-top:40px">Different goals. <span>Your&nbsp;call.</span></p>
+    <div class="w3g rv" style="grid-template-columns:minmax(0,1fr);max-width:440px;margin-left:auto;margin-right:auto"><a class="w3" href="#offices"><div class="w3i"><div class="vx v2"><div class="vxh"><span class="dots"><i></i><i></i><i></i></span><span>All offices &middot; live</span><em>4 / 4</em></div><div class="vxb slb"><p class="vk">Found by Google and AI, office by&nbsp;office</p><div class="sl"><span class="sld"></span><b>Secaucus</b><em style="--d:1.00s">On the map</em></div><div class="sl"><span class="sld"></span><b>Paramus</b><em style="--d:1.35s">On the map</em></div><div class="sl"><span class="sld"></span><b>Elizabeth</b><em style="--d:1.70s">On the map</em></div><div class="sl"><span class="sld"></span><b>Lakewood</b><em style="--d:2.05s">On the map</em></div><div class="v1f"><span class="v1n">One site, one story, 11 parts every&nbsp;week</span></div></div></div></div><div class="w3t"><span class="rec r1">All four offices</span><p class="w3n">The plan</p><b>Secaucus &middot; Paramus &middot; Elizabeth &middot; Lakewood</b><span class="w3d">Every office on the map, one site, one story AI can&nbsp;repeat.</span></div></a></div>
+    <div class="fig rv" style="max-width:560px;margin-top:22px">
+      <div class="mock">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>At a glance<span class="tag">4 offices</span></div>
+        <div class="line"><span>The Local AI Blueprint, all 11 parts</span><span>Every office</span></div>
+        <div class="line"><span>Website rebuild</span><span>Included</span></div>
+        <div class="line"><span>Guarantee</span><span>Named in AI in 90 days</span></div>
+        <div class="line"><span>First term</span><span>6 months, then monthly</span></div>
+        <div class="total"><span>Per month</span><b>$15,300</b></div>
+      </div>
+    </div>
+    <p class="quote rv" style="margin-top:40px">One plan. <span>Every&nbsp;office.</span></p>
   </div>
 </section>
 
 <!-- FIRST 90 DAYS -->
 <section data-section="first-90-days" class="sec cov" id="plan90">
   <div class="wrap">
-    <div class="t rv"><div class="ani rv" role="img" aria-label="Animation: a 90-day ring fills and ends with a check mark"><svg viewBox="0 0 330 116">
-<circle cx="165" cy="58" r="48" fill="none" stroke="#F4F1EA" stroke-width="10"/>
-<circle cx="165" cy="58" r="48" fill="none" stroke="#1F4FE0" stroke-width="10" stroke-linecap="round" stroke-dasharray="302" transform="rotate(-90 165 58)" style="animation:an-ring 6s infinite ease-in-out"/>
-<text x="165" y="64" text-anchor="middle" font-size="26" font-weight="700" fill="#0B1A2E" font-family="Bricolage Grotesque,sans-serif">90</text>
-<text x="165" y="80" text-anchor="middle" font-size="9" font-weight="700" fill="#8C94A3" letter-spacing=".1em">DAYS</text>
-<g class="tb" style="animation:an-pop 6s 3.80s infinite both ease-in-out;"><circle cx="205" cy="20" r="13" fill="#2F9E6E"/><path d="M199 20l4 4 8-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>
-<text x="60" y="62" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8C94A3">Today</text><text x="272" y="62" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2F9E6E">Named</text></svg></div><span class="eye">Whichever you pick</span><h2><span class="g">The first</span> 90&nbsp;days.</h2></div>
+    <div class="t rv"><div class="ani rv" role="img" aria-label="A 90-day timeline: scan, profiles and listings, new site and press, named in AI by day 90."><svg viewBox="0 0 400 118"><path d="M24 50H376" stroke="#F4F1EA" stroke-width="10" stroke-linecap="round"/><path class="fl" d="M24 50H376" stroke="#1F4FE0" stroke-width="10" stroke-linecap="round" style="animation:a2-fill 5s infinite ease-in-out"/><circle cx="24" cy="50" r="9" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text x="14" y="92" text-anchor="start" font-size="14" font-weight="700" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">Today</text><circle cx="149" cy="50" r="9" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text x="149" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">Day 30</text><circle cx="274" cy="50" r="9" fill="#fff" stroke="#1F4FE0" stroke-width="3"/><text x="274" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">Day 60</text><circle cx="376" cy="50" r="16" fill="#2F9E6E"/><path d="M371.6 50l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="388" y="92" text-anchor="end" font-size="14" font-weight="700" fill="#2F9E6E" font-family="Hanken Grotesk,system-ui,sans-serif">Day 90</text><text x="14" y="110" text-anchor="start" font-size="12" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">Your scan</text><text x="149" y="110" text-anchor="middle" font-size="12" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">Profiles, listings</text><text x="274" y="110" text-anchor="middle" font-size="12" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">New site, press</text><text x="388" y="110" text-anchor="end" font-size="12" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">Named in AI</text></svg></div><span class="eye">Once we start</span><h2><span class="g">The first</span> 90&nbsp;days.</h2></div>
     <div class="n90">
       <div class="s rv"><div class="k"><b>30</b><span>Days 1&ndash;30</span></div><h3>Build the picture</h3><ul><li>Weekly AI scan of all four towns on ChatGPT, Gemini, Claude and Perplexity</li><li>Google profiles requested for Paramus, Elizabeth and Lakewood</li><li>Rogue, stale and closed listings reported; ChatGPT&rsquo;s 3.7-star source fixed</li></ul></div>
       <div class="s rv"><div class="k"><b>60</b><span>Days 31&ndash;60</span></div><h3>Put it to work</h3><ul><li>New site live: a page per office, doctor code AI reads, llms.txt</li><li>Dr. Patel&rsquo;s credentials on Healthgrades, WebMD and the guides ChatGPT cites</li><li>First press release and town-by-town vein pages</li></ul></div>
@@ -2445,9 +2432,8 @@ window.LAIR_PROPOSAL = {
 <section data-section="option-1-offices" class="sec panel" id="offices">
   <div class="wrap">
     <div class="t rv">
-      <p class="onum">Option 1</p>
+      <p class="onum">The plan, in detail</p>
       <p class="oname">All four offices</p>
-      <span class="rec r1">Recommended</span>
       <h2><span class="g">A rising tide</span> lifts every&nbsp;office.</h2>
       <p class="sub">All four offices share one website, one phone and one doctor. We run the Local AI Blueprint across the whole practice, fix the shared story once, and every office rises with&nbsp;it.</p>
     </div>
@@ -2462,7 +2448,7 @@ window.LAIR_PROPOSAL = {
       </svg>
       <p class="note">Fix the shared site and the shared story, and every office rises with&nbsp;it.</p>
     </div>
-    <div class="pc rv"><div class="pro"><b>Why pick it</b><span>Biggest return. Three offices go from invisible to on the map, and AI hears one clear story about Dr.&nbsp;Patel.</span></div><div class="con"><b>The trade-off</b><span>We take over your site, profiles and listings. Verifying three new Google profiles takes a few weeks and some help from your&nbsp;staff.</span></div></div>
+    <div class="pc rv"><div class="pro"><b>Why it works</b><span>Biggest return. Three offices go from invisible to on the map, and AI hears one clear story about Dr.&nbsp;Patel.</span></div><div class="con"><b>The trade-off</b><span>We take over your site, profiles and listings. Verifying three new Google profiles takes a few weeks and some help from your&nbsp;staff.</span></div></div>
     <div class="trip rv">
       <figure><svg viewBox="0 0 200 150" aria-hidden="true">
           <g class="chl" fill="none" stroke-width="5" stroke-linecap="round"><rect x="40" y="60" width="54" height="30" rx="15" class="lk1"/><rect x="106" y="60" width="54" height="30" rx="15" class="lk2"/></g>
@@ -2583,105 +2569,12 @@ window.LAIR_PROPOSAL = {
   </div>
 </section>
 
-<!-- OPTION 2 -->
-<section data-section="option-2-veins" class="sec" id="veins">
-  <div class="wrap">
-    <div class="t rv">
-      <p class="onum">Option 2</p>
-      <p class="oname">Four offices + veins</p>
-      <span class="rec r2">Most upside</span>
-      <h2><span class="g">Own the vein</span>&nbsp;searches.</h2>
-      <p class="sub">Vein care is where rivals pay the most per click, and where AI already gives you a chance. Everything in Option 1, plus a vein program for every&nbsp;office.</p>
-    </div>
-    <div class="duo rv">
-      <div class="mock chat">
-        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>ChatGPT<span class="tag">Secaucus &middot; Dec 6</span></div>
-        <p class="dq">&ldquo;varicose vein treatment near Secaucus NJ&rdquo;<small>Places it recommended</small></p>
-        <ol class="jans"><li class="win" style="--d:0.20s"><b>1</b><span>NJ Cardiovascular Institute<em>Card shows 3.7&#9733; from 3 reviews</em></span></li><li style="--d:0.38s"><b>2</b><span>Advanced Interventional &amp; Vascular</span></li><li style="--d:0.56s"><b>3</b><span>Vein Institute of NJ</span></li><li style="--d:0.74s"><b>4</b><span>Center for Vein Restoration</span></li><li style="--d:0.92s"><b>5</b><span>Metro Vein Centers</span></li></ol>
-        <div class="foot2 good">Named first. The door is&nbsp;open.</div>
-      </div>
-      <div class="mock chat">
-        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>ChatGPT, Gemini, Claude, Perplexity<span class="tag">Dec 6</span></div>
-        <p class="dq">&ldquo;best varicose vein doctor Bergen County NJ&rdquo;<small>Who all four AI tools&nbsp;named</small></p>
-        <ol class="jans"><li style="--d:0.20s"><b>1</b><span>Dr. John Chuback<em>Chuback Vein Center, Paramus &middot; 4 of 4</em></span></li><li style="--d:0.38s"><b>2</b><span>Dr. James Geuder<em>Vein Center of Oradell &middot; 3 of 4</em></span></li><li style="--d:0.56s"><b>3</b><span>Metro Vein Centers</span></li><li style="--d:0.74s"><b>4</b><span>Vein Specialist Centers</span></li></ol>
-        <div class="foot2 bad">NJCVI Paramus: 0 of&nbsp;4.</div>
-      </div>
-    </div>
-    <div class="pc rv"><div class="pro"><b>Why pick it</b><span>Most upside. A vein treatment is worth over four times a new-patient visit, and ChatGPT already names you first near&nbsp;Secaucus.</span></div><div class="con"><b>The trade-off</b><span>It needs one 5-minute recording from Dr. Patel to start the&nbsp;videos.</span></div></div>
-    <div class="card rv">
-      <ul>
-        <li><span class="ck">1</span><div><b>Take back Secaucus&nbsp;first</b><span>Report the rogue &ldquo;NJ Vein Clinics&rdquo; listing at your address and fix ChatGPT's 3.7-star&nbsp;card.</span></div></li>
-        <li><span class="ck">2</span><div><b>A vein page for every&nbsp;office</b><span>Varicose veins in Secaucus, Paramus, Elizabeth and Lakewood. RFA, Varithena, what insurance covers, what to&nbsp;expect.</span></div></li>
-        <li><span class="ck">3</span><div><b>Dr. Patel on video, without a film&nbsp;crew</b><span>AI-avatar videos from one 5-minute recording: leg pain, swelling, RFA vs. Varithena, the&nbsp;ultrasound.</span></div></li>
-        <li><span class="ck">4</span><div><b>Reviews that name the&nbsp;care</b><span>Post-visit asks so reviews say &ldquo;varicose veins&rdquo; and &ldquo;Paramus,&rdquo; not only &ldquo;great&nbsp;doctor.&rdquo;</span></div></li>
-      </ul>
-    </div>
-    <div class="fig rv">
-      <div class="mock">
-        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Option 2 pricing<span class="tag">4 offices</span></div>
-        <div class="line"><span>All four offices (Option 1)</span><span>$15,300</span></div>
-        <div class="line"><span>Vein program: pages, video, reviews, Bergen County guides</span><span>$4,000</span></div>
-        <div class="line"><span>First term</span><span>6 months, then month to month</span></div>
-        <div class="total"><span>Per month</span><b>$19,300</b></div>
-      </div>
-      <div class="qbox"><span class="q">=</span><span>Pays for itself at about 19 vein treatments a month across four offices, at the $1,056 Medicare office&nbsp;rate.</span></div>
-    </div>
-    <p class="quote rv">The heart doctor <span>for your legs,&nbsp;too.</span></p>
-  </div>
-</section>
-
-<!-- OPTION 3 -->
-<section data-section="option-3-pilot" class="sec panel" id="pilot">
-  <div class="wrap">
-    <div class="t rv">
-      <p class="onum">Option 3</p>
-      <p class="oname">Secaucus + Paramus</p>
-      <span class="rec r3">Lowest risk</span>
-      <h2><span class="g">Two offices.</span> Ninety days.&nbsp;Proof.</h2>
-      <p class="sub">Your home base, and the town with the most searches. A proof you can see before anything&nbsp;bigger.</p>
-    </div>
-    <div class="ill rv"><svg viewBox="0 0 560 230" role="img" aria-label="Two pilot offices, Secaucus and Paramus. Dr. Nissirios, ChatGPT's first pick in Paramus, is the one to pass."><ellipse cx="280" cy="200" rx="250" ry="14" fill="#ECE6D6"/><path d="M40 196H520" stroke="#8C94A3" stroke-dasharray="2 6"/><text x="225" y="34" text-anchor="middle" class="it" fill="#1F4FE0">your two pilot offices</text><g transform="translate(160 190)"><path d="M0 0C-16-18-22-28-22-38a22 22 0 0 1 44 0C22-28 16-18 0 0Z" fill="#E7EDFC" stroke="#0B1A2E" stroke-width="2"/><circle cx="0" cy="-38" r="8" fill="#fff"/></g><g transform="translate(290 182)"><path d="M0 0C-16-18-22-28-22-38a22 22 0 0 1 44 0C22-28 16-18 0 0Z" fill="#E7EDFC" stroke="#0B1A2E" stroke-width="2"/><circle cx="0" cy="-38" r="8" fill="#fff"/></g><text x="160" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1A2E" font-family="Bricolage Grotesque,sans-serif">Secaucus</text><text x="290" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#0B1A2E" font-family="Bricolage Grotesque,sans-serif">Paramus</text><g opacity=".55"><g transform="translate(430 190)"><path d="M0 0C-16-18-22-28-22-38a22 22 0 0 1 44 0C22-28 16-18 0 0Z" fill="#F1F2F5" stroke="#0B1A2E" stroke-width="2"/><circle cx="0" cy="-38" r="8" fill="#fff"/></g></g><text x="430" y="112" text-anchor="middle" class="it" style="font-size:17px">Dr. Nissirios</text><text x="430" y="222" text-anchor="middle" font-size="12" fill="#8C94A3" font-family="Hanken Grotesk,sans-serif">ChatGPT&rsquo;s pick to pass</text></svg></div>
-    <div class="pc rv"><div class="pro"><b>Why pick it</b><span>Lowest risk. See our work on two offices&nbsp;first.</span></div><div class="con"><b>The trade-off</b><span>Elizabeth and Lakewood wait, and the shared site and story get only part of the&nbsp;fix.</span></div></div>
-    <div class="fig rv">
-      <div class="mock">
-        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>The two pilot offices<span class="tag">Our picks</span></div>
-        <div class="seq">
-          <div class="chart-row"><span class="d">Secaucus</span><span class="w">NJCVI Secaucus<small>Your only Google profile, #2 on the map. Gemini and Claude name you; ChatGPT doesn't. A rogue listing holds your vein&nbsp;searches.</small></span><span class="st bad">Not named</span></div>
-          <div class="chart-row"><span class="d">Paramus</span><span class="w">NJCVI Paramus<small>No Google profile. 190 searches a month, the most of any office. ChatGPT picks Dr. Nissirios first, and no AI tool names you for Bergen County veins.</small></span><span class="st bad">No profile</span></div>
-        </div>
-      </div>
-      <p class="note">Secaucus shows how fast an office with a profile can move. Paramus shows what happens when an invisible office goes live. Both will be easy to&nbsp;measure.</p>
-    </div>
-    <div class="t rv sub2"><h3 class="h3">All 11 parts, on each&nbsp;office.</h3><p class="sub" style="margin-top:12px">The full Local AI Blueprint runs on both. Same work as the practice plan, on a smaller&nbsp;stage.</p></div>
-    <div class="ill rv wheel"><svg class="whd" viewBox="-120 0 880 430" role="img" aria-label="The Local AI Blueprint: each pilot office at the center, with 11 parts around it: AI monitoring, Google profile, Reviews, Directory sync, Photos, Press releases, SEO, Website, Video, Outside articles, Best-of guides."><circle cx="320" cy="215" r="150" fill="none" stroke="#E7EDFC" stroke-width="1.5"/><circle class="orb" cx="320" cy="215" r="150" fill="none" stroke="#1F4FE0" stroke-width="2" stroke-dasharray="6 14"/><path class="spk2" style="animation-delay:0.0s" d="M320 215L320 45" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="0.00s" repeatCount="indefinite" path="M320 215L320 45"/></circle><path class="spk2" style="animation-delay:0.1s" d="M320 215L455 72" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="0.24s" repeatCount="indefinite" path="M320 215L455 72"/></circle><path class="spk2" style="animation-delay:0.2s" d="M320 215L547 144" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="0.48s" repeatCount="indefinite" path="M320 215L547 144"/></circle><path class="spk2" style="animation-delay:0.3s" d="M320 215L567 239" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="0.72s" repeatCount="indefinite" path="M320 215L567 239"/></circle><path class="spk2" style="animation-delay:0.4s" d="M320 215L509 326" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="0.96s" repeatCount="indefinite" path="M320 215L509 326"/></circle><path class="spk2" style="animation-delay:0.5s" d="M320 215L390 378" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="1.20s" repeatCount="indefinite" path="M320 215L390 378"/></circle><path class="spk2" style="animation-delay:0.6s" d="M320 215L250 378" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="1.44s" repeatCount="indefinite" path="M320 215L250 378"/></circle><path class="spk2" style="animation-delay:0.7s" d="M320 215L131 326" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="1.68s" repeatCount="indefinite" path="M320 215L131 326"/></circle><path class="spk2" style="animation-delay:0.8s" d="M320 215L73 239" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="1.92s" repeatCount="indefinite" path="M320 215L73 239"/></circle><path class="spk2" style="animation-delay:0.9s" d="M320 215L93 144" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="2.16s" repeatCount="indefinite" path="M320 215L93 144"/></circle><path class="spk2" style="animation-delay:1.0s" d="M320 215L185 72" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="2.40s" repeatCount="indefinite" path="M320 215L185 72"/></circle><circle class="hubp" cx="320" cy="215" r="62" fill="#0B1A2E"/><g transform="translate(299 175) scale(1.75)"><path d="M12 2 22 21h-6.2L12 13.6 8.2 21H2z" fill="#4F74EA"/><path d="M12 2l2.7 5.1H9.3z" fill="#FF5A3C"/></g><text x="320" y="231" text-anchor="middle" class="whb">Your office&rsquo;s</text><text x="320" y="247" text-anchor="middle" class="whb">Blueprint</text><g class="nd2" style="animation-delay:0.4s"><circle cx="320" cy="45" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="320" y="50" text-anchor="middle" class="wnn">1</text><text class="wn" x="320" y="23" text-anchor="middle">AI monitoring</text></g><g class="nd2" style="animation-delay:0.5s"><circle cx="455" cy="72" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="455" y="76" text-anchor="middle" class="wnn">2</text><text class="wn" x="475" y="76" text-anchor="start">Google profile</text></g><g class="nd2" style="animation-delay:0.6s"><circle cx="547" cy="144" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="547" y="149" text-anchor="middle" class="wnn">3</text><text class="wn" x="567" y="148" text-anchor="start">Reviews</text></g><g class="nd2" style="animation-delay:0.7s"><circle cx="567" cy="239" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="567" y="244" text-anchor="middle" class="wnn">4</text><text class="wn" x="587" y="243" text-anchor="start">Directory sync</text></g><g class="nd2" style="animation-delay:0.8s"><circle cx="509" cy="326" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="509" y="331" text-anchor="middle" class="wnn">5</text><text class="wn" x="529" y="330" text-anchor="start">Photos</text></g><g class="nd2" style="animation-delay:0.9s"><circle cx="390" cy="378" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="390" y="383" text-anchor="middle" class="wnn">6</text><text class="wn" x="390" y="408" text-anchor="middle">Press releases</text></g><g class="nd2" style="animation-delay:1.0s"><circle cx="250" cy="378" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="250" y="383" text-anchor="middle" class="wnn">7</text><text class="wn" x="250" y="408" text-anchor="middle">SEO</text></g><g class="nd2" style="animation-delay:1.1s"><circle cx="131" cy="326" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="131" y="331" text-anchor="middle" class="wnn">8</text><text class="wn" x="111" y="330" text-anchor="end">Website</text></g><g class="nd2" style="animation-delay:1.2s"><circle cx="73" cy="239" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="73" y="244" text-anchor="middle" class="wnn">9</text><text class="wn" x="53" y="243" text-anchor="end">Video</text></g><g class="nd2" style="animation-delay:1.3s"><circle cx="93" cy="144" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="93" y="149" text-anchor="middle" class="wnn">10</text><text class="wn" x="73" y="148" text-anchor="end">Outside articles</text></g><g class="nd2" style="animation-delay:1.4s"><circle cx="185" cy="72" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="185" y="76" text-anchor="middle" class="wnn">11</text><text class="wn" x="165" y="76" text-anchor="end">Best-of guides</text></g></svg><svg class="whp" viewBox="50 25 540 380" role="img" aria-label="The Local AI Blueprint: each pilot office at the center, with 11 parts around it: AI monitoring, Google profile, Reviews, Directory sync, Photos, Press releases, SEO, Website, Video, Outside articles, Best-of guides."><circle cx="320" cy="215" r="150" fill="none" stroke="#E7EDFC" stroke-width="1.5"/><circle class="orb" cx="320" cy="215" r="150" fill="none" stroke="#1F4FE0" stroke-width="2" stroke-dasharray="6 14"/><path class="spk2" style="animation-delay:0.0s" d="M320 215L320 45" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="0.00s" repeatCount="indefinite" path="M320 215L320 45"/></circle><path class="spk2" style="animation-delay:0.1s" d="M320 215L455 72" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="0.24s" repeatCount="indefinite" path="M320 215L455 72"/></circle><path class="spk2" style="animation-delay:0.2s" d="M320 215L547 144" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="0.48s" repeatCount="indefinite" path="M320 215L547 144"/></circle><path class="spk2" style="animation-delay:0.3s" d="M320 215L567 239" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="0.72s" repeatCount="indefinite" path="M320 215L567 239"/></circle><path class="spk2" style="animation-delay:0.4s" d="M320 215L509 326" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="0.96s" repeatCount="indefinite" path="M320 215L509 326"/></circle><path class="spk2" style="animation-delay:0.5s" d="M320 215L390 378" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="1.20s" repeatCount="indefinite" path="M320 215L390 378"/></circle><path class="spk2" style="animation-delay:0.6s" d="M320 215L250 378" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="1.44s" repeatCount="indefinite" path="M320 215L250 378"/></circle><path class="spk2" style="animation-delay:0.7s" d="M320 215L131 326" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="1.68s" repeatCount="indefinite" path="M320 215L131 326"/></circle><path class="spk2" style="animation-delay:0.8s" d="M320 215L73 239" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="1.92s" repeatCount="indefinite" path="M320 215L73 239"/></circle><path class="spk2" style="animation-delay:0.9s" d="M320 215L93 144" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="2.16s" repeatCount="indefinite" path="M320 215L93 144"/></circle><path class="spk2" style="animation-delay:1.0s" d="M320 215L185 72" stroke="#7C98EE" stroke-width="1.4" pathLength="1"/><circle r="3" fill="#1F4FE0"><animateMotion dur="2.6s" begin="2.40s" repeatCount="indefinite" path="M320 215L185 72"/></circle><circle class="hubp" cx="320" cy="215" r="62" fill="#0B1A2E"/><g transform="translate(299 175) scale(1.75)"><path d="M12 2 22 21h-6.2L12 13.6 8.2 21H2z" fill="#4F74EA"/><path d="M12 2l2.7 5.1H9.3z" fill="#FF5A3C"/></g><text x="320" y="231" text-anchor="middle" class="whb">Your office&rsquo;s</text><text x="320" y="247" text-anchor="middle" class="whb">Blueprint</text><g class="nd2" style="animation-delay:0.4s"><circle cx="320" cy="45" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="320" y="50" text-anchor="middle" class="wnn">1</text><text class="wn" x="320" y="23" text-anchor="middle">AI monitoring</text></g><g class="nd2" style="animation-delay:0.5s"><circle cx="455" cy="72" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="455" y="76" text-anchor="middle" class="wnn">2</text><text class="wn" x="475" y="76" text-anchor="start">Google profile</text></g><g class="nd2" style="animation-delay:0.6s"><circle cx="547" cy="144" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="547" y="149" text-anchor="middle" class="wnn">3</text><text class="wn" x="567" y="148" text-anchor="start">Reviews</text></g><g class="nd2" style="animation-delay:0.7s"><circle cx="567" cy="239" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="567" y="244" text-anchor="middle" class="wnn">4</text><text class="wn" x="587" y="243" text-anchor="start">Directory sync</text></g><g class="nd2" style="animation-delay:0.8s"><circle cx="509" cy="326" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="509" y="331" text-anchor="middle" class="wnn">5</text><text class="wn" x="529" y="330" text-anchor="start">Photos</text></g><g class="nd2" style="animation-delay:0.9s"><circle cx="390" cy="378" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="390" y="383" text-anchor="middle" class="wnn">6</text><text class="wn" x="390" y="408" text-anchor="middle">Press releases</text></g><g class="nd2" style="animation-delay:1.0s"><circle cx="250" cy="378" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="250" y="383" text-anchor="middle" class="wnn">7</text><text class="wn" x="250" y="408" text-anchor="middle">SEO</text></g><g class="nd2" style="animation-delay:1.1s"><circle cx="131" cy="326" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="131" y="331" text-anchor="middle" class="wnn">8</text><text class="wn" x="111" y="330" text-anchor="end">Website</text></g><g class="nd2" style="animation-delay:1.2s"><circle cx="73" cy="239" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="73" y="244" text-anchor="middle" class="wnn">9</text><text class="wn" x="53" y="243" text-anchor="end">Video</text></g><g class="nd2" style="animation-delay:1.3s"><circle cx="93" cy="144" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="93" y="149" text-anchor="middle" class="wnn">10</text><text class="wn" x="73" y="148" text-anchor="end">Outside articles</text></g><g class="nd2" style="animation-delay:1.4s"><circle cx="185" cy="72" r="15" fill="#fff" stroke="#1F4FE0" stroke-width="2"/><text x="185" y="76" text-anchor="middle" class="wnn">11</text><text class="wn" x="165" y="76" text-anchor="end">Best-of guides</text></g></svg><ol class="wl"><li><span>1</span>AI monitoring</li><li><span>2</span>Google profile</li><li><span>3</span>Reviews</li><li><span>4</span>Directory sync</li><li><span>5</span>Photos</li><li><span>6</span>Press releases</li><li><span>7</span>SEO</li><li><span>8</span>Website</li><li><span>9</span>Video</li><li><span>10</span>Outside articles</li><li><span>11</span>Best-of guides</li></ol></div>
-    <div class="fig rv">
-      <div class="mock">
-        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>Option 3 pricing<span class="tag">2 offices</span></div>
-        <div class="line"><span>Per office, per month</span><span>$5,000</span></div>
-        <div class="line"><span>Monthly, both offices</span><span>$10,000</span></div>
-        <div class="line"><span>After 90 days</span><span>Month to month, or move to Option 1</span></div>
-        <div class="total"><span>The 90-day pilot</span><b>$30,000</b></div>
-      </div>
-      <div class="qbox"><span class="q">=</span><span>Pays for itself at about 5 vein treatments a month per office, at the $1,056 Medicare office&nbsp;rate.</span></div>
-    </div>
-    <p class="quote rv">Small test. <span>Clear&nbsp;answer.</span></p>
-  </div>
-</section>
-
 <div class="lec">
 <!-- WHY US -->
 <section data-section="why-us" class="sec panel" id="whyus">
   <div class="wrap">
     <div class="t rv">
-      <div class="ani rv" role="img" aria-label="Animation: competitors hand you a scan; we turn the wrench and fix it, with a check mark"><svg viewBox="0 0 330 116">
-<rect x="10" y="10" width="140" height="96" rx="14" fill="#fff"/><rect x="180" y="10" width="140" height="96" rx="14" fill="#EEF2FD"/>
-<text x="80" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#8C94A3" letter-spacing=".08em">THEM: A SCAN</text>
-<text x="250" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#1F4FE0" letter-spacing=".08em">US: THE FIX</text>
-<g style="animation:an-scan 6s 0.00s infinite both ease-in-out;animation-name:an-pull;--x:46px;--y:0px"><circle cx="52" cy="66" r="16" fill="#fff" stroke="#0B1A2E" stroke-width="3"/><path d="M63 77l11 11" stroke="#0B1A2E" stroke-width="4" stroke-linecap="round"/></g>
-<text x="80" y="100" text-anchor="middle" font-size="9.5" fill="#C2361A" font-weight="700">a report. you fix it.</text>
-<g style="transform-origin:232px 66px;transform-box:view-box;animation:an-wrench 3s infinite ease-in-out"><rect x="227" y="66" width="10" height="30" rx="5" fill="#1F4FE0"/><circle cx="232" cy="60" r="13" fill="#1F4FE0"/><rect x="228" y="44" width="8" height="14" rx="2" fill="#EEF2FD"/></g>
-<g class="tb" style="animation:an-pop 3s 1.20s infinite both ease-in-out;"><circle cx="286" cy="58" r="14" fill="#2F9E6E"/><path d="M279 58l5 5 9-9" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></g>
-<text x="250" y="100" text-anchor="middle" font-size="9.5" fill="#2F9E6E" font-weight="700">done for you. guaranteed.</text></svg></div><span class="eye">Why us</span>
+      <div class="ani rv" role="img" aria-label="Other tools hand you a scan of problems to fix. We fix them for you, with a guarantee."><svg viewBox="0 0 400 180"><rect x="0.5" y="0.5" width="192" height="178" rx="16" fill="#fff" stroke="#E4E7EE"/><text x="16.5" y="28" font-size="11" font-weight="700" letter-spacing=".08em" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif">THEM: A SCAN</text><circle cx="28.5" cy="58" r="10" fill="#C2361A"/><path d="M24.9 54.4l7.2 7.2M32.1 54.4l-7.2 7.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><text x="46.5" y="63" font-size="14" font-weight="600" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">Google profiles</text><circle cx="28.5" cy="92" r="10" fill="#C2361A"/><path d="M24.9 88.4l7.2 7.2M32.1 88.4l-7.2 7.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><text x="46.5" y="97" font-size="14" font-weight="600" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">Listings</text><circle cx="28.5" cy="126" r="10" fill="#C2361A"/><path d="M24.9 122.4l7.2 7.2M32.1 122.4l-7.2 7.2" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><text x="46.5" y="131" font-size="14" font-weight="600" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">Website</text><text x="16.5" y="164" font-size="12.5" font-weight="700" fill="#C2361A" font-family="Hanken Grotesk,system-ui,sans-serif">A report. You fix it.</text><rect x="207.5" y="0.5" width="192" height="178" rx="16" fill="#EEF2FD" stroke="#1F4FE0"/><text x="223.5" y="28" font-size="11" font-weight="700" letter-spacing=".08em" fill="#1F4FE0" font-family="Hanken Grotesk,system-ui,sans-serif">US: WE FIX IT</text><rect x="217.5" y="40" width="172" height="28" rx="8" fill="#fff" style="--s1:34px;--s2:68px;animation:a2-sweep 6s infinite ease-in-out"/><circle cx="235.5" cy="58" r="10" fill="#2F9E6E"/><path d="M231.1 58l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="253.5" y="63" font-size="14" font-weight="600" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">Google profiles</text><circle cx="235.5" cy="92" r="10" fill="#2F9E6E"/><path d="M231.1 92l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="253.5" y="97" font-size="14" font-weight="600" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">Listings</text><circle cx="235.5" cy="126" r="10" fill="#2F9E6E"/><path d="M231.1 126l3 3 6-6.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><text x="253.5" y="131" font-size="14" font-weight="600" fill="#0B1A2E" font-family="Hanken Grotesk,system-ui,sans-serif">Website</text><text x="223.5" y="164" font-size="12.5" font-weight="700" fill="#2F9E6E" font-family="Hanken Grotesk,system-ui,sans-serif">Done for you. Guaranteed.</text></svg></div><span class="eye">Why us</span>
       <h2><span class="g">They run a scan.</span> We guarantee&nbsp;results.</h2>
       <p class="sub">Palmata, Profound, Semrush and Ahrefs sell software that scans. It shows you what's wrong. The fixing is on you. If nothing changes, they&nbsp;shrug.</p>
     </div>
@@ -2701,11 +2594,13 @@ window.LAIR_PROPOSAL = {
 <section data-section="under-the-hood" class="sec rule" id="rag">
   <div class="wrap">
     <div class="t rv">
-      <div class="ani rv" role="img" aria-label="Animation: scattered sources about the practice move into the circle that AI retrieves from"><svg viewBox="0 0 330 116">
-<circle cx="165" cy="58" r="38" fill="rgba(31,79,224,.07)" stroke="#1F4FE0" stroke-dasharray="4 4"/>
-<circle class="tb" cx="165" cy="58" r="38" fill="none" stroke="#1F4FE0" style="animation:an-pulse 3s infinite"/>
-<circle cx="30" cy="20" r="6" fill="#FF5A3C" style="--x:123px;--y:26px;animation:an-pull 6s 0.00s infinite ease-in-out"/><circle cx="60" cy="96" r="6" fill="#FF5A3C" style="--x:105px;--y:-50px;animation:an-pull 6s 0.12s infinite ease-in-out"/><circle cx="300" cy="24" r="6" fill="#FF5A3C" style="--x:-123px;--y:22px;animation:an-pull 6s 0.24s infinite ease-in-out"/><circle cx="290" cy="92" r="6" fill="#FF5A3C" style="--x:-137px;--y:-34px;animation:an-pull 6s 0.36s infinite ease-in-out"/><circle cx="110" cy="14" r="6" fill="#FF5A3C" style="--x:55px;--y:44px;animation:an-pull 6s 0.48s infinite ease-in-out"/><circle cx="240" cy="104" r="6" fill="#FF5A3C" style="--x:-63px;--y:-46px;animation:an-pull 6s 0.60s infinite ease-in-out"/><circle cx="20" cy="70" r="6" fill="#FF5A3C" style="--x:133px;--y:0px;animation:an-pull 6s 0.72s infinite ease-in-out"/><circle cx="316" cy="60" r="6" fill="#FF5A3C" style="--x:-151px;--y:10px;animation:an-pull 6s 0.84s infinite ease-in-out"/><circle cx="165" cy="58" r="7" fill="#1F4FE0"/>
-<text x="165" y="112" text-anchor="middle" font-size="10" fill="#8C94A3">we pull every source about you into the circle AI reads</text></svg></div><span class="eye">Under the hood</span>
+      <div class="ani rv" role="img" aria-label="Scattered sources about the practice are pulled into the circle AI reads from."><svg viewBox="0 0 400 176">
+<circle cx="200" cy="76" r="52" fill="rgba(31,79,224,.07)" stroke="#1F4FE0" stroke-width="2" stroke-dasharray="6 5"/>
+<circle cx="200" cy="76" r="6" fill="#1F4FE0"/>
+<circle cx="28" cy="30" r="7" fill="#FF5A3C" style="--x:158px;--y:33px;animation:a2-in 6s 0.0s infinite ease-in-out"/><circle cx="60" cy="128" r="7" fill="#FF5A3C" style="--x:140px;--y:-65px;animation:a2-in 6s 0.1s infinite ease-in-out"/><circle cx="370" cy="26" r="7" fill="#FF5A3C" style="--x:-156px;--y:37px;animation:a2-in 6s 0.2s infinite ease-in-out"/><circle cx="356" cy="124" r="7" fill="#FF5A3C" style="--x:-170px;--y:-48px;animation:a2-in 6s 0.3s infinite ease-in-out"/><circle cx="110" cy="16" r="7" fill="#FF5A3C" style="--x:90px;--y:60px;animation:a2-in 6s 0.4s infinite ease-in-out"/><circle cx="300" cy="140" r="7" fill="#FF5A3C" style="--x:-86px;--y:-64px;animation:a2-in 6s 0.5s infinite ease-in-out"/><circle cx="24" cy="90" r="7" fill="#FF5A3C" style="--x:162px;--y:-1px;animation:a2-in 6s 0.6s infinite ease-in-out"/><circle cx="382" cy="80" r="7" fill="#FF5A3C" style="--x:-182px;--y:9px;animation:a2-in 6s 0.7s infinite ease-in-out"/>
+<text x="200" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="#1F4FE0" font-family="Hanken Grotesk,system-ui,sans-serif">The circle AI reads from</text>
+<text x="200" y="170" text-anchor="middle" font-size="12.5" fill="#6B7485" font-family="Hanken Grotesk,system-ui,sans-serif"><tspan fill="#FF5A3C" font-weight="700">&#9679;</tspan> your sources, pulled in so AI can find them</text>
+</svg></div><span class="eye">Under the hood</span>
       <h2><span class="g">This isn't SEO.</span> It's how AI&nbsp;retrieves.</h2>
       <p class="sub">AI doesn't answer from memory. It runs retrieval&#8209;augmented generation (RAG): it turns the question into math, pulls the closest passages from the web, and writes only from what it pulled. If you're not in that pull, you can't be named, no matter how good you&nbsp;are.</p>
     </div>
@@ -2886,7 +2781,7 @@ window.LAIR_PROPOSAL = {
       <p class="sub">Once we work together, we won't take on another cardiology or vein practice in any town where you have an office. The practices AI names today can't buy this from&nbsp;us.</p>
       <div class="ex">
         <div><b>One cardiology practice per&nbsp;town</b><span>Towns are first come, first&nbsp;served.</span></div>
-        <div><b>Starts the day you&nbsp;sign</b><span>On every option, the pilot&nbsp;included.</span></div>
+        <div><b>Starts the day you&nbsp;sign</b><span>For all four offices, from day&nbsp;one.</span></div>
         <div><b>Grows with&nbsp;you</b><span>New offices you open are covered&nbsp;too.</span></div>
       </div>
       <p class="hold">Prices hold through January 31,&nbsp;2027.</p>
@@ -2902,7 +2797,7 @@ window.LAIR_PROPOSAL = {
         <p>Website: DataForSEO page, Lighthouse (desktop), rank overview and backlink data for njcardiovascular.com. The site ranks for 2,165 searches, mostly national heart-health topics; 275 sites link to it, with a spam score of 25. Desktop performance score 71; mobile not&nbsp;measured.</p>
         <p>Value: DataForSEO Google Ads search volumes (town searches at state level, &ldquo;near me&rdquo; at town level; 10 is Google's floor) &times; 2.3% conversion (Ruler Analytics) &times; $237 for heart searches, the 2026 national average Medicare payment for a new-patient visit, CPT 99205 (American Academy of Ophthalmology, 2026 Medicare Pay Final Rule table), and $1,056 for vein searches, the 2026 Medicare office rate for one vein ablation, CPT 36475 (PayerPrice fee schedule lookup). Self-pay vein treatment runs $3,000 to $5,000 a leg (GoodRx). Break-even: monthly price divided by $1,056. Swap in your own&nbsp;numbers.</p>
         <p>Word-for-word answers: captured December 8, 2026. ChatGPT through DataForSEO&rsquo;s ChatGPT scraper (chatgpt.com, US, no login, web search on). Claude through DataForSEO&rsquo;s LLM responses (Claude Sonnet 5.5, web search on). Shortened where marked; lists trimmed to the first four&nbsp;picks.</p>
-        <p>Your own numbers and Paying for it: sample numbers until you type in yours. New AI leads: 870 monthly searches &times; 2.3% (Ruler Analytics). Revenue per $1: leads &times; revenue per lead &divide; monthly spend. AI with us: today&rsquo;s AI revenue plus new AI revenue, divided by the monthly&nbsp;fee.</p>
+        <p>Your own numbers and Paying for it: blank until you type in yours; nothing is ranked or compared before&nbsp;then. New AI leads: 870 monthly searches &times; 2.3% (Ruler Analytics). Revenue per $1: leads &times; revenue per lead &divide; monthly spend. AI with us: today&rsquo;s AI revenue plus new AI revenue, divided by the monthly&nbsp;fee.</p>
         <p>AI is evolving every day, and Local AI Registry's dedicated local AI research team is always figuring out the best approach.</p>
       </details>
     </div>
@@ -2940,65 +2835,85 @@ document.getElementById('zc-n').addEventListener('input',function(e){n=+e.target
 <script>
 (function(){
 var root=document.getElementById('onroot');if(!root)return;
-var KEY='lair-njcvi-own-v1',$=function(i){return document.getElementById(i)};
-var SAMPLE=[{n:'Doctor referrals',l:60,r:650,s:0},{n:'Google search',l:25,r:520,s:0},{n:'AI (ChatGPT, Gemini, Claude)',l:4,r:900,s:0,ai:1},{n:'Google Ads',l:30,r:480,s:4000},{n:'Zocdoc and insurance directories',l:15,r:400,s:1200},{n:'Print and radio',l:5,r:450,s:3000}];
-var rows,mine=false;
-function load(){try{var x=JSON.parse(localStorage.getItem(KEY));if(x&&x.rows){rows=x.rows;mine=true;return}}catch(e){}rows=JSON.parse(JSON.stringify(SAMPLE));mine=false}
+var KEY='lair-njcvi-own-v2',$=function(i){return document.getElementById(i)};
+try{localStorage.removeItem('lair-njcvi-own-v1')}catch(e){}
+var BLANK=[{n:'Doctor referrals'},{n:'Google search'},{n:'AI (ChatGPT, Gemini, Claude)',ai:1},{n:'Google Ads'},{n:'Zocdoc and insurance directories'},{n:'Print and radio'}];
+function fresh(){return BLANK.map(function(r){return {n:r.n,l:'',r:'',s:'',ai:r.ai}})}
+var rows;
+function load(){try{var x=JSON.parse(localStorage.getItem(KEY));if(x&&x.rows){rows=x.rows;return}}catch(e){}rows=fresh()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({rows:rows}))}catch(e){}}
 var f=function(x){return (x<0?'−$':'$')+Math.round(Math.abs(x)).toLocaleString('en-US')};
 var k=function(x){x=Math.abs(x);return x>=1000?'$'+(x/1000).toFixed(1)+'k':'$'+Math.round(x)};
 var d2=function(x){return '$'+(x>=10?x.toFixed(1):x.toFixed(2))};
+var D='—';
 function draw(){
  var tb=$('on-rows');tb.innerHTML='';
  rows.forEach(function(r,i){var tr=document.createElement('tr');if(r.ai)tr.className='ai';
   tr.innerHTML='<td><input data-i="'+i+'" data-k="n" value="'+String(r.n).replace(/"/g,'&quot;')+'" aria-label="Source name"'+(r.ai?' readonly':'')+'></td>'+
-   ['l','r','s'].map(function(c){return '<td data-l="'+({l:'Leads',r:'Per lead',s:'Spend'})[c]+'"><input data-i="'+i+'" data-k="'+c+'" inputmode="decimal" value="'+(r[c]===''?'':r[c])+'" aria-label="'+r.n+' '+({l:'leads a month',r:'revenue per lead',s:'spend a month'})[c]+'"></td>'}).join('');
+   ['l','r','s'].map(function(c){return '<td data-l="'+({l:'Leads',r:'Per lead',s:'Spend'})[c]+'"><input data-i="'+i+'" data-k="'+c+'" inputmode="decimal" placeholder="'+({l:'0',r:'$',s:'$'})[c]+'" value="'+(r[c]===''||r[c]==null?'':r[c])+'" aria-label="'+r.n+' '+({l:'leads a month',r:'revenue per lead',s:'spend a month'})[c]+'"></td>'}).join('');
   tb.appendChild(tr)});
- tb.querySelectorAll('input').forEach(function(inp){inp.addEventListener('input',function(){var r=rows[+inp.dataset.i],c=inp.dataset.k;r[c]=c==='n'?inp.value:(inp.value===''?'':+inp.value.replace(/[^0-9.]/g,''));mine=true;save();calc()})});
+ tb.querySelectorAll('input').forEach(function(inp){inp.addEventListener('input',function(){var r=rows[+inp.dataset.i],c=inp.dataset.k;r[c]=c==='n'?inp.value:(inp.value.trim()===''?'':+inp.value.replace(/[^0-9.]/g,''));save();calc()})});
  calc();
 }
-function bars(el,list,fmt){el.innerHTML='';var mx=Math.max.apply(null,list.map(function(x){return x.v}).concat([1e-9]));
+function bars(el,list,fmt,empty){el.innerHTML='';if(!list.length){el.innerHTML='<p style="margin:auto;color:#8C94A3;font-size:14px;text-align:center">'+empty+'</p>';return}
+ var mx=Math.max.apply(null,list.map(function(x){return x.v}).concat([1e-9]));
  list.forEach(function(x){var d=document.createElement('div');d.innerHTML='<b'+(x.c?' style="color:'+x.c+'"':'')+'>'+fmt(x.v)+'</b><i style="height:'+Math.max(4,x.v/mx*100)+'%;background:'+(x.bg||'#C9D3EE')+'"></i><span>'+x.n+'</span>';el.appendChild(d)})}
 function short(n){var m={'Doctor referrals':'Referrals','Google search':'Search','Google Ads':'Ads','Print and radio':'Print','Zocdoc and insurance directories':'Zocdoc'};n=m[n]||n.replace(/\s*\(.*\)/,'');return n.length>11?n.slice(0,10)+'…':n}
 function calc(){
- root.classList.toggle('is-sample',!mine);var b=$('on-badge');b.textContent=mine?'Your numbers':'Sample numbers, not yours yet';b.classList.toggle('mine',mine);
- var R=rows.map(function(r){return {n:r.n,l:+r.l||0,r:+r.r||0,s:+r.s||0,ai:r.ai}});
- var ai=R.filter(function(r){return r.ai})[0]||{l:0,r:0,s:0};
- var tl=R.reduce(function(t,r){return t+r.l},0),trev=R.reduce(function(t,r){return t+r.l*r.r},0),avg=tl?trev/tl:0;
- var sorted=R.slice().sort(function(a,b){return b.r-a.r}),rank=sorted.indexOf(sorted.filter(function(r){return r.ai})[0])+1;
- $('on-big').textContent=f(ai.r);$('on-bigp').innerHTML='Revenue from each AI lead. Your average lead brings&nbsp;'+f(avg)+'.';
- bars($('on-bars'),sorted.map(function(r){return {n:short(r.n),v:r.r,bg:r.ai?'#1F4FE0':'#C9D3EE'}}),k);
- var ords=['','#1','#2','#3','#4','#5','#6','#7','#8'];
- $('on-h').textContent='AI is your '+(ords[rank]||'#'+rank)+' source.';$('on-h2').textContent=f(ai.s);
- $('on-rank').textContent=(ords[rank]||'#'+rank)+' of '+R.length;$('on-mo').textContent=f(ai.l*ai.r);$('on-yr').textContent=f(ai.l*ai.r*12);$('on-bud').textContent=f(ai.s);
- $('on-msg').innerHTML=ai.r>=avg&&ai.r>0?'Each AI lead brings in '+(avg?Math.round((ai.r/avg-1)*100)+'% more than your average lead':'more than average')+', and AI gets '+f(ai.s)+' a month. Put money behind the channel that already&nbsp;works.':'Type in your AI leads and what they bring in. Most practices find AI leads are worth more than&nbsp;average.';
+ var R=rows.map(function(r){return {n:r.n,l:+r.l||0,r:+r.r||0,s:+r.s||0,sk:r.s!==''&&r.s!=null,ai:r.ai}});
+ var ai=R.filter(function(r){return r.ai})[0]||{l:0,r:0,s:0,sk:false};
+ var any=rows.some(function(r){return r.l!==''||r.r!==''||r.s!==''});
+ var b=$('on-badge');b.textContent=any?'Your numbers':'Waiting for your numbers';b.classList.toggle('mine',any);
+ var withR=R.filter(function(r){return r.r>0});
+ var tl=withR.reduce(function(t,r){return t+r.l},0),trev=withR.reduce(function(t,r){return t+r.l*r.r},0),avg=tl?trev/tl:0;
+ var sorted=withR.slice().sort(function(a,b){return b.r-a.r}),rank=ai.r>0?sorted.indexOf(sorted.filter(function(r){return r.ai})[0])+1:0;
+ var known=ai.r>0&&withR.length>1;
+ $('on-big').textContent=ai.r>0?f(ai.r):D;
+ $('on-bigp').innerHTML=ai.r>0?('Revenue from each AI lead.'+(avg&&withR.length>1?' Your average lead brings&nbsp;'+f(avg)+'.':'')):'Revenue from each AI lead, once you fill in the&nbsp;table.';
+ bars($('on-bars'),sorted.map(function(r){return {n:short(r.n),v:r.r,bg:r.ai?'#1F4FE0':'#C9D3EE'}}),k,'Your chart fills in as you&nbsp;type.');
+ if(known){$('on-h').textContent='AI ranks #'+rank+' of '+withR.length+' by revenue per lead.';$('on-h2').textContent=ai.sk?'It gets '+f(ai.s)+' a month.':'What does it get?'}
+ else{$('on-h').textContent='Where does AI rank among your sources?';$('on-h2').innerHTML='Let&rsquo;s use your&nbsp;numbers.'}
+ $('on-rank').textContent=known?'#'+rank+' of '+withR.length:D;
+ $('on-mo').textContent=ai.l&&ai.r?f(ai.l*ai.r):D;$('on-yr').textContent=ai.l&&ai.r?f(ai.l*ai.r*12):D;$('on-bud').textContent=ai.sk?f(ai.s):D;
+ var m;
+ if(!known)m='Fill in leads and revenue per lead for each source, AI included. Nothing is ranked until&nbsp;then.';
+ else if(ai.r>avg)m='Each AI lead brings in '+Math.round((ai.r/avg-1)*100)+'% more than your average lead'+(ai.sk?', and AI gets '+f(ai.s)+' a month':'')+'.';
+ else m='Each AI lead brings in '+(ai.r<avg?Math.round((1-ai.r/avg)*100)+'% less than':'the same as')+' your average lead today. That is your baseline to beat.';
+ $('on-msg').innerHTML=m;
  pay(R,ai);
 }
 function pay(R,ai){
- var plan=$('pf-plan'),fee=plan.value==='custom'?(+$('pf-fee').value||0):+plan.value;$('pf-fee').style.display=plan.value==='custom'?'block':'none';
- var paid=R.filter(function(r){return r.s>0&&!r.ai}).map(function(r){return {n:r.n,s:r.s,p:r.l*r.r/r.s}});
- var ch=$('pf-ch'),cur=ch.value,lag=paid.slice().sort(function(a,b){return a.p-b.p})[0];
- var html=paid.map(function(r){return '<option value="'+r.n.replace(/"/g,'&quot;')+'">'+r.n+'</option>'}).join('');
- if(ch.dataset.h!==html){ch.innerHTML=html;ch.dataset.h=html;ch.value=(cur&&paid.some(function(r){return r.n===cur}))?cur:(lag?lag.n:'')}
- var pick=paid.filter(function(r){return r.n===ch.value})[0]||lag;
+ var fee=+$('pf-plan').value||0;
+ var paid=R.filter(function(r){return r.s>0&&r.r>0&&r.l>0&&!r.ai}).map(function(r){return {n:r.n,s:r.s,p:r.l*r.r/r.s}});
+ var ch=$('pf-ch'),cur=ch.value,lag=paid.length>1?paid.slice().sort(function(a,b){return a.p-b.p})[0]:null;
+ var html=paid.length?paid.map(function(r){return '<option value="'+r.n.replace(/"/g,'&quot;')+'">'+r.n+'</option>'}).join(''):'<option value="">Add a paid channel above</option>';
+ if(ch.dataset.h!==html){ch.innerHTML=html;ch.dataset.h=html}
+ var keep=ch.dataset.u==='1'&&cur&&paid.some(function(r){return r.n===cur});ch.value=keep?cur:(lag?lag.n:(paid[0]?paid[0].n:''));
+ var pick=paid.filter(function(r){return r.n===ch.value})[0]||null;
  var leads=+$('pf-leads').value||0,newrev=leads*ai.r,cut=+$('pf-cut').value/100;$('pf-cutv').textContent=Math.round(cut*100)+'%';
- var aiP=fee?(ai.l*ai.r+newrev)/fee:0;
- var list=paid.map(function(r){return {n:short(r.n),v:r.p,bg:lag&&r.n===lag.n?'#FF5A3C':'#C9D3EE'}});list.push({n:'AI, with us*',v:aiP,bg:'#1F4FE0',c:'#1F4FE0'});
- list.sort(function(a,b){return b.v-a.v});bars($('pf-bars'),list,d2);
- if(lag){$('pf-big').textContent=d2(lag.p);$('pf-bigp').innerHTML='Revenue for every $1 on '+lag.n.toLowerCase()+'. The lowest of any channel you pay&nbsp;for.';$('pf-lagn').textContent=lag.n.toLowerCase()}
- else{$('pf-big').textContent='—';$('pf-bigp').textContent='Add a monthly spend to see revenue per dollar.';$('pf-lagn').textContent='the one with the lowest return'}
+ var list=paid.map(function(r){return {n:short(r.n),v:r.p,bg:lag&&r.n===lag.n?'#FF5A3C':'#C9D3EE'}});
+ if(ai.r>0&&fee)list.push({n:'AI, with us*',v:(ai.l*ai.r+newrev)/fee,bg:'#1F4FE0',c:'#1F4FE0'});
+ list.sort(function(a,b){return b.v-a.v});bars($('pf-bars'),list,d2,'Revenue per $1 appears once a paid channel has leads, revenue per lead and&nbsp;spend.');
+ if(lag){$('pf-big').textContent=d2(lag.p);$('pf-bigp').innerHTML='Revenue for every $1 on '+lag.n.toLowerCase()+'. The lowest of the channels you pay&nbsp;for.';
+   $('pf-sub').innerHTML='Your numbers say it&rsquo;s <b style="color:var(--ink)">'+lag.n.toLowerCase()+'</b>. Move part of it to the channel that&nbsp;works.'}
+ else{$('pf-big').textContent=D;$('pf-bigp').innerHTML='Revenue for every $1 on your weakest paid channel, once two or more are filled&nbsp;in.';
+   $('pf-sub').innerHTML='Fill in your numbers above, and this shows which paid channel returns the least per&nbsp;dollar.'}
  var s=pick?pick.s:0,saved=s*cut,lost=pick?saved*pick.p:0,dsp=fee-saved,net=newrev-lost-dsp;
- $('pf-chl').innerHTML=(pick?pick.n:'Channel')+'<br><small style="color:var(--soft)">You keep '+Math.round((1-cut)*100)+'% of it</small>';$('pf-chv').innerHTML=f(s)+' &rarr; '+f(s-saved);
+ $('pf-chl').innerHTML=(pick?pick.n:'Channel to trim')+'<br><small style="color:var(--soft)">You keep '+Math.round((1-cut)*100)+'% of it</small>';$('pf-chv').innerHTML=pick?f(s)+' &rarr; '+f(s-saved):D;
  $('pf-feev').textContent='+'+f(fee);$('pf-spend').textContent=dsp<=0?f(-dsp)+' less':f(dsp)+' more';
- $('pf-newl').textContent=leads+' leads × '+f(ai.r)+' per AI lead';$('pf-new').textContent='+'+f(newrev);$('pf-lost').textContent='−'+f(lost).replace('−','');
  $('pf-dsp').textContent=dsp<=0?'+'+f(-dsp):'−'+f(dsp);
- var o=$('pf-net');o.textContent=(net<0?'−':'+')+f(Math.abs(net));o.style.color=net<0?'#C2361A':'';
- $('pf-msg').innerHTML=net>=0?'That&rsquo;s '+f(net*12)+' a year ahead, from your own&nbsp;numbers.':'Not ahead yet at these numbers. See the break-even&nbsp;below.';
- var be=ai.r?Math.ceil((dsp+lost)/ai.r):0;$('pf-be').innerHTML='Break-even: about '+Math.max(0,be)+' new AI leads a month at '+f(ai.r)+' each. The model uses your own numbers and a standard 2.3% lead&nbsp;rate.';
+ $('pf-lost').textContent=pick?'−'+f(lost):D;
+ var o=$('pf-net');
+ if(ai.r>0){$('pf-newl').textContent=leads+' leads × '+f(ai.r)+' per AI lead';$('pf-new').textContent='+'+f(newrev);
+  o.textContent=(net<0?'−':'+')+f(Math.abs(net));o.style.color=net<0?'#C2361A':'';
+  $('pf-msg').innerHTML=net>=0?'That&rsquo;s '+f(net*12)+' a year ahead, from your own&nbsp;numbers.':'Not ahead yet at these numbers. See the break-even&nbsp;below.';
+  var be=Math.ceil((dsp+lost)/ai.r);$('pf-be').innerHTML='Break-even: about '+Math.max(0,be)+' new AI leads a month at '+f(ai.r)+' each.';}
+ else{$('pf-newl').textContent=leads+' leads × revenue per AI lead (above)';$('pf-new').textContent=D;o.textContent=D;o.style.color='';
+  $('pf-msg').innerHTML='Add revenue per AI lead in the table above to see what comes&nbsp;back.';$('pf-be').innerHTML='Break-even appears once revenue per AI lead is filled&nbsp;in.';}
 }
-['pf-plan','pf-fee','pf-leads','pf-ch','pf-cut'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
-$('on-clear').addEventListener('click',function(){rows=SAMPLE.map(function(r){return {n:r.n,l:'',r:'',s:'',ai:r.ai}});mine=true;save();draw()});
-$('on-reset').addEventListener('click',function(){try{localStorage.removeItem(KEY)}catch(e){}load();draw()});
+$('pf-ch').addEventListener('change',function(){this.dataset.u='1'});
+['pf-plan','pf-leads','pf-ch','pf-cut'].forEach(function(id){$(id).addEventListener('input',calc);$(id).addEventListener('change',calc)});
+$('on-clear').addEventListener('click',function(){rows=fresh();try{localStorage.removeItem(KEY)}catch(e){}draw()});
 load();draw();
 })();
 </script>
