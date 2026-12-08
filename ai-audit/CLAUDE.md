@@ -68,7 +68,8 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   to someone else."), then one quiet card of dots (`stSumDots()`, `.stsumd`: one dot per AI answer, a row for "You" and a row
   for the leader, plus one line with the searches a month), then "Why, and what we do about it" as a light list (`.stwhy3`: the
   top 3 findings, always one strength, each a colored dot, the number in bold and an arrow to its section, plus a Day 90 row
-  linking to the plan). Keep it calm: no big number tiles here. When they're already named at least as often as every
+  linking to the plan). After a jump from one of these rows, a navy "Back to summary" pill (`.stback`) floats at the bottom;
+  it takes them back to the summary and leaves once they return there. Keep it calm: no big number tiles here. When they're already named at least as often as every
   rival, leading can read as "it's working", so the headline turns to the gap ("No rival gets named more than you. Yet AI
   leaves you out of X of Y answers…"), their empty dots get a coral ring and the card ends with "The opening is the N
   answers that leave you out". No KPI tiles
@@ -153,12 +154,8 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 - Assurances follow the business type (`trustMed()`). Never promise one business per area or an open spot: the wording is soft
   ("Limited spots": "We take on a small number of businesses like yours in each area") so more than one practice in a town can be
   taken on later. The root `index.html` still mentions area exclusivity; it is off-limits for edits, so change it only on request.
-- Concept drawings (`stIll()`, `STIL`, `STIL_FOR` by section id): a small moving line drawing beside each section headline (chat
-  answer, map pins, search box, climbing line, name tags linking, checklist, widening gap, boxes into one, people walking in, bars
-  with a star, a road with flags, a magnifier). `stSec()` wraps the kicker and headline with it in `.sthd` (headline left, drawing
-  right, 84px on phones); `stMotion()` reveals the kicker, headline and drawing on their own. Base styles are the finished picture.
-- Explainer scenes (`stScene()`, `SCN`, `SCN_FOR`, words from `SCX`): a quiet, plain-language picture under the headline of the
-  sections where one explains the idea: AI checks the web and names one business (answer), Google's top 3 map spots (map), a
+- Explainer scenes (`stScene()`, `SCN`, `SCN_FOR`, words from `SCX`): a quiet, plain-language picture beside the headline of the
+  sections where one explains the idea (`stSec()` puts them in `.sthx`: headline left, scene right; stacked under 900px): AI checks the web and names one business (answer), Google's top 3 map spots (map), a
   searched service the homepage never mentions (demand), two names AI keeps apart until "formerly" links them (rebrand), the places
   AI checks, ticked from the business's own results (checks), searchers to AI to two lanes (worth), the road to day 90 (plan).
   They are not the main attraction: no card, max 600px wide, muted caption; steps `k1`..`k5` fade in once in about a second and
