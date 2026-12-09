@@ -1914,17 +1914,22 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .stbp .bt{display:flex;justify-content:center;gap:6px;margin:0 0 6px;background:#EEF1F6;border-radius:99px;padding:4px}.stbp .bt button{font:700 13.5px var(--fb);border:0;border-radius:99px;padding:9px 18px;background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}.stbp .bt button.on{background:#0B1A2E;color:#fff}
 .stbp .bt button[data-bm="after"].on{background:#0E8A5F}
 .stbp .bg{display:none}
+.stbp .brc path{fill:none;stroke:var(--rc);stroke-width:6;stroke-linecap:round;opacity:.85}.stbp .brc circle{fill:var(--rc);stroke:#fff;stroke-width:3}.stbp .brc text{fill:#fff;font:700 13px var(--fb)}
+.stbp .brl{list-style:none;margin:2px 0 14px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;max-width:760px}
+.stbp .brl li{display:inline-flex;align-items:center;gap:8px;font:600 13.5px var(--fb);color:var(--ink)}
+.stbp .brl b,.stbp .bg .bgh b{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:var(--rc);color:#fff;font-size:12px}
 .stbp .bd{width:100%;max-width:640px;margin-top:6px;background:#F6F8FF;border-radius:20px;padding:20px 22px;animation:stInB .4s ease}
 .stbp .bdh{display:flex;gap:14px;align-items:center}.stbp .bdi{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#fff;color:#8C94A3;box-shadow:0 1px 0 var(--rule)}.stbp .bdi .stico{width:30px;height:30px}
 .stbp .bdi.s-p{color:#0E8A5F}.stbp .bdi.s-w{color:#D99A1E}.stbp .bdi.s-f{color:#D7261B}.stbp[data-mode="pre"] .bdi{color:#1F4FE0}
 .stbp .bd b{display:block;font:500 25px/1.2 var(--fs);margin:6px 0 0}.stbp .bd .t{margin:12px 0 0;color:var(--body);font-size:15px}
 .stbp .bd .f{margin:12px 0 0;font-weight:600;font-size:15px}.stbp .bd .f em{display:block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1F4FE0;margin-bottom:3px}
 .stbp[data-mode="pre"] .bd .pill{visibility:hidden}
-@media (max-width:760px){.stbp{padding:16px 12px 20px}.stbp .bn .bl,.stbp .bn .bs{display:none}.stbp svg{max-width:420px}
+@media (max-width:760px){.stbp{padding:16px 12px 20px}.stbp .brl{display:none}.stbp .bn .bl,.stbp .bn .bs{display:none}.stbp svg{max-width:420px}
  .stbp .bg{display:grid;grid-template-columns:1fr 1fr;gap:6px;list-style:none;margin:6px 0 10px;padding:0;width:100%}
  .stbp .bg li{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;padding:8px 9px;border-radius:12px;background:#F4F6FA;cursor:pointer;color:#8C94A3;min-width:0}
  .stbp .bg li span{color:var(--ink);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stbp .bg li em{font-style:normal;font-size:10.5px}.stbp .bg .stico{width:18px;height:18px;flex:none}
- .stbp .bg li.s-p{color:#0E8A5F}.stbp .bg li.s-w{color:#B7801A}.stbp .bg li.s-f{color:#D7261B}.stbp .bg li{transition:color .6s ease var(--d2,0s)}.stbp[data-mode="pre"] .bg li{color:#1F4FE0}.stbp[data-mode="pre"] .bg li em{opacity:0}.stbp .bg li.on{box-shadow:inset 0 0 0 2px currentColor;background:#fff}}
+ .stbp .bg li.s-p{color:#0E8A5F}.stbp .bg li.s-w{color:#B7801A}.stbp .bg li.s-f{color:#D7261B}.stbp .bg li{transition:color .6s ease var(--d2,0s)}
+.stbp .bg .bgh{grid-column:1/-1;background:none;cursor:default;color:var(--ink);padding:10px 2px 0;font-size:13px;font-weight:700}.stbp .bg .bgh:first-child{padding-top:2px}.stbp[data-mode="pre"] .bg li{color:#1F4FE0}.stbp[data-mode="pre"] .bg li em{opacity:0}.stbp .bg li.on{box-shadow:inset 0 0 0 2px currentColor;background:#fff}}
 /* why now: four small diagrams */
 .stnow2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;--bub:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 16'%3E%3Cpath d='M3 1h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H8l-4 3.2V12H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z'/%3E%3C/svg%3E")}
 .stnow2 .np{background:#fff;border-radius:22px;padding:22px 24px;box-shadow:0 1px 0 var(--rule);display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}:is(.in .stnow2,.stnow2.in) .np,.stnow2.in .np{opacity:1;transform:none}
@@ -3864,18 +3869,29 @@ function lrBook(){const sec=document.getElementById('st-how'),bk=sec&&sec.queryS
   const p=(scrollY-y0())/step;if(p<-.3||p>n-1+.3)return;const k=cur+(e.key==='ArrowDown'?1:-1);if(k<0||k>n-1)return;e.preventDefault();
   scrollTo({top:Math.round(y0()+(k+.1)*step),behavior:RMq.matches?'auto':'smooth'})};addEventListener('keydown',stWire.lk)}
 /* the Blueprint: all 11 spokes, today and after, with each spoke's fix (tap a spoke) */
-function stBlue(A){const n=CK.length;if(n<6)return '';const W=880,H=640,C=[440,320],R=205;
- const nodes=CK.map((c,i)=>{const a=-Math.PI/2+i/n*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),x=C[0]+ca*R,y=C[1]+sa*R,s=stName(c.st),nm=X(SHORTC[c.c]||c.c);
-  const lx=C[0]+ca*(R+50),ly=C[1]+sa*(R+50)+(sa>.5?14:sa<-.5?-14:0),an=ca>.3?'start':ca<-.3?'end':'middle';
-  return '<g class="bn s-'+s+'" data-k="'+i+'" role="button" tabindex="0" aria-label="'+nm+'" style="--dl:'+(.2+i*.1).toFixed(2)+'s"><line x1="'+C[0]+'" y1="'+C[1]+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'"/>'+
+/* which chapter 2 rule each spoke works on (rule numbers as in the book); a spoke not listed sits last, with no arc */
+const SPOKE_RULE={'AI monitoring':2,'Reputation management':3,PR:3,'Independent articles':3,'Independent guides':3,Video:3,'Directory listings':4,'Google profile':4,'Web management':5,SEO:5,'Photo codifying':5},RULEC={2:'#0B1A2E',3:'#1F4FE0',4:'#0F8C8C',5:'#7A4FD8'};
+function stBlue(A){const n=CK.length;if(n<6)return '';const W=880,H=660,C=[440,330],R=200;
+ /* display order: grouped by rule, then anything else; data-k keeps each check's own index */
+ const ORD=CK.map((c,i)=>i).sort((p,q)=>(SPOKE_RULE[CK[p].c]||9)-(SPOKE_RULE[CK[q].c]||9)||p-q),POS={};ORD.forEach((k,j)=>POS[k]=j);
+ const ag=j=>-Math.PI/2+j/n*Math.PI*2,step=Math.PI*2/n,GR=[...new Set(ORD.map(k=>SPOKE_RULE[CK[k].c]).filter(Boolean))];
+ const arcs=GR.map(r=>{const js=ORD.map((k,j)=>SPOKE_RULE[CK[k].c]===r?j:-1).filter(j=>j>=0),a0=ag(js[0])-step*.4,a1=ag(js[js.length-1])+step*.4,ra=R+44,P=a=>(C[0]+Math.cos(a)*ra).toFixed(1)+' '+(C[1]+Math.sin(a)*ra).toFixed(1);
+  /* the badge sits between two spokes (never on one), at the group's middle gap */
+  const mj=js.length%2?js[(js.length-1)/2]+.5:js[js.length/2]-.5,am=ag(Math.min(mj,js[js.length-1]+.4)),bx=C[0]+Math.cos(am)*ra,by=C[1]+Math.sin(am)*ra;
+  return '<g class="brc" style="--rc:'+RULEC[r]+'"><path d="M'+P(a0)+'A'+ra+' '+ra+' 0 '+(a1-a0>Math.PI?1:0)+' 1 '+P(a1)+'"/><circle cx="'+bx.toFixed(1)+'" cy="'+by.toFixed(1)+'" r="14"/><text x="'+bx.toFixed(1)+'" y="'+(by+5).toFixed(1)+'" text-anchor="middle">'+r+'</text></g>'}).join('');
+ const nodes=CK.map((c,i)=>{const a=ag(POS[i]),ca=Math.cos(a),sa=Math.sin(a),x=C[0]+ca*R,y=C[1]+sa*R,s=stName(c.st),nm=X(SHORTC[c.c]||c.c);
+  const lx=C[0]+ca*(R+74),ly=C[1]+sa*(R+70)+(sa>.5?14:sa<-.5?-14:0),an=ca>.3?'start':ca<-.3?'end':'middle';
+  return '<g class="bn s-'+s+'" data-k="'+i+'" role="button" tabindex="0" aria-label="'+nm+'" style="--dl:'+(.2+POS[i]*.1).toFixed(2)+'s"><line x1="'+C[0]+'" y1="'+C[1]+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'"/>'+
    '<circle class="hal" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="44"/><circle class="nd" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="31"/>'+
    '<g class="ic" transform="translate('+(x-15).toFixed(1)+','+(y-15).toFixed(1)+') scale(.625)" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+(ICO[c.c]||ICO.SEO).replace(/fill="currentColor"/g,'class="icf"')+'</g>'+
    '<text class="bl" x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+an+'">'+nm+'</text><text class="bs" data-st x="'+lx.toFixed(1)+'" y="'+(ly+18).toFixed(1)+'" text-anchor="'+an+'">'+ST[s][0]+'</text></g>'}).join('');
  const det=CK.map((c,i)=>{const s=stName(c.st);return '<div class="bd" data-k="'+i+'"'+(i?' hidden':'')+'><div class="bdh"><span class="bdi s-'+s+'">'+stIco(c.c,'currentColor')+'</span><div><span class="pill '+ST[s][1]+'">Today: '+ST[s][0]+'</span><b>'+X(SHORTC[c.c]||c.c)+'</b></div></div><p class="t">'+X(c.i||'')+'</p>'+(FIXL[c.c]?'<p class="f"><em>What we do</em>'+X(FIXL[c.c].replace('{n}',A.noun))+'</p>':'')+'</div>'}).join('');
  return '<div class="stbp" data-mode="pre"><div class="bt" role="group" aria-label="Show"><button type="button" data-bm="pre" class="on">The Blueprint</button><button type="button" data-bm="now">Your status today</button></div>'+
-  '<div class="bw"><svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><circle class="orb" cx="'+C[0]+'" cy="'+C[1]+'" r="'+(R+36)+'"/><circle class="rim" cx="'+C[0]+'" cy="'+C[1]+'" r="'+R+'"/>'+nodes+
-  '<circle class="core" cx="'+C[0]+'" cy="'+C[1]+'" r="96"/><text class="t1" x="'+C[0]+'" y="'+(C[1]-22)+'" text-anchor="middle">THE</text><text class="t2" x="'+C[0]+'" y="'+(C[1]+12)+'" text-anchor="middle">Blueprint</text><text class="t3" x="'+C[0]+'" y="'+(C[1]+40)+'" text-anchor="middle">'+n+' spokes · 1 team</text></svg></div>'+
-  '<ol class="bg">'+CK.map((c,i)=>'<li data-k="'+i+'" class="s-'+stName(c.st)+'">'+stIco(c.c,'currentColor')+'<span>'+X(SHORTC[c.c]||c.c)+'</span><em data-st>'+ST[stName(c.st)][0]+'</em></li>').join('')+'</ol>'+det+'</div>'}
+  '<div class="bw"><svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><circle class="orb" cx="'+C[0]+'" cy="'+C[1]+'" r="'+(R+36)+'"/><circle class="rim" cx="'+C[0]+'" cy="'+C[1]+'" r="'+R+'"/>'+arcs+nodes+
+  '<circle class="core" cx="'+C[0]+'" cy="'+C[1]+'" r="96"/><text class="t1" x="'+C[0]+'" y="'+(C[1]-22)+'" text-anchor="middle">THE</text><text class="t2" x="'+C[0]+'" y="'+(C[1]+12)+'" text-anchor="middle">Blueprint</text><text class="t3" x="'+C[0]+'" y="'+(C[1]+40)+'" text-anchor="middle">'+n+' spokes · 1 team'+(GR.length?' · 6 rules':'')+'</text></svg></div>'+
+  (GR.length?'<ul class="brl">'+GR.map(r=>'<li style="--rc:'+RULEC[r]+'"><b>'+r+'</b>'+RULEW[r-1]+'</li>').join('')+'</ul>':'')+
+  '<ol class="bg">'+ORD.map((i,j)=>{const c=CK[i],r=SPOKE_RULE[c.c],pr=j?SPOKE_RULE[CK[ORD[j-1]].c]:null;
+   return (r&&r!==pr?'<li class="bgh" style="--rc:'+RULEC[r]+'"><b>'+r+'</b>'+RULEW[r-1]+'</li>':'')+'<li data-k="'+i+'" class="s-'+stName(c.st)+'">'+stIco(c.c,'currentColor')+'<span>'+X(SHORTC[c.c]||c.c)+'</span><em data-st>'+ST[stName(c.st)][0]+'</em></li>'}).join('')+'</ol>'+det+'</div>'}
 /* AMP-style picture on top of each check card: you against the closest rival, or the check's icon with its status */
 /* gap card pictures, AMP style: each picture fits the shape of its data, never a bar of blobs.
    "N of M" → M tiles (directories: listed, wrong, missing, not checked); % → tiles; yes/no → a search result list;
