@@ -1806,6 +1806,8 @@ body.storymode #stage{position:relative;inset:auto;overflow:visible;min-height:1
 .stcha .fl{animation:stFlag 3s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
 @keyframes stFlag{0%,100%{transform:skewY(0)}50%{transform:skewY(-6deg)}}
 /* section kickers and headlines */
+.strule{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:4px 12px 4px 4px;border-radius:999px;background:#EEF2FF;color:#1F4FE0;font:600 13px/1.3 var(--fb)}
+.strule b{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#1F4FE0;color:#fff;font-size:12px}
 .sts .stk::before{content:"";display:inline-block;width:0;height:2px;border-radius:2px;background:currentColor;vertical-align:middle;margin-right:0;transition:width .7s ease .25s,margin .7s ease .25s}
 .stk.in::before,.sts.in>.stk::before{width:24px;margin-right:10px}
 .sts .sth em{opacity:0;transition:opacity 1s ease .5s}.sth.in em{opacity:1}
@@ -3424,7 +3426,13 @@ const SCN_ALT={answer:'Someone asks AI for a recommendation, AI checks the web, 
 function stScene(id){const k=Object.keys(SCN_FOR).find(p=>id===p||id.startsWith(p+'-'));if(!k)return '';const n=SCN_FOR[k],h=n==='rebrand'||n==='checks'?224:216;
  return '<figure class="stscn sc-'+n+'"><svg viewBox="0 0 640 '+h+'" role="img" aria-label="'+X(SCN_ALT[n])+'">'+SCN[n]()+'</svg></figure>'}
 /* with a scene, the headline sits on the left and the scene on the right (stacked on narrow screens) */
-function stSec(id,kick,h,body,cls){const sc=stScene(id),hd='<div class="stk">'+kick+'</div><h2 class="sth">'+h+'</h2>';
+/* the chapter 2 rule each finding proves, in a few plain words (the scorecard's numbers, the frames' order) */
+const RULEW=['People ask, they don\'t search','AI gives one answer','AI recommends who it can trust','Trust comes from looking the same everywhere','AI can only recommend what it can read','The first name AI trusts keeps winning'],
+ RULE_FOR={'st-answer-1':1,'st-trust':2,'st-hold-1':2,'st-rebrand':3,'st-demand':4,'st-why-now':5};
+const stRule=id=>RULE_FOR[id]!=null?'<div class="strule"><b>'+(RULE_FOR[id]+1)+'</b>Rule '+(RULE_FOR[id]+1)+' · '+RULEW[RULE_FOR[id]]+'</div>':'';
+/* who AI names most, counted the same way as "named in n of m" (else null): {i, me} */
+function stLeader(){const named=AIT?AIT.n:null;if(!(AIM&&AIM.length>1&&AIM[0]===named))return null;let b=0;AIM.forEach((v,i)=>{if(v!=null&&v>(AIM[b]??-1))b=i});return AIM[b]>0?{i:b,me:b===0}:null}
+function stSec(id,kick,h,body,cls){const sc=stScene(id),hd=stRule(id)+'<div class="stk">'+kick+'</div><h2 class="sth">'+h+'</h2>';
  return '<section class="sts rv'+(cls?' '+cls:'')+'" id="'+id+'">'+(sc?'<div class="sthx"><div>'+hd+'</div>'+sc+'</div>':hd)+body+'</section>'}
 const stP=(d,c,t)=>'<path'+(c?' class="'+c+'"':'')+' pathLength="1" d="'+d+'" style="--d:'+t+'s"/>',stO=(x,y,r,t)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" style="--d:'+t+'s"/>';
 const CHA={1:stP('M30 26h112a16 16 0 0 1 16 16v38a16 16 0 0 1-16 16H72l-22 18V96H30a16 16 0 0 1-16-16V42a16 16 0 0 1 16-16z','',0)+stP('M34 50h92','',.5)+stP('M34 70h62','',.7)+stP('M122 94h72a14 14 0 0 1 14 14v26a14 14 0 0 1-14 14h-10v16l-18-16h-44a14 14 0 0 1-14-14v-26a14 14 0 0 1 14-14z','a',.8)+stP('M160 110l3.5 7.5 8 1-6 5.5 1.8 8-7.3-4-7.3 4 1.8-8-6-5.5 8-1z','a',1.4)+stP('M196 22v16M188 30h16','',1.6)+stP('M14 132v10M9 137h10','',1.8),
@@ -3811,8 +3819,8 @@ function stHow(A,T,INS,MK){const named=AIT?AIT.n:null,asked=AIT?AIT.m:null,np=CK
   else if(m)sr(3,/^P/.test(dl.st||'')?'good':'bad',m[1]+' of '+m[2],'directories list you'+(w?', '+w[1]+' with wrong details':''))}
  {const d=gi('demand');if(d)sr(4,'bad',d.big,'searched services your homepage never mentions')}
  /* only when it counts the same answers as rule 2, so the two rows never disagree */
- if(AIM&&AIM.length>1&&AIM[0]===named){let b=0;AIM.forEach((v,i)=>{if(v!=null&&v>(AIM[b]??-1))b=i});
-  if(AIM[b]>0)sr(5,b===0?'good':'bad',b===0?'You':X(stName2(WHO[b])),b===0?'are the name AI gives most nearby: '+AIM[0]+' answers':'is the name AI gives most nearby: '+AIM[b]+' answers to your '+(AIM[0]||0))}
+ {const ld=stLeader(),b=ld?ld.i:0;
+  if(ld)sr(5,b===0?'good':'bad',b===0?'You':X(stName2(WHO[b])),b===0?'are the name AI gives most nearby: '+AIM[0]+' answers':'is the name AI gives most nearby: '+AIM[b]+' answers to your '+(AIM[0]||0))}
  const sc=SR.length>=3?'<div class="lrf lrS"><div class="lrtx"><div class="lrhx"><span class="lrn"><b>✓</b>Your scorecard</span><h3>Six rules. <em>Here\'s how you\'re doing on '+(SR.length===LRT.length?'each':'the ones we measured')+'.</em></h3></div>'+
   '<ol class="lrsc">'+SR.map(r=>'<li><a class="lrscr t-'+r.tone+'" href="#'+go[r.i][0]+'" data-stgo="'+go[r.i][0]+'"><i>'+(r.i+1)+'</i><span class="lrscn">'+LRT[r.i][0]+'</span><span class="lrscv"><b>'+r.big+'</b> '+r.lab+'</span><em aria-hidden="true">→</em></a></li>').join('')+'</ol></div></div>':'';
  const np2=LRT.length+(sc?1:0);
@@ -4132,10 +4140,10 @@ function vStory(){STCH=[];shareProbe();const A=stData(),{E,town,svc,noun,nn,rows
  const more=(trafBad?'':trafS)+calS,moreL=[(!trafBad&&trafS)?'your Google visits':'',calS?'the busy months':''].filter(Boolean);
  const act2=(loc||ch2||packS||(!trafBad&&trafS))?stChap('st-market',2,'Your local market','So who is winning '+X(town)+' instead? Here\'s who Google and AI favor today.')+mapS+(mapS?'':packS)+ch2+
   (more?'<details class="stmore rv"><summary><b>See the numbers</b><span>'+moreL.join(' and ').replace(/^./,c=>c.toUpperCase())+', month by month</span></summary>'+more+'</details>':''):'';
- const act3=stChap('st-why',3,'Why AI is overlooking you','Why them and not you? AI checks the same few places before it names anyone.')+stRebrand()+ch3+holdS;
- const act4=stChap('st-hold',4,'The fix: one plan','The good news: every one of these is fixable, and one team can fix them all.')+
+ const act3=stChap('st-why',3,'Why AI is overlooking you','Why them and not you? Remember rule 3: AI recommends who it can trust, and it checks the same few places before it names anyone.')+stRebrand()+ch3+holdS;
+ const act4=stChap('st-hold',4,'The fix: one plan','The good news: every one of these is fixable. One plan covers all six rules, and one team does the work.')+
    stSec('st-blue','The Blueprint','Eleven spokes, one plan. <em>Switch to see where each one stands today.</em>',stBlue(A)+stSrc('Each color is that check\'s status in this audit. Tap a spoke for what we found and what we do. Every item waits for your approval.'))+ch4;
- const act5=stChap('st-now',5,'Why now','Why not wait? Because every month, the gap gets harder to close.')+stSec('st-why-now','The clock','Waiting isn\'t free. <em>Every month, the gap gets wider.</em>',stNow(A,INS,L));
+ const LD=stLeader();const act5=stChap('st-now',5,'Why now','Why not wait? Rule 6: the first name AI trusts keeps winning. '+(LD&&LD.me?'Right now that\'s you. Keeping that spot is easier than winning it back.':(LD?'Right now that\'s '+X(stName2(WHO[LD.i]))+'. ':'')+'Every month, the gap gets harder to close.'))+stSec('st-why-now','The clock','Waiting isn\'t free. <em>Every month, the gap gets wider.</em>',stNow(A,INS,L));
  const act6=stSec('st-cost','One team instead of nine','Nine vendors\' work. <em>One price.</em>',stCost(A,L));
  const rev=A.local&&price!=null&&A.lost>0?Math.round(A.lost*A.val):null;
  const act7=stChap('st-prize',6,'What it\'s worth','Does it pay for itself? Here\'s the simple math, with your numbers.')+
