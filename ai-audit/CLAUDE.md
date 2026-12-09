@@ -177,6 +177,11 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   (services the homepage never mentions), 6 who AI names most (`AIM`, only when `AIM[0]` equals rule 2's count, so the rows never disagree). Fewer than six rows: "on the ones we measured". A rule without data drops out (fewer than 3: no page);
   a row whose section is missing loses its link. After the book one line bridges into their answers ("Rule 2 says AI gives
   one answer. Here's whose name it gave when we asked.").
+  The rules carry through the rest of the story: sections that prove a rule open with a small pill, "Rule 3 · AI recommends who
+  it can trust" (`stRule()`, `RULE_FOR`, words in `RULEW`): How AI answers today (2), What people search for (5), Your name change
+  (4), What holds you back and Why AI trusts some businesses more (3), The clock (6). Chapter openers call back to them: What's
+  missing (rule 3), The fix (one plan covers all six rules), Why now (rule 6, with who AI names most from `stLeader()`, the same
+  count as the scorecard; if that's them, no "gap" line). Add a rule to a section only when the section really shows it.
   Live audit only: these teaching frames stay in this page. Never copy them into client proposal pages or the `/a/<id>/` preview;
   those go to the client and this is too much background for them.
 - Explainer scenes (`stScene()`, `SCN`, `SCN_FOR`, words from `SCX`): a quiet, plain-language picture beside the headline of the
