@@ -23,7 +23,7 @@ t=await p.$eval('#stage',e=>e.innerText);if(/Saved audit|didn't use a scan/.test
 if(!/audit=NEW/.test(p.url()))fail('url not the saved audit:',p.url());
 await p.screenshot({path:D+'saved-reused.png'});
 await p.evaluate(()=>{location.hash='worth'});await p.waitForTimeout(900);const tw=await p.$eval('#stage',e=>e.innerText);
-if(!/\$400/.test(tw)||!/what you told us/.test(tw))fail('saved answers not loaded:',JSON.stringify(tw.slice(-1500)));
+if(!/\$400/.test(tw)||!/From you/.test(tw))fail('saved answers not loaded:',tw.slice(0,300));
 await p.evaluate(()=>{location.hash='scan'});await p.waitForTimeout(900);if(/Building your AI/i.test(await p.$eval('#stage',e=>e.innerText)))fail('scan replayed a second time');
 await p.goto(U+'?id=ChIJplace1&fresh=1#scan');await p.waitForTimeout(1500);if(!/fresh=1/.test(seen))fail('fresh scan not requested:',seen);
 if(p.errs.length)fail('errors',p.errs);await p.close();

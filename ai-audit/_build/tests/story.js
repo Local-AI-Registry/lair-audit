@@ -5,7 +5,7 @@
 // Run from _build: tests/serve.sh node tests/story.js [<slug> ...]   (no slugs = every demo business)
 const {chromium,devices}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();
 const slugs=process.argv.slice(2).length?process.argv.slice(2):fs.readdirSync(__dirname+'/../../sets').map(f=>f.replace(/\.json$/,''));
-const U='http://localhost:9314/ai-audit/',D=__dirname+'/shots/';let bad=0;const fail=(...a)=>{bad++;console.log('FAIL',...a)};
+const U='http://localhost:9314/ai-audit-story/',D=__dirname+'/shots/';let bad=0;const fail=(...a)=>{bad++;console.log('FAIL',...a)};
 const ALL={role:'The owner',rival:'',agency:'Yes, they just started',grow:['Botox'],spend:400,visits:2.5,margin:40,newpm:20,cap:5,source:'Google',mspend:2000,goal:'Beat a competitor'};
 const FF={valid:true,code:'LAIRFF90',label:'$1,500 off for 3 months',name:'Friends and family',amount_off:150000,percent_off:null,duration:'repeating',duration_in_months:3,program:'ff',redeem_by:null};
 const BADTXT=/NaN|undefined|\bnull\b|\$0(?![\d,.])|(^|\s)[–-](\s|$)/m;
