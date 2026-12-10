@@ -17,7 +17,7 @@ await p.goto(U);await p.evaluate(()=>{localStorage.clear()});
 await p.route('**/audits/**',r=>r.fulfill({status:200,headers:CORS,contentType:'application/json',body:JSON.stringify({id:'NS1',status:'done',slug:'illume-med-spa',d:SET})}));
 await p.evaluate(()=>{localStorage.setItem('lair-team','test-key')});
 await p.goto(U+'?audit=NOTSCORED1#story');await p.waitForTimeout(1500);
-const st=await p.$eval('#st-hold-1',e=>e.innerText).catch(()=>'');
+const st=await p.$eval('#st-blue',e=>e.innerText).catch(()=>'');
 if(!/1 not scored/.test(st))fail('story totals have no "1 not scored":',st.slice(0,200));
 const fixes=await p.$$eval('#stage .sthc',e=>e.map(x=>x.innerText).join('|'));if(/Website|Web management/.test(fixes))fail('story lists the unscored check as a gap');
 const grey=await p.$$eval('#stage .stbp li.s-u span',e=>e.map(x=>x.textContent));if(!['Website','Web management','Website care'].includes(grey.join()))fail('unscored check not grey in the Blueprint:',grey);

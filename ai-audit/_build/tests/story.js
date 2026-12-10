@@ -25,7 +25,7 @@ for(const s of slugs){
   if(!r.has){fail(...tag,'no story on #story:',r.hash);await c.close();continue}
   const m=r.t.match(BADTXT);if(m)fail(...tag,'bad text:',JSON.stringify(r.t.slice(Math.max(0,m.index-70),m.index+40)));
   if(r.h1.trim().length<20||/–|—/.test(r.h1))fail(...tag,'weak or dashed headline:',r.h1);
-  for(const id of ['st-top','st-sum','st-answer','st-hold','st-prize','st-plan'])if(!r.ids.includes(id))fail(...tag,'missing section',id);
+  for(const id of ['st-top','st-sum','st-answer','st-asked','st-hold','st-blue','st-prize','st-cost','st-plan'])if(!r.ids.includes(id))fail(...tag,'missing section',id);
   if(r.side)fail(...tag,'page scrolls sideways');if(r.wide.length)fail(...tag,'wider than the screen:',r.wide);
   if(mode==='promo'&&!/\$3,500/.test(r.t))fail(...tag,'promo price not shown');
   if(mode==='all'&&sz==='laptop'){

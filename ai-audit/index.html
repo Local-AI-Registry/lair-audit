@@ -80,7 +80,7 @@ hair:['Hair transplant','PRP','Hair loss consult','Beard','Eyebrows'],vet:['Chec
 mind:['Therapy','Couples','Anxiety','Depression','Psychiatry','Telehealth'],clinic:['Primary care','Urgent care','Physicals','Telehealth','Lab work','Vaccines','Women\'s health','Weight loss']};
 const SVC_EXTRA=['Facials','Tattoo removal','IV therapy','Semaglutide','CoolSculpting','Dysport','Kybella','Sculptra','IPL','Skin care','Chemical peel','Dermal fillers','Morpheus8','Anti-aging','THC gummies','Recreational','Deals','Teeth whitening','Dental implants','Mole removal','Acne treatment','Breast augmentation'];
 const svcKey=x=>String(x).toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(Boolean).map(w=>w.length>3&&/s$/.test(w)&&!/ss$/.test(w)?w.slice(0,-1):w).join(' ');
-function svcList(){const L=LIVE&&!LIVE.done&&!D?LIVE:null,src=(L&&L.services)||(D&&D.services)||null;const out=src?src.map(x=>({n:x.n||String(x),src:x.src||['scan']})):[];const has=n=>{const k=' '+svcKey(n)+' ';return out.some(o=>{const j=' '+svcKey(o.n)+' ';return j===k||j.includes(k)||k.includes(j)})};
+function svcList(){const L=LIVE&&!LIVE.done&&!D?LIVE:null,src=(L&&L.services)||(D&&D.services)||null;const out=src?src.filter(x=>x&&(x.n||typeof x==='string')).map(x=>({n:x.n||String(x),src:Array.isArray(x.src)?x.src:x.src?[String(x.src)]:['scan']})):[];const has=n=>{const k=' '+svcKey(n)+' ';return out.some(o=>{const j=' '+svcKey(o.n)+' ';return j===k||j.includes(k)||k.includes(j)})};
 if(!src&&D){const txt=' '+svcKey((D.vp||[]).map(r=>r[0]).concat(NB.concat(CRN).map(r=>r.q||'')).join(' | '))+' ';
 (SVCO[qcat()]||[]).concat(SVC_EXTRA).forEach(n=>{const k=svcKey(n);if(k.length>2&&txt.includes(' '+k+' ')&&!has(n))out.push({n,src:['scan']})})}
 if(out.length<4)(SVCO[qcat()]||[]).forEach(n=>{if(out.length<8&&!has(n))out.push({n,src:[]})});return out.slice(0,10)}
@@ -263,14 +263,15 @@ function qNext(done){if(!askOn)return null;if(LV&&!LV.svc&&!LV.done&&!done&&Date
 function rivalOpts(){const L=LV||LIVE;const c=L&&L.comps?L.comps.map(x=>x.n):WHO.slice(1);return c.filter(Boolean).slice(0,4)}
 let qHold=false,qCur=null;const QDRAFT={};
 function qAnswer(id,val,card,label){if(qHold)return;ANS.skipped=(ANS.skipped||[]).filter(x=>x!==id);if(val===undefined){delete ANS[id];ANS.skipped.push(id)}else{ANS[id]=val;
-addFinding(id==='rival'?'Noted: '+(val||'someone not on the list'):id==='grow'?'Noted: '+val.join(', '):id==='spend'?'Noted: $'+fmt(val)+(qretail()?' an order':' a visit'):'Noted: '+(label||val))}
+try{addFinding(id==='rival'?'Noted: '+(val||'someone not on the list'):id==='grow'?'Noted: '+val.join(', '):id==='spend'?'Noted: $'+fmt(val)+(qretail()?' an order':' a visit'):'Noted: '+(label||val))}catch(er){console.error('question note',er)}}
 QDONE.add(id);QH.push(id);if(qForce===id)qForce=null;if(qCur===id)qCur=null;ansSave();applyAns();
 if(!card){qShown=null;drawQ(k>=PH.length);return}
 qHold=true;card.classList.add(val===undefined?'skipped':'sent');card.querySelectorAll('button,input').forEach(x=>{x.disabled=true});
 const f=card.querySelector('.qf');if(f)f.innerHTML='<span class="qdone" role="status">'+(val===undefined?'<i>↷</i> '+(label||'Skipped'):'<i>✓</i> Saved'+(label?': '+X(label):''))+'</span>';
 setTimeout(()=>{qHold=false;qShown=null;drawQ(k>=PH.length)},RM?250:650)}
 function qBack(){const id=QH.pop();if(!id||qHold)return;QDONE.delete(id);ANS.skipped=(ANS.skipped||[]).filter(x=>x!==id);qForce=id;qShown=null;drawQ(k>=PH.length)}
-function drawQ(done){if(qHold)return;const d=qNext(done),slot=mob||done?$$('qpanel'):$$('qmap'),other=slot===$$('qmap')?$$('qpanel'):$$('qmap');
+function drawQ(done){try{drawQ0(done)}catch(er){console.error('question',er);const d=qNext(done);if(d&&!QDONE.has(d.id)){QDONE.add(d.id);ANS.skipped=(ANS.skipped||[]).concat(d.id);qShown=null;qCur=null;qForce=null;setTimeout(()=>drawQ(done),0)}}}
+function drawQ0(done){if(qHold)return;const d=qNext(done),slot=mob||done?$$('qpanel'):$$('qmap'),other=slot===$$('qmap')?$$('qpanel'):$$('qmap');
 if(other&&other.firstChild)other.textContent='';const key=d?d.id+(mob||done?'p':'m')+QH.length:null;if(key&&key===qShown&&slot&&slot.querySelector('.qcard[data-q]'))return;
 const oc=document.querySelector('.qcard[data-q]:not(.sent):not(.skipped)');if(oc)['q-num','q-txt','q-other'].forEach(id=>{const e=oc.querySelector('#'+id);if(e&&e.value)QDRAFT[oc.dataset.q+id]=e.value});qShown=key;if(!slot)return;
 if(!d){slot.textContent='';return}
