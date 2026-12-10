@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navara Health: AI visibility audit and proposal | Local AI Registry</title>
+<meta name="claude:search" content="A password-gated proposal page for a North Dallas hormone, weight-loss and aesthetics clinic. It shows what AI assistants and Google show about the clinic, four findings, a patient-value calculator, a 90-day plan and a monthly price. Light, editorial layout with navy, blue and coral accents and simple line illustrations.">
+<meta name="description" content="For Jessica Boggs: what patients and AI see when they look for Navara Health, and the plan to fix it.">
+<meta name="robots" content="noindex,nofollow">
+<script>
+/* Password gate: lock only when JS runs, so the page is still complete with JS off. */
+(function(){try{if(sessionStorage.getItem('nv_ok')!=='1'){document.documentElement.className+=' locked';}}catch(e){document.documentElement.className+=' locked';}})();
+</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Brand: Local AI Registry. Colors written out (no CSS variables) so old Android browsers render them. */
+*{-webkit-box-sizing:border-box;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#fff;color:#46526A;font-family:"Hanken Grotesk",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.55}
+img,svg{max-width:100%}
+a{color:#1F4FE0}
+a:focus,button:focus,summary:focus,input:focus{outline:3px solid #FF5A3C;outline-offset:2px}
+h1,h2,h3{color:#0B1A2E;font-weight:500;margin:0 0 12px;line-height:1.12;letter-spacing:-.5px;text-wrap:balance}
+h1{font-size:38px}
+h2{font-size:30px}
+h3{font-size:20px;font-weight:600;letter-spacing:0}
+p{margin:0 0 14px;text-wrap:pretty}
+.serif{font-family:Cormorant,Georgia,"Times New Roman",serif;font-style:italic;font-weight:500;letter-spacing:0}
+.blue{color:#1F4FE0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.skip{position:absolute;left:-999px;top:0;background:#0B1A2E;color:#fff;padding:10px 14px;z-index:99}
+.skip:focus{left:8px}
+
+/* Gate */
+#gate{display:none}
+.locked #gate{display:-webkit-box;display:-webkit-flex;display:flex;position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;background:#F4F1EA;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;padding:20px}
+.locked body{overflow:hidden}
+#gate .box{background:#fff;border-radius:22px;padding:28px 24px;max-width:400px;width:100%;text-align:center;box-shadow:0 18px 50px rgba(11,26,46,.12)}
+#gate input{width:100%;font:inherit;font-size:18px;padding:12px 14px;border:1.5px solid #CBD2DC;border-radius:12px;margin:10px 0 12px;min-height:48px}
+#gate .err{color:#C2361A;font-size:15px;min-height:22px;margin:0}
+
+/* Top bar */
+.promo{background:#0B1A2E;color:#fff;text-align:center;font-size:14px;padding:9px 12px}
+.promo b{display:inline-block;background:#FF5A3C;color:#fff;border-radius:6px;padding:2px 8px;font-size:11px;letter-spacing:1.5px;margin-right:8px}
+header.bar{border-bottom:1px solid #E6E8EC;background:#fff}
+header.bar .wrap{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;min-height:62px}
+.logo{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;color:#0B1A2E;font-weight:700;text-decoration:none;font-size:17px}
+.logo svg{width:22px;height:22px;margin-right:8px}
+
+/* Buttons */
+.btn{display:inline-block;background:#1F4FE0;color:#fff;text-decoration:none;font-weight:600;border-radius:999px;padding:13px 22px;min-height:48px;font-size:16px;line-height:22px;border:0;cursor:pointer}
+.btn .chev{display:inline-block;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.22);text-align:center;line-height:21px;margin-left:10px;font-size:14px}
+.btn:hover{background:#163BAF}
+.btn.small{padding:9px 16px;min-height:40px;font-size:14px}
+
+.pill{display:inline-block;border:1px solid #E1E4EA;border-radius:999px;padding:6px 14px;font-size:14px;color:#0B1A2E;background:#fff;margin-bottom:18px}
+.pill .ck{display:inline-block;width:20px;height:20px;border-radius:50%;background:#1F4FE0;color:#fff;text-align:center;line-height:20px;font-size:12px;margin-right:8px}
+
+/* Layout helpers (flexbox with wrap; no CSS grid) */
+.row{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:0 -8px}
+.col{padding:8px;width:100%}
+section{padding:56px 0}
+.paper{background:#F4F1EA}
+.card{background:#fff;border:1px solid #E6E8EC;border-radius:18px;padding:20px;box-shadow:0 1px 1px rgba(11,26,46,.04),0 8px 28px rgba(11,26,46,.08);height:100%}
+.paper .card{border-color:#E4DCCB}
+.center{text-align:center}
+.lead{font-size:19px;max-width:640px}
+.center .lead{margin-left:auto;margin-right:auto}
+.note{font-size:14px;color:#5a6474}
+
+/* Hero */
+.hero{padding:40px 0 30px;background:#fff}
+.hero .lead{margin-bottom:22px}
+.tldr{list-style:none;padding:0;margin:0 0 24px}
+.tldr li{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;margin-bottom:12px;color:#0B1A2E;font-size:17px}
+.tldr .ic{-webkit-flex:none;flex:none;width:30px;height:30px;border-radius:50%;text-align:center;line-height:30px;font-weight:700;margin-right:12px;font-size:15px}
+.ic.good{background:#E3F4EC;color:#1F7A53}
+.ic.bad{background:#FFE7E1;color:#C2361A}
+.hero-art{max-width:420px;margin:10px auto 0;display:block}
+
+/* Scorecard tiles */
+.tile{position:relative;padding:18px 18px 16px}
+.tile .big{font-size:44px;line-height:1;color:#0B1A2E;font-weight:500;letter-spacing:-1px;margin:10px 0 6px}
+.tile .lab{font-size:15px;color:#46526A}
+.tile .tag{position:absolute;top:16px;right:16px;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:700;border-radius:999px;padding:4px 10px}
+.tag.good{background:#E3F4EC;color:#1F7A53}
+.tag.bad{background:#FFE7E1;color:#C2361A}
+.tag.meh{background:#FFF3D6;color:#8A5A00}
+.tile svg.mini{height:44px;width:auto;display:block}
+
+/* What you told us */
+.told .q{font-family:Cormorant,Georgia,serif;font-style:italic;font-size:23px;color:#0B1A2E;line-height:1.25;margin-bottom:10px}
+.told .fix{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;margin-top:12px;padding-top:12px;border-top:1px dashed #DCDFE5;color:#0B1A2E;font-size:16px}
+.told .fix b{-webkit-flex:none;flex:none;background:#1F4FE0;color:#fff;border-radius:999px;font-size:11px;letter-spacing:1px;padding:3px 9px;margin-right:10px;margin-top:3px}
+
+/* Calculator */
+.calc{background:#0B1A2E;color:#C9D2E3;border-radius:22px;padding:24px}
+.calc h2{color:#fff}
+.calc .money{font-size:52px;color:#fff;letter-spacing:-1.5px;line-height:1;margin:6px 0 4px}
+.calc .money small{font-size:20px;color:#9FB0CC;letter-spacing:0}
+.eq{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;margin:16px 0}
+.eq .t{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 12px;margin:4px 0;text-align:center;min-width:84px}
+.eq .t b{display:block;color:#fff;font-size:22px;font-weight:600}
+.eq .t span{font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.eq .op{color:#FF5A3C;font-size:22px;padding:0 8px;font-weight:700}
+.presets{margin:6px 0 10px}
+.presets p{color:#fff;font-weight:600;margin:12px 0 4px}
+.presets button{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:9px 14px;margin:4px 6px 4px 0;font:inherit;font-size:15px;min-height:44px;cursor:pointer}
+.presets button.on{background:#1F4FE0;border-color:#1F4FE0}
+.calc .note{color:#9FB0CC}
+.covers{background:#E7EDFC;color:#0B1A2E;border-radius:14px;padding:14px 16px;margin-top:14px;font-size:16px}
+.wait{background:#FFE7E1;color:#0B1A2E;border-radius:14px;padding:14px 16px;margin-top:10px;font-size:16px}
+
+/* Details */
+details{border:1px solid #E1E4EA;border-radius:14px;background:#fff;margin-top:14px}
+details>summary{cursor:pointer;padding:14px 16px;font-weight:600;color:#1F4FE0;min-height:48px;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary:before{content:"+";display:inline-block;width:24px;height:24px;border-radius:50%;background:#E7EDFC;text-align:center;line-height:23px;margin-right:10px;font-weight:700}
+details[open]>summary:before{content:"\2013"}
+details .in-d{padding:0 16px 16px;font-size:15px}
+.calc details{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.15)}
+.calc details>summary{color:#fff}
+.calc details>summary:before{background:rgba(255,255,255,.15)}
+
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:left;padding:9px 8px;border-bottom:1px solid #E6E8EC;vertical-align:top}
+.tbl th{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#5a6474}
+.tbl td.n{text-align:right;white-space:nowrap}
+.calc .tbl th,.calc .tbl td{border-color:rgba(255,255,255,.1);color:#C9D2E3}
+.calc .tbl th{color:#9FB0CC}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+.parthead{margin-bottom:26px}
+.partno{display:inline-block;background:#0B1A2E;color:#fff;border-radius:999px;font-size:12px;letter-spacing:1.5px;font-weight:700;padding:5px 12px;margin-bottom:12px}
+
+/* Findings */
+.finding{background:#fff;border:1px solid #E6E8EC;border-radius:20px;padding:20px;margin-bottom:18px;box-shadow:0 8px 28px rgba(11,26,46,.06)}
+.finding .head{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start}
+.fnum{-webkit-flex:none;flex:none;width:44px;height:44px;border-radius:12px;background:#FF5A3C;color:#fff;font-size:22px;font-weight:700;text-align:center;line-height:44px;margin-right:14px}
+.finding h3{font-size:22px;margin-bottom:4px}
+.finding .sub{color:#46526A;font-size:17px;margin:0}
+.fart{margin:16px 0 4px;text-align:center}
+.fart svg{width:100%;max-width:520px;height:auto}
+.analogy{background:#F4F1EA;border-radius:14px;padding:14px 16px;color:#0B1A2E;font-size:16px;margin-top:12px}
+.analogy b{color:#1F4FE0}
+
+.board{list-style:none;padding:0;margin:14px 0 0}
+.board li{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:10px 0;border-bottom:1px solid #EEF0F3;font-size:15px;color:#0B1A2E}
+.board li:last-child{border-bottom:0}
+.board .who{-webkit-flex:1;flex:1;padding-right:10px}
+.board .who small{display:block;color:#5a6474;font-size:13px}
+.res{font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.res.good{background:#E3F4EC;color:#1F7A53}
+.res.bad{background:#FFE7E1;color:#C2361A}
+.res.meh{background:#FFF3D6;color:#8A5A00}
+.chips{margin-top:10px}
+.chips span{display:inline-block;background:#fff;border:1px solid #E1E4EA;border-radius:999px;padding:6px 12px;margin:4px 6px 4px 0;font-size:14px;color:#0B1A2E}
+
+.stat .big{font-size:40px;color:#0B1A2E;line-height:1;letter-spacing:-1px;margin-bottom:6px}
+.stat p{font-size:15px;margin:0}
+
+/* Plan tiles */
+.plan .letter{display:inline-block;width:40px;height:40px;border-radius:12px;background:#1F4FE0;color:#fff;font-weight:700;font-size:20px;text-align:center;line-height:40px;margin-right:10px;vertical-align:middle}
+.plan h3{display:inline;vertical-align:middle}
+.plan .fixes{display:inline-block;margin:12px 0 8px;font-size:12px;font-weight:700;letter-spacing:.5px;background:#E3F4EC;color:#1F7A53;border-radius:999px;padding:4px 10px}
+.plan ul{padding-left:20px;margin:8px 0 0;font-size:15px}
+.plan li{margin-bottom:6px}
+
+/* Timeline */
+.tlw{position:relative;margin-top:20px}.tl{position:relative;list-style:none;padding:0 0 0 34px;margin:0}
+.tl:before{content:"";position:absolute;left:12px;top:6px;bottom:6px;width:3px;background:#E1E4EA;border-radius:2px}
+.tlw .fill{position:absolute;z-index:1;left:12px;top:6px;bottom:28px;width:3px;background:#1F4FE0;border-radius:2px}
+.tl li{position:relative;margin-bottom:22px}
+.tl li:before{content:"";position:absolute;z-index:2;left:-30px;top:4px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid #1F4FE0}
+.tl li.goal:before{background:#FF5A3C;border-color:#FF5A3C}
+.tl b{display:block;color:#0B1A2E;font-size:17px}
+.tl span{font-size:15px}
+
+/* Team */
+.person{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin-bottom:14px}
+.av{-webkit-flex:none;flex:none;width:52px;height:52px;border-radius:50%;background:#0B1A2E;color:#fff;font-weight:700;text-align:center;line-height:52px;margin-right:14px;font-size:17px}
+.person b{color:#0B1A2E;display:block}
+.person span{font-size:14px}
+.seal{width:140px;height:140px;margin:0 auto 12px;display:block}
+
+/* Pricing */
+.price{position:relative;border:2px solid #1F4FE0;box-shadow:0 18px 50px rgba(31,79,224,.18)}
+.price .badge{position:absolute;top:-13px;left:20px;background:#FF5A3C;color:#fff;font-size:11px;font-weight:700;letter-spacing:1.5px;border-radius:999px;padding:5px 12px}
+.price .amt{font-size:46px;color:#0B1A2E;letter-spacing:-1px;line-height:1;margin:8px 0 14px}
+.price .amt small{font-size:17px;color:#5a6474;letter-spacing:0}
+.price ul{list-style:none;padding:0;margin:0 0 14px}
+.price li{position:relative;padding:7px 0 7px 30px;font-size:15px;border-bottom:1px solid #F0F1F4}
+.price li:before{content:"\2713";position:absolute;left:0;top:7px;width:20px;height:20px;border-radius:50%;background:#E7EDFC;color:#1F4FE0;text-align:center;line-height:20px;font-size:12px;font-weight:700}
+.price li.gift{background:#FFF3D6;border-radius:10px;padding-left:36px;padding-right:8px;color:#0B1A2E}
+.price li.gift:before{content:"\2605";left:8px;background:#FF5A3C;color:#fff}
+.later li:before{content:"+";background:#F0F1F4;color:#5a6474}
+.same{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin:8px 0}
+.same .t{background:#fff;border:1px solid #E4DCCB;border-radius:12px;padding:10px 14px;text-align:center;margin:4px}
+.same .t b{display:block;color:#0B1A2E;font-size:22px}
+.same .t span{font-size:13px}
+.same .op{font-size:22px;font-weight:700;color:#FF5A3C;padding:0 4px}
+.same .t.win{background:#1F4FE0;border-color:#1F4FE0;color:#DCE5FF}
+.same .t.win b{color:#fff}
+.same s{color:#8A93A3}
+
+/* CTA */
+.cta{background:#0B1A2E;color:#C9D2E3;border-radius:24px;padding:28px 22px;text-align:center}
+.cta h2{color:#fff}
+.cta .btn{margin:6px 4px}
+.cta .contact{margin-top:16px;font-size:16px}
+.cta .contact b{color:#fff}
+.cta a.t{color:#9FBAFF}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid #E1E4EA;padding:10px 14px;z-index:20;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;-webkit-transform:translateY(110%);transform:translateY(110%);-webkit-transition:-webkit-transform .3s;transition:transform .3s}
+.sticky.show{-webkit-transform:none;transform:none}
+.sticky span{font-size:14px;color:#0B1A2E;font-weight:600;padding-right:10px}
+footer{padding:30px 0 90px;font-size:13px;color:#5a6474}
+
+/* Motion (JS only) */
+@-webkit-keyframes up{from{opacity:0;-webkit-transform:translateY(18px)}to{opacity:1;-webkit-transform:none}}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@-webkit-keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@-webkit-keyframes draw{to{stroke-dashoffset:0}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@-webkit-keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@-webkit-keyframes bob{0%,100%{-webkit-transform:translateY(0)}50%{-webkit-transform:translateY(-6px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@-webkit-keyframes grow{from{-webkit-transform:scaleY(0)}to{-webkit-transform:scaleY(1)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.js .rv{opacity:0}
+.js .rv.in{-webkit-animation:up .6s cubic-bezier(.2,.7,.2,1) both;animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+.js .rv.in.d1{-webkit-animation-delay:.1s;animation-delay:.1s}
+.js .rv.in.d2{-webkit-animation-delay:.2s;animation-delay:.2s}
+.js .rv.in.d3{-webkit-animation-delay:.3s;animation-delay:.3s}
+.js .in .draw{stroke-dasharray:900;stroke-dashoffset:900;-webkit-animation:draw 1.8s ease-out .3s forwards;animation:draw 1.8s ease-out .3s forwards}
+.js .in .pop{opacity:0;-webkit-animation:fade .5s ease-out forwards;animation:fade .5s ease-out forwards}
+.js .in .p1{-webkit-animation-delay:.3s;animation-delay:.3s}
+.js .in .p2{-webkit-animation-delay:.7s;animation-delay:.7s}
+.js .in .p3{-webkit-animation-delay:1.1s;animation-delay:1.1s}
+.js .in .p4{-webkit-animation-delay:1.5s;animation-delay:1.5s}
+.js .in .p5{-webkit-animation-delay:1.9s;animation-delay:1.9s}
+.caret{-webkit-animation:blink 1s step-end infinite;animation:blink 1s step-end infinite}
+.bob{-webkit-animation:bob 3.5s ease-in-out infinite;animation:bob 3.5s ease-in-out infinite}
+.js .in .bar{transform-box:fill-box;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;-webkit-animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both;animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both}
+.js .in .tlw .fill{-webkit-transform-origin:50% 0;transform-origin:50% 0;-webkit-animation:grow 2.4s ease-out both;animation:grow 2.4s ease-out both}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{-webkit-animation:none!important;animation:none!important;-webkit-transition:none!important;transition:none!important}
+  .js .rv,.js .in .pop{opacity:1!important}
+  .js .in .draw{stroke-dashoffset:0!important}
+}
+@media (min-width:560px){ .c2{width:50%} }
+@media (min-width:860px){
+  h1{font-size:58px;letter-spacing:-1.5px}
+  h2{font-size:42px;letter-spacing:-1px}
+  .c3{width:33.333%}
+  .c6{width:50%}
+  .hero .wrap{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+  .hero .txt{width:58%;padding-right:30px}
+  .hero .art{width:42%}
+  .calc{padding:40px}
+  .calc .money{font-size:72px}
+  .finding{padding:28px}
+  .fsplit{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start}
+  .fsplit>div{width:50%}
+  .fsplit>div:first-child{padding-right:24px}
+  section{padding:80px 0}
+  .sticky{display:none}
+  footer{padding-bottom:40px}
+}
+</style>
+</head>
+<body>
+
+<div id="gate" role="dialog" aria-labelledby="gT">
+  <form class="box" id="gform">
+    <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path d="M12 2 22 21h-6.2L12 13.6 8.2 21H2z" fill="#1F4FE0"/><path d="M12 2l2.7 5.1H9.3z" fill="#FF5A3C"/></svg>
+    <h2 id="gT" style="font-size:26px;margin-top:10px">Hi Jessica. <span class="serif blue">This one's just for you.</span></h2>
+    <p class="note">Enter the password from Bridgette's text or email.</p>
+    <label for="pw" class="note" style="position:absolute;left:-999px">Password</label>
+    <input id="pw" type="password" autocomplete="off" placeholder="Password">
+    <p class="err" id="perr" aria-live="polite"></p>
+    <button class="btn" type="submit" style="width:100%">Open my proposal</button>
+  </form>
+</div>
+
+<a class="skip" href="#score">Skip to the scorecard</a>
+
+<div class="promo"><b>7-DAY OFFER</b>Start by Thursday, Dec&nbsp;17: your new website is free, a $15,000&nbsp;value.</div>
+<header class="bar">
+  <div class="wrap">
+    <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 21h-6.2L12 13.6 8.2 21H2z" fill="#1F4FE0"/><path d="M12 2l2.7 5.1H9.3z" fill="#FF5A3C"/></svg>Local AI Registry</span>
+    <a class="btn small" href="#next">Next step <span class="chev">&rsaquo;</span></a>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="txt rv">
+      <span class="pill"><span class="ck">&#10003;</span>For Jessica Boggs, MSN, APRN &middot; Navara Health, North&nbsp;Dallas</span>
+      <h1>Hey Jessica. AI knows you. <span class="serif blue">At the door you just&nbsp;left.</span></h1>
+      <p class="lead">We asked ChatGPT and Perplexity what a patient near the Galleria would ask. Here's the 20-second&nbsp;version:</p>
+      <ul class="tldr">
+        <li><span class="ic good" aria-hidden="true">&#10003;</span><span><b>AI already names you.</b> 4 of 4 answers we ran on Dec&nbsp;9, for hormones, weight loss, IV and hair.</span></li>
+        <li><span class="ic good" aria-hidden="true">&#10003;</span><span><b>5.0 stars on Google.</b> Every one of your 31 reviews is five stars.</span></li>
+        <li><span class="ic bad" aria-hidden="true">&#10007;</span><span><b>It sends them to your old suite.</b> All 4 answers gave 5301 Alpha Road.</span></li>
+        <li><span class="ic bad" aria-hidden="true">&#10007;</span><span><b>It thinks you're two clinics.</b> "Optimize by JaeNix" shows up as your competitor in 2 of&nbsp;4.</span></li>
+      </ul>
+      <a class="btn" href="#score">See your scorecard <span class="chev">&darr;</span></a>
+    </div>
+    <div class="art rv d2">
+      <svg class="hero-art" viewBox="0 0 400 450" role="img" aria-labelledby="hT hD">
+        <title id="hT">A patient asks AI for a hormone clinic near the Galleria</title>
+        <desc id="hD">AI names Navara Health, but with the old salon suite address. Your old name shows up below as a separate clinic.</desc>
+        <rect x="10" y="20" width="380" height="420" rx="34" fill="#EEF2FE"/>
+        <g class="bob">
+          <rect x="80" y="38" width="240" height="390" rx="30" fill="#0B1A2E"/>
+          <rect x="91" y="50" width="218" height="366" rx="22" fill="#fff"/>
+          <rect x="170" y="58" width="60" height="8" rx="4" fill="#0B1A2E"/>
+          <rect x="128" y="80" width="168" height="54" rx="14" fill="#1F4FE0"/>
+          <text x="140" y="102" font-family="Hanken Grotesk,Arial" font-size="15" fill="#fff">Hormone clinic near</text>
+          <text x="140" y="122" font-family="Hanken Grotesk,Arial" font-size="15" fill="#fff">the Galleria?<tspan class="caret">|</tspan></text>
+          <g class="pop p1">
+            <rect x="104" y="150" width="192" height="104" rx="12" fill="#F4F1EA"/>
+            <text x="118" y="176" font-family="Hanken Grotesk,Arial" font-size="17" font-weight="700" fill="#0B1A2E">1. Navara Health</text>
+            <path d="M124 196c0-6 4.5-10 10-10s10 4 10 10c0 7-10 16-10 16s-10-9-10-16z" fill="#FF5A3C"/><circle cx="134" cy="196" r="3.5" fill="#fff"/>
+            <text x="152" y="202" font-family="Hanken Grotesk,Arial" font-size="15" fill="#46526A">5301 Alpha Rd</text>
+            <rect x="118" y="220" width="152" height="24" rx="12" fill="#FFE7E1"/>
+            <text x="194" y="237" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-size="14" font-weight="700" fill="#C2361A">You moved out</text>
+          </g>
+          <g class="pop p2">
+            <rect x="104" y="264" width="192" height="64" rx="12" fill="#F4F1EA"/>
+            <text x="118" y="290" font-family="Hanken Grotesk,Arial" font-size="16" font-weight="700" fill="#0B1A2E">2. Optimize by JaeNix</text>
+            <text x="118" y="313" font-family="Hanken Grotesk,Arial" font-size="14" fill="#C2361A">Same you. Old name.</text>
+          </g>
+          <g class="pop p3">
+            <rect x="104" y="338" width="192" height="30" rx="10" fill="#F4F1EA"/><rect x="118" y="350" width="120" height="7" rx="3.5" fill="#B9C1CE"/>
+            <rect x="104" y="374" width="192" height="30" rx="10" fill="#F4F1EA"/><rect x="118" y="386" width="96" height="7" rx="3.5" fill="#B9C1CE"/>
+          </g>
+        </g>
+        <g class="pop p4"><rect x="16" y="380" width="104" height="52" rx="14" fill="#fff" stroke="#E6E8EC"/><text x="30" y="404" font-family="Hanken Grotesk,Arial" font-size="19" font-weight="700" fill="#0B1A2E">5.0 &#9733;</text><text x="30" y="422" font-family="Hanken Grotesk,Arial" font-size="13" fill="#5a6474">31 reviews</text></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCORECARD ============ -->
+<section id="score" class="paper">
+  <div class="wrap">
+    <div class="center rv">
+      <h2>Here's how you're <span class="serif">doing today.</span></h2>
+      <p class="lead">Green is working. Red is costing you patients.</p>
+    </div>
+    <div class="row">
+      <div class="col c2 c3 rv d1"><div class="card tile">
+        <span class="tag good">Strong</span>
+        <svg class="mini" viewBox="0 0 130 24" role="img" aria-label="5 out of 5 stars"><g fill="#F5B400"><path d="M12 1l3.4 7 7.6 1-5.5 5.3 1.3 7.6L12 18.3 5.2 21.9l1.3-7.6L1 9l7.6-1z"/><path transform="translate(26)" d="M12 1l3.4 7 7.6 1-5.5 5.3 1.3 7.6L12 18.3 5.2 21.9l1.3-7.6L1 9l7.6-1z"/><path transform="translate(52)" d="M12 1l3.4 7 7.6 1-5.5 5.3 1.3 7.6L12 18.3 5.2 21.9l1.3-7.6L1 9l7.6-1z"/><path transform="translate(78)" d="M12 1l3.4 7 7.6 1-5.5 5.3 1.3 7.6L12 18.3 5.2 21.9l1.3-7.6L1 9l7.6-1z"/><path transform="translate(104)" d="M12 1l3.4 7 7.6 1-5.5 5.3 1.3 7.6L12 18.3 5.2 21.9l1.3-7.6L1 9l7.6-1z"/></g></svg>
+        <div class="big">5.0</div><div class="lab">Stars from 31 Google reviews. Patients say you listen.</div>
+      </div></div>
+      <div class="col c2 c3 rv d2"><div class="card tile">
+        <span class="tag meh">Working</span>
+        <svg class="mini" viewBox="0 0 120 44" role="img" aria-label="Four of four answers"><g fill="#FFF3D6"><rect x="2" y="6" width="24" height="32" rx="7"/><rect x="32" y="6" width="24" height="32" rx="7"/><rect x="62" y="6" width="24" height="32" rx="7"/><rect x="92" y="6" width="24" height="32" rx="7"/></g><g stroke="#8A5A00" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22l4 4 8-8M38 22l4 4 8-8M68 22l4 4 8-8M98 22l4 4 8-8"/></g></svg>
+        <div class="big">4 of 4</div><div class="lab">Close-by AI answers that name you. All with the old address.</div>
+      </div></div>
+      <div class="col c2 c3 rv d3"><div class="card tile">
+        <span class="tag bad">Fix</span>
+        <svg class="mini" viewBox="0 0 120 44" role="img" aria-label="Zero of twenty-four"><circle cx="22" cy="22" r="18" fill="#FFE7E1"/><path d="M14 14l16 16M30 14L14 30" stroke="#C2361A" stroke-width="4" stroke-linecap="round"/></svg>
+        <div class="big">0 of 24</div><div class="lab">Wider Dallas questions in your audit. One rival got&nbsp;7.</div>
+      </div></div>
+      <div class="col c2 c3 rv d1"><div class="card tile">
+        <span class="tag bad">Fix</span>
+        <svg class="mini" viewBox="0 0 120 44" role="img" aria-label="Two business names"><rect x="2" y="8" width="52" height="30" rx="8" fill="#E7EDFC"/><rect x="64" y="8" width="52" height="30" rx="8" fill="#FFE7E1"/><text x="28" y="29" text-anchor="middle" font-size="16" font-weight="700" fill="#1F4FE0" font-family="Arial">N</text><text x="90" y="29" text-anchor="middle" font-size="16" font-weight="700" fill="#C2361A" font-family="Arial">J</text></svg>
+        <div class="big">2 names</div><div class="lab">Two names, two phone numbers. AI splits your trust in half.</div>
+      </div></div>
+      <div class="col c2 c3 rv d2"><div class="card tile">
+        <span class="tag bad">Fix</span>
+        <svg class="mini" viewBox="0 0 120 44" role="img" aria-label="Two of eleven"><g fill="#E1E4EA"><rect x="2" y="10" width="8" height="24" rx="3"/><rect x="13" y="10" width="8" height="24" rx="3"/><rect x="24" y="10" width="8" height="24" rx="3"/><rect x="35" y="10" width="8" height="24" rx="3"/><rect x="46" y="10" width="8" height="24" rx="3"/><rect x="57" y="10" width="8" height="24" rx="3"/><rect x="68" y="10" width="8" height="24" rx="3"/><rect x="79" y="10" width="8" height="24" rx="3"/><rect x="90" y="10" width="8" height="24" rx="3"/></g><g fill="#1F7A53"><rect x="101" y="10" width="8" height="24" rx="3"/><rect x="112" y="10" width="8" height="24" rx="3" transform="translate(-1)"/></g></svg>
+        <div class="big">2 of 11</div><div class="lab">Trust signals AI checks that you pass today.</div>
+      </div></div>
+      <div class="col c2 c3 rv d3"><div class="card tile">
+        <span class="tag bad">Fix</span>
+        <svg class="mini" viewBox="0 0 120 44" role="img" aria-label="About half of linking sites flagged"><circle cx="22" cy="22" r="18" fill="#E3F4EC"/><path d="M22 4a18 18 0 0 1 0 36z" fill="#FFE7E1"/></svg>
+        <div class="big">~1 in 2</div><div class="lab">Of the 48 sites linking to you look spammy to Google.</div>
+      </div></div>
+    </div>
+    <p class="note center" style="margin-top:12px">Measured Dec 9, 2026 from North Dallas (75240). Details in Sources.</p>
+  </div>
+</section>
+
+<!-- ============ WHAT YOU TOLD US ============ -->
+<section>
+  <div class="wrap">
+    <div class="center rv">
+      <h2>What you <span class="serif">told us.</span></h2>
+      <p class="lead">Your words from our call. What we'll do about each.</p>
+    </div>
+    <div class="row">
+      <div class="col c6 rv d1"><div class="card told">
+        <p class="q">"Most of them were coming from Facebook."</p>
+        <p class="note" style="margin:0">Revenue went from about $15k a month to about $3k after the ban.</p>
+        <div class="fix"><b>WE'LL</b><span>Build front doors nobody can shut off: Google, AI answers, your own site.</span></div>
+      </div></div>
+      <div class="col c6 rv d2"><div class="card told">
+        <p class="q">"I spent like probably $1,500 to $2,000 and got nothing."</p>
+        <p class="note" style="margin:0">Meta, Google and TikTok ads brought zero new patients.</p>
+        <div class="fix"><b>WE'LL</b><span>Skip paid ads. Build things that keep working after the bill is paid.</span></div>
+      </div></div>
+      <div class="col c6 rv d1"><div class="card told">
+        <p class="q">"I feel like my nurse needs to be busier."</p>
+        <p class="note" style="margin:0">Your priorities: aesthetics and IV first, then hormones.</p>
+        <div class="fix"><b>WE'LL</b><span>Aim the first 90 days at Botox, IV and hormone patients.</span></div>
+      </div></div>
+      <div class="col c6 rv d2"><div class="card told">
+        <p class="q">"It's like my exact build."</p>
+        <p class="note" style="margin:0">A doctor-backed clinic opened across the tollway this fall.</p>
+        <div class="fix"><b>WE'LL</b><span>Get your name into the short list first, at your new address.</span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINDINGS ============ -->
+<section class="paper" id="cause">
+  <div class="wrap">
+    <div class="parthead center rv">
+      <span class="partno">PART 1</span>
+      <h2>You treat the cause. <span class="serif blue">So do we.</span></h2>
+      <p class="lead">Your own line: "We treat symptoms, not a number." The empty schedule is the symptom. Here's what's causing&nbsp;it.</p>
+    </div>
+
+    <!-- 1 -->
+    <div class="finding rv">
+      <div class="head"><span class="fnum">1</span><div>
+        <h3>Facebook was your only front door.</h3>
+        <p class="sub">When it closed in May, new patients stopped. Word of mouth is all that's left.</p>
+      </div></div>
+      <div class="fsplit">
+        <div>
+          <div class="fart">
+            <svg viewBox="0 0 440 260" role="img" aria-labelledby="f1t"><title id="f1t">Monthly revenue: about $15,000 before May, $7,000 in August, $3,000 in September, $5,500 in October, $3,200 in November</title>
+              <line x1="30" y1="220" x2="420" y2="220" stroke="#E1E4EA" stroke-width="2"/>
+              <g>
+                <rect class="bar" x="40" y="40" width="56" height="180" rx="8" fill="#0B1A2E"/>
+                <rect class="bar" x="118" y="136" width="56" height="84" rx="8" fill="#C2361A"/>
+                <rect class="bar" x="196" y="184" width="56" height="36" rx="8" fill="#C2361A"/>
+                <rect class="bar" x="274" y="154" width="56" height="66" rx="8" fill="#C2361A"/>
+                <rect class="bar" x="352" y="182" width="56" height="38" rx="8" fill="#C2361A"/>
+              </g>
+              <g font-family="Hanken Grotesk,Arial" font-size="17" fill="#0B1A2E" text-anchor="middle" font-weight="700">
+                <text x="68" y="30">~$15k</text><text x="146" y="126">$7k</text><text x="224" y="174">$3k</text><text x="302" y="144">$5.5k</text><text x="380" y="172">$3.2k</text>
+              </g>
+              <g font-family="Hanken Grotesk,Arial" font-size="16" fill="#5a6474" text-anchor="middle">
+                <text x="68" y="244">Before</text><text x="146" y="244">Aug</text><text x="224" y="244">Sep</text><text x="302" y="244">Oct</text><text x="380" y="244">Nov</text>
+              </g>
+            </svg>
+          </div>
+          <p class="note center">Monthly revenue, in your words on our Dec&nbsp;9 call. October had an event.</p>
+        </div>
+        <div>
+          <div class="analogy"><b>In ER terms:</b> one IV line, and it got pulled. Nobody runs a code on one line. You want three or four, so losing one doesn't stop the drip.</div>
+          <ul class="board">
+            <li><span class="who">Facebook and Instagram<small>Banned in May</small></span><span class="res bad">Closed</span></li>
+            <li><span class="who">Paid ads<small>$1,500 to $2,000 spent</small></span><span class="res bad">0 patients</span></li>
+            <li><span class="who">Word of mouth<small>Still working</small></span><span class="res good">Open</span></li>
+            <li><span class="who">Google and AI answers<small>Working, but at the old address</small></span><span class="res meh">Half open</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="finding rv">
+      <div class="head"><span class="fnum">2</span><div>
+        <h3>The internet still has your old address.</h3>
+        <p class="sub">All 4 AI answers sent patients to 5301 Alpha Road. Your Google listing can't change until it's re-verified.</p>
+      </div></div>
+      <div class="fsplit">
+        <div>
+          <div class="fart">
+            <svg viewBox="0 0 440 230" role="img" aria-labelledby="f2t"><title id="f2t">One old chart gets copied to Google, ChatGPT, Perplexity, Yelp and more, so the mistake spreads</title>
+              <rect x="20" y="70" width="110" height="130" rx="14" fill="#fff" stroke="#0B1A2E" stroke-width="3.5"/>
+              <rect x="48" y="58" width="54" height="22" rx="6" fill="#0B1A2E"/>
+              <rect x="38" y="100" width="74" height="7" rx="3.5" fill="#B9C1CE"/>
+              <rect x="38" y="118" width="58" height="7" rx="3.5" fill="#B9C1CE"/>
+              <rect x="34" y="140" width="82" height="34" rx="8" fill="#FFE7E1"/>
+              <text x="75" y="163" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-size="16" font-weight="700" fill="#C2361A">Old suite</text>
+              <g stroke="#C2361A" stroke-width="3.5" fill="none" stroke-linecap="round" class="draw">
+                <path d="M134 120 C190 120 200 40 260 40"/><path d="M134 128 C200 128 200 95 260 95"/><path d="M134 136 C200 136 200 150 260 150"/><path d="M134 144 C190 144 200 205 260 205"/>
+              </g>
+              <g font-family="Hanken Grotesk,Arial" font-size="17" fill="#0B1A2E">
+                <g class="pop p1"><rect x="262" y="22" width="160" height="36" rx="18" fill="#FFE7E1"/><text x="282" y="46">Google</text></g>
+                <g class="pop p2"><rect x="262" y="77" width="160" height="36" rx="18" fill="#FFE7E1"/><text x="282" y="101">ChatGPT</text></g>
+                <g class="pop p3"><rect x="262" y="132" width="160" height="36" rx="18" fill="#FFE7E1"/><text x="282" y="156">Perplexity</text></g>
+                <g class="pop p4"><rect x="262" y="187" width="160" height="36" rx="18" fill="#FFE7E1"/><text x="282" y="211">Yelp, Bing, 40+</text></g>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="analogy"><b>Like a chart with an old med list.</b> Every provider downstream copies it. You fix it at the source, then chase every copy.</div>
+          <p style="margin-top:14px">Moving is right. But until Google, Yelp, Bing and 40+ directories all match, AI keeps reading the old chart. A stranger's barbershop photos on your listing don't help either.</p>
+          <p class="note">Bridgette's sticker tip still stands: a suite number from Walmart gets the video walkthrough done this week.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="finding rv">
+      <div class="head"><span class="fnum">3</span><div>
+        <h3>AI thinks you're two clinics.</h3>
+        <p class="sub">Your May rebrand left "Optimize by JaeNix" online. Same room, same you, different name and phone.</p>
+      </div></div>
+      <div class="fsplit">
+        <div>
+          <div class="fart">
+            <svg viewBox="0 0 440 210" role="img" aria-labelledby="f3t"><title id="f3t">Two charts for one patient: Navara Health and Optimize by JaeNix, each with its own phone and reviews</title>
+              <g class="pop p1"><rect x="20" y="20" width="180" height="170" rx="16" fill="#E7EDFC"/>
+                <text x="110" y="58" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-size="18" font-weight="700" fill="#0B1A2E">Navara Health</text>
+                <text x="110" y="92" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-size="16" fill="#46526A">(469) 653-3124</text>
+                <text x="110" y="132" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-size="28" font-weight="700" fill="#1F4FE0">31</text>
+                <text x="110" y="158" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-size="16" fill="#46526A">Google reviews</text></g>
+              <g class="pop p2"><rect x="240" y="20" width="180" height="170" rx="16" fill="#FFE7E1"/>
+                <text x="330" y="58" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-size="17" font-weight="700" fill="#0B1A2E">Optimize by JaeNix</text>
+                <text x="330" y="92" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-size="16" fill="#46526A">(214) 890-6180</text>
+                <text x="330" y="132" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-size="28" font-weight="700" fill="#C2361A">21</text>
+                <text x="330" y="158" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-size="16" fill="#46526A">reviews, elsewhere</text></g>
+              <text x="220" y="112" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-size="26" font-weight="700" fill="#FF5A3C">&#8800;</text>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="analogy"><b>Two charts for one patient.</b> Half the labs in each. Nobody sees the whole picture, so nobody trusts either chart.</div>
+          <ul class="board">
+            <li><span class="who">ChatGPT: IV and Botox near the Galleria<small>Listed you and JaeNix as two places</small></span><span class="res bad">Split</span></li>
+            <li><span class="who">Perplexity: medical weight loss, 75240<small>"Another 75240 option": JaeNix</small></span><span class="res bad">Split</span></li>
+            <li><span class="who">ChatGPT: women's hormones, 75240<small>Named you first. "My practical pick."</small></span><span class="res good">You</span></li>
+            <li><span class="who">Perplexity: PRP hair restoration<small>Named you second</small></span><span class="res good">You</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="finding rv">
+      <div class="head"><span class="fnum">4</span><div>
+        <h3>Google files you as "nurse practitioner."</h3>
+        <p class="sub">That's why your audit asked about "nurse practitioner Dallas." Patients don't search that way.</p>
+      </div></div>
+      <div class="fsplit">
+        <div>
+          <div class="fart">
+            <svg viewBox="0 0 460 250" role="img" aria-labelledby="f4t"><title id="f4t">Monthly Texas searches: Botox Dallas 1,000, med spa Dallas 1,000, semaglutide Dallas 210, medical weight loss Dallas 170, nurse practitioner Dallas 50</title>
+              <g font-family="Hanken Grotesk,Arial" font-size="19" fill="#0B1A2E">
+                <text x="0" y="30">Botox Dallas</text><rect x="200" y="14" width="190" height="22" rx="6" fill="#1F4FE0"/><text x="398" y="31" font-weight="700">1,000</text>
+                <text x="0" y="76">Med spa Dallas</text><rect x="200" y="60" width="190" height="22" rx="6" fill="#1F4FE0"/><text x="398" y="77" font-weight="700">1,000</text>
+                <text x="0" y="122">Semaglutide Dallas</text><rect x="200" y="106" width="42" height="22" rx="6" fill="#1F4FE0"/><text x="250" y="123" font-weight="700">210</text>
+                <text x="0" y="168">Weight loss Dallas</text><rect x="200" y="152" width="34" height="22" rx="6" fill="#1F4FE0"/><text x="242" y="169" font-weight="700">170</text>
+                <text x="0" y="214" fill="#C2361A">Nurse practitioner</text><rect x="200" y="198" width="10" height="22" rx="4" fill="#C2361A"/><text x="218" y="215" font-weight="700" fill="#C2361A">50</text>
+              </g>
+            </svg>
+          </div>
+          <p class="note center">Average Google searches a month in Texas, last 12 months.</p>
+        </div>
+        <div>
+          <div class="analogy"><b>Like a triage tag that says "general."</b> You'd get every patient except the ones you want. Your tag should read Botox, IV, hormones, weight loss.</div>
+          <p style="margin-top:14px">Who AI named instead of you, on the same questions:</p>
+          <div class="chips"><span>Nore Women's Health</span><span>Dr. Cheryl Kinney</span><span>Evolve, Dr. Tricia Shimer</span><span>Andrea's Med Spa</span><span>Hydrate IV Bar</span><span>North Dallas Dermatology</span><span>MAXiM Hair Restoration</span><span>Gameday Men's Health</span></div>
+          <p class="note" style="margin-top:8px">Your audit also flagged Suzanne Robinson, named in 7 of 24.</p>
+        </div>
+      </div>
+      <details><summary>The good news, and how we measured</summary><div class="in-d">
+        <p>Your site is doing real work. AI quoted at least 6 of your pages on Dec 9, including your Dallas clinic, weight loss, tirzepatide and hair restoration pages. That's the foundation the new site keeps.</p>
+        <p>We asked ChatGPT (gpt-5.5) and Perplexity (sonar), with web search on, 4 patient-style questions that mention 75240 or the Galleria: women's hormone therapy, IV and Botox, GLP-1 weight loss, and PRP hair restoration. Run Dec 9, 2026 at about 9pm Central. AI answers change from run to run, so this is a snapshot. The "0 of 24" number comes from your Local AI Registry audit, which asks wider Dallas questions without your zip code. Google listing data and search volumes are from DataForSEO and Google Ads, Dec 9, 2026.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============ NEW BLOCK ============ -->
+<section id="block">
+  <div class="wrap">
+    <div class="parthead center rv">
+      <h2>Your new block is busier. <span class="serif blue">Here's who's there.</span></h2>
+      <p class="lead">We asked ChatGPT what a patient near Dallas Parkway and Frankford would ask. Measured Dec 9, 2026, around 17110 Dallas Parkway.</p>
+    </div>
+    <div class="row">
+      <div class="col c6 rv d1"><div class="card stat">
+        <div class="big" style="color:#8A5A00">3rd</div>
+        <p><b>Hormones and weight loss nearby.</b> ChatGPT named you third, behind a clinic two blocks away. It still gave your Alpha Road address.</p>
+      </div></div>
+      <div class="col c6 rv d2"><div class="card stat">
+        <div class="big" style="color:#C2361A">0 of 6</div>
+        <p><b>Botox and IV nearby.</b> ChatGPT named 6 med spas around your new suite. Navara wasn't one of them.</p>
+      </div></div>
+    </div>
+    <div class="card rv" style="margin-top:16px">
+      <ul class="board" style="margin-top:0"><li><span class="who"><b>Unscripted Medicine</b><small>2 blocks away. Hormones, pellets, GLP-1s, Botox.</small><small>Google rating not in our search</small></span><span class="res bad">#1 hormones</span></li><li><span class="who"><b>Skyn Lab Med Spa</b><small>About 1 mile. Botox, IV, PRP.</small><small>5.0 from 117 reviews*</small></span><span class="res bad">#1 Botox + IV</span></li><li><span class="who"><b>deNovo Health &amp; Aesthetics</b><small>About 1 mile. Physician-led Botox, HRT, GLP-1s.</small><small>5.0 from 61 reviews</small></span><span class="res bad">Named</span></li><li><span class="who"><b>Enliven You Aesthetics</b><small>About 2 miles. Botox and IV, prices posted.</small><small>5.0 from 75 reviews</small></span><span class="res bad">Named</span></li><li><span class="who"><b>Oasis Med Spa &amp; Laser</b><small>Half a mile. Injectables and laser.</small><small>4.6 from 209 reviews</small></span><span class="res meh">Most reviews</span></li><li style="background:#E7EDFC;border-radius:10px;padding-left:10px;padding-right:10px"><span class="who"><b>Navara Health (you)</b><small>17110 Dallas Pkwy, Suite 118. All of the above, plus telehealth.</small><small>5.0 from 31 reviews</small></span><span class="res meh">#3, old address</span></li></ul>
+      <p class="note" style="margin:12px 0 0">*Skyn Lab's count is from a med spa directory. Unscripted's Google listing didn't come up in our search.</p>
+    </div>
+    <div class="analogy rv" style="margin-top:16px"><b>The read:</b> your 5.0 stars match anyone on this block. What you're missing is the count, the address and the Botox and IV pages tied to Dallas Parkway. Unscripted does almost exactly what you do, two blocks away, and AI already calls them the first pick. That's the spot we go after first.</div>
+  </div>
+</section>
+
+<!-- ============ WORTH ============ -->
+<section id="worth">
+  <div class="wrap">
+    <div class="calc rv">
+      <span class="partno" style="background:#1F4FE0">PART 2</span>
+      <h2>What getting picked <span class="serif">is worth.</span></h2>
+      <p>About 2,580 Texans a month search these Dallas treatments on Google alone. Pick a share and a first-visit amount.</p>
+      <div class="presets" id="share">
+        <p>Your share of those searches</p>
+        <button type="button" data-s="0.1">1 in 10</button><button type="button" data-s="0.25" class="on">1 in 4</button><button type="button" data-s="0.5">1 in 2</button>
+      </div>
+      <div class="presets" id="spend">
+        <p>First visit</p>
+        <button type="button" data-p="200">$200 weight loss</button><button type="button" data-p="300" class="on">$300 average</button><button type="button" data-p="500">$500 aesthetics</button>
+      </div>
+      <div class="eq">
+        <div class="t"><b id="srch">645</b><span>searches</span></div><span class="op">&times;</span>
+        <div class="t"><b>2.3%</b><span>book</span></div><span class="op">&times;</span>
+        <div class="t"><b id="pv">$300</b><span>visit</span></div><span class="op">=</span>
+      </div>
+      <div class="money"><span id="rev">$4,451</span> <small>a month in first visits</small></div>
+      <p class="note">Estimate. It doesn't count weight-loss patients who stay and pay every month.</p>
+      <div class="covers"><b>What covers this plan:</b> two weight-loss patients who stay six months, at your $200 to $300 a month, cover a full month.</div>
+      <div class="wait"><b>Cost of waiting:</b> each month the old address stays up is about <b id="wait">$4,451</b> in first visits going to the names AI lists instead.</div>
+      <details><summary>See every search we counted</summary><div class="in-d scroll">
+        <table class="tbl" id="kw"><thead><tr><th>Search</th><th class="n">A month</th><th class="n">Bookings</th><th class="n">Worth</th></tr></thead><tbody>
+          <tr><td>botox dallas</td><td class="n">1,000</td><td class="n"></td><td class="n"></td></tr>
+        </tbody></table>
+        <p class="note" style="margin-top:10px">Google Ads search volume, Texas, 12-month average, pulled Dec 9, 2026 via DataForSEO. "IV therapy dallas" returned no data, so it's left out. 2.3% is Ruler Analytics' average lead-to-booking rate. First-visit amounts are your own numbers from our call.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY NOW ============ -->
+<section class="paper">
+  <div class="wrap">
+    <div class="center rv">
+      <h2>AI names a short list. <span class="serif blue">The spots fill once.</span></h2>
+      <p class="lead">Each answer we ran named 5 or 6 clinics. That's the whole shelf.</p>
+    </div>
+    <div class="row">
+      <div class="col c3 rv d1"><div class="card stat"><div class="big">5 to 6</div><p>Clinics named per AI answer we ran on Dec&nbsp;9.</p></div></div>
+      <div class="col c3 rv d2"><div class="card stat"><div class="big">1.2%</div><p>Of local businesses ChatGPT recommends at all. SOCi, 2026.</p></div></div>
+      <div class="col c3 rv d3"><div class="card stat"><div class="big">This fall</div><p>When the doctor-backed clinic opened across the tollway.</p></div></div>
+    </div>
+    <div class="card rv" style="margin-top:16px;text-align:center">
+      <p style="margin:0;color:#0B1A2E;font-size:18px"><b>One hormone and weight-loss clinic per area.</b> Far North Dallas, Dallas Parkway spot: <span class="res good">Open as of Dec 10, 2026</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FIX ============ -->
+<section id="fix">
+  <div class="wrap">
+    <div class="parthead center rv">
+      <span class="partno">PART 3</span>
+      <h2>Triage first. <span class="serif blue">Then the long game.</span></h2>
+      <p class="lead">Stop the bleeding in weeks. Then build the presence that brings patients for years.</p>
+    </div>
+    <div class="row">
+      <div class="col c6 c3 rv d1"><div class="card plan">
+        <span class="letter">A</span><h3>One address, everywhere</h3>
+        <span class="fixes">Fixes #2</span>
+        <ul><li>New suite on Google, Yelp, Bing and 40+ directories</li><li>You update Google once. We sync the rest.</li><li>Barbershop photos reported and buried</li></ul>
+      </div></div>
+      <div class="col c6 c3 rv d2"><div class="card plan">
+        <span class="letter">B</span><h3>One name, one phone</h3>
+        <span class="fixes">Fixes #3</span>
+        <ul><li>Point every "Optimize by JaeNix" listing to Navara</li><li>Old reviews credited where we can</li><li>One phone number across the web</li></ul>
+      </div></div>
+      <div class="col c6 c3 rv d3"><div class="card plan">
+        <span class="letter">C</span><h3>The right Google tag</h3>
+        <span class="fixes">Fixes #4</span>
+        <ul><li>Categories for med spa, weight loss, hormones</li><li>3 posts a week on your Google listing</li><li>Review QR code that asks for a photo</li></ul>
+      </div></div>
+      <div class="col c6 c3 rv d1"><div class="card plan">
+        <span class="letter">D</span><h3>Your new website, free</h3>
+        <span class="fixes">Fixes #1 and #2</span>
+        <ul><li>Rebuilt on WordPress. You own it.</li><li>Keeps the pages AI already quotes</li><li>New address on every page</li></ul>
+      </div></div>
+      <div class="col c6 c3 rv d2"><div class="card plan">
+        <span class="letter">E</span><h3>New front doors</h3>
+        <span class="fixes">Fixes #1</span>
+        <ul><li>Blogs on Botox, IV and hormones in North Dallas</li><li>A press release each quarter</li><li>Spammy links cleaned, good ones added</li></ul>
+      </div></div>
+      <div class="col c6 c3 rv d3"><div class="card plan">
+        <span class="letter">F</span><h3>A monthly report</h3>
+        <span class="fixes">Proof</span>
+        <ul><li>Which AI answers name you</li><li>Calls and directions from Google</li><li>What we did, in plain words</li></ul>
+      </div></div>
+    </div>
+
+    <div class="row" style="margin-top:20px">
+      <div class="col c6 rv">
+        <h3>The first 90 days</h3>
+        <div class="tlw"><span class="fill"></span><ol class="tl">
+          <li><b>Week 1: kickoff</b><span>Steve reviews your account. Your 90-day clock starts.</span></li>
+          <li><b>Weeks 1 to 3: triage</b><span>Address, name, phone and Google tag fixed everywhere.</span></li>
+          <li><b>Week 4: new site live</b><span>Your pages, your new suite, built for AI to read.</span></li>
+          <li><b>Month 2: press and posts</b><span>First press release. Blogs for Botox, IV and hormones.</span></li>
+          <li class="goal"><b>Day 90: the goal</b><span>AI names Navara Health, at your new address, for Botox, IV and hormones.</span></li>
+        </ol></div>
+      </div>
+      <div class="col c6 rv d2">
+        <h3>Why your head start compounds</h3>
+        <svg viewBox="0 0 440 240" role="img" aria-labelledby="hcT" style="width:100%;height:auto"><title id="hcT">Your history stacks up month by month. A clinic that starts six months later begins at zero.</title>
+          <line x1="30" y1="200" x2="430" y2="200" stroke="#E1E4EA" stroke-width="2"/>
+          <g fill="#1F4FE0">
+            <rect class="bar" x="40" y="180" width="40" height="20" rx="5"/><rect class="bar" x="102" y="160" width="40" height="40" rx="5"/><rect class="bar" x="164" y="136" width="40" height="64" rx="5"/><rect class="bar" x="226" y="110" width="40" height="90" rx="5"/><rect class="bar" x="288" y="80" width="40" height="120" rx="5"/><rect class="bar" x="350" y="46" width="40" height="154" rx="5"/>
+          </g>
+          <g fill="#FFC9BD"><rect class="bar" x="306" y="188" width="22" height="12" rx="3"/><rect class="bar" x="368" y="176" width="22" height="24" rx="3"/></g>
+          <g font-family="Hanken Grotesk,Arial" font-size="16" fill="#5a6474" text-anchor="middle"><text x="60" y="222">Mo 1</text><text x="184" y="222">Mo 3</text><text x="370" y="222">Mo 6</text></g>
+          <text x="40" y="36" font-family="Hanken Grotesk,Arial" font-size="17" font-weight="700" fill="#1F4FE0">You</text>
+          <text x="290" y="168" font-family="Hanken Grotesk,Arial" font-size="16" fill="#C2361A" text-anchor="end">Late starter</text>
+        </svg>
+        <div class="analogy"><b>Like a GLP-1 plan.</b> You start low and stay consistent, and results build each month. Ads were the crash diet. Reviews, pages and press stack up, and a later clinic has to out-build all of it. That makes you harder to move out. Not impossible, so the work keeps going.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICE ============ -->
+<section class="paper" id="price">
+  <div class="wrap">
+    <div class="parthead center rv">
+      <span class="partno">PART 4</span>
+      <h2>We heard you on budget. <span class="serif blue">Here's the smaller plan.</span></h2>
+      <p class="lead">Fix the foundation first. Add more once patients are back.</p>
+    </div>
+    <div class="row">
+      <div class="col c6 rv d1"><div class="card price">
+        <span class="badge">FREE SITE THROUGH DEC 17</span>
+        <h3>Own Your Market</h3>
+        <div class="amt">$3,000 <small>a month, month to month</small></div>
+        <ul>
+          <li class="gift"><b>Full website rebuild, free.</b> A $15,000 value. Start by Thursday, Dec 17, 2026.</li>
+          <li>Your Google listing, fully managed. 3 posts a week.</li>
+          <li>40+ directories synced to your new address</li>
+          <li>Old name and phone merged into Navara Health</li>
+          <li>Review QR code, with unhappy reviews sent to you first</li>
+          <li>SEO blogs for Botox, IV and hormones</li>
+          <li>One press release every quarter</li>
+          <li>Spammy links cleaned up</li>
+          <li>Monthly report in plain words</li>
+        </ul>
+        <a class="btn" href="https://buy.stripe.com/9B6fZhgrHesi5ia0YrejK01" target="_blank" rel="noopener" style="width:100%;text-align:center">Start my first month <span class="chev">&rsaquo;</span></a>
+        <p class="note" style="margin:10px 0 0">No contract. Cancel any month.</p>
+      </div></div>
+      <div class="col c6 rv d2">
+        <div class="card">
+          <h3>Your first 3 months</h3>
+          <div class="same">
+            <div class="t"><b>$9,000</b><span>3 months</span></div><span class="op">+</span>
+            <div class="t"><b><s>$15,000</s> $0</b><span>website</span></div><span class="op">=</span>
+            <div class="t win"><b>$9,000</b><span>all in</span></div>
+          </div>
+          <p style="margin-top:12px">You keep the website even if you cancel.</p>
+          <h3 style="margin-top:18px">Add when you're ready</h3>
+          <ul class="price later" style="list-style:none;padding:0">
+            <li>Explainer videos for YouTube and social</li>
+            <li>Website care: security, updates, new pages</li>
+            <li>"Best of" list placements</li>
+          </ul>
+          <p class="note">These come with our $5,000 plan. We'll look at it together on day 90.</p>
+        </div>
+        <div class="card" style="margin-top:16px;text-align:center">
+          <svg class="seal" viewBox="0 0 140 140" role="img" aria-label="90-day guarantee seal"><circle cx="70" cy="70" r="64" fill="#1F4FE0"/><circle cx="70" cy="70" r="52" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="4 5"/><text x="70" y="70" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-size="34" font-weight="700" fill="#fff">90</text><text x="70" y="94" text-anchor="middle" font-family="Hanken Grotesk,Arial" font-size="16" fill="#DCE5FF">DAYS</text></svg>
+          <h3>Named in AI in 90 days, or we work free.*</h3>
+          <p style="margin:0">If AI isn't naming Navara Health for the services we agree on by day 90, we keep working at no charge until it does.</p>
+          <p class="note" style="margin:10px 0 0">*As long as your accounts stay in good standing. If Google, ChatGPT or another AI platform bans or suspends your listing or account, the 90-day clock pauses until it's restored.</p>
+        </div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <div class="col c6 rv"><div class="card">
+        <h3>Who you'll work with</h3>
+        <div class="person"><span class="av">BD</span><div><b>Bridgette DeBrino</b><span>Your main contact. Opened two practices herself.</span></div></div>
+        <div class="person"><span class="av">SL</span><div><b>Steve Lee</b><span>Founder and CEO. Reviews your plan.</span></div></div>
+        <div class="person"><span class="av">CC</span><div><b>Caron Cooper</b><span>Runs the team doing the work.</span></div></div>
+      </div></div>
+      <div class="col c6 rv d1"><div class="card">
+        <h3>What we've done for others</h3>
+        <p><b>Launch release on Yahoo Finance.</b> For you: a press release about your new clinic.</p>
+        <p><b>#1 YouTube explainer for its topic.</b> For you: available when you add videos.</p>
+        <p style="margin:0"><b>compeyecare.com blog post, live in 5 days.</b> For you: Botox and IV posts for North Dallas.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section id="next">
+  <div class="wrap">
+    <div class="cta rv">
+      <h2>Ready? <span class="serif">Start your first month.</span></h2>
+      <p>Start by Thursday, December 17, 2026 and your website is&nbsp;free. Bridgette sets up a 30-minute kickoff right after.</p>
+      <a class="btn" href="https://buy.stripe.com/9B6fZhgrHesi5ia0YrejK01" target="_blank" rel="noopener">Start Own Your Market, $3,000 <span class="chev">&rsaquo;</span></a>
+      <p class="contact">Questions first? Text or call Bridgette DeBrino &middot; <b>(561) 436-0607</b> &middot; <a class="t" href="mailto:bridgette@localairegistry.com?subject=Navara%20Health%20proposal">bridgette@localairegistry.com</a></p>
+      <p class="note" style="color:#9FB0CC;margin:0 0 6px">Secure checkout by Stripe. Month to month, cancel any month.</p>
+      <p class="note" style="color:#9FB0CC;margin:0">Offer valid through Thursday, December 17, 2026. After that, the site is $15,000 on its own.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <details>
+      <summary>Sources</summary>
+      <div class="in-d">
+        <p>Our call with Jessica Boggs, Bridgette DeBrino and Kody Muffoletto (Dec 9, 2026): revenue figures, ad spend, lead sources, first-visit amounts, priorities and the new competitor are in Jessica's own words. Jessica's booking note (Dec 9, 2026) on the move, the Google re-verification and the barbershop photos. Local AI Registry audit run during the call: 0 of 24 questions, Suzanne Robinson named in 7 of 24, 2 of 11 trust signals passing, 48 linking sites with about half flagged as spam.</p>
+        <p>DataForSEO, Dec 9, 2026: ChatGPT (gpt-5.5) and Perplexity (sonar) answers with web search for 4 patient-style questions near 75240; Google business listing for Navara Health (5.0 stars, 31 reviews, primary category Nurse practitioner); Google Ads search volumes for Texas, 12-month averages. New-location check, Dec 9, 2026: ChatGPT (gpt-5.5) answers for hormones and GLP-1 weight loss, and for Botox and IV, near Dallas Parkway and Frankford (75248); Google listings for med spas within 2 miles of 17110 Dallas Pkwy (DataForSEO); Skyn Lab review count from medspascout.com; Enliven You from medicalspaproviders.com. mypeptidematch.com and jaenixmedspa.com listings for Optimize by JaeNix at 5301 Alpha Rd, Suite 34, Room 21, (214) 890-6180, 21 reviews. navarahealthtx.com, read Dec 9, 2026.</p>
+        <p>Ruler Analytics average lead conversion rate (2.3%). SOCi Local Visibility Index (2026). Examples of our work: Yahoo Finance copy of our launch release (Aug 25, 2026); YouTube explainer ranking from DataForSEO (Nov 17, 2026); compeyecare.com blog post (Nov 2026). Revenue and patient figures on this page are estimates.</p>
+        <p>AI is evolving every day, and Local AI Registry's dedicated local AI research team is always figuring out the best approach.</p>
+      </div>
+    </details>
+    <p style="margin-top:16px">&copy; 2026 Local AI Registry</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><span>Free website through Dec 17.</span><a class="btn small" href="#next">Next step <span class="chev">&rsaquo;</span></a></div>
+
+<script>
+/* ES5 only. Page is complete without JS. */
+(function(){
+  var d=document, root=d.documentElement;
+  var PW='navara', SLUG='navara-health';
+  var TRACK_URL='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec';
+
+  /* Tracker: logs opens and password entries to the LAIR Google Sheet (same as IFHO) */
+  var team=false; try{ if(/[?&]team=1/.test(location.search)) localStorage.setItem('lairTeam','1'); team=localStorage.getItem('lairTeam')==='1'; }catch(e){}
+  function track(ev){ if(!TRACK_URL||team) return; var i=new Image(); i.src=TRACK_URL+'?p='+encodeURIComponent(SLUG)+'&e='+ev+'&t='+(+new Date()); }
+  track('open');
+
+  /* Gate */
+  var f=d.getElementById('gform');
+  if(f){ f.onsubmit=function(e){ if(e&&e.preventDefault) e.preventDefault();
+    var v=(d.getElementById('pw').value||'').replace(/^\s+|\s+$/g,'').toLowerCase();
+    if(v===PW){ track('unlock'); try{sessionStorage.setItem('nv_ok','1');}catch(x){} root.className=root.className.replace(/\s*locked/g,''); window.scrollTo(0,0); }
+    else { track('wrong'); d.getElementById('perr').innerHTML='That password didn\'t work. Check Bridgette\'s text.'; }
+    return false; }; }
+
+  root.className+=' js';
+
+  /* Reveal on scroll */
+  var els=d.querySelectorAll('.rv, .finding, .card, .fart');
+  function show(el){ if(el.className.indexOf(' in')<0) el.className+=' in'; }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){ for(var i=0;i<en.length;i++){ if(en[i].isIntersecting){ show(en[i].target); io.unobserve(en[i].target);} } },{rootMargin:'0px 0px -8% 0px'});
+    for(var i=0;i<els.length;i++) io.observe(els[i]);
+  } else { for(var j=0;j<els.length;j++) show(els[j]); }
+
+  /* Calculator */
+  var kws=[["botox dallas",1000],["med spa dallas",1000],["semaglutide dallas",210],["medical weight loss dallas",170],["hormone replacement therapy dallas",90],["testosterone therapy dallas",90],["prp hair restoration dallas",10],["hormone therapy for women dallas",10]];
+  var CONV=0.023, share=0.25, price=300, TOTAL=0;
+  for(var k=0;k<kws.length;k++) TOTAL+=kws[k][1];
+  function money(n){ n=Math.round(n); var s=String(n), out=''; while(s.length>3){ out=','+s.slice(-3)+out; s=s.slice(0,-3);} return '$'+s+out; }
+  function num(n){ return money(n).slice(1); }
+  function render(){
+    var tb=d.querySelector('#kw tbody'), html='', total=0;
+    for(var i=0;i<kws.length;i++){ var b=kws[i][1]*share*CONV, r=b*price; total+=r;
+      html+='<tr><td>'+kws[i][0]+'</td><td class="n">'+num(kws[i][1])+'</td><td class="n">'+b.toFixed(1)+'</td><td class="n">'+money(r)+'</td></tr>'; }
+    if(tb) tb.innerHTML=html;
+    d.getElementById('rev').innerHTML=money(total);
+    d.getElementById('wait').innerHTML=money(total);
+    d.getElementById('pv').innerHTML=money(price);
+    d.getElementById('srch').innerHTML=num(TOTAL*share);
+  }
+  function group(id,attr,set){
+    var bs=d.querySelectorAll('#'+id+' button');
+    for(var i=0;i<bs.length;i++){ bs[i].onclick=function(){ for(var k=0;k<bs.length;k++) bs[k].className=''; this.className='on'; set(+this.getAttribute(attr)); render(); }; }
+  }
+  group('share','data-s',function(v){share=v;});
+  group('spend','data-p',function(v){price=v;});
+  render();
+
+  /* Sticky mobile CTA */
+  var st=d.getElementById('sticky'), nx=d.getElementById('next');
+  function onScroll(){ var y=window.pageYOffset||root.scrollTop; var on=y>500 && nx.getBoundingClientRect().top>window.innerHeight; st.className=on?'sticky show':'sticky'; }
+  window.addEventListener('scroll',onScroll,false); onScroll();
+})();
+</script>
+</body>
+</html>
