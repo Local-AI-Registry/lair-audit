@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex">
+<title>Fresh Clinics: Month 1 Audit Proposal · Local AI Registry</title>
+<script>(function(){var ok=false;try{ok=sessionStorage.getItem('freshclinicsPropUnlocked')==='1';}catch(e){} if(!ok) document.documentElement.className+=' locked';})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Cormorant:wght@500&family=Hanken+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1F4FE0;--blue7:#1A43C0;--ink:#0B1A2E;--paper:#F4F1EA;--tint:#E7EDFC;--muted:#4A5568;--soft:#A8B2C1}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:Cormorant,Georgia,serif;font-weight:500;letter-spacing:-.01em;text-wrap:balance;margin:0}
+p,li{text-wrap:pretty}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+header{padding:22px 0}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:17px}
+.brand svg{width:26px;height:26px}
+.for{font-size:15px;color:var(--muted)}
+.eyebrow{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.hero{padding:48px 0 40px}
+.hero h1{font-size:clamp(40px,7vw,68px);line-height:1.05;margin-top:12px}
+.lead{font-size:20px;color:var(--muted);max-width:620px;margin:18px 0 0}
+section{padding:40px 0}
+h2{font-size:clamp(30px,4.4vw,40px);line-height:1.1}
+.body{color:var(--muted);margin:12px 0 0}
+.areas{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.areas li{background:#fff;border-radius:16px;padding:18px 18px 20px;display:flex;flex-direction:column;gap:4px}
+.areas i{font-style:normal;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:15px;color:var(--blue)}
+.areas b{font-size:18px;line-height:1.3}
+.areas span{font-size:16px;line-height:1.5;color:var(--muted)}
+.gets{margin:20px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:20px 40px}
+.gets b{display:block;font-size:18px}
+.gets span{color:var(--muted);font-size:17px}
+.weeks{background:var(--tint);border-radius:16px;padding:24px 26px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.weeks b{display:block;font-family:"Bricolage Grotesque",sans-serif;color:var(--blue);font-size:16px}
+.weeks span{font-size:17px}
+.offer{background:var(--ink);color:#fff;border-radius:24px;padding:36px;display:flex;gap:40px;align-items:center}
+.price{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(56px,9vw,80px);line-height:.9;letter-spacing:-.03em}
+.price small{display:block;margin-top:10px;font-family:"Hanken Grotesk",sans-serif;font-weight:400;font-size:16px;letter-spacing:0;color:var(--soft)}
+.offer h2{color:#fff}
+.offer p{color:var(--soft);margin:10px 0 0}
+.btn{display:inline-block;margin-top:20px;padding:15px 24px;background:var(--blue);color:#fff;border-radius:12px;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:17px;text-decoration:none}
+.btn:hover{background:var(--blue7)}
+.btn:focus-visible{outline:2px solid #FF5A3C;outline-offset:2px}
+.held{display:block;margin-top:14px;font-size:16px;color:var(--soft)}
+footer{padding:32px 0 48px;font-size:15px;color:var(--muted)}
+/* Password gate */
+#gate{display:none}
+.locked body{overflow:hidden}
+.locked #gate{display:flex;position:fixed;inset:0;z-index:9999;background:var(--ink);align-items:center;justify-content:center;padding:20px}
+#gate .gcard{background:var(--paper);border-radius:22px;max-width:420px;width:100%;padding:34px 28px;text-align:center}
+#gate h1{font-size:34px;line-height:1.1;margin:14px 0 8px}
+#gate p{font-size:16px;color:var(--muted);margin:0 0 20px}
+#gate input{width:100%;font-size:18px;padding:14px 16px;border:2px solid #CECBB8;border-radius:12px;background:#fff;color:var(--ink);margin-bottom:12px}
+#gate input:focus{outline:none;border-color:var(--blue)}
+#gate button{width:100%;font-size:17px;font-weight:700;padding:15px;border:0;border-radius:12px;background:var(--blue);color:#fff;cursor:pointer;font-family:inherit}
+#gate .gerr{color:#C2361A;font-size:15px;min-height:20px;margin:10px 0 0}
+#gate small{display:block;margin-top:16px;color:var(--muted);font-size:14px}
+@media (max-width:760px){
+  body{font-size:17px}
+  .areas{grid-template-columns:1fr 1fr}
+  .gets{grid-template-columns:1fr}
+  .weeks{grid-template-columns:1fr;gap:16px}
+  .offer{flex-direction:column;align-items:flex-start;gap:24px;padding:28px 24px}
+  .lead{font-size:18px}
+}
+@media (max-width:520px){.areas{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gateH">
+  <form class="gcard" id="gateF" autocomplete="off">
+    <div class="brand" style="justify-content:center"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 21h-6.2L12 13.6 8.2 21H2z" fill="#1F4FE0"/><path d="M12 2l2.7 5.1H9.3z" fill="#FF5A3C"/></svg>Local AI Registry</div>
+    <h1 id="gateH">Your private proposal</h1>
+    <p>Prepared for Kate von Pueckler and Ed Onggo at Fresh Clinics. Enter the password from our&nbsp;email.</p>
+    <label class="sr" for="gatePw">Password</label>
+    <input id="gatePw" type="password" placeholder="Password" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button type="submit">Open the proposal</button>
+    <div class="gerr" id="gateErr" aria-live="polite"></div>
+    <small>Questions? Bridgette, (561) 436-0607</small>
+  </form>
+</div>
+
+<header>
+  <div class="wrap">
+    <span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 21h-6.2L12 13.6 8.2 21H2z" fill="#1F4FE0"/><path d="M12 2l2.7 5.1H9.3z" fill="#FF5A3C"/></svg>Local AI Registry</span>
+    <span class="for">For Kate and Ed, Fresh Clinics · December&nbsp;9,&nbsp;2026</span>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Month 1 audit proposal</div>
+    <h1>Win “medical director” in&nbsp;AI.</h1>
+    <p class="lead">When someone asks AI for a medical director, Fresh Clinics should be the answer. Month 1 maps how, and who does&nbsp;what.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Diagnose before we&nbsp;treat.</h2>
+    <p class="body">No one writes a treatment plan without a consult. Month 1 is that consult. We check all 11 places AI looks, including the work your team and agencies already have&nbsp;moving.</p>
+    <ol class="areas">
+        <li><i>1</i><b>AI questions</b><span>The exact questions people ask ChatGPT and Gemini when they look for a medical director.</span></li>
+        <li><i>2</i><b>Trusted profiles</b><span>Trustpilot and other profiles AI checks to decide who is legit.</span></li>
+        <li><i>3</i><b>Reviews</b><span>What people say about Fresh Clinics on Trustpilot, Reddit and beyond.</span></li>
+        <li><i>4</i><b>Directory listings</b><span>Crunchbase and other directories, all saying the same thing about you.</span></li>
+        <li><i>5</i><b>Photos</b><span>Images with code behind them, so AI knows what they show.</span></li>
+        <li><i>6</i><b>Press releases</b><span>News sites AI can still read. Many big outlets now block it.</span></li>
+        <li><i>7</i><b>Website and SEO</b><span>How your site is organized, so AI can read it fast and in full.</span></li>
+        <li><i>8</i><b>Website management</b><span>The fixes themselves, made for you in Webflow.</span></li>
+        <li><i>9</i><b>YouTube videos</b><span>A 12-month topic plan. The scripts and descriptions are what AI reads.</span></li>
+        <li><i>10</i><b>Outside articles</b><span>Mentions of Fresh Clinics on sites AI already trusts.</span></li>
+        <li><i>11</i><b>Best-of guides</b><span>Rankings that name Fresh Clinics for medical directors.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What you get by day&nbsp;30.</h2>
+    <ul class="gets">
+      <li><b>Where you stand today</b><span>What ChatGPT, Gemini and Google say now when asked for a medical&nbsp;director.</span></li>
+      <li><b>The Blueprint</b><span>One way to name and describe Fresh Clinics everywhere, so AI connects every&nbsp;mention.</span></li>
+      <li><b>A who-does-what plan</b><span>Every step assigned to us, your team or your current agency. No&nbsp;overlap.</span></li>
+      <li><b>An honest second opinion</b><span>Notes on work in motion, like the state hub, PR and&nbsp;YouTube.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="weeks">
+      <div><b>Week 1</b><span>You share analytics, Webflow access and who owns&nbsp;what.</span></div>
+      <div><b>Weeks 2 and 3</b><span>We audit all 11 areas, with screenshots as&nbsp;proof.</span></div>
+      <div><b>Week 4</b><span>We walk you through the plan, step by&nbsp;step.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="wrap">
+    <div class="offer">
+      <div class="price">$5,000<small>Month 1 audit</small></div>
+      <div>
+        <h2>Then you&nbsp;decide.</h2>
+        <p>Keep any piece in house, or hand it to us. Month to month, no contract. Backed by our 90-day guarantee: Fresh Clinics in AI&nbsp;answers.</p>
+        <a class="btn" id="payBtn" href="https://buy.stripe.com/00w14n3EV3NEcKC4aDejK03" target="_blank" rel="noopener">Approve Month 1</a>
+        <span class="held">Price held 7 days, through December&nbsp;16. The first name AI trusts gets harder to move every&nbsp;month.</span>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">AI is evolving every day, and Local AI Registry's dedicated local AI research team is always figuring out the best approach. Questions? Bridgette, (561)&nbsp;436-0607.</div>
+</footer>
+
+<script>
+/* ES5 only. */
+(function(){
+  var d=document;
+  function $(id){ return d.getElementById(id); }
+  /* Tracker: logs opens, password entries and payment clicks to the LAIR Google Sheet */
+  var TRACK_URL='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec';
+  var SLUG='freshclinics-proposal';
+  var team=false; try{ if(/[?&]team=1/.test(location.search)) localStorage.setItem('lairTeam','1'); team=localStorage.getItem('lairTeam')==='1'; }catch(e){}
+  function track(ev){ if(!TRACK_URL||team) return; var i=new Image(); i.src=TRACK_URL+'?p='+encodeURIComponent(SLUG)+'&e='+ev+'&t='+(+new Date()); }
+  track('open');
+  /* Password gate (a light lock, not real security) */
+  var PW='freshclinics';
+  var gf=$('gateF');
+  if(gf){ gf.onsubmit=function(ev){ if(ev&&ev.preventDefault) ev.preventDefault(); var v=($('gatePw').value||'').replace(/^\s+|\s+$/g,'').toLowerCase();
+      if(v===PW){ track('unlock'); try{sessionStorage.setItem('freshclinicsPropUnlocked','1');}catch(e){} d.documentElement.className=d.documentElement.className.replace(/\s*locked/g,''); window.scrollTo(0,0); }
+      else { track('wrong'); $('gateErr').innerHTML='That password didn\'t match. Check our email and try again.'; }
+      return false; };
+    if(/locked/.test(d.documentElement.className)){ try{$('gatePw').focus();}catch(e){} } }
+  var pb=$('payBtn'); if(pb){ pb.onclick=function(){ track('pay'); }; }
+})();
+</script>
+</body>
+</html>
