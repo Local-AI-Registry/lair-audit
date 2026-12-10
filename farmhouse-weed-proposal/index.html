@@ -409,8 +409,7 @@ header.bar .wrap{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-a
         <h3>Optional add-ons</h3>
         <p style="font-size:16px">Billed on a separate link. Tick any to see your&nbsp;total.</p>
         <label class="opt"><input type="checkbox" class="ad" data-v="2000"><span class="w"><b>Social media</b><span>8 videos, 8 posts and 12 stories a month. <a href="#social">See what&rsquo;s&nbsp;included</a></span></span><span class="p">$2,000/mo</span></label>
-        <label class="opt"><input type="checkbox" class="ad em" data-v="1500"><span class="w"><b>Email, basic</b><span>A weekly email to your customer&nbsp;list.</span></span><span class="p">$1,500/mo</span></label>
-        <label class="opt"><input type="checkbox" class="ad em" data-v="3000"><span class="w"><b>Email, full service</b><span>Weekly emails plus automatic flows, like a welcome series and a nudge for lapsed&nbsp;customers.</span></span><span class="p">$3,000/mo</span></label>
+        <label class="opt"><input type="checkbox" class="ad" data-v="2000"><span class="w"><b>Email marketing</b><span>A weekly email to your customer list, written and sent for&nbsp;you.</span></span><span class="p">$2,000/mo</span></label>
         <div class="total" aria-live="polite">Your monthly total<b id="tot">$5,000</b><span id="totL">Full Local AI Services only</span></div>
       </div></div>
     </div>
@@ -560,7 +559,7 @@ footer ol{padding-left:20px;margin:10px 0}footer li{margin-bottom:6px}
   bp(0);
   setInterval(function(){ if(bpAuto && d.visibilityState!=='hidden'){ var r=$('blueprint').getBoundingClientRect(); if(r.top<w.innerHeight && r.bottom>0) bp(bpSel+1); } },4500);
 
-  /* Price builder (one email tier at a time) */
+  /* Price builder */
   var ads=d.querySelectorAll('.ad');
   function money(n){ return '$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
   function sum(){ var t=5000, parts=['Full Local AI Services'];
