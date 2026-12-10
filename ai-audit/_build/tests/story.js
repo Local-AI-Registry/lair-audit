@@ -5,7 +5,7 @@
 // Run from _build: tests/serve.sh node tests/story.js [<slug> ...]   (no slugs = every demo business)
 const {chromium,devices}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();
 const slugs=process.argv.slice(2).length?process.argv.slice(2):fs.readdirSync(__dirname+'/../../sets').map(f=>f.replace(/\.json$/,''));
-const U='http://localhost:9314/ai-audit/',D=__dirname+'/shots/';let bad=0;const fail=(...a)=>{bad++;console.log('FAIL',...a)};
+const U='http://localhost:9314/ai-audit-story/',D=__dirname+'/shots/';let bad=0;const fail=(...a)=>{bad++;console.log('FAIL',...a)};
 const ALL={role:'The owner',rival:'',agency:'Yes, they just started',grow:['Botox'],spend:400,visits:2.5,margin:40,newpm:20,cap:5,source:'Google',mspend:2000,goal:'Beat a competitor'};
 const FF={valid:true,code:'LAIRFF90',label:'$1,500 off for 3 months',name:'Friends and family',amount_off:150000,percent_off:null,duration:'repeating',duration_in_months:3,program:'ff',redeem_by:null};
 const BADTXT=/NaN|undefined|\bnull\b|\$0(?![\d,.])|(^|\s)[–-](\s|$)/m;
@@ -25,7 +25,7 @@ for(const s of slugs){
   if(!r.has){fail(...tag,'no story on #story:',r.hash);await c.close();continue}
   const m=r.t.match(BADTXT);if(m)fail(...tag,'bad text:',JSON.stringify(r.t.slice(Math.max(0,m.index-70),m.index+40)));
   if(r.h1.trim().length<20||/–|—/.test(r.h1))fail(...tag,'weak or dashed headline:',r.h1);
-  for(const id of ['st-top','st-sum','st-answer','st-hold','st-prize','st-plan'])if(!r.ids.includes(id))fail(...tag,'missing section',id);
+  for(const id of ['st-top','st-sum','st-answer','st-asked','st-hold','st-blue','st-prize','st-cost','st-plan'])if(!r.ids.includes(id))fail(...tag,'missing section',id);
   if(r.side)fail(...tag,'page scrolls sideways');if(r.wide.length)fail(...tag,'wider than the screen:',r.wide);
   if(mode==='promo'&&!/\$3,500/.test(r.t))fail(...tag,'promo price not shown');
   if(mode==='all'&&sz==='laptop'){

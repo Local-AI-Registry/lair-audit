@@ -1,8 +1,13 @@
-"""Build the main ai-audit page (ai-audit/index.html), the sales-call version of the audit.
-usage: python3 sales.py ../index.html biz/<slug>.json [biz/<slug>.json ...]
+"""Build an audit page from a template and the business files.
+  python3 sales.py ../index.html biz/<slug>.json ...                                      main page (ai-audit/), sales.tpl.html: the step-by-step sales-call flow
+  python3 sales.py --tpl story.tpl.html ../../ai-audit-story/index.html biz/<slug>.json ...   the scrolling story (ai-audit-story/)
 Reuses make() from hudbuild3.py so the numbers match the current tool exactly."""
 import json, os, re, sys
 D = os.path.dirname(os.path.abspath(__file__)) + '/'
+TPL = 'sales.tpl.html'
+if sys.argv[1] == '--tpl':
+    TPL = sys.argv[2]; del sys.argv[1:3]
+STORY = TPL == 'story.tpl.html'
 out, SRCS = sys.argv[1], sys.argv[2:]
 src = open(D + 'hudbuild3.py').read()
 ns = {'__file__': D + 'hudbuild3.py'}
@@ -28,7 +33,10 @@ for s in SRCS:
     pr = J.get('price') or {}
     if pr.get('value'):
         cur = '' if pr.get('currency') in (None, 'USD') else pr['currency'] + ' '
-        p['priceLabel'] = '%s$%s, the %s (%s)' % (cur, f"{round(pr['value']):,}", pr.get('label', 'average spend'), pr.get('source', ''))
+        if STORY:
+            p['priceLabel'] = '%s$%s, the %s (%s)' % (cur, f"{round(pr['value']):,}", pr.get('label', 'average spend'), pr.get('source', ''))
+        else:
+            p['priceLabel'] = 'Starts at the %s: %s$%s (%s)' % (pr.get('label', 'average spend'), cur, round(pr['value']), pr.get('source', ''))
     SETS[J['slug']] = p
 VO = {v['n']: v for v in json.load(open(D + 'vouch.json'))}
 # the same 12, in the same order and with the same short captions, as the AMP proposal's "Trusted by" grid
@@ -69,7 +77,10 @@ L = EX['plan'].split('\n'); i = L.index('NOV') + 1; PLAN12 = []
 for j in range(i, len(L) - 1, 2):
     if re.match(r'^(Year-in-review|Work streams)', L[j]): break
     PLAN12.append([L[j], L[j + 1]])
-t = open(D + 'sales.tpl.html').read()
+t = open(D + TPL).read()
+if STORY:  # the story lives in ai-audit-story/ and shares ai-audit/'s fonts and live map
+    t = t.replace('url(assets/', 'url(../ai-audit/assets/').replace("'map-light.html?v=1'", "'../ai-audit/map-light.html?v=1'")
+    t = t.replace('content="https://audit.localairegistry.com/ai-audit/"', 'content="https://audit.localairegistry.com/ai-audit-story/"')
 # the verified business record is called the Blueprint on this page
 def blueprint(x):
     if isinstance(x, list):

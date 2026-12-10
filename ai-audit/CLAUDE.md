@@ -1,20 +1,34 @@
 # ai-audit: the one-link AI visibility audit
 
-Live at https://audit.localairegistry.com/ai-audit/ (search box loads any business in it).
-This is the audit people get: Find → Scan → the story, one scrolling page (`vStory()`) told like the USDP and AMP proposals.
-Reps screen-share the same page on calls; phones, tablets and laptops all get the same story, with a sticky chapter bar to jump around.
-A cover, "The short version", then the same six chapters (plus the cost section) for every audit, filled with its own data: where you stand, your local market, why AI is overlooking you, the fix (the 11-spoke Blueprint), why now, the cost, what it's worth (then the plan and Get started).
-Old chapter links still work (`LEG`): `#score`, `#ask`, `#checks`, `#why`, `#plan`, `#worth`, `#value`, `#prop` open the story at that section.
+There are two audit pages, built from the same business data by the same build (`_build/build.sh`):
+- **Main audit, https://audit.localairegistry.com/ai-audit/** (`_build/sales.tpl.html`): the step-by-step sales-call flow every rep uses.
+  Find (map and search) → Scan (with the intake questions) → Score → Ask AI → 11 checks (the Blueprint) → Why us → Plan → Proposal.
+  This is the flow from before the scrolling story (commit 6406225a, #74), with later fixes carried over: full audits are team-only,
+  link previews (og tags) and the live map from the start.
+- **Story audit, https://audit.localairegistry.com/ai-audit-story/** (`_build/story.tpl.html`): the scrolling story told like the USDP and
+  AMP proposals (`vStory()`), for bigger, more tailored pitches. It shares `ai-audit/`'s fonts (`assets/`) and live map (`map-light.html`).
+  The preview pages (`/a/<id>/`) read their facts from this page (see "The preview").
+
+Main page flow, in detail:
+This is the sales-call version: a light, 16:9 screen-share flow for walking a prospect through the audit on a call:
+Find → Scan → Score (3 steps: score, leaderboard, What it's worth) → Ask AI (2 steps) → 11 checks (What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (4 steps: overview, Will it pay?, Compare, First 12 months) → Proposal (2 steps: the executive summary, then the proposal).
+Value comes before cost, as in the first version: what you could make, where it goes now, then the price and how many new customers cover it.
+The old Rivals and Worth it? chapters are folded in: "Heating up" is a tag on the Score leaderboard (`momStats()`), and Will it pay? is Plan step 2,
+with "Pays for itself at N new customers a month" under the price on the overview (`beLine()`, with a "See the math" link).
+← → keys step through everything; 1 to 9 jump to a chapter; `?b=<slug>#<chapter>` links straight in (chapter ids: score, ask, checks, why, plan, prop).
+Old links still work (`HALIAS`): `#value` opens What it's worth, `#worth` opens Will it pay?, `#rival` opens the leaderboard.
 The older dark version stays at https://audit.localairegistry.com/ai-audit/classic.html. `v2/index.html` only forwards to the main page.
 
-`index.html`, `classic.html`, `map-bg.html`, `map-light.html`, `three.min.js`, `fix-ill.json` and `sets/` here are BUILT files. Never hand-edit them.
+`index.html`, `classic.html`, `map-bg.html`, `map-light.html`, `three.min.js`, `fix-ill.json` and `sets/` here, and everything in `../ai-audit-story/`, are BUILT files. Never hand-edit them.
 Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 
 ## Source (`_build/`)
-- `sales.tpl.html` + `sales.py`: the main page. `sales.py` reuses `make()` from `hudbuild3.py`, so every number matches.
+- `sales.tpl.html` + `sales.py`: the main page (`../index.html`). `sales.py` reuses `make()` from `hudbuild3.py`, so every number matches.
+- `story.tpl.html`: the story page, built by `sales.py --tpl story.tpl.html ../../ai-audit-story/index.html ...` (which points its fonts and map at `../ai-audit/`).
+  A change meant for both pages has to be made in both templates.
 - `hud.tpl.html`: the classic page template (all screens, styles, scripts).
 - `hudbuild3.py`: merges the classic template with every business's data into `../classic.html`.
-- `build.sh`: the one command to rebuild both. It lists every business included.
+- `build.sh`: the one command to rebuild all three pages (main, story, classic). It lists every business included, once per page.
 - `biz/<slug>.json`: one business's scan (score, AI answers, 11 checks, competitors, traffic, volumes).
   Optional sidecars: `dir_<slug>.json` (directory check), `dirc_<slug>.json` (competitors' directories),
   `packs_<slug>.json` (Google map pack), `vol2_`/`kwlocal_`/`kwfull_` (keyword volumes), `mom_<slug>.json` (rival momentum, `MOM_SPEC.md`).
@@ -26,10 +40,11 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   the home screen and the scan (real streets and roaming people). It starts loading at once and the drawn map stays hidden
   (`mapwait`, a plain background) until it fades in, so the page never swaps maps; the drawn map shows only if the live one fails or takes over 8s.
 - `quiktox-audit.html`, `qx6.py`, `extract.json`, `art.json`, `vouch.json`, `hud_ev.json`, `hud_fix.json`, `logos.json`: shared content (Quiktox demo data, news, references, illustrations, logos).
-- `tests/`: Playwright checks, run from `_build`. Main page: `tests/serve.sh node tests/story.js [<slug> ...]` (every demo
-  business with no answers, all answers and a friends-and-family code, on a laptop, a tablet and a phone: no script errors, no NaN,
-  null, $0 or lone dash, no sideways scroll, every chapter there, old chapter links open the story, Get started opens checkout),
-  plus `saved.js`, `notscored.js`, `rebrand.js`, `v2map.js` (map and checkout) and `shell.js`. Classic page: `tests/audt.js` and the others.
+- `tests/`: Playwright checks, run from `_build`.
+  Main page: `tests/serve.sh node tests/v2.js <slug> [<slug> ...]` (every chapter, errors and overflow), `tests/v2r.js` (window sizes and phones),
+  `tests/fallback.js` (no answers, all answers and a friends-and-family code: no NaN, $0 or empty headline), `notscored.js` (also: full audits are
+  team-only), `saved.js`, `intro.js`, `v2map.js` (map and checkout) and `shell.js`.
+  Story page: `tests/story.js [<slug> ...]`, `story-notscored.js`, `story-saved.js` and `rebrand.js`. Classic page: `tests/audt.js` and the others.
 
 ## Speed (first load)
 - Each demo business's data is its own file, `sets/<slug>.json`, fetched when that demo opens (`loadSet()`); the page keeps only
@@ -40,7 +55,46 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - sales.py strips comments and indentation from the styles and the main script. Fonts are self-hosted (no Google Fonts, also
   in `map-light.html`, which reuses the page's cached font files). The live map starts loading right away.
 
-## The story (`vStory()`)
+## Main page notes
+- Plan has 4 steps: the overview, Will it pay? (`vWorth()`), the full agency comparison (`extract.json` "cmp") and the month-by-month plan
+  (`extract.json` "plan"). In the 11 checks, "What we found" shows each check's chart and findings table (`found` in biz JSON).
+- Checkout (Get started, or the proposal's payment link): step 1 takes name, email, phone and a promo code (checked by
+  `/billing/promo`), then `/billing/subscribe` creates the subscription and step 2 shows Stripe's Payment Element inside
+  the popup (Stripe.js from js.stripe.com; card numbers never touch our servers). Prices and codes live in Stripe.
+  Next never opens checkout. Reps (team key) also get "Send follow-ups" on the proposal, which calls `/leads`.
+- Tests: `tests/v2map.js` checks the live map and the checkout. Set `MAPLIBRE_DIST` to a local maplibre-gl/dist/ folder
+  to test the live map where map tiles are blocked.
+- Look: matches the new website (/home/drafts/home-2/): self-hosted fonts from home/assets/fonts, regular-weight Hanken headlines in grey then ink, Bricolage eyebrows, blue pill buttons (a trailing arrow becomes a chevron chip via chipify()), hairline cards on white. It lives in the "2026 site look" block at the end of the stylesheet.
+- Phones and tablets (in person): a bottom bar (`dock()`: Back, chapter and step, Next) replaces the top buttons; swipe left or
+  right anywhere outside tables, sliders and side-scrolling rows moves a step; the screen stays awake (Wake Lock) once
+  touched; Add to Home Screen opens it full screen. Why us shows the case studies as a swipeable row with a counter. On small
+  phones the agency comparison has a Basic / Intermediate / Advanced picker, and each 12-month row puts its months on a
+  full-width line. The test scripts click `#dock [data-nav="next"]` on phones.
+- Status names and colors are the same on every screen: Passed (green), Needs work (amber), Failed (red), in that order.
+  A check lair-api couldn't score has no status (`st` null or empty, e.g. Web management when the speed test times out twice): it reads
+  "Not scored" (grey, `stName()` returns 'u'), is counted on its own ("N not scored" beside the totals, only when N > 0), and is never
+  listed as something to fix. Test: `tests/serve.sh node tests/notscored.js` (lair-api mocked).
+- Why us: only the plastic surgery (New York) chart has real monthly data. The other cards have real start and end visits;
+  the months between are a seeded path with its own shape per card (`shape` in `CARDS`, `cseries()`; flat year with a
+  seasonal ripple, a lag, a climb with small pullbacks), drawn as a smooth line (`spath()`), labeled
+  "Illustrative path; real start and end" until their monthly visits are added to `CARDS` in `sales.tpl.html`.
+- 11 checks: the flywheel in blue first (What we do: the Blueprint slide), then Your results, where each check turns red, amber or
+  green (status, finding, one "you vs. competitors" measure). Switching tabs animates each node from one color to the other (`WMODE`, `.fw.flip`).
+  Phones get the same wheel sized for the screen (`.fwm`: numbered nodes around the Blueprint, no outer labels) with the check names in a
+  2-column list under it; both animate on the switch.
+  When no competitor does better on the measure, its label adds "nobody nearby does better yet".
+- Blueprint slide (11 checks, What we do): each check shows its "how we fix it" drawing from the classic page
+  (`hud_fix.json`), written by sales.py to `../fix-ill.json` with "record" renamed Blueprint ("Your Blueprint™", same as the
+  team's LAIR-11-checks-animations files), loaded only when the slide opens, and replayed every 7 seconds while on screen.
+- Assurances follow the business type (`trustMed()`): medical practices
+  show $750K insured / HIPAA BAA / US-based team; everyone else (dispensaries, shops, vets, unknown types, and the first screen before a business is picked) shows Guaranteed
+  by day 90 / Month to month / US-based team, the Why us panel reads "Easy to say yes to", the plan and proposal cards drop
+  the badge row (their list already says it), and Why us is titled "Our clients' results" (all case studies are medical).
+- Proposal: the rep's send button reads "Email or text this proposal" (it calls `/leads`), so nothing says "rep only" on screen.
+- Area exclusivity is described without a set distance ("one business like yours per area").
+- What it's worth uses the house math: searches a month × 2.3% (Ruler Analytics) × the average price, with a slider (the story page adds more factors, below).
+
+## The story page (`ai-audit-story/`, `vStory()` in `story.tpl.html`)
 Every section's headline is the finding itself, one sentence with a real number; one picture each; the source under it. Built only
 from the audit's own data: a section without its data is left out, never shown with dashes. Serif headings use Newsreader
 (`assets/newsreader*.woff2`, OFL). Motion follows the USDP proposal (the north star): the page is read like a story, so every
@@ -65,7 +119,8 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   headline words rise in one by one, chips pop, the phone cycles through the assistants (typed question, a dashed beam from the
   assistant answering, dots, the answer), shooting stars, pointer parallax. Off for reduced motion.
 - One core message, said once (`st-sum`): a short, pointed headline ("AI names you in X of Y answers. About Z <noun>s a month go
-  to someone else."), then one quiet card of dots (`stSumDots()`, `.stsumd`: one dot per AI answer, a row for "You" and a row
+  to someone else."), then the AI score card (`.staisc`: their score, the top rival nearby, the area average, and "The 11 things in your Blueprint raise it"
+  linking to the wheel), then one quiet card of dots (`stSumDots()`, `.stsumd`: one dot per AI answer, a row for "You" and a row
   for the leader, plus one line with the searches a month), then "Why, and what we do about it" as a light list (`.stwhy3`: the
   top 3 findings, always one strength, each a colored dot, the number in bold and an arrow to its section, plus a Day 90 row
   linking to the plan). The summary ends with a quiet "What we looked at" line (answers read, searches, rivals, months of data) and the "Share the preview" button (`.stmeth`); the cover stays clean: kicker, prepared for, headline, one lead sentence and the phone. After a jump from one of these rows, a navy "Back to summary" pill (`.stback`) floats at the bottom;
@@ -78,10 +133,13 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   (`stHelp(text, example)` shows one line: the specific example built from their data, else the general line). The fix is told
   inside the story: chapter 3 ends with a navy link card into the Blueprint ("These N usually take a separate vendor each. We fix
   them as one plan: the Blueprint"), and the plan timeline lists each month's checks (`FIXM`). Gap cards carry no fix line.
-- 1 How AI picks a business (`st-answer`, was "Where you stand"; the chapter card's line is "AI picks businesses differently than Google. Here's how, in six pictures.", never "the bad news"): opens with `stHow()` ("How AI picks a business", the primer for anyone new
-  to AI search), then one section (`#st-search` is an anchor span in it), "How AI answers today" (`st-answer-1`; `#st-answer-2` and
-  `#st-score` are anchor spans inside it): their biggest search as a chat beside one board (who AI names near you as bars, you
-  included, plus pills for answers naming you per assistant), then the searches that matter, and the Google visits chart when visits are falling.
+- 1 How AI picks a business (`st-answer`): opens with `stHow()` (section `st-how`, "What AI looks for. And how you measure up today."),
+  a static scorecard, no scrolling book and no rule numbers: one card per rule (`RULEW` name, `LRT[i][2]` explanation, this business's own
+  result, green good / coral bad / blue context), each linking to the section that proves it. Fewer than 3 rows with data: left out.
+  Then "How AI answers today" (`st-answer-1`; `#st-search`, `#st-answer-2`, `#st-score` are anchor spans) and "Every question we asked"
+  (`st-asked`): one row per question with a check or cross per assistant ("No reply" when an assistant returned nothing) and who was
+  named instead (AI's names, else "Google's map:" names), plus the brand question ("Asked about you by name"). It is there to talk
+  through how AI sees them, question by question. Stacked rows on phones.
 - 2 Your local market (`st-market`, `stLocalSecs(A,L,INS,part)`), in this order: who owns the town on Google's map (share of map pack
   spots, specialists holding #1, names containing the town; holds a `#st-pack` anchor, and the map pack matrix shows only when this
   section has no data), your Google visits, what people search for plus search demand and cost per click, then the local search
@@ -91,25 +149,26 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   thing we'd do for this business, built from its own data (its service and town, the map leader, the first searched service, the
   peak month and the month work starts). The Google Ads
   total is no longer its own section; it lives in the cost section's "it's not ads" line (the `adv` insight points at `st-cost`).
-- 3 Why AI is overlooking you (`st-why`; nav: "What's missing"): the gap cards (the head-to-head and trust scale were cut: they said "they have more proof" four
-  times; `#st-h2h`/`#st-trust` are anchor spans, and every measure against the rival sits in a closed table under the cards) (`st-hold-1`, `gapViz()`): AMP-style "What your practices
-  have in common" cards: a picture shaped by the data (directory tiles right/wrong/missing/not checked, % tiles, a search result
-  list for yes/no, one icon per item for small counts, area circles with "N× more" for big counts, timed lanes with the good line
-  for lower-is-better), a big number, the finding and the one-line fix. One passed check spans the full width.
-- 4 The fix, the 11-spoke Blueprint (`st-hold`, `stBlue()`): starts all brand blue (`data-mode="pre"`), then when it scrolls into view
+- 3 There is no "What's missing" chapter any more: the gap cards ("You pass X of 11") said the same as the Blueprint wheel, so the
+  section is switched off (`if(0)holdS=...` in `vStory()`) and every link to `st-hold-1` points at `st-blue`. Act 3 is only the name
+  change (`stRebrand()`), when there is one.
+- 4 The 11 checks, the 11-spoke Blueprint (`st-hold`, `stBlue()`; headline "These 11 things raise your AI score of N. You pass X of 11 today"): starts all brand blue (`data-mode="pre"`), then when it scrolls into view
   each spoke animates to today's status color (`now`); reduced motion shows today's colors at once. A toggle ("The Blueprint" /
   "Your status today", `data-bm`) switches between the two any time; once tapped, the scroll animation leaves it alone. No all-green
   "after" view (everything green after the fix says nothing). Tap a spoke (or its chip) for today's finding and what we do. Then what's working.
-- 5 Why now (`st-now`, `stNow()`): the monthly flow (people who ask AI and book, split into "Go to you" in brand blue and "Go to
+- 5 Why now (`st-now`, `stNow()`): headline in dollars when there is a price ("Waiting isn't free: about $X a month. That's $Y over a year",
+  lost customers × spend), the year tile in dollars too; the monthly flow (people who ask AI and book, split into "Go to you" in brand blue and "Go to
   someone else" in red, the two ends far apart), the most-named rival's lead, a rival heating up, falling visits, customers lost a month, one
   business per area.
 - The cost (`st-cost`, `stCost()`, a section with no chapter card, "One team instead of nine"): the old way (big total, "9 contracts ·
   9 teams" pill, a segmented bar and the vendor list from `VEND`), a large "vs" badge, then the Blueprint card (ring of 11 dots with
   the Local AI Registry logo in the middle, the plan price, pills: All 11 spokes, One team, Month to month, and the monthly savings).
+- Order: worth comes before cost. `vStory()` runs `chS+act1+act2+act3+act4+act5+act7+act6+planS`: Why now, What it's worth, Cost, Plan
+  (nav: Summary, How AI picks, Your market, The 11 checks, Why now, Worth it, Cost, Plan). The plan (`st-plan`) is its own section after the cost.
 - 6 What it's worth (`st-prize`): see below.
 - What it's worth: "N new customers a month pays for it", lost customers × average spend, then:
 - The prize, told in patients, not big dollar totals: "N new patients a month covers the plan; AI sends about M a month
-  elsewhere" (dots), then where the M come from (`stChain()`; the math lives in one place, `RATE()`, `capN()` in `sales.tpl.html`):
+  elsewhere" (dots), then where the M come from (`stChain()`; the math lives in one place, `RATE()`, `capN()` in `story.tpl.html`):
   searches a month × 2.3% act (Ruler Analytics) × 36% let AI help them choose (rater8 2026 Patient Choice Report: 36% of
   patients who looked for a doctor in the past year named AI tools as an influence) × for plastic surgery only (`SURG()`,
   category `plas`) 38% of consults go on to surgery (Boudreault et al., Annals of Plastic Surgery 2016, UC Davis: 262 of 687)
@@ -123,7 +182,7 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   a closing band ("Be the name AI gives in <town>." + the guarantee + Get started), and "How we measured".
 - Checkout (Get started, top bar or plan): step 1 takes name, email, phone and a promo code (`/billing/promo`), then
   `/billing/subscribe` and Stripe's Payment Element in the popup. Prices and codes live in Stripe.
-- The guarantee is worded the same everywhere (`G` in `sales.tpl.html`): "You appear in AI answers by day 90, or billing stops and we
+- The guarantee is worded the same everywhere (`G` in `story.tpl.html`): "You appear in AI answers by day 90, or billing stops and we
   keep working until you do."
 - Phones (`@media (max-width:600px)`, the last blocks in the story CSS): a one-row top bar where the chapter links fold into a
   "current chapter" pill (`.stcur`, number + name, updated on scroll) that opens them as a dropdown (`nav.open`); the cover phone
@@ -141,8 +200,8 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   `<details>`; `stTo()` opens it when a link points inside). Checks use plain names (`SHORTC`: Reviews, News coverage, Search basics,
   Photo tags, Website care, AI tracking, Articles about you, Best-of lists), "Google's top 3 map spots" never "map pack", and the plan
   phases (`PHS`) avoid SEO terms. The worth section shows "Based on $X average spend per <noun>. Change" (`stSpendVis()`).
-- Design pass 3 (calm, clean): nav labels are short (Summary, How AI picks, Your market, What's missing, The fix, Why now, Cost,
-  Worth it, Plan) so the bar fits from 1024px (between 601 and 1180px the number dots and the wordmark hide). Chapter cards have no
+- Design pass 3 (calm, clean): nav labels are short (Summary, How AI picks, Your market, The 11 checks, Why now, Worth it, Cost,
+  Plan) so the bar fits from 1024px (between 601 and 1180px the number dots and the wordmark hide). Chapter cards have no
   big outlined number (it disagreed with the nav's numbering). Navy is kept for chapter cards, the Blueprint price card, the price
   card and the closing band; callouts (`.stcall`), the worth total (`.stworth2`) and a lone "What it means" are white cards.
 - CSS class names are global and short ones clash: `.ld` is the full-page loader cover (it blanked the cost section once), `.bk` is a
@@ -154,36 +213,14 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 - Assurances follow the business type (`trustMed()`). Never promise one business per area or an open spot: the wording is soft
   ("Limited spots": "We take on a small number of businesses like yours in each area") so more than one practice in a town can be
   taken on later. The root `index.html` still mentions area exclusivity; it is off-limits for edits, so change it only on request.
-- Chapter 2 opens by teaching (`stHow()`, section `st-how`, class `stlrn`): six drawn frames (`LRF` drawings, `LRT` words), picture
-  beside words with sides alternating, stacked on phones: people ask now, one answer not ten links, AI recommends who it can trust
-  (what others say about you is folded in here), trust is earned by looking the same everywhere, AI can only recommend what it can
-  read, and the snowball. Words are the same for every business; frame 5's bubble uses their missing service (`SCX.miss`). Each
-  frame ends with a link to the part of their audit it explains (`.lrgo`, hidden when that section isn't in the audit); only those
-  links carry their numbers. It reads like a picture book (`lrBook()`): the stage pins under the nav and each stretch of scrolling
-  (80% of a screen) turns one page as one upward move: the page drifts up and fades out while the next rises from below and
-  fades in (the old one is mostly gone first), following the scroll itself (scrubbed, backwards too). When scrolling stops
-  mid-turn it finishes to the nearer page, so a turn is never on screen at rest. Nothing to click, just
-  page dots, "1 of 6" and a quiet "Scroll" hint. The ↑ and ↓ keys turn pages while the book is on screen. Pages fill the screen's height but never get wider than the
-  chapter card (8px more margin each side on phones); type sized with vh/vw. Reduced motion switches pages without sliding.
-  The chapter card is the header (no second header in the book; `.lrhd` is hidden), so page 1 follows it. Each page is centered
-  on the screen. Wider screens mix three layouts (`lrA` headline over the picture with the words under it, `lrB` words beside the
-  picture, `lrC` a headline | words row over a wide picture), in the order A B C A B C; phones stack picture then words.
-  On wider screens the headline is never under the picture (fine on phones).
-  A page too tall for the screen switches to `lrB` first; if it still does not fit, `.lrtight` drops the grey "why" lines.
-  Each drawing plays once when its page shows. If a frame still can't fit the screen (short or landscape phones), the frames just stack.
-  The book ends on a 7th page, the scorecard (`.lrS`): "Six rules. Here's how you're doing on each." One row per rule with
-  this business's own result (green good, coral bad, blue context) and a jump to its section: 1 search trend (`stMarket().chg`),
-  2 named in n of m answers, 3 checks passing, 4 their name change (`RB`) else directory listings, 5 the demand insight
-  (services the homepage never mentions), 6 who AI names most (`AIM`, only when `AIM[0]` equals rule 2's count, so the rows never disagree). Fewer than six rows: "on the ones we measured". A rule without data drops out (fewer than 3: no page);
-  a row whose section is missing loses its link. After the book one line bridges into their answers ("Rule 2 says AI gives
-  one answer. Here's whose name it gave when we asked.").
-  The rules carry through the rest of the story: sections that prove a rule open with a small pill, "Rule 3 · AI recommends who
-  it can trust" (`stRule()`, `RULE_FOR`, words in `RULEW`): How AI answers today (2), What people search for (5), Your name change
-  (4), What holds you back and Why AI trusts some businesses more (3), The clock (6). Chapter openers call back to them: What's
-  missing (rule 3), The fix (one plan covers all six rules), Why now (rule 6, with who AI names most from `stLeader()`, the same
-  count as the scorecard; if that's them, no "gap" line). Add a rule to a section only when the section really shows it.
-  Live audit only: these teaching frames stay in this page. Never copy them into client proposal pages or the `/a/<id>/` preview;
-  those go to the client and this is too much background for them.
+- Rules carry through the story as a small pill over the section that proves one ("How AI picks" + the rule's name and its one-line
+  explanation, `stRule()`, `RULE_FOR`, `RULEW`, `LRT`): How AI answers today and Every question we asked, the Blueprint, the name
+  change, What people search for, The clock. No numbers on the rules (there were too many numbers: rules, checks, questions, score).
+  The rules live only in this page, never in client proposals or the `/a/<id>/` preview.
+- Takeaway pairing: `vStory()` wraps a `stSo()` with the `stHelp()` right after it; the regex must not cross a `</p>` or `</div>`, or a
+  section with no `stHelp()` swallows the sections after it.
+- Questions can't freeze: `drawQ()` wraps `drawQ0()`; if drawing a question throws, that question is marked skipped and the next
+  one shows. `addFinding()` in `qAnswer` is guarded the same way. (Both templates.)
 - Explainer scenes (`stScene()`, `SCN`, `SCN_FOR`, words from `SCX`): a quiet, plain-language picture beside the headline of the
   sections where one explains the idea (`stSec()` puts them in `.sthx`: headline left, scene right; stacked under 900px): Google's top 3 map spots (map),
   searchers to AI to two lanes (worth), the road to day 90 (plan). Only these. How AI answers, what people search for, the name
@@ -206,11 +243,11 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   dead_examples:[],ok_examples:[],src}}`. Data comes from DataForSEO (Labs historical rank overview per site for visits, Ads search
   volume and a live SERP from the client's city for the old name, Backlinks for links and 404 pages, the ChatGPT scraper asking about
   each name); cite it with the date in each `src`. Client data stays in lair-api, never in this public repo. Test: `tests/rebrand.js`.
-- The old step-by-step screens (`vScore`, `vAsk`, `vChecks`, `vWhy`, `vPlan`, `vProp`, `vSum`) are no longer reachable.
+- In the story page, the old step-by-step screens (`vScore`, `vAsk`, `vChecks`, `vWhy`, `vPlan`, `vProp`, `vSum`) are not reachable; they are the main page.
 
-## No intro story
-The six-scene intro that used to play over a saved audit link on first open was removed (it didn't fit the scrolling
-story). A saved link opens straight to the audit; `?intro=1` does nothing. `notscored.js` checks it never comes back.
+## Intro (main page only)
+The six-scene intro plays over a saved audit link only with `?intro=1` (full audits are team-only, so visitors never reach it). "Watch the intro"
+shows on the Proposal's summary with `?intro=1`. Test: `intro.js`. The story page has no intro.
 
 ## One count of "AI answers that name you"
 `aiTally()`: AI assistants only (not the Google search column) on everyday searches (not searches for the business's own name).
@@ -274,7 +311,7 @@ og tags use the ~80KB jpg because WhatsApp skips previews over 300KB; the png st
   keeping each one's business name). Testing from a saved copy: `python3 ai-audit/_build/teaser.py --json <file> <id>`.
 - Why a separate static page: the full audit page holds the method (check names, what fixes each, the plan, the vendor math). The
   teaser has only the facts it shows baked in: no API call, no method in its source.
-- Its facts come from the real page through the opt-in `window.__teaserData` hook in `sales.tpl.html` (only with `?_teaser=1`),
+- Its facts come from the story page (`/ai-audit-story/`) through the opt-in `window.__teaserData` hook in `story.tpl.html` (only with `?_teaser=1`),
   read by `_build/teaser/extract.js`, so its numbers always match the full audit. The look is `_build/teaser/tpl.html`.
 - Shows: their AI result and a real answer (labeled Google's map when it is), who AI names (top 3 rivals with at least 1 mention), the
   patients and spend going elsewhere, the 11-check score as locked dots plus ONE sample finding, how we differ from a rankings report,
@@ -283,7 +320,7 @@ og tags use the ~80KB jpg because WhatsApp skips previews over 300KB; the png st
 - Automatic: `.github/workflows/share-links.yml` runs every 10 minutes, asks lair-api (`GET /audits?since=`, team key in the
   `LAIR_TEAM_KEY` repository secret) for audits finished in the last 14 days and runs `share.py --new` for those without a page,
   then commits and publishes. Actions tab > "Share links for new audits" > Run workflow runs it right away.
-- The story's cover has "Share the preview" (`[data-stshare]`): the phone share sheet on touch screens, else it copies `/a/<id>/`.
+- The story page's summary has "Share the preview" (`[data-stshare]`): the phone share sheet on touch screens, else it copies `/a/<id>/`.
   Until that page exists (`shareProbe()` checks `card.png`) it says the preview is ready in a few minutes.
 - `t/<id>/` (the first two mockups) only forward to `/a/<id>/`.
 

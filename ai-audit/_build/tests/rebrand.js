@@ -1,7 +1,7 @@
 // A name change our team researched (lair-api PUT /audits/<id>/rebrand) shows as "Your name change" in the story, with its
 // insight; an audit without one shows neither. Run from _build: tests/serve.sh node tests/rebrand.js
 const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();let bad=0;const fail=(...a)=>{bad++;console.log('FAIL',...a)};
-const U='http://localhost:9314/ai-audit/',D=__dirname+'/shots/',SET=JSON.parse(fs.readFileSync(__dirname+'/../../sets/illume-med-spa.json','utf8'));
+const U='http://localhost:9314/ai-audit-story/',D=__dirname+'/shots/',SET=JSON.parse(fs.readFileSync(__dirname+'/../../sets/illume-med-spa.json','utf8'));
 const CORS={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'};
 const months=[],old=[],nw=[];for(let i=0;i<12;i++){months.push('2025-'+String(i+1).padStart(2,'0'));old.push(i<5?1000:i<7?400:0);nw.push(i<4?0:i*20)}
 const RB={old:'Old Name Spa',new:'New Name Clinic',old_site:'oldname.com',new_site:'newname.com',asof:'Dec 1, 2025',
