@@ -550,6 +550,41 @@ footer a{color:var(--blue)}
 #cdi .sgift span{font:700 15px/1.25 var(--head);color:#0B1A2E}
 @media (max-width:760px){#cdi .simct{width:auto}}
 #cdi .sbr.rv2 b{font-size:20px;color:#2F9E6E}#cdi .sbn{margin:8px 0 0;font-size:11.5px;line-height:1.35;color:var(--mute);max-width:none}
+
+/* sim v3: nothing on top of the scene */
+#cdi .sim{height:auto;display:flex;flex-direction:column;background:#fff}
+#cdi .simf{position:static;width:auto;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 26px;background:#fff;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;padding:16px 20px;backdrop-filter:none}
+#cdi .sg{margin:0}
+#cdi .sg button.srch{width:auto}
+#cdi .sreset{align-self:flex-end;padding-bottom:8px}
+#cdi .sim canvas{position:relative;height:480px;order:0;background:radial-gradient(ellipse at 50% 45%,#FCFAF6 0%,#F3EEE4 60%,#ECE5D8 100%)}
+#cdi .simct{position:static;width:auto;display:flex;align-items:center;gap:24px;flex-wrap:wrap;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:16px 22px;text-align:left}
+#cdi .simct>b{font-size:40px}
+#cdi .simct>span{max-width:120px;line-height:1.3}
+#cdi .simb{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin:0;padding:0 0 0 24px;border-top:0;border-left:1px solid var(--line);flex:1}
+#cdi .sbr{flex-direction:column;align-items:flex-start;gap:4px;margin:0}
+#cdi .sbr span{font-size:12px}
+#cdi .sbr b,#cdi .sbr.pp b,#cdi .sbr.rv2 b{font-size:24px}
+#cdi .sgift{margin:0 0 0 auto;padding:8px 14px 8px 8px}
+#cdi .sgi{width:52px;height:52px}
+#cdi .sbn{display:none}
+#cdi .simi{position:static;width:auto;display:none;opacity:1;transform:none;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:16px 22px;grid-template-columns:1fr 300px;gap:6px 28px;align-items:center}
+#cdi .simi.on{display:grid}
+#cdi .simi .sik{grid-column:1}
+#cdi .simi>p:first-of-type{grid-column:1;margin:0}
+#cdi .simi svg{grid-column:2;grid-row:1/span 4}
+#cdi .simi .sil{grid-column:1}
+#cdi .simi .simsx{grid-column:1;margin:0}
+@media (max-width:760px){
+#cdi .simf{justify-content:flex-start;gap:12px}
+#cdi .sim canvas{height:360px}
+#cdi .simct{gap:14px;padding:14px}
+#cdi .simb{border-left:0;padding:0;gap:16px}
+#cdi .sgift{margin:0;width:100%}
+#cdi .simi{grid-template-columns:1fr;padding:14px}
+#cdi .simi svg{grid-column:1;grid-row:auto}
+}
+#cdi .simf{order:-1}#cdi .simi .sik{justify-self:start}
 </style>
 </head>
 <body>
@@ -1593,7 +1628,7 @@ var MAPB="M143,400L143,400L145,401L147,400L147,400L148,399L148,397L148,394L147,3
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
  var scene=new T.Scene();
  var cam=new T.OrthographicCamera(-1,1,1,-1,-400,400);
- scene.add(new T.HemisphereLight(0xffffff,0xD9CFBD,0.88));
+ scene.add(new T.HemisphereLight(0xffffff,0xE8E1D3,1.0));
  var sun=new T.DirectionalLight(0xfff6ea,0.7);sun.position.set(-28,60,22);sun.castShadow=true;
  sun.shadow.mapSize.set(2048,2048);var sc=sun.shadow.camera;sc.left=-50;sc.right=50;sc.top=50;sc.bottom=-50;sc.near=1;sc.far=200;sun.shadow.bias=-0.0006;sun.shadow.radius=4;
  scene.add(sun);
@@ -1603,9 +1638,9 @@ var MAPB="M143,400L143,400L145,401L147,400L147,400L148,399L148,397L148,394L147,3
  // ---- town: 5x5 calm blocks ----
  var N=5,S=12,H=N*S/2;
  function mat(c,o){var m=new T.MeshStandardMaterial({color:c,roughness:.92,metalness:0});if(o)for(var k in o)m[k]=o[k];return m}
- var ground=new T.Mesh(new T.CircleGeometry(H*1.5,64),mat(0xE2D9C8));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;root.add(ground);
+ var ground=new T.Mesh(new T.CircleGeometry(H*1.45,64),new T.MeshBasicMaterial({color:0xE4DCCC}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;root.add(ground);
  var bG=new T.BoxGeometry(1,1,1);
- var padM=mat(0xEFE9DD),bldM=mat(0xFFFFFF),bldM2=mat(0xF7F3EC),treeM=mat(0xBFCDB2),trunkM=mat(0xD2C6B0);
+ var padM=new T.MeshLambertMaterial({color:0xF1ECE2}),bldM=mat(0xFFFFFF),bldM2=mat(0xF7F3EC),treeM=mat(0xBFCDB2),trunkM=mat(0xD2C6B0);
  var crown=new T.SphereGeometry(1,16,12),trunk=new T.CylinderGeometry(.14,.18,.9,8);
  function tree(x,z,s){var c=new T.Mesh(crown,treeM);c.scale.set(s,s*1.15,s);c.position.set(x,.9+s,z);c.castShadow=true;root.add(c);var t=new T.Mesh(trunk,trunkM);t.position.set(x,.6,z);root.add(t)}
  var mid=2;
@@ -1614,20 +1649,19 @@ var MAPB="M143,400L143,400L145,401L147,400L147,400L148,399L148,397L148,394L147,3
   var pad=new T.Mesh(bG,padM);pad.scale.set(9,.3,9);pad.position.set(cx,.15,cz);pad.receiveShadow=true;root.add(pad);
   if(i===mid&&j===mid)continue;
   if((i===1&&j===3)||(i===3&&j===0)){ // parks
-   for(var k=0;k<6;k++)tree(cx+(rnd()-.5)*6.5,cz+(rnd()-.5)*6.5,.7+rnd()*.5);continue}
+   for(var k=0;k<3;k++)tree(cx+(k-1)*2.6,cz+(k%2?1.4:-1.2),.85);continue}
   var dist=Math.max(Math.abs(i-mid),Math.abs(j-mid));
-  var hb=dist===1?5.5:3.2;
-  var layout=rnd()<.5?[[0,-2,8,3.6],[0,2.2,8,3.4]]:[[-2,0,3.6,8],[2.2,0,3.4,8]];
-  if(rnd()<.35)layout=[[0,0,7.4,7.4]];
+  var hb=dist===1?2.6:1.4;
+  var layout=[[0,0,6.4,6.4]];
   layout.forEach(function(l,q){
-   var h=1.6+rnd()*hb;var b=new T.Mesh(bG,q%2?bldM2:bldM);
+   var h=1.4+rnd()*hb;var b=new T.Mesh(bG,q%2?bldM2:bldM);
    b.scale.set(l[2],h,l[3]);b.position.set(cx+l[0],.3+h/2,cz+l[1]);b.castShadow=true;b.receiveShadow=true;root.add(b);
   });
-  if(rnd()<.5)tree(cx+4,cz-4,.55);
+  
  }
  // ---- AMP location ----
  var scx=-H+S/2+mid*S,scz=scx;
- var amp=new T.Mesh(bG,mat(0x1F4FE0,{roughness:.55}));amp.scale.set(6,7.5,6);amp.position.set(scx,.3+3.75,scz);amp.castShadow=true;root.add(amp);
+ var amp=new T.Mesh(bG,mat(0x1F4FE0,{roughness:.55,emissive:new T.Color(0x0A1F6B),emissiveIntensity:.35}));amp.scale.set(6,7.5,6);amp.position.set(scx,.3+3.75,scz);amp.castShadow=true;root.add(amp);
  var cap=new T.Mesh(bG,mat(0x163BAF));cap.scale.set(6.4,.5,6.4);cap.position.set(scx,8.05,scz);root.add(cap);
  var win=mat(0xDDE6FD,{emissive:new T.Color(0x7C98EE),emissiveIntensity:.35});
  for(var f=0;f<4;f++)for(var s2=0;s2<2;s2++){var w=new T.Mesh(bG,win);w.scale.set(1.6,.9,.05);w.position.set(scx-1.3+s2*2.6,1.8+f*1.6,scz+3.03);root.add(w);var w2=w.clone();w2.rotation.y=Math.PI/2;w2.position.set(scx+3.03,1.8+f*1.6,scz-1.3+s2*2.6);root.add(w2)}
@@ -1672,7 +1706,7 @@ var MAPB="M143,400L143,400L145,401L147,400L147,400L148,399L148,397L148,394L147,3
  [1000,'A free treatment',.92,'<circle cx="24" cy="24" r="19" fill="#E7EDFC"/><path d="M24 9l3.6 9.4L37 22l-9.4 3.6L24 35l-3.6-9.4L11 22l9.4-3.6z" fill="#1F4FE0"/><circle cx="36" cy="11" r="3" fill="#1F4FE0"/>'],
  [1e9,'A private VIP night',1,'<circle cx="24" cy="24" r="21" fill="#0B1A2E"/><path d="M24 10l4 8.5 9.3 1.2-6.8 6.4 1.8 9.2L24 30.8l-8.3 4.5 1.8-9.2-6.8-6.4 9.3-1.2z" fill="#FFD34E"/>']];
  var giftI=-1,cvEl=document.getElementById('simcv'),rvEl=document.getElementById('simrv'),cvT=0,cvS=0,rvT=0,rvS=0,VAL=700;
- function model(list,pp){var f=1-Math.exp(-pp/250),sum=0,rev=0;list.forEach(function(o){var c=o.it*f;sum+=c;rev+=c*VAL*(o.inc==='i3'?1.7:o.inc==='i2'?1.2:1)*(o.bx?1.4:1)});cvT=list.length?sum/list.length:0;rvT=rev}
+ function model(list,pp){var f=1-Math.exp(-pp/250),up=1+Math.min(pp,1200)/500,sum=0,rev=0;list.forEach(function(o){var c=o.it*f;sum+=c;rev+=c*VAL*up*(o.inc==='i3'?1.7:o.inc==='i2'?1.2:1)*(o.bx?1.4:1)});cvT=list.length?sum/list.length:0;rvT=rev}
  function setGift(pp){var i=0;while(pp>=GIFTS[i][0])i++;if(i!==giftI){giftI=i;giEl.innerHTML=GIFTS[i][3];gtEl.innerHTML=GIFTS[i][1].replace(/ (\S+)$/,'&nbsp;$1');giEl.style.transform='scale('+GIFTS[i][2]+')'}}
  function fmt(v){return '$'+Math.round(v).toLocaleString('en-US')}
  function tickBudget(dt){ppShown+=(ppTarget-ppShown)*Math.min(1,dt*6);if(Math.abs(ppTarget-ppShown)<.5)ppShown=ppTarget;ppEl.textContent=fmt(ppShown);cvS+=(cvT-cvS)*Math.min(1,dt*6);rvS+=(rvT-rvS)*Math.min(1,dt*6);cvEl.textContent=(cvS*100<10?(cvS*100).toFixed(1):Math.round(cvS*100))+'%';rvEl.textContent=fmt(Math.round(rvS/50)*50)}
@@ -1691,7 +1725,7 @@ var MAPB="M143,400L143,400L145,401L147,400L147,400L148,399L148,397L148,394L147,3
  window.addEventListener('pointermove',function(e){if(!dragging)return;yawD-=(e.clientX-lx)*.006;lx=e.clientX;kick()});
  var pin=document.getElementById('simpin');
  function size(){var w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);
-  var zoom=w<760?30:29,asp=w/h,off=w<760?0:zoom*asp*.2;
+  var zoom=w<760?27:25,asp=w/h,off=0;
   cam.left=-zoom*asp-off;cam.right=zoom*asp-off;cam.top=zoom;cam.bottom=-zoom;cam.updateProjectionMatrix()}
  window.addEventListener('resize',size);
  var vis=false,raf=0,last=0,idle=0,M=new T.Matrix4(),Q=new T.Quaternion(),QH=new T.Quaternion().setFromEuler(new T.Euler(-Math.PI/2,0,0)),V=new T.Vector3(),SC=new T.Vector3();
