@@ -165,7 +165,10 @@ def read_site(site, pages, max_cost):
     site = norm_url(site)
     if not site or SHARED_HOSTS.search(host(site)):
         return found, read
-    text, links = read_page(site, max_cost)
+    try:
+        text, links = read_page(site, max_cost)
+    except OverBudget:  # the www/non-www twin may already be cached
+        text, links = None, []
     if text is None:  # some sites answer only with or without www
         alt = site.replace("://www.", "://", 1) if "://www." in site else site.replace("://", "://www.", 1)
         text, links = read_page(alt, max_cost)
@@ -181,7 +184,10 @@ def read_site(site, pages, max_cost):
     take(" | ".join(t for t, _ in links), site, "menu")  # named in the site's navigation
     take(text, site, "site")
     for u in pick_links(links, site, max(0, pages - 1)):
-        t, _ = read_page(u, max_cost)
+        try:
+            t, _ = read_page(u, max_cost)
+        except OverBudget:  # keep the pages already read; the homepage alone is still a reading of the site
+            break
         if t is not None:
             read.append(u); take(t, u, "site")
     return found, read
@@ -289,7 +295,7 @@ def main():
     # each location against the practices around it
     markets = {}
     for p in [x for x in everyone if x["kind"] == "account"]:
-        rs = [by_id[h] for h in near.get(p["id"], []) if by_id[h]["read"] or by_id[h]["brands"]]
+        rs = [by_id[h] for h in near.get(p["id"], []) if by_id[h]["read"]]  # websites read: listing-only shelves are too thin to compare
         share = Counter(n for r in rs for n in r["brands"])
         n = len(rs)
         mine = set(p["brands"])
@@ -303,8 +309,8 @@ def main():
         }
 
     acct = [p for p in everyone if p["kind"] == "account"]; riv = [p for p in everyone if p["kind"] == "rival"]
-    def tally(ps):
-        c = Counter(n for p in ps for n in p["brands"]); return {b: c[b] for b in B.BY_NAME if c[b]}
+    def tally(ps):  # practices whose website was read
+        c = Counter(n for p in ps if p["read"] for n in p["brands"]); return {b: c[b] for b in B.BY_NAME if c[b]}
     out = {
         "run_date": dt.date.today().isoformat(),
         "account": cfg["account"],
@@ -327,10 +333,10 @@ def main():
 
 def summary(o):
     c = o["counts"]; acc = o["account"].get("short") or o["account"]["name"]
-    na, nr = max(c["account"], 1), max(c["rivals"], 1)
+    na, nr = max(c["account_read"], 1), max(c["rivals_read"], 1)
     L = [f"# Shelf census: {acc}", "", f"{o['run_date']} · {c['account']} locations ({c['account_read']} websites read)"
          + (f" · {c['rivals']} nearby practices ({c['rivals_read']} read)" if c["rivals"] else ""), "", o["source"], "",
-         f"| Brand | Category | Maker | {acc} locations | Nearby practices |", "| --- | --- | --- | --- | --- |"]
+         f"| Brand | Category | Maker | {acc} locations (websites read) | Nearby practices (websites read) |", "| --- | --- | --- | --- | --- |"]
     sa, sr = o["shelf"]["account"], o["shelf"]["rivals"]
     for n in sorted(set(sa) | set(sr), key=lambda n: (list(B.CATEGORIES).index(B.BY_NAME[n]["cat"]), -sa.get(n, 0))):
         b = B.BY_NAME[n]
@@ -348,7 +354,10 @@ def summary(o):
     unread = [p for p in o["practices"] if p["kind"] == "account" and not p["read"]]
     if unread:
         L += ["", "Websites not read: " + ", ".join(f"{p['name']} ({p.get('skipped') or p['site'] or 'no website'})" for p in unread)]
-    L += ["", f"Cost: ${o['cost_usd']:.2f} in DataForSEO calls."]
+    sk = sum(1 for p in o["practices"] if p.get("skipped"))
+    if sk:
+        L += ["", f"{sk} nearby practices were not read because the spending cap was reached; rerun with a higher --max-cost to finish (pages already read are cached)."]
+    L += ["", f"Cost: ${o['cost_usd']:.2f} in new DataForSEO calls this run."]
     return "\n".join(L) + "\n"
 
 

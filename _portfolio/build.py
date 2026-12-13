@@ -280,8 +280,10 @@ def shelf_view(cfg, raw_dir, L):
         return None
     sh = json.load(open(path))
     P = sh.get("practices") or []
-    acct = [p for p in P if p["kind"] == "account" and (p.get("read") or p.get("brands"))]
-    riv = [p for p in P if p["kind"] == "rival" and (p.get("read") or p.get("brands"))]
+    # shares compare practices whose website was read; a listing alone names too few brands to compare
+    acct = [p for p in P if p["kind"] == "account" and p.get("read")]
+    riv = [p for p in P if p["kind"] == "rival" and p.get("read")]
+    listed = {p["id"]: p for p in P if p["kind"] == "account" and not p.get("read") and p.get("brands")}
     if not acct:
         return None
     ca = Counter(b for p in acct for b in p["brands"]); cr = Counter(b for p in riv for b in p["brands"])
@@ -292,18 +294,27 @@ def shelf_view(cfg, raw_dir, L):
         rows.append({"b": n, "cat": b["cat"], "maker": b["maker"], "a": ca[n], "r": cr[n], "marga": bool(b["marga"])})
     gaps, edges = Counter(), Counter()
     by_slug = {p["id"]: p for p in acct}
+    # what a same-brand sister location in the same city lists covers that market (a surgery office and its med spa)
+    sister_has = defaultdict(set)
+    for l in L:
+        if l["slug"] in by_slug:
+            sister_has[(l["brand"], l["city"])].update(by_slug[l["slug"]]["brands"])
     for l in L:
         p = by_slug.get(l["slug"]); m = (sh.get("markets") or {}).get(l["slug"]) or {}
         if not p:
+            if l["slug"] in listed:  # website unreadable: show what the Google listing names, without comparisons
+                l["shelf"] = {"brands": list(listed[l["slug"]]["brands"]), "gaps": [], "edges": [], "n": 0, "listing_only": True}
             continue
-        l["shelf"] = {"brands": list(p["brands"]), "gaps": m.get("gaps") or [], "edges": m.get("only_here") or [],
+        l["shelf"] = {"brands": list(p["brands"]), "gaps": [b for b in m.get("gaps") or [] if b not in sister_has[(l["brand"], l["city"])]],
+                      "edges": m.get("only_here") or [],
                       "n": m.get("rivals_read") or 0, "page": next((e["url"] for e in p["brands"].values() if e.get("url")), None)}
         gaps.update(l["shelf"]["gaps"]); edges.update(l["shelf"]["edges"])
     rew = lambda ps: sum(1 for p in ps if p.get("rewards"))
     abbvie3 = lambda ps: sum(1 for p in ps if len((p.get("suites") or {}).get("AbbVie", [])) >= 3)
     return {
         "run_date": sh.get("run_date"), "source": sh.get("source"), "params": sh.get("params") or {},
-        "n_acct": len(acct), "n_riv": len(riv), "rows": rows, "cats": brandcat.CATEGORIES,
+        "n_acct": len(acct), "n_riv": len(riv), "rows": rows, "unread": [p["name"] for p in P if p["kind"] == "account" and not p.get("read")],
+        "skipped": sum(1 for p in P if p.get("skipped")), "cats": brandcat.CATEGORIES,
         "rewards": {"a": rew(acct), "r": rew(riv)}, "abbvie3": {"a": abbvie3(acct), "r": abbvie3(riv)},
         "gaps": [{"b": b, "n": n, "where": [l["name"] for l in L if b in (l.get("shelf") or {}).get("gaps", [])][:4]} for b, n in gaps.most_common(8)],
         "edges": [{"b": b, "n": n} for b, n in edges.most_common(8)],
