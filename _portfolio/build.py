@@ -271,6 +271,45 @@ def service_of(title):
     return None
 
 
+# ---------------------------------------------------------------- shelf census (shelf.py output), if one was run
+def shelf_view(cfg, raw_dir, L):
+    """Brands on the shelf at the account's locations vs the practices around them. Attaches each location's own shelf to L."""
+    path = cfg.get("shelf") or os.path.join(os.path.dirname(raw_dir), "shelf", "shelf.json")
+    path = path if os.path.isabs(path) else os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), path)
+    if not os.path.exists(path):
+        return None
+    sh = json.load(open(path))
+    P = sh.get("practices") or []
+    acct = [p for p in P if p["kind"] == "account" and (p.get("read") or p.get("brands"))]
+    riv = [p for p in P if p["kind"] == "rival" and (p.get("read") or p.get("brands"))]
+    if not acct:
+        return None
+    ca = Counter(b for p in acct for b in p["brands"]); cr = Counter(b for p in riv for b in p["brands"])
+    order = list(brandcat.BY_NAME)
+    rows = []
+    for n in sorted(set(ca) | set(cr), key=lambda n: (list(brandcat.CATEGORIES).index(brandcat.BY_NAME[n]["cat"]), -(cr[n] / max(len(riv), 1)), order.index(n))):
+        b = brandcat.BY_NAME[n]
+        rows.append({"b": n, "cat": b["cat"], "maker": b["maker"], "a": ca[n], "r": cr[n], "marga": bool(b["marga"])})
+    gaps, edges = Counter(), Counter()
+    by_slug = {p["id"]: p for p in acct}
+    for l in L:
+        p = by_slug.get(l["slug"]); m = (sh.get("markets") or {}).get(l["slug"]) or {}
+        if not p:
+            continue
+        l["shelf"] = {"brands": list(p["brands"]), "gaps": m.get("gaps") or [], "edges": m.get("only_here") or [],
+                      "n": m.get("rivals_read") or 0, "page": next((e["url"] for e in p["brands"].values() if e.get("url")), None)}
+        gaps.update(l["shelf"]["gaps"]); edges.update(l["shelf"]["edges"])
+    rew = lambda ps: sum(1 for p in ps if p.get("rewards"))
+    abbvie3 = lambda ps: sum(1 for p in ps if len((p.get("suites") or {}).get("AbbVie", [])) >= 3)
+    return {
+        "run_date": sh.get("run_date"), "source": sh.get("source"), "params": sh.get("params") or {},
+        "n_acct": len(acct), "n_riv": len(riv), "rows": rows, "cats": brandcat.CATEGORIES,
+        "rewards": {"a": rew(acct), "r": rew(riv)}, "abbvie3": {"a": abbvie3(acct), "r": abbvie3(riv)},
+        "gaps": [{"b": b, "n": n, "where": [l["name"] for l in L if b in (l.get("shelf") or {}).get("gaps", [])][:4]} for b, n in gaps.most_common(8)],
+        "edges": [{"b": b, "n": n} for b, n in edges.most_common(8)],
+    }
+
+
 # ---------------------------------------------------------------- spotlights: specific, real examples
 def spotlights(L, acc_short):
     """Specific, real examples framed as opportunities. Each names a location, its numbers and its local rival."""
@@ -589,6 +628,7 @@ def main(cfg_path):
         "services": services, "topics": topics.most_common(12), "trends": trends,
         "spotlights": spotlights(L, acc.get("short") or acc.get("name")), "insights": ins, "products": pb_rows,
         "audits": cfg.get("audits") or {}, "sisters": sister_overlap(L, raw_dir),
+        "shelf": shelf_view(cfg, raw_dir, L),
     }
 
     # "What being AI's answer is worth" section via _template/worth.py (house rule)

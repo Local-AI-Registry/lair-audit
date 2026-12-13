@@ -73,6 +73,13 @@ tr.loc{cursor:pointer}tr.loc:hover td{background:var(--soft)}
 tr.det td{background:var(--soft);padding:18px}
 .bar{height:8px;border-radius:4px;background:var(--line);position:relative;min-width:80px}
 .bar i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--blue)}
+.bar.o i{background:var(--coral)}
+.duo{display:grid;grid-template-columns:1fr 42px;gap:8px;align-items:center}.duo .v{font-weight:700;font-size:13px;text-align:right}
+table.shelf tr.grp td{background:var(--soft);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding-top:10px}
+.chip.ok{background:var(--good-t);border-color:var(--good);color:var(--good)}
+.shk .card .num{display:block;font-family:var(--display);font-size:32px;font-weight:700;line-height:1.1;color:var(--ink);margin-bottom:6px}.shk .card p{font-size:13.5px;color:var(--ink2)}
+.key{display:inline-block;width:12px;height:8px;border-radius:3px;background:var(--blue);vertical-align:middle}.key.o{background:var(--coral)}
+@media (max-width:600px){table.shelf th:nth-child(4),table.shelf td:nth-child(4){display:none}table.shelf .bar{min-width:36px}table.shelf .duo{grid-template-columns:1fr 34px;gap:4px}table.shelf td,table.shelf th{padding-left:6px;padding-right:6px}}
 .dots{display:inline-flex;gap:3px}.dots i{width:10px;height:10px;border-radius:3px;background:var(--bad-t)}.dots i.y{background:var(--good)}.dots i.n{background:repeating-linear-gradient(45deg,var(--soft) 0 3px,var(--line) 3px 6px)}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .filters select,.filters input{font:inherit;font-size:14px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
@@ -237,6 +244,36 @@ M+=sec('products','Product brands','<p class="eyebrow">Product brands</p><h2>Pat
  '<div class="tw"><table><thead><tr><th>Product brand</th><th class="r">US searches / mo</th><th class="r">Demand trend</th><th class="r">Profiles with a price</th><th class="r">Profiles where reviewers mention it</th><th class="r">Review mentions</th></tr></thead><tbody>'+
  (D.products||[]).map(function(p){return '<tr><td><b>'+esc(p.b)+'</b></td><td class="r">'+fmt(p.us_vol)+'</td><td class="r"'+(p.change!=null?' style="color:'+(p.change>=0?'var(--good)':'var(--bad)')+';font-weight:700"':'')+'>'+(p.change==null?'–':(p.change>=0?'+':'')+Math.round(p.change)+'%')+'</td><td class="r"'+(!p.priced?' style="color:var(--bad);font-weight:700"':'')+'>'+p.priced+' of '+K.locations+'</td><td class="r">'+p.mentioned+'</td><td class="r">'+fmt(p.mentions)+'</td></tr>'}).join('')+
  '</tbody></table></div><p class="small" style="margin-top:8px">Profiles with a price: the product brand appears in a priced service on the Google Business Profile, which is what AI quotes. Trend: Google Trends, last 3 months vs a year earlier.</p>');
+/* shelf census: which brands each location lists, vs the practices around it */
+var SH=D.shelf;
+if(SH){
+ var pc=function(n,d){return d?Math.round(100*n/d):0};
+ var g0=(SH.gaps||[])[0];
+ var cat='',tb=SH.rows.map(function(r){
+   var a=pc(r.a,SH.n_acct),b=pc(r.r,SH.n_riv),h='';
+   if(r.cat!==cat){cat=r.cat;h='<tr class="grp"><td colspan="4"><b>'+esc(SH.cats[r.cat]||r.cat)+'</b></td></tr>'}
+   return h+'<tr><td><b>'+esc(r.b)+'</b><div class="small">'+esc(r.maker||'')+'</div></td>'+
+    '<td><div class="duo"><div class="bar"><i style="width:'+a+'%"></i></div><span class="v">'+a+'%</span></div></td>'+
+    '<td><div class="duo"><div class="bar o"><i style="width:'+b+'%"></i></div><span class="v">'+(SH.n_riv?b+'%':'–')+'</span></div></td>'+
+    '<td class="r small">'+r.a+' · '+r.r+'</td></tr>'}).join('');
+ M+=sec('shelf','On the shelf','<p class="eyebrow">Shelf census</p><h2>What every location lists, <span class="g">against the practices around it.</span></h2>'+
+  '<p class="sub">We read each '+esc(SHORT)+' location\'s website and Google listing, and the same for up to '+(SH.params.rivals||0)+' aesthetic practices within '+(SH.params.radius_km||8)+' km of it, and recorded every injectable, device and rewards brand each one names.</p>'+
+  '<div class="grid g4 shk" style="margin-top:18px">'+
+  hy(SH.n_acct+' of '+K.locations,SHORT+' locations whose brands we could read')+
+  hy(fmt(SH.n_riv),'nearby practices read for comparison')+
+  (g0?hy(g0.n,'locations without '+g0.b+', which most of their neighbours list'):'')+
+  hy(pc(SH.rewards.a,SH.n_acct)+'% vs '+pc(SH.rewards.r,SH.n_riv)+'%','name a rewards programme (Allē, Aspire, Evolus, Xperience+): '+SHORT+' vs nearby')+
+  '</div>'+
+  '<p class="small" style="margin-top:14px"><span class="key"></span> '+esc(SHORT)+' locations &nbsp; <span class="key o"></span> nearby practices: share that list each brand</p>'+
+  '<div class="tw" style="margin-top:18px"><table class="shelf"><thead><tr><th>Brand</th><th>'+esc(SHORT)+' locations</th><th>Nearby practices</th><th class="r">Count</th></tr></thead><tbody>'+tb+'</tbody></table></div>'+
+  '<div class="grid g2" style="margin-top:14px">'+
+  '<div class="card"><p class="lab">Most common gaps: most neighbours list it, the '+esc(SHORT)+' location does not</p>'+
+   ((SH.gaps||[]).length?'<div class="hb">'+SH.gaps.map(function(g){return '<div class="r"><span class="nm">'+esc(g.b)+'</span><span class="tr"><i style="width:'+pc(g.n,SH.n_acct)+'%"></i></span><span class="v">'+g.n+'</span></div>'}).join('')+'</div>':'<p class="small">None: every location carries what most of its neighbours list.</p>')+'</div>'+
+  '<div class="card"><p class="lab">Edges: the '+esc(SHORT)+' location lists it, no nearby practice does</p>'+
+   ((SH.edges||[]).length?'<div class="hb">'+SH.edges.map(function(g){return '<div class="r"><span class="nm">'+esc(g.b)+'</span><span class="tr"><i style="width:'+pc(g.n,SH.n_acct)+'%;background:var(--good)"></i></span><span class="v">'+g.n+'</span></div>'}).join('')+'</div>':'<p class="small">None found.</p>')+'</div></div>'+
+  '<p class="small" style="margin-top:8px">A listed brand means the practice names it on its website or Google listing, not that it sells volume. Gaps and edges need at least 3 nearby practices read. Each location\'s own shelf is in its row under Every location. Read '+esc(SH.run_date||'')+'.</p>');
+}
+
 M+=sec('services','Services and demand','<p class="eyebrow">Services, prices and demand</p><h2>Treatments on Google, <span class="g">and where demand is heading.</span></h2>'+
  '<div class="grid g2" style="margin-top:20px"><div class="card"><p class="lab">Treatments listed on Google, by number of locations</p><div class="hb" id="svc"></div><p class="small" style="margin-top:10px">From the services and prices on each Google listing. Ranges mix packages and treatment areas; per-unit injectable prices are left out.</p></div>'+
  '<div class="card"><p class="lab">National search interest, relative to Botox</p><div class="hb" id="trend"></div><p class="small" style="margin-top:10px">Google Trends, last 12 months'+(T.notes&&T.notes.length?'. '+esc(T.notes[0]):'')+'.</p></div></div>'+
@@ -250,7 +287,7 @@ $('#main').innerHTML=M;
 
 /* recommendations + method go after the worth section */
 $('#tail').innerHTML=sec('recs','Recommendations','<p class="eyebrow">Growth plan for '+esc(SHORT)+' leadership</p><h2>Where to act first, <span class="g">and what it unlocks.</span></h2><div class="recs" id="reclist"></div>')+
- sec('method','Method','<p class="eyebrow">How we measured</p><h2>Method and sources</h2><div class="card" style="margin-top:18px"><p style="color:var(--ink2)">For every location we ran '+((L[0]&&L[0].searches||[]).length||3)+' searches from its own market: '+(L[0]&&L[0].searches&&L[0].searches[0]&&L[0].searches[0].kind?L[0].searches.map(function(q){return '"'+esc(q.q)+'" ('+esc(q.kind)+')'}).join(', ')+' (shown for '+esc(L[0].city)+'; every city used its own name). Locations that share a city share that city\'s searches':'"'+esc(L[0]?L[0].svc:'med spa')+' [city]", "botox [city]" and "best '+esc(L[0]?L[0].svc:'med spa')+' near me"')+'. Each was checked on live Google (map pack, organic top 10, AI Overview) and asked to ChatGPT, Gemini, Claude and Perplexity with web search on. The AI score is the share of those checks that named the location (unreadable AI Overviews are left out). Google listing data, prices and review topics come from Google Business Profile data. Website data: DataForSEO rankings, traffic estimates and backlink index. Trends: Google Trends via DataForSEO. Location list: '+esc(A.source||'')+'. All data collected '+esc(D.date||'')+' via DataForSEO.'+(K.missing.length?' Not scanned: '+K.missing.length+' locations.':'')+'</p></div>');
+ sec('method','Method','<p class="eyebrow">How we measured</p><h2>Method and sources</h2><div class="card" style="margin-top:18px"><p style="color:var(--ink2)">For every location we ran '+((L[0]&&L[0].searches||[]).length||3)+' searches from its own market: '+(L[0]&&L[0].searches&&L[0].searches[0]&&L[0].searches[0].kind?L[0].searches.map(function(q){return '"'+esc(q.q)+'" ('+esc(q.kind)+')'}).join(', ')+' (shown for '+esc(L[0].city)+'; every city used its own name). Locations that share a city share that city\'s searches':'"'+esc(L[0]?L[0].svc:'med spa')+' [city]", "botox [city]" and "best '+esc(L[0]?L[0].svc:'med spa')+' near me"')+'. Each was checked on live Google (map pack, organic top 10, AI Overview) and asked to ChatGPT, Gemini, Claude and Perplexity with web search on. The AI score is the share of those checks that named the location (unreadable AI Overviews are left out). Google listing data, prices and review topics come from Google Business Profile data. Website data: DataForSEO rankings, traffic estimates and backlink index. Trends: Google Trends via DataForSEO. Location list: '+esc(A.source||'')+'. All data collected '+esc(D.date||'')+' via DataForSEO.'+(SH?' Shelf census ('+esc(SH.run_date||'')+'): each location\'s website (homepage plus up to 5 injectables, brands, pricing or rewards pages, read with DataForSEO content parsing) and Google listing, and the same for up to '+(SH.params.rivals||0)+' aesthetic practices within '+(SH.params.radius_km||8)+' km found with DataForSEO Business Listings, matched against a catalog of injectable, device and rewards brands.':'')+(K.missing.length?' Not scanned: '+K.missing.length+' locations.':'')+'</p></div>');
 var navs=S.concat([['worth','Worth']]);
 $('#nav').innerHTML='<span class="brand">'+esc(SHORT)+'</span>'+S.slice(0,10).map(function(s){return '<a href="#'+s[0]+'">'+esc(s[1])+'</a>'}).join('')+'<a href="#worth">Worth</a><a href="#recs">Recommendations</a>';
 
@@ -296,6 +333,9 @@ function detHTML(l){
   '<div><h4>Prices on Google</h4>'+(l.prices.length?'<div class="chips">'+l.prices.slice(0,6).map(function(p){return '<span class="chip">'+esc(p.t)+' · '+money(p.p)+'</span>'}).join('')+'</div>':'<p class="small">No prices listed</p>')+
   '<h4 style="margin-top:14px">What reviewers mention</h4><div class="chips">'+(l.topics||[]).slice(0,6).map(function(t){return '<span class="chip">'+esc(t.t)+'</span>'}).join('')+'</div>'+
   ((l.notes||[]).length?'<h4 style="margin-top:14px">From the scan</h4>'+l.notes.slice(0,3).map(function(n){return '<p class="small" style="margin-bottom:4px">'+esc(n)+'</p>'}).join(''):'')+
+  (l.shelf?'<h4 style="margin-top:14px">On the shelf</h4><div class="chips">'+(l.shelf.brands.length?l.shelf.brands.map(function(b){return '<span class="chip'+(l.shelf.edges.indexOf(b)>-1?' ok':'')+'">'+esc(b)+'</span>'}).join(''):'<span class="small">No brands named</span>')+'</div>'+
+   (l.shelf.gaps.length?'<p class="small" style="margin-top:6px;color:var(--bad)">Most of the '+l.shelf.n+' nearby practices read list: '+esc(l.shelf.gaps.join(', '))+'</p>':'')+
+   (l.shelf.edges.length?'<p class="small" style="margin-top:4px;color:var(--good)">Only here among '+l.shelf.n+' nearby: '+esc(l.shelf.edges.join(', '))+'</p>':''):'')+
   (l.vol?'<h4 style="margin-top:14px">Local searches</h4><p class="small">'+fmt(l.vol)+' a month · about '+money(l.worth)+' a month at stake</p>':'')+'</div></div></td></tr>'}
 var open=null;
 function renderL(){var q=($('#fq').value||'').toLowerCase(),b=fb.value,s=fs.value;
@@ -338,6 +378,7 @@ R.push({h:'Turn earned reviews into AI recommendations',p:SHORT+' locations alre
 R.push({h:'Fix identity data once, at the source',p:'One main phone number, name and address per location, the same on Google, '+SHORT+'\'s site, the location site and directories. Keep call tracking as secondary numbers.',ex:K.phone_mm+' locations show a different phone on Google than on '+SHORT+'\'s site'+(sharedList[0]?'; <b>'+esc(sharedList[0][0].brand)+'</b> lists one number for '+sharedList[0].length+' locations':'')+'.',imp:[K.phone_mm+sharedN,'location records to align']});
 R.push({h:'Publish prices for the product brands patients search',p:'AI quotes published prices. Profiles without a price menu hand the answer to competitors.',ex:(D.products||[]).filter(function(p){return p.us_vol}).slice(0,4).map(function(p){return '<b>'+esc(p.b)+'</b> ('+fmt(p.us_vol)+' searches/mo): priced on '+p.priced+' of '+K.locations}).join('; '),imp:[K.any_price+' of '+K.locations,'profiles show any price']});
 R.push({h:'Close the '+ENL[weakE[0]]+' gap',p:ENL[weakE[0]]+' names '+SHORT+' locations least often, which usually means thin coverage in the news, guides and directories it trusts.',ex:'Portfolio-wide: '+EN.map(function(e){var v=K.eng[e[0]];return ENL[e[0]]+' '+pctTxt(v[0],v[1])}).join(' · '),imp:[Math.round(weakE[1]*100)+'%','of '+ENL[weakE[0]]+' answers name '+SHORT]});
+if(SH&&(SH.gaps||[]).length)R.push({h:'Stock what each market already expects',p:'Patients ask AI for products by name. Where most nearby practices list a brand and the '+SHORT+' location does not, AI and patients send that search next door. Add it, or say on the page which alternative you offer instead.',ex:SH.gaps.slice(0,3).map(function(g){return '<b>'+esc(g.b)+'</b>: missing at '+g.n+' location'+(g.n>1?'s':'')+(g.where.length?' ('+g.where.slice(0,2).map(esc).join(', ')+')':'')}).join('; '),imp:[SH.gaps.reduce(function(s,g){return s+g.n},0),'location gaps against local shelves']});
 if(leads.length)R.push({h:'Defend the markets already won',p:'Weekly AI tracking catches a rival before it overtakes. The narrowest leads come first.',ex:leads.slice(0,3).map(function(l){return '<b>'+esc(l.name)+'</b> '+l.own_n+'–'+l.rival_n+' vs '+esc(l.rival)}).join('; '),imp:[K.lead,'markets led today']});
 $('#reclist').innerHTML=R.map(function(r){return '<div class="rec"><div><h3>'+esc(r.h)+'</h3><p>'+esc(r.p)+'</p>'+(r.ex?'<div class="ex">'+r.ex+'</div>':'')+'</div><div class="imp"><span class="num">'+esc(r.imp[0])+'</span><span class="small">'+esc(r.imp[1])+'</span></div></div>'}).join('');
 
