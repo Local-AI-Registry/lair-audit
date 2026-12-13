@@ -13,6 +13,9 @@ revenue math, which is labeled as an estimate (searches x 2.3% x average spend).
 import json, os, re, sys, glob, math, html, subprocess
 from collections import Counter, defaultdict
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import brands as brandcat  # noqa: E402  the shared brand catalog
+
 RATE = 0.023
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -233,11 +236,14 @@ def pct(a, b):
     return round(100 * a / b) if b else None
 
 
-PRODUCT_BRANDS = [  # product and treatment brands patients search by name
-    ("Botox", r"botox"), ("Dysport", r"dysport"), ("Xeomin", r"xeomin"), ("Jeuveau", r"jeuveau"), ("Daxxify", r"daxx"),
-    ("Juvederm", r"juv[eé]derm"), ("Restylane", r"restylane"), ("Sculptra", r"sculptra"), ("Kybella", r"kybella"),
-    ("HydraFacial", r"hydra ?facial"), ("DiamondGlow", r"diamond ?glow"), ("Morpheus8", r"morpheus"),
-    ("CoolSculpting", r"cool ?sculpt"), ("Emsculpt", r"emsculpt"), ("Semaglutide / GLP-1", r"semaglut|tirzepat|glp|wegovy|ozempic"),
+PRODUCT_BRANDS = [  # product and treatment brands patients search by name; brand regexes live in brands.py
+    (n, brandcat.rx(n)) for n in (
+        "Botox", "Dysport", "Xeomin", "Jeuveau", "Daxxify", "Letybo",
+        "Juvederm", "Restylane", "RHA", "Revanesse", "Evolysse", "Belotero",
+        "Sculptra", "Radiesse", "SkinVive", "Kybella",
+        "HydraFacial", "DiamondGlow", "Morpheus8", "CoolSculpting", "Emsculpt")
+] + [
+    ("Semaglutide / GLP-1", r"semaglut|tirzepat|glp|wegovy|ozempic"),
     ("Microneedling", r"microneedl|skinpen"), ("Laser hair removal", r"laser hair|hair removal|\blhr\b"),
 ]
 TREND_KEY = {"Botox": "botox", "Daxxify": "daxxify", "Sculptra": "sculptra", "HydraFacial": "hydrafacial", "Morpheus8": "morpheus8",
@@ -245,8 +251,8 @@ TREND_KEY = {"Botox": "botox", "Daxxify": "daxxify", "Sculptra": "sculptra", "Hy
 
 
 SERVICE_KEYS = [
-    ("Botox / neurotoxin", r"botox|dysport|xeomin|jeuveau|daxxify|neurotox|tox\b|wrinkle relax"),
-    ("Dermal filler", r"filler|juvederm|restylane|rha|lip"),
+    ("Botox / neurotoxin", r"botox|dysport|xeomin|jeuveau|daxxify|letybo|relfydess|neurotox|tox\b|wrinkle relax"),
+    ("Dermal filler", r"filler|juvederm|restylane|rha|revanesse|evolysse|belotero|lip"),
     ("HydraFacial", r"hydrafacial|hydra ?facial"),
     ("Microneedling", r"microneedl|morpheus|rf micro|skinpen"),
     ("Laser hair removal", r"laser hair|lhr|hair removal|hair reduction"),

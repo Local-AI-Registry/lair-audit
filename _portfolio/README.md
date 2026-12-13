@@ -46,6 +46,28 @@ First used for AMP: `amp-partnership/portfolio/` (77 locations, 22 brands).
 - **Not measured:** foot traffic (only relative "popular times" exist in our tools; they are saved in
   the raw files but not presented), TikTok and Instagram.
 
+## Brand catalog and shelf census
+`brands.py` is the one list of aesthetic brands: neuromodulators (incl. Letybo, Daxxify, Jeuveau), fillers (incl. RHA,
+Revanesse, Evolysse, Belotero), biostimulators, skin boosters, devices, prescription aesthetics and manufacturer rewards
+programmes (Allē, Aspire, Evolus Rewards, Xperience+). Each brand carries its category, manufacturer and, where Marga
+tracks it, its Marga entity id. `build.py` takes its product-brand regexes from it. Add a brand there once.
+
+`shelf.py` records which of those brands each practice names, for an account's locations and, with `--rivals`, the
+aesthetic practices around each one:
+
+    python3 _portfolio/shelf.py <account>/portfolio.config.json --out <account>/data/shelf --rivals 10
+
+- Reads each Google listing (services, prices, review topics) and each website: the homepage plus up to 5 linked pages
+  that look like injectables, brands, fillers, pricing or rewards pages (DataForSEO On-Page content parsing, about
+  $0.0015 a page). Nearby practices come from DataForSEO Business Listings (about $0.02 per location).
+- Writes `shelf.json` (per practice: brands with source `menu`, `site` or `listing`, the page and the matched term;
+  manufacturer suites; rewards programmes; per location: share of nearby practices listing each brand, gaps and edges)
+  and `shelf.md` (readable summary).
+- Cost: a 3-location pilot with 5 rivals each read 18 practices for $0.27. A full AMP run with 10 rivals each is
+  roughly $4–6. `--max-cost` (default $5) stops spending; reruns use the git-ignored page cache in `.cache/`.
+- A listed brand means the practice names it, not that it buys volume. The output keeps URLs and matched terms only,
+  never page text.
+
 ## Real examples
 `build.py` picks specific locations for the example cards automatically: the best-reviewed location
 AI ignores, a location that wins on Google Maps but not in AI, the top performer, phone mismatches,
