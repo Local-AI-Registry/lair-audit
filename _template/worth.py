@@ -19,6 +19,7 @@ worth.json:
   "vol_source": "DataForSEO, Google Ads search volume, Pennsylvania and city level, November 13, 2026",
   "left_out": "optional sentence about searches deliberately left out"
 }
+Optional "slider": {"min": 1000, "max": 60000, "step": 500} for prices outside $50-$2,500 (e.g. B2B contracts).
 Two service lines (e.g. reimbursed medical + cash-pay cosmetic): add "lines": [{"kind","name","value","label","source","url"}, ...]
 and give each row a 4th element, its kind. Each line gets its own cited price and slider; "price" is then ignored.
 Every volume must come from DataForSEO (never estimated). Searches with no volume are left out.
@@ -34,6 +35,7 @@ def money(n):
 def build(d):
     rows = sorted([r for r in d["rows"] if r[1]], key=lambda r: -r[1])
     price = d["price"]["value"]
+    sl = d.get("slider", {})
     searches = sum(r[1] for r in rows)
     cust = searches * RATE
     total = cust * price
@@ -61,7 +63,7 @@ def build(d):
       <p class="small">Average conversion rate. Source: <a href="{RULER}">Ruler Analytics</a></p>
       <p class="lab" style="margin-top:18px">Average price per customer</p>
       <p class="w-price" id="w-price">{money(price)}</p>
-      <input type="range" id="w-slider" min="50" max="2500" step="5" value="{price}" aria-label="Average price per customer">
+      <input type="range" id="w-slider" min="{sl.get("min",50)}" max="{sl.get("max",2500)}" step="{sl.get("step",5)}" value="{price}" aria-label="Average price per customer">
       <p class="small">Starts at {money(price)}, the {e(d["price"]["label"])}. Source: {f'<a href="{e(d["price"]["url"])}">{e(d["price"]["source"])}</a>' if d["price"].get("url") else e(d["price"]["source"])}</p>
     </div>
     <div class="tw"><table class="demand w-tbl">
