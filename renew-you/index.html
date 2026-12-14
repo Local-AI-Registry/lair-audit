@@ -265,6 +265,27 @@ h2 em{display:inline-block}
  .js h2 em{opacity:1!important;-webkit-transform:none!important;transform:none!important}
  .band-img{-webkit-transform:none!important;transform:none!important}
 }
+
+/* two-step plan */
+.steps{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:28px -6px 0}
+.stp{-webkit-box-flex:1;-webkit-flex:1 1 150px;flex:1 1 150px;margin:6px;background:#fff;border-radius:16px;padding:16px 18px;position:relative}
+.stp .when{display:block;font-size:15px;color:#6B625A}
+.stp b{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:32px;line-height:1.2}
+.stp .what{font-size:15px;color:#967266}
+.stp.on{background:#2E2924;color:#F3EADB}.stp.on .when{color:#C9BBA9}.stp.on .what{color:#D8BFA8}
+.pk{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:20px -10px 0}
+.pk-c{-webkit-box-flex:1;-webkit-flex:1 1 320px;flex:1 1 320px;margin:10px;background:#fff;border-radius:22px;padding:28px;border:1px solid #E8DDCC}
+.pk-c.full{border:2px solid #36302A;box-shadow:0 14px 40px rgba(54,48,42,.12)}
+.pk-c .badge{display:inline-block;background:#36302A;color:#F9F6EF;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:20px;margin-bottom:12px}.pk-c .badge.lt{background:#F3EADB;color:#36302A}
+.pk-c h3{margin:2px 0 0}
+.pk-c .price{font-size:42px}
+.ticks.plus li{border-top:0;background:#F6EFE4;border-radius:12px;margin-top:8px;padding:12px 14px 12px 40px}
+.ticks.plus li:before{left:14px;top:19px}
+.cta-box{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;background:#2E2924;color:#F3EADB;border-radius:22px;padding:24px 28px;margin-top:22px}
+.cta-box>div{-webkit-flex:1 1 300px;flex:1 1 300px;margin:6px 12px 6px 0}
+.cta-box .note{color:#C9BBA9}.cta-box .code{background:#4A4038;color:#fff}
+.cta-box .btn{background:#F3EADB;color:#2E2924;margin:6px 0}
+@media (max-width:760px){.cta-box .btn{width:100%}.stp b{font-size:26px}}
 </style>
 </head>
 <body>
@@ -282,7 +303,7 @@ h2 em{display:inline-block}
   </form>
 </div>
 
-<div class="promo"><b>Referral rate:</b> $4,500 a month instead of $5,000. Valid through Friday, December&nbsp;18.</div>
+<div class="promo"><b>$3,000 a month</b> for December and January, then $4,500. Valid through Friday, December&nbsp;18.</div>
 
 <header class="bar">
   <div class="wrap">
@@ -562,34 +583,52 @@ h2 em{display:inline-block}
   <div class="wrap">
     <div class="narrow">
       <span class="cap">Your plan</span>
-      <h2 class="rv">One team. <em>Everything in&nbsp;house.</em></h2>
-      <p class="lead rv" style="margin-top:16px">We take over the website care and SEO you have today, and add everything AI reads. One plan, one&nbsp;bill.</p>
+      <h2 class="rv">Start with the foundation. <em>Go all in by&nbsp;February.</em></h2>
+      <p class="lead rv" style="margin-top:16px">Like a treatment plan: the core work first, then the full routine. December and January are $3,000. February on, the full package is&nbsp;$4,500.</p>
     </div>
-    <div class="one rv">
-      <div class="one-l">
-        <span class="badge">Referral rate</span>
-        <div class="price"><s id="was">$5,000</s><span id="now">$4,500</span><small> /month</small></div>
-        <p class="note" style="margin:4px 0 22px">$500 off every month, for as long as you stay. Valid through Friday, December&nbsp;18.</p>
-        <a class="btn" style="width:100%" href="https://buy.stripe.com/00w14n3EV3NEcKC4aDejK03" target="_blank" rel="noopener">Start for $4,500 a month</a>
-        <p class="note" style="margin:12px 0 0">At checkout, enter <span class="code">LAIR500OFF</span>. Secure checkout by&nbsp;Stripe.</p>
-      </div>
-      <div class="one-r">
-        <h3>What you have today, <em>handled by&nbsp;us</em></h3>
-        <ul class="ticks st">
-          <li>Website care and updates</li>
-          <li>SEO and blog posts</li>
-          <li>Monthly reports, with screenshots of what AI says</li>
-        </ul>
-        <h3 style="margin-top:22px">Plus everything <em>AI&nbsp;reads</em></h3>
-        <ul class="ticks st">
+
+    <div class="steps st">
+      <div class="stp"><span class="when">December</span><b>$3,000</b><span class="what">Foundation</span></div>
+      <div class="stp"><span class="when">January</span><b>$3,000</b><span class="what">Foundation</span></div>
+      <div class="stp on"><span class="when">February on</span><b>$4,500</b><span class="what">Full package</span></div>
+    </div>
+
+    <div class="pk rv">
+      <div class="pk-c">
+        <span class="badge lt">December and January</span>
+        <h3>Foundation</h3>
+        <div class="price"><s>$5,000</s><span id="now">$3,000</span><small> /month</small></div>
+        <p class="note">Everything AI reads, from day one.</p>
+        <ul class="ticks">
           <li>40+ directories, kept in sync</li>
           <li>Google profile posts, 3 a week</li>
           <li>Replies to every review, in your voice</li>
           <li>A press release every quarter</li>
-          <li>An explainer video every month</li>
+          <li>SEO pages and blog posts, starting with wellness</li>
           <li>Best-of guides, photo labels and link cleanup</li>
+          <li>Monthly report with screenshots of what AI says</li>
+          <li>90-day guarantee</li>
         </ul>
       </div>
+      <div class="pk-c full">
+        <span class="badge">February on</span>
+        <h3>Full package</h3>
+        <div class="price"><s>$5,000</s>$4,500<small> /month</small></div>
+        <p class="note">Everything in Foundation, plus:</p>
+        <ul class="ticks plus">
+          <li><b>An explainer video every month</b> for your YouTube</li>
+          <li><b>Full website care and updates.</b> We take over the site, so everything stays in&nbsp;house.</li>
+        </ul>
+        <p class="note" style="margin-top:18px">One team, one bill, one story about you everywhere AI looks. Your referral rate stays at $4,500 for as long as you&nbsp;stay.</p>
+      </div>
+    </div>
+
+    <div class="cta-box rv">
+      <div>
+        <p style="margin:0;font-size:20px"><b>Start in December for $3,000.</b></p>
+        <p class="note" style="margin:4px 0 0">At checkout, enter <span class="code">LAIR2KOFF-2MO</span>. Valid through Friday, December&nbsp;18.</p>
+      </div>
+      <a class="btn" href="https://buy.stripe.com/00w14n3EV3NEcKC4aDejK03" target="_blank" rel="noopener">Start for $3,000 a month</a>
     </div>
     <div class="perks st">
       <div><b>90-day guarantee</b><p>Not in AI answers by day 90? Billing stops, and we keep&nbsp;working.</p></div>
@@ -601,8 +640,9 @@ h2 em{display:inline-block}
       <summary>What the first 90 days look like</summary>
       <div class="in-d">
         <p><b>Week 1:</b> onboarding call. We agree on your story: physician-led, natural results, wellness. Directory cleanup starts, Yelp first.</p>
-        <p><b>Days 1 to 30:</b> directories synced, review QR card at the front desk, Google posts start, first explainer video and blog.</p>
+        <p><b>Days 1 to 30:</b> directories synced, review QR card at the front desk, Google posts start, first blog.</p>
         <p><b>Days 31 to 60:</b> first press release, wellness pages for hormones, IVs and peptides, spam links cleaned up.</p>
+        <p><b>February:</b> the full package starts. Your first explainer video goes up, and we take over website care.</p>
         <p><b>Day 90:</b> AI report with screenshots. Goal: Renew You named when patients ask AI about hormones in Melbourne.</p>
         <p>We'll email you each week to approve blogs, review replies and press. It's a journey, not a quick fix, and the first 90 days are the foundation.</p>
       </div>
@@ -614,9 +654,9 @@ h2 em{display:inline-block}
 <section class="ink">
   <div class="wrap narrow" style="text-align:center">
     <h2>Ready when you are. <em>No rush, just a real&nbsp;deadline.</em></h2>
-    <p style="margin:18px auto 26px;color:#E6DACB;max-width:560px">Your $500-a-month referral rate holds through Friday, December 18. Questions first? Text me anytime. I answer&nbsp;fast.</p>
-    <p><a class="btn" href="https://buy.stripe.com/00w14n3EV3NEcKC4aDejK03" target="_blank" rel="noopener">Start for $4,500 a month</a></p>
-    <p class="note" style="margin-top:16px">Code <b style="color:#fff">LAIR500OFF</b> &middot; Bridgette DeBrino &middot; <a href="tel:+15614360607" style="color:#F3EADB">(561) 436-0607</a> &middot; <a href="mailto:bridgette@localairegistry.com" style="color:#F3EADB">bridgette@localairegistry.com</a></p>
+    <p style="margin:18px auto 26px;color:#E6DACB;max-width:560px">$3,000 a month for December and January, then the full package at $4,500 from February. This offer holds through Friday, December 18. Questions first? Text me anytime. I answer&nbsp;fast.</p>
+    <p><a class="btn" href="https://buy.stripe.com/00w14n3EV3NEcKC4aDejK03" target="_blank" rel="noopener">Start for $3,000 a month</a></p>
+    <p class="note" style="margin-top:16px">Code <b style="color:#fff">LAIR2KOFF-2MO</b> &middot; Bridgette DeBrino &middot; <a href="tel:+15614360607" style="color:#F3EADB">(561) 436-0607</a> &middot; <a href="mailto:bridgette@localairegistry.com" style="color:#F3EADB">bridgette@localairegistry.com</a></p>
     <p class="sign">With you all the way, Bridgette &amp;&nbsp;Steve</p>
     <details style="text-align:left;margin-top:34px">
       <summary>All sources</summary>
@@ -631,7 +671,7 @@ h2 em{display:inline-block}
   </div>
 </section>
 
-<div class="sticky" id="sticky"><span>Referral rate through Dec&nbsp;18</span><a class="btn" href="#start">Next step</a></div>
+<div class="sticky" id="sticky"><span>$3,000 offer through Dec&nbsp;18</span><a class="btn" href="#start">Next step</a></div>
 
 <script>
 (function(){
@@ -692,14 +732,14 @@ h2 em{display:inline-block}
   /* price count */
   var nowEl=d.getElementById('now'), counted=false;
   function countPrice(){ if(counted||!nowEl) return; counted=true; if(reduce) return;
-    var t0=null, from=5000, to=4500;
+    var t0=null, from=5000, to=3000;
     function step(ts){ if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/1200), e=1-Math.pow(1-p,3), v=Math.round((from+(to-from)*e)/10)*10;
       nowEl.innerHTML='$'+v.toString().replace(/\B(?=(\d{3})+(?!\d))/g,','); if(p<1) window.requestAnimationFrame(step); }
     if(window.requestAnimationFrame) window.requestAnimationFrame(step); }
   function reveal(el){
     add(el,'in');
     if(el.className.indexOf('chat')>-1){ setTimeout(function(){ add(el,'done'); }, reduce?0:1100); }
-    if(el.className.indexOf('one')>-1) countPrice();
+    if(el.className.indexOf('pk')>-1) countPrice();
   }
   var els=q('.rv,.st,.chat,.draw,.wheel'), heads=q('section h2');
   if('IntersectionObserver' in window){
