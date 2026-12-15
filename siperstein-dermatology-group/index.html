@@ -696,13 +696,13 @@ footer{padding:34px 0 100px;font-size:14px;color:#5A6474}
   var SLUG='siperstein-dermatology-group', PW='Sip2027';
   var TRACK_URL='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec';
   var isTeam=/[?&]team=1/.test(location.search);
-  function track(ev){ if(isTeam) return; try{ var i=new Image(); i.src=TRACK_URL+'?slug='+encodeURIComponent(SLUG)+'&event='+encodeURIComponent(ev)+'&t='+(new Date().getTime()); }catch(e){} }
+  function track(ev){ if(isTeam) return; try{ var i=new Image(); i.src=TRACK_URL+'?p='+encodeURIComponent(SLUG)+'&e='+encodeURIComponent(ev)+'&t='+(new Date().getTime()); }catch(e){} }
   var form=d.getElementById('gateForm');
   if(form){ form.onsubmit=function(e){ if(e&&e.preventDefault) e.preventDefault();
-    if(d.getElementById('pw').value===PW){ try{sessionStorage.setItem('lair_sip_ok','1')}catch(x){} root.className=root.className.replace(/\s*locked/g,''); track('open'); }
+    if(d.getElementById('pw').value===PW){ try{sessionStorage.setItem('lair_sip_ok','1')}catch(x){} root.className=root.className.replace(/\s*locked/g,''); track('unlock'); }
     else { d.getElementById('gateErr').innerHTML='That didn\'t match. Check our email for the password.'; track('wrong'); }
     return false; }; }
-  if(root.className.indexOf('locked')<0) track('open');
+  track('open');
   root.className+=' js';
 
   function money(n){ n=Math.round(n); var s=String(n), o=''; while(s.length>3){ o=','+s.slice(-3)+o; s=s.slice(0,-3);} return '$'+s+o; }

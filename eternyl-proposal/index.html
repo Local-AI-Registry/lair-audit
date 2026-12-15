@@ -341,4 +341,6 @@ function show(i){
 D.checks.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<span><span class="i">${String(i+1).padStart(2,'0')}</span>${c[0]}</span><span class="tag ${lab[c[1]][1]}">${lab[c[1]][0]}</span>`;b.onclick=()=>show(i);list.appendChild(b)});
 show(0);
 </script>
+
+<script>/* LAIR open tracking */(function(){var team=false;try{if(/[?&]team=1/.test(location.search))localStorage.setItem('lair_team','1');team=localStorage.getItem('lair_team')==='1';}catch(e){}if(team||location.hostname.indexOf('localairegistry.com')<0)return;var s='eternyl-proposal';try{(new Image()).src='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec?p='+encodeURIComponent(s)+'&e=open&t='+(+new Date());}catch(e){}})();</script>
 </body></html>

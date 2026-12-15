@@ -2032,5 +2032,7 @@ const raw=m[0],end=parseFloat(raw.replace(/,/g,'')),dec=(raw.split('.')[1]||'').
 function f(n){let s=n.toFixed(dec);if(comma){const p=s.split('.');p[0]=Number(p[0]).toLocaleString('en-US');s=p.join('.')}return txt.replace(raw,s)}
 (function step(t){const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=f(end*e);if(k<1)requestAnimationFrame(step);else el.textContent=txt})(t0)}),{threshold:.6});
 els.forEach(e=>io.observe(e))}}</script>
+
+<script>/* LAIR open tracking */(function(){var team=false;try{if(/[?&]team=1/.test(location.search))localStorage.setItem('lair_team','1');team=localStorage.getItem('lair_team')==='1';}catch(e){}if(team||location.hostname.indexOf('localairegistry.com')<0)return;var s='skin-by-lovely-proposal';try{(new Image()).src='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec?p='+encodeURIComponent(s)+'&e=open&t='+(+new Date());}catch(e){}})();</script>
 </body>
 </html>

@@ -602,17 +602,17 @@ details p,details li{font-size:16px;color:#3E3933}
       if(location.hostname.indexOf('localairegistry.com')<0) return;
       if(location.search.indexOf('team=1')>-1){ localStorage.setItem('lair_team','1'); }
       if(localStorage.getItem('lair_team')==='1') return;
-      var i=new Image(); i.src=TRACK_URL+'?slug='+encodeURIComponent(SLUG)+'&event='+ev+'&t='+(new Date().getTime());
+      var i=new Image(); i.src=TRACK_URL+'?p='+encodeURIComponent(SLUG)+'&e='+ev+'&t='+(new Date().getTime());
     }catch(e){}
   }
 
   var f=d.getElementById('gform');
   if(f){ f.onsubmit=function(e){ if(e&&e.preventDefault) e.preventDefault();
     var v=(d.getElementById('pw').value||'').replace(/^\s+|\s+$/g,'').toLowerCase();
-    if(v===PW){ try{sessionStorage.setItem('pl_ok','1');}catch(x){} root.className=root.className.replace(/\s*locked/g,''); track('open'); }
-    else { d.getElementById('perr').innerHTML='That password didn\'t work. Check Bridgette\'s text.'; track('wrong'); }
+    if(v===PW){ try{sessionStorage.setItem('pl_ok','1');}catch(x){} root.className=root.className.replace(/\s*locked/g,''); track('unlock'); }
+    else { d.getElementById('perr').innerHTML='That password didn\'t work. Check Bridgette\'s text.'; track('wrong'); track('wrong'); }
     return false; }; }
-  if(root.className.indexOf('locked')<0){ track('open'); }
+  track('open');
 
   root.className+=' js';
   var reduce=w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches;
