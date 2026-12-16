@@ -32,6 +32,10 @@ RULER = "https://www.ruleranalytics.com/wp-content/uploads/Lead-conversion-rates
 def money(n):
     return "$" + f"{round(n):,}"
 
+def pmoney(n):
+    """Prices under $100 with cents (e.g. a $9.47 cafe check) keep their cents."""
+    return f"${n:,.2f}" if n < 100 and n != int(n) else money(n)
+
 def build(d):
     rows = sorted([r for r in d["rows"] if r[1]], key=lambda r: -r[1])
     price = d["price"]["value"]
@@ -46,7 +50,7 @@ def build(d):
         label = e(q) + (f' <span class="small">· {e(loc)}</span>' if loc else "")
         trs.append(
             f'<tr data-v="{v}"><td class="ix">{i:02d}</td><td>{label}</td><td class="r">{v:,}</td>'
-            f'<td class="r">{c:.1f}</td><td class="r w-p">{money(price)}</td><td class="r w-r">{money(c * price)}</td></tr>')
+            f'<td class="r">{c:.1f}</td><td class="r w-p">{pmoney(price)}</td><td class="r w-r">{money(c * price)}</td></tr>')
     left = f'<p class="small">{e(d["left_out"])}</p>' if d.get("left_out") else ""
     return f'''<section class="worth" id="worth">
   <div class="wrap">
@@ -62,9 +66,9 @@ def build(d):
       </div>
       <p class="small">Average conversion rate. Source: <a href="{RULER}">Ruler Analytics</a></p>
       <p class="lab" style="margin-top:18px">Average price per customer</p>
-      <p class="w-price" id="w-price">{money(price)}</p>
+      <p class="w-price" id="w-price">{pmoney(price)}</p>
       <input type="range" id="w-slider" min="{sl.get("min",50)}" max="{sl.get("max",2500)}" step="{sl.get("step",5)}" value="{price}" aria-label="Average price per customer">
-      <p class="small">Starts at {money(price)}, the {e(d["price"]["label"])}. Source: {f'<a href="{e(d["price"]["url"])}">{e(d["price"]["source"])}</a>' if d["price"].get("url") else e(d["price"]["source"])}</p>
+      <p class="small">Starts at {pmoney(price)}, the {e(d["price"]["label"])}. Source: {f'<a href="{e(d["price"]["url"])}">{e(d["price"]["source"])}</a>' if d["price"].get("url") else e(d["price"]["source"])}</p>
     </div>
     <div class="tw"><table class="demand w-tbl">
       <caption>Your searches, {len(rows)} in all</caption>
@@ -77,9 +81,9 @@ def build(d):
     {left}
   </div>
   <script>
-  (function(){{var s=document.getElementById('w-slider');if(!s)return;var R={RATE},f=function(n){{return '$'+Math.round(n).toLocaleString('en-US')}};
-   s.addEventListener('input',function(){{var p=+s.value,t=0;document.getElementById('w-price').textContent=f(p);
-    document.querySelectorAll('.w-tbl tr[data-v]').forEach(function(r){{var c=+r.dataset.v*R;t+=c*p;r.querySelector('.w-p').textContent=f(p);r.querySelector('.w-r').textContent=f(c*p)}});
+  (function(){{var s=document.getElementById('w-slider');if(!s)return;var R={RATE},f=function(n){{return '$'+Math.round(n).toLocaleString('en-US')}},fp=function(n){{return n<100&&n%1?'$'+n.toFixed(2):f(n)}};
+   s.addEventListener('input',function(){{var p=+s.value,t=0;document.getElementById('w-price').textContent=fp(p);
+    document.querySelectorAll('.w-tbl tr[data-v]').forEach(function(r){{var c=+r.dataset.v*R;t+=c*p;r.querySelector('.w-p').textContent=fp(p);r.querySelector('.w-r').textContent=f(c*p)}});
     document.getElementById('w-total').textContent=f(t)}})}})();
   </script>
 </section>'''
