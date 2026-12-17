@@ -279,6 +279,52 @@ footer{padding:34px 0 100px;font-size:14px;color:#5A6474}
   .cta h2{font-size:64px}
   footer{padding-bottom:40px}
 }
+
+/* 11-service wheel */
+#services{background:#FBFAF6}
+.tally .st{margin:0 6px 6px 0}
+.svwrap{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-align-items:center;align-items:center;margin:0 -10px}
+.svleft,.svright{width:100%;padding:10px}
+.wheel{display:block;width:100%;max-width:460px;margin:0 auto;height:auto;overflow:visible}
+.wheel .spk{stroke:#E6E0D3;stroke-width:2;-webkit-transition:stroke .3s,stroke-width .3s;transition:stroke .3s,stroke-width .3s}
+.wheel .spk.on{stroke:#1F4FE0;stroke-width:4;stroke-dasharray:6 6;-webkit-animation:flow 1s linear infinite;animation:flow 1s linear infinite}
+.wheel .nd{cursor:pointer;outline:none}
+.wheel .nd .halo{fill:#1F4FE0;opacity:0;-webkit-transition:opacity .3s;transition:opacity .3s}
+.wheel .nd.on .halo{opacity:.14}
+.wheel .nd.on .dot{fill:#0B1A2E}
+.wheel .nd.on .nn{fill:#fff}
+.wheel .nd:focus .halo{opacity:.25}
+.wheel .nn{font-family:"Hanken Grotesk",Arial,sans-serif;font-size:24px;font-weight:700;fill:#0B1A2E;pointer-events:none}
+@-webkit-keyframes flow{to{stroke-dashoffset:-12}}@keyframes flow{to{stroke-dashoffset:-12}}
+.svc{background:#fff;border-radius:22px;padding:24px;box-shadow:0 14px 40px rgba(11,26,46,.08)}
+.js .svc{display:none}
+.js .svc.on{display:block;-webkit-animation:up .45s cubic-bezier(.2,.7,.2,1) both;animation:up .45s cubic-bezier(.2,.7,.2,1) both}
+.svc+.svc{margin-top:14px}.js .svc+.svc{margin-top:0}
+.svh{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.svh h3{font-family:Cormorant,Georgia,serif;font-size:32px;font-weight:600;margin:0 12px 0 0}
+.svn{display:inline-block;width:40px;height:40px;border-radius:12px;background:#0B1A2E;color:#fff;font-weight:700;text-align:center;line-height:40px;margin-right:12px;font-size:16px}
+.svw{font-size:17px;margin:12px 0 14px}
+.svbig{font-size:18px;color:#0B1A2E;border-top:1px solid #EEF0F3;padding-top:14px}
+.svbig b{font-family:Cormorant,Georgia,serif;font-size:44px;font-weight:600;color:#1F4FE0;margin-right:6px;line-height:1}
+.svt{font-size:17px;margin:8px 0 14px}
+.bars{margin:6px 0 14px}
+.br{margin-bottom:8px}
+.bt{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;font-size:15px;color:#0B1A2E;margin-bottom:4px}
+.bt span{padding-right:10px}
+.bk{height:12px;border-radius:6px;background:#EEF0F3;overflow:hidden}
+.bk span{display:block;height:100%;border-radius:6px}
+.svdo ul{margin:0 0 12px;padding-left:20px;font-size:16px}.svdo li{margin-bottom:4px}
+.svyou{background:#E7EDFC;border-radius:14px;padding:12px 14px;font-size:16px;color:#0B1A2E;margin:0}
+.svyou b{color:#1F4FE0}
+.svnav{display:none}
+.js .svnav{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;margin-top:14px}
+.svnav span{margin:0 14px;font-size:15px;color:#5A6474}
+.chips{display:none}
+.js .chips{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-justify-content:center;justify-content:center;margin-top:22px}
+.chip{font:inherit;font-size:15px;background:#fff;border:1.5px solid #E1DACB;color:#0B1A2E;border-radius:999px;padding:9px 14px;margin:4px;min-height:44px;cursor:pointer}
+.chip .cd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.chip.on{background:#0B1A2E;border-color:#0B1A2E;color:#fff}
+@media (min-width:900px){.svleft{width:46%}.svright{width:54%}.svc{min-height:520px}}
 </style>
 </head>
 <body>
@@ -300,7 +346,7 @@ footer{padding:34px 0 100px;font-size:14px;color:#5A6474}
 <header class="bar">
   <div class="wrap">
     <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 21h-6.2L12 13.6 8.2 21H2z" fill="#1F4FE0"/><path d="M12 2l2.7 5.1H9.3z" fill="#FF5A3C"/></svg>Local AI Registry</span>
-    <nav class="nav" aria-label="Sections"><a href="#ask">Ask AI</a><a href="#wait">Cost of waiting</a><a href="#findings">Findings</a><a href="#plan">The plan</a><a href="#price">Investment</a></nav>
+    <nav class="nav" aria-label="Sections"><a href="#ask">Ask AI</a><a href="#wait">Cost of waiting</a><a href="#findings">Findings</a><a href="#services">11 services</a><a href="#plan">The plan</a><a href="#price">Investment</a></nav>
     <a class="btn small" href="#next">Next step</a>
   </div>
 </header>
@@ -553,6 +599,124 @@ footer{padding:34px 0 100px;font-size:14px;color:#5A6474}
   </div>
 </section>
 
+<!-- 11 SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="rv" style="max-width:780px;margin-bottom:26px">
+      <h2>Eleven things AI checks. <em>One Blueprint behind&nbsp;them.</em></h2>
+      <p class="lead">Your Blueprint is one master record of the practice: doctors, treatments, hours, both addresses. Like a patient's chart, every provider works from the same one. All 11 services below run from it, so every place AI looks says the same true&nbsp;thing.</p>
+      <p class="tally"><span class="st ok">6 healthy</span> <span class="st watch">4 need work</span> <span class="st treat">1 treat now</span> <span class="note">Boynton office, audited Dec&nbsp;2026</span></p>
+    </div>
+    <div class="svwrap">
+      <div class="svleft rv">
+        <svg class="wheel" viewBox="0 0 560 560" role="group" aria-label="The 11 services around your Blueprint">
+  <circle cx="280" cy="280" r="200" fill="none" stroke="#E6E0D3" stroke-width="2" stroke-dasharray="2 8"/>
+  <g class="spokes"><line class="spk" data-i="0" x1="280" y1="280" x2="280.0" y2="80.0"/><line class="spk" data-i="1" x1="280" y1="280" x2="388.1" y2="111.7"/><line class="spk" data-i="2" x1="280" y1="280" x2="461.9" y2="196.9"/><line class="spk" data-i="3" x1="280" y1="280" x2="478.0" y2="308.5"/><line class="spk" data-i="4" x1="280" y1="280" x2="431.1" y2="411.0"/><line class="spk" data-i="5" x1="280" y1="280" x2="336.3" y2="471.9"/><line class="spk" data-i="6" x1="280" y1="280" x2="223.7" y2="471.9"/><line class="spk" data-i="7" x1="280" y1="280" x2="128.9" y2="411.0"/><line class="spk" data-i="8" x1="280" y1="280" x2="82.0" y2="308.5"/><line class="spk" data-i="9" x1="280" y1="280" x2="98.1" y2="196.9"/><line class="spk" data-i="10" x1="280" y1="280" x2="171.9" y2="111.7"/></g>
+  <circle cx="280" cy="280" r="92" fill="#0B1A2E"/>
+  <circle class="spin" cx="280" cy="280" r="104" fill="none" stroke="#1F4FE0" stroke-width="2" stroke-dasharray="3 9"/>
+  <text x="280" y="272" text-anchor="middle" font-family="Cormorant,Georgia,serif" font-style="italic" font-size="30" fill="#fff">Your</text>
+  <text x="280" y="304" text-anchor="middle" font-family="Cormorant,Georgia,serif" font-weight="600" font-size="30" fill="#fff">Blueprint</text>
+  <g class="nd" data-i="0" tabindex="0" role="button" aria-label="01 Directories, Healthy"><circle class="halo" cx="280.0" cy="80.0" r="46"/><circle class="dot" cx="280.0" cy="80.0" r="36" fill="#fff" stroke="#1F7A53" stroke-width="4"/><text x="280.0" y="88.0" text-anchor="middle" class="nn">01</text><circle cx="306.0" cy="54.0" r="9" fill="#1F7A53" stroke="#fff" stroke-width="3"/></g><g class="nd" data-i="1" tabindex="0" role="button" aria-label="02 PR, Needs work"><circle class="halo" cx="388.1" cy="111.7" r="46"/><circle class="dot" cx="388.1" cy="111.7" r="36" fill="#fff" stroke="#C98A00" stroke-width="4"/><text x="388.1" y="119.7" text-anchor="middle" class="nn">02</text><circle cx="414.1" cy="85.7" r="9" fill="#C98A00" stroke="#fff" stroke-width="3"/></g><g class="nd" data-i="2" tabindex="0" role="button" aria-label="03 Video, Healthy"><circle class="halo" cx="461.9" cy="196.9" r="46"/><circle class="dot" cx="461.9" cy="196.9" r="36" fill="#fff" stroke="#1F7A53" stroke-width="4"/><text x="461.9" y="204.9" text-anchor="middle" class="nn">03</text><circle cx="487.9" cy="170.9" r="9" fill="#1F7A53" stroke="#fff" stroke-width="3"/></g><g class="nd" data-i="3" tabindex="0" role="button" aria-label="04 SEO, Healthy"><circle class="halo" cx="478.0" cy="308.5" r="46"/><circle class="dot" cx="478.0" cy="308.5" r="36" fill="#fff" stroke="#1F7A53" stroke-width="4"/><text x="478.0" y="316.5" text-anchor="middle" class="nn">04</text><circle cx="504.0" cy="282.5" r="9" fill="#1F7A53" stroke="#fff" stroke-width="3"/></g><g class="nd" data-i="4" tabindex="0" role="button" aria-label="05 Website, Treat now"><circle class="halo" cx="431.1" cy="411.0" r="46"/><circle class="dot" cx="431.1" cy="411.0" r="36" fill="#fff" stroke="#C2361A" stroke-width="4"/><text x="431.1" y="419.0" text-anchor="middle" class="nn">05</text><circle cx="457.1" cy="385.0" r="9" fill="#C2361A" stroke="#fff" stroke-width="3"/></g><g class="nd" data-i="5" tabindex="0" role="button" aria-label="06 Reputation, Healthy"><circle class="halo" cx="336.3" cy="471.9" r="46"/><circle class="dot" cx="336.3" cy="471.9" r="36" fill="#fff" stroke="#1F7A53" stroke-width="4"/><text x="336.3" y="479.9" text-anchor="middle" class="nn">06</text><circle cx="362.3" cy="445.9" r="9" fill="#1F7A53" stroke="#fff" stroke-width="3"/></g><g class="nd" data-i="6" tabindex="0" role="button" aria-label="07 Google profile, Needs work"><circle class="halo" cx="223.7" cy="471.9" r="46"/><circle class="dot" cx="223.7" cy="471.9" r="36" fill="#fff" stroke="#C98A00" stroke-width="4"/><text x="223.7" y="479.9" text-anchor="middle" class="nn">07</text><circle cx="249.7" cy="445.9" r="9" fill="#C98A00" stroke="#fff" stroke-width="3"/></g><g class="nd" data-i="7" tabindex="0" role="button" aria-label="08 Photos, Healthy"><circle class="halo" cx="128.9" cy="411.0" r="46"/><circle class="dot" cx="128.9" cy="411.0" r="36" fill="#fff" stroke="#1F7A53" stroke-width="4"/><text x="128.9" y="419.0" text-anchor="middle" class="nn">08</text><circle cx="154.9" cy="385.0" r="9" fill="#1F7A53" stroke="#fff" stroke-width="3"/></g><g class="nd" data-i="8" tabindex="0" role="button" aria-label="09 3rd-party articles, Needs work"><circle class="halo" cx="82.0" cy="308.5" r="46"/><circle class="dot" cx="82.0" cy="308.5" r="36" fill="#fff" stroke="#C98A00" stroke-width="4"/><text x="82.0" y="316.5" text-anchor="middle" class="nn">09</text><circle cx="108.0" cy="282.5" r="9" fill="#C98A00" stroke="#fff" stroke-width="3"/></g><g class="nd" data-i="9" tabindex="0" role="button" aria-label="10 Best-of guides, Healthy"><circle class="halo" cx="98.1" cy="196.9" r="46"/><circle class="dot" cx="98.1" cy="196.9" r="36" fill="#fff" stroke="#1F7A53" stroke-width="4"/><text x="98.1" y="204.9" text-anchor="middle" class="nn">10</text><circle cx="124.1" cy="170.9" r="9" fill="#1F7A53" stroke="#fff" stroke-width="3"/></g><g class="nd" data-i="10" tabindex="0" role="button" aria-label="11 AI monitoring, Needs work"><circle class="halo" cx="171.9" cy="111.7" r="46"/><circle class="dot" cx="171.9" cy="111.7" r="36" fill="#fff" stroke="#C98A00" stroke-width="4"/><text x="171.9" y="119.7" text-anchor="middle" class="nn">11</text><circle cx="197.9" cy="85.7" r="9" fill="#C98A00" stroke="#fff" stroke-width="3"/></g>
+</svg>
+        <p class="note center" style="margin:6px 0 0">Tap a number. It turns by itself until you&nbsp;do.</p>
+      </div>
+      <div class="svright rv d1" aria-live="polite">
+        <article class="svc on" data-i="0">
+      <div class="svh"><span class="svn">01</span><h3>Directories</h3><span class="st ok">Healthy</span></div>
+      <p class="svw">The listing sites AI reads to confirm you are real: Apple Maps, Yelp, Healthgrades, Zocdoc and dozens more.</p>
+      <div class="svbig"><b>8 of 9</b> directories list you with nothing wrong.</div>
+      <p class="svt">Foursquare has no listing for you. RealSelf, Healthgrades, Zocdoc and Facebook show your name but leave off your address or phone, so AI gets half the picture.</p>
+      <div class="bars"><span class="label">You vs. your closest rivals</span><div class="br"><div class="bt"><span>You</span><b>8</b></div><div class="bk"><span class="gx" style="width:100%;background:#1F4FE0"></span></div></div><div class="br"><div class="bt"><span>Boynton Beach Skin</span><b>4</b></div><div class="bk"><span class="gx" style="width:50%;background:#B9C1CE"></span></div></div><div class="br"><div class="bt"><span>Premier Dermatology</span><b>3</b></div><div class="bk"><span class="gx" style="width:38%;background:#B9C1CE"></span></div></div></div>
+      <div class="svdo"><span class="label">What we do</span><ul><li>Hand submissions to the directories AI reads</li><li>Data networks that feed hundreds of sites</li><li>Duplicate and wrong listings cleaned up</li></ul></div>
+      <p class="svyou"><b>For Siperstein:</b> Add Foursquare, fill in every doctor profile, and mark each one &quot;accepting new patients.&quot;</p>
+    </article><article class="svc" data-i="1">
+      <div class="svh"><span class="svn">02</span><h3>PR</h3><span class="st watch">Needs work</span></div>
+      <p class="svw">Stories about you on real news sites. AI trusts what independent outlets say about you more than what you say about yourself.</p>
+      <div class="svbig"><b>1</b> news story about you.</div>
+      <p class="svt">One release, about Dr. Mackay-Wiggan joining. Nobody nearby has any, so the first practice to publish owns the space.</p>
+      <div class="bars"><span class="label">You vs. your closest rivals</span><div class="br"><div class="bt"><span>You</span><b>1</b></div><div class="bk"><span class="gx" style="width:100%;background:#1F4FE0"></span></div></div><div class="br"><div class="bt"><span>Boynton Beach Skin</span><b>0</b></div><div class="bk"><span class="gx" style="width:4%;background:#B9C1CE"></span></div></div><div class="br"><div class="bt"><span>Premier Dermatology</span><b>0</b></div><div class="bk"><span class="gx" style="width:4%;background:#B9C1CE"></span></div></div></div>
+      <div class="svdo"><span class="label">What we do</span><ul><li>Press releases built from your Blueprint</li><li>Pitches to local news, magazines and podcasts</li></ul></div>
+      <p class="svyou"><b>For Siperstein:</b> First release: cosmetics in Boynton. Next: your AI mole-mapping technology.</p>
+    </article><article class="svc" data-i="2">
+      <div class="svh"><span class="svn">03</span><h3>Video</h3><span class="st ok">Healthy</span></div>
+      <p class="svw">Short YouTube explainers. AI reads video titles and transcripts freely, and quotes them.</p>
+      <div class="svbig"><b>6</b> YouTube videos about you.</div>
+      <p class="svt">An office tour, &quot;What sets us apart&quot; and a doctor intro. They&#x27;re about the practice. None answers a treatment question a patient types into AI.</p>
+      <div class="bars"><span class="label">You vs. your closest rivals</span><div class="br"><div class="bt"><span>You</span><b>6</b></div><div class="bk"><span class="gx" style="width:100%;background:#1F4FE0"></span></div></div><div class="br"><div class="bt"><span>Premier Dermatology</span><b>4</b></div><div class="bk"><span class="gx" style="width:67%;background:#B9C1CE"></span></div></div><div class="br"><div class="bt"><span>Boynton Beach Skin</span><b>0</b></div><div class="bk"><span class="gx" style="width:4%;background:#B9C1CE"></span></div></div></div>
+      <div class="svdo"><span class="label">What we do</span><ul><li>Short explainer videos on YouTube</li><li>Made from your Blueprint, news and services</li></ul></div>
+      <p class="svyou"><b>For Siperstein:</b> &quot;Laser or Botox first?&quot; &quot;What does a skin check cover?&quot; Two a month.</p>
+    </article><article class="svc" data-i="3">
+      <div class="svh"><span class="svn">04</span><h3>SEO</h3><span class="st ok">Healthy</span></div>
+      <p class="svw">Showing up on Google, the map and the pages AI pulls its answers from.</p>
+      <div class="svbig"><b>7,285</b> Google searches you rank for.</div>
+      <p class="svt">You hold the map on 5 of 6 everyday searches. The one you miss is the biggest new-patient search: &quot;dermatologist near me,&quot; not in the top 20.</p>
+      <div class="bars"><span class="label">You vs. your closest rivals</span><div class="br"><div class="bt"><span>You</span><b>7,285</b></div><div class="bk"><span class="gx" style="width:100%;background:#1F4FE0"></span></div></div><div class="br"><div class="bt"><span>Premier Dermatology</span><b>245</b></div><div class="bk"><span class="gx" style="width:4%;background:#B9C1CE"></span></div></div><div class="br"><div class="bt"><span>Boynton Beach Skin</span><b>144</b></div><div class="bk"><span class="gx" style="width:4%;background:#B9C1CE"></span></div></div></div>
+      <div class="svdo"><span class="label">What we do</span><ul><li>A topical map of every search your patients make</li><li>Code that tells AI your services and hours</li><li>Articles, trusted links and location pages</li></ul></div>
+      <p class="svyou"><b>For Siperstein:</b> A page for each treatment, in each town, so AI has something to quote.</p>
+    </article><article class="svc" data-i="4">
+      <div class="svh"><span class="svn">05</span><h3>Website</h3><span class="st treat">Treat now</span></div>
+      <p class="svw">Your site, kept fast, current and secure. AI and patients both leave a slow site.</p>
+      <div class="svbig"><b>6.8 sec</b> for your homepage to load.</div>
+      <p class="svt">Page health is good, at 90 of 100. Speed is not: Premier Dermatology loads in under a second.</p>
+      <div class="bars"><span class="label">You vs. your closest rivals (shorter is better)</span><div class="br"><div class="bt"><span>You</span><b>6.8s</b></div><div class="bk"><span class="gx" style="width:100%;background:#1F4FE0"></span></div></div><div class="br"><div class="bt"><span>Boynton Beach Skin</span><b>5.3s</b></div><div class="bk"><span class="gx" style="width:78%;background:#B9C1CE"></span></div></div><div class="br"><div class="bt"><span>Premier Dermatology</span><b>0.8s</b></div><div class="bk"><span class="gx" style="width:12%;background:#B9C1CE"></span></div></div></div>
+      <div class="svdo"><span class="label">What we do</span><ul><li>A site that loads fast on phones</li><li>Updates, security, backups and uptime every month</li></ul></div>
+      <p class="svyou"><b>For Siperstein:</b> Rebuilt to load in under 2 seconds, then kept that way every month.</p>
+    </article><article class="svc" data-i="5">
+      <div class="svh"><span class="svn">06</span><h3>Reputation</h3><span class="st ok">Healthy</span></div>
+      <p class="svw">Reviews and how you answer them. AI reads both.</p>
+      <div class="svbig"><b>1,341</b> Google reviews at 4.8 stars.</div>
+      <p class="svt">The most in your area. This is your strongest asset, and the reason AI should be naming you far more often.</p>
+      <div class="bars"><span class="label">You vs. your closest rivals</span><div class="br"><div class="bt"><span>You</span><b>1,341</b></div><div class="bk"><span class="gx" style="width:100%;background:#1F4FE0"></span></div></div><div class="br"><div class="bt"><span>Premier Dermatology</span><b>1,198</b></div><div class="bk"><span class="gx" style="width:89%;background:#B9C1CE"></span></div></div><div class="br"><div class="bt"><span>Boynton Beach Skin</span><b>363</b></div><div class="bk"><span class="gx" style="width:27%;background:#B9C1CE"></span></div></div></div>
+      <div class="svdo"><span class="label">What we do</span><ul><li>Every review answered, in your voice</li><li>Low ratings sent to you privately first</li></ul></div>
+      <p class="svyou"><b>For Siperstein:</b> A review QR code at checkout, and replies that name the treatment.</p>
+    </article><article class="svc" data-i="6">
+      <div class="svh"><span class="svn">07</span><h3>Google profile</h3><span class="st watch">Needs work</span></div>
+      <p class="svw">Your Google listing. It feeds the map, Google&#x27;s AI answers and much of ChatGPT.</p>
+      <div class="svbig"><b>1</b> category on your Google profile.</div>
+      <p class="svt">You lead on photos, with 49. But one category and 3 details filled in tells Google you&#x27;re one kind of practice.</p>
+      <div class="bars"><span class="label">You vs. your closest rivals</span><div class="br"><div class="bt"><span>You</span><b>49 photos</b></div><div class="bk"><span class="gx" style="width:100%;background:#1F4FE0"></span></div></div><div class="br"><div class="bt"><span>Boynton Beach Skin</span><b>23 photos</b></div><div class="bk"><span class="gx" style="width:47%;background:#B9C1CE"></span></div></div><div class="br"><div class="bt"><span>Premier Dermatology</span><b>10 photos</b></div><div class="bk"><span class="gx" style="width:20%;background:#B9C1CE"></span></div></div></div>
+      <div class="svdo"><span class="label">What we do</span><ul><li>Profile built from your Blueprint</li><li>Weekly posts and review replies on autopilot</li></ul></div>
+      <p class="svyou"><b>For Siperstein:</b> Cosmetic services and categories added, plus 3 posts a week.</p>
+    </article><article class="svc" data-i="7">
+      <div class="svh"><span class="svn">08</span><h3>Photos</h3><span class="st ok">Healthy</span></div>
+      <p class="svw">Each photo labeled with who, what and where, so AI understands it.</p>
+      <div class="svbig"><b>16 of 16</b> homepage images described for AI.</div>
+      <p class="svt">Good alt text. But file names like &quot;221988173_3003557769...n.png&quot; tell AI nothing about Boynton or lasers.</p>
+      
+      <div class="svdo"><span class="label">What we do</span><ul><li>Every photo renamed to say who, what and where</li><li>Your Blueprint written into each file and geotag</li><li>Alt text on every image</li></ul></div>
+      <p class="svyou"><b>For Siperstein:</b> Your 49 Google photos and site images renamed and geotagged.</p>
+    </article><article class="svc" data-i="8">
+      <div class="svh"><span class="svn">09</span><h3>3rd-party articles</h3><span class="st watch">Needs work</span></div>
+      <p class="svw">Other sites linking to you. Each link is a vote of trust, if it comes from a real site.</p>
+      <div class="svbig"><b>613</b> websites link to yours.</div>
+      <p class="svt">The most in your area, but 21% look like spam. Spam links quietly drag down the good ones.</p>
+      <div class="bars"><span class="label">You vs. your closest rivals</span><div class="br"><div class="bt"><span>You</span><b>613</b></div><div class="bk"><span class="gx" style="width:100%;background:#1F4FE0"></span></div></div><div class="br"><div class="bt"><span>Premier Dermatology</span><b>150</b></div><div class="bk"><span class="gx" style="width:24%;background:#B9C1CE"></span></div></div><div class="br"><div class="bt"><span>Boynton Beach Skin</span><b>117</b></div><div class="bk"><span class="gx" style="width:19%;background:#B9C1CE"></span></div></div></div>
+      <div class="svdo"><span class="label">What we do</span><ul><li>A feature article on an independent editorial site</li><li>Vetted links to your own pages</li></ul></div>
+      <p class="svyou"><b>For Siperstein:</b> Spam links cleaned out, and quality links added each quarter.</p>
+    </article><article class="svc" data-i="9">
+      <div class="svh"><span class="svn">10</span><h3>Best-of guides</h3><span class="st ok">Healthy</span></div>
+      <p class="svw">&quot;Best dermatologist in Boynton&quot; lists. AI leans on them when it answers &quot;who&#x27;s best.&quot;</p>
+      <div class="svbig"><b>#1</b> on the map for &quot;best dermatologist boynton beach.&quot;</div>
+      <p class="svt">Google ranks you first. But none of the 5 best-of guides we checked lists you, including Healthline.</p>
+      
+      <div class="svdo"><span class="label">What we do</span><ul><li>Placement in independent best-of guides</li><li>Kept current as guides update</li></ul></div>
+      <p class="svyou"><b>For Siperstein:</b> Get you onto the guides AI quotes for Boynton and Boca.</p>
+    </article><article class="svc" data-i="10">
+      <div class="svh"><span class="svn">11</span><h3>AI monitoring</h3><span class="st watch">Needs work</span></div>
+      <p class="svw">Proof. We ask the AI tools what patients ask, every month, and show you the answers.</p>
+      <div class="svbig"><b>10 of 24</b> AI answers name you.</div>
+      <p class="svt">ChatGPT 2 of 6, Gemini 3 of 6, Perplexity 2 of 6, Claude 3 of 6. Boynton Beach Skin gets 16.</p>
+      <div class="bars"><span class="label">You vs. your closest rivals</span><div class="br"><div class="bt"><span>Boynton Beach Skin</span><b>16</b></div><div class="bk"><span class="gx" style="width:100%;background:#B9C1CE"></span></div></div><div class="br"><div class="bt"><span>You</span><b>10</b></div><div class="bk"><span class="gx" style="width:62%;background:#1F4FE0"></span></div></div><div class="br"><div class="bt"><span>Premier Dermatology</span><b>10</b></div><div class="bk"><span class="gx" style="width:62%;background:#B9C1CE"></span></div></div></div>
+      <div class="svdo"><span class="label">What we do</span><ul><li>Monthly report with screenshot proof of every AI answer</li><li>Wrong facts found and fixed</li></ul></div>
+      <p class="svyou"><b>For Siperstein:</b> The same 24 questions every month, so you see the trend line move.</p>
+    </article>
+        <div class="svnav"><button type="button" class="btn ghost small" id="svPrev" aria-label="Previous service">&larr;</button><span id="svCount">1 of 11</span><button type="button" class="btn ghost small" id="svNext" aria-label="Next service">&rarr;</button></div>
+      </div>
+    </div>
+    <div class="chips rv" role="tablist" aria-label="All 11 services"><button type="button" class="chip" data-i="0"><span class="cd" style="background:#1F7A53"></span>01 Directories</button><button type="button" class="chip" data-i="1"><span class="cd" style="background:#C98A00"></span>02 PR</button><button type="button" class="chip" data-i="2"><span class="cd" style="background:#1F7A53"></span>03 Video</button><button type="button" class="chip" data-i="3"><span class="cd" style="background:#1F7A53"></span>04 SEO</button><button type="button" class="chip" data-i="4"><span class="cd" style="background:#C2361A"></span>05 Website</button><button type="button" class="chip" data-i="5"><span class="cd" style="background:#1F7A53"></span>06 Reputation</button><button type="button" class="chip" data-i="6"><span class="cd" style="background:#C98A00"></span>07 Google profile</button><button type="button" class="chip" data-i="7"><span class="cd" style="background:#1F7A53"></span>08 Photos</button><button type="button" class="chip" data-i="8"><span class="cd" style="background:#C98A00"></span>09 3rd-party articles</button><button type="button" class="chip" data-i="9"><span class="cd" style="background:#1F7A53"></span>10 Best-of guides</button><button type="button" class="chip" data-i="10"><span class="cd" style="background:#C98A00"></span>11 AI monitoring</button></div>
+  </div>
+</section>
+
 <!-- PLAN / ROADMAP -->
 <section id="plan">
   <div class="wrap">
@@ -708,7 +872,7 @@ footer{padding:34px 0 100px;font-size:14px;color:#5A6474}
   function money(n){ n=Math.round(n); var s=String(n), o=''; while(s.length>3){ o=','+s.slice(-3)+o; s=s.slice(0,-3);} return '$'+s+o; }
 
   /* reveal */
-  var els=d.querySelectorAll('.rv,.spot,.curve,.ph');
+  var els=d.querySelectorAll('.rv,.spot,.curve,.ph,.svc');
   function show(el){ if((' '+el.className+' ').indexOf(' in ')<0) el.className+=' in'; }
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(en){ for(var i=0;i<en.length;i++){ if(en[i].isIntersecting){ show(en[i].target); io.unobserve(en[i].target);} } },{rootMargin:'0px 0px -8% 0px'});
@@ -793,6 +957,28 @@ footer{padding:34px 0 100px;font-size:14px;color:#5A6474}
     st.className=(y>600 && nx.getBoundingClientRect().top>window.innerHeight)?'sticky show':'sticky';
   }
   window.addEventListener('scroll',onScroll,false); onScroll();
+
+  /* 11-service wheel */
+  (function(){
+    var nds=d.querySelectorAll('.wheel .nd'), spk=d.querySelectorAll('.wheel .spk'), pn=d.querySelectorAll('.svc'), ch=d.querySelectorAll('.chips .chip'), cur=0, auto=true;
+    if(!nds.length) return;
+    function cls(el,on){ var c=el.getAttribute('class')||''; c=c.replace(/\s*\bon\b/g,''); el.setAttribute('class',on?c+' on':c); }
+    function pick(k){ cur=(k+11)%11;
+      for(var i=0;i<11;i++){ cls(nds[i],i===cur); cls(spk[i],i===cur); cls(pn[i],i===cur); if(ch[i]) cls(ch[i],i===cur); }
+      d.getElementById('svCount').innerHTML=(cur+1)+' of 11'; }
+    function user(k){ auto=false; pick(k); }
+    for(var i=0;i<11;i++){ (function(k){
+      nds[k].onclick=function(){user(k)};
+      nds[k].onkeydown=function(e){ if(e.keyCode===13||e.keyCode===32){ if(e.preventDefault)e.preventDefault(); user(k);} };
+      if(ch[k]) ch[k].onclick=function(){user(k)};
+    })(i); }
+    d.getElementById('svPrev').onclick=function(){user(cur-1)};
+    d.getElementById('svNext').onclick=function(){user(cur+1)};
+    pick(0);
+    var sec=d.getElementById('services'), vis=false;
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ vis=en[0].isIntersecting; },{threshold:.3}).observe(sec); }
+    setInterval(function(){ if(auto && vis && d.visibilityState!=='hidden') pick(cur+1); },5000);
+  })();
 })();
 </script>
 </body>
