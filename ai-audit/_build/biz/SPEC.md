@@ -60,7 +60,7 @@ Semrush is out of units; do not use it.
  "scan": {"searches": 7, "answers_naming_you": n, "answers_total": 7*5, "brand_searches": 1},
  "traffic": [{"n":"BUSINESS","me":true,"v":[12 monthly etv numbers oldest->newest]}, {"n":"Comp 1","v":[...]}, ...],
  "months": ["Dec","Jan",... 12 labels matching traffic],
- "score": {"you": 0-100, "avg": 0-100, "top": 0-100}   (share of the 6 slots x non-brand searches where each is named; avg = mean of the 3 competitors; top = best competitor),
+ "score": {"you": 0-100, "avg": 0-100, "top": 0-100}   (share of the 6 slots x non-brand searches where each is named; an AI answer or AI Overview names a business only when it is among the first 3 businesses the answer names (lair-api `picks.py`, live scans from Dec 18, 2026; hand-built demos and older scans counted any mention); avg = mean of the 3 competitors; top = best competitor),
  "price": {"value": 55, "currency":"USD", "label":"average dispensary basket", "source":"Headset", "url":"https://..."},
  "checks": [  // exactly these 11, in this order, each with real findings
    {"c":"Directory listings","st":"Passed|Needs work|Failed","parts":[["Business record","..."],["Directory listings","..."]],

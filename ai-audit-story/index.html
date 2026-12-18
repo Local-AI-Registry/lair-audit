@@ -65,6 +65,9 @@ const norm=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const nameMatch=(a,b)=>{a=norm(a);b=norm(b);if(!a||!b)return false;const n=Math.min(10,a.length,b.length);return a.slice(0,n)===b.slice(0,n)};
 const nameIsMe=n=>nameMatch(n,ME);
 function growHit(q){const g=ANS.grow||[];q=String(q).toLowerCase();return g.some(w=>{const t=String(w).toLowerCase().split(/\s+/).filter(x=>x.length>2).map(x=>x.replace(/(ing)?s$/,''));return t.length&&t.every(x=>q.includes(x))})?1:0}
+let SVCQ='';function svcSearch(list){const k=JSON.stringify(list);if(!ANS_AID||!TEAM||k===SVCQ)return;SVCQ=k;const aid=ANS_AID,slug=SLUG;
+fetch(API+'/audits/'+encodeURIComponent(aid)+'/service-searches',{method:'POST',headers:{'X-Team-Key':TEAM,'Content-Type':'application/json'},body:JSON.stringify({services:list})})
+.then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{if(!j||!j.d||!j.d.biz||ANS_AID!==aid||SLUG!==slug)return;SETS[slug]=j.d;setBiz(slug);if(cur!=='scan'&&cur!=='story')render()}).catch(e=>{SVCQ='';console.warn('service searches',e)})}
 function ansLoad(k,server){ANSK=k;let a={};try{a=JSON.parse(localStorage.getItem('lair-ans:'+k)||'{}')}catch(e){}ANS=Object.assign({},a,server&&typeof server==='object'?server:{});QDONE=new Set(Object.keys(ANS).filter(x=>x!=='skipped').concat(ANS.skipped||[]))}
 function ansSave(){if(!ANSK)return;try{localStorage.setItem('lair-ans:'+ANSK,JSON.stringify(ANS))}catch(e){}
 if(ANS_AID&&TEAM)fetch(API+'/audits/'+encodeURIComponent(ANS_AID)+'/answers',{method:'PUT',headers:{'X-Team-Key':TEAM,'Content-Type':'application/json'},body:JSON.stringify(ANS)}).catch(()=>{})}
@@ -145,7 +148,7 @@ return '<div class="top"><a class="lg" href="./" data-home title="Start a new se
 let B,WHO,ME,AUD,CK,REV,RAT,AIM,AIN,NB,CRN,TOTAL,PRICE0,SHARE,AIT,S,MONTHS,price,RMIN,RMAX,NOTES=[];
 function aiTally(){const ck=CK.find(c=>c.c==='AI monitoring'),x=ck&&/named you in (\d+) of the (\d+)/.exec(ck.i||'');if(x&&+x[2]>0)return {n:+x[1],m:+x[2]};
 const E=engs().filter(e=>e[0]!==0);let n=0,m=0;
-NB.forEach(r=>E.forEach(e=>{const x=r.r&&r.r[e[0]];if(x!=null){m++;if(x)n++}}));CRN.forEach(r=>E.forEach(e=>{if(!(r.r&&r.r[e[0]]===null))m++}));
+NB.filter(r=>!r.svc).forEach(r=>E.forEach(e=>{const x=r.r&&r.r[e[0]];if(x!=null){m++;if(x)n++}}));CRN.filter(r=>!r.svc).forEach(r=>E.forEach(e=>{if(!(r.r&&r.r[e[0]]===null))m++}));
 if(AIM&&AIM[0]!=null&&AIN)return {n:AIM[0],m:AIN};if(m)return {n,m};return null}
 const SHORTC={'Reputation management':'Reviews','Independent articles':'Articles about you','Independent guides':'Best-of lists','Photo codifying':'Photo tags','SEO':'Search basics','PR':'News coverage','Web management':'Website care','AI monitoring':'AI tracking'};
 const WHEEL={'Directory listings':'Directories','Web management':'Website','Reputation management':'Reputation','Photo codifying':'Photos','Independent articles':'Articles','Independent guides':'Best-of guides'};
@@ -273,7 +276,7 @@ function rivalOpts(){const L=LV||LIVE;const c=L&&L.comps?L.comps.map(x=>x.n):WHO
 let qHold=false,qCur=null;const QDRAFT={};
 function qAnswer(id,val,card,label){if(qHold)return;ANS.skipped=(ANS.skipped||[]).filter(x=>x!==id);if(val===undefined){delete ANS[id];ANS.skipped.push(id)}else{ANS[id]=val;
 try{addFinding(id==='rival'?'Noted: '+(val||'someone not on the list'):id==='grow'?'Noted: '+val.join(', '):id==='spend'?'Noted: $'+fmt(val)+(qretail()?' an order':' a visit'):'Noted: '+(label||val))}catch(er){console.error('question note',er)}}
-QDONE.add(id);QH.push(id);if(qForce===id)qForce=null;if(qCur===id)qCur=null;ansSave();applyAns();
+QDONE.add(id);QH.push(id);if(qForce===id)qForce=null;if(qCur===id)qCur=null;ansSave();applyAns();if(id==='grow'&&val&&val.length)svcSearch(val);
 if(!card){qShown=null;drawQ(k>=PH.length);return}
 qHold=true;card.classList.add(val===undefined?'skipped':'sent');card.querySelectorAll('button,input').forEach(x=>{x.disabled=true});
 const f=card.querySelector('.qf');if(f)f.innerHTML='<span class="qdone" role="status">'+(val===undefined?'<i>↷</i> '+(label||'Skipped'):'<i>✓</i> Saved'+(label?': '+X(label):''))+'</span>';

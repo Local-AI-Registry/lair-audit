@@ -249,8 +249,25 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 The six-scene intro plays over a saved audit link only with `?intro=1` (full audits are team-only, so visitors never reach it). "Watch the intro"
 shows on the Proposal's summary with `?intro=1`. Test: `intro.js`. The story page has no intro.
 
+## AI answers count top-3 picks (live scans from Dec 18, 2026)
+- An everyday AI answer (and an AI Overview) names a business only when it is among the first 3 businesses the answer names
+  (lair-api `app/audit/picks.py`). Own-name searches count any mention. Why: from Dec 1 answers could run to 1,600 tokens, so
+  Gemini and Claude listed 5 to 8 places and every business in a small town looked like AI's pick (scores of 80 to 96).
+- Live audits carry `ai_rule: "top3"`, `ai_leaders` (who AI picks most, tracked rival or not) and, on rd rows, `mention`
+  (any-mention results per engine, ChatGPT/Gemini/Perplexity/Claude) when it differs. Older audits keep their old numbers;
+  a fresh scan (`?id=<place>&fresh=1`) rescores them.
+
+## Searches for the owner's top services
+- When the services question (`grow`) is saved on a live audit with a team key, `svcSearch()` (both templates) calls lair-api
+  `POST /audits/<id>/service-searches`: real monthly searches for "<service> near me" (trade area) and "<service> <town>"
+  (state), plus Google and the 4 AIs for "<service> near me" with the same rules as the scan. The rows come back in rd/cr
+  marked `svc`, sort first in Ask AI ("You want more"), and their volumes join What it's worth. They never change the AI
+  count (`aiTally()` skips `svc` rows) or the 11 checks. Test: `tests/serve.sh node tests/svc.js`.
+- Service names come from the site's menu ("Skin Texture", "Injectables"), which people rarely type; Google then has no
+  volume and the row shows "–" (never estimated).
+
 ## One count of "AI answers that name you"
-`aiTally()`: AI assistants only (not the Google search column) on everyday searches (not searches for the business's own name).
+`aiTally()` (same on both pages): AI assistants only (not the Google search column) on everyday searches (not searches for the business's own name).
 It reads the AI monitoring check first ("named you in N of the M"), then the scan's AI rows. Never the scan's
 `answers_naming_you` totals: those include searches for the business's own name and AI Overviews.
 The story's cover, scoreboard and prize all use it, and the money math uses it as the share AI gives you. Ask AI's result column
