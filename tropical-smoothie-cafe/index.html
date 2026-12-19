@@ -379,6 +379,15 @@ details a{color:#C9D2E3}
   .nav{justify-content:center}
   .who2{flex-direction:column;align-items:flex-start;max-width:320px;margin-left:auto;margin-right:auto}
 }
+.qas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1180px;margin:44px auto 0}
+.qa{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;text-align:left}
+.qa .qn{font:700 12px/1 var(--head);color:var(--blue)}
+.qa .qq2{font:italic 500 23px/1.2 var(--disp);color:var(--ink);margin-top:10px;text-wrap:balance}
+.qa p{font-size:14.5px;line-height:1.5;margin-top:8px}
+.qa p:last-of-type{margin-bottom:14px}
+.qa textarea{margin-top:auto;width:100%;box-sizing:border-box;min-height:70px;border:1px solid var(--line);border-radius:12px;padding:10px;font:15px/1.4 var(--text);color:var(--ink);background:#FAFAF8;resize:vertical}
+@media (max-width:1100px){.qas{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px}}
+@media (max-width:640px){.qas{grid-template-columns:minmax(0,1fr);gap:12px}.qa textarea{min-height:52px}}
 </style>
 </head>
 <body>
@@ -784,11 +793,23 @@ details a{color:#C9D2E3}
   </div>
 </section>
 
-<!-- 12 TEAM -->
-<section class="sec" id="team">
+<!-- 12 QUESTIONS -->
+<section class="sec" id="questions">
   <div class="wrap">
     <div class="t rv">
-      <span class="eye">12 &middot; Your team</span>
+      <span class="eye">12 &middot; Help us tailor this</span>
+      <h2><span class="g">Four questions</span> for&nbsp;corporate.</h2>
+      <p class="sub">Notes you type here stay in this browser&nbsp;only.</p>
+    </div>
+    <div class="qas"><div class="qa rv"><span class="qn">Question 1</span><p class="qq2">Who manages the 1,800 Google profiles and caf&eacute; pages: corporate, franchisees or a vendor?</p><p>It decides whether fixes roll out from Atlanta in one push or caf&eacute; by caf&eacute;.</p><textarea data-k="tsc-nat-q0" placeholder="Notes" aria-label="Notes for question 1"></textarea></div><div class="qa rv"><span class="qn">Question 2</span><p class="qq2">How do catering orders come in today: the national site, the app or each caf&eacute;?</p><p>It decides where we point AI when someone asks who caters an office lunch.</p><textarea data-k="tsc-nat-q1" placeholder="Notes" aria-label="Notes for question 2"></textarea></div><div class="qa rv"><span class="qn">Question 3</span><p class="qq2">Which markets matter most in 2027: new openings, slow caf&eacute;s or the lunch push?</p><p>It picks the 15 pilot markets, so the proof lands where you need it.</p><textarea data-k="tsc-nat-q2" placeholder="Notes" aria-label="Notes for question 3"></textarea></div><div class="qa rv"><span class="qn">Question 4</span><p class="qq2">What can you share: sales by daypart, app orders, catering leads?</p><p>It lets us tie AI answers to orders, not just mentions.</p><textarea data-k="tsc-nat-q3" placeholder="Notes" aria-label="Notes for question 4"></textarea></div></div>
+  </div>
+</section>
+
+<!-- 13 TEAM -->
+<section class="sec panel" id="team">
+  <div class="wrap">
+    <div class="t rv">
+      <span class="eye">13 &middot; Your team</span>
       <h2><span class="g">Real people.</span> Around the&nbsp;world.</h2>
       <p class="sub">Strategy and accounts are led from our Irvine headquarters. Research, design and engineering run across four countries, so your work keeps moving around the&nbsp;clock.</p>
     </div>
@@ -999,5 +1020,6 @@ money();
 
 watch();
 </script>
+<script>document.querySelectorAll('textarea[data-k]').forEach(function(t){try{t.value=localStorage.getItem(t.dataset.k)||''}catch(e){}t.addEventListener('input',function(){try{localStorage.setItem(t.dataset.k,t.value)}catch(e){}})});</script>
 </body>
 </html>
