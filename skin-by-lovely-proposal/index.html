@@ -1473,6 +1473,85 @@ details p{margin:0 0 10px}
 @media (max-width:560px){.navr .npd{display:none}.navr{text-align:right}}
 
 
+
+/* ---- Dec 20 refresh ---- */
+.nx-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:860px;margin:36px auto 0}
+.nx-tab{font:600 14px/1 var(--text);padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:40px}
+.nx-tab i{width:8px;height:8px;border-radius:50%;background:#C2361A;flex:none}
+.nx-tab.hit i{background:var(--green)}
+.nx-tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nx-tab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.nx-pane[hidden]{display:none}
+.nx-ask{max-width:620px;margin:22px auto 0}
+.nx-ask .q{font-size:15px;line-height:1.5;color:var(--ink);font-weight:600;padding:14px 20px 4px}
+.nx-ask .q small{display:block;font-weight:400;color:var(--soft);font-size:12.5px;margin-top:3px}
+.nx-ask .jans li{opacity:1;transform:none;animation:none}
+.nx-why{padding:12px 20px;font-size:13.5px;line-height:1.5;color:var(--body);background:var(--paper);border-top:1px solid var(--line)}
+.nx-sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:820px;margin:34px auto 0;border-top:1px solid var(--line)}
+.nx-sum div{padding:20px 12px 0;text-align:center}
+.nx-sum b{display:block;font:700 clamp(28px,3.6vw,40px)/1 var(--head);color:var(--ink);letter-spacing:-.02em}
+.nx-sum b.bad{color:#C2361A}.nx-sum b.good{color:#1F7A53}
+.nx-sum span{display:block;font-size:14px;line-height:1.4;margin-top:8px;color:var(--mute);text-wrap:balance}
+.nx-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;max-width:980px;margin:36px auto 0}
+.nx-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);text-align:left}
+.nx-card .k{font:700 11.5px/1.2 var(--head);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.nx-card blockquote{margin:10px 0 0;font:italic 500 20px/1.3 var(--disp);color:var(--ink)}
+.nx-card p{margin:10px 0 0;font-size:14px;line-height:1.5;color:var(--body)}
+.nx-card p b{color:var(--ink)}
+.nx-card .fix{display:block;margin-top:12px;padding-top:10px;border-top:1px dashed var(--sand);font-size:13.5px;color:#1F7A53}
+.nx-card.rival{border-color:rgba(31,79,224,.35);background:var(--blueT)}
+.nx-bars{padding:18px 20px 8px}
+.nx-row{display:grid;grid-template-columns:150px 1fr 48px;gap:12px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--ink)}
+.nx-row span small{display:block;color:var(--soft);font-size:12px}
+.nx-row .tr{height:12px;border-radius:0 6px 6px 0;background:#EEF0F4;position:relative;overflow:hidden}
+.nx-row .tr i{position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:0 6px 6px 0;background:var(--blue)}
+.nx-row .tr i.m{background:#9DB3F2}
+.nx-row b{font:700 15px/1 var(--head);text-align:right}
+.nx-grp{font:700 12px/1.2 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin:6px 0 10px}
+.nx-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.nx-tbl th,.nx-tbl td{padding:10px 20px;text-align:left;border-top:1px solid var(--line)}
+.nx-tbl th{font:700 12px/1.2 var(--head);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);border-top:0}
+.nx-tbl td:not(:first-child),.nx-tbl th:not(:first-child){text-align:right}
+.nx-tbl td.lo{color:#C2361A;font-weight:700}
+.nx-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;max-width:980px;margin:36px auto 0}
+.nx-two .mock{height:100%}
+.nx-tp{padding:14px 20px 16px;display:flex;flex-wrap:wrap;gap:8px}
+.nx-tp span{font-size:13.5px;padding:7px 11px;border-radius:999px;background:#F1F2F5;color:var(--ink)}
+.nx-tp span b{font-family:var(--head);margin-left:4px}
+.nx-tp span.z{background:#FFF6F3;color:#C2361A}
+.nx-wait{max-width:760px;margin:36px auto 0}
+.nx-ctl{padding:18px 20px 4px;display:grid;gap:18px}
+.nx-ctl label{display:flex;justify-content:space-between;font-size:14px;color:var(--ink);font-weight:600}
+.nx-ctl label output{font-family:var(--head);color:var(--blue)}
+.nx-ctl input[type=range]{width:100%;accent-color:var(--blue);margin-top:8px}
+.nx-out{padding:14px 20px 18px;display:grid;gap:12px}
+.nx-out .row{display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:center;font-size:14px;color:var(--ink)}
+.nx-out .bar{height:28px;border-radius:0 8px 8px 0;background:#EEF0F4;position:relative}
+.nx-out .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:0 8px 8px 0;width:var(--w);transition:width .35s}
+.nx-out .bar b{background:none;padding:0;border-radius:0;letter-spacing:0;box-shadow:none;position:absolute;left:10px;top:50%;transform:translateY(-50%);font:700 14px/1 var(--head);color:#fff;white-space:nowrap}
+.nx-out .bar.lost i{background:#C2361A}.nx-out .bar.cost i{background:var(--blue)}
+.nx-out .bar.cost b.dark{color:var(--ink)}
+.nx-qa{max-width:780px;margin:32px auto 0;display:grid;gap:12px}
+.nx-qa details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 20px;box-shadow:var(--shadow)}
+.nx-qa summary{cursor:pointer;list-style:none;padding:18px 28px 18px 0;font:600 16.5px/1.4 var(--head);color:var(--ink);position:relative}
+.nx-qa summary::-webkit-details-marker{display:none}
+.nx-qa summary::after{content:"+";position:absolute;right:0;top:15px;font:400 24px/1 var(--head);color:var(--blue)}
+.nx-qa details[open] summary::after{content:"\2212"}
+.nx-qa details p{margin:0 0 16px;font-size:15px;line-height:1.6;color:var(--body)}
+.nx-qa details p b{color:var(--ink)}
+.nx-ask4{max-width:780px;margin:32px auto 0;display:grid;gap:14px}
+.nx-ask4 label{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.nx-ask4 label b{display:block;font:600 16px/1.4 var(--head);color:var(--ink)}
+.nx-ask4 label span{display:block;font-size:13.5px;color:var(--mute);margin-top:4px;line-height:1.45}
+.nx-ask4 textarea{width:100%;box-sizing:border-box;margin-top:10px;min-height:76px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:15px/1.5 var(--text);color:var(--ink);background:var(--paper);resize:vertical}
+.nx-ask4 textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+.nx-saved{font-size:13px;color:var(--soft);text-align:center;margin-top:10px;min-height:1.2em}
+@media (max-width:640px){
+  .nx-sum{grid-template-columns:1fr}
+  .nx-row{grid-template-columns:104px 1fr 42px;gap:8px;font-size:13px}
+  .nx-out .row{grid-template-columns:1fr}
+  .nx-tbl th,.nx-tbl td{padding:9px 12px}
+}
 </style>
 <script>
 window.LAIR_PROPOSAL = {
@@ -1515,8 +1594,8 @@ window.LAIR_PROPOSAL = {
       </div>
       <div class="dc rv">
         <div class="dck">3 &middot; The site <em class="">Since January</em></div>
-        <div class="dcv"><svg viewBox="0 0 240 130" role="img" aria-label="Searches the site ranks for fell from 5,693 in January to 3,648"><g font-family="Hanken Grotesk,system-ui"><path d="M14 104H228" stroke="#D8DCE4"/><path d="M20 30 C60 34 80 48 110 58 S170 84 220 92" fill="none" stroke="#E4572E" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="30" r="5" fill="#fff" stroke="#E4572E" stroke-width="2.5"/><circle cx="220" cy="92" r="5" fill="#E4572E"/><text x="20" y="20" font-size="11" font-weight="700" fill="#0B1A2E">5,693</text><text x="220" y="82" text-anchor="end" font-size="11" font-weight="700" fill="#C2361A">3,648</text><text x="20" y="120" font-size="10" fill="#8C94A3">January</text><text x="220" y="120" text-anchor="end" font-size="10" fill="#8C94A3">November</text></g></svg></div>
-        <b class="big">&minus;36%</b>
+        <div class="dcv"><svg viewBox="0 0 240 130" role="img" aria-label="Searches the site ranks for fell from 5,693 in January to 4,145 in December"><g font-family="Hanken Grotesk,system-ui"><path d="M14 104H228" stroke="#D8DCE4"/><path d="M20 30 C60 34 80 48 110 58 S160 92 185 90 S210 80 220 77" fill="none" stroke="#E4572E" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="30" r="5" fill="#fff" stroke="#E4572E" stroke-width="2.5"/><circle cx="220" cy="77" r="5" fill="#E4572E"/><text x="20" y="20" font-size="11" font-weight="700" fill="#0B1A2E">5,693</text><text x="220" y="67" text-anchor="end" font-size="11" font-weight="700" fill="#C2361A">4,145</text><text x="20" y="120" font-size="10" fill="#8C94A3">January</text><text x="220" y="120" text-anchor="end" font-size="10" fill="#8C94A3">December</text></g></svg></div>
+        <b class="big">&minus;27%</b>
         <p><strong>searches skinbylovely.com ranks&nbsp;for.</strong> While Daxxify, Sculptra and microneedling searches&nbsp;grow.</p>
       </div>
     </div>
@@ -1552,7 +1631,7 @@ window.LAIR_PROPOSAL = {
       <div><b>2,190</b><span>Google reviews across five studios, 4.98&nbsp;stars.</span></div>
       <div><b>67%</b><span>of Google map packs name a&nbsp;studio.</span></div>
       <div><b class="bad">37%</b><span>of AI answers name&nbsp;one.</span></div>
-      <div><b class="bad">&minus;36%</b><span>searches your site ranks for, since&nbsp;January.</span></div>
+      <div><b class="bad">&minus;27%</b><span>searches your site ranks for, since&nbsp;January.</span></div>
     </div>
     <p class="note rv">Sources: our scan of all five studios, Dec 2, 2026: 6 searches each on Google, ChatGPT, Gemini, Claude and Perplexity. Site data: DataForSEO. Details at the&nbsp;bottom.</p>
 
@@ -1562,7 +1641,7 @@ window.LAIR_PROPOSAL = {
       <div class="sc"><span class="lab">AI answers</span><b class="warn">Weak</b><p>Named in 37% of answers. Skin and body searches: just 23%.</p></div>
       <div class="sc"><span class="lab">ChatGPT and Perplexity</span><b class="bad">Failing</b><p>ChatGPT names you in 8 of 30 answers. Perplexity, 6 of&nbsp;30.</p></div>
       <div class="sc"><span class="lab">Google profiles</span><b class="warn">Mixed</b><p>Three categories, two names with no city, two phones that don't match the&nbsp;site.</p></div>
-      <div class="sc"><span class="lab">Website</span><b class="warn">Slipping</b><p>Ranks for 3,648 searches, down from 5,693 in January. About 3,202 visits a&nbsp;month.</p></div>
+      <div class="sc"><span class="lab">Website</span><b class="warn">Slipping</b><p>Ranks for 4,145 searches in December, up from 3,648 in November but still below 5,693 in&nbsp;January.</p></div>
     </div>
 
     <div class="fig rv" style="max-width:760px">
@@ -1574,11 +1653,50 @@ window.LAIR_PROPOSAL = {
         <div class="jfl"><span class="x">&times;</span><div><b>Two phone numbers don't match your&nbsp;site.</b><span>Portland and Santa Monica show local numbers on Google. Your site lists (877) 568&#8209;3594. AI trusts details that match&nbsp;everywhere.</span></div></div>
         <div class="jfl"><span class="x">&times;</span><div><b>Camas, Oregon or&nbsp;Washington?</b><span>Your About page says Camas, OR. The address is Vancouver, WA. ChatGPT named the studio in 0 of 6 Camas searches, and Glow Med Spa leads the city 24 to&nbsp;16.</span></div></div>
         <div class="jfl"><span class="x">&times;</span><div><b>Your best claims go&nbsp;unrepeated.</b><span>Allergan Top 10 practice, #1 BOTOX&reg; Cosmetic provider in Oregon, injectors who train other injectors. It's all on your site. AI repeats almost none of&nbsp;it.</span></div></div>
-        <div class="jfl"><span class="x">&times;</span><div><b>The site is losing&nbsp;ground.</b><span>skinbylovely.com ranks for 36% fewer searches than in January, while Daxxify, Sculptra and microneedling searches&nbsp;grow.</span></div></div>
+        <div class="jfl"><span class="x">&times;</span><div><b>The site is losing&nbsp;ground.</b><span>skinbylovely.com ranks for 27% fewer searches than in January, while Daxxify, Sculptra and microneedling searches&nbsp;grow.</span></div></div>
         <div class="jfl"><span class="x">&times;</span><div><b>Bend starts from&nbsp;zero.</b><span>The new studio has 3 reviews and was named in 0 of 24 AI answers. Salt Medical Aesthetics was named&nbsp;19&nbsp;times.</span></div></div>
       </div>
     </div>
     <p class="quote rv">Loved by patients. <span>Missed by&nbsp;AI.</span></p>
+  </div>
+</section>
+
+
+<section data-section="recheck" class="sec" id="recheck">
+  <div class="wrap">
+    <div class="t rv">
+      <span class="eye">New &middot; December 20</span>
+      <h2><span class="g">We asked ChatGPT again.</span> Portland still says&nbsp;no.</h2>
+      <p class="sub">Eighteen days after our scan, we asked the newest ChatGPT, with web search on, seven questions your patients ask. Tap one to see what it&nbsp;said.</p>
+    </div>
+    <div class="nx-tabs rv" role="tablist" aria-label="Questions we asked ChatGPT"><button type="button" role="tab" class="nx-tab" id="nxt-pdx-botox" aria-controls="nxp-pdx-botox" aria-selected="true" tabindex="0"><i aria-hidden="true"></i>Portland &middot; Botox</button><button type="button" role="tab" class="nx-tab" id="nxt-pdx-lip" aria-controls="nxp-pdx-lip" aria-selected="false" tabindex="-1"><i aria-hidden="true"></i>Portland &middot; lip filler</button><button type="button" role="tab" class="nx-tab" id="nxt-pdx-micro" aria-controls="nxp-pdx-micro" aria-selected="false" tabindex="-1"><i aria-hidden="true"></i>Portland &middot; microneedling</button><button type="button" role="tab" class="nx-tab" id="nxt-bend" aria-controls="nxp-bend" aria-selected="false" tabindex="-1"><i aria-hidden="true"></i>Bend &middot; Botox</button><button type="button" role="tab" class="nx-tab hit" id="nxt-sm" aria-controls="nxp-sm" aria-selected="false" tabindex="-1"><i aria-hidden="true"></i>Santa Monica &middot; Botox</button><button type="button" role="tab" class="nx-tab hit" id="nxt-lo" aria-controls="nxp-lo" aria-selected="false" tabindex="-1"><i aria-hidden="true"></i>Lake Oswego &middot; Botox</button><button type="button" role="tab" class="nx-tab hit" id="nxt-camas" aria-controls="nxp-camas" aria-selected="false" tabindex="-1"><i aria-hidden="true"></i>Camas / Vancouver</button></div>
+    <div class="nx-ask rv"><div class="nx-pane mock chat" role="tabpanel" id="nxp-pdx-botox" aria-labelledby="nxt-pdx-botox"><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>ChatGPT, with web search<span class="tag">Dec 20</span></div><p class="q">&ldquo;Where should I get Botox in Portland, Oregon?&rdquo;<small>Places it recommended, in its order</small></p><ol class="jans"><li><b>1</b><span>NW Dermatology Institute</span></li><li><b>2</b><span>SkinSpirit Portland</span></li><li><b>3</b><span>Renew Aesthetic &amp; Laser Clinic</span></li><li><b>4</b><span>Prime MedSpa PDX</span></li><li><b>5</b><span>Cosmetiq Medicine</span></li><li><b>6</b><span>Defining Dermatology</span></li></ol><div class="foot2 bad"><b>Not named.</b> ChatGPT even searched &ldquo;Skin by Lovely Portland Botox providers address&rdquo; while writing this answer, then left you out. You're #1 on Google's map for the same&nbsp;search.</div></div><div class="nx-pane mock chat" role="tabpanel" id="nxp-pdx-lip" aria-labelledby="nxt-pdx-lip" hidden><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>ChatGPT, with web search<span class="tag">Dec 20</span></div><p class="q">&ldquo;Who does the best lip filler in Portland, OR?&rdquo;<small>Places it recommended, in its order</small></p><ol class="jans"><li><b>1</b><span>Plump Medspa</span></li><li><b>2</b><span>Key Laser Institute</span></li><li><b>3</b><span>The Waldorf Center</span></li><li><b>4</b><span>Aura Aesthetics</span></li><li><b>5</b><span>Lamella Beauty</span></li><li><b>6</b><span>Love Medical Spa</span></li><li><b>7</b><span>Cosmetiq Medicine</span></li></ol><div class="foot2 bad"><b>Not named.</b> Same as December 2. Seven places, none with your review&nbsp;count.</div></div><div class="nx-pane mock chat" role="tabpanel" id="nxp-pdx-micro" aria-labelledby="nxt-pdx-micro" hidden><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>ChatGPT, with web search<span class="tag">Dec 20</span></div><p class="q">&ldquo;Best place for microneedling in Portland, Oregon?&rdquo;<small>Places it recommended, in its order</small></p><ol class="jans"><li><b>1</b><span>Fresh Faces RX</span></li><li><b>2</b><span>Soleil Medical &amp; Beauty Spa</span></li><li><b>3</b><span>Spa Sass&eacute;</span></li><li><b>4</b><span>Rivi&egrave;re Med Spa</span></li><li><b>5</b><span>Cosmetiq Medicine</span></li><li><b>6</b><span>Dr. Heather Friedman</span></li></ol><div class="foot2 bad"><b>Not named.</b> Your skin treatments are the part of the menu AI knows least (more&nbsp;below).</div></div><div class="nx-pane mock chat" role="tabpanel" id="nxp-bend" aria-labelledby="nxt-bend" hidden><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>ChatGPT, with web search<span class="tag">Dec 20</span></div><p class="q">&ldquo;Where should I get Botox in Bend, Oregon?&rdquo;<small>Places it recommended, in its order</small></p><ol class="jans"><li><b>1</b><span>EsthetixMD</span></li><li><b>2</b><span>Salt Medical Aesthetics</span></li><li><b>3</b><span>W Aesthetics &amp; Wellness</span></li><li><b>4</b><span>Cascade Medical Spa</span></li><li><b>5</b><span>Bloom Aesthetics</span></li><li><b>6</b><span>The Edit Aesthetics</span></li><li><b>7</b><span>Z Aesthetic Boutique</span></li><li><b>8</b><span>Uncommon Aesthetics</span></li></ol><div class="foot2 bad"><b>Not named.</b> Eight places, still none of them you. Bend has 3 Google reviews and no prices on its&nbsp;profile.</div></div><div class="nx-pane mock chat" role="tabpanel" id="nxp-sm" aria-labelledby="nxt-sm" hidden><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>ChatGPT, with web search<span class="tag">Dec 20</span></div><p class="q">&ldquo;Best med spa for Botox in Santa Monica, CA?&rdquo;<small>Places it recommended, in its order</small></p><ol class="jans"><li class="win"><b>1</b><span>Skin by Lovely<em>You &middot; #1, &ldquo;My pick&rdquo;</em></span></li><li><b>2</b><span>NakedMD</span></li><li><b>3</b><span>Cienega Medical</span></li><li><b>4</b><span>Mary Lee Amerian, MD</span></li><li><b>5</b><span>Grossman Dermatology</span></li><li><b>6</b><span>SkinTight Aesthetics</span></li><li><b>7</b><span>EFFAC&Eacute; Aesthetic</span></li><li><b>8</b><span>Santa Monica Medical Aesthetics</span></li></ol><div class="foot2 good"><b>Named first.</b> But the page ChatGPT cited for you is a directory listing marked &ldquo;Unclaimed listing.&rdquo; Not your&nbsp;site.</div></div><div class="nx-pane mock chat" role="tabpanel" id="nxp-lo" aria-labelledby="nxt-lo" hidden><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>ChatGPT, with web search<span class="tag">Dec 20</span></div><p class="q">&ldquo;Best Botox injector in Lake Oswego, Oregon?&rdquo;<small>Places it recommended, in its order</small></p><ol class="jans"><li><b>1</b><span>Summer Aesthetics</span></li><li class="win"><b>2</b><span>Skin by Lovely<em>You &middot; #2</em></span></li><li><b>3</b><span>Premier Med Spa</span></li><li><b>4</b><span>SkinClinic NW</span></li><li><b>5</b><span>Luxe Atelier Spa</span></li><li><b>6</b><span>Petroff Center</span></li><li><b>7</b><span>R. J. Edwards</span></li><li><b>8</b><span>LOVA</span></li></ol><div class="foot2 good"><b>Named second.</b> The source: a March 2023 directory page that shows you with 92 reviews. Lake Oswego has 626&nbsp;now.</div></div><div class="nx-pane mock chat" role="tabpanel" id="nxp-camas" aria-labelledby="nxt-camas" hidden><div class="mhead"><span class="dots"><i></i><i></i><i></i></span>ChatGPT, with web search<span class="tag">Dec 20</span></div><p class="q">&ldquo;Best med spa in Vancouver, WA or Camas for Botox and filler?&rdquo;<small>Places it recommended, in its order</small></p><ol class="jans"><li><b>1</b><span>Camas Med Spa</span></li><li><b>2</b><span>Cosmetiq Medicine</span></li><li><b>3</b><span>Glow Med Spa</span></li><li class="win"><b>4</b><span>Skin by Lovely<em>You &middot; #4</em></span></li><li><b>5</b><span>Nuance Medspa</span></li></ol><div class="foot2 good"><b>Named fourth, with a warning:</b> &ldquo;I'd call to confirm the exact Camas/Vancouver office details.&rdquo; The Oregon-or-Washington mix-up is now in the answer&nbsp;itself.</div></div></div>
+    <div class="nx-sum rv">
+      <div><b>3 of 7</b><span>answers name Skin by Lovely. Santa Monica, Lake Oswego and&nbsp;Camas.</span></div>
+      <div><b class="bad">0 of 4</b><span>in Portland and Bend, where $43,756 of the $57,575 a month&nbsp;is.</span></div>
+      <div><b class="bad">0 of 7</b><span>answers cite skinbylovely.com. AI is learning about you from other people's&nbsp;pages.</span></div>
+    </div>
+    <p class="note rv">ChatGPT with web search, via DataForSEO, December 20, 2026. One run per question. Answers change from run to run: fewer than 1 in 100 AI answers repeat the exact same list (SparkToro and Gumshoe, 2026). That's why we track every week, not&nbsp;once.</p>
+  </div>
+</section>
+
+<section data-section="sources" class="sec panel" id="sources">
+  <div class="wrap">
+    <div class="t rv">
+      <span class="eye">Where AI gets its picture of you</span>
+      <h2><span class="g">AI isn't reading your site.</span> Here's what it reads&nbsp;instead.</h2>
+      <p class="sub">We looked at the pages ChatGPT opened while it researched those seven answers. Not one was skinbylovely.com. These&nbsp;were.</p>
+    </div>
+    <div class="nx-cards rv">
+      <div class="nx-card"><span class="k">Reddit &middot; r/askportland</span><blockquote>&ldquo;Skin By Lovely is the most expensive Botox you can get in&nbsp;town.&rdquo;</blockquote><p>Price is the story AI hears about you in Portland. Your reasons for the price (Allergan Top 10, injectors who train other injectors) aren't in the same&nbsp;place.</p><span class="fix">Fix: give AI the why, in your own words, on pages it&nbsp;reads.</span></div>
+      <div class="nx-card"><span class="k">YouTube &middot; about 12 years old</span><blockquote>&ldquo;Top 50 aesthetic practices&hellip; by&nbsp;Allergan.&rdquo;</blockquote><p>Your current claim is <b>Top 10</b>. AI found the decade-old version and not the&nbsp;new&nbsp;one.</p><span class="fix">Fix: put the current award where AI looks, with the year on&nbsp;it.</span></div>
+      <div class="nx-card"><span class="k">Directory &middot; Lake Oswego, March 2023</span><blockquote>&ldquo;4.9 &middot; 92&nbsp;reviews&rdquo;</blockquote><p>Lake Oswego has <b>626</b> reviews today. AI is quoting a three-year-old snapshot of&nbsp;you.</p><span class="fix">Fix: update or claim the directories AI cites, starting with these&nbsp;three.</span></div>
+      <div class="nx-card"><span class="k">Directory &middot; Santa Monica</span><blockquote>&ldquo;Unclaimed&nbsp;listing&rdquo;</blockquote><p>The page behind ChatGPT's #1 pick for you in Santa Monica. Nobody at Skin by Lovely controls what it&nbsp;says.</p><span class="fix">Fix: claim it, then match name, phone and hours to the&nbsp;site.</span></div>
+      <div class="nx-card"><span class="k">Directory &middot; Camas</span><blockquote>&ldquo;Located across from Providence Camas in Vancouver,&nbsp;Washington&rdquo;</blockquote><p>Your About page says Camas, OR. ChatGPT now tells patients to call and check the&nbsp;address.</p><span class="fix">Fix: one address, one state, everywhere.</span></div>
+      <div class="nx-card rival"><span class="k">The rival AI trusts &middot; Cosmetiq Medicine</span><blockquote>Named in all 3 Portland answers, and in&nbsp;Vancouver.</blockquote><p>ChatGPT cited <b>Cosmetiq's own site</b>. It answers &ldquo;Where can I get Botox near me in Portland?&rdquo; in plain words, publishes a price ($12 a unit) and shows its 2026 Allergan&nbsp;award.</p><span class="fix" style="color:var(--blue)">That's the playbook. You have an Allergan Top 10 award and 2,190 reviews. Say it the same&nbsp;way.</span></div>
+    </div>
+    <p class="note rv">Pages ChatGPT opened while answering, via DataForSEO, December 20, 2026. Review counts: Google Business Profiles, December 2, 2026.</p>
+    <p class="quote rv">Your best facts are true. <span>AI just can't find&nbsp;them.</span></p>
   </div>
 </section>
 
@@ -1607,6 +1725,51 @@ window.LAIR_PROPOSAL = {
       <p class="note">Searches: &ldquo;botox,&rdquo; &ldquo;lip filler,&rdquo; &ldquo;sculptra,&rdquo; &ldquo;med spa,&rdquo; &ldquo;microneedling&rdquo; and &ldquo;skin tightening&rdquo; plus each town, and &ldquo;near me&rdquo; in each city. Google Ads via DataForSEO, Dec 2, 2026. Conversion: Ruler Analytics. $527: American Med Spa Association, 2024. Estimates, not a&nbsp;forecast.</p>
     </div>
     <p class="quote rv">Two thirds of it <span>is&nbsp;Portland.</span></p>
+  </div>
+</section>
+
+
+<section data-section="treatment-split" class="sec panel" id="menu">
+  <div class="wrap">
+    <div class="t rv">
+      <span class="eye">Treatment by treatment</span>
+      <h2><span class="g">AI knows you for Botox.</span> It barely knows the rest of your&nbsp;menu.</h2>
+      <p class="sub">We split the Dec 2 scan in two: injectables, and skin and body. AI names you in half the Botox and filler answers, and in fewer than one in four of the&nbsp;rest.</p>
+    </div>
+    <div class="fig rv" style="max-width:820px">
+      <div class="mock">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>How often you're named, by treatment<span class="tag">Dec 2 scan</span></div>
+        <div class="nx-bars">
+          <p class="nx-grp">Injectables &middot; Botox, lip filler, best injector</p>
+          <div class="nx-row"><span>Google map<small>12 of 15 map packs</small></span><div class="tr"><i class="m" style="--w:80%"></i></div><b>80%</b></div>
+          <div class="nx-row"><span>AI answers<small>30 of 60 answers</small></span><div class="tr"><i class="" style="--w:50%"></i></div><b>50%</b></div>
+          <p class="nx-grp" style="margin-top:18px">Skin and body &middot; microneedling, skin tightening, med spa</p>
+          <div class="nx-row"><span>Google map<small>8 of 15 map packs</small></span><div class="tr"><i class="m" style="--w:53%"></i></div><b>53%</b></div>
+          <div class="nx-row"><span>AI answers<small>14 of 60 answers</small></span><div class="tr"><i class="" style="--w:23%"></i></div><b>23%</b></div>
+        </div>
+        <div class="rlg"><span><i style="background:#9DB3F2"></i>Google map</span><span><i style="background:#1F4FE0"></i>ChatGPT, Gemini, Claude, Perplexity</span></div>
+      </div>
+      <p class="note">Five studios. Three injectable and three skin searches each. Map: one Google map pack per search. AI: four tools per&nbsp;search.</p>
+    </div>
+    <div class="nx-two rv">
+      <div class="mock">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>AI answers naming you<span class="tag">Per studio</span></div>
+        <table class="nx-tbl"><thead><tr><th>Studio</th><th>Injectables</th><th>Skin &amp; body</th></tr></thead><tbody><tr><td>Portland</td><td>5 of 12</td><td>4 of 12</td></tr><tr><td>Lake Oswego</td><td>11 of 12</td><td>4 of 12</td></tr><tr><td>Santa Monica</td><td>8 of 12</td><td class=lo>2 of 12</td></tr><tr><td>Camas</td><td>6 of 12</td><td>4 of 12</td></tr><tr><td>Bend</td><td class=lo>0 of 12</td><td class=lo>0 of 12</td></tr></tbody></table>
+        <div class="nx-why">Lake Oswego is named in 11 of 12 Botox answers and 4 of 12 skin answers. Same studio, same staff. AI just hasn't been told what else you&nbsp;do.</div>
+      </div>
+      <div class="mock">
+        <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>What your reviews talk about<span class="tag">2,190 reviews</span></div>
+        <div class="nx-tp"><span>Knowledgeable staff<b>408</b></span><span>Botox<b>198</b></span><span>Kind staff<b>189</b></span><span>Friendly staff<b>112</b></span><span>Injector<b>107</b></span><span>Natural results<b>67</b></span><span>Lip filler<b>35</b></span><span>Beautiful office<b>35</b></span><span>Acne treatment<b>18</b></span><span>Microneedling<b>16</b></span><span>Daxxify<b>7</b></span><span class="z">Skin tightening<b>0</b></span><span class="z">Sofwave<b>0</b></span><span class="z">Sculptra<b>0</b></span></div>
+        <div class="nx-why">AI reads reviews to decide what you're good at. Patients rave about your people and your Botox. Almost nobody names a skin treatment, so AI doesn't either. Bend's profile lists no prices at&nbsp;all.</div>
+      </div>
+    </div>
+    <div class="nx-sum rv">
+      <div><b>$21,939</b><span>a month in skin and body searches, from 1,810 local searches a&nbsp;month.</span></div>
+      <div><b class="bad">23%</b><span>of skin and body AI answers name you today.</span></div>
+      <div><b>4,145</b><span>searches your site ranks for in December, up from 3,648 in November. Still 27% below&nbsp;January.</span></div>
+    </div>
+    <p class="note rv">Review topics: Google Business Profiles, all five studios, via DataForSEO, December 2, 2026. Site: DataForSEO Labs rank history, through December 2026. Value: searches &times; 2.3% &times;&nbsp;$527.</p>
+    <p class="quote rv">The Botox reputation is earned. <span>Now lend it to the rest of the&nbsp;menu.</span></p>
   </div>
 </section>
 
@@ -1695,6 +1858,30 @@ window.LAIR_PROPOSAL = {
 
 
 <!-- CHOOSE -->
+
+<section data-section="waiting" class="sec" id="waiting">
+  <div class="wrap">
+    <div class="t rv">
+      <span class="eye">The cost of waiting</span>
+      <h2><span class="g">Waiting has a price too.</span> Slide to see&nbsp;it.</h2>
+      <p class="sub">Today 63% of AI answers in your cities name someone else. Here's what those answers are worth while you wait, next to what Option 1 costs for the same&nbsp;months.</p>
+    </div>
+    <div class="nx-wait mock rv">
+      <div class="mhead"><span class="dots"><i></i><i></i><i></i></span>If you wait<span class="tag">Estimate</span></div>
+      <div class="nx-ctl">
+        <div><label for="nxm">Months you wait <output id="nxmo">3 months</output></label><input id="nxm" type="range" min="1" max="12" step="1" value="3"></div>
+        <div><label for="nxv">Spend per patient visit <output id="nxvo">$527</output></label><input id="nxv" type="range" min="250" max="1000" step="1" value="527"></div>
+      </div>
+      <div class="nx-out" aria-live="polite">
+        <div class="row"><span>Visits AI sends to rivals</span><div class="bar lost"><i id="nxl" style="--w:100%"></i><b id="nxlb">$108,816</b></div></div>
+        <div class="row"><span>Option 1, same months</span><div class="bar cost"><i id="nxc" style="--w:44%"></i><b id="nxcb">$48,000</b></div></div>
+      </div>
+      <div class="nx-why" id="nxw">Every month, AI's answers in your five cities send an estimated $36,272 in visits to the places it names instead of&nbsp;you.</div>
+    </div>
+    <p class="note rv">4,750 local searches a month &times; 2.3% conversion (Ruler Analytics) &times; 63% of AI answers that don't name you &times; spend per visit (default $527, American Med Spa Association, 2024). Option 1: $16,000 a month. Estimates, not&nbsp;promises.</p>
+  </div>
+</section>
+
 <section data-section="choose-option" class="sec" id="choose">
   <div class="wrap">
     <div class="t rv">
@@ -1980,6 +2167,45 @@ window.LAIR_PROPOSAL = {
 </section>
 
 <!-- CLOSE -->
+
+<section data-section="questions" class="sec" id="faq">
+  <div class="wrap">
+    <div class="t rv">
+      <span class="eye">Before you decide</span>
+      <h2><span class="g">Fair questions.</span> Straight&nbsp;answers.</h2>
+    </div>
+    <div class="nx-qa rv">
+      <details><summary>Google already ranks us #1. Why does AI matter?</summary>
+        <p>Because patients are moving. In BrightLocal's 2026 survey, the share of people who use AI to find local businesses went from 6% to about 45%. Google's map still sends you patients, and it should. But when someone asks ChatGPT for Botox in Portland, Google's ranking doesn't come with you: on December 20 you were #1 on the map and missing from the&nbsp;answer.</p></details>
+      <details><summary>Santa Monica and Lake Oswego already get named. Isn't this mostly working?</summary>
+        <p>In the small markets, yes. But <b>Portland is $38,544 of the $57,575</b> a month we can measure, and it's the city where AI says no. Bend is at zero. And even where you're named, AI is citing an unclaimed listing and a 2023 page with 92 reviews, so it can change its mind any week. Five studios on Option 1 cost $16,000 a month, not the $25,000 list&nbsp;price.</p></details>
+      <details><summary>Reddit calls us the most expensive Botox in town. Should we hide prices?</summary>
+        <p>No. The rivals AI names most publish prices: Cosmetiq Medicine shows $12 a unit, and ChatGPT cites it. You don't need to compete on price. You need to give AI the reason for it: Allergan Top 10, injectors who train other injectors, the Self-Love Club. A &ldquo;starting at&rdquo; price or a member rate next to those reasons turns &ldquo;most expensive&rdquo; into &ldquo;worth&nbsp;it.&rdquo;</p></details>
+      <details><summary>Couldn't our marketing team do this?</summary>
+        <p>Some of it, and we'll hand them a list. The hard part is knowing what AI reads and checking whether it changed: which directories ChatGPT cites, which questions Gemini answers differently, and running those checks in every city, every week. That's what we do all&nbsp;day.</p></details>
+      <details><summary>What if it doesn't work?</summary>
+        <p>If Skin by Lovely isn't named in AI answers within 90 days, we keep working for free until it is. The first term is six months; after that it's month to month. You'll see the same kind of before-and-after you saw on this page, every&nbsp;month.</p></details>
+    </div>
+  </div>
+</section>
+
+<section data-section="tailor" class="sec panel" id="tailor">
+  <div class="wrap">
+    <div class="t rv">
+      <span class="eye">Help us tailor this</span>
+      <h2><span class="g">Four questions</span> that shape the&nbsp;plan.</h2>
+      <p class="sub">Jot answers here before we talk, or just think them over. Your notes stay in this browser; nothing is sent&nbsp;anywhere.</p>
+    </div>
+    <div class="nx-ask4 rv">
+      <label><b>1. Which treatments matter most in 2027?</b><span>Botox and filler are covered. Should we push Sofwave, Sculptra, microneedling or something&nbsp;else?</span><textarea data-k="lovely-q0" rows="3"></textarea></label>
+      <label><b>2. Who runs your Google profiles, site and directory listings today?</b><span>So we know who to work with on the unclaimed listings and phone&nbsp;numbers.</span><textarea data-k="lovely-q1" rows="3"></textarea></label>
+      <label><b>3. What's the plan for Bend?</b><span>It's at zero in AI answers. Is it a priority now, or once it's busier?</span><textarea data-k="lovely-q2" rows="3"></textarea></label>
+      <label><b>4. Can you share bookings by studio and by source?</b><span>Even a rough month-by-month count lets us show you what changed in your numbers, not&nbsp;ours.</span><textarea data-k="lovely-q3" rows="3"></textarea></label>
+    </div>
+    <p class="nx-saved" id="nxsaved"></p>
+  </div>
+</section>
+
 <section data-section="close" class="close">
   <div class="wrap">
     <div class="t rv">
@@ -2001,9 +2227,10 @@ window.LAIR_PROPOSAL = {
         <p>Studios: the five on skinbylovely.com/locations, December 2, 2026. Bend opened in October 2026.</p>
         <p>AI answers and Google map packs: our scan through DataForSEO, December 2, 2026. Six searches per studio (&ldquo;botox,&rdquo; &ldquo;lip filler,&rdquo; &ldquo;best botox injector,&rdquo; &ldquo;med spa,&rdquo; &ldquo;microneedling,&rdquo; &ldquo;skin tightening&rdquo;), each run from the studio's city on Google and on ChatGPT, Gemini, Claude and Perplexity with web search. AI answers vary run to run; we ran each search once. A studio leads when it's named more often than its most-named local rival across those 30&nbsp;answers.</p>
         <p>Google profiles, categories, phones and reviews: Google Business Profile data via DataForSEO, December 2, 2026. Claims as stated on skinbylovely.com/about.</p>
-        <p>Website: DataForSEO Labs rank overview and monthly history for skinbylovely.com, December 2025 to November 2026. Visits are estimates.</p>
+        <p>Website: DataForSEO Labs rank overview and monthly history for skinbylovely.com, December 2025 to December 2026. Visits are estimates.</p>
         <p>Value: DataForSEO Google Ads search volumes (town searches at state level, &ldquo;near me&rdquo; at city level) &times; 2.3% conversion (Ruler Analytics) &times; $527, the average spend per U.S. med spa visit (American Med Spa Association, 2024). Break-even: monthly price divided by $527. Swap in your own number; a Self-Love Club member is worth&nbsp;more.</p>
         <p>Trends: U.S. monthly searches and Google Trends via DataForSEO, last 3 months vs. a year earlier.</p>
+        <p>December 20 recheck: ChatGPT with web search, via DataForSEO, December 20, 2026. Seven questions, one run each; the pages it opened are the sources shown. Website: DataForSEO Labs rank history through December 2026. Links: DataForSEO backlinks summary, December 20, 2026 (770 linking sites). AI use for local search: BrightLocal, 2026. Answer repeat rate: SparkToro and Gumshoe, 2026. Treatment split and review topics: the December 2 scan, regrouped.</p>
         <p>Full detail:<br>audit.localairegistry.com/skin-by-lovely</p>
         <p>AI is evolving every day, and Local AI Registry's dedicated local AI research team is always figuring out the best approach.</p>
       </details>
@@ -2033,6 +2260,24 @@ function f(n){let s=n.toFixed(dec);if(comma){const p=s.split('.');p[0]=Number(p[
 (function step(t){const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=f(end*e);if(k<1)requestAnimationFrame(step);else el.textContent=txt})(t0)}),{threshold:.6});
 els.forEach(e=>io.observe(e))}}</script>
 
+<script>{
+const tl=document.querySelector('#recheck [role=tablist]');
+if(tl){const ts=[...tl.querySelectorAll('[role=tab]')];
+const pick=(t,f)=>{ts.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(f)t.focus()};
+ts.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));t.addEventListener('keydown',e=>{let j=null;if(e.key==='ArrowRight')j=(i+1)%ts.length;if(e.key==='ArrowLeft')j=(i-1+ts.length)%ts.length;if(j!==null){e.preventDefault();pick(ts[j],1)}})})}
+const m=document.getElementById('nxm'),v=document.getElementById('nxv');
+if(m&&v){const f=n=>'$'+Math.round(n).toLocaleString('en-US');
+const up=()=>{const mo=+m.value,vi=+v.value,per=4750*0.023*0.63*vi,lost=per*mo,cost=16000*mo,mx=Math.max(lost,cost);
+document.getElementById('nxmo').textContent=mo+(mo===1?' month':' months');document.getElementById('nxvo').textContent=f(vi);
+const l=document.getElementById('nxl'),c=document.getElementById('nxc');l.style.setProperty('--w',(lost/mx*100)+'%');c.style.setProperty('--w',(cost/mx*100)+'%');
+document.getElementById('nxlb').textContent=f(lost);const cb=document.getElementById('nxcb');cb.textContent=f(cost);cb.classList.toggle('dark',cost/mx<.3);
+const lb=document.getElementById('nxlb');lb.style.color=lost/mx<.3?'var(--ink)':'';
+document.getElementById('nxw').textContent='Every month, AI\u2019s answers in your five cities send an estimated '+f(per)+' in visits to the places it names instead of you. Over '+mo+(mo===1?' month':' months')+', that\u2019s '+f(lost)+'. Option 1 pays for itself if it wins back '+Math.round(cost/lost*100)+'% of those visits.'};
+m.addEventListener('input',up);v.addEventListener('input',up);up()}
+const s=document.getElementById('nxsaved');let tm;
+document.querySelectorAll('.nx-ask4 textarea').forEach(t=>{try{t.value=localStorage.getItem(t.dataset.k)||''}catch(e){}
+t.addEventListener('input',()=>{try{localStorage.setItem(t.dataset.k,t.value);s.textContent='Saved in this browser.';clearTimeout(tm);tm=setTimeout(()=>s.textContent='',1800)}catch(e){s.textContent='Your browser isn\u2019t saving notes here.'}})})
+}</script>
 <script>/* LAIR open tracking */(function(){var team=false;try{if(/[?&]team=1/.test(location.search))localStorage.setItem('lair_team','1');team=localStorage.getItem('lair_team')==='1';}catch(e){}if(team||location.hostname.indexOf('localairegistry.com')<0)return;var s='skin-by-lovely-proposal';try{(new Image()).src='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec?p='+encodeURIComponent(s)+'&e=open&t='+(+new Date());}catch(e){}})();</script>
 </body>
 </html>
