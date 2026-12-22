@@ -25,6 +25,16 @@ It uses the same math as Steve's ai-audit "What it's worth" screen: searches a m
 3. Write `<client>/worth.json` (format in `_template/worth.py`), then run `python3 _template/worth.py <client>/worth.json` and paste the output into the page, plus `_template/worth.css` into its `<style>`.
 4. Tie the plan prices back to the estimated added revenue in the pricing part.
 
+## This repo is public
+Anyone can read every file here and its whole git history, and GitHub Pages can't hide a page on our plan.
+- Never put here: internal or team-only pages, anything about staff (reviews, hours, pay), raw client or partner data
+  (scan JSON, CSV exports), anything marked confidential, signatures, or secrets. They go in the private
+  `Local-AI-Registry/lair-internal` repo, or behind lair-api's team key. Deleting a file later doesn't remove it from history.
+- A page that needs a password must be encrypted: `LOCK_PASSWORD='...' python3 _template/lock.py <folder>/index.html`.
+  A gate that only hides the page (the password or its hash written in the page) protects nothing. Never commit the password,
+  and don't use the business's own name as one.
+- Browser API keys (Google Maps) must stay restricted to our domains in Google Cloud.
+
 ## Never touch (unless the request explicitly says so)
 - `CNAME`, root `index.html`, `404.html`, `robots.txt`, `.nojekyll`, existing workflows in `.github/workflows/`
 - Existing client folders (e.g. `atrium/`, `test-client/`) — never edit or delete them.
