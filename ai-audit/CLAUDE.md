@@ -249,8 +249,28 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 The six-scene intro plays over a saved audit link only with `?intro=1` (full audits are team-only, so visitors never reach it). "Watch the intro"
 shows on the Proposal's summary with `?intro=1`. Test: `intro.js`. The story page has no intro.
 
+## The AI score is the monthly report's score (live scans from Dec 22, 2026)
+- lair-api works the audit's AI score out the same way as the practice reports, so a prospect's audit score is the number their
+  monthly reports start from. How it is worked out is documented only in lair-api (`CLAUDE.md`, `app/audit/score.py`), which is
+  private; this repo is public. Don't write the score's parts, weights or math here, in a template or in a test.
+- Clients never see the formula: the score popup (`popHTML()`, both templates) only says what the score is, for new and older audits.
+  Test: `tests/serve.sh node tests/score4.js`.
+- An AI answer names a business when it names it anywhere (the reports' rule). The top-3 rule (Dec 18 to 22) is gone.
+- Businesses outside our known types (med spa, dentist, dermatologist, plastic surgeon, dispensary) get the searches people really
+  type: a small model suggests phrases and Google Ads volume picks the most searched ("auto bodywork mechanic", Google's label, had
+  no volume and its Google searches failed; "auto body shop" is what people type).
+
+## Searches for the owner's top services
+- When the services question (`grow`) is saved on a live audit with a team key, `svcSearch()` (both templates) calls lair-api
+  `POST /audits/<id>/service-searches`: real monthly searches for "<service> near me" (trade area) and "<service> <town>"
+  (state), plus Google and the 4 AIs for "<service> near me" with the same rules as the scan. The rows come back in rd/cr
+  marked `svc`, sort first in Ask AI ("You want more"), and their volumes join What it's worth. They never change the AI
+  count (`aiTally()` skips `svc` rows) or the 11 checks. Test: `tests/serve.sh node tests/svc.js`.
+- Service names come from the site's menu ("Skin Texture", "Injectables"), which people rarely type; Google then has no
+  volume and the row shows "–" (never estimated).
+
 ## One count of "AI answers that name you"
-`aiTally()`: AI assistants only (not the Google search column) on everyday searches (not searches for the business's own name).
+`aiTally()` (same on both pages): AI assistants only (not the Google search column) on everyday searches (not searches for the business's own name).
 It reads the AI monitoring check first ("named you in N of the M"), then the scan's AI rows. Never the scan's
 `answers_naming_you` totals: those include searches for the business's own name and AI Overviews.
 The story's cover, scoreboard and prize all use it, and the money math uses it as the share AI gives you. Ask AI's result column

@@ -65,6 +65,9 @@ const norm=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const nameMatch=(a,b)=>{a=norm(a);b=norm(b);if(!a||!b)return false;const n=Math.min(10,a.length,b.length);return a.slice(0,n)===b.slice(0,n)};
 const nameIsMe=n=>nameMatch(n,ME);
 function growHit(q){const g=ANS.grow||[];q=String(q).toLowerCase();return g.some(w=>{const t=String(w).toLowerCase().split(/\s+/).filter(x=>x.length>2).map(x=>x.replace(/(ing)?s$/,''));return t.length&&t.every(x=>q.includes(x))})?1:0}
+let SVCQ='';function svcSearch(list){const k=JSON.stringify(list);if(!ANS_AID||!TEAM||k===SVCQ)return;SVCQ=k;const aid=ANS_AID,slug=SLUG;
+fetch(API+'/audits/'+encodeURIComponent(aid)+'/service-searches',{method:'POST',headers:{'X-Team-Key':TEAM,'Content-Type':'application/json'},body:JSON.stringify({services:list})})
+.then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{if(!j||!j.d||!j.d.biz||ANS_AID!==aid||SLUG!==slug)return;SETS[slug]=j.d;setBiz(slug);if(cur!=='scan'&&cur!=='story')render()}).catch(e=>{SVCQ='';console.warn('service searches',e)})}
 function ansLoad(k,server){ANSK=k;let a={};try{a=JSON.parse(localStorage.getItem('lair-ans:'+k)||'{}')}catch(e){}ANS=Object.assign({},a,server&&typeof server==='object'?server:{});QDONE=new Set(Object.keys(ANS).filter(x=>x!=='skipped').concat(ANS.skipped||[]))}
 function ansSave(){if(!ANSK)return;try{localStorage.setItem('lair-ans:'+ANSK,JSON.stringify(ANS))}catch(e){}
 if(ANS_AID&&TEAM)fetch(API+'/audits/'+encodeURIComponent(ANS_AID)+'/answers',{method:'PUT',headers:{'X-Team-Key':TEAM,'Content-Type':'application/json'},body:JSON.stringify(ANS)}).catch(()=>{})}
@@ -135,8 +138,9 @@ const right=n>1?'<div class="stepper"><div class="sd">'+Array.from({length:n},(_
 const pct=((i-1)+(step+1)/n)/(CH.length-1)*100;
 return '<div class="top"><a class="lg" href="./" data-home title="Start a new search">'+LOGO+'Local AI Registry</a>'+chap+right+'</div><div class="prog"><i style="width:'+pct+'%"></i></div>'}
 let B,WHO,ME,AUD,CK,REV,RAT,AIM,AIN,NB,CRN,TOTAL,PRICE0,SHARE,AIT,S,MONTHS,price,RMIN,RMAX,NOTES=[];
-function aiTally(){const E=engs().filter(e=>e[0]!==0);let n=0,m=0;
-NB.forEach(r=>E.forEach(e=>{const x=r.r&&r.r[e[0]];if(x!=null){m++;if(x)n++}}));CRN.forEach(r=>E.forEach(e=>{if(!(r.r&&r.r[e[0]]===null))m++}));
+function aiTally(){const ck=CK.find(c=>c.c==='AI monitoring'),x=ck&&/named you in (\d+) of the (\d+)/.exec(ck.i||'');if(x&&+x[2]>0)return {n:+x[1],m:+x[2]}; /* same count as the story page and the 11 checks */
+const E=engs().filter(e=>e[0]!==0);let n=0,m=0;
+NB.filter(r=>!r.svc).forEach(r=>E.forEach(e=>{const x=r.r&&r.r[e[0]];if(x!=null){m++;if(x)n++}}));CRN.filter(r=>!r.svc).forEach(r=>E.forEach(e=>{if(!(r.r&&r.r[e[0]]===null))m++}));
 if(m)return {n,m};if(AIM&&AIM[0]!=null&&AIN)return {n:AIM[0],m:AIN};if(D.scan&&D.scan.answers_total)return {n:D.scan.answers_naming_you,m:D.scan.answers_total};return null}
 const SHORTC={'Reputation management':'Reputation','Independent articles':'3rd-party articles','Independent guides':'Best-of guides'};
 const WHEEL={'Directory listings':'Directories','Web management':'Website','Reputation management':'Reputation','Photo codifying':'Photos','Independent articles':'Articles','Independent guides':'Best-of guides'};
@@ -264,7 +268,7 @@ function rivalOpts(){const L=LV||LIVE;const c=L&&L.comps?L.comps.map(x=>x.n):WHO
 let qHold=false,qCur=null;const QDRAFT={};
 function qAnswer(id,val,card,label){if(qHold)return;ANS.skipped=(ANS.skipped||[]).filter(x=>x!==id);if(val===undefined){delete ANS[id];ANS.skipped.push(id)}else{ANS[id]=val;
 try{addFinding(id==='rival'?'Noted: '+(val||'someone not on the list'):id==='grow'?'Noted: '+val.join(', '):id==='spend'?'Noted: $'+fmt(val)+(qretail()?' an order':' a visit'):'Noted: '+(label||val))}catch(er){console.error('question note',er)}}
-QDONE.add(id);QH.push(id);if(qForce===id)qForce=null;if(qCur===id)qCur=null;ansSave();applyAns();
+QDONE.add(id);QH.push(id);if(qForce===id)qForce=null;if(qCur===id)qCur=null;ansSave();applyAns();if(id==='grow'&&val&&val.length)svcSearch(val);
 if(!card){qShown=null;drawQ(k>=PH.length);return}
 qHold=true;card.classList.add(val===undefined?'skipped':'sent');card.querySelectorAll('button,input').forEach(x=>{x.disabled=true});
 const f=card.querySelector('.qf');if(f)f.innerHTML='<span class="qdone" role="status">'+(val===undefined?'<i>↷</i> '+(label||'Skipped'):'<i>✓</i> Saved'+(label?': '+X(label):''))+'</span>';
@@ -329,17 +333,12 @@ const n=pt(sc.you,R-30);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+n[0]+'" y2="'+n[
 return s+'</svg>'}
 const spark=(v,col)=>{v=v.map(x=>x||0);const mx=Math.max(...v),mn=Math.min(...v),W=90,H=26,x=i=>i*W/(v.length-1),y=n=>H-2-(n-mn)/(mx-mn||1)*(H-4);return '<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true"><path d="'+v.map((n,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(n).toFixed(1)).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="2"/><circle cx="'+x(v.length-1)+'" cy="'+y(v[v.length-1])+'" r="2.6" fill="'+col+'"/></svg>'};
 const IB='<button type="button" class="ib" data-info aria-label="How the AI score works">i</button>';
-function popHTML(){const cols=[[0,'Google top 20'],[4,'Google AI Overview'],[1,'ChatGPT'],[2,'Gemini'],[3,'Perplexity'],[5,'Claude']];
-const rows=NB.map(r=>[r.q,r.r]).concat(CRN.map(r=>[r.q,[0,0,0,0,0,0]]));let named=0,slots=0,unread=false;
-let meas=0;rows.forEach(r=>cols.forEach(c=>{const v=r[1][c[0]];slots++;if(v)named++;if(v==null)unread=true;else meas++}));
-const byM=meas&&Math.abs(Math.round(named/meas*100)-D.score.you)<=2&&meas!==slots;if(byM)slots=meas;
-const pc=slots?Math.round(named/slots*100):null,fits=pc!=null&&Math.abs(pc-D.score.you)<=2&&rows.length;
-const cmpTxt=D.score.avg!=null?'Area average ('+D.score.avg+') and top ('+D.score.top+'): the same test for '+cmpN()+'.':'',lim=NOTES.length?'<div class="hint" style="margin-top:calc(.8*var(--u))"><b>Data limits for this audit</b><ul style="margin:4px 0 0;padding-left:1.2em">'+NOTES.map(n=>'<li>'+X(n)+'</li>').join('')+'</ul></div>':'';
-return '<div class="pop" hidden role="dialog" aria-label="How the AI score works"><button type="button" class="ib x" data-info aria-label="Close">✕</button><h5>How your AI score works</h5>'+
-'<p>We ran '+(fits?'<b>'+rows.length+' everyday searches</b>':'the everyday searches')+' your customers use, and checked <b>6 places</b> for each one: Google\'s top 20 results, Google\'s AI Overview, ChatGPT, Gemini, Perplexity and Claude. Your score is the share of those chances that name you.</p>'+
-(fits?'<div class="sgrid"><span></span>'+cols.map(h=>'<span class="hd">'+h[1]+'</span>').join('')+rows.map(r=>'<span>'+X(r[0])+'</span>'+cols.map(c=>{const v=r[1][c[0]];return '<i class="'+(v?'y':v==null?'u':'')+'" title="'+(v?'Names you':v==null?'Could not be read':'Doesn\'t name you')+'"></i>'}).join('')).join('')+'</div>'+
-'<div class="eq"><span><b>'+named+'</b> of '+slots+' name you</span><span>=</span><span><b style="color:var(--ok)">'+D.score.you+'</b> / 100</span><span class="hint" style="margin-left:auto;max-width:calc(26*var(--u))">'+(unread?(byM?'Answers we could not read (blank) are left out of the score. ':'Google AI Overview could not be read in this scan and counts as not naming you. '):'')+cmpTxt+'</span></div>'
-:(cmpTxt?'<p class="hint">'+cmpTxt+'</p>':''))+lim+'</div>'}
+function popHTML(){const v4=!!(D.score&&D.score.parts);
+const cmpTxt=D.score.avg!=null?'Area average ('+D.score.avg+') and top ('+D.score.top+'): the same score for '+cmpN()+'.':'',lim=NOTES.length?'<div class="hint" style="margin-top:calc(.8*var(--u))"><b>Data limits for this audit</b><ul style="margin:4px 0 0;padding-left:1.2em">'+NOTES.map(n=>'<li>'+X(n)+'</li>').join('')+'</ul></div>':'';
+return '<div class="pop" hidden role="dialog" aria-label="What the AI score is"><button type="button" class="ib x" data-info aria-label="Close">✕</button><h5>What your AI score is</h5>'+
+'<p>'+(v4?'Your AI score, out of 100, sums up how ready your business is to be the one AI assistants recommend when someone nearby asks. It is the same score your monthly LAIR report tracks, so this is where your reports start.'
+:'Your AI score, out of 100, sums up how often AI assistants and Google name your business when someone nearby searches for what you do.')+'</p>'+
+(cmpTxt?'<p class="hint">'+cmpTxt+'</p>':'')+lim+'</div>'}
 function lead(){const ms=momStats(),hot=i=>i>0&&ms&&ms.st[i]&&ms.st[i].lab==='hot';const rows=WHO.map((n,i)=>({n,i,ai:AIM?AIM[i]:null,s:(S[i]||{}).v||[],r:RAT[i],c:REV[i]}));rows.sort((a,b)=>(b.ai??-1)-(a.ai??-1));const mx=Math.max(1,...rows.map(r=>r.ai||0),AIN||0),vm=Math.max(...rows.map(r=>r.s[r.s.length-1]||0),1);
 return '<div class="lead"><div class="h"><span>#</span><span>Business</span><span>AI answers naming them</span><span>'+(MONTHS.length?'Google visits, last '+MONTHS.length+' months':'Google visits a month')+'</span><span>Reviews</span></div>'+rows.map((r,k)=>{const me=r.i===0,last=r.s[r.s.length-1];return '<div class="'+(me?'me':'')+' fade" style="animation-delay:'+(RM?0:k*.12)+'s"><span class="rk">'+(k+1)+'</span><b style="font-size:calc(1.25*var(--u))">'+X(r.n)+(!me&&ANS.rival&&nameMatch(r.n,ANS.rival)?' <span class="fromu">Your pick</span>':'')+(hot(r.i)?' <span class="pill p-f hotp" title="More new sites linking to them in the last 6 months than is usual nearby">Heating up</span>':'')+'</b><span><b>'+fmt(r.ai)+'</b>'+(AIN?'<small> of '+AIN+'</small>':'')+'<div class="minib"><i style="width:'+((r.ai||0)/mx*100)+'%"></i></div></span><span class="spk">'+(r.s.length?spark(r.s,me?'#FF5A3C':'#6F8FEF'):'')+'<span><b>'+fmtV(last)+'</b><small> /mo</small></span></span><span>'+(r.r!=null?'★ '+(+r.r).toFixed(1):'–')+' <small>· '+fmt(r.c)+'</small></span></div>'}).join('')+'</div>'}
 const SPRIO=['Google profile','Reputation management','Directory listings','Web management','SEO','Independent guides','Independent articles','PR','Video','Photo codifying','AI monitoring'];
