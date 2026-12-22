@@ -249,13 +249,16 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 The six-scene intro plays over a saved audit link only with `?intro=1` (full audits are team-only, so visitors never reach it). "Watch the intro"
 shows on the Proposal's summary with `?intro=1`. Test: `intro.js`. The story page has no intro.
 
-## AI answers count top-3 picks (live scans from Dec 18, 2026)
-- An everyday AI answer (and an AI Overview) names a business only when it is among the first 3 businesses the answer names
-  (lair-api `app/audit/picks.py`). Own-name searches count any mention. Why: from Dec 1 answers could run to 1,600 tokens, so
-  Gemini and Claude listed 5 to 8 places and every business in a small town looked like AI's pick (scores of 80 to 96).
-- Live audits carry `ai_rule: "top3"`, `ai_leaders` (who AI picks most, tracked rival or not) and, on rd rows, `mention`
-  (any-mention results per engine, ChatGPT/Gemini/Perplexity/Claude) when it differs. Older audits keep their old numbers;
-  a fresh scan (`?id=<place>&fresh=1`) rescores them.
+## The AI score is the monthly report's score (live scans from Dec 22, 2026)
+- lair-api works the audit's AI score out the same way as the practice reports, so a prospect's audit score is the number their
+  monthly reports start from. How it is worked out is documented only in lair-api (`CLAUDE.md`, `app/audit/score.py`), which is
+  private; this repo is public. Don't write the score's parts, weights or math here, in a template or in a test.
+- Clients never see the formula: the score popup (`popHTML()`, both templates) only says what the score is, for new and older audits.
+  Test: `tests/serve.sh node tests/score4.js`.
+- An AI answer names a business when it names it anywhere (the reports' rule). The top-3 rule (Dec 18 to 22) is gone.
+- Businesses outside our known types (med spa, dentist, dermatologist, plastic surgeon, dispensary) get the searches people really
+  type: a small model suggests phrases and Google Ads volume picks the most searched ("auto bodywork mechanic", Google's label, had
+  no volume and its Google searches failed; "auto body shop" is what people type).
 
 ## Searches for the owner's top services
 - When the services question (`grow`) is saved on a live audit with a team key, `svcSearch()` (both templates) calls lair-api
