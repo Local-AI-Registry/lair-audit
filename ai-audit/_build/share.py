@@ -54,6 +54,10 @@ def main(argv):
         if not argv:
             sys.exit(__doc__)
         return teaser.build(argv, {a: name for a in argv} if name else None)
+    locked = [a for a in ids if "lair-lock" in open(os.path.join(ROOT, "a", a, "index.html"), encoding="utf-8").read(2000)]
+    for a in locked:  # an encrypted page (_template/lock.py) would come back readable: rebuild it by name, then lock it again
+        print("skipped %s: locked page; rebuild with share.py %s, then re-run _template/lock.py" % (a, a))
+    ids = [a for a in ids if a not in locked]
     names = {a: page_name(a) for a in ids}
     for aid in ids:  # one bad audit never stops the rest
         try:
