@@ -396,9 +396,36 @@ html:not(.js) .ctrl{display:none}
 .ccs input{width:100%;margin-top:6px;accent-color:var(--blue)}
 .ccvs{align-self:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 14px/1 var(--head)}
 .ccsrc{margin-top:8px;font-size:11.5px}
+.ccnow{margin-top:4px;font-size:14px;font-weight:600;color:var(--coralD)}
 .wmath2{margin-top:6px}.wmath2>summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--blue)}
 .wmath2 .worth{margin-top:10px}
 @media (max-width:960px){.cmp{grid-template-columns:minmax(0,1fr)}.ccvs{justify-self:center;margin:-4px 0}}
+
+
+.inq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.iq{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.iqn{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 14px/1 var(--head)}
+.iq label b{display:block;font:700 18px/1.25 var(--head);color:var(--ink)}
+.iq label span{display:block;font-size:14px;color:var(--soft);margin-top:4px}
+.iqf{display:flex;align-items:center;border:2px solid #D5D9DF;border-radius:14px;padding:0 14px;background:#FAFBFC;margin-top:auto}
+.iqf:focus-within{border-color:var(--blue);background:#fff}
+.iqf .pre{font:700 24px/1 var(--head);color:var(--soft);margin-right:4px}
+.iqf input{all:unset;width:100%;font:800 28px/1 var(--head);color:var(--ink);padding:12px 0}
+.iqf input::placeholder{color:#C3C7CE}
+.vchips{display:flex;flex-wrap:wrap;gap:6px}
+.vchip{all:unset;cursor:pointer;font:600 12.5px/1 var(--text);padding:7px 10px;border-radius:999px;background:#F2F3F5;color:var(--ink)}
+.vchip.on,.vchip:hover{background:var(--blueT);color:var(--blue)}
+.inout{margin-top:16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px;border-radius:18px;background:var(--ink);color:#C9D2E3}
+.inout span{font:700 11.5px/1.2 var(--head);letter-spacing:.12em;text-transform:uppercase;color:#8FA0BF}
+.inout b{font-weight:500;font-size:19px;color:#fff}.inout em{font-style:normal;font-weight:800;color:#9DB4FF}
+.pm{margin-top:14px}
+.pmb{position:relative;height:16px;border-radius:8px;background:rgba(255,255,255,.1);margin:30px 0 26px}
+.pmb i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:linear-gradient(90deg,#5C7FEA,#9DB4FF);transition:width .3s}
+.pmt{position:absolute;top:-8px;bottom:-8px;width:2px;background:#fff;transition:left .3s}
+.pmt span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;color:#fff;margin-bottom:2px}
+.pmt.std{background:rgba(255,255,255,.35)}.pmt.std span{color:#8FA0BF;text-decoration:line-through;top:100%;bottom:auto;margin:3px 0 0}
+.pml{font-size:15px;color:#C9D2E3}.pml b{color:#fff}
+@media (max-width:960px){.inq{grid-template-columns:minmax(0,1fr)}}
 
 .lec .gstats.us3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cvr{text-align:center}.cph{width:100%;max-width:330px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 18px 30px rgba(11,26,46,.16))}.cvr .quote{text-align:left;font-size:clamp(20px,1.9vw,26px)}
@@ -536,10 +563,36 @@ html:not(.js) .ctrl{display:none}
         <div class="stat bad"><b>0 of 3</b><p>Google top-three map spots you hold in your own&nbsp;towns</p></div>
         <div class="stat"><b>100</b><p>Your website&rsquo;s speed score. The site is already built&nbsp;right.</p></div>
       </div>
-      <button class="go" type="button" data-nav="next">First, how AI picks &rarr;</button>
+      <button class="go" type="button" data-nav="next">Start with your numbers &rarr;</button>
     </div>
     <div class="cvr"><svg class="cph" viewBox="0 0 360 560" role="img" aria-label="A patient asks AI who the best pain doctor near Marina del Rey is. AI names three other doctors. Dr. Desai is only listed under also consider." font-family="Hanken Grotesk,system-ui,sans-serif"><rect x="20" y="8" width="320" height="544" rx="44" fill="#0B1A2E"/><rect x="32" y="20" width="296" height="520" rx="34" fill="#fff"/><rect x="140" y="30" width="80" height="18" rx="9" fill="#0B1A2E"/><rect x="100" y="78" width="210" height="62" rx="18" fill="#1F4FE0"/><path d="M290 140l14 12-2-16z" fill="#1F4FE0"/><text x="116" y="103" font-size="14" fill="#fff">Who&#8217;s the best pain doctor</text><text x="116" y="124" font-size="14" fill="#fff">near Marina del Rey?</text><circle cx="70" cy="190" r="16" fill="#1F4FE0"/><path d="M70 179l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#fff"/><text x="96" y="186" font-size="13" font-weight="700" fill="#0B1A2E">AI</text><text x="96" y="204" font-size="12.5" fill="#5a6474">Here are top choices near you:</text><rect x="54" y="226" width="150" height="8" rx="4" fill="#E4DCCB"/><rect x="54" y="262" width="252" height="48" rx="12" fill="#F4F1EA"/><circle cx="80" cy="286" r="13" fill="#8C94A3"/><text x="80" y="290.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text><text x="104" y="283" font-size="14" font-weight="700" fill="#0B1A2E">Dr. Michael Port</text><text x="104" y="300" font-size="12" fill="#8C94A3">Commons Clinic</text><rect x="54" y="320" width="252" height="48" rx="12" fill="#F4F1EA"/><circle cx="80" cy="344" r="13" fill="#8C94A3"/><text x="80" y="348.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text><text x="104" y="341" font-size="14" font-weight="700" fill="#0B1A2E">Dr. Francis Ferrante</text><text x="104" y="358" font-size="12" fill="#8C94A3">UCLA Health</text><rect x="54" y="378" width="252" height="48" rx="12" fill="#F4F1EA"/><circle cx="80" cy="402" r="13" fill="#8C94A3"/><text x="80" y="406.5" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text><text x="104" y="399" font-size="14" font-weight="700" fill="#0B1A2E">Dr. Joshua Prager</text><text x="104" y="416" font-size="12" fill="#8C94A3">Santa Monica</text><rect x="54" y="436" width="252" height="48" rx="12" fill="#fff" stroke="#FF5A3C" stroke-width="2" stroke-dasharray="6 5"/><circle cx="80" cy="460" r="13" fill="#fff" stroke="#FF5A3C" stroke-width="2" stroke-dasharray="3 3"/><text x="80" y="464.5" text-anchor="middle" font-size="12" font-weight="800" fill="#D93F23">?</text><text x="104" y="457" font-size="14" font-weight="700" fill="#D93F23">Dr. Raj Desai</text><text x="104" y="474" font-size="12" fill="#D93F23">only under &#8220;also consider&#8221;</text></svg>
       <p class="quote">Your site is ready. Now AI needs to hear about you from everyone&nbsp;else.</p></div>
+  </div>
+</section>
+
+<section class="step" id="s-your-numbers" data-label="Your numbers">
+  <div class="wrap">
+    <div class="sh"><span class="eye">Before we start · Your practice</span><h2>Three quick questions. <span class="g">We use your numbers, not&nbsp;ours.</span></h2></div>
+    <div class="inq">
+  <div class="iq">
+    <span class="iqn">1</span>
+    <label for="in-v"><b>What is one new patient worth to you over a&nbsp;year?</b><span>Visits, injections and follow-ups&nbsp;together.</span></label>
+    <div class="iqf"><span class="pre">$</span><input id="in-v" type="number" inputmode="numeric" min="100" max="5000" step="10" placeholder="312"></div>
+    <div class="vchips"><button type="button" class="vchip" data-v="312">$312 · one visit</button><button type="button" class="vchip" data-v="1000">$1,000</button><button type="button" class="vchip" data-v="2500">$2,500</button><button type="button" class="vchip" data-v="5000">$5,000</button></div>
+  </div>
+  <div class="iq">
+    <span class="iqn">2</span>
+    <label for="in-p"><b>New patients a month today, all three&nbsp;offices?</b><span>A rough number is&nbsp;fine.</span></label>
+    <div class="iqf"><input id="in-p" type="number" inputmode="numeric" min="0" step="1" placeholder="e.g. 60"></div>
+  </div>
+  <div class="iq">
+    <span class="iqn">3</span>
+    <label for="in-a"><b>Spending on Google Ads a month&nbsp;today?</b><span>Leave blank if&nbsp;none.</span></label>
+    <div class="iqf"><span class="pre">$</span><input id="in-a" type="number" inputmode="numeric" min="0" step="100" placeholder="0"></div>
+  </div>
+</div>
+<div class="inout"><span>If AI names you in all three towns</span><b><em id="o-pt">about 11 more new patients a month</em>, worth <em id="o-yr">$39,600</em> a&nbsp;year.</b></div>
+    <p class="small" style="margin-top:12px">Your answers stay in this browser. Leave one blank and we use Medicare&rsquo;s $312 for one epidural visit in Los&nbsp;Angeles.</p>
   </div>
 </section>
 
@@ -777,6 +830,7 @@ html:not(.js) .ctrl{display:none}
     <p class="cct"><span>Rent it</span>Google Ads</p>
     <svg class="cch" viewBox="0 0 300 154" aria-hidden="true"><line x1="8" y1="120" x2="294" y2="120" stroke="#D5D9DF"/><rect x="14.0" y="74" width="18" height="46" rx="3" fill="#FFD5CC"/><text x="23.0" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#D93F23">$</text><rect x="37.5" y="74" width="18" height="46" rx="3" fill="#FFD5CC"/><text x="46.5" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#D93F23">$</text><rect x="61.0" y="74" width="18" height="46" rx="3" fill="#FFD5CC"/><text x="70.0" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#D93F23">$</text><rect x="84.5" y="74" width="18" height="46" rx="3" fill="#FFD5CC"/><text x="93.5" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#D93F23">$</text><rect x="108.0" y="74" width="18" height="46" rx="3" fill="#FFD5CC"/><text x="117.0" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#D93F23">$</text><rect x="131.5" y="74" width="18" height="46" rx="3" fill="#FFD5CC"/><text x="140.5" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#D93F23">$</text><rect x="155.0" y="74" width="18" height="46" rx="3" fill="#FFD5CC"/><text x="164.0" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#D93F23">$</text><rect x="178.5" y="74" width="18" height="46" rx="3" fill="#FFD5CC"/><text x="187.5" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#D93F23">$</text><rect x="202.0" y="74" width="18" height="46" rx="3" fill="#FFD5CC"/><text x="211.0" y="68" text-anchor="middle" font-size="9" font-weight="700" fill="#D93F23">$</text><rect x="225.5" y="117" width="18" height="3" rx="1.5" fill="#EEF0F3"/><rect x="249.0" y="117" width="18" height="3" rx="1.5" fill="#EEF0F3"/><rect x="272.5" y="117" width="18" height="3" rx="1.5" fill="#EEF0F3"/><path d="M14 30 H222.5 V118 H290.0" fill="none" stroke="#0B1A2E" stroke-width="2.5" stroke-linejoin="round"/><line x1="222.5" y1="14" x2="222.5" y2="120" stroke="#D93F23" stroke-dasharray="3 3"/><text x="227.5" y="22" font-size="10.5" font-weight="700" fill="#D93F23">Stop paying</text><text x="14" y="22" font-size="10.5" font-weight="700" fill="#0B1A2E">Seen</text><text x="8" y="136" font-size="10" fill="#8C94A3">Month 1</text><text x="294" y="136" text-anchor="end" font-size="10" fill="#8C94A3">Month 12</text><rect x="14" y="142" width="10" height="10" rx="2" fill="#FFD5CC"/><text x="28" y="151" font-size="10" fill="#5a6474">What you pay</text><rect x="106" y="146" width="14" height="2.5" fill="#0B1A2E"/><text x="124" y="151" font-size="10" fill="#5a6474">How often you&#8217;re seen</text></svg>
     <b class="ccn">$3,170<small>/mo</small></b>
+    <p class="ccnow" id="r-now" hidden>You spend <b>$0</b> a month on ads&nbsp;today.</p>
     <p class="ccl">to buy a click from each searcher, about $38,000 a year. Stop paying and you&rsquo;re&nbsp;gone.</p>
   </div>
   <div class="ccvs" aria-hidden="true">vs</div>
@@ -858,8 +912,8 @@ html:not(.js) .ctrl{display:none}
     <ol class="tl"><li><span class="tdot"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5V4.5h8l9 9-8 8z"/><circle cx="8" cy="9" r="1.6"/></svg></span><b>Day 30</b><h4>One practice, everywhere</h4><p>Names matched · Encino closed · AI scan on</p></li><li><span class="tdot"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8 6.8 19.5l1-5.8L3.6 9.6l5.8-.8z"/></svg></span><b>Day 60</b><h4>Something to quote</h4><p>Reviews at all 3 · first video · best-of lists</p></li><li><span class="tdot"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 12l6-6"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg></span><b>Day 90</b><h4>Named by AI</h4><p>In the answer in all 3 towns</p></li></ol>
   </div>
   <div class="pvr">
-    <div class="be2"><p class="lab">What pays for it</p><b class="n">3.2</b><p>new patients a month cover every $1,000 of&nbsp;plan</p>
-      <div class="row"><span>Your price</span><b>set together on our call</b></div></div>
+    <div class="be2"><div class="pm"><p class="lab">What pays for it</p><div class="pmb"><i id="pm-fill" style="width:20%"></i><span class="pmt" id="pm-ff" style="left:60%"><span>Your plan</span></span><span class="pmt std" id="pm-std" style="left:90%"><span>Standard</span></span></div><p class="pml" id="pm-l">At your number, about 11 new patients a month pay for it.</p><p class="small" style="color:#8FA0BF;margin-top:8px">The bar is what 11 new patients a month are worth at the number you gave&nbsp;us.</p></div>
+      <div class="row"><span>Your price</span><b>Friends and family rate, all three offices</b></div></div>
     <div class="gu2"><svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="sp" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0"/></defs><circle cx="60" cy="60" r="57" fill="#1F4FE0"/><circle cx="60" cy="60" r="50" fill="none" stroke="#fff" stroke-opacity=".35" stroke-dasharray="2 4"/><text font-size="10" font-weight="700" letter-spacing="1.9" fill="#fff"><textPath href="#sp" textLength="270" lengthAdjust="spacing">GUARANTEED · NAMED BY DAY 90 · </textPath></text><text x="60" y="68" text-anchor="middle" font-size="30" font-weight="800" fill="#fff" font-family="Bricolage Grotesque,system-ui">90</text></svg><p><b>Our guarantee</b>Not named in AI&rsquo;s answers by day 90? We keep working for free until you&nbsp;are.</p></div>
   </div>
 </div>
@@ -973,6 +1027,29 @@ set(0)})();
  function sync(){document.getElementById('w-mirror').textContent=document.getElementById('w-total').textContent;document.getElementById('w-mp').textContent=document.getElementById('w-price').textContent}
  m.addEventListener('input',function(){s.value=m.value;s.dispatchEvent(new Event('input'));sync()});
  s.addEventListener('input',function(){if(m.value!==s.value)m.value=s.value;sync()});})();
+</script>
+<script>
+(function(){var K='desai_inputs',d={};try{d=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+ var V=document.getElementById('in-v'),P=document.getElementById('in-p'),A=document.getElementById('in-a');if(!V)return;
+ var PT=460*0.023,FF=10000,STD=15000,f=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+ if(d.v)V.value=d.v;if(d.p)P.value=d.p;if(d.a)A.value=d.a;
+ function val(){var v=+V.value||311.92;return Math.max(100,Math.min(5000,v))}
+ function run(save){var v=val(),p=+P.value||0,a=+A.value||0;
+  if(save)try{localStorage.setItem(K,JSON.stringify({v:V.value,p:P.value,a:A.value}))}catch(e){}
+  document.querySelectorAll('.vchip').forEach(function(c){c.classList.toggle('on',+c.dataset.v===Math.round(v)&&!!V.value)});
+  document.getElementById('o-pt').textContent='about 11 more new patients a month'+(p?' ('+Math.round(PT/p*100)+'% more than today)':'');
+  document.getElementById('o-yr').textContent=f(PT*v*12);
+  var s=document.getElementById('w-slider');if(s&&Math.abs(s.value-v)>.5){s.value=v;s.dispatchEvent(new Event('input'))}
+  var ra=document.getElementById('r-now');if(ra){ra.hidden=!a;ra.querySelector('b').textContent=f(a)}
+  var mo=PT*v,mx=Math.max(mo,STD)*1.08,bar=document.getElementById('pm-fill');
+  if(bar){bar.style.width=(mo/mx*100)+'%';document.getElementById('pm-ff').style.left=(FF/mx*100)+'%';document.getElementById('pm-std').style.left=(STD/mx*100)+'%';
+   var be=Math.ceil(FF/v),L=document.getElementById('pm-l');
+   L.innerHTML=mo>=FF?'At your number, about 11 new patients a month <b>more than pay for it</b>.':'At your number it pays for itself at about <b>'+be+' new patients a month</b>.'}
+ }
+ [V,P,A].forEach(function(e){e.addEventListener('input',function(){run(true)})});
+ document.querySelectorAll('.vchip').forEach(function(c){c.addEventListener('click',function(){V.value=c.dataset.v;run(true)})});
+ var s=document.getElementById('w-slider');if(s)s.addEventListener('input',function(){if(Math.abs(val()-s.value)>=10&&document.activeElement!==V){V.value=Math.round(s.value);run(true)}});
+ run(false)})();
 </script>
 <script>/* LAIR open tracking */(function(){var team=false;try{if(/[?&]team=1/.test(location.search))localStorage.setItem('lair_team','1');team=localStorage.getItem('lair_team')==='1';}catch(e){}if(team||location.hostname.indexOf('localairegistry.com')<0)return;var s=location.pathname.replace(/^\/+|\/+$/g,'').replace(/\/index\.html$/,'').replace(/\//g,'-')||'home';try{(new Image()).src='https://script.google.com/macros/s/AKfycbxq7jo6LKMG9JS-O1EVCrNLRlaU6fvfrMOKzqLITe-DkDS6SiuR1s4ds4yB9MYYaQgQ/exec?p='+encodeURIComponent(s)+'&e=open&t='+(+new Date());}catch(e){}})();</script>
 </body>
