@@ -2,7 +2,7 @@
 
 There are two audit pages, built from the same business data by the same build (`_build/build.sh`):
 - **Main audit, https://audit.localairegistry.com/ai-audit/** (`_build/sales.tpl.html`): the step-by-step sales-call flow every rep uses.
-  Find (map and search) → Scan (with the intake questions) → Score → Ask AI → 11 checks (the Blueprint) → Why us → Plan → Proposal.
+  Find (map and search) → Scan (with the intake questions) → How AI picks (the 6 rules) → Score → Ask AI → 11 checks (the Blueprint) → Why us → Plan → Proposal.
   This is the flow from before the scrolling story (commit 6406225a, #74), with later fixes carried over: full audits are team-only,
   link previews (og tags) and the live map from the start.
 - **Story audit, https://audit.localairegistry.com/ai-audit-story/** (`_build/story.tpl.html`): the scrolling story told like the USDP and
@@ -11,11 +11,11 @@ There are two audit pages, built from the same business data by the same build (
 
 Main page flow, in detail:
 This is the sales-call version: a light, 16:9 screen-share flow for walking a prospect through the audit on a call:
-Find → Scan → Score (3 steps: score, leaderboard, What it's worth) → Ask AI (2 steps) → 11 checks (What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (4 steps: overview, Will it pay?, Compare, First 12 months) → Proposal (2 steps: the executive summary, then the proposal).
+Find → Scan → How AI picks (6 steps, one rule each) → Score (3 steps: score, leaderboard, What it's worth) → Ask AI (2 steps) → 11 checks (What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (4 steps: overview, Will it pay?, Compare, First 12 months) → Proposal (2 steps: the executive summary, then the proposal).
 Value comes before cost, as in the first version: what you could make, where it goes now, then the price and how many new customers cover it.
 The old Rivals and Worth it? chapters are folded in: "Heating up" is a tag on the Score leaderboard (`momStats()`), and Will it pay? is Plan step 2,
 with "Pays for itself at N new customers a month" under the price on the overview (`beLine()`, with a "See the math" link).
-← → keys step through everything; 1 to 9 jump to a chapter; `?b=<slug>#<chapter>` links straight in (chapter ids: score, ask, checks, why, plan, prop).
+← → keys step through everything; 1 to 9 jump to a chapter; `?b=<slug>#<chapter>` links straight in (chapter ids: how, score, ask, checks, why, plan, prop).
 Old links still work (`HALIAS`): `#value` opens What it's worth, `#worth` opens Will it pay?, `#rival` opens the leaderboard.
 The older dark version stays at https://audit.localairegistry.com/ai-audit/classic.html. `v2/index.html` only forwards to the main page.
 
@@ -56,6 +56,13 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   in `map-light.html`, which reuses the page's cached font files). The live map starts loading right away.
 
 ## Main page notes
+- How AI picks (`vHow()`, `HOWR`): the six rules, taught before the score so the owner knows what the numbers mean. One rule per
+  step: the rule's headline, a card per rule (past ones by name, the current one with its explanation, later ones dimmed), then
+  "See your score". Scan's "See your results" and "Skip to results" land here; "Skip to the score" jumps past it. The words are the
+  story page's (`RULEW`, `LRT`): change them in both templates. Numbered here (1 to 6) because the rep paces them one by one.
+- Rep training follows this page: `.github/workflows/audit-training.yml` re-shoots every step with the demo business on each change
+  (`_build/training-shots.js` → `ai-audit/training/NN.jpg` + `steps.json`). Sales Ops reads steps.json for the "Running the AI audit"
+  practice with Marcus and the rules course. When a step is added, renamed or removed, update the talking points in Sales Ops too.
 - Plan has 4 steps: the overview, Will it pay? (`vWorth()`), the full agency comparison (`extract.json` "cmp") and the month-by-month plan
   (`extract.json` "plan"). In the 11 checks, "What we found" shows each check's chart and findings table (`found` in biz JSON).
 - Checkout (Get started, or the proposal's payment link): step 1 takes name, email, phone and a promo code (checked by
@@ -216,7 +223,7 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 - Rules carry through the story as a small pill over the section that proves one ("How AI picks" + the rule's name and its one-line
   explanation, `stRule()`, `RULE_FOR`, `RULEW`, `LRT`): How AI answers today and Every question we asked, the Blueprint, the name
   change, What people search for, The clock. No numbers on the rules (there were too many numbers: rules, checks, questions, score).
-  The rules live only in this page, never in client proposals or the `/a/<id>/` preview.
+  The rules live only in this page and the main page's How AI picks chapter, never in client proposals or the `/a/<id>/` preview.
 - Takeaway pairing: `vStory()` wraps a `stSo()` with the `stHelp()` right after it; the regex must not cross a `</p>` or `</div>`, or a
   section with no `stHelp()` swallows the sections after it.
 - Questions can't freeze: `drawQ()` wraps `drawQ0()`; if drawing a question throws, that question is marked skipped and the next

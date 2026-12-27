@@ -1579,6 +1579,18 @@ html,body,#stage{background:#fff}
 .lintro.mob .lai{font-size:calc(1.3*var(--u));padding:calc(.7*var(--u)) calc(1.3*var(--u))}.lintro.mob .lq{font-size:calc(1.6*var(--u))}
 .lintro.mob .lfoot{padding:0 max(calc(2.2*var(--u)),env(safe-area-inset-right,0px)) calc(1.6*var(--u)) max(calc(2.2*var(--u)),env(safe-area-inset-left,0px))}.lintro.mob .lfoot .lnext{padding:calc(1.1*var(--u)) calc(2.4*var(--u));font-size:calc(1.4*var(--u))}.lintro.mob .lgo{flex-direction:column;margin-top:auto}.lintro.mob .lgo button{width:100%}
 @media (prefers-reduced-motion:reduce){.lintro,.lintro *{animation-duration:.01ms!important;animation-iteration-count:1!important}.lnext{animation:none}.lgz .arc{stroke-dashoffset:0}.lrb u i{width:var(--w)}.lgrid i,.lfig i,.lai,.lfx li{opacity:1}.lwh .nd{fill:var(--c)}}
+
+/* How AI picks */
+.howh{margin-bottom:calc(1.6*var(--u))}.howh .kick{margin-bottom:calc(.6*var(--u))}
+.howg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(1.2*var(--u));flex:1;min-height:0}
+.howc{position:relative;padding:calc(1.6*var(--u)) calc(1.8*var(--u));display:flex;flex-direction:column;gap:calc(.7*var(--u));transition:opacity .3s,transform .3s,box-shadow .3s}
+.howc .hn{display:grid;place-items:center;width:calc(2.6*var(--u));height:calc(2.6*var(--u));border-radius:50%;background:var(--blue-t);color:var(--blue);font:800 calc(1.2*var(--u))/1 var(--fu)}
+.howc b{font:700 calc(1.45*var(--u))/1.2 var(--fu)}.howc p{margin:0;font-size:calc(1.15*var(--u));line-height:1.45;color:var(--body)}.howc p.hm{color:var(--muted);font-size:calc(1.02*var(--u))}
+.howc.on{box-shadow:0 0 0 2px var(--blue),0 14px 40px rgba(31,79,224,.14);transform:translateY(-2px)}.howc.on .hn{background:var(--blue);color:#fff}
+.howc.done{cursor:pointer}.howc.done .hn{background:var(--ok-t);color:var(--ok)}
+.howc.soon{opacity:.38}.howc.soon b{color:var(--muted)}
+.howf{display:flex;align-items:center;justify-content:flex-end;gap:calc(1.4*var(--u));margin-top:calc(1.4*var(--u));font-size:calc(1.2*var(--u))}
+@media (max-width:760px),(max-aspect-ratio:4/5),(max-height:500px){.howg{grid-template-columns:1fr;gap:10px}.howc{padding:14px 16px;gap:6px}.howc b{font-size:17px}.howc p{font-size:15px}.howc p.hm{font-size:14px}.howc .hn{width:28px;height:28px;font-size:14px}.howc.soon{display:none}.howf{justify-content:flex-start;flex-wrap:wrap;font-size:15px;margin-top:14px}}
 </style>
 </head>
 <body>
@@ -1688,11 +1700,11 @@ const STAGE=$('#stage');
 
 /* ---------- chapters and routing ---------- */
 /* chapters follow the owner's questions: am I winning? is my rival moving? what do customers see? what's wrong? has it worked? what does it cost, and will it pay? */
-const CH=[['find','Find'],['scan','Scan'],['score','Score'],['ask','Ask AI'],['checks','11 checks'],['why','Why us'],['plan','Plan'],['prop','Proposal']];
+const CH=[['find','Find'],['scan','Scan'],['how','How AI picks'],['score','Score'],['ask','Ask AI'],['checks','11 checks'],['why','Why us'],['plan','Plan'],['prop','Proposal']];
 /* links to chapters that were folded in: Rivals is on the Score leaderboard, Worth it? is the Plan's "Will it pay?" step */
 const HALIAS={rival:['score',1],worth:['plan',1],value:['score',2]};
 const hgo=h=>{const a=HALIAS[h];if(a){go(a[0],a[1]);return true}if(CH.some(c=>c[0]===h)){go(h);return true}return false};
-const STEPS={score:3,ask:2,checks:2,plan:4,prop:2};
+const STEPS={how:6,score:3,ask:2,checks:2,plan:4,prop:2};
 let cur='find',step=0;
 function go(id,s){if(!D&&id!=='find'&&!(id==='scan'&&LIVE))id='find';const moved=id!==cur;cur=id;step=s||0;if(moved&&matchMedia(MQ).matches)scrollTo(0,0);if(location.hash.slice(1)!==id){if(moved&&D&&cur!=='find'&&location.hash.length>1&&!go.pop)history.pushState(null,'',location.search+'#'+id);else history.replaceState(null,'',location.search+'#'+id)}render()}
 addEventListener('popstate',()=>{const h=location.hash.slice(1);if(D&&h!==cur){go.pop=1;hgo(h);go.pop=0}});
@@ -1826,10 +1838,10 @@ function vScan(){let LV=LIVE&&!D?LIVE:null;
   '<div class="feed" id="feed" aria-live="polite"></div><div class="qmap" id="qmap"></div>'+
   '<div class="sp" id="sp"><a class="lg" href="./" data-home>'+LOGO+'Local AI Registry</a><div class="sph"><div class="kick">Building your AI visibility audit</div><div class="spn">'+X(ME)+'</div></div>'+
    '<div class="ph4" id="ph4">'+PH.map((x,i)=>'<div class="p" id="phs'+i+'"><i></i><div><b>'+x[0]+'</b><span>'+x[1]+'</span><div class="quip" id="qp'+i+'"></div></div></div>').join('')+'</div>'+
-   '<div class="ready"><div class="rt">Your audit is ready.</div><div class="sub">We checked 11 things AI looks at before it recommends you.</div><button type="button" class="btn" data-go="score">See your score →</button>'+(REUSE&&TEAM&&SCANNED.has(SLUG)&&!presented?'<div class="sub reuse">Saved audit'+(REUSE.at?' from '+fmtDay(String(REUSE.at).slice(0,10)):'')+', so this didn\'t use a scan. <button type="button" class="lnk" data-fresh>Run a fresh scan</button></div>':'')+'</div>'+
+   '<div class="ready"><div class="rt">Your audit is ready.</div><div class="sub">We checked 11 things AI looks at before it recommends you.</div><button type="button" class="btn" data-go="how">See your results →</button>'+(REUSE&&TEAM&&SCANNED.has(SLUG)&&!presented?'<div class="sub reuse">Saved audit'+(REUSE.at?' from '+fmtDay(String(REUSE.at).slice(0,10)):'')+', so this didn\'t use a scan. <button type="button" class="lnk" data-fresh>Run a fresh scan</button></div>':'')+'</div>'+
    '<div class="qpanel" id="qpanel"></div><div class="pct"><div class="rowx" style="justify-content:space-between"><b id="pct">0%</b><span class="hint" id="eta"></span></div><div class="pbar"><i id="pbar" style="width:0"></i></div>'+(LV&&TEAM&&!LV.done?'<button type="button" class="lnk scstop" data-scstop>Stop this scan</button>':'')+'</div></div>'+
   (LV||SCANNED.has(SLUG)?'':'<div class="ctl"><button type="button" data-c="p" aria-label="Previous step">‹</button><button type="button" data-c="t" id="ctl-t" aria-label="Pause">⏸</button><button type="button" data-c="n" aria-label="Next step">›</button></div>'+
-  '<button type="button" class="skip" data-go="score">Skip to results →</button>')+'</div></div>';
+  '<button type="button" class="skip" data-go="how">Skip to results →</button>')+'</div></div>';
  const $$=id=>document.getElementById(id);
  const plen=i=>Math.max(4,PH[Math.min(i,PH.length-1)][2].length);
  function update(){if(LV){k=LV.done?PH.length:LV.k;if(LV.done&&D)LV=null}const done=k>=PH.length;$$('sp').classList.toggle('done',done);const kk=STAGE.querySelector('.sph .kick');if(kk)kk.textContent=done?'Your AI visibility audit':P&&P.ana!=null?'Analyzing your results':'Building your AI visibility audit';
@@ -1997,6 +2009,19 @@ function vSum(){const sc=D.score,noun=qnoun(),nn=c=>one(fmt(c))?noun:noun+'s',F=
   '<span class="g90" style="margin:auto 0 0;align-self:flex-start"><i></i>In AI answers by day 90, guaranteed</span></div>';
  STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div><div class="kick">Executive summary · '+X(B.full||ME)+(ANS_AID||QP.get('intro')==='1'?' <button type="button" class="lnk lwatch" data-intro>Watch the intro</button>':'')+'</div><div class="ttl">Where you are, what it would take, <em>and what we fix first.</em></div></div><div class="smx">'+K1+K2+K3+'</div></div></div>'}
 STAGE.addEventListener('click',e=>{if(cur!=='prop'||step!==0)return;const v=e.target.closest('[data-sumv]');if(v){ANS.visits=+v.dataset.sumv;QDONE.add('visits');ansSave();render();return}const b=e.target.closest('[data-sumck]');if(!b)return;hubSel=+b.dataset.sumck;hubFound=0;go('checks',1)});
+/* How AI picks: the six rules, taught before the score so the owner knows what the numbers mean. One rule per step.
+   Same words as the story page (RULEW and LRT in story.tpl.html): change them in both. */
+const HOWR=[['People ask, they don\'t search','People stopped searching. <em>They started asking.</em>','Two words in a box became a whole question, asked the way you\'d ask a friend.','Longer questions carry more detail, like open Saturday or good for beginners. AI picks the business whose information matches all of it.'],
+ ['AI gives one answer','Google gave ten choices. <em>AI gives one.</em>','There\'s no page two. If AI doesn\'t say your name, the customer never hears it.','Fourth place on Google still got clicks. In an AI answer, the first name gets the call.'],
+ ['AI recommends who it can trust','AI doesn\'t rank websites. <em>It recommends who it can trust.</em>','Before it names anyone, AI checks what the web says about them: reviews, news, maps, videos and local lists.','Your website is a start. What customers, reporters and local lists say is what AI believes.'],
+ ['Trust comes from looking the same everywhere','AI\'s trust is earned <em>by looking the same everywhere.</em>','Same name, same phone, same address on every site. When it all matches, AI trusts it.','Old names, old numbers and old addresses split one business into several in AI\'s eyes, and none of them looks strong.'],
+ ['AI can only recommend what it can read','AI can only recommend <em>what it can read.</em>','If you offer it but your website never says it, AI doesn\'t know. It sends that customer to someone who wrote it down.','Each service needs its own plain words on a page AI can read. Menus and price lists inside pictures don\'t count.'],
+ ['The first name AI trusts keeps winning','The first name AI trusts <em>keeps winning.</em>','AI names you, people come, they leave reviews, so AI names you even more.','It works the same way for a rival. Whoever starts rolling first is the hardest to catch.']];
+function vHow(){const r=HOWR[step],last=step===HOWR.length-1;
+ STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div class="howh"><div class="kick">How AI picks who to recommend · rule '+(step+1)+' of '+HOWR.length+'</div><div class="ttl">'+r[1]+'</div></div>'+
+  '<div class="howg">'+HOWR.map((x,i)=>'<div class="card howc'+(i===step?' on':i<step?' done':' soon')+'"'+(i<=step?' data-go="how" data-gs="'+i+'"':'')+'><span class="hn">'+(i+1)+'</span><b>'+(i<=step?x[0]:'Rule '+(i+1))+'</b>'+(i===step?'<p>'+x[2]+'</p><p class="hm">'+x[3]+'</p>':'')+'</div>').join('')+'</div>'+
+  '<div class="howf">'+(last?'<span>Now let\'s see how AI sees <b>'+X(ME)+'</b>.</span><button type="button" class="btn" data-go="score">See your score →</button>':'<button type="button" class="lnk" data-go="score">Skip to the score</button>')+'</div></div></div>';
+ if(MOB()&&step){const o=STAGE.querySelector('.howc.on');if(o)o.scrollIntoView({block:'center'})}}
 function vScore(){const sc=D.score,ab=sc.you-sc.avg;const sv=S[0]&&S[0].v||[],last=sv[sv.length-1],first=sv[0],gr=first?Math.round((last/first-1)*100):null;
  const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
  const T=[sc.top==null||sc.avg==null?'Your AI score: <em style="white-space:nowrap">'+sc.you+' out of 100</em>':sc.you>sc.top?'Your AI score is '+sc.you+', <em>ahead of every rival nearby.</em>':sc.you===sc.top?'Your AI score is '+sc.you+', <em>level with the top rival nearby.</em>':'Your AI score is '+sc.you+'. <em>The top rival nearby is at '+sc.top+'.</em>',lead1(),'What it\'s worth: <em>what you could make, and where it goes now</em>'][step];
@@ -2552,7 +2577,7 @@ function priceUI(){const g=id=>document.getElementById(id),pr=planPrice();
 
 /* ---------- render ---------- */
 function chipify(root){root.querySelectorAll('.btn,.btn2,.stepper button,.ckgo,.prbook,.qgo').forEach(b=>{if(b.querySelector('.chv'))return;const t=b.lastChild;if(t&&t.nodeType===3&&/\s?→\s*$/.test(t.nodeValue)){t.nodeValue=t.nodeValue.replace(/\s?→\s*$/,'');const i=document.createElement('i');i.className='chv';i.setAttribute('aria-hidden','true');i.textContent='›';b.appendChild(i)}})}
-function render(){STAGE.onclick=null;if(cur!=='scan')clearInterval(scanTimer);const mo=cur==='find'||cur==='scan';document.body.classList.toggle('mapon',mo);mapPause(!mo);if(mo)mapEnsure();({find:vFind,scan:vScan,score:vScore,ask:vAsk,checks:vChecks,why:vWhy,plan:vPlan,prop:vProp})[cur]();if(cur==='scan')mapFocus();if(cur==='plan'||cur==='prop')ckWire();else if(cur==='worth')priceUI();if(cur==='plan'||cur==='prop'||cur==='worth')promoWire();
+function render(){STAGE.onclick=null;if(cur!=='scan')clearInterval(scanTimer);const mo=cur==='find'||cur==='scan';document.body.classList.toggle('mapon',mo);mapPause(!mo);if(mo)mapEnsure();({find:vFind,scan:vScan,how:vHow,score:vScore,ask:vAsk,checks:vChecks,why:vWhy,plan:vPlan,prop:vProp})[cur]();if(cur==='scan')mapFocus();if(cur==='plan'||cur==='prop')ckWire();else if(cur==='worth')priceUI();if(cur==='plan'||cur==='prop'||cur==='worth')promoWire();
  STAGE.querySelectorAll('.chap button').forEach(b=>b.disabled=!D);
  chipify(STAGE);
  dock();

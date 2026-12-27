@@ -1,0 +1,48 @@
+name: Audit training screenshots
+
+# Rep training (Sales Ops: the "Running the AI audit" course and Marcus's audit practice) shows the main audit step by step.
+# Whenever the main audit changes, this re-shoots every step with the demo business (no scan is spent), writes
+# ai-audit/training/NN.jpg and steps.json, commits them and publishes the site. Sales Ops reads steps.json from
+# https://audit.localairegistry.com/ai-audit/training/steps.json, so training follows the audit on its own.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'ai-audit/index.html'
+      - 'ai-audit/sets/**'
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: audit-training
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install the browser
+        run: |
+          cd "$RUNNER_TEMP" && npm init -y >/dev/null && npm install playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          echo "NODE_PATH=$RUNNER_TEMP/node_modules" >> "$GITHUB_ENV"
+      - name: Shoot every step
+        run: bash ai-audit/_build/tests/serve.sh node ai-audit/_build/training-shots.js
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add ai-audit/training/
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git -c user.name="lair-audit-training" -c user.email="actions@users.noreply.github.com" \
+            commit -m "Audit training screenshots: $(python3 -c "import json;print(json.load(open('ai-audit/training/steps.json'))['version'])")"
+          git pull --rebase -q origin main && git push -q origin HEAD:main
+          # pushes made with this token don't start a publish on their own
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" --jq '.status'
