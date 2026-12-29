@@ -267,6 +267,15 @@ shows on the Proposal's summary with `?intro=1`. Test: `intro.js`. The story pag
   type: a small model suggests phrases and Google Ads volume picks the most searched ("auto bodywork mechanic", Google's label, had
   no volume and its Google searches failed; "auto body shop" is what people type).
 
+## Adjust searches (reps, saved audits)
+- On a saved live audit with a team key, What it's worth (main page, under "Searches a month") and Worth it (story page, under the
+  math) show "Adjust searches" (`adjHtml()`, both templates). It opens a small popup for extra towns, services and a metro, then calls
+  lair-api `POST /audits/<id>/refresh-searches` with them; lair-api recounts in place (same link) and the page reloads. lair-api's
+  `vol_loc.check` (`low`: few searches for the type; `rivals`: rivals' websites get far more Google visits) shows a coral
+  "check before sending" line beside it. Demos never show it. A scan link can carry the same: `?id=<place>&towns=&services=&metro=`.
+- The search total says "across N places near you": lair-api counts "near me" searches by county, so they aren't all towns.
+- Test: `tests/serve.sh node tests/adjust.js` (lair-api mocked).
+
 ## Searches for the owner's top services
 - When the services question (`grow`) is saved on a live audit with a team key, `svcSearch()` (both templates) calls lair-api
   `POST /audits/<id>/service-searches`: real monthly searches for "<service> near me" (trade area) and "<service> <town>"
