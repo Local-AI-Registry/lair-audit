@@ -26,7 +26,7 @@ const card=await p.$eval('#stage .card.dt',e=>e.innerText);if(!/Not scored/.test
 const html=await p.$eval('#stage .nd[data-i="'+WI+'"]',n=>n.outerHTML);if(!/8C94A3/i.test(html))fail('check 05 not grey on the wheel:',html.slice(0,300));
 await p.screenshot({path:D+'notscored-checks.png'});
 await p.goto(U+'?audit=NOTSCORED1#prop');await p.waitForTimeout(1200);const sum=await p.$eval('#stage',e=>e.innerText);if(/Web management/.test(sum))fail('summary lists the unscored check as a fix');
-await p.keyboard.press('ArrowRight');await p.waitForTimeout(600);const prop=await p.$eval('#stage',e=>e.innerText);if(!/1\s*not scored/.test(prop))fail('proposal row has no "not scored":',prop.slice(0,400));
+const prop=sum;if(!/1\s*not scored/.test(prop))fail('proposal has no "not scored":',prop.slice(0,400));
 await p.goto(U+'?audit=NOTSCORED1&intro=1#scan');await p.waitForTimeout(1500);
 for(let k=0;k<8&&await p.$('.lintro .lnext:not([hidden])');k++){const t=await p.$eval('.lintro .lscene',e=>e.innerText);if(/The 11 checks/i.test(t)){if(!/1 not scored/.test(t))fail('intro chips:',t);break}await p.click('.lintro .lnext');await p.waitForTimeout(400)}
 if(errs.length)fail('script errors',errs);console.log(bad?bad+' problems':'all good');await b.close();process.exit(bad?1:0)})();

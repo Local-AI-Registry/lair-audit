@@ -28,7 +28,7 @@ for(const s of slugs){
   if(await p.evaluate(()=>location.hash)!=='#scan')fail(s,mode,'arrow keys moved the audit behind the intro');
   await p.click('.lintro [data-lgo="sum"]');await p.waitForTimeout(600);
   if(await p.$('.lintro'))fail(s,mode,'intro did not close');
-  const at=await p.evaluate(()=>location.hash+' '+(document.querySelector('#stage .kick')||{}).textContent);if(!/#prop/.test(at)||!/Executive summary/.test(at))fail(s,mode,'summary button did not open the summary:',at);
+  const at=await p.evaluate(()=>location.hash+' '+(document.querySelector('#stage .kick')||{}).textContent);if(!/#prop/.test(at)||!/Your proposal/.test(at))fail(s,mode,'summary button did not open the summary:',at);
   await p.goto(U+'?audit=AUD'+s.length+'x&intro=1#prop');await p.waitForTimeout(1200);if(await p.$('.lintro .lskip'))await p.click('.lintro .lskip');await p.waitForTimeout(400);await p.waitForTimeout(1200);const wb=await p.$('[data-intro]');if(!wb)fail(s,mode,'no Watch the intro link');else{await wb.click();await p.waitForTimeout(500);if(!await p.$('.lintro'))fail(s,mode,'Watch the intro did not open it');
    await p.click('.lintro .lskip');await p.waitForTimeout(400);if(await p.$('.lintro'))fail(s,mode,'Skip did not close it')}
   if(p.errs.length)fail(s,mode,'script errors',p.errs);await p.context().close()}

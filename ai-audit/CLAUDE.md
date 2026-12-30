@@ -11,7 +11,7 @@ There are two audit pages, built from the same business data by the same build (
 
 Main page flow, in detail:
 This is the sales-call version: a light, 16:9 screen-share flow for walking a prospect through the audit on a call:
-Find → Scan → How AI picks (6 steps, one rule each) → Score (3 steps: score, leaderboard, What it's worth) → Ask AI (2 steps) → 11 checks (What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (4 steps: overview, Will it pay?, Compare, First 12 months) → Proposal (2 steps: the executive summary, then the proposal).
+Find → Scan → How AI picks (6 steps, one rule each) → Score (3 steps: score, leaderboard, What it's worth) → Ask AI (2 steps) → 11 checks (What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (4 steps: overview, Will it pay?, Compare, First 12 months) → Proposal (one page: the summary and the proposal together).
 Value comes before cost, as in the first version: what you could make, where it goes now, then the price and how many new customers cover it.
 The old Rivals and Worth it? chapters are folded in: "Heating up" is a tag on the Score leaderboard (`momStats()`), and Will it pay? is Plan step 2,
 with "Pays for itself at N new customers a month" under the price on the overview (`beLine()`, with a "See the math" link).
@@ -71,8 +71,15 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - Rep training follows this page: `.github/workflows/audit-training.yml` re-shoots every step with the demo business on each change
   (`_build/training-shots.js` → `ai-audit/training/NN.jpg` + `steps.json`). Sales Ops reads steps.json for the "Running the AI audit"
   practice with Marcus and the rules course. When a step is added, renamed or removed, update the talking points in Sales Ops too.
-- Plan has 4 steps: the overview, Will it pay? (`vWorth()`), the full agency comparison (`extract.json` "cmp") and the month-by-month plan
-  (`extract.json` "plan"). In the 11 checks, "What we found" shows each check's chart and findings table (`found` in biz JSON).
+- Plan has 4 steps: the overview, Will it pay? (`vWorth()`), the full agency comparison (`extract.json` "cmp") and First 12 months
+  (`vPlan12()`): six step cards, one per phase (`P12S`: month 1, 3 with the day 90 tag, 4, 6, 8, 10), each item an icon and a 2 to 3
+  word name (`P12`, icons `P12I`) with how often only as a short tag ("4/mo"); `extract.json` "plan" rows stay the source, in order.
+- Proposal (`vProp()`, one page; the old executive summary and its "What it would take" are gone, Will it pay? has that math):
+  where you are (one location: gauge, AI answers that name you, checks passed, who AI names instead, already ahead on, what you
+  told us; a brand: every location as a card with its score, AI share and top 2 fixes, tap one to switch, plus an all-locations
+  total), what we fix first for that location (top 3: status, its measure against the best nearby, "Our fix:" from
+  `SVC`, the month it starts, `PSTART`; tap to open the check), and the plan card (price, guarantees, Book a call, payment or, for a
+  brand, the rate call). Copy link and Email or text sit by the title. In the 11 checks, "What we found" shows each check's chart and findings table (`found` in biz JSON).
 - Checkout (Get started, or the proposal's payment link): step 1 takes name, email, phone and a promo code (checked by
   `/billing/promo`), then `/billing/subscribe` creates the subscription and step 2 shows Stripe's Payment Element inside
   the popup (Stripe.js from js.stripe.com; card numbers never touch our servers). Prices and codes live in Stripe.
@@ -85,8 +92,7 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - Phones and tablets (in person): a bottom bar (`dock()`: Back, chapter and step, Next) replaces the top buttons; swipe left or
   right anywhere outside tables, sliders and side-scrolling rows moves a step; the screen stays awake (Wake Lock) once
   touched; Add to Home Screen opens it full screen. Why us stacks its three cards. On small
-  phones the agency comparison has a Basic / Intermediate / Advanced picker, and each 12-month row puts its months on a
-  full-width line. The test scripts click `#dock [data-nav="next"]` on phones.
+  phones the agency comparison has a Basic / Intermediate / Advanced picker, and the 12-month step cards stack. The test scripts click `#dock [data-nav="next"]` on phones.
 - Status names and colors are the same on every screen: Passed (green), Needs work (amber), Failed (red), in that order.
   A check lair-api couldn't score has no status (`st` null or empty, e.g. Web management when the speed test times out twice): it reads
   "Not scored" (grey, `stName()` returns 'u'), is counted on its own ("N not scored" beside the totals, only when N > 0), and is never
@@ -279,7 +285,7 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 
 ## Intro (main page only)
 The six-scene intro plays over a saved audit link only with `?intro=1` (full audits are team-only, so visitors never reach it). "Watch the intro"
-shows on the Proposal's summary with `?intro=1`. Test: `intro.js`. The story page has no intro.
+shows by the Proposal's title with `?intro=1`. Test: `intro.js`. The story page has no intro.
 
 ## The AI score is the monthly report's score (live scans from Dec 22, 2026)
 - lair-api works the audit's AI score out the same way as the practice reports, so a prospect's audit score is the number their
