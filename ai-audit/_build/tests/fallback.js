@@ -15,7 +15,7 @@ for(const s of slugs){
   await p.goto(U+'?b='+s+'#score');await p.waitForTimeout(700);
   await p.evaluate(([k,m,A])=>{localStorage.removeItem('lair-ans:b:'+k);localStorage.removeItem('lair-promo:b:'+k);if(m==='all'){const a=Object.assign({},A);a.rival=(typeof WHO!=='undefined'&&WHO[1])||'Someone';localStorage.setItem('lair-ans:b:'+k,JSON.stringify(a))}},[s,mode,ALL]);
   for(const ch of ['sum','value','worth','plan','prop']){
-   await p.goto(U+'?b='+s+(mode==='promo'?'&promo=LAIRFF90':'')+'&t='+mode+ch+'#'+(ch==='sum'?'prop':ch));await p.waitForTimeout(900);if(ch==='prop'){await p.keyboard.press('ArrowRight');await p.waitForTimeout(500)} // the summary is the Proposal's step 1
+   await p.goto(U+'?b='+s+(mode==='promo'?'&promo=LAIRFF90':'')+'&t='+mode+ch+'#'+(ch==='sum'?'prop':ch));await p.waitForTimeout(900); // the summary and the proposal are one page
    const t=await p.$eval('#stage',e=>e.innerText);
    if(BADTXT.test(t))fail(s,mode,ch,'bad text:',(t.match(BADTXT)||[])[0],JSON.stringify(t.slice(Math.max(0,t.search(BADTXT)-60),t.search(BADTXT)+40)));
    const ttl=await p.$eval('#stage .ttl',e=>e.innerText).catch(()=>'');if(!ttl.trim()||/–/.test(ttl))fail(s,mode,ch,'empty or dashed headline:',ttl);
@@ -24,7 +24,7 @@ for(const s of slugs){
    if(ch==='worth'&&!/Worst case/.test(t))fail(s,mode,'worth: no worst case line');
    if(ch==='worth'&&mode!=='all'&&await p.$('.bev')&&!/Tap the one that fits you|Set your average spend/.test(t))fail(s,mode,'worth: no tap prompt');
    if(ch==='worth'&&mode==='all'&&!(await p.$('.bev.on')))fail(s,mode,'worth: their return visits not selected');
-   if(ch==='prop'&&!/Worst case/.test(t))fail(s,mode,'prop: no worst case row');
+   if(ch==='prop'&&!/billing stops/.test(t))fail(s,mode,'prop: no day 90 guarantee line');
    if(mode==='promo'&&(ch==='plan'||ch==='prop')){
     if(!/\$3,500/.test(t))fail(s,'promo',ch,'no $3,500');
     if(!/for your first 90 days, then \$5,000\/mo/.test(t))fail(s,'promo',ch,'no "first 90 days, then $5,000" line');
@@ -32,7 +32,7 @@ for(const s of slugs){
    if(mode==='promo'&&ch==='worth'&&!/to cover \$3,500/.test(t))fail(s,'promo','worth: break-even not at $3,500');
    if(s===slugs[0])await p.screenshot({path:D+'fb-'+mode+'-'+ch+'.png'});
   }
-  if(mode==='promo'){await p.goto(U+'?b='+s+'&promo=LAIRFF90#prop');await p.waitForTimeout(900);await p.keyboard.press('ArrowRight');await p.waitForTimeout(500);await p.context().grantPermissions(['clipboard-read','clipboard-write']);
+  if(mode==='promo'){await p.goto(U+'?b='+s+'&promo=LAIRFF90#prop');await p.waitForTimeout(900);await p.context().grantPermissions(['clipboard-read','clipboard-write']);
    await p.click('.prshare');await p.waitForTimeout(200);const u=await p.evaluate(()=>navigator.clipboard.readText()).catch(()=>'');if(!/promo=LAIRFF90/.test(u))fail(s,'promo','share link has no code:',u);
    await p.click('[data-ckx="open"]');await p.waitForTimeout(300);const ck=await p.$eval('#ckx',e=>e.innerText);if(!/LAIRFF90 applied/.test(ck)||!/\$3,500/.test(ck))fail(s,'promo','checkout does not show the code');}
   if(errs.length)fail(s,mode,'script errors',errs);await p.close()}
