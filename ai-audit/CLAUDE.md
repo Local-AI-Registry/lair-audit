@@ -257,6 +257,21 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   each name); cite it with the date in each `src`. Client data stays in lair-api, never in this public repo. Test: `tests/rebrand.js`.
 - In the story page, the old step-by-step screens (`vScore`, `vAsk`, `vChecks`, `vWhy`, `vPlan`, `vProp`, `vSum`) are not reachable; they are the main page.
 
+## Multi-location brands (main page, reps)
+- `?audits=<id>,<id>,...&brand=<name>` (2 to 12 saved live audits, one per location; team key needed, else the first one's preview)
+  opens them all as one brand (`BRAND`, `brandStats()`, `vBrand()`, `brandPost()` in `sales.tpl.html`). Each location is a normal
+  live scan, run first (`?id=<place>&fresh=1`, or lair-api `/audit`). `brand` is optional: without it, the names' common start.
+- A location picker replaces the wordmark in the top bar (`brandPick()`); switching keeps the chapter and step, and each location
+  keeps its own answers. Every other chapter is that location's own audit, unchanged.
+- A Locations chapter sits before Score (3 steps): the scoreboard (AI score vs area average, AI answers that name them, local searches
+  and what they're worth, with an all-locations total), who AI names instead in each city (and the visits AI sends elsewhere), and
+  one brand's Google profiles side by side (name, phone, website, reviews; a phone unlike the rest shows red). A row opens that
+  location at the matching chapter (score, Ask AI, 11 checks).
+- Will it pay? adds a line with the all-locations total. The plan shows the standard $5,000 per location against the 9 vendors'
+  $14,250 per location, times the number of locations; there is no brand price on the page and no checkout ("Book the rate call",
+  Calendly): the combined rate is agreed on the call. Prices on the plan and proposal read "per location"; promo codes are hidden.
+- Test: `bash tests/serve.sh node tests/brand.js` (two demo sets as two locations, lair-api mocked). No client data in tests.
+
 ## Intro (main page only)
 The six-scene intro plays over a saved audit link only with `?intro=1` (full audits are team-only, so visitors never reach it). "Watch the intro"
 shows on the Proposal's summary with `?intro=1`. Test: `intro.js`. The story page has no intro.
