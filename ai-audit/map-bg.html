@@ -682,13 +682,15 @@ body.mv #fxtop{display:none!important}
       var TOPP=170,BOT=innerWidth<=980?70:30;map.setPadding({top:TOPP,bottom:BOT,left:0,right:0});
       var nb=FOC.comps.slice(0,3),dx=0,dy=0;nb.forEach(function(c){dx=Math.max(dx,Math.abs(c.loc[0]-home[0]));dy=Math.max(dy,Math.abs(c.loc[1]-home[1]));});
       if(nb.length){var cam=map.cameraForBounds([[home[0]-dx,home[1]-dy],[home[0]+dx,home[1]+dy]],{padding:{top:TOPP+30,bottom:BOT+40,left:60,right:60},bearing:-20,pitch:30});if(cam&&cam.zoom)z=Math.max(14.6,Math.min(16.5,cam.zoom));zf=Math.pow(2,18-z);}
-      LAIR.cam={center:home,zoom:z,pitch:30,bearing:-20};try{var cc0=map.getCenter(),far0=Math.hypot((cc0.lng-home[0])*kx,(cc0.lat-home[1])*110540);if(far0>30000){map.stop();map.jumpTo({center:home,zoom:Math.max(10,z-2.5),pitch:0,bearing:0});}}catch(e){}map.flyTo({center:home,zoom:z,pitch:30,bearing:-20,duration:2600,essential:true});
+      LAIR.cam={center:home,zoom:z,pitch:30,bearing:-20};try{var cc0=map.getCenter(),far0=Math.hypot((cc0.lng-home[0])*kx,(cc0.lat-home[1])*110540);/* the first business (or a far one): start flat and zoomed out over it, then tilt into 3D on the way in */if(far0>30000||!LAIR.__fc){map.stop();map.jumpTo({center:home,zoom:Math.max(10,z-2.5),pitch:0,bearing:0});}LAIR.__fc=1;}catch(e){}
       var d=new Date(),dow=(d.getDay()+6)%7;simMin=dow*1440+d.getHours()*60+d.getMinutes();lastDay=-1;
       var mon=new Date(d);mon.setDate(d.getDate()-dow-7);DATES=[];for(var i=0;i<7;i++){var x=new Date(mon);x.setDate(mon.getDate()+i);DATES.push(x.toLocaleDateString('en-US',{month:'short',day:'numeric'}));}
       MIN_PER_SEC=AUD&&!AUD.done?1/60:18;playing=!still;QS=o.qs&&o.qs.length?o.qs:QS;
       document.getElementById('fxdays').innerHTML=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(x){return '<span>'+x+'</span>';}).join('');
       ['fx','fxback','fxnote'].forEach(function(id){document.getElementById(id).hidden=false;});drawMs(0);ldBuild(o);var ar=o.area||[];document.getElementById('fxarea').textContent=ar[0]||String(o.name||'');document.getElementById('fxsub').textContent=ar[1]||'';document.getElementById('fxtop').hidden=false;document.getElementById('fxcart').hidden=!ar[0];skyMode='';
       renderHist();syncClock();
+      /* fly in only after ldBuild() and the rest have set padding: a padding change stops a flight, which left the map flat */
+      map.flyTo({center:home,zoom:z,pitch:30,bearing:-20,duration:2600,essential:true});
       ['dragPan','scrollZoom','boxZoom','dragRotate','keyboard','doubleClickZoom','touchZoomRotate','touchPitch'].forEach(function(h){try{map[h]&&map[h].enable();}catch(e){}});map.getCanvas().style.cursor='grab';map.getContainer().classList.add('maplibregl-interactive');
       document.getElementById('fxkey').hidden=false;wireLayers();['lyDrive','lyHeat'].forEach(function(i){var c=document.getElementById(i);if(c.checked){c.checked=false;}});HEAT=null;setDrive(false);setHeat(true);document.getElementById('fxctl').hidden=false;IS3D=true;syncCtl();
       if(!LAIR.ctlWired){LAIR.ctlWired=1;var hitP=function(p){return PILLS.filter(function(q){return p.x>=q.x&&p.x<=q.x+q.w&&p.y>=q.y&&p.y<=q.y+q.h;})[0];};

@@ -39,6 +39,9 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - `lightmap.py`: makes `../map-light.html`, the same map recolored to the white brand. The main page shows it behind
   the home screen and the scan (real streets and roaming people). It starts loading at once and the drawn map stays hidden
   (`mapwait`, a plain background) until it fades in, so the page never swaps maps; the drawn map shows only if the live one fails or takes over 8s.
+  On Scan it stays hidden until it has jumped to the business: it shows flat and zoomed out, then tilts into 3D as it zooms in,
+  and the competitors pop up after. `LAIR.focus` flies in last, after `ldBuild()`: any padding change stops a flight (that left the
+  map flat). `tests/v2map.js` checks it (with `MAPLIBRE_DIST`).
 - `quiktox-audit.html`, `qx6.py`, `extract.json`, `art.json`, `vouch.json`, `hud_ev.json`, `hud_fix.json`, `logos.json`: shared content (Quiktox demo data, news, references, illustrations, logos).
 - `tests/`: Playwright checks, run from `_build`.
   Main page: `tests/serve.sh node tests/v2.js <slug> [<slug> ...]` (every chapter, errors and overflow), `tests/v2r.js` (window sizes and phones),
@@ -81,17 +84,16 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   never slides under the pointer; the phone bar's Next is fixed too. Test: `tests/navfixed.js`.
 - Phones and tablets (in person): a bottom bar (`dock()`: Back, chapter and step, Next) replaces the top buttons; swipe left or
   right anywhere outside tables, sliders and side-scrolling rows moves a step; the screen stays awake (Wake Lock) once
-  touched; Add to Home Screen opens it full screen. Why us shows the case studies as a swipeable row with a counter. On small
+  touched; Add to Home Screen opens it full screen. Why us stacks its three cards. On small
   phones the agency comparison has a Basic / Intermediate / Advanced picker, and each 12-month row puts its months on a
   full-width line. The test scripts click `#dock [data-nav="next"]` on phones.
 - Status names and colors are the same on every screen: Passed (green), Needs work (amber), Failed (red), in that order.
   A check lair-api couldn't score has no status (`st` null or empty, e.g. Web management when the speed test times out twice): it reads
   "Not scored" (grey, `stName()` returns 'u'), is counted on its own ("N not scored" beside the totals, only when N > 0), and is never
   listed as something to fix. Test: `tests/serve.sh node tests/notscored.js` (lair-api mocked).
-- Why us: only the plastic surgery (New York) chart has real monthly data. The other cards have real start and end visits;
-  the months between are a seeded path with its own shape per card (`shape` in `CARDS`, `cseries()`; flat year with a
-  seasonal ripple, a lag, a climb with small pullbacks), drawn as a smooth line (`spath()`), labeled
-  "Illustrative path; real start and end" until their monthly visits are added to `CARDS` in `sales.tpl.html`.
+- Why us (`vWhy()`, three columns): one real result (`CARDS`: only LUXURGERY's monthly Google visits from Semrush, `LX`; source named
+  on the card), "Who vouches for us" (`WHYV`, picked by name from `FACES`: Dugar, Mauricio, Lisiecki, Bhatia, Dhillon, Linda Rank), and
+  the safe panel with the same faces. Never add a result without real monthly numbers: the old cards with made-up paths are gone.
 - 11 checks: the flywheel in blue first (What we do: the Blueprint slide), then Your results, where each check turns red, amber or
   green (status, finding, one "you vs. competitors" measure). Switching tabs animates each node from one color to the other (`WMODE`, `.fw.flip`).
   Phones get the same wheel sized for the screen (`.fwm`: numbered nodes around the Blueprint, no outer labels) with the check names in a
@@ -103,7 +105,7 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - Assurances follow the business type (`trustMed()`): medical practices
   show $750K insured / HIPAA BAA / US-based team; everyone else (dispensaries, shops, vets, unknown types, and the first screen before a business is picked) shows Guaranteed
   by day 90 / Month to month / US-based team, the Why us panel reads "Easy to say yes to", the plan and proposal cards drop
-  the badge row (their list already says it), and Why us is titled "Our clients' results" (all case studies are medical).
+  the badge row (their list already says it), and Why us ends its title with "Easy to say yes to".
 - Proposal: the rep's send button reads "Email or text this proposal" (it calls `/leads`), so nothing says "rep only" on screen.
 - Area exclusivity is described without a set distance ("one business like yours per area").
 - What it's worth uses the house math: searches a month × 2.3% (Ruler Analytics) × the average price, with a slider (the story page adds more factors, below).
@@ -208,7 +210,7 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 - Plain language first (the layman pass): the page is read by owners, not marketers. One headline, one picture, one takeaway per
   section. "What it means" and "What we'll do" sit side by side in one takeaway card (`.sttk`, wrapped in `vStory()` when a
   `stSo()` is followed by a `stHelp()`). Sources sit behind a small "Where this comes from" tap (`stSrc(t)`; `stSrc(t,1)` keeps a
-  label visible, as the case study's "Illustrative path" must be). Chapter cards open with a question that carries the story on
+  label visible). Chapter cards open with a question that carries the story on
   ("So who is winning <town> instead?") and their number matches the nav (`{{N:<id>}}`, filled in by `vStory()`). The local market
   shows the map and the top 5 searches; the Google visits chart and the search calendar sit in "See the numbers" (`.stmore`, a
   `<details>`; `stTo()` opens it when a link points inside). Checks use plain names (`SHORTC`: Reviews, News coverage, Search basics,
@@ -222,8 +224,7 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   button, `.stx` is the chart hover overlay (absolute, inset 0), and `.pin`, `.new`, `.rc` are taken. Prefix new classes (`st…`, `cs…`) and grep the template before using one.
 - Status names and colors are the same everywhere: Passed (green), Needs work (amber), Failed (red), Not scored (grey, `stName()` 'u',
   never listed as a gap). Test: `tests/notscored.js`.
-- Why us case studies: only the plastic surgery (New York) chart has real monthly data; the others have real start and end visits and
-  a seeded path between (`cseries()`), labeled "Illustrative path between the real start and end figures".
+- Case study: only real data (`CARDS`, LUXURGERY's monthly Google visits, Semrush). No illustrative paths.
 - Assurances follow the business type (`trustMed()`). Never promise one business per area or an open spot: the wording is soft
   ("Limited spots": "We take on a small number of businesses like yours in each area") so more than one practice in a town can be
   taken on later. The root `index.html` still mentions area exclusivity; it is off-limits for edits, so change it only on request.
