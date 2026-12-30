@@ -99,7 +99,7 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   When no competitor does better on the measure, its label adds "nobody nearby does better yet".
 - Blueprint slide (11 checks, What we do): each check shows its "how we fix it" drawing from the classic page
   (`hud_fix.json`), written by sales.py to `../fix-ill.json` with "record" renamed Blueprint ("Your Blueprint™", same as the
-  team's LAIR-11-checks-animations files), loaded only when the slide opens, and replayed every 7 seconds while on screen.
+  team's LAIR-11-checks-animations files), loaded only when the slide opens; each plays once when its check opens (no replays).
 - Assurances follow the business type (`trustMed()`): medical practices
   show $750K insured / HIPAA BAA / US-based team; everyone else (dispensaries, shops, vets, unknown types, and the first screen before a business is picked) shows Guaranteed
   by day 90 / Month to month / US-based team, the Why us panel reads "Easy to say yes to", the plan and proposal cards drop
