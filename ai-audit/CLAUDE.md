@@ -77,6 +77,8 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - Tests: `tests/v2map.js` checks the live map and the checkout. Set `MAPLIBRE_DIST` to a local maplibre-gl/dist/ folder
   to test the live map where map tiles are blocked.
 - Look: matches the new website (/home/drafts/home-2/): self-hosted fonts from home/assets/fonts, regular-weight Hanken headlines in grey then ink, Bricolage eyebrows, blue pill buttons (a trailing arrow becomes a chevron chip via chipify()), hairline cards on white. It lives in the "2026 site look" block at the end of the stylesheet.
+- Back and Next (top right) keep one fixed size on every step, though Next's label changes (Next step, Next, Last chapter), so Back
+  never slides under the pointer; the phone bar's Next is fixed too. Test: `tests/navfixed.js`.
 - Phones and tablets (in person): a bottom bar (`dock()`: Back, chapter and step, Next) replaces the top buttons; swipe left or
   right anywhere outside tables, sliders and side-scrolling rows moves a step; the screen stays awake (Wake Lock) once
   touched; Add to Home Screen opens it full screen. Why us shows the case studies as a swipeable row with a counter. On small
