@@ -1607,6 +1607,28 @@ html,body,#stage{background:#fff}
 .bwline{margin-top:calc(.3*var(--u));font-size:calc(1.05*var(--u));color:var(--muted)}.bwline b{color:var(--ink)}
 .perloc{font-size:.45em;color:inherit;opacity:.8;margin-left:.3em}
 @media (max-width:760px),(max-aspect-ratio:4/5){.lgb b{display:none}.bt thead{display:none}.bt,.bt tbody,.bt tr,.bt td,.bt th{display:block}.bt tbody tr{border-radius:14px;padding:6px 0;margin-bottom:8px}.bt td,.bt tbody th{padding:4px 14px}.bt tbody tr>:first-child,.bt tbody tr>:last-child{border-radius:0}.bt tfoot tr{display:flex;flex-wrap:wrap}.bt td[data-l]{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.bt td[data-l]::before{content:attr(data-l);color:var(--muted);font:600 12px/1.3 var(--fu);text-align:left;flex:0 0 45%}}
+/* How AI picks, illustrated (culture book / Wrapped look) */
+.hwstop{color:var(--coral)}
+.hwg{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:calc(1.6*var(--u));flex:1;min-height:0}
+.hwstage{display:flex;flex-direction:column;min-height:0;background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
+.hwpaper{flex:1;min-height:0;display:grid;place-items:center;background:#F4F1EA radial-gradient(circle,rgba(11,26,46,.14) 1.1px,transparent 1.3px) 0 0/16px 16px;border-bottom:3px solid var(--ink);padding:calc(.8*var(--u))}
+.hwart{width:100%;height:100%;max-height:100%;display:block}
+.hwtxt{padding:calc(1.1*var(--u)) calc(1.6*var(--u)) calc(1.2*var(--u))}.hwtxt p{margin:0;font-size:calc(1.2*var(--u));line-height:1.45;color:var(--ink);font-weight:600}.hwtxt p.hm{margin-top:calc(.35*var(--u));color:var(--muted);font-weight:500;font-size:calc(1.02*var(--u))}
+.hwlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(.7*var(--u));min-height:0}
+.hwr{display:flex;align-items:center;gap:calc(1*var(--u));padding:calc(.6*var(--u)) calc(1*var(--u));border-radius:16px;border:2px solid transparent;flex:1;min-height:0;transition:background .3s,border-color .3s,transform .3s}
+.hwr .hwico{width:calc(3.4*var(--u));height:calc(3.4*var(--u));flex:none}
+.hwr span{display:flex;flex-direction:column;gap:2px;min-width:0}.hwr i{font:800 calc(.78*var(--u))/1 var(--fu);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-style:normal}.hwr i u{text-decoration:none;color:var(--ok)}
+.hwr b{font:700 calc(1.15*var(--u))/1.25 var(--fu);color:var(--ink)}
+.hwr.done{cursor:pointer}.hwr.done:hover{background:#F4F1EA}
+.hwr.on{background:#fff;border-color:var(--ink);box-shadow:4px 4px 0 var(--ink);transform:translateX(-4px)}.hwr.on i{color:var(--blue)}
+.hwr.soon b{color:#A8AFBA;font-weight:600}
+.hwgo .hwk{opacity:0;animation:hwin .5s cubic-bezier(.2,.9,.3,1.3) forwards;transform-box:fill-box;transform-origin:center}
+.hwgo .hwk1{animation-delay:.05s}.hwgo .hwk2{animation-delay:.3s}.hwgo .hwk3{animation-delay:.5s}.hwgo .hwk4{animation-delay:.75s}.hwgo .hwk5{animation-delay:.95s}
+.hwgo .hwfl{animation-name:hwflow;animation-timing-function:ease-out}
+@keyframes hwin{from{opacity:0;scale:.82}to{opacity:1;scale:1}}
+@keyframes hwflow{from{opacity:0;stroke-dashoffset:60}to{opacity:1;stroke-dashoffset:0}}
+@media (max-width:760px),(max-aspect-ratio:4/5),(max-height:500px){.hwg{grid-template-columns:1fr;gap:14px}.hwpaper{flex:none;aspect-ratio:560/330;padding:6px}.hwtxt{padding:12px 14px}.hwtxt p{font-size:15px}.hwtxt p.hm{font-size:14px}
+ .hwlist{gap:6px}.hwr{padding:8px 10px;flex:none}.hwr .hwico{width:34px;height:34px}.hwr b{font-size:15px}.hwr i{font-size:10px}.hwr.soon{display:none}.hwstage{box-shadow:4px 4px 0 var(--ink)}}
 .howf{display:flex;align-items:center;justify-content:flex-end;gap:calc(1.4*var(--u));margin-top:calc(1.4*var(--u));font-size:calc(1.2*var(--u))}
 @media (max-width:760px),(max-aspect-ratio:4/5),(max-height:500px){.howg{grid-template-columns:1fr;gap:10px}.howc{padding:14px 16px;gap:6px}.howc b{font-size:17px}.howc p{font-size:15px}.howc p.hm{font-size:14px}.howc .hn{width:28px;height:28px;font-size:14px}.howc.soon{display:none}.howf{justify-content:flex-start;flex-wrap:wrap;font-size:15px;margin-top:14px}}
 </style>
@@ -2035,11 +2057,61 @@ const HOWR=[['People ask, they don\'t search','People stopped searching. <em>The
  ['Trust comes from looking the same everywhere','AI\'s trust is earned <em>by looking the same everywhere.</em>','Same name, same phone, same address on every site. When it all matches, AI trusts it.','Old names, old numbers and old addresses split one business into several in AI\'s eyes, and none of them looks strong.'],
  ['AI can only recommend what it can read','AI can only recommend <em>what it can read.</em>','If you offer it but your website never says it, AI doesn\'t know. It sends that customer to someone who wrote it down.','Each service needs its own plain words on a page AI can read. Menus and price lists inside pictures don\'t count.'],
  ['The first name AI trusts keeps winning','The first name AI trusts <em>keeps winning.</em>','AI names you, people come, they leave reviews, so AI names you even more.','It works the same way for a rival. Whoever starts rolling first is the hardest to catch.']];
+/* How AI picks illustrations, in the Lumis culture book / Wrapped look: dot-grid paper, navy outlines with a hard offset
+   shadow (stickers), flat coral, blue, gold and green, dotted flow lines, a coral full stop. hwArt(i) is the big scene for
+   rule i, hwIco(i) its small sticker badge. Neutral words only; the service comes from the audit. */
+const HWN='#0B1A2E',HWC='#FF5A3C',HWB='#1F4FE0',HWG='#F2B53A',HWE='#2F9E6E',HWP='#F4F1EA';
+function hwStk(x,y,w,h,r,f,o){return '<g'+(o||'')+'><rect x="'+(x+4)+'" y="'+(y+4)+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+HWN+'"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+HWN+'" stroke-width="3"/></g>'}
+function hwDot(x,y,r,f,o){return '<g'+(o||'')+'><circle cx="'+(x+3)+'" cy="'+(y+3)+'" r="'+r+'" fill="'+HWN+'"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+HWN+'" stroke-width="3"/></g>'}
+function hwT(x,y,t,s,f,w,a){return '<text x="'+x+'" y="'+y+'" font-size="'+s+'" font-weight="'+(w||700)+'" fill="'+(f||HWN)+'"'+(a?' text-anchor="'+a+'"':'')+' font-family="Hanken Grotesk,system-ui,sans-serif">'+t+'</text>'}
+function hwSpark(x,y,f){return '<path d="M'+x+' '+(y-7)+'v14M'+(x-7)+' '+y+'h14" stroke="'+(f||HWB)+'" stroke-width="2.5" stroke-linecap="round"/>'}
+const HWSTAR='M'+Array.from({length:10},(_,k)=>{const r=k%2?4.6:11,a=(k*36-90)*Math.PI/180;return (r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2)}).join('L')+'Z';
+const hwK=k=>' class="hwk hwk'+k+'"';
+function hwBubble(x,y,s,f){/* AI chat bubble in a circle, as on the culture book */return hwDot(x,y,s,'#fff')+'<g transform="translate('+(x-s*.5)+' '+(y-s*.34)+')"><rect width="'+s+'" height="'+(s*.62)+'" rx="'+(s*.16)+'" fill="'+(f||HWB)+'"/><path d="M'+(s*.22)+' '+(s*.6)+'l-'+(s*.08)+' '+(s*.2)+' '+(s*.26)+'-'+(s*.2)+'z" fill="'+(f||HWB)+'"/>'+[.3,.5,.7].map(p=>'<circle cx="'+(s*p)+'" cy="'+(s*.31)+'" r="'+(s*.065)+'" fill="#fff"/>').join('')+'</g>'}
+function hwArt(i){const svc=X(((B&&B.svc)||'').toLowerCase().slice(0,18))||'place',me=X((ME||'You').slice(0,20));let g='';
+ if(i===0){g=hwStk(28,54,170,46,23,'#fff',hwK(1))+'<g'+hwK(1)+'>'+'<circle cx="54" cy="77" r="8" fill="none" stroke="#9AA3B2" stroke-width="3"/><path d="M60 83l6 6" stroke="#9AA3B2" stroke-width="3" stroke-linecap="round"/>'+hwT(76,83,svc.slice(0,13),17,'#9AA3B2')+'<path d="M40 77h148" stroke="'+HWC+'" stroke-width="3"/></g>'+
+   hwT(28,128,'2 words, then',13,'#6E7887',600)+
+   '<path class="hwk hwk2 hwfl" d="M120 150 C 170 200, 210 210, 260 196" fill="none" stroke="'+HWB+'" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>'+
+   hwStk(250,120,282,128,22,'#fff',hwK(3))+'<g'+hwK(3)+'>'+hwT(272,152,'ASKED, LIKE A FRIEND',11,HWB,800)+hwT(272,184,'Who\'s the best '+svc,19)+hwT(272,210,'near me, open Saturday,',19)+hwT(272,236,'good for first-timers?',19)+'</g>'+
+   hwStk(338,268,170,40,20,HWC,hwK(4))+'<g'+hwK(4)+'>'+hwT(423,294,'+ more detail = more fit',13,'#fff',800,'middle')+'</g>'+hwSpark(230,96,HWC)+hwSpark(520,100)+'<circle cx="214" cy="300" r="6" fill="'+HWG+'"/>'}
+ if(i===1){g='<g'+hwK(1)+'>'+hwT(30,52,'GOOGLE: 10 CHOICES',11,'#6E7887',800)+[0,1,2,3,4,5,6,7,8,9].map(k=>'<rect x="30" y="'+(66+k*25)+'" width="'+(150-((k*37)%60))+'" height="13" rx="6.5" fill="'+(k?'#D9D3C4':'#B9B1A0')+'"/>').join('')+'</g>'+
+   '<path class="hwk hwk2 hwfl" d="M200 180 H 268" stroke="'+HWB+'" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>'+
+   hwStk(282,40,250,262,28,'#fff',hwK(2))+'<g'+hwK(2)+'>'+hwBubble(318,82,26)+hwT(352,88,'ONE AI ANSWER',11,HWB,800)+'</g>'+
+   hwStk(304,116,206,54,16,HWB,hwK(3))+'<g'+hwK(3)+'>'+hwT(322,140,'NAMED',11,'#B3C3F5',800)+hwT(322,160,'The one it picks',17,'#fff')+'</g>'+
+   '<g'+hwK(4)+'>'+[0,1,2].map(k=>'<rect x="304" y="'+(190+k*34)+'" width="206" height="24" rx="12" fill="#EEF0F4"/><path d="M318 '+(202+k*34)+'h'+(120-k*22)+'" stroke="#C4CAD4" stroke-width="5" stroke-linecap="round"/>').join('')+hwT(407,296,'never heard',12,'#6E7887',700,'middle')+'</g>'+hwSpark(536,34,HWC)+'<circle cx="256" cy="300" r="7" fill="'+HWC+'"/>'}
+ if(i===2){const P=[[92,74,HWG,'Reviews',HWSTAR],[80,214,HWC,'News','M-10 -9h20v18h-20zM-6 -4h12M-6 1h12M-6 6h8'],[466,70,HWE,'Maps','M0 12c-6-7-10-11-10-16a10 10 0 0 1 20 0c0 5-4 9-10 16zM0 -8a4 4 0 1 0 .01 0'],[478,214,HWB,'Videos','M-6 -9l15 9-15 9z'],[280,258,'#fff','Local lists','M-9 -8h18M-9 0h18M-9 8h12']];
+   g=P.map((p,k)=>'<path class="hwk hwk2 hwfl" d="M'+p[0]+' '+p[1]+' Q 280 '+(p[1]<150?120:220)+' 280 172" fill="none" stroke="'+(k%2?HWC:HWB)+'" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/>').join('')+
+   hwBubble(280,172,46)+P.map((p,k)=>'<g'+hwK(3+(k%3))+'>'+hwDot(p[0],p[1],28,p[2])+'<g transform="translate('+p[0]+' '+p[1]+')"><path d="'+p[4]+'" fill="'+(k===1||k===4?'none':p[2]===HWG?HWN:'#fff')+'" stroke="'+(k===1||k===4?HWN:'none')+'" stroke-width="2.6" stroke-linejoin="round"/></g>'+hwT(p[0],p[1]+50,p[3],13,HWN,700,'middle')+'</g>').join('')+
+   hwStk(216,22,128,32,16,HWN,hwK(1))+'<g'+hwK(1)+'>'+hwT(280,43,'Can I trust them?',12,'#fff',800,'middle')+'</g>'+hwSpark(180,160,HWC)+hwSpark(380,250)}
+ if(i===3){const C=[['Google',HWB],['Yelp',HWC],['Your site',HWE]];
+   g=C.map((c,k)=>{const x=24+k*178;return hwStk(x,56,160,170,18,'#fff',hwK(1+k))+'<g'+hwK(1+k)+'><rect x="'+x+'" y="56" width="160" height="34" rx="18" fill="'+c[1]+'"/><rect x="'+x+'" y="74" width="160" height="16" fill="'+c[1]+'"/>'+hwT(x+16,79,c[0],14,'#fff',800)+
+     [['Same name',0],['Same phone',1],['Same address',2]].map((r,j)=>'<path d="M'+(x+16)+' '+(118+j*36)+'l6 6 11-12" fill="none" stroke="'+HWE+'" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'+hwT(x+40,124+j*36,r[0],14,HWN,600)).join('')+'</g>'}).join('')+
+   '<g'+hwK(4)+'>'+hwStk(160,256,240,52,26,HWE)+hwT(280,288,'It all matches: trusted',16,'#fff',800,'middle')+'</g>'+hwSpark(24,36,HWC)+hwSpark(540,40)}
+ if(i===4){g=hwStk(28,34,250,272,18,'#fff',hwK(1))+'<g'+hwK(1)+'><rect x="28" y="34" width="250" height="30" rx="18" fill="#EEF0F4"/><rect x="28" y="50" width="250" height="14" fill="#EEF0F4"/>'+[0,1,2].map(k=>'<circle cx="'+(46+k*14)+'" cy="49" r="4" fill="'+[HWC,HWG,HWE][k]+'"/>').join('')+
+   hwT(46,96,'Written on the page',13,HWB,800)+[0,1,2].map(k=>'<rect x="46" y="'+(110+k*30)+'" width="'+(120+k*30)+'" height="20" rx="10" fill="#E7EDFC"/>').join('')+
+   '<rect x="46" y="210" width="214" height="80" rx="10" fill="#F4F1EA" stroke="#C9C0AC" stroke-width="2" stroke-dasharray="5 5"/><path d="M60 270l30-30 24 22 16-14 30 22" fill="none" stroke="#C9C0AC" stroke-width="3"/><circle cx="216" cy="236" r="9" fill="#E0D7C3"/>'+hwT(153,302,'Menu inside a picture',11,'#6E7887',700,'middle')+'</g>'+
+   hwBubble(420,110,52)+'<path class="hwk hwk2 hwfl" d="M270 130 H 370" stroke="'+HWB+'" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>'+'<path class="hwk hwk2 hwfl" d="M270 250 Q 330 250 380 190" fill="none" stroke="'+HWC+'" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>'+
+   '<g'+hwK(3)+'>'+hwDot(396,206,20,HWE)+'<path d="M386 206l7 7 12-13" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'+hwT(424,212,'Reads the words',14)+'</g>'+
+   '<g'+hwK(4)+'>'+hwDot(396,262,20,HWC)+'<path d="M388 254l16 16M404 254l-16 16" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>'+hwT(424,268,'Skips the picture',14)+'</g>'+hwSpark(520,46,HWC)+'<circle cx="530" cy="300" r="6" fill="'+HWG+'"/>'}
+ if(i===5){const cx=280,cy=170,R=104,N=[['AI names you',HWB,-90],['People come',HWG,30],['They leave reviews',HWE,150]];
+   g='<circle class="hwk hwk1" cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="'+HWN+'" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round"/>'+
+   [0,1,2].map(k=>{const a=(N[k][2]+60)*Math.PI/180,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),r=(N[k][2]+150);return '<g'+hwK(2)+' transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+r+')"><path d="M-9 -8l12 8-12 8" fill="none" stroke="'+HWC+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>'}).join('')+
+   N.map((n,k)=>{const a=n[2]*Math.PI/180,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),w=n[0].length*8.4+36;return '<g'+hwK(3+k)+'>'+hwStk(x-w/2,y-20,w,40,20,n[1])+hwT(x,y+6,n[0],15,n[1]===HWG?HWN:'#fff',800,'middle')+'</g>'}).join('')+
+   '<g'+hwK(5)+'>'+hwT(cx,cy-4,'Every lap,',15,HWN,800,'middle')+hwT(cx,cy+18,'harder to catch',20,HWC,800,'middle')+'</g>'+hwSpark(70,60,HWC)+hwSpark(500,280)+'<circle cx="500" cy="64" r="7" fill="'+HWC+'"/>'}
+ return '<svg class="hwart" viewBox="0 0 560 330" role="img" aria-label="'+X(HOWR[i][0])+'">'+g+'</svg>'}
+function hwIco(i,st){const f=st==='soon'?'#E9E5DA':[HWC,HWB,HWG,HWE,'#fff',HWC][i],ink=st==='soon'?'#B9B1A0':HWN,P=[
+  '<rect x="-10" y="-8" width="20" height="13" rx="4" fill="#fff" stroke="'+ink+'" stroke-width="2.4"/><path d="M-5 5l-2 5 6-5" fill="#fff" stroke="'+ink+'" stroke-width="2.4" stroke-linejoin="round"/>',
+  '<text x="0" y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" font-family="Hanken Grotesk,sans-serif">1</text>',
+  '<path d="'+HWSTAR+'" transform="scale(.85)" fill="'+ink+'"/>',
+  '<path d="M-8 -4h16M-8 4h16" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>',
+  '<path d="M-11 0c4-7 18-7 22 0-4 7-18 7-22 0z" fill="none" stroke="'+ink+'" stroke-width="2.4"/><circle r="3.4" fill="'+ink+'"/>',
+  '<path d="M-8 3a8 8 0 0 1 14-7M8 -3a8 8 0 0 1-14 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6 -10v5h-5M-6 10v-5h5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'][i];
+ return '<svg class="hwico" viewBox="-20 -20 43 43" aria-hidden="true"><circle cx="2.5" cy="2.5" r="17" fill="'+(st==='soon'?'#D9D3C4':HWN)+'"/><circle r="17" fill="'+f+'" stroke="'+(st==='soon'?'#C9C0AC':HWN)+'" stroke-width="2.6"/>'+P+'</svg>'}
 function vHow(){const r=HOWR[step],last=step===HOWR.length-1;
- STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div class="howh"><div class="kick">How AI picks who to recommend · rule '+(step+1)+' of '+HOWR.length+'</div><div class="ttl">'+r[1]+'</div></div>'+
-  '<div class="howg">'+HOWR.map((x,i)=>'<div class="card howc'+(i===step?' on':i<step?' done':' soon')+'"'+(i<=step?' data-go="how" data-gs="'+i+'"':'')+'><span class="hn">'+(i+1)+'</span><b>'+(i<=step?x[0]:'Rule '+(i+1))+'</b>'+(i===step?'<p>'+x[2]+'</p><p class="hm">'+x[3]+'</p>':'')+'</div>').join('')+'</div>'+
-  '<div class="howf">'+(last?'<span>Now let\'s see how AI sees <b>'+X(ME)+'</b>.</span><button type="button" class="btn" data-go="score">See your score →</button>':'<button type="button" class="lnk" data-go="score">Skip to the score</button>')+'</div></div></div>';
- if(MOB()&&step){const o=STAGE.querySelector('.howc.on');if(o)o.scrollIntoView({block:'center'})}}
+ STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div class="howh"><div class="kick">How AI picks who to recommend · rule '+(step+1)+' of '+HOWR.length+'</div><div class="ttl">'+r[1].replace(/\.(<\/em>)?$/,'<span class="hwstop">.</span>$1')+'</div></div>'+
+  '<div class="hwg"><div class="hwstage'+(RM?'':' hwgo')+'"><div class="hwpaper">'+hwArt(step)+'</div><div class="hwtxt"><p>'+r[2]+'</p><p class="hm">'+r[3]+'</p></div></div>'+
+  '<ol class="hwlist">'+HOWR.map((x,i)=>{const st=i===step?'on':i<step?'done':'soon';return '<li class="hwr '+st+'"'+(i<=step?' data-go="how" data-gs="'+i+'"':'')+'>'+hwIco(i,st)+'<span><i>Rule '+(i+1)+(st==='done'?' <u>✓</u>':'')+'</i><b>'+(i<=step?x[0]:'Coming up')+'</b></span></li>'}).join('')+'</ol></div>'+
+  '<div class="howf">'+(last?'<span>Now let\'s see how AI sees <b>'+X(ME)+'</b>.</span><button type="button" class="btn" data-go="score">See your score →</button>':'<button type="button" class="lnk" data-go="score">Skip to the score</button>')+'</div></div></div>'}
 function vScore(){const sc=D.score,ab=sc.you-sc.avg;const sv=S[0]&&S[0].v||[],last=sv[sv.length-1],first=sv[0],gr=first?Math.round((last/first-1)*100):null;
  const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
  const T=[sc.top==null||sc.avg==null?'Your AI score: <em style="white-space:nowrap">'+sc.you+' out of 100</em>':sc.you>sc.top?'Your AI score is '+sc.you+', <em>ahead of every rival nearby.</em>':sc.you===sc.top?'Your AI score is '+sc.you+', <em>level with the top rival nearby.</em>':'Your AI score is '+sc.you+'. <em>The top rival nearby is at '+sc.top+'.</em>',lead1(),'What it\'s worth: <em>what you could make, and where it goes now</em>'][step];

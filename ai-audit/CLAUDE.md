@@ -57,9 +57,14 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 
 ## Main page notes
 - How AI picks (`vHow()`, `HOWR`): the six rules, taught before the score so the owner knows what the numbers mean. One rule per
-  step: the rule's headline, a card per rule (past ones by name, the current one with its explanation, later ones dimmed), then
+  step: the rule's headline, then a big illustrated panel for the current rule (left) beside the six rules as a list (right: past ones
+  by name with a green tick, the current one raised, later ones dimmed "Coming up"), then
   "See your score". Scan's "See your results" and "Skip to results" land here; "Skip to the score" jumps past it. The words are the
   story page's (`RULEW`, `LRT`): change them in both templates. Numbered here (1 to 6) because the rep paces them one by one.
+- The pictures (`hwArt(i)`, one scene per rule; `hwIco(i)`, each rule's small sticker badge) follow the Lumis culture book
+  (lair-proposals `lumis/culture/`) and Lumis Wrapped (`lumis/wrapped/`): dot-grid paper, navy outlines with a hard offset shadow,
+  flat coral, blue, gold and green, dotted flow lines, a coral full stop on the headline. They pop in once (`.hwgo .hwk1`..`hwk5`),
+  never loop, and are still for reduced motion. Words stay industry-neutral; only the service name comes from the audit.
 - Rep training follows this page: `.github/workflows/audit-training.yml` re-shoots every step with the demo business on each change
   (`_build/training-shots.js` → `ai-audit/training/NN.jpg` + `steps.json`). Sales Ops reads steps.json for the "Running the AI audit"
   practice with Marcus and the rules course. When a step is added, renamed or removed, update the talking points in Sales Ops too.
