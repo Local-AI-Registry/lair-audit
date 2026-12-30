@@ -261,8 +261,10 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
 - `?audits=<id>,<id>,...&brand=<name>` (2 to 12 saved live audits, one per location; team key needed, else the first one's preview)
   opens them all as one brand (`BRAND`, `brandStats()`, `vBrand()`, `brandPost()` in `sales.tpl.html`). Each location is a normal
   live scan, run first (`?id=<place>&fresh=1`, or lair-api `/audit`). `brand` is optional: without it, the names' common start.
-- A location picker replaces the wordmark in the top bar (`brandPick()`); switching keeps the chapter and step, and each location
-  keeps its own answers. Every other chapter is that location's own audit, unchanged.
+- The top bar is personalised: the brand's name and a location picker in place of the wordmark (`brandPick()`); switching keeps the
+  chapter and step, and each location keeps its own answers. Chapters show as small numbered dots (done ones ticked), and only the
+  current one opens into a pill with its name and step ("How AI picks · 1 of 6"); hover a dot for its name. No separate step dots.
+  The step buttons never shrink (the chapter row gives way first); `tests/brand.js` checks it fits at 1280, 1767 and 1920 wide. Every other chapter is that location's own audit, unchanged.
 - A Locations chapter sits before Score (3 steps): the scoreboard (AI score vs area average, AI answers that name them, local searches
   and what they're worth, with an all-locations total), who AI names instead in each city (and the visits AI sends elsewhere), and
   one brand's Google profiles side by side (name, phone, website, reviews; a phone unlike the rest shows red). A row opens that
