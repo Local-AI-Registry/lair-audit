@@ -1591,7 +1591,27 @@ html,body,#stage{background:#fff}
 .howc.done{cursor:pointer}.howc.done .hn{background:var(--ok-t);color:var(--ok)}
 .howc.soon{opacity:.38}.howc.soon b{color:var(--muted)}
 /* multi-location brands */
-.lgb{gap:calc(.6*var(--u))}@media (max-width:1700px){.lgb b{display:none}}.lgb b{font-weight:800;white-space:nowrap}
+.lgb{gap:calc(.6*var(--u));flex:none}
+/* the step buttons never get pushed off screen: the chapter row gives way first */
+.top .stepper{flex:none}.top .chap{min-width:0;overflow-x:auto;scrollbar-width:none}.top .chap::-webkit-scrollbar{display:none}.top .chap button{flex:none}
+/* brand audits: brand name and a quiet location picker on the left; chapters as small numbered dots, only the current
+   one opens into a pill with its name and step; no separate step dots */
+.lgb b{font:800 calc(1.25*var(--u))/1 var(--fu);white-space:nowrap;letter-spacing:-.01em}
+.lgsep{width:1px;height:calc(1.6*var(--u));background:var(--rule);display:block}
+.lgb .locsel select{color:var(--blue);background-color:#F1F4FF;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%231F4FE0' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");font-weight:700}
+@media (min-width:761px) and (min-aspect-ratio:4/5) and (min-height:501px){
+ .top.tb{gap:calc(1.4*var(--u))}.top.tb .stepper .sd{display:none}
+ .top.tb .chap{gap:calc(.35*var(--u));background:none;box-shadow:none;padding:0}
+ .top.tb .chap button{padding:0;gap:0;background:none;border-radius:99px;transition:background .25s,padding .25s}
+ .top.tb .chap button i{width:calc(1.9*var(--u));height:calc(1.9*var(--u));display:grid;place-items:center;border-radius:50%;font:700 calc(.8*var(--u))/1 var(--fu);font-style:normal;background:#fff;color:#8C94A3;box-shadow:inset 0 0 0 1.5px #D9DDE5;flex:none}
+ .top.tb .chap button span,.top.tb .chap button em{display:none}
+ .top.tb .chap button.done i{background:#E8EEFF;color:var(--blue);box-shadow:none}
+ .top.tb .chap button:hover i{box-shadow:inset 0 0 0 1.5px var(--blue)}.top.tb .chap button.done:hover i{box-shadow:0 0 0 3px #DCE5FF}
+ .top.tb .chap button.on{background:var(--ink);padding:calc(.28*var(--u)) calc(1*var(--u)) calc(.28*var(--u)) calc(.28*var(--u));gap:calc(.6*var(--u))}
+ .top.tb .chap button.on i{background:#fff;color:var(--ink);box-shadow:none;width:calc(1.5*var(--u));height:calc(1.5*var(--u))}
+ .top.tb .chap button.on span{display:block;color:#fff;font:700 calc(.98*var(--u))/1 var(--fu);white-space:nowrap}
+ .top.tb .chap button.on em{display:block;font:500 calc(.88*var(--u))/1 var(--fu);font-style:normal;color:#AEB8CC;white-space:nowrap}
+ .top.tb .chap button.on em::before{content:"· ";color:#6B778E}}
 .locsel select{font:700 calc(1*var(--u))/1 var(--fu);color:#fff;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right .7em center;appearance:none;-webkit-appearance:none;border:0;border-radius:99px;padding:calc(.45*var(--u)) calc(1.6*var(--u)) calc(.45*var(--u)) calc(.8*var(--u));cursor:pointer;max-width:12em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .btw{flex:1;min-height:0;overflow:auto;margin-top:calc(1.2*var(--u))}
@@ -1758,11 +1778,11 @@ STAGE.addEventListener('click',e=>{const hm=e.target.closest('[data-home]');if(h
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==cur)hgo(h)});
 
 function top(){const i=CH.findIndex(c=>c[0]===cur),n=STEPS[cur]||1;
- const chap='<nav class="chap" aria-label="Chapters">'+CH.slice(1).map((c,k)=>{const j=k+1;return '<button type="button" data-go="'+c[0]+'" class="'+(j===i?'on':j<i?'done':'')+'"'+(j===i?' aria-current="step"':'')+'><i>'+(j<i?'✓':j)+'</i>'+c[1]+'</button>'}).join('')+'</nav>';
+ const chap='<nav class="chap" aria-label="Chapters">'+CH.slice(1).map((c,k)=>{const j=k+1;return '<button type="button" data-go="'+c[0]+'"'+(BRAND?' title="'+c[1]+'"':'')+' class="'+(j===i?'on':j<i?'done':'')+'"'+(j===i?' aria-current="step"':'')+'><i>'+(j<i?'✓':j)+'</i>'+(BRAND?'<span>'+c[1]+'</span>'+(j===i&&n>1?'<em>'+(step+1)+' of '+n+'</em>':''):c[1])+'</button>'}).join('')+'</nav>';
  const right=n>1?'<div class="stepper"><div class="sd">'+Array.from({length:n},(_,k)=>'<i class="'+(k===step?'on':'')+'"></i>').join('')+'</div><button type="button" class="bk" data-nav="prev" aria-label="Back">←</button><button type="button" data-nav="next">'+(step<n-1?'Next step →':'Next →')+'</button></div>'
   :'<div class="stepper"><button type="button" class="bk" data-nav="prev" aria-label="Back">←</button><button type="button" data-nav="next"'+(i===CH.length-1?' disabled':'')+'>'+(i===CH.length-1?'Last chapter':'Next →')+'</button></div>';
  const pct=((i-1)+(step+1)/n)/(CH.length-1)*100;
- return '<div class="top">'+(BRAND?'<span class="lg lgb">'+LOGO+'<b>'+X(BRAND.name)+'</b>'+brandPick()+'</span>':'<a class="lg" href="./" data-home title="Start a new search">'+LOGO+'Local AI Registry</a>')+chap+right+'</div><div class="prog"><i style="width:'+pct+'%"></i></div>'}
+ return '<div class="top'+(BRAND?' tb':'')+'">'+(BRAND?'<span class="lg lgb">'+LOGO+'<b>'+X(BRAND.name)+'</b><i class="lgsep"></i>'+brandPick()+'</span>':'<a class="lg" href="./" data-home title="Start a new search">'+LOGO+'Local AI Registry</a>')+chap+right+'</div><div class="prog"><i style="width:'+pct+'%"></i></div>'}
 
 /* ---------- business data helpers ---------- */
 let B,WHO,ME,AUD,CK,REV,RAT,AIM,AIN,NB,CRN,TOTAL,PRICE0,SHARE,AIT,S,MONTHS,price,RMIN,RMAX,NOTES=[];
