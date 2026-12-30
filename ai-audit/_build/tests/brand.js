@@ -38,6 +38,12 @@ if(errs.length)fail(w,'errors',errs);await p.close()}
  await p.goto(U);await p.evaluate(()=>localStorage.setItem('lair-team','k'));await p.goto(U+'?audits=AAAA1,CCCC3#brand');await p.waitForTimeout(1500);
  const f=await p.$eval('.bt tfoot',e=>e.innerText),r1=await p.$$eval('.bt tbody tr',r=>r[0].innerText);
  const tot=f.match(/([\d,]+)\s+\$/),one=r1.match(/([\d,]+)\s+\$/);if(!/counted once/.test(f)||!tot||!one||tot[1]!==one[1])fail('overlap not counted once:',JSON.stringify(f),JSON.stringify(r1));await p.close()}
+// wide screens: every chapter and the Next button fit in the top bar (a brand has one more chapter)
+for(const [w,h] of [[1280,720],[1767,1000],[1920,1080]]){const p=await b.newPage({viewport:{width:w,height:h}});await p.route('**/audits/**',r=>{const id=r.request().url().split('/audits/')[1].split(/[/?]/)[0];
+ r.fulfill({status:200,headers:CORS,contentType:'application/json',body:JSON.stringify({id,status:'done',d:JSON.parse(fs.readFileSync(__dirname+'/../../sets/'+SET[id]+'.json','utf8')),answers:{}})})});
+ await p.goto(U);await p.evaluate(()=>localStorage.setItem('lair-team','k'));await p.goto(U+'?audits=AAAA1,BBBB2#how');await p.waitForTimeout(1500);
+ const r=await p.evaluate(()=>{const c=document.querySelector('.top .chap'),n=document.querySelector('.top [data-nav="next"]');return {clip:c.scrollWidth>c.clientWidth+1,off:n.getBoundingClientRect().right>innerWidth}});
+ if(r.clip||r.off)fail(w,'top bar does not fit:',JSON.stringify(r));await p.close()}
 // one audit not found: says which
 const p=await b.newPage();await p.route('**/audits/**',r=>r.fulfill({status:404,headers:CORS,body:'{}'}));await p.goto(U);await p.evaluate(()=>localStorage.setItem('lair-team','k'));
 await p.goto(U+'?audits=AAAA1,ZZZZ9');await p.waitForTimeout(1200);if(!/ZZZZ9/.test(await p.$eval('#stage',e=>e.innerText)))fail('missing audit not named');

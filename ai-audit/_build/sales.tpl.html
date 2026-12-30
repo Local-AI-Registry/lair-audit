@@ -1591,7 +1591,11 @@ html,body,#stage{background:#fff}
 .howc.done{cursor:pointer}.howc.done .hn{background:var(--ok-t);color:var(--ok)}
 .howc.soon{opacity:.38}.howc.soon b{color:var(--muted)}
 /* multi-location brands */
-.lgb{gap:calc(.6*var(--u))}@media (max-width:1700px){.lgb b{display:none}}.lgb b{font-weight:800;white-space:nowrap}
+.lgb{gap:calc(.6*var(--u));flex:none}
+/* the step buttons never get pushed off screen: the chapter row gives way first */
+.top .stepper{flex:none}.top .chap{min-width:0;overflow-x:auto;scrollbar-width:none}.top .chap::-webkit-scrollbar{display:none}.top .chap button{flex:none}
+/* a brand has one more chapter (Locations): a tighter bar */
+@media (min-width:761px) and (min-aspect-ratio:4/5) and (min-height:501px){.top.tb{gap:calc(1.1*var(--u))}.top.tb .chap{gap:0}.top.tb .chap button{padding:calc(.38*var(--u)) calc(.5*var(--u)) calc(.38*var(--u)) calc(.3*var(--u));gap:calc(.35*var(--u))}.top.tb .stepper .sd{display:none}}
 .locsel select{font:700 calc(1*var(--u))/1 var(--fu);color:#fff;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right .7em center;appearance:none;-webkit-appearance:none;border:0;border-radius:99px;padding:calc(.45*var(--u)) calc(1.6*var(--u)) calc(.45*var(--u)) calc(.8*var(--u));cursor:pointer;max-width:12em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .btw{flex:1;min-height:0;overflow:auto;margin-top:calc(1.2*var(--u))}
@@ -1762,7 +1766,7 @@ function top(){const i=CH.findIndex(c=>c[0]===cur),n=STEPS[cur]||1;
  const right=n>1?'<div class="stepper"><div class="sd">'+Array.from({length:n},(_,k)=>'<i class="'+(k===step?'on':'')+'"></i>').join('')+'</div><button type="button" class="bk" data-nav="prev" aria-label="Back">←</button><button type="button" data-nav="next">'+(step<n-1?'Next step →':'Next →')+'</button></div>'
   :'<div class="stepper"><button type="button" class="bk" data-nav="prev" aria-label="Back">←</button><button type="button" data-nav="next"'+(i===CH.length-1?' disabled':'')+'>'+(i===CH.length-1?'Last chapter':'Next →')+'</button></div>';
  const pct=((i-1)+(step+1)/n)/(CH.length-1)*100;
- return '<div class="top">'+(BRAND?'<span class="lg lgb">'+LOGO+'<b>'+X(BRAND.name)+'</b>'+brandPick()+'</span>':'<a class="lg" href="./" data-home title="Start a new search">'+LOGO+'Local AI Registry</a>')+chap+right+'</div><div class="prog"><i style="width:'+pct+'%"></i></div>'}
+ return '<div class="top'+(BRAND?' tb':'')+'">'+(BRAND?'<span class="lg lgb" title="'+X(BRAND.name)+'">'+LOGO+brandPick()+'</span>':'<a class="lg" href="./" data-home title="Start a new search">'+LOGO+'Local AI Registry</a>')+chap+right+'</div><div class="prog"><i style="width:'+pct+'%"></i></div>'}
 
 /* ---------- business data helpers ---------- */
 let B,WHO,ME,AUD,CK,REV,RAT,AIM,AIN,NB,CRN,TOTAL,PRICE0,SHARE,AIT,S,MONTHS,price,RMIN,RMAX,NOTES=[];
