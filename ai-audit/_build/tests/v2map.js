@@ -12,7 +12,12 @@ for(const [name,opt] of [['desk',{viewport:{width:1440,height:900}}],['mob',devi
  if(ML){ok(live,name+' map loads behind the home screen');
   ok(await p.evaluate(()=>{const d=document.querySelector('#mapbg iframe').contentDocument;return ['#ldr','#fx','#fxtop'].every(s=>{const e=d.querySelector(s);return !e||getComputedStyle(e).display==='none'})}),name+' map\'s own panels are hidden')}
  await p.screenshot({path:D+'map-'+name+'-home.png'});
- await p.goto(U+'?b=spiritleaf-sherwood-park#scan');await p.waitForTimeout(ML?9000:4000);await p.screenshot({path:D+'map-'+name+'-scan.png'});
+ await p.goto(U+'?b=spiritleaf-sherwood-park#scan');
+ if(ML){// the map shows flat over the business first, then tilts into 3D as it zooms in (it used to show its 3D default, then snap flat)
+  let p0=null;for(let k=0;k<60&&p0==null;k++){p0=await p.evaluate(()=>{const m=document.getElementById('mapbg'),L=m.querySelector('iframe').contentWindow.LAIR;return +getComputedStyle(m).opacity>0&&L&&L.map?L.map.getPitch():null}).catch(()=>null);if(p0==null)await p.waitForTimeout(100)}
+  ok(p0!=null&&p0<8,name+' scan map first shows flat (pitch '+(p0==null?'?':p0.toFixed(0))+')');await p.waitForTimeout(4000);
+  const p1=await p.evaluate(()=>document.querySelector('#mapbg iframe').contentWindow.LAIR.map.getPitch());ok(p1>=25,name+' then tilts into 3D (pitch '+p1.toFixed(0)+')')}
+ await p.waitForTimeout(ML?5000:4000);await p.screenshot({path:D+'map-'+name+'-scan.png'});
  if(ML){ok(await p.evaluate(()=>document.body.classList.contains('maptracked')),name+' radar follows the business marker');
   ok(await p.evaluate(()=>{const s=document.querySelector('.scan4 .sweep').getBoundingClientRect(),w=document.querySelector('#mapbg iframe').contentWindow,L=w.LAIR,q=L.map.project(L.mk.getLngLat());return Math.abs(s.left+s.width/2-q.x)<3&&Math.abs(s.top+s.height/2-q.y)<3}),name+' radar is centered on the marker')}
  ok(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,name+' no sideways scroll');

@@ -29,6 +29,8 @@ R('#pinrt{font:700 10.5px var(--f-ui)!important;color:#4A2F1B!important', '#pinr
 R('<img id="poster" src="map-poster.jpg"', '<img id="poster" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"')
 # let the page say how much room its own panels take, so the business lands in the open part of the screen
 R("map.setPadding({top:TOPP,bottom:BOT,left:0,right:0});", "map.setPadding(LAIR.pad||{top:TOPP,bottom:BOT,left:0,right:0});")
+# the map's own leaderboard panel is hidden here, so keep the page's padding instead of making room for it
+R("try{if(innerWidth>=900)map.setPadding({left:320,", "try{if(LAIR.pad){}else if(innerWidth>=900)map.setPadding({left:320,")
 # fonts: the same self-hosted files the audit page already loaded (cached), instead of Google Fonts and the unused serif
 import re
 s, n = re.subn(r'<link rel="preconnect" href="https://fonts\.(googleapis|gstatic)\.com"[^>]*>\n?', '', s)

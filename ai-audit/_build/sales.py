@@ -41,11 +41,13 @@ for s in SRCS:
 VO = {v['n']: v for v in json.load(open(D + 'vouch.json'))}
 # the same 12, in the same order and with the same short captions, as the AMP proposal's "Trusted by" grid
 PICK = ['Dr. Sachin Shridharani', 'Dr. Deepak Dugar', 'Dr. Doris Day', 'Dr. Jeff Lisiecki', 'Dr. Walter Joseph', 'Dr. Benji Dhillon',
-        'Dr. Marie Hayag', 'Dr. Mariano Busso', 'Dr. Roberta Del Campo', 'Dr. Tess Mauricio', 'Dr. Ashish Bhatia', 'Dr. Anton Georgiev, DO']
+        'Dr. Marie Hayag', 'Dr. Mariano Busso', 'Dr. Roberta Del Campo', 'Dr. Tess Mauricio', 'Dr. Ashish Bhatia', 'Dr. Anton Georgiev, DO',
+        'Linda Rank, PA-C']  # Linda Rank: added for the main page's Why us list (the story's grid keeps the first 12)
 SHORTR = {'Dr. Deepak Dugar': 'Beverly Hills Rhinoplasty Center', 'Dr. Jeff Lisiecki': 'Plastic surgeon, New York',
           'Dr. Walter Joseph': 'Plastic surgeon, Beverly Hills', 'Dr. Marie Hayag': 'Fifth Avenue Aesthetics, New York',
           'Dr. Roberta Del Campo': 'Del Campo Dermatology, Miami', 'Dr. Tess Mauricio': 'M Beauty Clinic, Beverly Hills',
-          'Dr. Anton Georgiev, DO': 'Zoyya Aesthetics, Garden City, NY'}
+          'Dr. Anton Georgiev, DO': 'Zoyya Aesthetics, Garden City, NY',
+          'Linda Rank, PA-C': 'soul&beautyMEDx, Mission Viejo'}
 FACES = []
 import base64, os
 os.makedirs(os.path.join(os.path.dirname(os.path.abspath(out)), 'faces'), exist_ok=True)
