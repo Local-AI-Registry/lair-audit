@@ -97,8 +97,8 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   A check lair-api couldn't score has no status (`st` null or empty, e.g. Web management when the speed test times out twice): it reads
   "Not scored" (grey, `stName()` returns 'u'), is counted on its own ("N not scored" beside the totals, only when N > 0), and is never
   listed as something to fix. Test: `tests/serve.sh node tests/notscored.js` (lair-api mocked).
-- Why us (`vWhy()`, three columns): one real result (`CARDS`: only LUXURGERY's monthly Google visits from Semrush, `LX`; source named
-  on the card), "Who vouches for us" (`WHYV`, picked by name from `FACES`: Dugar, Mauricio, Lisiecki, Bhatia, Dhillon, Linda Rank), and
+- Why us (`vWhy()`, three columns): one real result (`CARDS`: a New York plastic surgery practice's monthly Google visits from Semrush, `LX`;
+  never named, only its type and city, with the source on the card), "Who vouches for us" (`WHYV`, picked by name from `FACES`: Dugar, Mauricio, Lisiecki, Bhatia, Dhillon, Linda Rank), and
   the safe panel with the same faces. Never add a result without real monthly numbers: the old cards with made-up paths are gone.
 - 11 checks: the flywheel in blue first (What we do: the Blueprint slide), then Your results, where each check turns red, amber or
   green (status, finding, one "you vs. competitors" measure). Switching tabs animates each node from one color to the other (`WMODE`, `.fw.flip`).
@@ -230,7 +230,7 @@ element's own `transform=` position and stacks every icon at 0,0. All of it is o
   button, `.stx` is the chart hover overlay (absolute, inset 0), and `.pin`, `.new`, `.rc` are taken. Prefix new classes (`st…`, `cs…`) and grep the template before using one.
 - Status names and colors are the same everywhere: Passed (green), Needs work (amber), Failed (red), Not scored (grey, `stName()` 'u',
   never listed as a gap). Test: `tests/notscored.js`.
-- Case study: only real data (`CARDS`, LUXURGERY's monthly Google visits, Semrush). No illustrative paths.
+- Case study: only real data (`CARDS`, monthly Google visits, Semrush; the practice stays anonymous). No illustrative paths.
 - Assurances follow the business type (`trustMed()`). Never promise one business per area or an open spot: the wording is soft
   ("Limited spots": "We take on a small number of businesses like yours in each area") so more than one practice in a town can be
   taken on later. The root `index.html` still mentions area exclusivity; it is off-limits for edits, so change it only on request.
