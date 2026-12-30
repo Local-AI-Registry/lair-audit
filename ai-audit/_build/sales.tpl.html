@@ -1590,6 +1590,23 @@ html,body,#stage{background:#fff}
 .howc.on{box-shadow:0 0 0 2px var(--blue),0 14px 40px rgba(31,79,224,.14);transform:translateY(-2px)}.howc.on .hn{background:var(--blue);color:#fff}
 .howc.done{cursor:pointer}.howc.done .hn{background:var(--ok-t);color:var(--ok)}
 .howc.soon{opacity:.38}.howc.soon b{color:var(--muted)}
+/* multi-location brands */
+.lgb{gap:calc(.6*var(--u))}@media (max-width:1700px){.lgb b{display:none}}.lgb b{font-weight:800;white-space:nowrap}
+.locsel select{font:700 calc(1*var(--u))/1 var(--fu);color:#fff;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right .7em center;appearance:none;-webkit-appearance:none;border:0;border-radius:99px;padding:calc(.45*var(--u)) calc(1.6*var(--u)) calc(.45*var(--u)) calc(.8*var(--u));cursor:pointer;max-width:12em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.btw{flex:1;min-height:0;overflow:auto;margin-top:calc(1.2*var(--u))}
+.bt{width:100%;border-collapse:separate;border-spacing:0 calc(.5*var(--u));font-size:calc(1.15*var(--u))}
+.bt thead th{font:800 calc(.78*var(--u))/1.2 var(--fu);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 calc(1*var(--u))}
+.bt tbody tr{background:var(--card);box-shadow:0 0 0 1px var(--rule);cursor:pointer;transition:box-shadow .2s}.bt tbody tr:hover,.bt tbody tr:focus{box-shadow:0 0 0 2px var(--blue);outline:0}
+.bt td,.bt tbody th,.bt tfoot th{padding:calc(1*var(--u));text-align:left;font-weight:600}.bt tbody th{font:800 calc(1.2*var(--u)) var(--fu)}
+.bt tbody tr>:first-child{border-radius:12px 0 0 12px}.bt tbody tr>:last-child{border-radius:0 12px 12px 0}
+.bt small{color:var(--muted);font-weight:500;margin-left:.3em}.bt b.up{color:var(--ok)}.bt b.dn{color:#D7261B}.bt td.odd{color:#D7261B;font-weight:800}.bt td.url{word-break:break-all;font-size:.9em}
+.bt tfoot th,.bt tfoot td{padding:calc(.8*var(--u)) calc(1*var(--u));font-weight:800;border-top:2px solid var(--ink)}
+.bbar{display:inline-block;vertical-align:middle;width:5em;height:8px;border-radius:9px;background:#E7EAF0;margin-right:.6em;overflow:hidden}.bbar i{display:block;height:100%;background:var(--blue)}
+.bfoot{margin-top:calc(.8*var(--u));color:var(--muted);font-size:calc(1*var(--u))}.bfoot b{color:var(--ink)}
+.bwline{margin-top:calc(.3*var(--u));font-size:calc(1.05*var(--u));color:var(--muted)}.bwline b{color:var(--ink)}
+.perloc{font-size:.45em;color:inherit;opacity:.8;margin-left:.3em}
+@media (max-width:760px),(max-aspect-ratio:4/5){.lgb b{display:none}.bt thead{display:none}.bt,.bt tbody,.bt tr,.bt td,.bt th{display:block}.bt tbody tr{border-radius:14px;padding:6px 0;margin-bottom:8px}.bt td,.bt tbody th{padding:4px 14px}.bt tbody tr>:first-child,.bt tbody tr>:last-child{border-radius:0}.bt tfoot tr{display:flex;flex-wrap:wrap}.bt td[data-l]{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.bt td[data-l]::before{content:attr(data-l);color:var(--muted);font:600 12px/1.3 var(--fu);text-align:left;flex:0 0 45%}}
 .howf{display:flex;align-items:center;justify-content:flex-end;gap:calc(1.4*var(--u));margin-top:calc(1.4*var(--u));font-size:calc(1.2*var(--u))}
 @media (max-width:760px),(max-aspect-ratio:4/5),(max-height:500px){.howg{grid-template-columns:1fr;gap:10px}.howc{padding:14px 16px;gap:6px}.howc b{font-size:17px}.howc p{font-size:15px}.howc p.hm{font-size:14px}.howc .hn{width:28px;height:28px;font-size:14px}.howc.soon{display:none}.howf{justify-content:flex-start;flex-wrap:wrap;font-size:15px;margin-top:14px}}
 </style>
@@ -1723,7 +1740,7 @@ function top(){const i=CH.findIndex(c=>c[0]===cur),n=STEPS[cur]||1;
  const right=n>1?'<div class="stepper"><div class="sd">'+Array.from({length:n},(_,k)=>'<i class="'+(k===step?'on':'')+'"></i>').join('')+'</div><button type="button" class="bk" data-nav="prev" aria-label="Back">←</button><button type="button" data-nav="next">'+(step<n-1?'Next step →':'Next →')+'</button></div>'
   :'<div class="stepper"><button type="button" class="bk" data-nav="prev" aria-label="Back">←</button><button type="button" data-nav="next"'+(i===CH.length-1?' disabled':'')+'>'+(i===CH.length-1?'Last chapter':'Next →')+'</button></div>';
  const pct=((i-1)+(step+1)/n)/(CH.length-1)*100;
- return '<div class="top"><a class="lg" href="./" data-home title="Start a new search">'+LOGO+'Local AI Registry</a>'+chap+right+'</div><div class="prog"><i style="width:'+pct+'%"></i></div>'}
+ return '<div class="top">'+(BRAND?'<span class="lg lgb">'+LOGO+'<b>'+X(BRAND.name)+'</b>'+brandPick()+'</span>':'<a class="lg" href="./" data-home title="Start a new search">'+LOGO+'Local AI Registry</a>')+chap+right+'</div><div class="prog"><i style="width:'+pct+'%"></i></div>'}
 
 /* ---------- business data helpers ---------- */
 let B,WHO,ME,AUD,CK,REV,RAT,AIM,AIN,NB,CRN,TOTAL,PRICE0,SHARE,AIT,S,MONTHS,price,RMIN,RMAX,NOTES=[];
@@ -2373,19 +2390,21 @@ function planAnchor(){if(ANS.mspend>0)return {k:'spend'};if(ANS.role==='Marketin
  const top=R.slice().sort((a,b)=>b.ad_value-a.ad_value)[0],me=R.find(r=>r.me);return {k:'ads',top,me}}
 const COVERS=['Local SEO and listings','Google profile and reviews','Website care','PR and news articles','Videos','Weekly AI tracking'];
 function vPlan(){if(step===1)return vWorth();if(step===2)return vPlanCompare();if(step===3)return vPlan12();const V=[['AEO agency',5000],['PR firm',3000],['Video agency',2500],['Local SEO agency',1500],['Web management',1000],['Review and profile tool',400],['Listings service',300],['Search and AI data',300],['Content writer',250]];
- const A=planAnchor();let T,L;
+ const A=BRAND?null:planAnchor(),NL=BRAND?BRAND.list.length:1;let T,L;
  if(A&&A.k==='spend'){T='What you spend now, <em>vs. one team for all of it.</em>';
   L='<div class="card pad col old"><span class="lbl">What you spend now <span class="fromu">From you</span></span><div class="oldp sm">'+X(ansLabel('mspend'))+'<small> /mo</small></div><div class="hint">Ads, agencies and tools together. Most of it stops working the day you stop paying.</div><div class="vl cov2">'+COVERS.map(c=>'<div><span>'+c+'</span><b>✓</b></div>').join('')+'</div></div>'}
  else if(A){const mine=A.top.me;T=(mine?'Your Google traffic is worth':'A top spot near you is worth')+' $'+fmt(A.top.ad_value)+' a month in ads. <em>One team, <span data-price>$5,000</span>.</em>';
   L='<div class="card pad col old"><span class="lbl">What a top spot is worth</span><div class="oldp">$'+fmt(A.top.ad_value)+'<small> /mo</small></div><div class="sub">'+(mine?'Your':X(A.top.n)+'\'s')+' Google traffic would cost this much a month to buy as ads'+(!mine&&A.me&&A.me.ad_value?'. Yours: $'+fmt(A.me.ad_value)+'.':'.')+'</div>'+
    '<div class="vl cov"><div><span>You\'re buying a position, not clicks: it keeps working when you stop paying</span><b>✓</b></div><div><span>You can\'t buy a spot in ChatGPT\'s answer</span><b>✓</b></div><div><span>One business like yours per area</span><b>✓</b></div></div>'+
    '<div class="hint" style="margin-top:auto">DataForSEO estimate'+(D.mom.pulled?', '+fmtDay(D.mom.pulled):'')+'.</div></div>'}
+ else if(BRAND){T='Nine agencies\' work at each location. <em>One team, $5,000 each.</em>';
+  L='<div class="card pad col old"><span class="lbl">The old way: 9 vendors at every location</span><div class="oldp"><s>$14,250</s><small> /mo per location</small></div><div class="hint">× '+NL+' locations = <b>$'+fmt(14250*NL)+' a month</b></div><div class="vl">'+V.map(r=>'<div><span>'+r[0]+'</span><b>$'+fmt(r[1])+'</b></div>').join('')+'</div></div>'}
  else{T='Nine agencies\' work. <em>One team, for <span data-save>$9,250</span> less a&nbsp;month.</em>';
   L='<div class="card pad col old"><span class="lbl">The old way: 9 vendors to hire and manage</span><div class="oldp"><s>$14,250</s><small> /mo</small></div><div class="vl">'+V.map(r=>'<div><span>'+r[0]+'</span><b>$'+fmt(r[1])+'</b></div>').join('')+'</div><div style="margin-top:auto;font:600 calc(1.15*var(--u))/1.4 var(--fb);color:var(--muted)">9 contracts, 9 teams, each working on its own piece of your business.</div></div>'}
  STAGE.innerHTML='<div class="scr">'+top()+'<div class="body" style="gap:calc(1.1*var(--u))"><div class="ttlrow"><div class="ttl">'+T+'</div>'+PTABS()+'</div><div class="vs">'+L+
  '<div class="vsx">vs</div><div class="card col new"><div class="nhead"><div><div class="newp"><s data-was hidden>$5,000</s><span data-price>$5,000</span><small> /mo</small></div><div class="aft" data-after hidden></div><div class="lbl">One team. One Blueprint. All 11 checks.</div><div class="cdn" hidden></div></div><div class="rec">'+LOGO+'</div></div>'+
  '<ul class="t4"><li><b>Guaranteed.</b> In AI answers by day 90, or we stop billing and keep working.</li><li><b>Area exclusivity.</b> We take on only one business like yours per area.</li>'+(promo&&promo.program==='ff'?'':'<li><b>Grandfathered.</b> Keep this price as long as you stay.</li>')+'<li><b>Month to month.</b> Cancel anytime.</li></ul>'+beLine()+
- '<div class="ffb" data-ff hidden>'+FFTERMS+'</div><div class="rowx" style="margin-top:auto;justify-content:space-between;align-items:center"><button type="button" class="btn2" data-ckx="open">Get started →</button>'+promoBox()+'<span style="font-size:calc(1*var(--u));color:var(--blue3)">Multiple locations? Ask about pricing.</span></div></div></div>'+
+ '<div class="ffb" data-ff hidden>'+FFTERMS+'</div><div class="rowx" style="margin-top:auto;justify-content:space-between;align-items:center"><button type="button" class="btn2" data-ckx="open">Get started →</button>'+promoBox()+'<span style="font-size:calc(1*var(--u));color:var(--blue3)">'+(BRAND?'× '+BRAND.list.length+' = $'+fmt(5000*BRAND.list.length)+'/mo. Combined rate: on our call.':'Multiple locations? Ask about pricing.')+'</span></div></div></div>'+
  '<div class="pnext">'+pnextCards()+'</div></div></div>'+ckHTML()}
 /* the proposal: one page to decide on, or to talk over first; payment only when they choose it */
 /* Share links: /a/<id>/ previews with the practice's name (made by _build/share.py, automatically for new audits).
@@ -2578,7 +2597,62 @@ function priceUI(){const g=id=>document.getElementById(id),pr=planPrice();
 
 /* ---------- render ---------- */
 function chipify(root){root.querySelectorAll('.btn,.btn2,.stepper button,.ckgo,.prbook,.qgo').forEach(b=>{if(b.querySelector('.chv'))return;const t=b.lastChild;if(t&&t.nodeType===3&&/\s?→\s*$/.test(t.nodeValue)){t.nodeValue=t.nodeValue.replace(/\s?→\s*$/,'');const i=document.createElement('i');i.className='chv';i.setAttribute('aria-hidden','true');i.textContent='›';b.appendChild(i)}})}
-function render(){STAGE.onclick=null;if(cur!=='scan')clearInterval(scanTimer);const mo=cur==='find'||cur==='scan';document.body.classList.toggle('mapon',mo);mapPause(!mo);if(mo)mapEnsure();({find:vFind,scan:vScan,how:vHow,score:vScore,ask:vAsk,checks:vChecks,why:vWhy,plan:vPlan,prop:vProp})[cur]();if(cur==='scan')mapFocus();if(cur==='plan'||cur==='prop')ckWire();else if(cur==='worth')priceUI();if(cur==='plan'||cur==='prop'||cur==='worth')promoWire();
+/* ---------- multi-location brands: ?audits=<id>,<id>,...&brand=<name> (team only) ----------
+   One saved audit per location. A picker in the top bar switches location (same chapter and step); the Locations chapter
+   compares them; Worth adds up all locations; the plan shows the standard price per location against the 9-vendor way,
+   and the combined rate is set on a call (no brand price on the page, no checkout). */
+let BRAND=null;
+/* a location's label: what follows the brand in its Google name ("Skin by Lovely Camas" → Camas, though Google's address says Vancouver), else its city */
+const locName=x=>{const n=String(x&&x.full||''),bn=BRAND&&BRAND.name||'';if(bn&&n.toLowerCase().startsWith(bn.toLowerCase())){const r=n.slice(bn.length).replace(/^[\s\-–|,:]+/,'').trim();if(r)return r}return String((x&&x.city)||'').replace(/,\s*[A-Z]{2}$/,'')||n};
+function brandStats(){if(!BRAND)return;const keep=BRAND.i;BRAND.st=BRAND.list.map((L,i)=>{setBiz(L.k);
+  const VL=D.vol_loc&&D.vol_loc.level,local=TOTAL&&VL!=='country',worth=local&&PRICE0?TOTAL*0.023*PRICE0:null;
+  const tally={};CRN.concat(NB).filter(r=>!r.svc).forEach(r=>(r.ai||r.c||[]).forEach(n=>{if(!nameIsMe(n))tally[n]=(tally[n]||0)+1})); /* live scans keep AI's own names in .ai */
+  const tp=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0];const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
+  return {i,loc:locName(B),name:B.full||ME,phone:B.phone||'',site:String(B.site||'').replace(/^https?:\/\//,'').replace(/\/$/,''),rev:B.reviews,rat:B.rating,
+   metro:(D.vol_loc&&(D.vol_loc.metro||D.vol_loc.name))||locName(B),vp:local?(D.vp||[]):[],pr:PRICE0,
+   sc:D.score&&D.score.you,avg:D.score&&D.score.avg,top:D.score&&D.score.top,ait:AIT,share:SHARE,total:local?TOTAL:null,worth,lost:worth!=null&&SHARE!=null?worth*(1-SHARE):null,rival:tp?tp[0]:null,rivalN:tp?tp[1]:0,cnt}});
+ /* the brand total counts a search once per metro: nearby locations' trade areas overlap (the same county's "near me"
+    searches show up in each), so each search takes the largest count any location in that metro has for it */
+ const M={};BRAND.st.forEach(x=>{const g=M[x.metro]=M[x.metro]||{};x.vp.forEach(r=>{const v=r[1]||0,o=g[r[0]];if(!o||v>o.v)g[r[0]]={v,p:r[3]||x.pr}})});
+ let n=0,w=0,np=0;Object.values(M).forEach(g=>Object.values(g).forEach(o=>{n+=o.v;if(o.p){w+=o.v*0.023*o.p;np++}}));
+ BRAND.tot={n,w:np?w:null,shared:BRAND.st.length>Object.keys(M).length};
+ brandSwitch(keep,1)}
+function brandSwitch(i,quiet){if(!BRAND||!BRAND.list[i])return;const was=BRAND.list[BRAND.i];if(was&&ANSK)was.answers=ANS;BRAND.i=i;const L=BRAND.list[i];
+ setBiz(L.k);ANS_AID=L.aid;ansLoad('a:'+L.aid,L.answers);if(!quiet)render()}
+function brandPick(){if(!BRAND)return '';return '<label class="locsel"><span class="sr">Location</span><select data-locsel aria-label="Location">'+BRAND.list.map((L,i)=>'<option value="'+i+'"'+(i===BRAND.i?' selected':'')+'>'+X(BRAND.st?BRAND.st[i].loc:L.k)+'</option>').join('')+'</select></label>'}
+document.addEventListener('change',e=>{const s=e.target.closest('[data-locsel]');if(s)brandSwitch(+s.value)});
+/* a row in the Locations chapter opens that location (the click's data-go then moves to its chapter) */
+STAGE.addEventListener('click',e=>{const r=e.target.closest('[data-loc]');if(r&&BRAND)brandSwitch(+r.dataset.loc,1)},true);
+const usd=v=>v==null?'–':'$'+fmt(Math.round(v));
+function vBrand(){const T=BRAND.st,N=T.length,nm=X(BRAND.name),pct=x=>x.ait?Math.round(100*x.share)+'%':'–';
+ const sum=k=>T.reduce((a,x)=>a+(x[k]||0),0),open=(x,go)=>' data-loc="'+x.i+'" data-go="'+go+'" tabindex="0" role="button" title="Open '+X(x.loc)+'"';
+ let ttl,body,foot='';
+ if(step===0){const lead=T.slice().sort((a,b)=>(b.worth||0)-(a.worth||0))[0],W=BRAND.tot.w,sh=BRAND.tot.shared;
+  ttl=N+' locations. <em>'+N+' local races.</em>';
+  body='<table class="bt"><thead><tr><th>Location</th><th>AI score</th><th>Area average</th><th>AI answers that name you</th><th>Local searches a month</th><th>What they\'re worth</th></tr></thead><tbody>'+
+   T.map(x=>'<tr'+open(x,'score')+'><th>'+X(x.loc)+'</th><td><b class="'+(x.sc>=x.avg?'up':'dn')+'">'+(x.sc??'–')+'</b></td><td>'+(x.avg??'–')+'</td><td>'+pct(x)+(x.ait?' <small>'+x.ait.n+' of '+x.ait.m+'</small>':'')+'</td><td>'+(x.total!=null?fmt(x.total):'–')+'</td><td>'+usd(x.worth)+'<small>/mo</small></td></tr>').join('')+
+   '</tbody><tfoot><tr><th>All '+N+(sh?'<small>each search counted once</small>':'')+'</th><td></td><td></td><td></td><td>'+fmt(BRAND.tot.n)+'</td><td><b>'+usd(W)+'</b><small>/mo</small></td></tr></tfoot></table>';
+  foot=(lead&&lead.worth?'<b>'+X(lead.loc)+'</b> has the most at stake. ':'')+(sh?'Nearby locations share searches, so the total counts each one once. ':'')+'Tap a location to open its full audit. Worth: local searches × 2.3% (Ruler Analytics) × average spend per visit.'}
+ else if(step===1){const miss=T.filter(x=>x.ait&&x.share<.5);
+  ttl=miss.length?'AI names '+nm+' in some cities. <em>In '+miss.length+', it mostly names someone else.</em>':'AI names '+nm+' everywhere. <em>Here\'s who\'s closest behind.</em>';
+  body='<table class="bt"><thead><tr><th>Location</th><th>AI answers that name you</th><th>The name AI gives most instead</th><th>Visits AI sends elsewhere</th></tr></thead><tbody>'+
+   T.map(x=>'<tr'+open(x,'ask')+'><th>'+X(x.loc)+'</th><td><span class="bbar"><i style="width:'+(x.ait?Math.round(100*x.share):0)+'%"></i></span>'+pct(x)+'</td><td>'+(x.rival?X(x.rival)+' <small>named '+x.rivalN+' times</small>':'–')+'</td><td>'+usd(x.lost)+'<small>/mo</small></td></tr>').join('')+'</tbody></table>';
+  foot='ChatGPT, Gemini and Perplexity, asked the everyday searches for each location. Tap a location to see the answers.'}
+ else{const cnt={};T.forEach(x=>{if(x.phone)cnt[x.phone]=(cnt[x.phone]||0)+1});const main=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0],odd=T.filter(x=>main&&x.phone&&x.phone!==main[0]).length;
+  const nset=new Set(T.map(x=>x.name.toLowerCase().replace(/[^a-z0-9]/g,''))).size;
+  ttl='One brand, '+N+' Google profiles. <em>'+(odd||nset>1||T.some(x=>x.name.toLowerCase().indexOf(x.loc.toLowerCase())<0)?'They don\'t all match.':'They match.')+'</em>';
+  body='<table class="bt"><thead><tr><th>Location</th><th>Name on Google</th><th>Phone on Google</th><th>Website</th><th>Reviews</th></tr></thead><tbody>'+
+   T.map(x=>'<tr'+open(x,'checks')+'><th>'+X(x.loc)+'</th><td'+(N>1&&x.name.toLowerCase().indexOf(x.loc.toLowerCase())<0?' class="odd"':'')+'>'+X(x.name)+'</td><td'+(main&&x.phone&&x.phone!==main[0]?' class="odd"':'')+'>'+X(x.phone||'none')+'</td><td class="url">'+X(x.site||'none')+'</td><td>'+(x.rat!=null?x.rat+'★ ':'')+'<small>'+(x.rev!=null?fmt(x.rev):'–')+'</small></td></tr>').join('')+'</tbody></table>';
+  const bare=T.filter(x=>x.name.toLowerCase().indexOf(x.loc.toLowerCase())<0).length;
+  foot=(bare?bare+' of '+N+' names don\'t say which location. ':'')+(odd?odd+' of '+N+' profiles show a different phone from the rest. ':'')+'AI checks that a brand\'s name, phone and site agree everywhere before it trusts any one location. Tap a location for its 11 checks.'}
+ STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div class="kick">'+nm+' · all locations</div><div class="ttl">'+ttl+'</div><div class="btw">'+body+'</div><div class="bfoot">'+foot+'</div></div></div>'
+ STAGE.querySelectorAll('.bt').forEach(t=>{const H=[...t.querySelectorAll('thead th')].map(h=>h.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>{if(i)c.dataset.l=H[i]}))})}
+/* after every view in brand mode: prices read per location, and checkout becomes "set the combined rate on a call" */
+function brandPost(){if(!BRAND)return;const N=BRAND.list.length;
+ STAGE.querySelectorAll('[data-price]').forEach(el=>{if(el.dataset.pl)return;el.dataset.pl=1;const nx=el.nextElementSibling;if(nx&&nx.tagName==='SMALL'&&/\/mo/.test(nx.textContent))nx.textContent=' /mo per location';else el.insertAdjacentHTML('afterend','<small class="perloc"> per location</small>')});
+ STAGE.querySelectorAll('.pcode,[data-promo-open]').forEach(e=>e.remove());STAGE.querySelectorAll('[data-ckx="open"]').forEach(b=>{const a=document.createElement('a');a.className=b.className;a.href=bookUrl(BRAND.name);a.target='_blank';a.rel='noopener';a.textContent='Book the rate call →';b.replaceWith(a)});
+ if(cur==='plan'&&step===1&&BRAND.st){const W=BRAND.tot&&BRAND.tot.w,t=STAGE.querySelector('.ttl');if(W&&t&&!STAGE.querySelector('.bwline'))t.insertAdjacentHTML('afterend','<div class="bwline">This is <b>'+X(BRAND.st[BRAND.i].loc)+'</b>. All '+N+' locations: <b>'+usd(W)+' a month</b> in local searches'+(BRAND.tot.shared?', each counted once':'')+'. Switch location at the top.</div>')}}
+function render(){STAGE.onclick=null;if(cur!=='scan')clearInterval(scanTimer);const mo=cur==='find'||cur==='scan';document.body.classList.toggle('mapon',mo);mapPause(!mo);if(mo)mapEnsure();({find:vFind,scan:vScan,how:vHow,score:vScore,ask:vAsk,checks:vChecks,why:vWhy,plan:vPlan,prop:vProp,brand:vBrand})[cur]();brandPost();if(cur==='scan')mapFocus();if(cur==='plan'||cur==='prop')ckWire();else if(cur==='worth')priceUI();if(cur==='plan'||cur==='prop'||cur==='worth')promoWire();
  STAGE.querySelectorAll('.chap button').forEach(b=>b.disabled=!D);
  chipify(STAGE);
  dock();
@@ -2697,6 +2771,17 @@ else if(/^[A-Za-z0-9_-]{4,64}$/.test(QP.get('audit')||'')){
   fail(j&&j.status==='failed'?'This audit didn\'t finish. We can run it again for you.':'We couldn\'t find that audit. The link may be incomplete.')
  }).catch(()=>{if(++tries<3){msg(tries>1?'Still connecting…':'Opening your audit…');setTimeout(load,1500*tries);return}fail('We couldn\'t reach our server just now. Check your connection, or text us and we\'ll send your audit.')});
  load()}
+else if((QP.get('audits')||'').split(',').filter(Boolean).length>1){
+ const IDS=QP.get('audits').split(',').map(x=>x.trim()).filter(x=>/^[A-Za-z0-9_-]{4,64}$/.test(x)).slice(0,12);
+ const msg=t=>{STAGE.innerHTML='<div class="scr"><div class="body ldbox"><div class="lg">'+LOGO+'Local AI Registry</div><div class="sub" role="status">'+t+'</div><button type="button" class="lnk" data-home>Search for a business instead</button></div></div>'};
+ if(!TEAM)location.replace('/a/'+encodeURIComponent(IDS[0])+'/');
+ else{msg('Opening '+IDS.length+' audits…');
+  Promise.all(IDS.map(a=>fetch(API+'/audits/'+encodeURIComponent(a),{headers:{'X-Team-Key':TEAM}}).then(r=>r.ok?r.json():{status:'missing'}).catch(()=>({status:'missing'})))).then(J=>{
+   const bad=IDS.filter((a,i)=>!(J[i]&&J[i].status==='done'&&J[i].d&&J[i].d.biz&&J[i].d.hit));if(bad.length){msg('These audits aren\'t ready or weren\'t found: '+bad.map(X).join(', ')+'.');return}
+   const list=J.map((j,i)=>{const k='live-'+j.id;SETS[k]=j.d;SCANNED.add(k);return {k,aid:IDS[i],answers:j.answers}});
+   const nm=QP.get('brand')||(()=>{const ns=J.map(j=>j.d.biz.full||j.d.hit.short);let p=ns[0];ns.forEach(n=>{while(p&&!n.startsWith(p))p=p.slice(0,-1)});return p.trim()||ns[0]})();
+   BRAND={name:nm.slice(0,60),list,i:0};CH.splice(CH.findIndex(c=>c[0]==='score'),0,['brand','Locations']);STEPS.brand=3;
+   brandStats();document.title=BRAND.name+' · AI Visibility Audit';start()})}}
 else if(QP.get('id')||QP.get('q'))liveScan({id:QP.get('id')||'',q:QP.get('q')||'',fresh:QP.get('fresh')==='1'});
 else start();
 
