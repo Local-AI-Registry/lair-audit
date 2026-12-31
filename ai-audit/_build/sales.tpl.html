@@ -237,7 +237,7 @@
 .bpscr{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(11,26,46,.25) transparent}.bpscr img{width:100%;height:auto;display:block}
 .bpscr:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .bphint{position:absolute;left:50%;bottom:calc(.8*var(--u));transform:translateX(-50%);background:rgba(11,26,46,.82);color:#fff;border-radius:99px;padding:calc(.3*var(--u)) calc(.9*var(--u));font-size:calc(.8*var(--u));font-weight:600;pointer-events:none;transition:opacity .3s;white-space:nowrap}
-.bpshot.seen .bphint{opacity:0}.bpgo .bphint{animation:bpin .4s 2.2s both}
+.bpshot.seen .bphint{animation:none;opacity:0}.bpgo .bphint{animation:bpin .4s 2.2s both}
 .bpbar{display:flex;align-items:center;gap:6px;background:#F3F5F9;padding:calc(.5*var(--u)) calc(.9*var(--u));font-size:calc(.75*var(--u));color:#5B6474}.bpbar i{width:8px;height:8px;border-radius:50%;background:#D5DAE3}.bpbar span{margin-left:8px}
 .bpwho{font-size:calc(.85*var(--u));color:#33415C;text-align:center;line-height:1.4}
 .bpst{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(.9*var(--u))}
@@ -2485,12 +2485,12 @@ let WMODE=null; /* the wheel's last mode: switching between What we do (blue) an
 function ckTabs(){return '<div class="tabs" role="tablist">'+(MOB()?['Blueprint','What we do','Results']:['Your Blueprint','What we do','Your results']).map((t,i)=>'<button type="button" role="tab" class="'+(step===i?'on':'')+'" data-step-set="'+i+'" aria-selected="'+(step===i)+'">'+(i+1)+' · '+t+'</button>').join('')+'</div>'}
 /* Your Blueprint (11 checks, step 0): the business's own registry page, a single source of truth that our team keeps with them.
    It pulls in what's already online (good and bad), they fix it in one place, we send it back out to the sites AI reads, and the
-   page itself is written for AI to read. The page is a real screenshot of a live registry page (QUIKTOX, Costa Mesa: the top, then "All the details"); it opens at the top and they scroll it themselves. */
+   page itself is written for AI to read. The page is a real screenshot of a live registry page (QUIKTOX, Costa Mesa, in page order: the top, Services, "All the details", Reviews); it opens at the top and they scroll it themselves. */
 const BPSRC=['Google','Bing','Apple Maps','Yelp','Facebook','Foursquare','BBB','Yellow Pages'];
 const BPAI=[['ChatGPT','#111'],['Gemini','#8E75B2'],['Perplexity','#1F8A8A'],['Claude','#D97757'],['Google AI Overview','#34A853']];
 function vBlue(){
  const page='<div class="bpp"><div class="bpbar"><i></i><i></i><i></i><span>localairegistry.com/biz/ca/costa-mesa/quiktox</span></div>'+
-  '<div class="bpshot"><div class="bpscr" tabindex="0" role="region" aria-label="A real Blueprint page, scroll to see more"><img src="assets/blueprint-example.jpg" alt="A real Blueprint page on the Local AI Registry: QUIKTOX, a med spa in Costa Mesa, with its photos, rating, AI score and every detail the owner can add or correct" width="1200" height="1926" decoding="async"></div><span class="bphint" aria-hidden="true">Scroll to see more ↓</span></div></div>';
+  '<div class="bpshot"><div class="bpscr" tabindex="0" role="region" aria-label="A real Blueprint page, scroll to see more"><img src="assets/blueprint-example.jpg" alt="A real Blueprint page on the Local AI Registry: QUIKTOX, a med spa in Costa Mesa, with its photos, rating, AI score, services, every detail the owner can add or correct, and a summary of its reviews" width="1200" height="4458" decoding="async"></div><span class="bphint" aria-hidden="true">Scroll to see more ↓</span></div></div>';
  const arrow=(t,dir,k)=>'<div class="bparr bp'+dir+' bpk'+k+'"><svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="'+(dir==='l'?'M118 7H8':'M2 7H112')+'"/><path class="bph" d="'+(dir==='l'?'M14 1L4 7l10 6':'M106 1l10 6-10 6')+'"/></svg><span>'+t+'</span></div>';
  const steps=[['We pull it all in','Everything already online about your business, good and bad, comes into your Blueprint.'],
   ['You fix it in one place','Our team works on it with you: correct what\'s wrong, add what AI should know. One update, not 30 logins.'],

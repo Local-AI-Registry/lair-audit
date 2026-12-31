@@ -103,7 +103,7 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - 11 checks, step 1 "Your Blueprint" (`vBlue()`): what the Blueprint is, said plainly before the wheel. Their registry page, like a Yelp
   page for the business, the single source of truth our team keeps with them: the sites AI reads today on the left (`BPSRC`), arrows both
   ways ("We pull in what's out there", "We send out the fixes"), a real screenshot of a live registry page in the middle (`assets/blueprint-example.jpg`:
-  QUIKTOX, Costa Mesa, localairegistry.com/biz/ca/costa-mesa/quiktox... at 960px wide, the top of the page then "All the details",
+  QUIKTOX, Costa Mesa, localairegistry.com/biz/ca/costa-mesa/quiktox... at 960px wide, in page order: the top, Services, the first part of "All the details", then Reviews,
   opening at the top, which they scroll themselves inside its browser frame (`.bpscr`, wheel, touch or the
   arrow keys; a "Scroll to see more" chip hides once they do); labeled "A real Blueprint: QUIKTOX™, Costa Mesa"), then "AI reads it first" to the
   assistants (`BPAI`), and four steps underneath (pull it all in, fix it in one place, send it everywhere, AI reads it first). Plays once.
