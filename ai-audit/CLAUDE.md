@@ -316,6 +316,17 @@ shows by the Proposal's title with `?intro=1`. Test: `intro.js`. The story page 
 - Service names come from the site's menu ("Skin Texture", "Injectables"), which people rarely type; Google then has no
   volume and the row shows "–" (never estimated).
 
+## Ask AI: which searches, and how they were made
+- lair-api picks the 6 everyday searches as a mix, so the business's own town isn't in every one (a small town's name makes a
+  search easy to win): two name the town (one is the best-of search), two are "near me", and two name the metro's main city when
+  customers travel that far ("plastic surgeon denver" for Lone Tree); in the metro's own city, a third "near me" one instead.
+  Two or three ask about the business's services, taken from its website's menu when it lists ones we know.
+- Each row shows a small tag for its kind (`askKind()`: Your town, Near me, Big city; older audits without `rd[].k` are tagged by the
+  town's name) and "From your site" when the service came from the website (`askSvc()`).
+- "How we searched" (`askHow()`, a `<details>` under the table) says how: Google from the business's address, signed out with no
+  history (like an incognito window); the assistants with web search on, each search a fresh chat, "near me" asked as "in <town>";
+  the mix of searches; and where the services came from (`D.how`). Lines without data are left out.
+
 ## One count of "AI answers that name you"
 `aiTally()` (same on both pages): AI assistants only (not the Google search column) on everyday searches (not searches for the business's own name).
 It reads the AI monitoring check first ("named you in N of the M"), then the scan's AI rows. Never the scan's

@@ -1204,6 +1204,12 @@ body.maplive.maptracked .scan4 .sweep{opacity:.8}
 [data-flow]{cursor:pointer;transition:background .15s}
 [data-flow]:hover{background:rgba(31,79,224,.04)}[data-flow]:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .flhint{color:var(--blue);font-weight:600}
+.akd{display:inline-block;vertical-align:middle;margin-left:calc(.5*var(--u));background:var(--bg2,#EEF1F6);color:var(--mute,#5B6474);border-radius:6px;padding:0 calc(.5*var(--u));font:600 calc(.75*var(--u))/1.7 var(--fb);white-space:nowrap}
+.akd.sv{background:var(--blue-t);color:var(--blue)}
+.ahow{border-top:1px solid var(--rule);padding-top:calc(.6*var(--u));font-size:calc(.9*var(--u))}.ahow summary{cursor:pointer;color:var(--blue);font-weight:700;list-style:none}.ahow summary::-webkit-details-marker{display:none}.ahow summary::after{content:" ›"}.ahow[open] summary::after{content:" ‹"}
+.ahow ul{margin:calc(.6*var(--u)) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(.5*var(--u)) calc(1.6*var(--u))}.ahow li{line-height:1.45;color:var(--ink2,#33415C)}.ahow li b{display:block;color:var(--ink,#0E1A33)}
+.ahow:not([open]) ul{display:none}
+@media (max-width:760px){.ahow ul{grid-template-columns:1fr}}
 .flcard{width:min(1180px,100%)!important;max-height:calc(100dvh - 40px)!important;overflow:auto}
 .flcard .gph b{font:500 22px/1.25 var(--fu)}.flbad{color:var(--red);font-weight:600}.flok{color:var(--ok);font-weight:600}
 .flw{display:grid;grid-template-columns:1fr 1.1fr 1.3fr 1.7fr 1.2fr;gap:14px;align-items:start}
@@ -2293,9 +2299,24 @@ function promoBoot(){if(promoBooted)return;promoBooted=true;let c=QP.get('promo'
 /* ---------- ASK (what patients ask AI) ---------- */
 const ENG=[[0,'G','#4285F4','Google search (top 20)'],[1,'GPT','#111','ChatGPT'],[2,'Ge','#8E75B2','Gemini'],[3,'P','#1F8A8A','Perplexity'],[4,'AIO','#34A853','Google AI Overview'],[5,'C','#D97757','Claude']];
 function engs(){const all=NB.concat(CRN),used=ENG.filter(e=>all.some(r=>r.r&&r.r[e[0]]!=null));if(used.length)return used;const bad=(D.scan&&D.scan.engines_failed)||[];return ENG.filter(e=>e[0]!==4&&!bad.includes(e[3]))}
+/* what kind of search each row is (lair-api rd[].k; older audits: town if it names the town) and how they were made (D.how) */
+function askKind(r){if(r.k&&AKL[r.k])return r.k;const t=String(B.city||'').split(',')[0].toLowerCase().trim(),q=' '+String(r.q).toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ';return t&&q.indexOf(' '+t.replace(/[^a-z0-9]+/g,' ')+' ')>=0?'town':'near'}
+function askSvc(q){const H=D.how;if(!H||H.services_from!=='website')return false;q=String(q).toLowerCase();return (H.services||[]).some(s=>q.indexOf(String(s).toLowerCase())===0)}
+const AKL={town:'Your town',near:'Near me',metro:'Big city'};
+const andJoin=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a.join('');
+function askHow(rows,E){const H=D.how||{},town=String(B.city||'your town').split(',')[0],c={town:0,near:0,metro:0};rows.forEach(r=>{c[askKind(r)]++});
+ const cap=x=>String(x).replace(/\b\w/g,y=>y.toUpperCase()),mt=H.metro?cap(H.metro).replace(/ (\w\w)$/,(m,x)=>' '+x.toUpperCase()):null;
+ const ai=E.filter(e=>e[0]!==0&&e[0]!==4).map(e=>e[3]==='ChatGPT'?'the ChatGPT app':e[3]),aio=E.some(e=>e[0]===4);
+ const mix=[c.town&&c.town+' name '+X(town),c.near&&c.near+' '+(c.near===1?'is':'are')+' “near me”',c.metro&&c.metro+' name '+X(mt||'the nearest big city')].filter(Boolean);
+ const sv=(H.services||[]).map(s=>X(String(s).replace(/^\w/,x=>x.toUpperCase())));
+ const L=[['Where we searched from','Google was searched from your address, signed out and with no search history, like a private (incognito) window. AI assistants have no location, so “near me” was asked as “in '+X(H.near_as||town)+'”.'],
+  ['Which AI',ai.length?andJoin(ai).replace(/^\w/,x=>x.toUpperCase())+', each with web search on'+(aio?', plus the AI Overview at the top of Google':'')+'. Every search was a fresh chat: no account, no history, nothing known about you.':''],
+  ['Which searches',mix.length>1?'A mix, so no single place decides the result: '+andJoin(mix)+'.'+(mt&&c.metro?' '+qnoun().replace(/^\w/,x=>x.toUpperCase())+'s travel from '+X(mt)+' and search it by name.':''):''],
+  ['Which services',sv.length?andJoin(sv)+(H.services_from==='website'?', taken from the menu on your website.':', the most searched services for a '+X(B.svc||'business like yours')+' (we could not read services from your website).'):'']].filter(x=>x[1]);
+ return '<details class="ahow"><summary>How we searched</summary><ul>'+L.map(x=>'<li><b>'+x[0]+'</b>'+x[1]+'</li>').join('')+'</ul></details>'}
 function vAsk(){const E=engs();
  const AIo=(rd,k)=>E[k][0]!==0; /* the result counts AI assistants only; the Google search column is shown for reference */
- const rows=NB.map(r=>{const rd=E.map(e=>r.r[e[0]]);return {q:r.q,v:r.v,r:rd,n:rd.filter((x,k)=>AIo(rd,k)&&x).length,m:rd.filter((x,k)=>AIo(rd,k)&&x!=null).length,c:r.c||[]}}).concat(CRN.map(r=>{const rd=E.map(e=>r.r&&r.r[e[0]]===null?null:0);return {q:r.q,v:r.v,r:rd,n:0,m:rd.filter((x,k)=>AIo(rd,k)&&x!=null).length,c:r.c||[]}}));
+ const rows=NB.map(r=>{const rd=E.map(e=>r.r[e[0]]);return {q:r.q,k:r.k,v:r.v,r:rd,n:rd.filter((x,k)=>AIo(rd,k)&&x).length,m:rd.filter((x,k)=>AIo(rd,k)&&x!=null).length,c:r.c||[]}}).concat(CRN.map(r=>{const rd=E.map(e=>r.r&&r.r[e[0]]===null?null:0);return {q:r.q,k:r.k,v:r.v,r:rd,n:0,m:rd.filter((x,k)=>AIo(rd,k)&&x!=null).length,c:r.c||[]}}));
  rows.forEach(r=>{r.g=!r.m?'u':r.n===r.m?'p':r.n===0?'f':'w';r.grow=growHit(r.q)});
  rows.sort((a,b)=>(b.grow-a.grow)||((b.v||0)-(a.v||0)));
  const vol=L=>L.reduce((a,r)=>a+(r.v||0),0),est=D.volx?' est.':'';
@@ -2308,8 +2329,8 @@ function vAsk(){const E=engs();
   const stats=[[asked?named+'<small> of '+asked+'</small>':'–','AI answers that name you'],[String(none.length),none.length===1?'search where no AI names you':'searches where no AI names you'],[vol(miss)?fmt(vol(miss))+est:'–','searches a month where you\'re left out somewhere']];
   body='<div class="astat fade">'+stats.map(s=>'<div><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join('')+'</div>'+
    '<div class="card pad col amx" style="--n:'+E.length+'"><div class="ah"><span>Search</span><span>Searches /mo'+est+'</span>'+E.map(e=>'<span class="en"><i style="background:'+e[2]+'"></i>'+X(e[3].replace(' (top 20)','').replace('Google search','Google'))+'</span>').join('')+'<span>Result</span></div>'+
-   '<div class="tblw arows">'+rows.map((r,i)=>'<div class="ar g-'+r.g+'" data-flow="'+i+'" role="button" tabindex="0" aria-label="How AI answered: '+X(r.q)+'"><span class="aq">'+X(r.q)+growTag(r)+'</span><span class="av'+(r.v!=null?'':' nv')+'">'+(r.v!=null?fmt(r.v):'–')+'</span>'+E.map((e,i)=>cell(r.r[i],e)).join('')+'<span class="ap">'+pill(r)+'</span></div>').join('')+'</div>'+
-   '<div class="alg hint"><span><span class="ac y">✓</span> names you</span><span><span class="ac n">–</span> leaves you out</span><span><span class="ac u"></span> couldn\'t be read</span><span class="flhint">Tap a search to see how AI decided</span><span style="margin-left:auto">'+rows.length+' everyday searches, '+E.length+' places each</span></div>'+(E.some(e=>e[0]===0)?'<div class="alg volnote"><span><b>Google</b> column: whether Google search shows you in its top 20. The result counts AI answers only: a standard SEO report stops at the Google column.</span></div>':'')+(rows.some(r=>r.v==null)?'<div class="alg volnote"><span><b>–</b> searches a month: too few for Google to report</span></div>':'')+'</div>'}
+   '<div class="tblw arows">'+rows.map((r,i)=>'<div class="ar g-'+r.g+'" data-flow="'+i+'" role="button" tabindex="0" aria-label="How AI answered: '+X(r.q)+'"><span class="aq">'+X(r.q)+'<span class="akd">'+AKL[askKind(r)]+'</span>'+(askSvc(r.q)?'<span class="akd sv">From your site</span>':'')+growTag(r)+'</span><span class="av'+(r.v!=null?'':' nv')+'">'+(r.v!=null?fmt(r.v):'–')+'</span>'+E.map((e,i)=>cell(r.r[i],e)).join('')+'<span class="ap">'+pill(r)+'</span></div>').join('')+'</div>'+
+   '<div class="alg hint"><span><span class="ac y">✓</span> names you</span><span><span class="ac n">–</span> leaves you out</span><span><span class="ac u"></span> couldn\'t be read</span><span class="flhint">Tap a search to see how AI decided</span><span style="margin-left:auto">'+rows.length+' everyday searches, '+E.length+' places each</span></div>'+(E.some(e=>e[0]===0)?'<div class="alg volnote"><span><b>Google</b> column: whether Google search shows you in its top 20. The result counts AI answers only: a standard SEO report stops at the Google column.</span></div>':'')+(rows.some(r=>r.v==null)?'<div class="alg volnote"><span><b>–</b> searches a month: too few for Google to report</span></div>':'')+askHow(rows,E)+'</div>'}
  else{const PK={};(D.packs||[]).forEach(p=>{if(p.pack&&p.pack.length)PK[p.q]=p});
   const tally={},seen={};const add=(n,q)=>{n=String(n).replace(/^#\d+\s*/,'');if(!n||nameIsMe(n))return;tally[n]=(tally[n]||0)+1;(seen[n]=seen[n]||new Set()).add(q)};
   rows.forEach(r=>{if(r.g!=='p')r.c.forEach(n=>add(n,r.q))});Object.values(PK).forEach(p=>{if(p.you==null)p.pack.forEach(n=>add(n,p.q))});
