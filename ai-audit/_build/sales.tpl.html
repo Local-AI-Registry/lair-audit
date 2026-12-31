@@ -1752,14 +1752,14 @@ html,body,#stage{background:#fff}
 .hwtxt{padding:calc(1.1*var(--u)) calc(1.6*var(--u)) calc(1.2*var(--u))}.hwtxt p{margin:0;font-size:calc(1.2*var(--u));line-height:1.45;color:var(--ink);font-weight:600}.hwtxt p.hm{margin-top:calc(.35*var(--u));color:var(--muted);font-weight:500;font-size:calc(1.02*var(--u))}
 .hwlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(.5*var(--u));min-height:0}
 .hwr{display:flex;align-items:center;gap:calc(1*var(--u));padding:calc(.6*var(--u)) calc(1*var(--u));border-radius:14px;border:1px solid transparent;flex:1;min-height:0;transition:background .3s,border-color .3s,box-shadow .3s}
-.hwr span{display:flex;flex-direction:column;gap:3px;min-width:0}.hwr i{font:700 calc(.74*var(--u))/1 var(--fu);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-style:normal}.hwr i u{text-decoration:none;color:var(--ok)}
+.hwr .hwrt{display:flex;flex-direction:column;gap:3px;min-width:0}.hwr i{font:700 calc(.74*var(--u))/1 var(--fu);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-style:normal}.hwr i u{text-decoration:none;color:var(--ok)}
 .hwr b{font-weight:600;font-size:calc(1.12*var(--u));line-height:1.25;color:var(--ink)}
-.hwr.done{cursor:pointer}.hwr.done:hover{background:#F5F7FB}
+.hwr{cursor:pointer}.hwr:not(.on):hover{background:#F5F7FB}.hwr:not(.on):hover b{color:var(--ink)}.hwr:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .hwr.on{background:#fff;border-color:var(--rule);box-shadow:0 10px 30px rgba(11,26,46,.08)}.hwr.on i{color:var(--blue)}
-.hwr.soon b{color:#A8AFBA;font-weight:500}
+.hwr.soon b{color:#7C8597;font-weight:500}
 .hwico{width:calc(2.6*var(--u));height:calc(2.6*var(--u));flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--rule);background:#fff;color:#9AA2B1}
 .hwico svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.hwico.on{background:var(--blue);border-color:var(--blue);color:#fff}.hwico.on b{font-weight:700;font-size:calc(1.05*var(--u));color:#fff}
+.hwico.on{background:var(--blue);border-color:var(--blue);color:#fff}.hwico.on b{font-weight:700;font-size:calc(1.05*var(--u));line-height:1;color:#fff}
 .hwico.done{background:#E7F5EC;border-color:#E7F5EC;color:#17703D}.hwico.done svg{stroke-width:2.2}
 .hp{width:100%;max-width:calc(46*var(--u));display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:calc(1*var(--u))}
 .hpc{flex:1 1 0;min-width:0;background:#fff;border:1px solid var(--rule);border-radius:14px;box-shadow:0 12px 34px rgba(11,26,46,.08);padding:calc(1*var(--u)) calc(1.1*var(--u));display:flex;flex-direction:column;gap:calc(.6*var(--u))}
@@ -1798,7 +1798,7 @@ html,body,#stage{background:#fff}
 .hwgo .hwk1{animation-delay:.05s}.hwgo .hwk2{animation-delay:.25s}.hwgo .hwk3{animation-delay:.4s}.hwgo .hwk4{animation-delay:.55s}.hwgo .hwk5{animation-delay:.7s}
 @keyframes hwin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (max-width:760px),(max-aspect-ratio:4/5),(max-height:500px){.hwg{grid-template-columns:1fr;gap:14px}.hwpaper{flex:none;padding:12px}.hwtxt{padding:12px 14px}.hwtxt p{font-size:15px}.hwtxt p.hm{font-size:14px}
- .hwlist{gap:6px}.hwr{padding:8px 10px;flex:none}.hwico{width:32px;height:32px}.hwr b{font-size:15px}.hwr i{font-size:10px}.hwr.soon{display:none}
+ .hwlist{gap:6px}.hwr{padding:8px 10px;flex:none}.hwico{width:32px;height:32px}.hwr b{font-size:15px}.hwr i{font-size:10px}.hwr.soon{display:flex}
  .hp{gap:10px}.hpc{flex-basis:100%;padding:12px}.hpar{display:none}.hpk{font-size:10px}.hptab{font-size:13px}.hptab thead th{font-size:9px}.hpt{font-size:11px}.hpm,.hpsum{font-size:13px}.hps{font-size:11px}
  .hpq,.hpchat{font-size:14px}.hptags span,.hploop{font-size:12px}.hpg li,.hpn li,.hpme,.hpqq{font-size:13px}.hpg li i{width:20px;height:20px;font-size:10px}.hpav{width:22px;height:22px;font-size:11px}.hpbar{width:60px}.hpnap b{font-size:13px}.hpnap i{font-size:9px}}
 .howf{display:flex;align-items:center;justify-content:flex-end;gap:calc(1.4*var(--u));margin-top:calc(1.4*var(--u));font-size:calc(1.2*var(--u))}
@@ -2270,12 +2270,12 @@ function hpArt0(i){const k=n=>' hwk hwk'+n;
   ['Who AI names most',[['Business A','Leads','ok'],['Business B','Named sometimes','warn'],['Your business','Rarely named','bad']],'The name AI trusts first keeps getting named.']][i];
  if(!T)return '';
  return '<div class="hp"><div class="hpc hpwide'+k(1)+'"><div class="hpk">'+T[0]+'</div><table class="hptab"><tbody>'+T[1].map((r,j)=>'<tr class="'+k(2+j).trim()+'"><th>'+r[0]+'</th><td>'+hpT(r[2],r[1])+'</td></tr>').join('')+'</tbody></table><div class="hpm">'+T[2]+'</div></div>'+hpSrc('sample data, not yours',1)+'</div>'}
-const HPICO=['<path d="M4 6h12v7H9l-3 3v-3H4z"/>','<path d="M10 4v12M7 7l3-3"/>','<path d="M10 3l2.2 4.4 4.8.7-3.5 3.4.8 4.8L10 14l-4.3 2.3.8-4.8L3 8.1l4.8-.7z"/>','<path d="M4 7h12M4 13h12"/>','<path d="M2.5 10s3-5 7.5-5 7.5 5 7.5 5-3 5-7.5 5-7.5-5-7.5-5z"/><circle cx="10" cy="10" r="2"/>','<path d="M15 7a6 6 0 0 0-10.5 1M5 13a6 6 0 0 0 10.5-1M15 3v4h-4M5 17v-4h4"/>'];
+const HPICO=['<path d="M4 6h12v7H9l-3 3v-3H4z"/>','<rect x="4" y="4" width="12" height="12" rx="2"/><path d="M7 8.5l1.6 1.6L12.5 6.5M7 13h6"/>','<path d="M10 3l2.2 4.4 4.8.7-3.5 3.4.8 4.8L10 14l-4.3 2.3.8-4.8L3 8.1l4.8-.7z"/>','<rect x="3" y="5" width="8" height="10" rx="1.5"/><rect x="9" y="5" width="8" height="10" rx="1.5"/>','<path d="M2.5 10s3-5 7.5-5 7.5 5 7.5 5-3 5-7.5 5-7.5-5-7.5-5z"/><circle cx="10" cy="10" r="2"/>','<path d="M15 7a6 6 0 0 0-10.5 1M5 13a6 6 0 0 0 10.5-1M15 3v4h-4M5 17v-4h4"/>'];
 function hwIco(i,st){return '<span class="hwico '+st+'" aria-hidden="true">'+(st==='done'?'<svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3L15 6.5"/></svg>':st==='on'?'<b>'+(i+1)+'</b>':'<svg viewBox="0 0 20 20">'+HPICO[i]+'</svg>')+'</span>'}
 function vHow(){const r=HOWR[step],last=step===HOWR.length-1;
  STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div class="howh"><div class="kick">How AI picks who to recommend · rule '+(step+1)+' of '+HOWR.length+'</div><div class="ttl">'+r[1]+'</div></div>'+
   '<div class="hwg"><div class="hwstage'+(RM?'':' hwgo')+'"><div class="hwpaper">'+hpArt(step)+'</div><div class="hwtxt"><p>'+r[2]+'</p><p class="hm">'+r[3]+'</p></div></div>'+
-  '<ol class="hwlist">'+HOWR.map((x,i)=>{const st=i===step?'on':i<step?'done':'soon';return '<li class="hwr '+st+'"'+(i<=step?' data-go="how" data-gs="'+i+'"':'')+'>'+hwIco(i,st)+'<span><i>Rule '+(i+1)+(st==='done'?' <u>✓</u>':'')+'</i><b>'+(i<=step?x[0]:'Coming up')+'</b></span></li>'}).join('')+'</ol></div>'+
+  '<ol class="hwlist">'+HOWR.map((x,i)=>{const st=i===step?'on':i<step?'done':'soon';return '<li class="hwr '+st+'" data-go="how" data-gs="'+i+'" role="button" tabindex="0"'+(i===step?' aria-current="step"':'')+' aria-label="Rule '+(i+1)+': '+X(x[0])+'">'+hwIco(i,st)+'<span class="hwrt"><i>Rule '+(i+1)+(st==='done'?' <u>✓</u>':'')+'</i><b>'+x[0]+'</b></span></li>'}).join('')+'</ol></div>'+
   '<div class="howf">'+(last?'<span>Now let\'s see how AI sees <b>'+X(ME)+'</b>.</span><button type="button" class="btn" data-go="score">See your score →</button>':'<button type="button" class="lnk" data-go="score">Skip to the score</button>')+'</div></div></div>'}
 function vScore(){const sc=D.score,ab=sc.you-sc.avg;const sv=S[0]&&S[0].v||[],last=sv[sv.length-1],first=sv[0],gr=first?Math.round((last/first-1)*100):null;
  const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
@@ -2518,6 +2518,7 @@ function flowOpen(i){const r=FLOWROWS[i];if(!r)return;const E=FLOWE,strip=n=>Str
  const k=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',k,true);
  w.addEventListener('click',e=>{if(e.target.closest('[data-gpx]'))return close();if(e.target.closest('[data-flgo]')){close();go('checks',2)}})}
 STAGE.addEventListener('click',e=>{const r=e.target.closest('[data-flow]');if(r&&!e.target.closest('button,a'))flowOpen(+r.dataset.flow)});
+STAGE.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.hwr[data-gs]');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go('how',+h.dataset.gs)}});
 STAGE.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('[data-flow]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flowOpen(+r.dataset.flow)}});
 /* ---------- 11 CHECKS hub ---------- */
 const SVC=[
