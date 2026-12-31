@@ -223,7 +223,7 @@
 /* ---------- hub ---------- */
 .hub{flex:1;display:grid;grid-template-columns:1.12fr 1fr;gap:calc(1.3*var(--u));min-height:0}
 .bpwrap{gap:calc(1.1*var(--u))}
-.bpd{flex:1;min-height:0;display:grid;grid-template-columns:1fr .55fr 1.55fr .5fr .9fr;align-items:center;gap:calc(.6*var(--u));padding:calc(1.3*var(--u)) calc(1.6*var(--u))}
+.bpd{flex:1;min-height:0;display:grid;grid-template-columns:.95fr .5fr 1.9fr .45fr .85fr;align-items:center;gap:calc(.6*var(--u));padding:calc(1.3*var(--u)) calc(1.6*var(--u))}
 .bpcol{display:flex;flex-direction:column;gap:calc(.5*var(--u));min-width:0}.bpcol>.kick{margin-bottom:calc(.2*var(--u))}
 .bps,.bpa{display:flex;align-items:center;gap:calc(.5*var(--u));border:1px solid var(--rule);border-radius:99px;padding:calc(.35*var(--u)) calc(.9*var(--u));font-size:calc(.95*var(--u));font-weight:600;background:#fff}
 .bpx{border-style:dashed;color:#5B6474;font-weight:500;border-radius:12px}
@@ -232,13 +232,10 @@
 .bparr{display:flex;flex-direction:column;gap:calc(.3*var(--u));text-align:center;font-size:calc(.8*var(--u));font-weight:600;color:var(--blue)}.bparr svg{width:100%;height:calc(1*var(--u));overflow:visible}
 .bparr path{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}.bparr .bph{stroke-dasharray:none}
 .bpp{border:1px solid var(--rule);border-radius:16px;box-shadow:0 14px 40px rgba(11,26,46,.1);background:#fff;overflow:hidden}
+.bpcen{align-self:stretch;min-height:0}.bpcen .bpp{flex:1;min-height:0;display:flex;flex-direction:column}
+.bpshot{flex:1;min-height:calc(14*var(--u));position:relative;background:#F3F0EA}.bpshot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block}
+.bpgo .bpshot img{animation:bppan 9s 2.6s ease-in-out both}@keyframes bppan{0%,8%{object-position:50% 0%}100%{object-position:50% 100%}}
 .bpbar{display:flex;align-items:center;gap:6px;background:#F3F5F9;padding:calc(.5*var(--u)) calc(.9*var(--u));font-size:calc(.75*var(--u));color:#5B6474}.bpbar i{width:8px;height:8px;border-radius:50%;background:#D5DAE3}.bpbar span{margin-left:8px}
-.bphd{display:flex;align-items:center;gap:calc(.8*var(--u));padding:calc(1*var(--u)) calc(1.1*var(--u)) calc(.7*var(--u))}.bphd b{display:block;font-size:calc(1.15*var(--u));line-height:1.2}.bphd small{font-size:calc(.8*var(--u));color:#5B6474}
-.bplg{width:calc(2.6*var(--u));height:calc(2.6*var(--u));border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:calc(1.2*var(--u));flex:none}
-.bpver{margin-left:auto;background:#DDF3E8;color:#0B6B47;border-radius:99px;padding:2px calc(.7*var(--u));font-size:calc(.75*var(--u));font-weight:700;white-space:nowrap}
-.bprow{display:grid;grid-template-columns:calc(5.5*var(--u)) 1fr;gap:calc(.6*var(--u));padding:calc(.45*var(--u)) calc(1.1*var(--u));border-top:1px solid var(--rule);font-size:calc(.85*var(--u))}.bprow span{color:#5B6474}.bprow b{font-weight:600;min-width:0;overflow-wrap:anywhere}
-.bpsv b{display:flex;flex-wrap:wrap;gap:4px}.bpsv i{font-style:normal;background:var(--blue-t);color:var(--blue);border-radius:6px;padding:0 6px}
-.bpmore{display:flex;flex-wrap:wrap;gap:6px;padding:calc(.6*var(--u)) calc(1.1*var(--u)) calc(.9*var(--u));border-top:1px solid var(--rule)}.bpmore span{font-size:calc(.75*var(--u));color:#5B6474;background:#F3F5F9;border-radius:6px;padding:1px 8px}
 .bpwho{font-size:calc(.85*var(--u));color:#33415C;text-align:center;line-height:1.4}
 .bpst{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(.9*var(--u))}
 .bpstp{display:grid;grid-template-columns:auto 1fr;column-gap:calc(.7*var(--u));row-gap:2px;border:1px solid var(--rule);border-radius:14px;padding:calc(.8*var(--u)) calc(1*var(--u));font-size:calc(.85*var(--u));line-height:1.4;color:#33415C}
@@ -252,7 +249,7 @@
 @keyframes bpdraw{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
 @media (prefers-reduced-motion:reduce){.bpst .bpstp{animation:none}}
 @media (max-width:760px),(max-aspect-ratio:4/5){.bpd{grid-template-columns:1fr;gap:12px}.bpmid{flex-direction:row;justify-content:center;gap:24px}.bparr{width:auto}.bparr svg{display:none}.bpr span::before{content:"↓ "}.bpl span::before{content:"↑ "}.bparr span{font-size:13px}
- .bpsrc,.bpai{flex-direction:row;flex-wrap:wrap}.bpsrc>.kick,.bpai>.kick{width:100%}.bpst{grid-template-columns:1fr}}
+ .bpshot{flex:none;aspect-ratio:4/5} .bpsrc,.bpai{flex-direction:row;flex-wrap:wrap}.bpsrc>.kick,.bpai>.kick{width:100%}.bpst{grid-template-columns:1fr}}
 .fw{width:100%;height:100%;display:block}
 .fw .nd{cursor:pointer}
 .fw .nd:focus{outline:none}
@@ -2485,17 +2482,12 @@ let WMODE=null; /* the wheel's last mode: switching between What we do (blue) an
 function ckTabs(){return '<div class="tabs" role="tablist">'+(MOB()?['Blueprint','What we do','Results']:['Your Blueprint','What we do','Your results']).map((t,i)=>'<button type="button" role="tab" class="'+(step===i?'on':'')+'" data-step-set="'+i+'" aria-selected="'+(step===i)+'">'+(i+1)+' · '+t+'</button>').join('')+'</div>'}
 /* Your Blueprint (11 checks, step 0): the business's own registry page, a single source of truth that our team keeps with them.
    It pulls in what's already online (good and bad), they fix it in one place, we send it back out to the sites AI reads, and the
-   page itself is written for AI to read. The page mock uses only the audit's own facts; missing ones are left out. Plays once. */
+   page itself is written for AI to read. The page is a real screenshot of a live registry page (QUIKTOX, Costa Mesa: the top, then "All the details"), panned once. */
 const BPSRC=['Google','Bing','Apple Maps','Yelp','Facebook','Foursquare','BBB','Yellow Pages'];
 const BPAI=[['ChatGPT','#111'],['Gemini','#8E75B2'],['Perplexity','#1F8A8A'],['Claude','#D97757'],['Google AI Overview','#34A853']];
-function vBlue(){const nm=B.full||ME||'Your business',rv=B.reviews?fmt(B.reviews)+' reviews':'',rt=B.rating?B.rating+'★':'';
- const sv=svcList().slice(0,4).map(x=>x.n);const site=String(B.site||B.domain||'').replace(/^https?:\/\//,'').replace(/\/.*$/,'');
- const rows=[['Address',B.addr],['Phone',B.phone],['Website',site]].filter(x=>x[1]);
- const page='<div class="bpp"><div class="bpbar"><i></i><i></i><i></i><span>Local AI Registry · Your Blueprint</span></div>'+
-  '<div class="bphd"><span class="bplg">'+X(String(nm).trim().charAt(0).toUpperCase())+'</span><div><b>'+X(nm)+'</b>'+(rt||rv?'<small>'+X([rt,rv].filter(Boolean).join(' · '))+'</small>':'')+'</div><span class="bpver">Built for AI</span></div>'+
-  rows.map(x=>'<div class="bprow"><span>'+x[0]+'</span><b>'+X(x[1])+'</b></div>').join('')+
-  (sv.length?'<div class="bprow bpsv"><span>Services</span><b>'+sv.map(x=>'<i>'+X(x)+'</i>').join('')+'</b></div>':'')+
-  '<div class="bpmore"><span>Hours</span><span>Photos</span><span>Questions '+qnoun()+'s ask</span><span>Awards and press</span></div></div>';
+function vBlue(){
+ const page='<div class="bpp"><div class="bpbar"><i></i><i></i><i></i><span>localairegistry.com/biz/ca/costa-mesa/quiktox</span></div>'+
+  '<div class="bpshot"><img src="assets/blueprint-example.jpg" alt="A real Blueprint page on the Local AI Registry: QUIKTOX, a med spa in Costa Mesa, with its photos, rating, AI score and every detail the owner can add or correct" width="1200" height="1926" decoding="async"></div></div>';
  const arrow=(t,dir,k)=>'<div class="bparr bp'+dir+' bpk'+k+'"><svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="'+(dir==='l'?'M118 7H8':'M2 7H112')+'"/><path class="bph" d="'+(dir==='l'?'M14 1L4 7l10 6':'M106 1l10 6-10 6')+'"/></svg><span>'+t+'</span></div>';
  const steps=[['We pull it all in','Everything already online about your business, good and bad, comes into your Blueprint.'],
   ['You fix it in one place','Our team works on it with you: correct what\'s wrong, add what AI should know. One update, not 30 logins.'],
@@ -2505,7 +2497,7 @@ function vBlue(){const nm=B.full||ME||'Your business',rv=B.reviews?fmt(B.reviews
   '<div class="col" style="align-items:flex-end;gap:calc(.6*var(--u))">'+ckTabs()+'<div class="hint">Next: the 11 things it powers →</div></div></div>'+
   '<div class="card bpd'+(RM?'':' bpgo')+'"><div class="bpcol bpsrc"><div class="kick">Where AI looks today</div>'+BPSRC.map((x,i)=>'<span class="bps" style="--i:'+i+'">'+x+'</span>').join('')+'<span class="bps bpx" style="--i:8">Your website, reviews, news +20 more</span></div>'+
   '<div class="bpmid">'+arrow('We pull in what\'s out there','r',1)+arrow('We send out the fixes','l',3)+'</div>'+
-  '<div class="bpcol bpcen"><div class="kick">Your Blueprint: one source of truth</div>'+page+'<div class="bpwho">Like a Yelp page for your business, built for AI. Kept right by our team, with you.</div></div>'+
+  '<div class="bpcol bpcen"><div class="kick">Your Blueprint: one source of truth</div>'+page+'<div class="bpwho">A real Blueprint: QUIKTOX™, Costa Mesa. Like a Yelp page for your business, built for AI, and kept right by our team, with you.</div></div>'+
   '<div class="bpmid">'+arrow('AI reads it first','r',4)+'</div>'+
   '<div class="bpcol bpai"><div class="kick">And recommends you</div>'+BPAI.map((x,i)=>'<span class="bpa" style="--i:'+i+'"><i style="background:'+x[1]+'"></i>'+x[0]+'</span>').join('')+'</div></div>'+
   '<div class="bpst">'+steps.map((x,i)=>'<div class="bpstp" style="--i:'+i+'"><em>'+(i+1)+'</em><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div></div></div>'}

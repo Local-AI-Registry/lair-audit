@@ -102,8 +102,9 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   the safe panel with the same faces. Never add a result without real monthly numbers: the old cards with made-up paths are gone.
 - 11 checks, step 1 "Your Blueprint" (`vBlue()`): what the Blueprint is, said plainly before the wheel. Their registry page, like a Yelp
   page for the business, the single source of truth our team keeps with them: the sites AI reads today on the left (`BPSRC`), arrows both
-  ways ("We pull in what's out there", "We send out the fixes"), a mock of their Blueprint page in the middle built only from the audit's
-  own facts (name, rating, address, phone, website, first 4 services; a missing one is left out), then "AI reads it first" to the
+  ways ("We pull in what's out there", "We send out the fixes"), a real screenshot of a live registry page in the middle (`assets/blueprint-example.jpg`:
+  QUIKTOX, Costa Mesa, localairegistry.com/biz/ca/costa-mesa/quiktox... at 960px wide, the top of the page then "All the details",
+  panned once from one to the other; labeled "A real Blueprint: QUIKTOX™, Costa Mesa"), then "AI reads it first" to the
   assistants (`BPAI`), and four steps underneath (pull it all in, fix it in one place, send it everywhere, AI reads it first). Plays once.
   Links into the results (proposal fixes, the Google profile popup, brand rows) open step 3 (`go('checks',2)`).
 - 11 checks, steps 2 and 3: the flywheel in blue first (What we do: the Blueprint slide), then Your results, where each check turns red, amber or
