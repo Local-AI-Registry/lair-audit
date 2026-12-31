@@ -11,7 +11,7 @@ There are two audit pages, built from the same business data by the same build (
 
 Main page flow, in detail:
 This is the sales-call version: a light, 16:9 screen-share flow for walking a prospect through the audit on a call:
-Find → Scan → How AI picks (6 steps, one rule each) → Score (3 steps: score, leaderboard, What it's worth) → Ask AI (2 steps) → 11 checks (What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (4 steps: overview, Will it pay?, Compare, First 12 months) → Proposal (one page: the summary and the proposal together).
+Find → Scan → How AI picks (6 steps, one rule each) → Score (3 steps: score, leaderboard, What it's worth) → Ask AI (2 steps) → 11 checks (Your Blueprint, What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (4 steps: overview, Will it pay?, Compare, First 12 months) → Proposal (one page: the summary and the proposal together).
 Value comes before cost, as in the first version: what you could make, where it goes now, then the price and how many new customers cover it.
 The old Rivals and Worth it? chapters are folded in: "Heating up" is a tag on the Score leaderboard (`momStats()`), and Will it pay? is Plan step 2,
 with "Pays for itself at N new customers a month" under the price on the overview (`beLine()`, with a "See the math" link).
@@ -100,7 +100,13 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - Why us (`vWhy()`, three columns): one real result (`CARDS`: a New York plastic surgery practice's monthly Google visits from Semrush, `LX`;
   never named, only its type and city, with the source on the card), "Who vouches for us" (`WHYV`, picked by name from `FACES`: Dugar, Mauricio, Lisiecki, Bhatia, Dhillon, Linda Rank), and
   the safe panel with the same faces. Never add a result without real monthly numbers: the old cards with made-up paths are gone.
-- 11 checks: the flywheel in blue first (What we do: the Blueprint slide), then Your results, where each check turns red, amber or
+- 11 checks, step 1 "Your Blueprint" (`vBlue()`): what the Blueprint is, said plainly before the wheel. Their registry page, like a Yelp
+  page for the business, the single source of truth our team keeps with them: the sites AI reads today on the left (`BPSRC`), arrows both
+  ways ("We pull in what's out there", "We send out the fixes"), a mock of their Blueprint page in the middle built only from the audit's
+  own facts (name, rating, address, phone, website, first 4 services; a missing one is left out), then "AI reads it first" to the
+  assistants (`BPAI`), and four steps underneath (pull it all in, fix it in one place, send it everywhere, AI reads it first). Plays once.
+  Links into the results (proposal fixes, the Google profile popup, brand rows) open step 3 (`go('checks',2)`).
+- 11 checks, steps 2 and 3: the flywheel in blue first (What we do: the Blueprint slide), then Your results, where each check turns red, amber or
   green (status, finding, one "you vs. competitors" measure). Switching tabs animates each node from one color to the other (`WMODE`, `.fw.flip`).
   Phones get the same wheel sized for the screen (`.fwm`: numbered nodes around the Blueprint, no outer labels) with the check names in a
   2-column list under it; both animate on the switch.

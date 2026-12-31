@@ -222,6 +222,37 @@
 
 /* ---------- hub ---------- */
 .hub{flex:1;display:grid;grid-template-columns:1.12fr 1fr;gap:calc(1.3*var(--u));min-height:0}
+.bpwrap{gap:calc(1.1*var(--u))}
+.bpd{flex:1;min-height:0;display:grid;grid-template-columns:1fr .55fr 1.55fr .5fr .9fr;align-items:center;gap:calc(.6*var(--u));padding:calc(1.3*var(--u)) calc(1.6*var(--u))}
+.bpcol{display:flex;flex-direction:column;gap:calc(.5*var(--u));min-width:0}.bpcol>.kick{margin-bottom:calc(.2*var(--u))}
+.bps,.bpa{display:flex;align-items:center;gap:calc(.5*var(--u));border:1px solid var(--rule);border-radius:99px;padding:calc(.35*var(--u)) calc(.9*var(--u));font-size:calc(.95*var(--u));font-weight:600;background:#fff}
+.bpx{border-style:dashed;color:#5B6474;font-weight:500;border-radius:12px}
+.bpa i{width:calc(.7*var(--u));height:calc(.7*var(--u));border-radius:50%;flex:none}
+.bpmid{display:flex;flex-direction:column;gap:calc(1.6*var(--u))}
+.bparr{display:flex;flex-direction:column;gap:calc(.3*var(--u));text-align:center;font-size:calc(.8*var(--u));font-weight:600;color:var(--blue)}.bparr svg{width:100%;height:calc(1*var(--u));overflow:visible}
+.bparr path{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}.bparr .bph{stroke-dasharray:none}
+.bpp{border:1px solid var(--rule);border-radius:16px;box-shadow:0 14px 40px rgba(11,26,46,.1);background:#fff;overflow:hidden}
+.bpbar{display:flex;align-items:center;gap:6px;background:#F3F5F9;padding:calc(.5*var(--u)) calc(.9*var(--u));font-size:calc(.75*var(--u));color:#5B6474}.bpbar i{width:8px;height:8px;border-radius:50%;background:#D5DAE3}.bpbar span{margin-left:8px}
+.bphd{display:flex;align-items:center;gap:calc(.8*var(--u));padding:calc(1*var(--u)) calc(1.1*var(--u)) calc(.7*var(--u))}.bphd b{display:block;font-size:calc(1.15*var(--u));line-height:1.2}.bphd small{font-size:calc(.8*var(--u));color:#5B6474}
+.bplg{width:calc(2.6*var(--u));height:calc(2.6*var(--u));border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:calc(1.2*var(--u));flex:none}
+.bpver{margin-left:auto;background:#DDF3E8;color:#0B6B47;border-radius:99px;padding:2px calc(.7*var(--u));font-size:calc(.75*var(--u));font-weight:700;white-space:nowrap}
+.bprow{display:grid;grid-template-columns:calc(5.5*var(--u)) 1fr;gap:calc(.6*var(--u));padding:calc(.45*var(--u)) calc(1.1*var(--u));border-top:1px solid var(--rule);font-size:calc(.85*var(--u))}.bprow span{color:#5B6474}.bprow b{font-weight:600;min-width:0;overflow-wrap:anywhere}
+.bpsv b{display:flex;flex-wrap:wrap;gap:4px}.bpsv i{font-style:normal;background:var(--blue-t);color:var(--blue);border-radius:6px;padding:0 6px}
+.bpmore{display:flex;flex-wrap:wrap;gap:6px;padding:calc(.6*var(--u)) calc(1.1*var(--u)) calc(.9*var(--u));border-top:1px solid var(--rule)}.bpmore span{font-size:calc(.75*var(--u));color:#5B6474;background:#F3F5F9;border-radius:6px;padding:1px 8px}
+.bpwho{font-size:calc(.85*var(--u));color:#33415C;text-align:center;line-height:1.4}
+.bpst{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(.9*var(--u))}
+.bpstp{display:grid;grid-template-columns:auto 1fr;column-gap:calc(.7*var(--u));row-gap:2px;border:1px solid var(--rule);border-radius:14px;padding:calc(.8*var(--u)) calc(1*var(--u));font-size:calc(.85*var(--u));line-height:1.4;color:#33415C}
+.bpstp em{grid-row:span 2;font-style:normal;width:calc(1.8*var(--u));height:calc(1.8*var(--u));border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}.bpstp b{color:var(--ink);font-size:calc(.95*var(--u))}
+.bpgo .bps,.bpgo .bpa{animation:bpin .4s both;animation-delay:calc(var(--i)*.06s)}.bpgo .bpa{animation-delay:calc(2s + var(--i)*.1s)}
+.bpgo .bpp{animation:bpin .5s .9s both}.bpgo .bpwho{animation:bpin .5s 1.4s both}
+.bpgo .bparr path{animation:bpdraw .7s both}.bpgo .bpk1 path{animation-delay:.5s}.bpgo .bpk3 path{animation-delay:1.3s}.bpgo .bpk4 path{animation-delay:1.7s}
+.bpgo .bparr span{animation:bpin .4s both}.bpgo .bpk1 span{animation-delay:.6s}.bpgo .bpk3 span{animation-delay:1.4s}.bpgo .bpk4 span{animation-delay:1.8s}
+.bpst .bpstp{animation:bpin .4s both;animation-delay:calc(2.4s + var(--i)*.15s)}
+@keyframes bpin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes bpdraw{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.bpst .bpstp{animation:none}}
+@media (max-width:760px),(max-aspect-ratio:4/5){.bpd{grid-template-columns:1fr;gap:12px}.bpmid{flex-direction:row;justify-content:center;gap:24px}.bparr{width:auto}.bparr svg{display:none}.bpr span::before{content:"↓ "}.bpl span::before{content:"↑ "}.bparr span{font-size:13px}
+ .bpsrc,.bpai{flex-direction:row;flex-wrap:wrap}.bpsrc>.kick,.bpai>.kick{width:100%}.bpst{grid-template-columns:1fr}}
 .fw{width:100%;height:100%;display:block}
 .fw .nd{cursor:pointer}
 .fw .nd:focus{outline:none}
@@ -1834,7 +1865,7 @@ const CH=[['find','Find'],['scan','Scan'],['how','How AI picks'],['score','Score
 /* links to chapters that were folded in: Rivals is on the Score leaderboard, Worth it? is the Plan's "Will it pay?" step */
 const HALIAS={rival:['score',1],worth:['plan',1],value:['score',2]};
 const hgo=h=>{const a=HALIAS[h];if(a){go(a[0],a[1]);return true}if(CH.some(c=>c[0]===h)){go(h);return true}return false};
-const STEPS={how:6,score:3,ask:2,checks:2,plan:4,prop:1};
+const STEPS={how:6,score:3,ask:2,checks:3,plan:4,prop:1};
 let cur='find',step=0;
 function go(id,s){if(!D&&id!=='find'&&!(id==='scan'&&LIVE))id='find';const moved=id!==cur;cur=id;step=s||0;if(moved&&matchMedia(MQ).matches)scrollTo(0,0);if(location.hash.slice(1)!==id){if(moved&&D&&cur!=='find'&&location.hash.length>1&&!go.pop)history.pushState(null,'',location.search+'#'+id);else history.replaceState(null,'',location.search+'#'+id)}render()}
 addEventListener('popstate',()=>{const h=location.hash.slice(1);if(D&&h!==cur){go.pop=1;hgo(h);go.pop=0}});
@@ -2105,7 +2136,7 @@ function sumGauge(){const sc=D.score,cx=110,cy=115,R=90,pt=(v,r)=>{const a=Math.
   (sc.you>0?'<path d="M20 115 A90 90 0 0 1 '+e[0].toFixed(1)+' '+e[1].toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="16" stroke-linecap="round"/>':'')+
   mk(sc.avg,'#5A647A','avg '+sc.avg,same?-12:0)+(sc.top!=null&&sc.top!==sc.you?mk(sc.top,'#FF5A3C','top '+sc.top,same?12:sc.top>85?-6:6):'')+
   '<text x="110" y="104" text-anchor="middle" class="sgn">'+sc.you+'</text><text x="110" y="122" text-anchor="middle" class="sgc">AI score</text></svg>'}
-STAGE.addEventListener('click',e=>{if(cur!=='prop')return;const b=e.target.closest('[data-sumck]');if(!b)return;hubSel=+b.dataset.sumck;hubFound=0;go('checks',1)});
+STAGE.addEventListener('click',e=>{if(cur!=='prop')return;const b=e.target.closest('[data-sumck]');if(!b)return;hubSel=+b.dataset.sumck;hubFound=0;go('checks',2)});
 /* How AI picks: the six rules, taught before the score so the owner knows what the numbers mean. One rule per step.
    Same words as the story page (RULEW and LRT in story.tpl.html): change them in both. */
 const HOWR=[['People ask, they don\'t search','People stopped searching. <em>They started asking.</em>','Two words in a box became a whole question, asked the way you\'d ask a friend.','Longer questions carry more detail, like open Saturday or good for beginners. AI picks the business whose information matches all of it.'],
@@ -2392,7 +2423,7 @@ function flowOpen(i){const r=FLOWROWS[i];if(!r)return;const E=FLOWE,strip=n=>Str
  const prev=document.activeElement;document.body.appendChild(w);requestAnimationFrame(()=>w.classList.add('on'));const x=w.querySelector('.x');x&&x.focus();
  const close=()=>{w.classList.remove('on');setTimeout(()=>w.remove(),200);document.removeEventListener('keydown',k,true);if(prev&&document.contains(prev))prev.focus()};
  const k=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',k,true);
- w.addEventListener('click',e=>{if(e.target.closest('[data-gpx]'))return close();if(e.target.closest('[data-flgo]')){close();go('checks',1)}})}
+ w.addEventListener('click',e=>{if(e.target.closest('[data-gpx]'))return close();if(e.target.closest('[data-flgo]')){close();go('checks',2)}})}
 STAGE.addEventListener('click',e=>{const r=e.target.closest('[data-flow]');if(r&&!e.target.closest('button,a'))flowOpen(+r.dataset.flow)});
 STAGE.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('[data-flow]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flowOpen(+r.dataset.flow)}});
 /* ---------- 11 CHECKS hub ---------- */
@@ -2451,9 +2482,36 @@ function hubCard(i,mode){if(mode==='svc')fixLoad();const c=CK[i],st=ST[stName(c.
  const F=(D.found||{})[c.c],nf=F&&F.r?F.r.length:0,tg=nf?'<div class="hfv" role="tablist"><button type="button" role="tab" data-hf="0" class="'+(hubFound?'':'on')+'" aria-selected="'+!hubFound+'">Summary</button><button type="button" role="tab" data-hf="1" class="'+(hubFound?'on':'')+'" aria-selected="'+!!hubFound+'">What we found · '+nf+'</button></div>':'';
  return '<div class="card dt"><div class="rowx"><span class="kick">Check '+String(i+1).padStart(2,'0')+'</span><span class="pill '+st[1]+'">'+st[0]+'</span>'+nav+'</div><div class="ttl" style="font-size:calc(2.3*var(--u))">'+(c.c==='Google profile'&&(B.addr||B.full)?'<button type="button" class="gplink" data-gp title="See your Google profile">'+X(nm)+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':X(nm))+'</div>'+tg+(hubFound&&nf?'<div class="fwrap">'+foundHTML(c)+'</div>':hero+webTested(c,m)+'<div class="say">'+X(c.i)+'</div>'+bars)+'</div>'}
 let WMODE=null; /* the wheel's last mode: switching between What we do (blue) and Your results (red, amber, green) animates the color change */
-function vChecks(){const mode=step===0?'svc':'status';const flip=WMODE&&WMODE!==mode;WMODE=mode;const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
+function ckTabs(){return '<div class="tabs" role="tablist">'+(MOB()?['Blueprint','What we do','Results']:['Your Blueprint','What we do','Your results']).map((t,i)=>'<button type="button" role="tab" class="'+(step===i?'on':'')+'" data-step-set="'+i+'" aria-selected="'+(step===i)+'">'+(i+1)+' · '+t+'</button>').join('')+'</div>'}
+/* Your Blueprint (11 checks, step 0): the business's own registry page, a single source of truth that our team keeps with them.
+   It pulls in what's already online (good and bad), they fix it in one place, we send it back out to the sites AI reads, and the
+   page itself is written for AI to read. The page mock uses only the audit's own facts; missing ones are left out. Plays once. */
+const BPSRC=['Google','Bing','Apple Maps','Yelp','Facebook','Foursquare','BBB','Yellow Pages'];
+const BPAI=[['ChatGPT','#111'],['Gemini','#8E75B2'],['Perplexity','#1F8A8A'],['Claude','#D97757'],['Google AI Overview','#34A853']];
+function vBlue(){const nm=B.full||ME||'Your business',rv=B.reviews?fmt(B.reviews)+' reviews':'',rt=B.rating?B.rating+'★':'';
+ const sv=svcList().slice(0,4).map(x=>x.n);const site=String(B.site||B.domain||'').replace(/^https?:\/\//,'').replace(/\/.*$/,'');
+ const rows=[['Address',B.addr],['Phone',B.phone],['Website',site]].filter(x=>x[1]);
+ const page='<div class="bpp"><div class="bpbar"><i></i><i></i><i></i><span>Local AI Registry · Your Blueprint</span></div>'+
+  '<div class="bphd"><span class="bplg">'+X(String(nm).trim().charAt(0).toUpperCase())+'</span><div><b>'+X(nm)+'</b>'+(rt||rv?'<small>'+X([rt,rv].filter(Boolean).join(' · '))+'</small>':'')+'</div><span class="bpver">Built for AI</span></div>'+
+  rows.map(x=>'<div class="bprow"><span>'+x[0]+'</span><b>'+X(x[1])+'</b></div>').join('')+
+  (sv.length?'<div class="bprow bpsv"><span>Services</span><b>'+sv.map(x=>'<i>'+X(x)+'</i>').join('')+'</b></div>':'')+
+  '<div class="bpmore"><span>Hours</span><span>Photos</span><span>Questions '+qnoun()+'s ask</span><span>Awards and press</span></div></div>';
+ const arrow=(t,dir,k)=>'<div class="bparr bp'+dir+' bpk'+k+'"><svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="'+(dir==='l'?'M118 7H8':'M2 7H112')+'"/><path class="bph" d="'+(dir==='l'?'M14 1L4 7l10 6':'M106 1l10 6-10 6')+'"/></svg><span>'+t+'</span></div>';
+ const steps=[['We pull it all in','Everything already online about your business, good and bad, comes into your Blueprint.'],
+  ['You fix it in one place','Our team works on it with you: correct what\'s wrong, add what AI should know. One update, not 30 logins.'],
+  ['We send it everywhere','Your Blueprint is connected to the sites AI reads, both ways, so they all say the same thing and stay in sync.'],
+  ['AI reads it first','It\'s written and structured for AI, so it\'s one of the first places AI looks, and it backs up the recommendation.']];
+ STAGE.innerHTML='<div class="scr">'+top()+'<div class="body bpwrap"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:calc(2*var(--u))"><div><div class="kick">What is your Blueprint?</div><div class="ttl">One page about your business. <em>Every AI reads it.</em></div></div>'+
+  '<div class="col" style="align-items:flex-end;gap:calc(.6*var(--u))">'+ckTabs()+'<div class="hint">Next: the 11 things it powers →</div></div></div>'+
+  '<div class="card bpd'+(RM?'':' bpgo')+'"><div class="bpcol bpsrc"><div class="kick">Where AI looks today</div>'+BPSRC.map((x,i)=>'<span class="bps" style="--i:'+i+'">'+x+'</span>').join('')+'<span class="bps bpx" style="--i:8">Your website, reviews, news +20 more</span></div>'+
+  '<div class="bpmid">'+arrow('We pull in what\'s out there','r',1)+arrow('We send out the fixes','l',3)+'</div>'+
+  '<div class="bpcol bpcen"><div class="kick">Your Blueprint: one source of truth</div>'+page+'<div class="bpwho">Like a Yelp page for your business, built for AI. Kept right by our team, with you.</div></div>'+
+  '<div class="bpmid">'+arrow('AI reads it first','r',4)+'</div>'+
+  '<div class="bpcol bpai"><div class="kick">And recommends you</div>'+BPAI.map((x,i)=>'<span class="bpa" style="--i:'+i+'"><i style="background:'+x[1]+'"></i>'+x[0]+'</span>').join('')+'</div></div>'+
+  '<div class="bpst">'+steps.map((x,i)=>'<div class="bpstp" style="--i:'+i+'"><em>'+(i+1)+'</em><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div></div></div>'}
+function vChecks(){if(step===0)return vBlue();const mode=step===1?'svc':'status';const flip=WMODE&&WMODE!==mode;WMODE=mode;const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
  STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:calc(2*var(--u))"><div><div class="kick">'+(mode==='status'?'How we analyze your business':'What makes us different')+'</div><div class="ttl">'+(mode==='status'?'The 11 things AI checks, <em>and how you did</em>':'One Blueprint. <em>Powering all 11.</em>')+'</div></div>'+
- '<div class="col" style="align-items:flex-end;gap:calc(.6*var(--u))"><div class="tabs" role="tablist"><button type="button" role="tab" class="'+(mode==='svc'?'on':'')+'" data-step-set="0" aria-selected="'+(mode==='svc')+'">1 · What we do</button><button type="button" role="tab" class="'+(mode==='status'?'on':'')+'" data-step-set="1" aria-selected="'+(mode==='status')+'">2 · Your results</button></div>'+(mode==='status'?'<div class="chips"><span class="pill p-p">'+cnt.p+' passed</span><span class="pill p-w">'+cnt.w+' need work</span><span class="pill p-f">'+cnt.f+' failed</span>'+(cnt.u?'<span class="pill p-u">'+cnt.u+' not scored</span>':'')+'</div>':'<div class="hint">Next: see how you did on each →</div>')+'</div></div>'+
+ '<div class="col" style="align-items:flex-end;gap:calc(.6*var(--u))">'+ckTabs()+(mode==='status'?'<div class="chips"><span class="pill p-p">'+cnt.p+' passed</span><span class="pill p-w">'+cnt.w+' need work</span><span class="pill p-f">'+cnt.f+' failed</span>'+(cnt.u?'<span class="pill p-u">'+cnt.u+' not scored</span>':'')+'</div>':'<div class="hint">Next: see how you did on each →</div>')+'</div></div>'+
  '<div class="hub"><div class="card" style="display:grid;place-items:center;padding:calc(.4*var(--u))">'+wheel(mode,hubSel,flip)+'</div>'+hubCard(hubSel,mode)+'</div></div></div>'}
 STAGE.addEventListener('click',e=>{const pt=e.target.closest('.ptabs [data-step-set],.pnext [data-step-set],.wlink[data-step-set]');if(pt&&cur==='plan'){step=+pt.dataset.stepSet;render();return}});
 STAGE.addEventListener('click',e=>{if(cur!=='checks')return;const n=e.target.closest('.nd'),t=e.target.closest('[data-step-set]'),b=e.target.closest('.tbtn'),hf=e.target.closest('[data-hf]');
@@ -2800,7 +2858,7 @@ document.addEventListener('change',e=>{const s=e.target.closest('[data-locsel]')
 STAGE.addEventListener('click',e=>{const r=e.target.closest('[data-loc]');if(r&&BRAND)brandSwitch(+r.dataset.loc,1)},true);
 const usd=v=>v==null?'–':'$'+fmt(Math.round(v));
 function vBrand(){const T=BRAND.st,N=T.length,nm=X(BRAND.name),pct=x=>x.ait?Math.round(100*x.share)+'%':'–';
- const sum=k=>T.reduce((a,x)=>a+(x[k]||0),0),open=(x,go)=>' data-loc="'+x.i+'" data-go="'+go+'" tabindex="0" role="button" title="Open '+X(x.loc)+'"';
+ const sum=k=>T.reduce((a,x)=>a+(x[k]||0),0),open=(x,go)=>' data-loc="'+x.i+'" data-go="'+go+'"'+(go==='checks'?' data-gs="2"':'')+' tabindex="0" role="button" title="Open '+X(x.loc)+'"';
  let ttl,body,foot='';
  if(step===0){const lead=T.slice().sort((a,b)=>(b.worth||0)-(a.worth||0))[0],W=BRAND.tot.w,sh=BRAND.tot.shared;
   ttl=N+' locations. <em>'+N+' local races.</em>';
