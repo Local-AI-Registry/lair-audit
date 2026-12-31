@@ -17,7 +17,7 @@ await p.goto(U);await p.evaluate(()=>{localStorage.clear()});
  await p.goto(U);if(await p.evaluate(()=>localStorage.getItem('lair-team')))fail('refused key was kept');p.off('request',cnt);await p.unroute('**/audits/**')}
 await p.route('**/audits/**',r=>r.fulfill({status:200,headers:CORS,contentType:'application/json',body:JSON.stringify({id:'NS1',status:'done',slug:'illume-med-spa',d:SET})}));
 await p.evaluate(()=>{localStorage.setItem('lair-team','test-key');localStorage.setItem('lair-intro:a:NOTSCORED1','1')});
-await p.goto(U+'?audit=NOTSCORED1#checks');await p.waitForTimeout(1500);await p.keyboard.press('ArrowRight');await p.waitForTimeout(600);
+await p.goto(U+'?audit=NOTSCORED1#checks');await p.waitForTimeout(1500);await p.keyboard.press('ArrowRight');await p.waitForTimeout(400);await p.keyboard.press('ArrowRight');await p.waitForTimeout(600);
 const pills=await p.$$eval('#stage .chips .pill',e=>e.map(x=>x.textContent));
 if(pills.join('|')!=='0 passed|8 need work|2 failed|1 not scored')fail('totals:',pills.join(' | '));
 const col=await p.$eval('#stage .nd[data-i="'+WI+'"]',n=>{const c=n.querySelector('circle');return c?getComputedStyle(c).getPropertyValue('--b')||c.getAttribute('stroke'):''}).catch(()=>'');

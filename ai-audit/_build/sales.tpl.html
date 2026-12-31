@@ -222,6 +222,37 @@
 
 /* ---------- hub ---------- */
 .hub{flex:1;display:grid;grid-template-columns:1.12fr 1fr;gap:calc(1.3*var(--u));min-height:0}
+.bpwrap{gap:calc(1.1*var(--u))}
+.bpd{flex:1;min-height:0;display:grid;grid-template-columns:.95fr .5fr 1.9fr .45fr .85fr;align-items:center;gap:calc(.6*var(--u));padding:calc(1.3*var(--u)) calc(1.6*var(--u))}
+.bpcol{display:flex;flex-direction:column;gap:calc(.5*var(--u));min-width:0}.bpcol>.kick{margin-bottom:calc(.2*var(--u))}
+.bps,.bpa{display:flex;align-items:center;gap:calc(.5*var(--u));border:1px solid var(--rule);border-radius:99px;padding:calc(.35*var(--u)) calc(.9*var(--u));font-size:calc(.95*var(--u));font-weight:600;background:#fff}
+.bpx{border-style:dashed;color:#5B6474;font-weight:500;border-radius:12px}
+.bpa i{width:calc(.7*var(--u));height:calc(.7*var(--u));border-radius:50%;flex:none}
+.bpmid{display:flex;flex-direction:column;gap:calc(1.6*var(--u))}
+.bparr{display:flex;flex-direction:column;gap:calc(.3*var(--u));text-align:center;font-size:calc(.8*var(--u));font-weight:600;color:var(--blue)}.bparr svg{width:100%;height:calc(1*var(--u));overflow:visible}
+.bparr path{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}.bparr .bph{stroke-dasharray:none}
+.bpp{border:1px solid var(--rule);border-radius:16px;box-shadow:0 14px 40px rgba(11,26,46,.1);background:#fff;overflow:hidden}
+.bpcen{align-self:stretch;min-height:0}.bpcen .bpp{flex:1;min-height:0;display:flex;flex-direction:column}
+.bpshot{flex:1;min-height:calc(14*var(--u));position:relative;background:#F3F0EA}
+.bpscr{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(11,26,46,.25) transparent}.bpscr img{width:100%;height:auto;display:block}
+.bpscr:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.bphint{position:absolute;left:50%;bottom:calc(.8*var(--u));transform:translateX(-50%);background:rgba(11,26,46,.82);color:#fff;border-radius:99px;padding:calc(.3*var(--u)) calc(.9*var(--u));font-size:calc(.8*var(--u));font-weight:600;pointer-events:none;transition:opacity .3s;white-space:nowrap}
+.bpshot.seen .bphint{animation:none;opacity:0}.bpgo .bphint{animation:bpin .4s 2.2s both}
+.bpbar{display:flex;align-items:center;gap:6px;background:#F3F5F9;padding:calc(.5*var(--u)) calc(.9*var(--u));font-size:calc(.75*var(--u));color:#5B6474}.bpbar i{width:8px;height:8px;border-radius:50%;background:#D5DAE3}.bpbar span{margin-left:8px}
+.bpwho{font-size:calc(.85*var(--u));color:#33415C;text-align:center;line-height:1.4}
+.bpst{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(.9*var(--u))}
+.bpstp{display:grid;grid-template-columns:auto 1fr;column-gap:calc(.7*var(--u));row-gap:2px;border:1px solid var(--rule);border-radius:14px;padding:calc(.8*var(--u)) calc(1*var(--u));font-size:calc(.85*var(--u));line-height:1.4;color:#33415C}
+.bpstp em{grid-row:span 2;font-style:normal;width:calc(1.8*var(--u));height:calc(1.8*var(--u));border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}.bpstp b{color:var(--ink);font-size:calc(.95*var(--u))}
+.bpgo .bps,.bpgo .bpa{animation:bpin .4s both;animation-delay:calc(var(--i)*.06s)}.bpgo .bpa{animation-delay:calc(2s + var(--i)*.1s)}
+.bpgo .bpp{animation:bpin .5s .9s both}.bpgo .bpwho{animation:bpin .5s 1.4s both}
+.bpgo .bparr path{animation:bpdraw .7s both}.bpgo .bpk1 path{animation-delay:.5s}.bpgo .bpk3 path{animation-delay:1.3s}.bpgo .bpk4 path{animation-delay:1.7s}
+.bpgo .bparr span{animation:bpin .4s both}.bpgo .bpk1 span{animation-delay:.6s}.bpgo .bpk3 span{animation-delay:1.4s}.bpgo .bpk4 span{animation-delay:1.8s}
+.bpst .bpstp{animation:bpin .4s both;animation-delay:calc(2.4s + var(--i)*.15s)}
+@keyframes bpin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes bpdraw{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.bpst .bpstp{animation:none}}
+@media (max-width:760px),(max-aspect-ratio:4/5){.bpd{grid-template-columns:1fr;gap:12px}.bpmid{flex-direction:row;justify-content:center;gap:24px}.bparr{width:auto}.bparr svg{display:none}.bpr span::before{content:"↓ "}.bpl span::before{content:"↑ "}.bparr span{font-size:13px}
+ .bpshot{flex:none;aspect-ratio:4/5} .bpsrc,.bpai{flex-direction:row;flex-wrap:wrap}.bpsrc>.kick,.bpai>.kick{width:100%}.bpst{grid-template-columns:1fr}}
 .fw{width:100%;height:100%;display:block}
 .fw .nd{cursor:pointer}
 .fw .nd:focus{outline:none}
@@ -1161,7 +1192,12 @@ body.maplive.maptracked .scan4 .sweep{opacity:.8}
 }
 /* Blueprint slide: each check's "how we fix it" illustration fills the rest of the card */
 :root{--rule2:#E6EAF0}
-.fixill{flex:1;min-height:calc(10*var(--u));display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:calc(1*var(--u));padding:calc(.8*var(--u));overflow:hidden}
+.fixill{flex:1;min-height:calc(10*var(--u));display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#F7F8FB 0%,#EEF2FD 100%);border:1px solid var(--rule);border-radius:calc(1*var(--u));padding:calc(.8*var(--u));overflow:hidden}
+/* the classic page's drawings, restyled to the LocalAIRegistry.com look: hairline strokes at any size, grey card outlines with a soft shadow */
+.fixill svg *{vector-effect:non-scaling-stroke}
+.fixill svg rect[stroke="var(--blue)"],.fixill svg path[stroke="var(--blue)"][fill="#fff"],.fixill svg rect[stroke="var(--ink)"]{stroke:#D5DAE3;stroke-width:1.2}
+.fixill svg rect[fill="#fff"][stroke]{filter:drop-shadow(0 3px 6px rgba(11,26,46,.08))}
+.fixill svg [stroke-dasharray]{stroke-width:1.2}
 .fixill:empty{background:transparent}
 .fixill .stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
 .fixill svg{width:100%;height:100%;max-height:calc(26*var(--u));display:block}
@@ -1204,6 +1240,12 @@ body.maplive.maptracked .scan4 .sweep{opacity:.8}
 [data-flow]{cursor:pointer;transition:background .15s}
 [data-flow]:hover{background:rgba(31,79,224,.04)}[data-flow]:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .flhint{color:var(--blue);font-weight:600}
+.akd{display:inline-block;vertical-align:middle;margin-left:calc(.5*var(--u));background:var(--bg2,#EEF1F6);color:var(--mute,#5B6474);border-radius:6px;padding:0 calc(.5*var(--u));font:600 calc(.75*var(--u))/1.7 var(--fb);white-space:nowrap}
+.akd.sv{background:var(--blue-t);color:var(--blue)}
+.ahow{border-top:1px solid var(--rule);padding-top:calc(.6*var(--u));font-size:calc(.9*var(--u))}.ahow summary{cursor:pointer;color:var(--blue);font-weight:700;list-style:none}.ahow summary::-webkit-details-marker{display:none}.ahow summary::after{content:" ›"}.ahow[open] summary::after{content:" ‹"}
+.ahow ul{margin:calc(.6*var(--u)) 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(.5*var(--u)) calc(1.6*var(--u))}.ahow li{line-height:1.45;color:var(--ink2,#33415C)}.ahow li b{display:block;color:var(--ink,#0E1A33)}
+.ahow:not([open]) ul{display:none}
+@media (max-width:760px){.ahow ul{grid-template-columns:1fr}}
 .flcard{width:min(1180px,100%)!important;max-height:calc(100dvh - 40px)!important;overflow:auto}
 .flcard .gph b{font:500 22px/1.25 var(--fu)}.flbad{color:var(--red);font-weight:600}.flok{color:var(--ok);font-weight:600}
 .flw{display:grid;grid-template-columns:1fr 1.1fr 1.3fr 1.7fr 1.2fr;gap:14px;align-items:start}
@@ -1272,7 +1314,7 @@ body.maplive.maptracked .scan4 .sweep{opacity:.8}
 .fromu{display:inline-block;vertical-align:middle;margin-left:calc(.5*var(--u));background:var(--blue-t);color:var(--blue);border-radius:6px;padding:0 calc(.5*var(--u));font:700 calc(.8*var(--u))/1.7 var(--fb);white-space:nowrap}
 /* ---------- customers ask AI: one grid per page ---------- */
 .astat{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(1.2*var(--u))}
-.astat>div{background:var(--card);border-radius:calc(1.2*var(--u));box-shadow:var(--shadow);padding:calc(1*var(--u)) calc(1.4*var(--u));display:flex;align-items:baseline;gap:calc(1*var(--u))}
+.astat>div{background:var(--card);border-radius:calc(1.2*var(--u));box-shadow:var(--shadow);padding:calc(.75*var(--u)) calc(1.3*var(--u));display:flex;align-items:baseline;gap:calc(1*var(--u))}
 .astat b{font:800 calc(2.6*var(--u))/1 var(--fu);color:var(--ink);white-space:nowrap}.astat b small{font-size:.5em;color:var(--muted)}
 .astat span{font-size:calc(1.05*var(--u));color:var(--body)}
 .amx{flex:1;min-height:0;gap:calc(.4*var(--u))}
@@ -1290,7 +1332,17 @@ body.maplive.maptracked .scan4 .sweep{opacity:.8}
 .aq{color:var(--ink);font-weight:600;min-width:0}.aq small{display:block;font-weight:500;color:var(--muted);font-size:calc(.95*var(--u))}
 .av{font:700 calc(1.15*var(--u)) var(--fu);color:var(--ink);font-variant-numeric:tabular-nums}
 .ac{justify-self:center;width:calc(1.9*var(--u));height:calc(1.9*var(--u));border-radius:50%;display:inline-grid;place-items:center;font:800 calc(1*var(--u)) var(--fb);vertical-align:middle}
-.ac.y{background:var(--ok);color:#fff}.ac.n{background:var(--bg);color:var(--grey)}.ac.u{box-shadow:inset 0 0 0 1.5px var(--grey);opacity:.5}
+.ac.y{background:var(--ok);color:#fff}
+.ac.r1{background:var(--ok);color:#fff}.ac.r2{background:#E7F5EC;color:#17703D;box-shadow:inset 0 0 0 1.5px #17703D}.ac.r4{background:#FFF4DE;color:#8A5A12;box-shadow:inset 0 0 0 1.5px #E3A93B}.ac.k{background:#E7F5EC;color:#17703D;box-shadow:inset 0 0 0 1.5px #17703D}
+.ama .ah,.ama .ar{grid-template-columns:minmax(0,2.3fr) minmax(0,.6fr) repeat(var(--n),minmax(0,.72fr)) minmax(0,1.7fr)}
+.ama .ah>span:last-child,.ama .ap{text-align:left}
+.aab{font-weight:600;color:var(--ink);font-size:calc(.98*var(--u))}.aab small{color:var(--muted);font-weight:500}.aab.ok{color:#17703D}
+.afoot{display:flex;flex-wrap:wrap;align-items:flex-start;gap:calc(.4*var(--u)) calc(1.4*var(--u));font-size:calc(.85*var(--u));color:var(--muted)}.afoot p{margin:0;flex:1 1 0;min-width:0;line-height:1.45}.afoot b{color:var(--ink);font-weight:700}
+.afoot .ahow{border-top:0;padding-top:0;flex:none}.afoot .ahow[open]{flex-basis:100%;order:2}
+.ama~.aspot,.astat+.ama{margin-top:0}
+.ama .tblw.arows>.ar{padding:calc(.5*var(--u)) 0}
+.aspot{display:flex;flex-wrap:wrap;align-items:center;gap:calc(.6*var(--u));background:#FDF3F0;border:1px solid #F6DCD4;border-radius:calc(1*var(--u));padding:calc(.6*var(--u)) calc(1.1*var(--u));font-size:calc(1*var(--u))}
+.aspot>b{color:var(--ink);margin-right:calc(.4*var(--u))}.aspot .nchip i{font-style:normal;color:#B42318;font-weight:800;margin-left:4px}.aspot .hint{color:#8A3B2A}.ac.n{background:var(--bg);color:var(--grey)}.ac.u{box-shadow:inset 0 0 0 1.5px var(--grey);opacity:.5}
 .p-u{background:#EEF0F3;color:#5A647A}
 .alg{display:flex;flex-wrap:wrap;align-items:center;gap:calc(.6*var(--u)) calc(1.4*var(--u));padding-top:calc(.6*var(--u));border-top:1px solid var(--rule)}
 .alg.volnote{border-top:0;padding-top:calc(.3*var(--u));color:var(--mute,#6B7A90)}.alg.volnote b{font-weight:700;margin-right:.2em}
@@ -1312,6 +1364,8 @@ body.maplive.maptracked .scan4 .sweep{opacity:.8}
  .amx:not(.am2) .ar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;padding:12px 0}
  .amx:not(.am2) .ar .aq,.amx:not(.am2) .ar .av{flex:0 0 100%}.amx .ar .av{text-align:left;font:600 12.5px var(--fb);color:var(--muted)}.amx .ar .av::after{content:" searches a month"}.amx .ar .av.nv{display:none}
  .amx .ar .ap{margin-left:auto}
+ .amx.ama .ar .ac::before{content:attr(data-e) " " attr(data-l)}
+ .ama .ar .ap{flex:0 0 100%;margin-left:0;font-size:13px}.ama .ar .ap::before{content:"Above you on Google's map: ";color:var(--muted);font:600 12.5px var(--fb)}.aspot{font-size:13px;padding:10px 12px}
  .amx .ar .ac{width:auto;min-width:30px;height:26px;padding:0 7px;border-radius:99px;font-size:0;display:inline-flex;align-items:center;justify-content:center}.amx .ar .ac::before{content:attr(data-l);font:700 11px/1 var(--fb)}
  .amx .ar .ac.u{opacity:.45}
  .am2 .ar{grid-template-columns:1fr;row-gap:6px}.am2 .apk::before{content:"Google map ";font:600 12.5px var(--fb);color:var(--muted);margin-right:6px}.am2 .anm::before{content:"AI ";font:600 12.5px var(--fb);color:var(--muted);margin-right:2px}.am2 .ar .apk,.am2 .ar .anm{grid-column:1}
@@ -1691,28 +1745,62 @@ html,body,#stage{background:#fff}
 .bwline{margin-top:calc(.3*var(--u));font-size:calc(1.05*var(--u));color:var(--muted)}.bwline b{color:var(--ink)}
 .perloc{font-size:.45em;color:inherit;opacity:.8;margin-left:.3em}
 @media (max-width:760px),(max-aspect-ratio:4/5){.lgb b{display:none}.bt thead{display:none}.bt,.bt tbody,.bt tr,.bt td,.bt th{display:block}.bt tbody tr{border-radius:14px;padding:6px 0;margin-bottom:8px}.bt td,.bt tbody th{padding:4px 14px}.bt tbody tr>:first-child,.bt tbody tr>:last-child{border-radius:0}.bt tfoot tr{display:flex;flex-wrap:wrap}.bt td[data-l]{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.bt td[data-l]::before{content:attr(data-l);color:var(--muted);font:600 12px/1.3 var(--fu);text-align:left;flex:0 0 45%}}
-/* How AI picks, illustrated (culture book / Wrapped look) */
-.hwstop{color:var(--coral)}
+/* How AI picks: product-screen panels in the LocalAIRegistry.com / Lumis look (hairlines, soft shadows, real data) */
 .hwg{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:calc(1.6*var(--u));flex:1;min-height:0}
-.hwstage{display:flex;flex-direction:column;min-height:0;background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);overflow:hidden}
-.hwpaper{flex:1;min-height:0;display:grid;place-items:center;background:#F4F1EA radial-gradient(circle,rgba(11,26,46,.14) 1.1px,transparent 1.3px) 0 0/16px 16px;border-bottom:3px solid var(--ink);padding:calc(.8*var(--u))}
-.hwart{width:100%;height:100%;max-height:100%;display:block}
+.hwstage{display:flex;flex-direction:column;min-height:0;background:#fff;border:1px solid var(--rule);border-radius:20px;box-shadow:0 18px 50px rgba(11,26,46,.07);overflow:hidden}
+.hwpaper{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#F7F8FB 0%,#EEF2FD 100%);border-bottom:1px solid var(--rule);padding:calc(1.2*var(--u)) calc(1.6*var(--u));overflow:hidden}
 .hwtxt{padding:calc(1.1*var(--u)) calc(1.6*var(--u)) calc(1.2*var(--u))}.hwtxt p{margin:0;font-size:calc(1.2*var(--u));line-height:1.45;color:var(--ink);font-weight:600}.hwtxt p.hm{margin-top:calc(.35*var(--u));color:var(--muted);font-weight:500;font-size:calc(1.02*var(--u))}
-.hwlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(.7*var(--u));min-height:0}
-.hwr{display:flex;align-items:center;gap:calc(1*var(--u));padding:calc(.6*var(--u)) calc(1*var(--u));border-radius:16px;border:2px solid transparent;flex:1;min-height:0;transition:background .3s,border-color .3s,transform .3s}
-.hwr .hwico{width:calc(3.4*var(--u));height:calc(3.4*var(--u));flex:none}
-.hwr span{display:flex;flex-direction:column;gap:2px;min-width:0}.hwr i{font:800 calc(.78*var(--u))/1 var(--fu);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-style:normal}.hwr i u{text-decoration:none;color:var(--ok)}
-.hwr b{font:700 calc(1.15*var(--u))/1.25 var(--fu);color:var(--ink)}
-.hwr.done{cursor:pointer}.hwr.done:hover{background:#F4F1EA}
-.hwr.on{background:#fff;border-color:var(--ink);box-shadow:4px 4px 0 var(--ink);transform:translateX(-4px)}.hwr.on i{color:var(--blue)}
-.hwr.soon b{color:#A8AFBA;font-weight:600}
-.hwgo .hwk{opacity:0;animation:hwin .5s cubic-bezier(.2,.9,.3,1.3) forwards;transform-box:fill-box;transform-origin:center}
-.hwgo .hwk1{animation-delay:.05s}.hwgo .hwk2{animation-delay:.3s}.hwgo .hwk3{animation-delay:.5s}.hwgo .hwk4{animation-delay:.75s}.hwgo .hwk5{animation-delay:.95s}
-.hwgo .hwfl{animation-name:hwflow;animation-timing-function:ease-out}
-@keyframes hwin{from{opacity:0;scale:.82}to{opacity:1;scale:1}}
-@keyframes hwflow{from{opacity:0;stroke-dashoffset:60}to{opacity:1;stroke-dashoffset:0}}
-@media (max-width:760px),(max-aspect-ratio:4/5),(max-height:500px){.hwg{grid-template-columns:1fr;gap:14px}.hwpaper{flex:none;aspect-ratio:560/330;padding:6px}.hwtxt{padding:12px 14px}.hwtxt p{font-size:15px}.hwtxt p.hm{font-size:14px}
- .hwlist{gap:6px}.hwr{padding:8px 10px;flex:none}.hwr .hwico{width:34px;height:34px}.hwr b{font-size:15px}.hwr i{font-size:10px}.hwr.soon{display:none}.hwstage{box-shadow:4px 4px 0 var(--ink)}}
+.hwlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(.5*var(--u));min-height:0}
+.hwr{display:flex;align-items:center;gap:calc(1*var(--u));padding:calc(.6*var(--u)) calc(1*var(--u));border-radius:14px;border:1px solid transparent;flex:1;min-height:0;transition:background .3s,border-color .3s,box-shadow .3s}
+.hwr span{display:flex;flex-direction:column;gap:3px;min-width:0}.hwr i{font:700 calc(.74*var(--u))/1 var(--fu);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-style:normal}.hwr i u{text-decoration:none;color:var(--ok)}
+.hwr b{font-weight:600;font-size:calc(1.12*var(--u));line-height:1.25;color:var(--ink)}
+.hwr.done{cursor:pointer}.hwr.done:hover{background:#F5F7FB}
+.hwr.on{background:#fff;border-color:var(--rule);box-shadow:0 10px 30px rgba(11,26,46,.08)}.hwr.on i{color:var(--blue)}
+.hwr.soon b{color:#A8AFBA;font-weight:500}
+.hwico{width:calc(2.6*var(--u));height:calc(2.6*var(--u));flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--rule);background:#fff;color:#9AA2B1}
+.hwico svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hwico.on{background:var(--blue);border-color:var(--blue);color:#fff}.hwico.on b{font-weight:700;font-size:calc(1.05*var(--u));color:#fff}
+.hwico.done{background:#E7F5EC;border-color:#E7F5EC;color:#17703D}.hwico.done svg{stroke-width:2.2}
+.hp{width:100%;max-width:calc(46*var(--u));display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:calc(1*var(--u))}
+.hpc{flex:1 1 0;min-width:0;background:#fff;border:1px solid var(--rule);border-radius:14px;box-shadow:0 12px 34px rgba(11,26,46,.08);padding:calc(1*var(--u)) calc(1.1*var(--u));display:flex;flex-direction:column;gap:calc(.6*var(--u))}
+.hpwide{flex-basis:100%}
+.hpk{font:700 calc(.72*var(--u))/1.2 var(--fu);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hpm{font-size:calc(.85*var(--u));color:var(--muted);line-height:1.4;margin-top:auto}
+.hps{flex-basis:100%;font-size:calc(.72*var(--u));color:#8C94A3}.hps b{font-weight:600;color:#5A647A}
+.hpq{display:flex;align-items:center;gap:calc(.6*var(--u));border:1px solid var(--rule);border-radius:99px;padding:calc(.55*var(--u)) calc(1*var(--u));font-size:calc(1.05*var(--u));color:var(--ink);box-shadow:0 1px 2px rgba(11,26,46,.06)}
+.hpq svg{width:calc(1.1*var(--u));height:calc(1.1*var(--u));fill:none;stroke:#8C94A3;stroke-width:1.8;flex:none}
+.hpar{align-self:center;color:var(--blue);font-size:calc(1.4*var(--u));flex:none}
+.hpchat{background:#F3F5F9;border-radius:14px 14px 14px 4px;padding:calc(.7*var(--u)) calc(.9*var(--u));font-size:calc(1*var(--u));line-height:1.45;color:var(--ink)}
+.hptags{display:flex;flex-wrap:wrap;gap:6px}.hptags span{font-size:calc(.78*var(--u));font-weight:600;color:var(--blue);background:#EEF2FD;border-radius:6px;padding:2px 8px}
+.hpqq{font-size:calc(.9*var(--u));font-weight:600;color:var(--ink)}
+.hpg{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}.hpg li{display:flex;align-items:center;gap:8px;font-size:calc(.85*var(--u));min-height:calc(1.5*var(--u))}
+.hpg li i{font-style:normal;width:calc(1.3*var(--u));height:calc(1.3*var(--u));border-radius:50%;background:#F3F5F9;display:grid;place-items:center;font-size:calc(.68*var(--u));font-weight:700;color:#5A647A;flex:none}
+.hpg li b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.hpg li.me b{color:var(--blue)}.hpg li .hpt{margin-left:auto}
+.hpg li.sk u{flex:1;height:7px;border-radius:4px;background:#EEF0F4;max-width:70%}
+.hpn{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.hpn li,.hpme{display:flex;align-items:center;gap:8px;font-size:calc(.88*var(--u))}
+.hpn b,.hpme b{font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hpn .hpt,.hpme .hpt{margin-left:auto;flex:none}
+.hpme{border-top:1px solid var(--rule);padding-top:8px}.hpme.out b{color:#B42318}
+.hpav{width:calc(1.5*var(--u));height:calc(1.5*var(--u));border-radius:6px;background:#EEF2FD;color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:calc(.72*var(--u));flex:none}
+.hpme.out .hpav{background:#FDECEA;color:#B42318}
+.hpt{display:inline-block;font-weight:600;font-size:calc(.72*var(--u));line-height:1;border-radius:99px;padding:4px 9px;white-space:nowrap;vertical-align:middle}
+.hpt.ok{background:#E7F5EC;color:#17703D}.hpt.bad{background:#FDECEA;color:#B42318}.hpt.warn{background:#FFF4DE;color:#8A5A12}.hpt.mute{background:#F0F2F5;color:#5A647A}.hpt.blue{background:#EEF2FD;color:var(--blue)}
+.hptab{width:100%;border-collapse:collapse;font-size:calc(.88*var(--u))}.hptab th,.hptab td{text-align:left;padding:calc(.42*var(--u)) calc(.5*var(--u));border-top:1px solid var(--rule);font-weight:500;color:var(--ink)}
+.hptab thead th{border-top:0;font:700 calc(.66*var(--u))/1.2 var(--fu);letter-spacing:.12em;text-transform:uppercase;color:#8C94A3;padding-top:0}
+.hptab tbody th{font-weight:600}.hptab td:last-child{text-align:right}.hptab td b{font-weight:700}
+.hptab tr.me th,.hptab tr.me td{background:#F5F8FF}
+.hpbar{display:inline-block;vertical-align:middle;width:calc(7*var(--u));height:7px;border-radius:4px;background:#EEF0F4;margin-right:8px;overflow:hidden}.hpbar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.hplb td small{color:#8C94A3}
+.hpnap{display:flex;flex-wrap:wrap;gap:calc(.5*var(--u)) calc(1.4*var(--u));background:#F5F8FF;border-radius:10px;padding:calc(.55*var(--u)) calc(.8*var(--u))}.hpnap span{display:flex;flex-direction:column;gap:2px;min-width:0}.hpnap i{font-style:normal;font-size:calc(.66*var(--u));letter-spacing:.12em;text-transform:uppercase;color:#8C94A3;font-weight:700}.hpnap b{font-size:calc(.88*var(--u));font-weight:600}
+.hpsum{font-size:calc(.85*var(--u));color:#5A647A}.hpsum b{color:var(--ink)}
+.hpbr{display:flex;align-items:center;gap:6px;background:#F3F5F9;border-radius:8px;padding:calc(.4*var(--u)) calc(.7*var(--u));font-size:calc(.78*var(--u));color:#5A647A}.hpbr i{width:7px;height:7px;border-radius:50%;background:#D5DAE3}.hpbr span{margin-left:6px;font-weight:600;color:var(--ink)}.hpbr em{margin-left:auto;font-style:normal;color:#8C94A3}
+.hploop{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:calc(.78*var(--u));color:#8C94A3}.hploop span{background:#EEF2FD;color:var(--blue);font-weight:600;border-radius:99px;padding:3px 10px}
+.hwgo .hwk{opacity:0;animation:hwin .55s cubic-bezier(.2,.7,.2,1) forwards}
+.hwgo .hwk1{animation-delay:.05s}.hwgo .hwk2{animation-delay:.25s}.hwgo .hwk3{animation-delay:.4s}.hwgo .hwk4{animation-delay:.55s}.hwgo .hwk5{animation-delay:.7s}
+@keyframes hwin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:760px),(max-aspect-ratio:4/5),(max-height:500px){.hwg{grid-template-columns:1fr;gap:14px}.hwpaper{flex:none;padding:12px}.hwtxt{padding:12px 14px}.hwtxt p{font-size:15px}.hwtxt p.hm{font-size:14px}
+ .hwlist{gap:6px}.hwr{padding:8px 10px;flex:none}.hwico{width:32px;height:32px}.hwr b{font-size:15px}.hwr i{font-size:10px}.hwr.soon{display:none}
+ .hp{gap:10px}.hpc{flex-basis:100%;padding:12px}.hpar{display:none}.hpk{font-size:10px}.hptab{font-size:13px}.hptab thead th{font-size:9px}.hpt{font-size:11px}.hpm,.hpsum{font-size:13px}.hps{font-size:11px}
+ .hpq,.hpchat{font-size:14px}.hptags span,.hploop{font-size:12px}.hpg li,.hpn li,.hpme,.hpqq{font-size:13px}.hpg li i{width:20px;height:20px;font-size:10px}.hpav{width:22px;height:22px;font-size:11px}.hpbar{width:60px}.hpnap b{font-size:13px}.hpnap i{font-size:9px}}
 .howf{display:flex;align-items:center;justify-content:flex-end;gap:calc(1.4*var(--u));margin-top:calc(1.4*var(--u));font-size:calc(1.2*var(--u))}
 @media (max-width:760px),(max-aspect-ratio:4/5),(max-height:500px){.howg{grid-template-columns:1fr;gap:10px}.howc{padding:14px 16px;gap:6px}.howc b{font-size:17px}.howc p{font-size:15px}.howc p.hm{font-size:14px}.howc .hn{width:28px;height:28px;font-size:14px}.howc.soon{display:none}.howf{justify-content:flex-start;flex-wrap:wrap;font-size:15px;margin-top:14px}}
 </style>
@@ -1828,7 +1916,7 @@ const CH=[['find','Find'],['scan','Scan'],['how','How AI picks'],['score','Score
 /* links to chapters that were folded in: Rivals is on the Score leaderboard, Worth it? is the Plan's "Will it pay?" step */
 const HALIAS={rival:['score',1],worth:['plan',1],value:['score',2]};
 const hgo=h=>{const a=HALIAS[h];if(a){go(a[0],a[1]);return true}if(CH.some(c=>c[0]===h)){go(h);return true}return false};
-const STEPS={how:6,score:3,ask:2,checks:2,plan:4,prop:1};
+const STEPS={how:6,score:3,ask:2,checks:3,plan:4,prop:1};
 let cur='find',step=0;
 function go(id,s){if(!D&&id!=='find'&&!(id==='scan'&&LIVE))id='find';const moved=id!==cur;cur=id;step=s||0;if(moved&&matchMedia(MQ).matches)scrollTo(0,0);if(location.hash.slice(1)!==id){if(moved&&D&&cur!=='find'&&location.hash.length>1&&!go.pop)history.pushState(null,'',location.search+'#'+id);else history.replaceState(null,'',location.search+'#'+id)}render()}
 addEventListener('popstate',()=>{const h=location.hash.slice(1);if(D&&h!==cur){go.pop=1;hgo(h);go.pop=0}});
@@ -2099,7 +2187,7 @@ function sumGauge(){const sc=D.score,cx=110,cy=115,R=90,pt=(v,r)=>{const a=Math.
   (sc.you>0?'<path d="M20 115 A90 90 0 0 1 '+e[0].toFixed(1)+' '+e[1].toFixed(1)+'" fill="none" stroke="'+col+'" stroke-width="16" stroke-linecap="round"/>':'')+
   mk(sc.avg,'#5A647A','avg '+sc.avg,same?-12:0)+(sc.top!=null&&sc.top!==sc.you?mk(sc.top,'#FF5A3C','top '+sc.top,same?12:sc.top>85?-6:6):'')+
   '<text x="110" y="104" text-anchor="middle" class="sgn">'+sc.you+'</text><text x="110" y="122" text-anchor="middle" class="sgc">AI score</text></svg>'}
-STAGE.addEventListener('click',e=>{if(cur!=='prop')return;const b=e.target.closest('[data-sumck]');if(!b)return;hubSel=+b.dataset.sumck;hubFound=0;go('checks',1)});
+STAGE.addEventListener('click',e=>{if(cur!=='prop')return;const b=e.target.closest('[data-sumck]');if(!b)return;hubSel=+b.dataset.sumck;hubFound=0;go('checks',2)});
 /* How AI picks: the six rules, taught before the score so the owner knows what the numbers mean. One rule per step.
    Same words as the story page (RULEW and LRT in story.tpl.html): change them in both. */
 const HOWR=[['People ask, they don\'t search','People stopped searching. <em>They started asking.</em>','Two words in a box became a whole question, asked the way you\'d ask a friend.','Longer questions carry more detail, like open Saturday or good for beginners. AI picks the business whose information matches all of it.'],
@@ -2108,59 +2196,85 @@ const HOWR=[['People ask, they don\'t search','People stopped searching. <em>The
  ['Trust comes from looking the same everywhere','AI\'s trust is earned <em>by looking the same everywhere.</em>','Same name, same phone, same address on every site. When it all matches, AI trusts it.','Old names, old numbers and old addresses split one business into several in AI\'s eyes, and none of them looks strong.'],
  ['AI can only recommend what it can read','AI can only recommend <em>what it can read.</em>','If you offer it but your website never says it, AI doesn\'t know. It sends that customer to someone who wrote it down.','Each service needs its own plain words on a page AI can read. Menus and price lists inside pictures don\'t count.'],
  ['The first name AI trusts keeps winning','The first name AI trusts <em>keeps winning.</em>','AI names you, people come, they leave reviews, so AI names you even more.','It works the same way for a rival. Whoever starts rolling first is the hardest to catch.']];
-/* How AI picks illustrations, in the Lumis culture book / Wrapped look: dot-grid paper, navy outlines with a hard offset
-   shadow (stickers), flat coral, blue, gold and green, dotted flow lines, a coral full stop. hwArt(i) is the big scene for
-   rule i, hwIco(i) its small sticker badge. Neutral words only; the service comes from the audit. */
-const HWN='#0B1A2E',HWC='#FF5A3C',HWB='#1F4FE0',HWG='#F2B53A',HWE='#2F9E6E',HWP='#F4F1EA';
-function hwStk(x,y,w,h,r,f,o){return '<g'+(o||'')+'><rect x="'+(x+4)+'" y="'+(y+4)+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+HWN+'"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+HWN+'" stroke-width="3"/></g>'}
-function hwDot(x,y,r,f,o){return '<g'+(o||'')+'><circle cx="'+(x+3)+'" cy="'+(y+3)+'" r="'+r+'" fill="'+HWN+'"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+HWN+'" stroke-width="3"/></g>'}
-function hwT(x,y,t,s,f,w,a){return '<text x="'+x+'" y="'+y+'" font-size="'+s+'" font-weight="'+(w||700)+'" fill="'+(f||HWN)+'"'+(a?' text-anchor="'+a+'"':'')+' font-family="Hanken Grotesk,system-ui,sans-serif">'+t+'</text>'}
-function hwSpark(x,y,f){return '<path d="M'+x+' '+(y-7)+'v14M'+(x-7)+' '+y+'h14" stroke="'+(f||HWB)+'" stroke-width="2.5" stroke-linecap="round"/>'}
-const HWSTAR='M'+Array.from({length:10},(_,k)=>{const r=k%2?4.6:11,a=(k*36-90)*Math.PI/180;return (r*Math.cos(a)).toFixed(2)+' '+(r*Math.sin(a)).toFixed(2)}).join('L')+'Z';
-const hwK=k=>' class="hwk hwk'+k+'"';
-function hwBubble(x,y,s,f){/* AI chat bubble in a circle, as on the culture book */return hwDot(x,y,s,'#fff')+'<g transform="translate('+(x-s*.5)+' '+(y-s*.34)+')"><rect width="'+s+'" height="'+(s*.62)+'" rx="'+(s*.16)+'" fill="'+(f||HWB)+'"/><path d="M'+(s*.22)+' '+(s*.6)+'l-'+(s*.08)+' '+(s*.2)+' '+(s*.26)+'-'+(s*.2)+'z" fill="'+(f||HWB)+'"/>'+[.3,.5,.7].map(p=>'<circle cx="'+(s*p)+'" cy="'+(s*.31)+'" r="'+(s*.065)+'" fill="#fff"/>').join('')+'</g>'}
-function hwArt(i){const svc=X(((B&&B.svc)||'').toLowerCase().slice(0,18))||'place',me=X((ME||'You').slice(0,20));let g='';
- if(i===0){g=hwStk(28,54,170,46,23,'#fff',hwK(1))+'<g'+hwK(1)+'>'+'<circle cx="54" cy="77" r="8" fill="none" stroke="#9AA3B2" stroke-width="3"/><path d="M60 83l6 6" stroke="#9AA3B2" stroke-width="3" stroke-linecap="round"/>'+hwT(76,83,svc.slice(0,13),17,'#9AA3B2')+'<path d="M40 77h148" stroke="'+HWC+'" stroke-width="3"/></g>'+
-   hwT(28,128,'2 words, then',13,'#6E7887',600)+
-   '<path class="hwk hwk2 hwfl" d="M120 150 C 170 200, 210 210, 260 196" fill="none" stroke="'+HWB+'" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>'+
-   hwStk(250,120,282,128,22,'#fff',hwK(3))+'<g'+hwK(3)+'>'+hwT(272,152,'ASKED, LIKE A FRIEND',11,HWB,800)+hwT(272,184,'Who\'s the best '+svc,19)+hwT(272,210,'near me, open Saturday,',19)+hwT(272,236,'good for first-timers?',19)+'</g>'+
-   hwStk(338,268,170,40,20,HWC,hwK(4))+'<g'+hwK(4)+'>'+hwT(423,294,'+ more detail = more fit',13,'#fff',800,'middle')+'</g>'+hwSpark(230,96,HWC)+hwSpark(520,100)+'<circle cx="214" cy="300" r="6" fill="'+HWG+'"/>'}
- if(i===1){g='<g'+hwK(1)+'>'+hwT(30,52,'GOOGLE: 10 CHOICES',11,'#6E7887',800)+[0,1,2,3,4,5,6,7,8,9].map(k=>'<rect x="30" y="'+(66+k*25)+'" width="'+(150-((k*37)%60))+'" height="13" rx="6.5" fill="'+(k?'#D9D3C4':'#B9B1A0')+'"/>').join('')+'</g>'+
-   '<path class="hwk hwk2 hwfl" d="M200 180 H 268" stroke="'+HWB+'" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>'+
-   hwStk(282,40,250,262,28,'#fff',hwK(2))+'<g'+hwK(2)+'>'+hwBubble(318,82,26)+hwT(352,88,'ONE AI ANSWER',11,HWB,800)+'</g>'+
-   hwStk(304,116,206,54,16,HWB,hwK(3))+'<g'+hwK(3)+'>'+hwT(322,140,'NAMED',11,'#B3C3F5',800)+hwT(322,160,'The one it picks',17,'#fff')+'</g>'+
-   '<g'+hwK(4)+'>'+[0,1,2].map(k=>'<rect x="304" y="'+(190+k*34)+'" width="206" height="24" rx="12" fill="#EEF0F4"/><path d="M318 '+(202+k*34)+'h'+(120-k*22)+'" stroke="#C4CAD4" stroke-width="5" stroke-linecap="round"/>').join('')+hwT(407,296,'never heard',12,'#6E7887',700,'middle')+'</g>'+hwSpark(536,34,HWC)+'<circle cx="256" cy="300" r="7" fill="'+HWC+'"/>'}
- if(i===2){const P=[[92,74,HWG,'Reviews',HWSTAR],[80,214,HWC,'News','M-10 -9h20v18h-20zM-6 -4h12M-6 1h12M-6 6h8'],[466,70,HWE,'Maps','M0 12c-6-7-10-11-10-16a10 10 0 0 1 20 0c0 5-4 9-10 16zM0 -8a4 4 0 1 0 .01 0'],[478,214,HWB,'Videos','M-6 -9l15 9-15 9z'],[280,258,'#fff','Local lists','M-9 -8h18M-9 0h18M-9 8h12']];
-   g=P.map((p,k)=>'<path class="hwk hwk2 hwfl" d="M'+p[0]+' '+p[1]+' Q 280 '+(p[1]<150?120:220)+' 280 172" fill="none" stroke="'+(k%2?HWC:HWB)+'" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/>').join('')+
-   hwBubble(280,172,46)+P.map((p,k)=>'<g'+hwK(3+(k%3))+'>'+hwDot(p[0],p[1],28,p[2])+'<g transform="translate('+p[0]+' '+p[1]+')"><path d="'+p[4]+'" fill="'+(k===1||k===4?'none':p[2]===HWG?HWN:'#fff')+'" stroke="'+(k===1||k===4?HWN:'none')+'" stroke-width="2.6" stroke-linejoin="round"/></g>'+hwT(p[0],p[1]+50,p[3],13,HWN,700,'middle')+'</g>').join('')+
-   hwStk(216,22,128,32,16,HWN,hwK(1))+'<g'+hwK(1)+'>'+hwT(280,43,'Can I trust them?',12,'#fff',800,'middle')+'</g>'+hwSpark(180,160,HWC)+hwSpark(380,250)}
- if(i===3){const C=[['Google',HWB],['Yelp',HWC],['Your site',HWE]];
-   g=C.map((c,k)=>{const x=24+k*178;return hwStk(x,56,160,170,18,'#fff',hwK(1+k))+'<g'+hwK(1+k)+'><rect x="'+x+'" y="56" width="160" height="34" rx="18" fill="'+c[1]+'"/><rect x="'+x+'" y="74" width="160" height="16" fill="'+c[1]+'"/>'+hwT(x+16,79,c[0],14,'#fff',800)+
-     [['Same name',0],['Same phone',1],['Same address',2]].map((r,j)=>'<path d="M'+(x+16)+' '+(118+j*36)+'l6 6 11-12" fill="none" stroke="'+HWE+'" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'+hwT(x+40,124+j*36,r[0],14,HWN,600)).join('')+'</g>'}).join('')+
-   '<g'+hwK(4)+'>'+hwStk(160,256,240,52,26,HWE)+hwT(280,288,'It all matches: trusted',16,'#fff',800,'middle')+'</g>'+hwSpark(24,36,HWC)+hwSpark(540,40)}
- if(i===4){g=hwStk(28,34,250,272,18,'#fff',hwK(1))+'<g'+hwK(1)+'><rect x="28" y="34" width="250" height="30" rx="18" fill="#EEF0F4"/><rect x="28" y="50" width="250" height="14" fill="#EEF0F4"/>'+[0,1,2].map(k=>'<circle cx="'+(46+k*14)+'" cy="49" r="4" fill="'+[HWC,HWG,HWE][k]+'"/>').join('')+
-   hwT(46,96,'Written on the page',13,HWB,800)+[0,1,2].map(k=>'<rect x="46" y="'+(110+k*30)+'" width="'+(120+k*30)+'" height="20" rx="10" fill="#E7EDFC"/>').join('')+
-   '<rect x="46" y="210" width="214" height="80" rx="10" fill="#F4F1EA" stroke="#C9C0AC" stroke-width="2" stroke-dasharray="5 5"/><path d="M60 270l30-30 24 22 16-14 30 22" fill="none" stroke="#C9C0AC" stroke-width="3"/><circle cx="216" cy="236" r="9" fill="#E0D7C3"/>'+hwT(153,302,'Menu inside a picture',11,'#6E7887',700,'middle')+'</g>'+
-   hwBubble(420,110,52)+'<path class="hwk hwk2 hwfl" d="M270 130 H 370" stroke="'+HWB+'" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>'+'<path class="hwk hwk2 hwfl" d="M270 250 Q 330 250 380 190" fill="none" stroke="'+HWC+'" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>'+
-   '<g'+hwK(3)+'>'+hwDot(396,206,20,HWE)+'<path d="M386 206l7 7 12-13" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'+hwT(424,212,'Reads the words',14)+'</g>'+
-   '<g'+hwK(4)+'>'+hwDot(396,262,20,HWC)+'<path d="M388 254l16 16M404 254l-16 16" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>'+hwT(424,268,'Skips the picture',14)+'</g>'+hwSpark(520,46,HWC)+'<circle cx="530" cy="300" r="6" fill="'+HWG+'"/>'}
- if(i===5){const cx=280,cy=170,R=104,N=[['AI names you',HWB,-90],['People come',HWG,30],['They leave reviews',HWE,150]];
-   g='<circle class="hwk hwk1" cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="'+HWN+'" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round"/>'+
-   [0,1,2].map(k=>{const a=(N[k][2]+60)*Math.PI/180,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),r=(N[k][2]+150);return '<g'+hwK(2)+' transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+r+')"><path d="M-9 -8l12 8-12 8" fill="none" stroke="'+HWC+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>'}).join('')+
-   N.map((n,k)=>{const a=n[2]*Math.PI/180,x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),w=n[0].length*8.4+36;return '<g'+hwK(3+k)+'>'+hwStk(x-w/2,y-20,w,40,20,n[1])+hwT(x,y+6,n[0],15,n[1]===HWG?HWN:'#fff',800,'middle')+'</g>'}).join('')+
-   '<g'+hwK(5)+'>'+hwT(cx,cy-4,'Every lap,',15,HWN,800,'middle')+hwT(cx,cy+18,'harder to catch',20,HWC,800,'middle')+'</g>'+hwSpark(70,60,HWC)+hwSpark(500,280)+'<circle cx="500" cy="64" r="7" fill="'+HWC+'"/>'}
- return '<svg class="hwart" viewBox="0 0 560 330" role="img" aria-label="'+X(HOWR[i][0])+'">'+g+'</svg>'}
-function hwIco(i,st){const f=st==='soon'?'#E9E5DA':[HWC,HWB,HWG,HWE,'#fff',HWC][i],ink=st==='soon'?'#B9B1A0':HWN,P=[
-  '<rect x="-10" y="-8" width="20" height="13" rx="4" fill="#fff" stroke="'+ink+'" stroke-width="2.4"/><path d="M-5 5l-2 5 6-5" fill="#fff" stroke="'+ink+'" stroke-width="2.4" stroke-linejoin="round"/>',
-  '<text x="0" y="7" text-anchor="middle" font-size="19" font-weight="900" fill="#fff" font-family="Hanken Grotesk,sans-serif">1</text>',
-  '<path d="'+HWSTAR+'" transform="scale(.85)" fill="'+ink+'"/>',
-  '<path d="M-8 -4h16M-8 4h16" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>',
-  '<path d="M-11 0c4-7 18-7 22 0-4 7-18 7-22 0z" fill="none" stroke="'+ink+'" stroke-width="2.4"/><circle r="3.4" fill="'+ink+'"/>',
-  '<path d="M-8 3a8 8 0 0 1 14-7M8 -3a8 8 0 0 1-14 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M6 -10v5h-5M-6 10v-5h5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'][i];
- return '<svg class="hwico" viewBox="-20 -20 43 43" aria-hidden="true"><circle cx="2.5" cy="2.5" r="17" fill="'+(st==='soon'?'#D9D3C4':HWN)+'"/><circle r="17" fill="'+f+'" stroke="'+(st==='soon'?'#C9C0AC':HWN)+'" stroke-width="2.6"/>'+P+'</svg>'}
+/* How AI picks, one panel per rule in the LocalAIRegistry.com / Lumis look: product screens, not drawings. Each panel is built
+   from this business's own scan (its searches, Google's map, who AI named, the directory check, reviews, news, its homepage);
+   where a scan lacks the data the panel shows a clearly labeled example instead, never made-up numbers as theirs. */
+const hpT=(c,t)=>'<span class="hpt '+c+'">'+t+'</span>';
+const hpSrc=(t,ex)=>'<div class="hps">'+(ex?'<b>Example</b> · ':'<b>From your scan</b> · ')+t+'</div>';
+function hpTown(){return String((B&&B.city)||'').split(',')[0].trim()}
+function hpPack(q){const p=(D&&D.packs||[]).find(x=>x.q===q);return p&&p.pack?p.pack.map(s=>String(s).replace(/^#\d+\s*/,'')):null}
+function hpStat(a,v){if(v==null||a.good==null)return 'mute';return a.low?(v<=a.good?'ok':v<=a.ok?'warn':'bad'):(v>=a.good?'ok':v>=a.ok?'warn':'bad')}
+function hpLab(s,v){return s==='bad'?(v===0||v==='0'?'Missing':'Low'):{ok:'Strong',warn:'Fair',mute:'–'}[s]}
+function hpAud(c,re){return (AUD&&AUD[c]||[]).find(x=>!re||re.test(x.m))}
+function hpArt(i){const me=X(ME||'You'),town=X(hpTown()),k=n=>' hwk hwk'+n;
+ if(i===0){const row=(NB||[]).find(r=>r.k==='town')||(NB||[])[0];const q=row?row.q:'dentist near me',ex=!row;
+  const svc=X(((B&&B.svc)||'business').toLowerCase()),sv=(typeof svcList==='function'?svcList():[]).map(x=>x.n).find(n=>n&&n.toLowerCase()!==((B&&B.svc)||'').toLowerCase());
+  const tags=[svc,town||'near me',sv?X(sv.toLowerCase()):null,'open Saturday'].filter(Boolean);
+  return '<div class="hp hp0"><div class="hpc'+k(1)+'"><div class="hpk">On Google, before</div><div class="hpq"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4 4"/></svg>'+X(q)+'</div><div class="hpm">Keywords in a box. Ten links back.</div></div>'+
+   '<div class="hpar'+k(2)+'" aria-hidden="true">→</div>'+
+   '<div class="hpc'+k(3)+'"><div class="hpk">Asked to AI, now</div><div class="hpchat">Who\'s the best '+svc+(town?' in '+town:' near me')+(sv?' for '+X(sv.toLowerCase()):'')+'? I\'d like someone open on Saturdays.</div>'+
+   '<div class="hptags">'+tags.map(t=>'<span>'+t+'</span>').join('')+'</div><div class="hpm">AI matches every detail to one business.</div></div>'+
+   hpSrc(ex?'how a search becomes a question':'"'+X(q)+'" is one of your searches; the question shows how people ask it now',ex)+'</div>'}
+ if(i===1){const cr=(CRN||[]).find(r=>hpPack(r.q)),rd=(NB||[]).find(r=>hpPack(r.q)&&r.r&&!r.r.slice(1,4).some(Boolean))||(NB||[]).find(r=>hpPack(r.q));
+  const row=cr||rd,pk=row?hpPack(row.q):null;
+  if(!row||!pk)return hpArt0(1);
+  const ai=(row.ai||[]).filter(n=>n&&n!==ME).slice(0,3),named=row.r?row.r.slice(1,4).filter(Boolean).length:0,myPos=pk.findIndex(n=>n===B.full||n===ME||(B.full&&n.indexOf(B.full.slice(0,14))===0));
+  return '<div class="hp hp1"><div class="hpc'+k(1)+'"><div class="hpk">Google · page one</div><div class="hpqq">'+X(row.q)+'</div><ol class="hpg">'+pk.slice(0,3).map((n,j)=>'<li class="'+(j===myPos?'me':'')+'"><i>'+(j+1)+'</i><b>'+X(j===myPos?ME:n)+'</b>'+(j===myPos?hpT('ok','You'):'')+'</li>').join('')+
+   [4,5,6,7].map(j=>'<li class="sk"><i>'+j+'</i><u></u></li>').join('')+'</ol><div class="hpm">Ten choices. Fourth place still gets clicks.</div></div>'+
+   '<div class="hpc hpai'+k(2)+'"><div class="hpk">AI · one answer</div><div class="hpqq">'+X(row.q)+'</div>'+
+   (ai.length?'<ul class="hpn">'+ai.map((n,j)=>'<li><span class="hpav">'+X(n.charAt(0))+'</span><b>'+X(n)+'</b>'+hpT('ok','Named')+'</li>').join('')+'</ul>':'')+
+   '<div class="hpme '+(named?'in':'out')+'"><span class="hpav">'+X((ME||'Y').charAt(0))+'</span><b>'+me+'</b>'+(named?hpT('ok','Named in '+named+' of 3'):hpT('bad','Not named'))+'</div>'+
+   '<div class="hpm">'+(named===3?'Named in every answer for this search.':named?'You\'re in some answers, not all of them.':'No page two. Not named means not heard.')+'</div></div>'+
+   hpSrc('Google\'s top 3 on the map'+(ai.length?', the businesses AI named':'')+' and whether ChatGPT, Gemini and Perplexity named you for "'+X(row.q)+'"')+'</div>'}
+ if(i===2){const best=v=>v&&v.length>1?Math.max(...v.slice(1).filter(x=>x!=null)):null;const R=[];
+  const rv=hpAud('Reputation management',/reviews/i);if(rv&&rv.v[0]!=null)R.push(['Google reviews',fmt(rv.v[0])+(RAT&&RAT[0]?' · '+RAT[0]+'★':''),hpStat(rv,rv.v[0]),best(rv.v)!=null?fmt(best(rv.v)):'–',rv.v[0]]);
+  const pr=hpAud('PR');if(pr&&pr.v[0]!=null)R.push(['News stories about you',fmt(pr.v[0]),hpStat(pr,pr.v[0]),best(pr.v)!=null?fmt(best(pr.v)):'–',pr.v[0]]);
+  const dl=hpAud('Directory listings');if(dl&&dl.v[0]!=null)R.push(['Directories that list you right',fmt(dl.v[0])+(/of (\d+)/.exec(dl.m)?' of '+/of (\d+)/.exec(dl.m)[1]:''),hpStat(dl,dl.v[0]),best(dl.v)!=null?fmt(best(dl.v)):'–',dl.v[0]]);
+  const gf=D&&D.found&&D.found['Independent guides'];if(gf&&gf.r){const g=gf.r.filter(r=>!/map pack/i.test(r[0])),y=g.filter(r=>r[2]==='ok').length;if(g.length)R.push(['Best-of lists that name you',y+' of '+g.length,y?'ok':'bad','–',y])}
+  const vd=hpAud('Video');if(vd&&vd.v[0]!=null)R.push(['Videos about you',fmt(vd.v[0]),hpStat(vd,vd.v[0]),best(vd.v)!=null?fmt(best(vd.v)):'–',vd.v[0]]);
+  const ln=hpAud('Independent articles',/linking/i);if(ln&&ln.v[0]!=null)R.push(['Other sites linking to you',fmt(ln.v[0]),hpStat(ln,ln.v[0]),best(ln.v)!=null?fmt(best(ln.v)):'–',ln.v[0]]);
+  if(R.length<3)return hpArt0(2);
+  return '<div class="hp hp2"><div class="hpc hpwide'+k(1)+'"><div class="hpk">What AI checks before it names '+me+'</div><table class="hptab"><thead><tr><th>Signal</th><th>You</th><th>Best nearby</th><th></th></tr></thead><tbody>'+
+   R.slice(0,6).map((r,j)=>'<tr class="'+k(2+Math.min(j,3)).trim()+'"><th>'+r[0]+'</th><td><b>'+r[1]+'</b></td><td>'+r[3]+'</td><td>'+hpT(r[2],hpLab(r[2],r[4]))+'</td></tr>').join('')+'</tbody></table></div>'+
+   hpSrc('Google Maps, Google News, YouTube, the directory check and DataForSEO, compared with your 3 closest rivals')+'</div>'}
+ if(i===3){const f=D&&D.found&&D.found['Directory listings'];if(!f||!f.r||!f.r.length)return hpArt0(3);
+  const S={ok:['ok','Matches'],bad:['bad','Not found'],warn:['warn','Wrong details'],u:['mute','Couldn\'t check']};
+  const rows=f.r.slice(0,5),ok=f.r.filter(r=>r[2]==='ok').length,chk=f.r.filter(r=>r[2]!=='u').length;
+  const ad=String((B&&B.addr)||'').split(',')[0];
+  return '<div class="hp hp3"><div class="hpc hpwide'+k(1)+'"><div class="hpk">Your details, as Google has them</div><div class="hpnap"><span><i>Name</i><b>'+me+'</b></span>'+(B.phone?'<span><i>Phone</i><b>'+X(B.phone)+'</b></span>':'')+(ad?'<span><i>Address</i><b>'+X(ad)+'</b></span>':'')+'</div>'+
+   '<table class="hptab"><thead><tr><th>Where AI also looks</th><th>What we found</th></tr></thead><tbody>'+rows.map((r,j)=>{const s=S[r[2]]||S.u;return '<tr class="'+k(2+Math.min(j,3)).trim()+'"><th>'+X(r[0])+'</th><td>'+hpT(s[0],X(r[1]||s[1]))+'</td></tr>'}).join('')+'</tbody></table>'+
+   '<div class="hpsum"><b>'+ok+' of '+chk+'</b> match your Google details'+(f.r.length>rows.length?' · '+(f.r.length-rows.length)+' more checked':'')+'</div></div>'+hpSrc('the directory check, each site searched for your name, phone and address')+'</div>'}
+ if(i===4){const dm=D&&D.demand;let rows=[];
+  if(dm){const seen={};Object.keys(dm).forEach(q=>{const t=dm[q]&&dm[q].term;if(!t||seen[t.toLowerCase()]||/^(surgery|treatment|treatments|clinic|care|services?|spa|doctor|dentist|dental|dispensary|cannabis)$/i.test(t.trim()))return;seen[t.toLowerCase()]=1;rows.push([t,!!dm[q].on_site,q])});rows.sort((a,b)=>a[1]-b[1])}
+  const alt=hpAud('Photo codifying');
+  if(rows.length<2)return hpArt0(4);
+  const on=rows.filter(r=>r[1]).length,site=String((B&&B.site)||'your website').replace(/^https?:\/\//,'').replace(/[\/?].*$/,'');
+  return '<div class="hp hp4"><div class="hpc hpwide'+k(1)+'"><div class="hpbr"><i></i><i></i><i></i><span>'+X(site)+'</span><em>as AI reads it</em></div>'+
+   '<table class="hptab"><thead><tr><th>Service people search for</th><th>A search we ran</th><th>On your homepage</th></tr></thead><tbody>'+
+   rows.slice(0,6).map((r,j)=>'<tr class="'+k(2+Math.min(j,3)).trim()+'"><th>'+X(r[0])+'</th><td>'+X(r[2])+'</td><td>'+(r[1]?hpT('ok','Written on it'):hpT('bad','Not on it'))+'</td></tr>').join('')+'</tbody></table>'+
+   '<div class="hpsum"><b>'+on+' of '+rows.length+'</b> searched services are written on your homepage'+(alt&&alt.v[0]!=null?' · images with useful alt text: <b>'+alt.v[0]+'%</b>':'')+'</div></div>'+hpSrc('your homepage, read as text, against the searches in this audit')+'</div>'}
+ if(i===5){if(!AIM||AIM[0]==null||!WHO)return hpArt0(5);const m=AIN||Math.max(...AIM.filter(v=>v!=null),1);
+  const R=WHO.map((n,j)=>[n,AIM[j],REV&&REV[j],j===0]).filter(r=>r[1]!=null).sort((a,b)=>b[1]-a[1]).slice(0,4);const lead=R[0];
+  return '<div class="hp hp5"><div class="hpc hpwide'+k(1)+'"><div class="hpk">Who AI names most near you</div><table class="hptab hplb"><thead><tr><th>Business</th><th>AI answers that name them</th><th>Google reviews</th></tr></thead><tbody>'+
+   R.map((r,j)=>'<tr class="'+(r[3]?'me ':'')+k(2+Math.min(j,3)).trim()+'"><th>'+X(r[3]?ME:r[0])+(j===0?' '+hpT('ok','Leads'):'')+(r[3]?' '+hpT('blue','You'):'')+'</th><td><span class="hpbar"><i style="width:'+Math.round(r[1]/m*100)+'%"></i></span><b>'+r[1]+'</b><small> of '+m+'</small></td><td>'+(r[2]!=null?fmt(r[2]):'–')+'</td></tr>').join('')+'</tbody></table>'+
+   '<div class="hploop"><span>Named by AI</span>→<span>More visits</span>→<span>More reviews</span>→<span>Named more</span></div></div>'+
+   hpSrc('our AI scan of your searches and Google Maps reviews for you and your closest rivals')+'</div>'}
+ return hpArt0(i)}
+/* the same panels with neutral example data, for a scan without that part (always labeled Example) */
+function hpArt0(i){const k=n=>' hwk hwk'+n;
+ const T=[null,
+  ['Google · page one vs. AI · one answer',[['Business A','Named','ok'],['Business B','Named','ok'],['Your business','Not named','bad']],'A search with ten links on Google gets one short list from AI.'],
+  ['What AI checks before it names you',[['Reviews','Strong','ok'],['News stories','Missing','bad'],['Directories','Weak','warn'],['Best-of lists','Missing','bad']],'AI looks for what others say about you.'],
+  ['Your details across the web',[['Google','Matches','ok'],['Yelp','Wrong phone','warn'],['Apple Maps','Not found','bad'],['Facebook','Old address','warn']],'One business, one set of details, everywhere.'],
+  ['Your website, as AI reads it',[['Service written in text','Read','ok'],['Price list in an image','Skipped','bad'],['Menu in a PDF','Skipped','bad']],'AI only knows what your pages say in words.'],
+  ['Who AI names most',[['Business A','Leads','ok'],['Business B','Named sometimes','warn'],['Your business','Rarely named','bad']],'The name AI trusts first keeps getting named.']][i];
+ if(!T)return '';
+ return '<div class="hp"><div class="hpc hpwide'+k(1)+'"><div class="hpk">'+T[0]+'</div><table class="hptab"><tbody>'+T[1].map((r,j)=>'<tr class="'+k(2+j).trim()+'"><th>'+r[0]+'</th><td>'+hpT(r[2],r[1])+'</td></tr>').join('')+'</tbody></table><div class="hpm">'+T[2]+'</div></div>'+hpSrc('sample data, not yours',1)+'</div>'}
+const HPICO=['<path d="M4 6h12v7H9l-3 3v-3H4z"/>','<path d="M10 4v12M7 7l3-3"/>','<path d="M10 3l2.2 4.4 4.8.7-3.5 3.4.8 4.8L10 14l-4.3 2.3.8-4.8L3 8.1l4.8-.7z"/>','<path d="M4 7h12M4 13h12"/>','<path d="M2.5 10s3-5 7.5-5 7.5 5 7.5 5-3 5-7.5 5-7.5-5-7.5-5z"/><circle cx="10" cy="10" r="2"/>','<path d="M15 7a6 6 0 0 0-10.5 1M5 13a6 6 0 0 0 10.5-1M15 3v4h-4M5 17v-4h4"/>'];
+function hwIco(i,st){return '<span class="hwico '+st+'" aria-hidden="true">'+(st==='done'?'<svg viewBox="0 0 20 20"><path d="M5 10.5l3.2 3L15 6.5"/></svg>':st==='on'?'<b>'+(i+1)+'</b>':'<svg viewBox="0 0 20 20">'+HPICO[i]+'</svg>')+'</span>'}
 function vHow(){const r=HOWR[step],last=step===HOWR.length-1;
- STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div class="howh"><div class="kick">How AI picks who to recommend · rule '+(step+1)+' of '+HOWR.length+'</div><div class="ttl">'+r[1].replace(/\.(<\/em>)?$/,'<span class="hwstop">.</span>$1')+'</div></div>'+
-  '<div class="hwg"><div class="hwstage'+(RM?'':' hwgo')+'"><div class="hwpaper">'+hwArt(step)+'</div><div class="hwtxt"><p>'+r[2]+'</p><p class="hm">'+r[3]+'</p></div></div>'+
+ STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div class="howh"><div class="kick">How AI picks who to recommend · rule '+(step+1)+' of '+HOWR.length+'</div><div class="ttl">'+r[1]+'</div></div>'+
+  '<div class="hwg"><div class="hwstage'+(RM?'':' hwgo')+'"><div class="hwpaper">'+hpArt(step)+'</div><div class="hwtxt"><p>'+r[2]+'</p><p class="hm">'+r[3]+'</p></div></div>'+
   '<ol class="hwlist">'+HOWR.map((x,i)=>{const st=i===step?'on':i<step?'done':'soon';return '<li class="hwr '+st+'"'+(i<=step?' data-go="how" data-gs="'+i+'"':'')+'>'+hwIco(i,st)+'<span><i>Rule '+(i+1)+(st==='done'?' <u>✓</u>':'')+'</i><b>'+(i<=step?x[0]:'Coming up')+'</b></span></li>'}).join('')+'</ol></div>'+
   '<div class="howf">'+(last?'<span>Now let\'s see how AI sees <b>'+X(ME)+'</b>.</span><button type="button" class="btn" data-go="score">See your score →</button>':'<button type="button" class="lnk" data-go="score">Skip to the score</button>')+'</div></div></div>'}
 function vScore(){const sc=D.score,ab=sc.you-sc.avg;const sv=S[0]&&S[0].v||[],last=sv[sv.length-1],first=sv[0],gr=first?Math.round((last/first-1)*100):null;
@@ -2293,9 +2407,28 @@ function promoBoot(){if(promoBooted)return;promoBooted=true;let c=QP.get('promo'
 /* ---------- ASK (what patients ask AI) ---------- */
 const ENG=[[0,'G','#4285F4','Google search (top 20)'],[1,'GPT','#111','ChatGPT'],[2,'Ge','#8E75B2','Gemini'],[3,'P','#1F8A8A','Perplexity'],[4,'AIO','#34A853','Google AI Overview'],[5,'C','#D97757','Claude']];
 function engs(){const all=NB.concat(CRN),used=ENG.filter(e=>all.some(r=>r.r&&r.r[e[0]]!=null));if(used.length)return used;const bad=(D.scan&&D.scan.engines_failed)||[];return ENG.filter(e=>e[0]!==4&&!bad.includes(e[3]))}
+/* what kind of search each row is (lair-api rd[].k; older audits: town if it names the town) and how they were made (D.how) */
+function askKind(r){if(r.k&&AKL[r.k])return r.k;const t=String(B.city||'').split(',')[0].toLowerCase().trim(),q=' '+String(r.q).toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ';return t&&q.indexOf(' '+t.replace(/[^a-z0-9]+/g,' ')+' ')>=0?'town':'near'}
+function askSvc(q){const H=D.how;if(!H||H.services_from!=='website')return false;q=String(q).toLowerCase();return (H.services||[]).some(s=>q.indexOf(String(s).toLowerCase())===0)}
+const AKL={town:'Your town',near:'Near me',metro:'Big city'};
+const andJoin=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a[a.length-1]:a.join('');
+function askHow(rows,E){const H=D.how||{},town=String(B.city||'your town').split(',')[0],c={town:0,near:0,metro:0};rows.forEach(r=>{c[askKind(r)]++});
+ const cap=x=>String(x).replace(/\b\w/g,y=>y.toUpperCase()),mt=H.metro?cap(H.metro).replace(/ (\w\w)$/,(m,x)=>' '+x.toUpperCase()):null;
+ const ai=E.filter(e=>e[0]!==0&&e[0]!==4).map(e=>e[3]==='ChatGPT'?'the ChatGPT app':e[3]),aio=E.some(e=>e[0]===4);
+ const mix=[c.town&&c.town+' name '+X(town),c.near&&c.near+' '+(c.near===1?'is':'are')+' “near me”',c.metro&&c.metro+' name '+X(mt||'the nearest big city')].filter(Boolean);
+ const sv=(H.services||[]).map(s=>X(String(s).replace(/^\w/,x=>x.toUpperCase())));
+ const L=[['Where we searched from','Google was searched from your address, signed out and with no search history, like a private (incognito) window. AI assistants have no location, so “near me” was asked as “in '+X(H.near_as||town)+'”.'],
+  ['Which AI',ai.length?andJoin(ai).replace(/^\w/,x=>x.toUpperCase())+', each with web search on'+(aio?', plus the AI Overview at the top of Google':'')+'. Every search was a fresh chat: no account, no history, nothing known about you.':''],
+  ['Which searches',mix.length>1?'A mix, so no single place decides the result: '+andJoin(mix)+'.'+(mt&&c.metro?' '+qnoun().replace(/^\w/,x=>x.toUpperCase())+'s travel from '+X(mt)+' and search it by name.':''):''],
+  ['Which services',sv.length?andJoin(sv)+(H.services_from==='website'?', taken from the menu on your website.':', the most searched services for a '+X(B.svc||'business like yours')+' (we could not read services from your website).'):'']].filter(x=>x[1]);
+ return '<details class="ahow"><summary>How we searched</summary><ul>'+L.map(x=>'<li><b>'+x[0]+'</b>'+x[1]+'</li>').join('')+'</ul></details>'}
+/* who takes their spot: names from AI answers (and Google's top 3 on the map) on searches where they're missing, counted once per search */
+function spotTally(rows,PK){const seen={};const add=(n,q)=>{n=String(n).replace(/^#\d+\s*/,'');if(!n||nameIsMe(n))return;(seen[n]=seen[n]||new Set()).add(q)};
+ rows.forEach(r=>{if(r.g!=='p')(r.c||[]).forEach(n=>add(n,r.q))});Object.values(PK).forEach(p=>{if(p.you==null)p.pack.forEach(n=>add(n,p.q))});
+ return Object.entries(seen).map(([n,q])=>[n,q.size]).sort((a,b)=>b[1]-a[1])}
 function vAsk(){const E=engs();
  const AIo=(rd,k)=>E[k][0]!==0; /* the result counts AI assistants only; the Google search column is shown for reference */
- const rows=NB.map(r=>{const rd=E.map(e=>r.r[e[0]]);return {q:r.q,v:r.v,r:rd,n:rd.filter((x,k)=>AIo(rd,k)&&x).length,m:rd.filter((x,k)=>AIo(rd,k)&&x!=null).length,c:r.c||[]}}).concat(CRN.map(r=>{const rd=E.map(e=>r.r&&r.r[e[0]]===null?null:0);return {q:r.q,v:r.v,r:rd,n:0,m:rd.filter((x,k)=>AIo(rd,k)&&x!=null).length,c:r.c||[]}}));
+ const rows=NB.map(r=>{const rd=E.map(e=>r.r[e[0]]);return {q:r.q,k:r.k,v:r.v,r:rd,n:rd.filter((x,k)=>AIo(rd,k)&&x).length,m:rd.filter((x,k)=>AIo(rd,k)&&x!=null).length,c:r.c||[]}}).concat(CRN.map(r=>{const rd=E.map(e=>r.r&&r.r[e[0]]===null?null:0);return {q:r.q,k:r.k,v:r.v,r:rd,n:0,m:rd.filter((x,k)=>AIo(rd,k)&&x!=null).length,c:r.c||[]}}));
  rows.forEach(r=>{r.g=!r.m?'u':r.n===r.m?'p':r.n===0?'f':'w';r.grow=growHit(r.q)});
  rows.sort((a,b)=>(b.grow-a.grow)||((b.v||0)-(a.v||0)));
  const vol=L=>L.reduce((a,r)=>a+(r.v||0),0),est=D.volx?' est.':'';
@@ -2304,16 +2437,28 @@ function vAsk(){const E=engs();
  const growTag=r=>r.grow?'<span class="fromu">You want more</span>':'';
  let body;
  if(step===0){FLOWROWS=rows;FLOWE=E;
-  const cell=(x,e)=>'<span class="ac '+(x?'y':x==null?'u':'n')+'" data-l="'+e[1]+'" title="'+e[3]+(x?' names you':x==null?' could not be read':' leaves you out')+'">'+(x?'✓':x==null?'':'–')+'</span>';
-  const stats=[[asked?named+'<small> of '+asked+'</small>':'–','AI answers that name you'],[String(none.length),none.length===1?'search where no AI names you':'searches where no AI names you'],[vol(miss)?fmt(vol(miss))+est:'–','searches a month where you\'re left out somewhere']];
+  /* layout A: the place each answer gave them (rd[].rp from lair-api; Google's from rp[0] or the older g "#2"), "ranked above you" from
+     Google's map (packs), and who takes their spot. A named answer whose place wasn't saved shows a tick: never a guessed number. */
+  const PK={};(D.packs||[]).forEach(p=>{if(p.pack&&p.pack.length)PK[p.q]=p});
+  const src=q=>NB.find(x=>x.q===q)||{},pos=(r,e,x)=>{const s=src(r.q),rp=s.rp;let v=rp&&rp[e[0]];if(v==null&&e[0]===0&&x&&s.g)v=+String(s.g).replace(/\D/g,'')||null;return x?v:null};
+  const cell=(r,x,e)=>{const n=pos(r,e,x),c=!x?(x==null?'u':'n'):n==null?'k':n===1?'r1':n<=3?'r2':'r4',w=e[3].replace(' (top 20)','').replace('Google search','Google');
+   return '<span class="ac '+c+'" data-e="'+e[1]+'" data-l="'+(n||(x?'✓':x==null?'':'–'))+'" title="'+w+(x?(n?' ranks you #'+n:' names you'):x==null?' could not be read':' leaves you out')+'">'+(n||(x?'✓':x==null?'':'–'))+'</span>'};
+  const strip=n=>String(n).replace(/^#\d+\s*/,'');
+  const above=r=>{const p=PK[r.q];if(!p)return r.c&&r.c.length?'<span class="hint">AI names '+X(r.c[0])+'</span>':'<span class="hint">–</span>';const you=p.you!=null?+String(p.you).replace(/\D/g,''):null;
+   if(you===1)return '<span class="aab ok">Nobody: you\'re first</span>';const L=p.pack.map(strip).filter(n=>!nameIsMe(n)).slice(0,you?you-1:3);
+   return L.length?'<span class="aab">'+X(L[0])+(L.length>1?'<small> +'+(L.length-1)+'</small>':'')+'</span>':'<span class="hint">–</span>'};
+  const pkr=rows.filter(r=>PK[r.q]),pkb=pkr.filter(r=>{const y=PK[r.q].you;return y==null||+String(y).replace(/\D/g,'')>1});
+  const stats=[[asked?named+'<small> of '+asked+'</small>':'–','AI answers that name you'],[String(none.length),none.length===1?'search where no AI names you':'searches where no AI names you'],
+   pkr.length?[pkb.length+'<small> of '+pkr.length+'</small>','searches where a rival is above you on Google\'s map']:[vol(miss)?fmt(vol(miss))+est:'–','searches a month where you\'re left out somewhere']];
+  const T=spotTally(rows,PK).slice(0,3),anyK=rows.some(r=>E.some((e,i)=>r.r[i]&&pos(r,e,r.r[i])==null)),anyRank=rows.some(r=>E.some((e,i)=>r.r[i]&&pos(r,e,r.r[i])!=null));
   body='<div class="astat fade">'+stats.map(s=>'<div><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join('')+'</div>'+
-   '<div class="card pad col amx" style="--n:'+E.length+'"><div class="ah"><span>Search</span><span>Searches /mo'+est+'</span>'+E.map(e=>'<span class="en"><i style="background:'+e[2]+'"></i>'+X(e[3].replace(' (top 20)','').replace('Google search','Google'))+'</span>').join('')+'<span>Result</span></div>'+
-   '<div class="tblw arows">'+rows.map((r,i)=>'<div class="ar g-'+r.g+'" data-flow="'+i+'" role="button" tabindex="0" aria-label="How AI answered: '+X(r.q)+'"><span class="aq">'+X(r.q)+growTag(r)+'</span><span class="av'+(r.v!=null?'':' nv')+'">'+(r.v!=null?fmt(r.v):'–')+'</span>'+E.map((e,i)=>cell(r.r[i],e)).join('')+'<span class="ap">'+pill(r)+'</span></div>').join('')+'</div>'+
-   '<div class="alg hint"><span><span class="ac y">✓</span> names you</span><span><span class="ac n">–</span> leaves you out</span><span><span class="ac u"></span> couldn\'t be read</span><span class="flhint">Tap a search to see how AI decided</span><span style="margin-left:auto">'+rows.length+' everyday searches, '+E.length+' places each</span></div>'+(E.some(e=>e[0]===0)?'<div class="alg volnote"><span><b>Google</b> column: whether Google search shows you in its top 20. The result counts AI answers only: a standard SEO report stops at the Google column.</span></div>':'')+(rows.some(r=>r.v==null)?'<div class="alg volnote"><span><b>–</b> searches a month: too few for Google to report</span></div>':'')+'</div>'}
+   '<div class="card pad col amx ama" style="--n:'+E.length+'"><div class="ah"><span>Search</span><span>/mo'+est+'</span>'+E.map(e=>'<span class="en"><i style="background:'+e[2]+'"></i>'+X(e[3].replace(' (top 20)','').replace('Google search','Google').replace('Google AI Overview','AI Overview'))+'</span>').join('')+'<span>Above you on Google\'s map</span></div>'+
+   '<div class="tblw arows">'+rows.map((r,i)=>'<div class="ar g-'+r.g+'" data-flow="'+i+'" role="button" tabindex="0" aria-label="How AI answered: '+X(r.q)+'"><span class="aq">'+X(r.q)+'<span class="akd">'+AKL[askKind(r)]+'</span>'+(askSvc(r.q)?'<span class="akd sv">From your site</span>':'')+growTag(r)+'</span><span class="av'+(r.v!=null?'':' nv')+'">'+(r.v!=null?fmt(r.v):'–')+'</span>'+E.map((e,k)=>cell(r,r.r[k],e)).join('')+'<span class="ap">'+above(r)+'</span></div>').join('')+'</div>'+
+   '<div class="alg hint">'+(anyRank?'<span><span class="ac r1">1</span> ranked first</span><span><span class="ac r2">2</span> 2nd or 3rd</span><span><span class="ac r4">4</span> 4th or lower</span>':'')+(anyK||!anyRank?'<span><span class="ac k">✓</span> names you'+(anyRank?', place not saved':'')+'</span>':'')+'<span><span class="ac n">–</span> left out</span><span><span class="ac u"></span> couldn\'t be read</span><span class="flhint" style="margin-left:auto">Tap a search to see how AI decided</span></div>'+
+   '<div class="afoot"><p>'+(E.some(e=>e[0]===0)?'<b>Google</b> is your place on Google\'s map, else in its top 20. <b>AI</b> is your place among the businesses each answer names. The count above is AI answers only: a standard SEO report stops at Google. ':'')+(rows.some(r=>r.v==null)?'<b>–</b> under /mo: too few searches for Google to report.':'')+'</p>'+askHow(rows,E)+'</div></div>'+
+   (T.length?'<div class="aspot fade"><b>Who takes your spot</b>'+T.map(t=>'<span class="nchip'+(ANS.rival&&nameMatch(t[0],ANS.rival)?' pk':'')+'">'+X(t[0])+' <i>'+t[1]+'</i></span>').join('')+'<span class="hint">searches each one shows up in when you don\'t</span></div>':'')}
  else{const PK={};(D.packs||[]).forEach(p=>{if(p.pack&&p.pack.length)PK[p.q]=p});
-  const tally={},seen={};const add=(n,q)=>{n=String(n).replace(/^#\d+\s*/,'');if(!n||nameIsMe(n))return;tally[n]=(tally[n]||0)+1;(seen[n]=seen[n]||new Set()).add(q)};
-  rows.forEach(r=>{if(r.g!=='p')r.c.forEach(n=>add(n,r.q))});Object.values(PK).forEach(p=>{if(p.you==null)p.pack.forEach(n=>add(n,p.q))});
-  const T=Object.entries(tally).sort((a,b)=>b[1]-a[1]).slice(0,6),tm=T.length?T[0][1]:1,pick=ANS.rival;
+  const T=spotTally(rows,PK).slice(0,6),tm=T.length?T[0][1]:1,pick=ANS.rival;
   const isPick=n=>pick&&nameMatch(n,pick);
   const lst=rows.filter(r=>r.g!=='p'||(PK[r.q]&&PK[r.q].you==null)).map(r=>Object.assign({pk:PK[r.q]},r));
   Object.values(PK).forEach(p=>{if(!rows.some(r=>r.q===p.q)&&p.you==null)lst.push({q:p.q,v:null,c:[],g:'x',pk:p,grow:growHit(p.q)})});
@@ -2327,7 +2472,7 @@ function vAsk(){const E=engs();
    (T.length?'<div class="tallyc">'+T.map((t,k)=>'<div class="'+(k?'':'tp ')+(isPick(t[0])?'pk':'')+'"><span>'+X(t[0])+(isPick(t[0])?'<span class="fromu">Your pick</span>':'')+'</span><u><i style="width:'+t[1]/tm*100+'%"></i></u><b>'+t[1]+'</b></div>').join('')+'</div>':'<div class="hint">No single competitor stands out on the searches we checked.</div>')+pickLine+'<div class="hint" style="margin-top:auto">Counted from AI answers, and Google\'s top 3 on the map, on searches where you\'re missing. <b class="flhint">Tap a search to see how AI decided.</b></div></div>'+
    '<div class="card pad col amx am2"><div class="ah"><span>Search where you\'re missing</span><span>Google\'s map, top 3</span><span>What AI says</span></div>'+
    '<div class="tblw arows">'+(lst.length?lst.map((r,i)=>'<div class="ar" data-flow="'+i+'" role="button" tabindex="0" aria-label="How AI answered: '+X(r.q)+'"><span class="aq">'+X(r.q)+growTag(r)+(r.v!=null?'<small>'+fmt(r.v)+est+' /mo</small>':'')+'</span><span class="apk">'+pkCell(r.pk)+'</span><span class="anm">'+aiCell(r)+'</span></div>').join(''):'<div class="hint" style="padding:calc(1*var(--u)) 0">AI and Google name you on every search we checked.</div>')+'</div></div></div>'}
- STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div class="ttl">'+(step===0?(ANS.role==='A clinician'?'What patients ask AI, <em>and what it tells them</em>':'What customers ask AI, <em>and how you do</em>'):'Who shows up <em>when it isn\'t&nbsp;you</em>')+'</div>'+body+'</div></div>'}
+ STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div class="ttl">'+(step===0?(ANS.role==='A clinician'?'What patients ask, <em>and where AI ranks you</em>':'What '+X(qnoun())+'s ask, <em>and where you rank</em>'):'Who shows up <em>when it isn\'t&nbsp;you</em>')+'</div>'+body+'</div></div>'}
 
 /* ---------- how AI decided, for one search (opened from a row on Customers ask AI) ----------
    Every value is from this audit: the AI answers, the Google profile, the 11 checks and the "you vs. competitors" measures.
@@ -2371,7 +2516,7 @@ function flowOpen(i){const r=FLOWROWS[i];if(!r)return;const E=FLOWE,strip=n=>Str
  const prev=document.activeElement;document.body.appendChild(w);requestAnimationFrame(()=>w.classList.add('on'));const x=w.querySelector('.x');x&&x.focus();
  const close=()=>{w.classList.remove('on');setTimeout(()=>w.remove(),200);document.removeEventListener('keydown',k,true);if(prev&&document.contains(prev))prev.focus()};
  const k=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',k,true);
- w.addEventListener('click',e=>{if(e.target.closest('[data-gpx]'))return close();if(e.target.closest('[data-flgo]')){close();go('checks',1)}})}
+ w.addEventListener('click',e=>{if(e.target.closest('[data-gpx]'))return close();if(e.target.closest('[data-flgo]')){close();go('checks',2)}})}
 STAGE.addEventListener('click',e=>{const r=e.target.closest('[data-flow]');if(r&&!e.target.closest('button,a'))flowOpen(+r.dataset.flow)});
 STAGE.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('[data-flow]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();flowOpen(+r.dataset.flow)}});
 /* ---------- 11 CHECKS hub ---------- */
@@ -2430,10 +2575,33 @@ function hubCard(i,mode){if(mode==='svc')fixLoad();const c=CK[i],st=ST[stName(c.
  const F=(D.found||{})[c.c],nf=F&&F.r?F.r.length:0,tg=nf?'<div class="hfv" role="tablist"><button type="button" role="tab" data-hf="0" class="'+(hubFound?'':'on')+'" aria-selected="'+!hubFound+'">Summary</button><button type="button" role="tab" data-hf="1" class="'+(hubFound?'on':'')+'" aria-selected="'+!!hubFound+'">What we found · '+nf+'</button></div>':'';
  return '<div class="card dt"><div class="rowx"><span class="kick">Check '+String(i+1).padStart(2,'0')+'</span><span class="pill '+st[1]+'">'+st[0]+'</span>'+nav+'</div><div class="ttl" style="font-size:calc(2.3*var(--u))">'+(c.c==='Google profile'&&(B.addr||B.full)?'<button type="button" class="gplink" data-gp title="See your Google profile">'+X(nm)+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>':X(nm))+'</div>'+tg+(hubFound&&nf?'<div class="fwrap">'+foundHTML(c)+'</div>':hero+webTested(c,m)+'<div class="say">'+X(c.i)+'</div>'+bars)+'</div>'}
 let WMODE=null; /* the wheel's last mode: switching between What we do (blue) and Your results (red, amber, green) animates the color change */
-function vChecks(){const mode=step===0?'svc':'status';const flip=WMODE&&WMODE!==mode;WMODE=mode;const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
+function ckTabs(){return '<div class="tabs" role="tablist">'+(MOB()?['Blueprint','What we do','Results']:['Your Blueprint','What we do','Your results']).map((t,i)=>'<button type="button" role="tab" class="'+(step===i?'on':'')+'" data-step-set="'+i+'" aria-selected="'+(step===i)+'">'+(i+1)+' · '+t+'</button>').join('')+'</div>'}
+/* Your Blueprint (11 checks, step 0): the business's own registry page, a single source of truth that our team keeps with them.
+   It pulls in what's already online (good and bad), they fix it in one place, we send it back out to the sites AI reads, and the
+   page itself is written for AI to read. The page is a real screenshot of a live registry page (QUIKTOX, Costa Mesa, in page order: the top, Services, "All the details", Reviews); it opens at the top and they scroll it themselves. */
+const BPSRC=['Google','Bing','Apple Maps','Yelp','Facebook','Foursquare','BBB','Yellow Pages'];
+const BPAI=[['ChatGPT','#111'],['Gemini','#8E75B2'],['Perplexity','#1F8A8A'],['Claude','#D97757'],['Google AI Overview','#34A853']];
+function vBlue(){
+ const page='<div class="bpp"><div class="bpbar"><i></i><i></i><i></i><span>localairegistry.com/biz/ca/costa-mesa/quiktox</span></div>'+
+  '<div class="bpshot"><div class="bpscr" tabindex="0" role="region" aria-label="A real Blueprint page, scroll to see more"><img src="assets/blueprint-example.jpg" alt="A real Blueprint page on the Local AI Registry: QUIKTOX, a med spa in Costa Mesa, with its photos, rating, AI score, services, every detail the owner can add or correct, and a summary of its reviews" width="1200" height="4458" decoding="async"></div><span class="bphint" aria-hidden="true">Scroll to see more ↓</span></div></div>';
+ const arrow=(t,dir,k)=>'<div class="bparr bp'+dir+' bpk'+k+'"><svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="'+(dir==='l'?'M118 7H8':'M2 7H112')+'"/><path class="bph" d="'+(dir==='l'?'M14 1L4 7l10 6':'M106 1l10 6-10 6')+'"/></svg><span>'+t+'</span></div>';
+ const steps=[['We pull it all in','Everything already online about your business, good and bad, comes into your Blueprint.'],
+  ['You fix it in one place','Our team works on it with you: correct what\'s wrong, add what AI should know. One update, not 30 logins.'],
+  ['We send it everywhere','Your Blueprint is connected to the sites AI reads, both ways, so they all say the same thing and stay in sync.'],
+  ['AI reads it first','It\'s written and structured for AI, so it\'s one of the first places AI looks, and it backs up the recommendation.']];
+ STAGE.innerHTML='<div class="scr">'+top()+'<div class="body bpwrap"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:calc(2*var(--u))"><div><div class="kick">What is your Blueprint?</div><div class="ttl">One page about your business. <em>Every AI reads it.</em></div></div>'+
+  '<div class="col" style="align-items:flex-end;gap:calc(.6*var(--u))">'+ckTabs()+'<div class="hint">Next: the 11 things it powers →</div></div></div>'+
+  '<div class="card bpd'+(RM?'':' bpgo')+'"><div class="bpcol bpsrc"><div class="kick">Where AI looks today</div>'+BPSRC.map((x,i)=>'<span class="bps" style="--i:'+i+'">'+x+'</span>').join('')+'<span class="bps bpx" style="--i:8">Your website, reviews, news +20 more</span></div>'+
+  '<div class="bpmid">'+arrow('We pull in what\'s out there','r',1)+arrow('We send out the fixes','l',3)+'</div>'+
+  '<div class="bpcol bpcen"><div class="kick">Your Blueprint: one source of truth</div>'+page+'<div class="bpwho">A real Blueprint: QUIKTOX™, Costa Mesa. Like a Yelp page for your business, built for AI, and kept right by our team, with you.</div></div>'+
+  '<div class="bpmid">'+arrow('AI reads it first','r',4)+'</div>'+
+  '<div class="bpcol bpai"><div class="kick">And recommends you</div>'+BPAI.map((x,i)=>'<span class="bpa" style="--i:'+i+'"><i style="background:'+x[1]+'"></i>'+x[0]+'</span>').join('')+'</div></div>'+
+  '<div class="bpst">'+steps.map((x,i)=>'<div class="bpstp" style="--i:'+i+'"><em>'+(i+1)+'</em><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div></div></div>'}
+function vChecks(){if(step===0)return vBlue();const mode=step===1?'svc':'status';const flip=WMODE&&WMODE!==mode;WMODE=mode;const cnt={p:0,w:0,f:0,u:0};CK.forEach(c=>cnt[stName(c.st)]++);
  STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div style="display:flex;justify-content:space-between;align-items:flex-end;gap:calc(2*var(--u))"><div><div class="kick">'+(mode==='status'?'How we analyze your business':'What makes us different')+'</div><div class="ttl">'+(mode==='status'?'The 11 things AI checks, <em>and how you did</em>':'One Blueprint. <em>Powering all 11.</em>')+'</div></div>'+
- '<div class="col" style="align-items:flex-end;gap:calc(.6*var(--u))"><div class="tabs" role="tablist"><button type="button" role="tab" class="'+(mode==='svc'?'on':'')+'" data-step-set="0" aria-selected="'+(mode==='svc')+'">1 · What we do</button><button type="button" role="tab" class="'+(mode==='status'?'on':'')+'" data-step-set="1" aria-selected="'+(mode==='status')+'">2 · Your results</button></div>'+(mode==='status'?'<div class="chips"><span class="pill p-p">'+cnt.p+' passed</span><span class="pill p-w">'+cnt.w+' need work</span><span class="pill p-f">'+cnt.f+' failed</span>'+(cnt.u?'<span class="pill p-u">'+cnt.u+' not scored</span>':'')+'</div>':'<div class="hint">Next: see how you did on each →</div>')+'</div></div>'+
+ '<div class="col" style="align-items:flex-end;gap:calc(.6*var(--u))">'+ckTabs()+(mode==='status'?'<div class="chips"><span class="pill p-p">'+cnt.p+' passed</span><span class="pill p-w">'+cnt.w+' need work</span><span class="pill p-f">'+cnt.f+' failed</span>'+(cnt.u?'<span class="pill p-u">'+cnt.u+' not scored</span>':'')+'</div>':'<div class="hint">Next: see how you did on each →</div>')+'</div></div>'+
  '<div class="hub"><div class="card" style="display:grid;place-items:center;padding:calc(.4*var(--u))">'+wheel(mode,hubSel,flip)+'</div>'+hubCard(hubSel,mode)+'</div></div></div>'}
+STAGE.addEventListener('scroll',e=>{const t=e.target;if(t.classList&&t.classList.contains('bpscr')&&t.scrollTop>20)t.parentNode.classList.add('seen')},true);
 STAGE.addEventListener('click',e=>{const pt=e.target.closest('.ptabs [data-step-set],.pnext [data-step-set],.wlink[data-step-set]');if(pt&&cur==='plan'){step=+pt.dataset.stepSet;render();return}});
 STAGE.addEventListener('click',e=>{if(cur!=='checks')return;const n=e.target.closest('.nd'),t=e.target.closest('[data-step-set]'),b=e.target.closest('.tbtn'),hf=e.target.closest('[data-hf]');
  if(hf){hubFound=+hf.dataset.hf;render();return}
@@ -2779,7 +2947,7 @@ document.addEventListener('change',e=>{const s=e.target.closest('[data-locsel]')
 STAGE.addEventListener('click',e=>{const r=e.target.closest('[data-loc]');if(r&&BRAND)brandSwitch(+r.dataset.loc,1)},true);
 const usd=v=>v==null?'–':'$'+fmt(Math.round(v));
 function vBrand(){const T=BRAND.st,N=T.length,nm=X(BRAND.name),pct=x=>x.ait?Math.round(100*x.share)+'%':'–';
- const sum=k=>T.reduce((a,x)=>a+(x[k]||0),0),open=(x,go)=>' data-loc="'+x.i+'" data-go="'+go+'" tabindex="0" role="button" title="Open '+X(x.loc)+'"';
+ const sum=k=>T.reduce((a,x)=>a+(x[k]||0),0),open=(x,go)=>' data-loc="'+x.i+'" data-go="'+go+'"'+(go==='checks'?' data-gs="2"':'')+' tabindex="0" role="button" title="Open '+X(x.loc)+'"';
  let ttl,body,foot='';
  if(step===0){const lead=T.slice().sort((a,b)=>(b.worth||0)-(a.worth||0))[0],W=BRAND.tot.w,sh=BRAND.tot.shared;
   ttl=N+' locations. <em>'+N+' local races.</em>';

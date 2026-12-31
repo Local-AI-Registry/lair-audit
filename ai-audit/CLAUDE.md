@@ -11,7 +11,7 @@ There are two audit pages, built from the same business data by the same build (
 
 Main page flow, in detail:
 This is the sales-call version: a light, 16:9 screen-share flow for walking a prospect through the audit on a call:
-Find → Scan → How AI picks (6 steps, one rule each) → Score (3 steps: score, leaderboard, What it's worth) → Ask AI (2 steps) → 11 checks (What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (4 steps: overview, Will it pay?, Compare, First 12 months) → Proposal (one page: the summary and the proposal together).
+Find → Scan → How AI picks (6 steps, one rule each) → Score (3 steps: score, leaderboard, What it's worth) → Ask AI (2 steps) → 11 checks (Your Blueprint, What we do, then Your results; the verified business record is called the Blueprint on this page) → Why us → Plan (4 steps: overview, Will it pay?, Compare, First 12 months) → Proposal (one page: the summary and the proposal together).
 Value comes before cost, as in the first version: what you could make, where it goes now, then the price and how many new customers cover it.
 The old Rivals and Worth it? chapters are folded in: "Heating up" is a tag on the Score leaderboard (`momStats()`), and Will it pay? is Plan step 2,
 with "Pays for itself at N new customers a month" under the price on the overview (`beLine()`, with a "See the math" link).
@@ -64,10 +64,18 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   by name with a green tick, the current one raised, later ones dimmed "Coming up"), then
   "See your score". Scan's "See your results" and "Skip to results" land here; "Skip to the score" jumps past it. The words are the
   story page's (`RULEW`, `LRT`): change them in both templates. Numbered here (1 to 6) because the rep paces them one by one.
-- The pictures (`hwArt(i)`, one scene per rule; `hwIco(i)`, each rule's small sticker badge) follow the Lumis culture book
-  (lair-proposals `lumis/culture/`) and Lumis Wrapped (`lumis/wrapped/`): dot-grid paper, navy outlines with a hard offset shadow,
-  flat coral, blue, gold and green, dotted flow lines, a coral full stop on the headline. They pop in once (`.hwgo .hwk1`..`hwk5`),
-  never loop, and are still for reduced motion. Words stay industry-neutral; only the service name comes from the audit.
+- The pictures (`hpArt(i)`, one panel per rule) are product screens in the LocalAIRegistry.com / lumiscognition.com look, not drawings:
+  white cards with hairline borders and soft shadows on a light blue tint, small uppercase labels, status chips (green Strong /
+  Matches / Named, amber Fair / Wrong details, red Missing / Not found / Not named), no outlines, offset shadows or stickers.
+  Each panel is built from this business's own scan and says so ("From your scan" plus where it came from):
+  1 their own town search in a Google box vs. the same need asked to AI; 2 Google's top 3 on the map vs. the businesses AI named for the
+  same search (`packs`, `rd[].ai`, never Google's names passed off as AI's) and whether they were named; 3 what AI checks (reviews,
+  news, directories, best-of lists, videos, links, each vs. the best nearby, from `aud2` and `found`); 4 their Google name, phone and
+  address against the directory check (`found['Directory listings']`); 5 searched services written on their homepage or not
+  (`demand`); 6 who AI names most, with reviews (`AIM`, `WHO`, `REV`). A scan without that data gets the same panel with neutral
+  sample rows, labeled "Example · sample data, not yours" (`hpArt0()`); never made-up numbers as theirs. `hwIco()` is a numbered
+  circle (current), a green tick (done) or a thin line icon (coming up). Panels fade up once (`.hwgo .hwk1`..`hwk5`), never loop,
+  and are still for reduced motion. Template words stay industry-neutral; names, searches and numbers come from the audit.
 - Rep training follows this page: `.github/workflows/audit-training.yml` re-shoots every step with the demo business on each change
   (`_build/training-shots.js` → `ai-audit/training/NN.jpg` + `steps.json`). Sales Ops reads steps.json for the "Running the AI audit"
   practice with Marcus and the rules course. When a step is added, renamed or removed, update the talking points in Sales Ops too.
@@ -100,7 +108,15 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - Why us (`vWhy()`, three columns): one real result (`CARDS`: a New York plastic surgery practice's monthly Google visits from Semrush, `LX`;
   never named, only its type and city, with the source on the card), "Who vouches for us" (`WHYV`, picked by name from `FACES`: Dugar, Mauricio, Lisiecki, Bhatia, Dhillon, Linda Rank), and
   the safe panel with the same faces. Never add a result without real monthly numbers: the old cards with made-up paths are gone.
-- 11 checks: the flywheel in blue first (What we do: the Blueprint slide), then Your results, where each check turns red, amber or
+- 11 checks, step 1 "Your Blueprint" (`vBlue()`): what the Blueprint is, said plainly before the wheel. Their registry page, like a Yelp
+  page for the business, the single source of truth our team keeps with them: the sites AI reads today on the left (`BPSRC`), arrows both
+  ways ("We pull in what's out there", "We send out the fixes"), a real screenshot of a live registry page in the middle (`assets/blueprint-example.jpg`:
+  QUIKTOX, Costa Mesa, localairegistry.com/biz/ca/costa-mesa/quiktox... at 960px wide, in page order: the top, Services, the first part of "All the details", then Reviews,
+  opening at the top, which they scroll themselves inside its browser frame (`.bpscr`, wheel, touch or the
+  arrow keys; a "Scroll to see more" chip hides once they do); labeled "A real Blueprint: QUIKTOX™, Costa Mesa"), then "AI reads it first" to the
+  assistants (`BPAI`), and four steps underneath (pull it all in, fix it in one place, send it everywhere, AI reads it first). Plays once.
+  Links into the results (proposal fixes, the Google profile popup, brand rows) open step 3 (`go('checks',2)`).
+- 11 checks, steps 2 and 3: the flywheel in blue first (What we do: the Blueprint slide), then Your results, where each check turns red, amber or
   green (status, finding, one "you vs. competitors" measure). Switching tabs animates each node from one color to the other (`WMODE`, `.fw.flip`).
   Phones get the same wheel sized for the screen (`.fwm`: numbered nodes around the Blueprint, no outer labels) with the check names in a
   2-column list under it; both animate on the switch.
@@ -108,6 +124,8 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - Blueprint slide (11 checks, What we do): each check shows its "how we fix it" drawing from the classic page
   (`hud_fix.json`), written by sales.py to `../fix-ill.json` with "record" renamed Blueprint ("Your Blueprint™", same as the
   team's LAIR-11-checks-animations files), loaded only when the slide opens; each plays once when its check opens (no replays).
+  The main page restyles them in CSS only (`.fixill svg ...`, the classic page keeps the originals): strokes stay hairline at any size
+  (`vector-effect:non-scaling-stroke`), card outlines turn light grey with a soft shadow, on the same light blue tint as How AI picks.
 - Assurances follow the business type (`trustMed()`): medical practices
   show $750K insured / HIPAA BAA / US-based team; everyone else (dispensaries, shops, vets, unknown types, and the first screen before a business is picked) shows Guaranteed
   by day 90 / Month to month / US-based team, the Why us panel reads "Easy to say yes to", the plan and proposal cards drop
@@ -315,6 +333,24 @@ shows by the Proposal's title with `?intro=1`. Test: `intro.js`. The story page 
   count (`aiTally()` skips `svc` rows) or the 11 checks. Test: `tests/serve.sh node tests/svc.js`.
 - Service names come from the site's menu ("Skin Texture", "Injectables"), which people rarely type; Google then has no
   volume and the row shows "–" (never estimated).
+
+## Ask AI: which searches, and how they were made
+- Step 1 is "What <customers> ask, and where you rank" (layout A): three numbers (AI answers that name you; searches where no AI
+  names you; searches where a rival is above you on Google's map, from `packs`), then one row per search with a circle per engine
+  holding the place that answer gave them: Google's from `rd[].rp[0]` (older audits: `g`, "#2"), each AI's from `rd[].rp` (lair-api,
+  their place among the businesses the answer names). Solid green 1, green 2 to 3, amber 4 or lower, grey "–" left out, empty
+  couldn't be read. Named with no saved place (older audits, or the order couldn't be read) shows a tick, never a guessed number.
+  "Above you on Google's map" lists the map's names ahead of them ("Nobody: you're first" at #1; AI's names, labeled so, when there
+  is no map). A "Who takes your spot" strip (`spotTally()`, shared with step 2) closes it. Phones show each circle as "GPT 2".
+- lair-api picks the 6 everyday searches as a mix, so the business's own town isn't in every one (a small town's name makes a
+  search easy to win): two name the town (one is the best-of search), two are "near me", and two name the metro's main city when
+  customers travel that far ("plastic surgeon denver" for Lone Tree); in the metro's own city, a third "near me" one instead.
+  Two or three ask about the business's services, taken from its website's menu when it lists ones we know.
+- Each row shows a small tag for its kind (`askKind()`: Your town, Near me, Big city; older audits without `rd[].k` are tagged by the
+  town's name) and "From your site" when the service came from the website (`askSvc()`).
+- "How we searched" (`askHow()`, a `<details>` under the table) says how: Google from the business's address, signed out with no
+  history (like an incognito window); the assistants with web search on, each search a fresh chat, "near me" asked as "in <town>";
+  the mix of searches; and where the services came from (`D.how`). Lines without data are left out.
 
 ## One count of "AI answers that name you"
 `aiTally()` (same on both pages): AI assistants only (not the Google search column) on everyday searches (not searches for the business's own name).
