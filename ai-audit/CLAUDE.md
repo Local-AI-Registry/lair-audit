@@ -64,10 +64,18 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   by name with a green tick, the current one raised, later ones dimmed "Coming up"), then
   "See your score". Scan's "See your results" and "Skip to results" land here; "Skip to the score" jumps past it. The words are the
   story page's (`RULEW`, `LRT`): change them in both templates. Numbered here (1 to 6) because the rep paces them one by one.
-- The pictures (`hwArt(i)`, one scene per rule; `hwIco(i)`, each rule's small sticker badge) follow the Lumis culture book
-  (lair-proposals `lumis/culture/`) and Lumis Wrapped (`lumis/wrapped/`): dot-grid paper, navy outlines with a hard offset shadow,
-  flat coral, blue, gold and green, dotted flow lines, a coral full stop on the headline. They pop in once (`.hwgo .hwk1`..`hwk5`),
-  never loop, and are still for reduced motion. Words stay industry-neutral; only the service name comes from the audit.
+- The pictures (`hpArt(i)`, one panel per rule) are product screens in the LocalAIRegistry.com / lumiscognition.com look, not drawings:
+  white cards with hairline borders and soft shadows on a light blue tint, small uppercase labels, status chips (green Strong /
+  Matches / Named, amber Fair / Wrong details, red Missing / Not found / Not named), no outlines, offset shadows or stickers.
+  Each panel is built from this business's own scan and says so ("From your scan" plus where it came from):
+  1 their own town search in a Google box vs. the same need asked to AI; 2 Google's top 3 on the map vs. the businesses AI named for the
+  same search (`packs`, `rd[].ai`, never Google's names passed off as AI's) and whether they were named; 3 what AI checks (reviews,
+  news, directories, best-of lists, videos, links, each vs. the best nearby, from `aud2` and `found`); 4 their Google name, phone and
+  address against the directory check (`found['Directory listings']`); 5 searched services written on their homepage or not
+  (`demand`); 6 who AI names most, with reviews (`AIM`, `WHO`, `REV`). A scan without that data gets the same panel with neutral
+  sample rows, labeled "Example · sample data, not yours" (`hpArt0()`); never made-up numbers as theirs. `hwIco()` is a numbered
+  circle (current), a green tick (done) or a thin line icon (coming up). Panels fade up once (`.hwgo .hwk1`..`hwk5`), never loop,
+  and are still for reduced motion. Template words stay industry-neutral; names, searches and numbers come from the audit.
 - Rep training follows this page: `.github/workflows/audit-training.yml` re-shoots every step with the demo business on each change
   (`_build/training-shots.js` → `ai-audit/training/NN.jpg` + `steps.json`). Sales Ops reads steps.json for the "Running the AI audit"
   practice with Marcus and the rules course. When a step is added, renamed or removed, update the talking points in Sales Ops too.
