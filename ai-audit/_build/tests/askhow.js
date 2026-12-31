@@ -22,8 +22,9 @@ if(p.errs.length)fail('errors',p.errs);await p.close();
 // 2. an older audit (no k, no how): searches naming the town are tagged as such, no services line, no empty lines
 const o=JSON.parse(JSON.stringify(SET));o.rd.forEach(r=>{delete r.k});delete o.how;
 p=await open(o);await p.click('.ahow summary');await p.waitForTimeout(300);t=await p.$eval('#stage',e=>e.innerText);
-const tagged=await p.$$eval('.ar',(rows,town)=>rows.map(r=>[r.querySelector('.aq').childNodes[0].textContent,r.querySelector('.akd').textContent]),town);
-for(const [q,k] of tagged){const hasTown=q.toLowerCase().includes(town.toLowerCase());if(hasTown!==(k==='Your town'))fail('wrong tag',q,k)}
+// without k a search is tagged only when its words say so: "near me", or the town; anything else (a metro search) gets no tag
+const tagged=await p.$$eval('.ar',(rows,town)=>rows.map(r=>{const k=r.querySelector('.aq .akd:not(.sv)');return [r.querySelector('.aq').childNodes[0].textContent,k?k.textContent:'']}),town);
+for(const [q,k] of tagged){const ql=q.toLowerCase(),want=ql.includes('near me')?'Near me':ql.includes(town.toLowerCase())?'Your town':'';if(k!==want)fail('wrong tag',q,k,'want',want)}
 if(/Which services|From your site|undefined|null/.test(t))fail('older audit shows services or blanks:',t.slice(-600));
 if(p.errs.length)fail('errors',p.errs);await p.close();
 // 2b. places: rd[].rp shows numbers; a named answer without a saved place shows a tick, never a number
