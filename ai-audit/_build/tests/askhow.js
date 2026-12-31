@@ -26,6 +26,17 @@ const tagged=await p.$$eval('.ar',(rows,town)=>rows.map(r=>[r.querySelector('.aq
 for(const [q,k] of tagged){const hasTown=q.toLowerCase().includes(town.toLowerCase());if(hasTown!==(k==='Your town'))fail('wrong tag',q,k)}
 if(/Which services|From your site|undefined|null/.test(t))fail('older audit shows services or blanks:',t.slice(-600));
 if(p.errs.length)fail('errors',p.errs);await p.close();
+// 2b. places: rd[].rp shows numbers; a named answer without a saved place shows a tick, never a number
+const q=JSON.parse(JSON.stringify(SET));const nb=q.rd.filter(r=>r.t!=='Brand');
+nb.forEach((r,i)=>{r.rp=r.r.map((x,k)=>x?(i===0&&k===1?null:k+1):null)});
+p=await open(q);
+const cells=await p.$$eval('.ar',rows=>rows.map(r=>[...r.querySelectorAll('.ac')].map(c=>[c.className,c.textContent])));
+const first=cells[0]||[];
+if(!cells.flat().some(c=>/r1|r2|r4/.test(c[0])&&/^\d+$/.test(c[1])))fail('no rank numbers shown');
+if(cells.flat().some(c=>/ n$| u$/.test(c[0])&&/\d/.test(c[1])))fail('a number on a left-out cell');
+const grow=nb[0].r[1]&&(await p.$$eval('.ac.k',e=>e.length))===0;if(grow)fail('named without a place should show a tick');
+t=await p.$eval('#stage',e=>e.innerText);for(const w of ['ranked first','above you on google','who takes your spot'])if(!t.toLowerCase().includes(w))fail('missing',w);
+if(p.errs.length)fail('errors',p.errs);await p.close();
 // 3. phone
 p=await open(d,390,844);await p.click('.ahow summary').catch(()=>fail('no how box on phone'));await p.waitForTimeout(300);
 const pw=await p.evaluate(()=>document.documentElement.scrollWidth);if(pw>392)fail('phone overflows',pw);await p.screenshot({path:D+'askhow-phone.png',fullPage:true});

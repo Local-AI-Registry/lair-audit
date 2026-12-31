@@ -1314,7 +1314,7 @@ body.maplive.maptracked .scan4 .sweep{opacity:.8}
 .fromu{display:inline-block;vertical-align:middle;margin-left:calc(.5*var(--u));background:var(--blue-t);color:var(--blue);border-radius:6px;padding:0 calc(.5*var(--u));font:700 calc(.8*var(--u))/1.7 var(--fb);white-space:nowrap}
 /* ---------- customers ask AI: one grid per page ---------- */
 .astat{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(1.2*var(--u))}
-.astat>div{background:var(--card);border-radius:calc(1.2*var(--u));box-shadow:var(--shadow);padding:calc(1*var(--u)) calc(1.4*var(--u));display:flex;align-items:baseline;gap:calc(1*var(--u))}
+.astat>div{background:var(--card);border-radius:calc(1.2*var(--u));box-shadow:var(--shadow);padding:calc(.75*var(--u)) calc(1.3*var(--u));display:flex;align-items:baseline;gap:calc(1*var(--u))}
 .astat b{font:800 calc(2.6*var(--u))/1 var(--fu);color:var(--ink);white-space:nowrap}.astat b small{font-size:.5em;color:var(--muted)}
 .astat span{font-size:calc(1.05*var(--u));color:var(--body)}
 .amx{flex:1;min-height:0;gap:calc(.4*var(--u))}
@@ -1332,7 +1332,17 @@ body.maplive.maptracked .scan4 .sweep{opacity:.8}
 .aq{color:var(--ink);font-weight:600;min-width:0}.aq small{display:block;font-weight:500;color:var(--muted);font-size:calc(.95*var(--u))}
 .av{font:700 calc(1.15*var(--u)) var(--fu);color:var(--ink);font-variant-numeric:tabular-nums}
 .ac{justify-self:center;width:calc(1.9*var(--u));height:calc(1.9*var(--u));border-radius:50%;display:inline-grid;place-items:center;font:800 calc(1*var(--u)) var(--fb);vertical-align:middle}
-.ac.y{background:var(--ok);color:#fff}.ac.n{background:var(--bg);color:var(--grey)}.ac.u{box-shadow:inset 0 0 0 1.5px var(--grey);opacity:.5}
+.ac.y{background:var(--ok);color:#fff}
+.ac.r1{background:var(--ok);color:#fff}.ac.r2{background:#E7F5EC;color:#17703D;box-shadow:inset 0 0 0 1.5px #17703D}.ac.r4{background:#FFF4DE;color:#8A5A12;box-shadow:inset 0 0 0 1.5px #E3A93B}.ac.k{background:#E7F5EC;color:#17703D;box-shadow:inset 0 0 0 1.5px #17703D}
+.ama .ah,.ama .ar{grid-template-columns:minmax(0,2.3fr) minmax(0,.6fr) repeat(var(--n),minmax(0,.72fr)) minmax(0,1.7fr)}
+.ama .ah>span:last-child,.ama .ap{text-align:left}
+.aab{font-weight:600;color:var(--ink);font-size:calc(.98*var(--u))}.aab small{color:var(--muted);font-weight:500}.aab.ok{color:#17703D}
+.afoot{display:flex;flex-wrap:wrap;align-items:flex-start;gap:calc(.4*var(--u)) calc(1.4*var(--u));font-size:calc(.85*var(--u));color:var(--muted)}.afoot p{margin:0;flex:1 1 0;min-width:0;line-height:1.45}.afoot b{color:var(--ink);font-weight:700}
+.afoot .ahow{border-top:0;padding-top:0;flex:none}.afoot .ahow[open]{flex-basis:100%;order:2}
+.ama~.aspot,.astat+.ama{margin-top:0}
+.ama .tblw.arows>.ar{padding:calc(.5*var(--u)) 0}
+.aspot{display:flex;flex-wrap:wrap;align-items:center;gap:calc(.6*var(--u));background:#FDF3F0;border:1px solid #F6DCD4;border-radius:calc(1*var(--u));padding:calc(.6*var(--u)) calc(1.1*var(--u));font-size:calc(1*var(--u))}
+.aspot>b{color:var(--ink);margin-right:calc(.4*var(--u))}.aspot .nchip i{font-style:normal;color:#B42318;font-weight:800;margin-left:4px}.aspot .hint{color:#8A3B2A}.ac.n{background:var(--bg);color:var(--grey)}.ac.u{box-shadow:inset 0 0 0 1.5px var(--grey);opacity:.5}
 .p-u{background:#EEF0F3;color:#5A647A}
 .alg{display:flex;flex-wrap:wrap;align-items:center;gap:calc(.6*var(--u)) calc(1.4*var(--u));padding-top:calc(.6*var(--u));border-top:1px solid var(--rule)}
 .alg.volnote{border-top:0;padding-top:calc(.3*var(--u));color:var(--mute,#6B7A90)}.alg.volnote b{font-weight:700;margin-right:.2em}
@@ -1354,6 +1364,8 @@ body.maplive.maptracked .scan4 .sweep{opacity:.8}
  .amx:not(.am2) .ar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:14px;padding:12px 0}
  .amx:not(.am2) .ar .aq,.amx:not(.am2) .ar .av{flex:0 0 100%}.amx .ar .av{text-align:left;font:600 12.5px var(--fb);color:var(--muted)}.amx .ar .av::after{content:" searches a month"}.amx .ar .av.nv{display:none}
  .amx .ar .ap{margin-left:auto}
+ .amx.ama .ar .ac::before{content:attr(data-e) " " attr(data-l)}
+ .ama .ar .ap{flex:0 0 100%;margin-left:0;font-size:13px}.ama .ar .ap::before{content:"Above you on Google's map: ";color:var(--muted);font:600 12.5px var(--fb)}.aspot{font-size:13px;padding:10px 12px}
  .amx .ar .ac{width:auto;min-width:30px;height:26px;padding:0 7px;border-radius:99px;font-size:0;display:inline-flex;align-items:center;justify-content:center}.amx .ar .ac::before{content:attr(data-l);font:700 11px/1 var(--fb)}
  .amx .ar .ac.u{opacity:.45}
  .am2 .ar{grid-template-columns:1fr;row-gap:6px}.am2 .apk::before{content:"Google map ";font:600 12.5px var(--fb);color:var(--muted);margin-right:6px}.am2 .anm::before{content:"AI ";font:600 12.5px var(--fb);color:var(--muted);margin-right:2px}.am2 .ar .apk,.am2 .ar .anm{grid-column:1}
@@ -2410,6 +2422,10 @@ function askHow(rows,E){const H=D.how||{},town=String(B.city||'your town').split
   ['Which searches',mix.length>1?'A mix, so no single place decides the result: '+andJoin(mix)+'.'+(mt&&c.metro?' '+qnoun().replace(/^\w/,x=>x.toUpperCase())+'s travel from '+X(mt)+' and search it by name.':''):''],
   ['Which services',sv.length?andJoin(sv)+(H.services_from==='website'?', taken from the menu on your website.':', the most searched services for a '+X(B.svc||'business like yours')+' (we could not read services from your website).'):'']].filter(x=>x[1]);
  return '<details class="ahow"><summary>How we searched</summary><ul>'+L.map(x=>'<li><b>'+x[0]+'</b>'+x[1]+'</li>').join('')+'</ul></details>'}
+/* who takes their spot: names from AI answers (and Google's top 3 on the map) on searches where they're missing, counted once per search */
+function spotTally(rows,PK){const seen={};const add=(n,q)=>{n=String(n).replace(/^#\d+\s*/,'');if(!n||nameIsMe(n))return;(seen[n]=seen[n]||new Set()).add(q)};
+ rows.forEach(r=>{if(r.g!=='p')(r.c||[]).forEach(n=>add(n,r.q))});Object.values(PK).forEach(p=>{if(p.you==null)p.pack.forEach(n=>add(n,p.q))});
+ return Object.entries(seen).map(([n,q])=>[n,q.size]).sort((a,b)=>b[1]-a[1])}
 function vAsk(){const E=engs();
  const AIo=(rd,k)=>E[k][0]!==0; /* the result counts AI assistants only; the Google search column is shown for reference */
  const rows=NB.map(r=>{const rd=E.map(e=>r.r[e[0]]);return {q:r.q,k:r.k,v:r.v,r:rd,n:rd.filter((x,k)=>AIo(rd,k)&&x).length,m:rd.filter((x,k)=>AIo(rd,k)&&x!=null).length,c:r.c||[]}}).concat(CRN.map(r=>{const rd=E.map(e=>r.r&&r.r[e[0]]===null?null:0);return {q:r.q,k:r.k,v:r.v,r:rd,n:0,m:rd.filter((x,k)=>AIo(rd,k)&&x!=null).length,c:r.c||[]}}));
@@ -2421,16 +2437,28 @@ function vAsk(){const E=engs();
  const growTag=r=>r.grow?'<span class="fromu">You want more</span>':'';
  let body;
  if(step===0){FLOWROWS=rows;FLOWE=E;
-  const cell=(x,e)=>'<span class="ac '+(x?'y':x==null?'u':'n')+'" data-l="'+e[1]+'" title="'+e[3]+(x?' names you':x==null?' could not be read':' leaves you out')+'">'+(x?'✓':x==null?'':'–')+'</span>';
-  const stats=[[asked?named+'<small> of '+asked+'</small>':'–','AI answers that name you'],[String(none.length),none.length===1?'search where no AI names you':'searches where no AI names you'],[vol(miss)?fmt(vol(miss))+est:'–','searches a month where you\'re left out somewhere']];
+  /* layout A: the place each answer gave them (rd[].rp from lair-api; Google's from rp[0] or the older g "#2"), "ranked above you" from
+     Google's map (packs), and who takes their spot. A named answer whose place wasn't saved shows a tick: never a guessed number. */
+  const PK={};(D.packs||[]).forEach(p=>{if(p.pack&&p.pack.length)PK[p.q]=p});
+  const src=q=>NB.find(x=>x.q===q)||{},pos=(r,e,x)=>{const s=src(r.q),rp=s.rp;let v=rp&&rp[e[0]];if(v==null&&e[0]===0&&x&&s.g)v=+String(s.g).replace(/\D/g,'')||null;return x?v:null};
+  const cell=(r,x,e)=>{const n=pos(r,e,x),c=!x?(x==null?'u':'n'):n==null?'k':n===1?'r1':n<=3?'r2':'r4',w=e[3].replace(' (top 20)','').replace('Google search','Google');
+   return '<span class="ac '+c+'" data-e="'+e[1]+'" data-l="'+(n||(x?'✓':x==null?'':'–'))+'" title="'+w+(x?(n?' ranks you #'+n:' names you'):x==null?' could not be read':' leaves you out')+'">'+(n||(x?'✓':x==null?'':'–'))+'</span>'};
+  const strip=n=>String(n).replace(/^#\d+\s*/,'');
+  const above=r=>{const p=PK[r.q];if(!p)return r.c&&r.c.length?'<span class="hint">AI names '+X(r.c[0])+'</span>':'<span class="hint">–</span>';const you=p.you!=null?+String(p.you).replace(/\D/g,''):null;
+   if(you===1)return '<span class="aab ok">Nobody: you\'re first</span>';const L=p.pack.map(strip).filter(n=>!nameIsMe(n)).slice(0,you?you-1:3);
+   return L.length?'<span class="aab">'+X(L[0])+(L.length>1?'<small> +'+(L.length-1)+'</small>':'')+'</span>':'<span class="hint">–</span>'};
+  const pkr=rows.filter(r=>PK[r.q]),pkb=pkr.filter(r=>{const y=PK[r.q].you;return y==null||+String(y).replace(/\D/g,'')>1});
+  const stats=[[asked?named+'<small> of '+asked+'</small>':'–','AI answers that name you'],[String(none.length),none.length===1?'search where no AI names you':'searches where no AI names you'],
+   pkr.length?[pkb.length+'<small> of '+pkr.length+'</small>','searches where a rival is above you on Google\'s map']:[vol(miss)?fmt(vol(miss))+est:'–','searches a month where you\'re left out somewhere']];
+  const T=spotTally(rows,PK).slice(0,3),anyK=rows.some(r=>E.some((e,i)=>r.r[i]&&pos(r,e,r.r[i])==null)),anyRank=rows.some(r=>E.some((e,i)=>r.r[i]&&pos(r,e,r.r[i])!=null));
   body='<div class="astat fade">'+stats.map(s=>'<div><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join('')+'</div>'+
-   '<div class="card pad col amx" style="--n:'+E.length+'"><div class="ah"><span>Search</span><span>Searches /mo'+est+'</span>'+E.map(e=>'<span class="en"><i style="background:'+e[2]+'"></i>'+X(e[3].replace(' (top 20)','').replace('Google search','Google'))+'</span>').join('')+'<span>Result</span></div>'+
-   '<div class="tblw arows">'+rows.map((r,i)=>'<div class="ar g-'+r.g+'" data-flow="'+i+'" role="button" tabindex="0" aria-label="How AI answered: '+X(r.q)+'"><span class="aq">'+X(r.q)+'<span class="akd">'+AKL[askKind(r)]+'</span>'+(askSvc(r.q)?'<span class="akd sv">From your site</span>':'')+growTag(r)+'</span><span class="av'+(r.v!=null?'':' nv')+'">'+(r.v!=null?fmt(r.v):'–')+'</span>'+E.map((e,i)=>cell(r.r[i],e)).join('')+'<span class="ap">'+pill(r)+'</span></div>').join('')+'</div>'+
-   '<div class="alg hint"><span><span class="ac y">✓</span> names you</span><span><span class="ac n">–</span> leaves you out</span><span><span class="ac u"></span> couldn\'t be read</span><span class="flhint">Tap a search to see how AI decided</span><span style="margin-left:auto">'+rows.length+' everyday searches, '+E.length+' places each</span></div>'+(E.some(e=>e[0]===0)?'<div class="alg volnote"><span><b>Google</b> column: whether Google search shows you in its top 20. The result counts AI answers only: a standard SEO report stops at the Google column.</span></div>':'')+(rows.some(r=>r.v==null)?'<div class="alg volnote"><span><b>–</b> searches a month: too few for Google to report</span></div>':'')+askHow(rows,E)+'</div>'}
+   '<div class="card pad col amx ama" style="--n:'+E.length+'"><div class="ah"><span>Search</span><span>/mo'+est+'</span>'+E.map(e=>'<span class="en"><i style="background:'+e[2]+'"></i>'+X(e[3].replace(' (top 20)','').replace('Google search','Google').replace('Google AI Overview','AI Overview'))+'</span>').join('')+'<span>Above you on Google\'s map</span></div>'+
+   '<div class="tblw arows">'+rows.map((r,i)=>'<div class="ar g-'+r.g+'" data-flow="'+i+'" role="button" tabindex="0" aria-label="How AI answered: '+X(r.q)+'"><span class="aq">'+X(r.q)+'<span class="akd">'+AKL[askKind(r)]+'</span>'+(askSvc(r.q)?'<span class="akd sv">From your site</span>':'')+growTag(r)+'</span><span class="av'+(r.v!=null?'':' nv')+'">'+(r.v!=null?fmt(r.v):'–')+'</span>'+E.map((e,k)=>cell(r,r.r[k],e)).join('')+'<span class="ap">'+above(r)+'</span></div>').join('')+'</div>'+
+   '<div class="alg hint">'+(anyRank?'<span><span class="ac r1">1</span> ranked first</span><span><span class="ac r2">2</span> 2nd or 3rd</span><span><span class="ac r4">4</span> 4th or lower</span>':'')+(anyK||!anyRank?'<span><span class="ac k">✓</span> names you'+(anyRank?', place not saved':'')+'</span>':'')+'<span><span class="ac n">–</span> left out</span><span><span class="ac u"></span> couldn\'t be read</span><span class="flhint" style="margin-left:auto">Tap a search to see how AI decided</span></div>'+
+   '<div class="afoot"><p>'+(E.some(e=>e[0]===0)?'<b>Google</b> is your place on Google\'s map, else in its top 20. <b>AI</b> is your place among the businesses each answer names. The count above is AI answers only: a standard SEO report stops at Google. ':'')+(rows.some(r=>r.v==null)?'<b>–</b> under /mo: too few searches for Google to report.':'')+'</p>'+askHow(rows,E)+'</div></div>'+
+   (T.length?'<div class="aspot fade"><b>Who takes your spot</b>'+T.map(t=>'<span class="nchip'+(ANS.rival&&nameMatch(t[0],ANS.rival)?' pk':'')+'">'+X(t[0])+' <i>'+t[1]+'</i></span>').join('')+'<span class="hint">searches each one shows up in when you don\'t</span></div>':'')}
  else{const PK={};(D.packs||[]).forEach(p=>{if(p.pack&&p.pack.length)PK[p.q]=p});
-  const tally={},seen={};const add=(n,q)=>{n=String(n).replace(/^#\d+\s*/,'');if(!n||nameIsMe(n))return;tally[n]=(tally[n]||0)+1;(seen[n]=seen[n]||new Set()).add(q)};
-  rows.forEach(r=>{if(r.g!=='p')r.c.forEach(n=>add(n,r.q))});Object.values(PK).forEach(p=>{if(p.you==null)p.pack.forEach(n=>add(n,p.q))});
-  const T=Object.entries(tally).sort((a,b)=>b[1]-a[1]).slice(0,6),tm=T.length?T[0][1]:1,pick=ANS.rival;
+  const T=spotTally(rows,PK).slice(0,6),tm=T.length?T[0][1]:1,pick=ANS.rival;
   const isPick=n=>pick&&nameMatch(n,pick);
   const lst=rows.filter(r=>r.g!=='p'||(PK[r.q]&&PK[r.q].you==null)).map(r=>Object.assign({pk:PK[r.q]},r));
   Object.values(PK).forEach(p=>{if(!rows.some(r=>r.q===p.q)&&p.you==null)lst.push({q:p.q,v:null,c:[],g:'x',pk:p,grow:growHit(p.q)})});
@@ -2444,7 +2472,7 @@ function vAsk(){const E=engs();
    (T.length?'<div class="tallyc">'+T.map((t,k)=>'<div class="'+(k?'':'tp ')+(isPick(t[0])?'pk':'')+'"><span>'+X(t[0])+(isPick(t[0])?'<span class="fromu">Your pick</span>':'')+'</span><u><i style="width:'+t[1]/tm*100+'%"></i></u><b>'+t[1]+'</b></div>').join('')+'</div>':'<div class="hint">No single competitor stands out on the searches we checked.</div>')+pickLine+'<div class="hint" style="margin-top:auto">Counted from AI answers, and Google\'s top 3 on the map, on searches where you\'re missing. <b class="flhint">Tap a search to see how AI decided.</b></div></div>'+
    '<div class="card pad col amx am2"><div class="ah"><span>Search where you\'re missing</span><span>Google\'s map, top 3</span><span>What AI says</span></div>'+
    '<div class="tblw arows">'+(lst.length?lst.map((r,i)=>'<div class="ar" data-flow="'+i+'" role="button" tabindex="0" aria-label="How AI answered: '+X(r.q)+'"><span class="aq">'+X(r.q)+growTag(r)+(r.v!=null?'<small>'+fmt(r.v)+est+' /mo</small>':'')+'</span><span class="apk">'+pkCell(r.pk)+'</span><span class="anm">'+aiCell(r)+'</span></div>').join(''):'<div class="hint" style="padding:calc(1*var(--u)) 0">AI and Google name you on every search we checked.</div>')+'</div></div></div>'}
- STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div class="ttl">'+(step===0?(ANS.role==='A clinician'?'What patients ask AI, <em>and what it tells them</em>':'What customers ask AI, <em>and how you do</em>'):'Who shows up <em>when it isn\'t&nbsp;you</em>')+'</div>'+body+'</div></div>'}
+ STAGE.innerHTML='<div class="scr">'+top()+'<div class="body"><div class="ttl">'+(step===0?(ANS.role==='A clinician'?'What patients ask, <em>and where AI ranks you</em>':'What '+X(qnoun())+'s ask, <em>and where you rank</em>'):'Who shows up <em>when it isn\'t&nbsp;you</em>')+'</div>'+body+'</div></div>'}
 
 /* ---------- how AI decided, for one search (opened from a row on Customers ask AI) ----------
    Every value is from this audit: the AI answers, the Google profile, the 11 checks and the "you vs. competitors" measures.

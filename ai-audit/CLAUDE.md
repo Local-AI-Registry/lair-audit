@@ -335,6 +335,13 @@ shows by the Proposal's title with `?intro=1`. Test: `intro.js`. The story page 
   volume and the row shows "–" (never estimated).
 
 ## Ask AI: which searches, and how they were made
+- Step 1 is "What <customers> ask, and where you rank" (layout A): three numbers (AI answers that name you; searches where no AI
+  names you; searches where a rival is above you on Google's map, from `packs`), then one row per search with a circle per engine
+  holding the place that answer gave them: Google's from `rd[].rp[0]` (older audits: `g`, "#2"), each AI's from `rd[].rp` (lair-api,
+  their place among the businesses the answer names). Solid green 1, green 2 to 3, amber 4 or lower, grey "–" left out, empty
+  couldn't be read. Named with no saved place (older audits, or the order couldn't be read) shows a tick, never a guessed number.
+  "Above you on Google's map" lists the map's names ahead of them ("Nobody: you're first" at #1; AI's names, labeled so, when there
+  is no map). A "Who takes your spot" strip (`spotTally()`, shared with step 2) closes it. Phones show each circle as "GPT 2".
 - lair-api picks the 6 everyday searches as a mix, so the business's own town isn't in every one (a small town's name makes a
   search easy to win): two name the town (one is the best-of search), two are "near me", and two name the metro's main city when
   customers travel that far ("plastic surgeon denver" for Lone Tree); in the metro's own city, a third "near me" one instead.
