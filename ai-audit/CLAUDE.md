@@ -60,8 +60,9 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 
 ## Main page notes
 - How AI picks (`vHow()`, `HOWR`): the six rules, taught before the score so the owner knows what the numbers mean. One rule per
-  step: the rule's headline, then a big illustrated panel for the current rule (left) beside the six rules as a list (right: past ones
-  by name with a green tick, the current one raised, later ones dimmed "Coming up"), then
+  step: the rule's headline, then a big illustrated panel for the current rule (left) beside the six rules as a list (right: every rule
+  by name, past ones with a green tick, the current one raised, later ones in grey; any rule opens with a click or Enter, so the rep
+  can jump between them without Next step; the icon circle is `.hwico`, the words `.hwrt`), then
   "See your score". Scan's "See your results" and "Skip to results" land here; "Skip to the score" jumps past it. The words are the
   story page's (`RULEW`, `LRT`): change them in both templates. Numbered here (1 to 6) because the rep paces them one by one.
 - The pictures (`hpArt(i)`, one panel per rule) are product screens in the LocalAIRegistry.com / lumiscognition.com look, not drawings:
