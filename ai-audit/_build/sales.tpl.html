@@ -1192,7 +1192,12 @@ body.maplive.maptracked .scan4 .sweep{opacity:.8}
 }
 /* Blueprint slide: each check's "how we fix it" illustration fills the rest of the card */
 :root{--rule2:#E6EAF0}
-.fixill{flex:1;min-height:calc(10*var(--u));display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:calc(1*var(--u));padding:calc(.8*var(--u));overflow:hidden}
+.fixill{flex:1;min-height:calc(10*var(--u));display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#F7F8FB 0%,#EEF2FD 100%);border:1px solid var(--rule);border-radius:calc(1*var(--u));padding:calc(.8*var(--u));overflow:hidden}
+/* the classic page's drawings, restyled to the LocalAIRegistry.com look: hairline strokes at any size, grey card outlines with a soft shadow */
+.fixill svg *{vector-effect:non-scaling-stroke}
+.fixill svg rect[stroke="var(--blue)"],.fixill svg path[stroke="var(--blue)"][fill="#fff"],.fixill svg rect[stroke="var(--ink)"]{stroke:#D5DAE3;stroke-width:1.2}
+.fixill svg rect[fill="#fff"][stroke]{filter:drop-shadow(0 3px 6px rgba(11,26,46,.08))}
+.fixill svg [stroke-dasharray]{stroke-width:1.2}
 .fixill:empty{background:transparent}
 .fixill .stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
 .fixill svg{width:100%;height:100%;max-height:calc(26*var(--u));display:block}

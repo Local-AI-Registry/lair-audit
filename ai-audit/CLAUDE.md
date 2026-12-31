@@ -124,6 +124,8 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - Blueprint slide (11 checks, What we do): each check shows its "how we fix it" drawing from the classic page
   (`hud_fix.json`), written by sales.py to `../fix-ill.json` with "record" renamed Blueprint ("Your Blueprint™", same as the
   team's LAIR-11-checks-animations files), loaded only when the slide opens; each plays once when its check opens (no replays).
+  The main page restyles them in CSS only (`.fixill svg ...`, the classic page keeps the originals): strokes stay hairline at any size
+  (`vector-effect:non-scaling-stroke`), card outlines turn light grey with a soft shadow, on the same light blue tint as How AI picks.
 - Assurances follow the business type (`trustMed()`): medical practices
   show $750K insured / HIPAA BAA / US-based team; everyone else (dispensaries, shops, vets, unknown types, and the first screen before a business is picked) shows Guaranteed
   by day 90 / Month to month / US-based team, the Why us panel reads "Easy to say yes to", the plan and proposal cards drop
