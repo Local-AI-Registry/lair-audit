@@ -80,7 +80,7 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
   search for pass through their homepage to "AI learns you do" or stop at it (`demand`; places stripped from each search with
   `vol_loc.search_towns`, the metro and state names, then grouped by service, on the page when any of its searches is; a mix of
   missing and found, counted over all); on phones the right column folds into a tick or cross; 6 a loop: the business AI names
-  most at the center of the wheel (Named by AI, more people call, more reviews, named even more) beside who AI names most. A scan without that data gets the same panel with neutral
+  most at the center of the wheel (Named by AI, more people call, more reviews, named even more) beside who AI names most. A scan without that data gets a plain table of neutral
   sample rows, labeled "Example · sample data, not yours" (`hpArt0()`); never made-up numbers as theirs. `hwIco()` is a numbered
   circle (current), a green tick (done) or a thin line icon (coming up). Panels fade up once (`.hwgo .hwk1`..`hwk5`), never loop,
   and are still for reduced motion. Template words stay industry-neutral; names, searches and numbers come from the audit.
