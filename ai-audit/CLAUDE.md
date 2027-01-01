@@ -68,12 +68,19 @@ Edit the source in `_build/` and run `_build/build.sh`, which rewrites them.
 - The pictures (`hpArt(i)`, one panel per rule) are product screens in the LocalAIRegistry.com / lumiscognition.com look, not drawings:
   white cards with hairline borders and soft shadows on a light blue tint, small uppercase labels, status chips (green Strong /
   Matches / Named, amber Fair / Wrong details, red Missing / Not found / Not named), no outlines, offset shadows or stickers.
-  Each panel is built from this business's own scan and says so ("From your scan" plus where it came from):
-  1 their own town search in a Google box vs. the same need asked to AI; 2 Google's top 3 on the map vs. the businesses AI named for the
-  same search (`packs`, `rd[].ai`, never Google's names passed off as AI's) and whether they were named; 3 what AI checks (reviews,
-  news, directories, best-of lists, videos, links, each vs. the best nearby, from `aud2` and `found`); 4 their Google name, phone and
-  address against the directory check (`found['Directory listings']`); 5 searched services written on their homepage or not
-  (`demand`); 6 who AI names most, with reviews (`AIM`, `WHO`, `REV`). A scan without that data gets the same panel with neutral
+  Each panel is built from this business's own scan and says so ("From your scan" plus where it came from), and no two share a
+  form, so each rule reads at a glance (`.hv*` classes):
+  1 a question: their town search crossed out, then the same need asked to AI with each detail highlighted in its own color and
+  numbered (best, their type, their town, a service), matched to a numbered fact card (Google rating and reviews, business type,
+  address, whether the website mentions the service; no hours, the scan has none); 2 a funnel: Google's 10 results (map's top 3
+  named) narrowing to AI's one answer (`rd[].ai`, never Google's names passed off as AI's), with "not in the answer" under it;
+  3 head to head: you against the best nearby per signal (reviews, news, directories, videos, links from `aud2`), bars pointing
+  apart, the winner's darker; 4 a hub: their Google name, phone and address in the middle, a line to each directory (solid green
+  matches, amber dashed wrong details, red dotted not listed; `found['Directory listings']`, 8 at most); 5 a gate: services people
+  search for pass through their homepage to "AI learns you do" or stop at it (`demand`; places stripped from each search with
+  `vol_loc.search_towns`, the metro and state names, then grouped by service, on the page when any of its searches is; a mix of
+  missing and found, counted over all); on phones the right column folds into a tick or cross; 6 a loop: the business AI names
+  most at the center of the wheel (Named by AI, more people call, more reviews, named even more) beside who AI names most. A scan without that data gets the same panel with neutral
   sample rows, labeled "Example · sample data, not yours" (`hpArt0()`); never made-up numbers as theirs. `hwIco()` is a numbered
   circle (current), a green tick (done) or a thin line icon (coming up). Panels fade up once (`.hwgo .hwk1`..`hwk5`), never loop,
   and are still for reduced motion. Template words stay industry-neutral; names, searches and numbers come from the audit.
